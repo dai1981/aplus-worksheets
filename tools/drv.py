@@ -82,6 +82,8 @@ MY_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite
 DE_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|true|false|only|ahead|"
                       r"Strasse\w*|Fussg\w*|grösser\w*|Grösse|ausser\w*|Massnahme\w*|draussen|schliessen)\b")
 
+NL_KNM_WORDS = re.compile(r"\b(the|and|you|your|which|what|true|false|only|gsm|kasticket|Januar|Bundestag)\b")
+AT_CIT_WORDS = re.compile(r"\b(the|and|you|your|which|what|true|false|only|Januar|Strasse\w*|ausser\w*|Massnahme\w*|Bundestag\w*)\b")
 DE_CIT_WORDS = re.compile(r"\b(the|and|you|your|which|what|true|false|only|Strasse\w*|ausser\w*|Massnahme\w*|gross|grösser\w*)\b")
 
 CH_WORDS = re.compile(r"(ß|\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|true|false|only|ahead|"
@@ -497,6 +499,29 @@ CONF = {
               "They are our own practice questions, not the official test questions. Fines, KEJARA points and licence rules change from time to time, so check with your driving institute before your test."),
         grades={"road-signs": (1, "Road Signs, Signals and Markings", "my_drv_d1"), "rules-of-the-road": (2, "Rules of the Road", "my_drv_d2"),
                 "safe-driving": (3, "Safe Driving and Licences", "my_drv_d3")}),
+    "nl-knm": dict(
+        country="nl", subject="knm", seed=12600000, bad=NL_KNM_WORDS, lang="nl",
+        seo="KNM-examen oefenen (inburgering) – %s: 1000 vragen met antwoorden",
+        code="Kennis van de Nederlandse Maatschappij (KNM): %s",
+        tail=" (oefenvragen voor het examen Kennis van de Nederlandse Maatschappij (KNM) van het inburgeringsexamen, volgens de onderwerpen van de eindtermen KNM)",
+        note=("De vragen gaan over de onderwerpen van het examen KNM: staat en samenleving, geschiedenis en geografie, werk, inkomen en wonen, en gezondheid, onderwijs en omgangsvormen. "
+              "Het zijn oefenvragen die voor deze site zijn geschreven, geen officiële examenvragen van DUO. "
+              "Regels en bedragen veranderen soms; controleer voor het examen de actuele informatie, bijvoorbeeld op de website van DUO."),
+        grades={"staat-en-samenleving": (1, "Staat en samenleving", "nl_knm_d1"),
+                "geschiedenis-en-geografie": (2, "Geschiedenis en geografie", "nl_knm_d2"),
+                "werk-inkomen-en-wonen": (3, "Werk, inkomen en wonen", "nl_knm_d3"),
+                "gezondheid-onderwijs-en-omgangsvormen": (4, "Gezondheid, onderwijs en omgangsvormen", "nl_knm_d4")}),
+    "at-cit": dict(
+        country="at", subject="staatsbuergerschaftstest", seed=12700000, bad=AT_CIT_WORDS, lang="de",
+        seo="Staatsbürgerschaftstest Österreich – %s: 1000 Übungsfragen mit Lösungen",
+        code="Staatsbürgerschaftsprüfung (Österreich): %s",
+        tail=" (Übung für die Staatsbürgerschaftsprüfung in Österreich: Grundkenntnisse der demokratischen Ordnung, der Geschichte Österreichs und des eigenen Bundeslandes)",
+        note=("Die Fragen behandeln die Themen der Staatsbürgerschaftsprüfung: die demokratische Ordnung, die Geschichte Österreichs und das eigene Bundesland. "
+              "Es sind eigene Übungsfragen dieser Seite, nicht die amtlichen Prüfungsfragen. Zur Vorbereitung gibt es die amtlichen Lernunterlagen des Bundes und der Länder. "
+              "Gesetze und Zahlen ändern sich manchmal; die Fragen nutzen den aktuellen Stand (zum Beispiel 183 Abgeordnete im Nationalrat)."),
+        grades={"demokratie-und-rechtsstaat": (1, "Demokratie und Rechtsstaat", "at_cit_d1"),
+                "geschichte-oesterreichs": (2, "Geschichte Österreichs", "at_cit_d2"),
+                "bundeslaender": (3, "Die Bundesländer", "at_cit_d3")}),
     "de-cit": dict(
         country="de", subject="einbuergerungstest", seed=12500000, bad=DE_CIT_WORDS, lang="de",
         seo="Einbürgerungstest „Leben in Deutschland“ – %s: 1000 Übungsfragen mit Lösungen",
