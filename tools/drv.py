@@ -68,6 +68,10 @@ SG_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite
 DE_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|true|false|only|ahead|"
                       r"Strasse\w*|Fussg\w*|grösser\w*|Grösse|ausser\w*|Massnahme\w*|draussen|schliessen)\b")
 
+CH_WORDS = re.compile(r"(ß|\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|true|false|only|ahead|"
+                      r"Vorfahrt\w*|Bußgeld\w*|Bussgeld\w*|Flensburg|Euro|Pkw|Lkw|StVO|Gehweg\w*|Bürgersteig\w*|Zebrastreifen|Ampel\w*|"
+                      r"Probezeit von zwei|Richtgeschwindigkeit von 130|Fahrerlaubnis\w*|Führerschein\w*|Deutschland)\b)|€")
+
 FR_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|true|false|only|ahead|"
                       r"und|oder|nicht|Straße|Fahrer|Zeichen|Autobahn|Führerschein)\b")
 
@@ -331,6 +335,16 @@ CONF = {
               "prüfe vor der Prüfung den aktuellen Stand, zum Beispiel bei deiner Fahrschule."),
         grades={"verkehrszeichen": (1, "Verkehrszeichen", "de_drv_d1"), "verkehrsregeln": (2, "Verkehrsregeln", "de_drv_d2"),
                 "sicheres-fahren": (3, "Sicheres Fahren", "de_drv_d3")}),
+    "ch": dict(
+        country="ch", subject="theoriepruefung", seed=11100000, bad=CH_WORDS, lang="de",
+        seo="Theorieprüfung Kategorie B (Schweiz) – %s: 1000 Übungsfragen mit Lösungen",
+        code="Theorieprüfung Kategorie B: %s",
+        tail=" (Übung für die Basistheorieprüfung für den Lernfahrausweis Kategorie B in der Schweiz, nach dem Strassenverkehrsgesetz (SVG), der Verkehrsregelnverordnung (VRV) und der Signalisationsverordnung (SSV))",
+        note=("Die Fragen folgen dem Strassenverkehrsgesetz (SVG), der Verkehrsregelnverordnung (VRV), der Signalisationsverordnung (SSV) und der Ordnungsbussenverordnung. "
+              "Es sind eigene Übungsfragen, nicht die amtlichen Prüfungsfragen der Strassenverkehrsämter. Regeln, Bussen und Massnahmen ändern sich von Zeit zu Zeit; "
+              "prüfe vor der Prüfung den aktuellen Stand, zum Beispiel bei deiner Fahrschule oder beim Strassenverkehrsamt deines Kantons."),
+        grades={"signale-und-markierungen": (1, "Signale und Markierungen", "ch_drv_d1"), "verkehrsregeln": (2, "Verkehrsregeln", "ch_drv_d2"),
+                "sicher-fahren": (3, "Sicher fahren", "ch_drv_d3")}),
     "fr": dict(
         country="fr", subject="code-de-la-route", seed=9940000, bad=FR_WORDS, lang="fr",
         seo="Code de la route – %s : 1000 questions corrigées",
