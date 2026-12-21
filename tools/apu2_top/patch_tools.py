@@ -40,6 +40,7 @@ for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, 
     if d == 'company': continue
     code = LANG.get(d, d); s = open(p, encoding='utf8', newline='').read()
     s0 = s
+    if '<div class="hero">' not in s: continue           # not a top page (e.g. /studyroom/)
     hk = code or 'ja'; hero0 = s.index('<div class="hero">')
     t1 = re.sub(r'(?<=[、，])<br>', '', H1[hk]).replace('<br>', ' ')                      # one line on every screen: font size from the text length
     w = sum(1.0 if ord(ch) > 0x2e80 else 0.27 if ch == ' ' else 0.55 for ch in re.sub(r'<[^>]+>', '', t1))

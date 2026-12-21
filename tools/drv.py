@@ -72,6 +72,11 @@ CH_WORDS = re.compile(r"(ß|\b(the|and|you|your|sign|road|which|what|driver|driv
                       r"Vorfahrt\w*|Bußgeld\w*|Bussgeld\w*|Flensburg|Euro|Pkw|Lkw|StVO|Gehweg\w*|Bürgersteig\w*|Zebrastreifen|Ampel\w*|"
                       r"Probezeit von zwei|Richtgeschwindigkeit von 130|Fahrerlaubnis\w*|Führerschein\w*|Deutschland)\b)|€")
 
+AT_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|true|false|only|ahead|"
+                      r"Vorfahrt\w*|Bußgeld\w*|Bussgeld\w*|Flensburg|Punkte in|Fahrerlaubnis\w*|Zebrastreifen|Bürgersteig\w*|Deutschland|"
+                      r"Trottoir\w*|Velo\w*|parkier\w*|Franken|Vortritt\w*|Kreisel\w*|Führerausweis\w*|Lernfahr\w*|Personenwagen|Lastwagen|"
+                      r"Sicherheitslinie\w*|Strasse\w*|Fussg\w*|ausserorts|innerorts|Ordnungsbusse\w*|Signal\w*|SVG|VRV|Schweiz\w*)\b|CHF")
+
 FR_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|true|false|only|ahead|"
                       r"und|oder|nicht|Straße|Fahrer|Zeichen|Autobahn|Führerschein)\b")
 
@@ -335,6 +340,16 @@ CONF = {
               "prüfe vor der Prüfung den aktuellen Stand, zum Beispiel bei deiner Fahrschule."),
         grades={"verkehrszeichen": (1, "Verkehrszeichen", "de_drv_d1"), "verkehrsregeln": (2, "Verkehrsregeln", "de_drv_d2"),
                 "sicheres-fahren": (3, "Sicheres Fahren", "de_drv_d3")}),
+    "at": dict(
+        country="at", subject="fuehrerscheintest", seed=11200000, bad=AT_WORDS, lang="de",
+        seo="Führerschein-Theorie Klasse B (Österreich) – %s: 1000 Übungsfragen mit Lösungen",
+        code="Theorieprüfung Klasse B: %s",
+        tail=" (Übung für die theoretische Führerscheinprüfung der Klasse B in Österreich, nach der Straßenverkehrsordnung (StVO 1960), dem Kraftfahrgesetz (KFG 1967) und dem Führerscheingesetz (FSG))",
+        note=("Die Fragen folgen der Straßenverkehrsordnung (StVO 1960), dem Kraftfahrgesetz (KFG 1967) und dem Führerscheingesetz (FSG). "
+              "Es sind eigene Übungsfragen, nicht die amtlichen Prüfungsfragen. Regeln, Strafen und Fristen ändern sich von Zeit zu Zeit; "
+              "prüfe vor der Prüfung den aktuellen Stand, zum Beispiel bei deiner Fahrschule."),
+        grades={"verkehrszeichen": (1, "Verkehrszeichen und Bodenmarkierungen", "at_drv_d1"), "verkehrsregeln": (2, "Verkehrsregeln", "at_drv_d2"),
+                "sicheres-fahren": (3, "Sicheres Fahren", "at_drv_d3")}),
     "ch": dict(
         country="ch", subject="theoriepruefung", seed=11100000, bad=CH_WORDS, lang="de",
         seo="Theorieprüfung Kategorie B (Schweiz) – %s: 1000 Übungsfragen mit Lösungen",

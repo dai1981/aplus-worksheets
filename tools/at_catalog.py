@@ -30,8 +30,8 @@ def main():
     p = os.path.join(ROOT, "content", "catalog.json")
     c = json.load(open(p))
     have = [s for s in SUBJ if glob.glob(os.path.join(ROOT, "content", "at", s, "*", "*.json"))]
-    c["subjects"] = [x for x in c["subjects"] if x["country"] != "at"]
-    c["grades"] = [x for x in c["grades"] if x["country"] != "at"]
+    c["subjects"] = [x for x in c["subjects"] if not (x["country"] == "at" and x["slug"] in SUBJ)]
+    c["grades"] = [x for x in c["grades"] if not (x["country"] == "at" and x.get("subject") in SUBJ)]
     for s in have:
         name, sort, intro = SUBJ[s]
         c["subjects"].append({"country": "at", "slug": s, "name": name, "intro": intro, "sort": sort})
