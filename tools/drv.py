@@ -24,6 +24,7 @@ US_WORDS = re.compile(r"\b(color|colors|colored|center|centered|favorite|behavio
 CA_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite|behavior|meter|meters|kilometer|kilometers|liter|liters|"
                       r"mph|miles?|feet|foot|inches|license|licenses|railroad|gray|traveling|traveled|neighbor|defense|DMV|your state|"
                       r"lorry|motorway|kerb|tyre|tyres|petrol|carriageway|give way)\b", re.I)
+CA_CIT_WORDS = re.compile(CA_WORDS.pattern.replace("railroad|", ""), re.I)
 CA_GRADES = {"road-signs": (1, "Road Signs", "ca_drv_d1"), "rules-of-the-road": (2, "Rules of the Road", "ca_drv_d2"),
              "safe-driving": (3, "Safe Driving", "ca_drv_d3")}
 
@@ -361,6 +362,27 @@ CONF = {
               "confira as regras em vigor antes da prova, por exemplo com a sua autoescola ou no site do Detran do seu estado."),
         grades={"sinalizacao": (1, "Sinalização", "br_drv_d1"), "legislacao-de-transito": (2, "Legislação de trânsito", "br_drv_d2"),
                 "direcao-defensiva-e-cidadania": (3, "Direção defensiva e cidadania", "br_drv_d3")}),
+    "ca-cit": dict(
+        country="ca-on", subject="canadian-citizenship-test", seed=12300000, bad=CA_CIT_WORDS,
+        seo="Canadian Citizenship Test Practice: %s – 1000 Questions with Answers",
+        code="Canadian citizenship test: %s",
+        tail=" (practice for the Canadian citizenship test, based on the topics of the official study guide Discover Canada: The Rights and Responsibilities of Citizenship)",
+        note=("These practice questions are written by this site from the topics in the official study guide <i>Discover Canada: The Rights and Responsibilities of Citizenship</i>. "
+              "They are not the real test questions. The real test has 20 questions in 30 minutes, and you need at least 15 correct (75%) to pass. "
+              "Where a fact has changed since the guide was printed (for example, the monarch is now King Charles III and there are now 343 seats in the House of Commons), the questions use the current fact."),
+        grades={"canadas-history": (1, "Canada’s History", "ca_cit_d1"),
+                "government-and-rights": (2, "Government and Rights", "ca_cit_d2"),
+                "canada-today": (3, "Canada Today", "ca_cit_d3")}),
+    "au-cit": dict(
+        country="au", subject="australian-citizenship-test", seed=12400000, bad=AU_WORDS,
+        seo="Australian Citizenship Test Practice: %s – 1000 Questions with Answers",
+        code="Australian citizenship test: %s",
+        tail=" (practice for the Australian citizenship test, based on the topics of the official resource book Australian Citizenship: Our Common Bond)",
+        note=("These practice questions are written by this site from the topics in the official resource book <i>Australian Citizenship: Our Common Bond</i>. "
+              "They are not the real test questions. The real test has 20 questions in 45 minutes. To pass you need at least 75%, and you must answer all five questions about Australian values correctly."),
+        grades={"australia-and-its-people": (1, "Australia and Its People", "au_cit_d1"),
+                "democracy-rights-and-values": (2, "Democracy, Rights and Values", "au_cit_d2"),
+                "government-and-the-law": (3, "Government and the Law", "au_cit_d3")}),
     "uk-life": dict(
         country="uk", subject="life-in-the-uk-test", seed=12200000, bad=US_WORDS,
         seo="Life in the UK Test Practice: %s – 1000 Questions with Answers",

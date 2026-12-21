@@ -237,3 +237,49 @@ def one_of(groups, q="Which of these is %s?"):
         it["key"] = "/".join(sorted(w))
         return it
     return f
+
+
+def match(rows, head="Match each item with its description."):
+    """rows (key, value): list three keys A–C and three values 1–3; answer like 'A–2, B–3, C–1'"""
+    import itertools
+
+    def f(R, lv):
+        pool = list(rows)
+        R.shuffle(pool)
+        pick = []
+        for k, v in pool:
+            if all(k != k2 and v != v2 for k2, v2 in pick):
+                pick.append((k, v))
+            if len(pick) == 3:
+                break
+        if len(pick) < 3:
+            return None
+        vals = [v for _, v in pick]
+        R.shuffle(vals)
+        cp = lambda t: t[:1].upper() + t[1:]
+        q = head + "<br>A. %s<br>B. %s<br>C. %s<br>1. %s<br>2. %s<br>3. %s" % tuple([cp(k) for k, _ in pick] + [cp(v) for v in vals])
+        right = tuple(vals.index(v) + 1 for _, v in pick)
+        perms = [p for p in itertools.permutations((1, 2, 3)) if p != right]
+        R.shuffle(perms)
+        fmt = lambda p: "A–%d, B–%d, C–%d" % p
+        e = "; ".join("%s: %s" % (cp(k), v) for k, v in pick) + "."
+        it = item(q, fmt(right), [fmt(p) for p in perms[:3]], e)
+        it["key"] = "/".join(sorted(k for k, _ in pick)) + "|" + "/".join(vals)
+        return it
+    return f
+
+
+def limit(mk, n):
+    """stop after n different questions from this maker"""
+    seen = set()
+
+    def f(R, lv):
+        it = mk(R, lv)
+        if it is None:
+            return None
+        k = (it["q"], it.get("key", ""))
+        if k not in seen and len(seen) >= n:
+            return None
+        seen.add(k)
+        return it
+    return f

@@ -3951,6 +3951,9 @@ UK / Life in the UK Test（イギリスの定住・国籍取得のための Life
 生成は `python3 tools/drv.py uk-life <grade> [slug|番号] [--dry]`（drv.CONF["uk-life"]、seed は 12200000 + 10000 × grade + sort。US_WORDS で米国式の綴りを止める）。単元は `tools/uk_life_d1.py`（歴史 4：EVENTS の年表から first_of・when・between・order3、PEOPLE の人物）・`uk_life_d2.py`（価値観と国・宗教と行事・スポーツと名所・芸術：pairs・people・one_of・odd_out）・`uk_life_d3.py`（議会・選挙と自治・法律と裁判・暮らしと国際：役職・グループ・刑事か民事か・誰に連絡するか）。
 共通の問題関数は `tools/uk_life_c.py`（first_of・when・between・order3・people・pairs・one_of・odd_out。balanced() で正解だけが長い問題を作らない。odd_out は「not」を含むグループ名では問わない（二重否定）。one_of・odd_out・first_of は選択肢の組を key にする）。
 長い正解の誤答は tools/distractors/uk_life.json。catalog は `python3 tools/uk_life_catalog.py`。Senedd・北アイルランド議会の議員数など変わった数は出さない
+CA / Canadian Citizenship Test・AU / Australian Citizenship Test（国籍取得テストの練習。公式の学習資料 Discover Canada と Australian Citizenship: Our Common Bond の内容に沿った自前の問題。1 単元 1000 問）— country `ca-on` の subject `canadian-citizenship-test`（name「Canadian Citizenship Test」、sort 8、grade canadas-history・government-and-rights・canada-today）と `au` の `australian-citizenship-test`（sort 11、grade australia-and-its-people・democracy-rights-and-values・government-and-the-law）、各 4 単元。us の citizenship-test（100 問の教科）と slug を分けた（is_exam_subject は slug だけで決まるため）。
+生成は `python3 drv.py ca-cit|au-cit <grade> [slug|番号] [--dry]`（drv.CONF["ca-cit"] は seed 12300000・CA_CIT_WORDS（CA_WORDS から railroad を外す：Underground Railroad）、["au-cit"] は seed 12400000・AU_WORDS）。単元は `tools/ca_cit_d1.py`〜`d3.py`・`au_cit_d1.py`〜`d3.py`、共通の問題関数は uk_life_c（match：3 つの組の対応、limit(mk, n)：1 つの問題関数の問題数の上限）。
+事実が変わったら直す：下院 343 議席（2025）、上院 105、豪州下院 150・上院 76。長い正解の誤答は tools/distractors/citizenship.json。catalog は `python3 tools/cit_catalog.py`
 次は英語圏以外の運転免許（drv.py の CONF に足す）
 
 ## 外国語（英語話者向け、subject `spanish`・`french`・`german`）
