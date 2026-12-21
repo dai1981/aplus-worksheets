@@ -235,6 +235,8 @@ details.js-qa[open] summary .js-qa-q{display:block;}
 .js-room .hd{transform-box:fill-box;transform-origin:50% 100%;}
 .js-room .pg{transform-box:fill-box;transform-origin:0 50%;}
 .js-room .pen{transform-box:fill-box;transform-origin:50% 100%;}
+.js-room .sw{transform-box:fill-box;transform-origin:50% 100%;animation:jsSw 4s steps(8) infinite;}
+@keyframes jsSw{to{transform:rotate(360deg);}}
 .js-room .a-nod .hd{animation:jsNod 3.2s ease-in-out infinite;}
 .js-room .a-flip .pg{animation:jsFlip 4.2s ease-in-out infinite;}
 .js-room .a-write .pen{animation:jsWrite .7s ease-in-out infinite alternate;}
@@ -901,11 +903,23 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   }
   function stageOf(td){ return td >= 10800 ? 4 : td >= 7200 ? 3 : td >= 3600 ? 2 : td >= 1800 ? 1 : 0; }
 
+  // 机の上の「連続◯分」チップ
+  function runLabel(m){ return m + {ja:'分', en:'m', zh:'分', tw:'分', ko:'분', vi:'p', id:'m'}[LANG]; }
+  function runChip(p, x, y){
+    var m = Math.max(0, p.min || 0), t = runLabel(m), on = !p.brk, c = on ? '#1f9d55' : '#9aa7a2', n = Array.from(t).length;
+    var fs = n <= 3 ? 9.5 : 8.5, fit = n >= 4 ? ' textLength="21" lengthAdjust="spacingAndGlyphs"' : '';
+    return '<g class="run"><rect x="' + (x+25) + '" y="' + (y+3) + '" width="34" height="16" rx="8" fill="' + (on ? '#e9f7ef' : '#f1f4f2') + '" stroke="' + c + '" stroke-width="1.2"/>'
+      + '<circle cx="' + (x+31.2) + '" cy="' + (y+11.7) + '" r="3.7" fill="#fff" stroke="' + c + '" stroke-width="1.2"/>'
+      + '<path d="M' + (x+30) + ' ' + (y+6.6) + 'h2.4" stroke="' + c + '" stroke-width="1.2" stroke-linecap="round"/>'
+      + '<path class="' + (on ? 'sw' : '') + '" d="M' + (x+31.2) + ' ' + (y+11.7) + 'v-2.6" stroke="' + c + '" stroke-width="1.1" stroke-linecap="round"/>'
+      + '<text x="' + (x+46.5) + '" y="' + (y+14.8) + '" text-anchor="middle" font-size="' + fs + '"' + fit + ' font-weight="800" fill="' + (on ? '#17804a' : '#8a9893') + '">' + esc(t) + '</text></g>';
+  }
+
   // 1人分の席
   function seatSvg(p, i, cls){
     var q = cellXY(i), x = q.x, y = q.y, col = p.brk ? '#b4bfba' : p.me ? '#f08c00' : '#1f9d55', st = stageOf(p.td || 0), s = '';
     s += '<g class="seat ' + (p.me ? 'mine' : 'other') + (p.brk ? ' brk' : '') + ' ' + (p.brk ? '' : (cls || '')) + '" data-seat="' + p.seat + '">';
-    s += '<title>' + esc(T('seat', {s: p.seat}) + ' ' + p.n + (p.sub ? ' (' + SN(p.sub) + ')' : '') + ' · ' + T('today') + ' ' + fmt(p.td || 0) + (p.brk ? ' · ' + T('brk') : '')) + '</title>';
+    s += '<title>' + esc(T('seat', {s: p.seat}) + ' ' + p.n + (p.sub ? ' (' + SN(p.sub) + ')' : '') + ' · ' + runLabel(p.min || 0) + ' · ' + T('today') + ' ' + fmt(p.td || 0) + (p.brk ? ' · ' + T('brk') : '')) + '</title>';
     if(st >= 4) s += '<ellipse class="glow" cx="' + (x+42) + '" cy="' + (y+36) + '" rx="44" ry="38" fill="#ffd84d"/>';
     s += '<rect class="desk" x="' + (x+4) + '" y="' + y + '" width="76" height="22" rx="4" fill="#fff" stroke="' + (p.me ? '#f6c27a' : '#d5ddd9') + '" stroke-width="1.5"/>';
     // 積まれた本（30分〜）
@@ -913,15 +927,8 @@ document.getElementById('ap-lang').addEventListener('change', function(){
       var books = st >= 3 ? 3 : 2, bc = ['#f2b84b', '#7cc4a4', '#9aa8ff'];
       for(var b = 0; b < books; b++) s += '<rect x="' + (x+7 + (b % 2)) + '" y="' + (y+16 - b*4) + '" width="16" height="4" rx="1" fill="' + bc[b] + '"/>';
     }
-    // ノート（ページがめくれる）とえんぴつ
-    s += '<rect x="' + (x+28) + '" y="' + (y+4) + '" width="28" height="15" rx="1.5" fill="#fff" stroke="#b9c7c1"/>';
-    s += '<path d="M' + (x+31) + ' ' + (y+8.5) + 'h8M' + (x+31) + ' ' + (y+11.5) + 'h8M' + (x+31) + ' ' + (y+14.5) + 'h6" stroke="#9fc4e8" stroke-width="1"/>';
-    s += '<rect class="pg" x="' + (x+42) + '" y="' + (y+4) + '" width="14" height="15" fill="#fff" stroke="#b9c7c1"/>';
-    s += '<path d="M' + (x+42) + ' ' + (y+4) + 'v15" stroke="#9aa8a2" stroke-width="1"/>';
-    // えんぴつ（黄色の軸・ピンクの消しゴム・とがった芯）
-    s += '<g class="pen"><path d="M' + (x+45) + ' ' + (y+17) + 'l2.2-1.2 7-9.6-2-1.5-7 9.6z" fill="#ffc533" stroke="#c98f00" stroke-width=".6" stroke-linejoin="round"/>'
-      + '<path d="M' + (x+52.2) + ' ' + (y+4.7) + 'l2 1.5 1-1.4-2-1.5z" fill="#ff8fab"/>'
-      + '<path d="M' + (x+45) + ' ' + (y+17) + 'l.6-2.2 1.6 1z" fill="#333"/></g>';
+    // 連続勉強時間（ストップウォッチ＋分）
+    s += runChip(p, x, y);
     s += subjItem(p.sub, x, y);
     // 人
     s += '<g class="hd"><circle cx="' + (x+42) + '" cy="' + (y+40) + '" r="9" fill="' + col + '"/>';
