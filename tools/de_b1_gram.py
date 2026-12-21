@@ -113,8 +113,8 @@ def modal(R, lv):
     sent = c.replace("{S}", C(s)).replace("{s}", s).replace("{S2}", s2)
     good = MODAL_P[m][p]
     wr = [MODAL_P[x][p] for x in MODAL_P if x != m and x != "möchten"]
-    return mc("Welches Modalverb passt? " + gap(sent), good, wr, "Die Bedeutung ist „%s“: %s." % (
-        {"müssen": "Pflicht / Notwendigkeit", "können": "Fähigkeit / Möglichkeit", "dürfen": "Erlaubnis oder (mit „nicht“) Verbot", "wollen": "Wunsch / Plan",
+    return mc("Welches Modalverb passt? " + gap(sent), good, wr, "Die Bedeutung ist „%s“: %s" % (
+        {"müssen": "Pflicht / Notwendigkeit", "können": "Fähigkeit / Möglichkeit", "dürfen": "Erlaubnis oder Verbot (mit nicht)", "wollen": "Wunsch / Plan",
          "sollen": "Auftrag von einer anderen Person"}[m], sent.replace("____", good)))
 
 

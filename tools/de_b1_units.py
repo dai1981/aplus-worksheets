@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Units for the DTZ (Deutsch-Test für Zuwanderer, A2-B1) and the Goethe-Zertifikat B1 practice
 (drv.py de-dtz / de-b1). Reading, grammar, vocabulary, writing and speaking (no listening)."""
+import importlib
 import drv
 import de_b1_weg as WEG
 import de_b1_anz as ANZ
@@ -86,16 +87,45 @@ TF_BRIEF = ["in einem formellen Brief schreibt man am Ende [Mit freundlichen Gr�
 NOTE_FAQ = ("Sind das echte Prüfungsfragen?", "Nein. Es sind eigene Übungsaufgaben dieser Seite im Stil der Prüfung. Die echten Aufgaben und Modelltests gibt es beim Prüfungsanbieter.")
 
 
+CUR = {"lang": "de"}
+
+
+def _set(cc):
+    """cc = de-dtz / de-b1 (German) or en-dtz / en-b1 (English instructions, German exercise)"""
+    CUR["lang"] = cc.split("-")[0]
+
+
+def _xl(f, lang):
+    import de_b1_xl
+    return lambda R, lv: de_b1_xl.xl(f(R, lv), lang)
+
+
+def _u(kind, slug, sort, title, short, meta, kb, ks, std, think, ex, mist, faq, data, own, **k):
+    lang = CUR["lang"]
+    if lang == "de":
+        return drv.U("de-" + kind, slug, sort, title, short, meta, kb, ks, std, think, ex, mist, faq, data, own, **k)
+    X = importlib.import_module("de_b1_" + lang)
+    t = X.T[slug + "-b1" if (kind == "b1" and slug + "-b1" in X.T) else slug]
+    data = dict(data)
+    if data.get("tf"):
+        data["tf"] = [X.TF[f] for f in data["tf"]]
+        data["topic"] = X.TOPIC[data["topic"]]
+    own = [(w, _xl(f, lang)) for w, f in own]
+    return drv.U("%s-%s" % (lang, kind), t["slug"], sort, t["title"], t["short"], t["meta"], t["kb"], t["ks"], t["std"],
+                 t["think"], t["ex"], t["mist"], t["faq"], data, own, **k)
+
+
 def dtz(*a, **k):
-    return drv.U("de-dtz", *a, **k)
+    return _u("dtz", *a, **k)
 
 
 def b1(*a, **k):
-    return drv.U("de-b1", *a, **k)
+    return _u("b1", *a, **k)
 
 
 # ================================================================ DTZ: Lesen
 def dtz_lesen(cc):
+    _set(cc)
     return [
         dtz("wegweiser-und-informationstafeln", 1, "Wegweiser und Informationstafeln: DTZ Lesen", "Wegweiser und Informationstafeln",
             "DTZ Lesen Teil 1 üben: Wegweiser im Kaufhaus, im Rathaus und im Krankenhaus, Kursprogramme und Öffnungszeiten lesen und die richtige Stelle finden.",
@@ -163,6 +193,7 @@ def dtz_lesen(cc):
 
 # ================================================================ DTZ: Sprachbausteine, Grammatik, Wortschatz
 def dtz_sb(cc):
+    _set(cc)
     return [
         dtz("sprachbausteine-in-briefen", 1, "Sprachbausteine in Briefen: DTZ", "Sprachbausteine in Briefen",
             "DTZ Sprachbausteine üben: Lücken in Briefen und E-Mails an Vermieter, Arztpraxis, Schule und Freunde mit dem richtigen Wort füllen.",
@@ -231,6 +262,7 @@ def dtz_sb(cc):
 
 # ================================================================ DTZ: Schreiben und Sprechen
 def dtz_ss(cc):
+    _set(cc)
     return [
         dtz("briefe-schreiben", 1, "Briefe und E-Mails schreiben: DTZ Schreiben", "Briefe schreiben",
             "DTZ Schreiben üben: Anrede und Gruß, formell und informell, alle Inhaltspunkte bearbeiten und passende Sätze für Bitten, Beschwerden und Absagen finden.",
@@ -271,6 +303,7 @@ def dtz_ss(cc):
 
 # ================================================================ Goethe-Zertifikat B1: Lesen
 def b1_lesen(cc):
+    _set(cc)
     return [
         b1("lesen-teil-1-blogs-und-e-mails", 1, "Lesen Teil 1: Blogs und E-Mails – Goethe-Zertifikat B1", "Lesen Teil 1: Blogs und E-Mails",
            "Goethe-Zertifikat B1 Lesen Teil 1 üben: persönliche Blogs und E-Mails über Umzug, Reise, Kurs, Job und Feste lesen und Aussagen prüfen.",
@@ -344,6 +377,7 @@ def b1_lesen(cc):
 
 # ================================================================ Goethe-Zertifikat B1: Grammatik
 def b1_gram(cc):
+    _set(cc)
     return [
         b1("perfekt-praeteritum-und-modalverben", 1, "Perfekt, Präteritum und Modalverben – Goethe-Zertifikat B1", "Perfekt und Präteritum",
            "Goethe-Zertifikat B1 Grammatik üben: Perfekt mit haben oder sein, Partizip II, Präteritum, Modalverben und Imperativ in vielen Sätzen.",
@@ -422,6 +456,7 @@ def b1_gram(cc):
 
 # ================================================================ Goethe-Zertifikat B1: Wortschatz
 def b1_wort(cc):
+    _set(cc)
     return [
         b1("wortschatz-wohnen-einkaufen-und-freizeit", 1, "Wortschatz: Wohnen, Einkaufen und Freizeit – Goethe-Zertifikat B1", "Wohnen, Einkaufen, Freizeit",
            "Goethe-Zertifikat B1 Wortschatz üben: Wörter zu Wohnen, Einkaufen, Verkehr und Freizeit mit Bedeutungen, Lückensätzen, Gegenteilen und Themenreihen.",
@@ -462,6 +497,7 @@ def b1_wort(cc):
 
 # ================================================================ Goethe-Zertifikat B1: Schreiben und Sprechen
 def b1_ss(cc):
+    _set(cc)
     return [
         b1("schreiben-e-mails-und-briefe", 1, "Schreiben: E-Mails und Briefe – Goethe-Zertifikat B1", "Schreiben: E-Mails und Briefe",
            "Goethe-Zertifikat B1 Schreiben üben: persönliche E-Mail (Teil 1), Forumsbeitrag (Teil 2) und halbformelle Nachricht (Teil 3) mit passender Anrede, allen Inhaltspunkten und Redemitteln.",

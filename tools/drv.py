@@ -581,6 +581,26 @@ CONF = {
               "die Aufgaben zu Schreiben und Sprechen trainieren Redemittel, Textaufbau und passende Sätze. Modellsätze gibt es auf der Seite des Goethe-Instituts."),
         grades={"lesen": (1, "Lesen", "de_gb1_d1"), "grammatik": (2, "Grammatik", "de_gb1_d2"), "wortschatz": (3, "Wortschatz", "de_gb1_d3"),
                 "schreiben-und-sprechen": (4, "Schreiben und Sprechen", "de_gb1_d4")}),
+    "en-dtz": dict(
+        country="uk", subject="dtz", seed=14000000, bad=US_WORDS, lang="en",
+        seo="DTZ German Test Practice – %s: 1000 Questions with Answers in English",
+        code="Deutsch-Test für Zuwanderer (DTZ, A2–B1): %s",
+        tail=" (practice for the Deutsch-Test für Zuwanderer (DTZ, German test for immigrants, levels A2 to B1), following the framework curriculum for integration courses; instructions and explanations in English)",
+        note=("These are original practice questions in the style of the DTZ, not real exam questions. The exercises stay in German as in the test; "
+              "instructions and explanations are in English. Listening and the oral exam cannot be practised here; the writing and speaking units train "
+              "useful sentences and phrases. Model tests are available from telc and the BAMF."),
+        grades={"reading": (1, "Reading", "de_dtz_d1"), "language-elements-grammar-and-vocabulary": (2, "Language Elements, Grammar and Vocabulary", "de_dtz_d2"),
+                "writing-and-speaking": (3, "Writing and Speaking", "de_dtz_d3")}),
+    "en-b1": dict(
+        country="uk", subject="goethe-zertifikat-b1", seed=14100000, bad=US_WORDS, lang="en",
+        seo="Goethe-Zertifikat B1 Practice – %s: 1000 Questions with Answers in English",
+        code="Goethe-Zertifikat B1: %s",
+        tail=" (practice for the Goethe-Zertifikat B1 German exam at level B1 of the Common European Framework of Reference (CEFR): reading, writing and speaking with grammar and vocabulary; instructions and explanations in English)",
+        note=("These are original practice questions in the style of the Goethe-Zertifikat B1, not real exam questions. The exercises stay in German as in the exam; "
+              "instructions and explanations are in English. Listening cannot be practised here; the writing and speaking units train phrases, text structure "
+              "and suitable sentences. Model papers are on the Goethe-Institut website."),
+        grades={"reading": (1, "Reading", "de_gb1_d1"), "grammar": (2, "Grammar", "de_gb1_d2"), "vocabulary": (3, "Vocabulary", "de_gb1_d3"),
+                "writing-and-speaking": (4, "Writing and Speaking", "de_gb1_d4")}),
     "de": dict(
         country="de", subject="fuehrerschein", seed=9930000, bad=DE_WORDS, lang="de",
         seo="Führerschein-Theorie %s: 1000 Übungsfragen mit Lösungen",
