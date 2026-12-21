@@ -910,18 +910,24 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   }
   function stageOf(td){ return td >= 10800 ? 4 : td >= 7200 ? 3 : td >= 3600 ? 2 : td >= 1800 ? 1 : 0; }
 
+  // 国旗：apu2.com から入った人だけ（英語漬けの人は出さない）
+  function flagOf(p){ return p.cc || (p.ap ? '' : 'jp'); } // apu2.com では、英語漬け.com から入った人に日本の国旗
   // 机の上の「連続◯分」チップ
   function runLabel(m){ return m + {ja:'分', en:'m', zh:'分', tw:'分', ko:'분', vi:'p', id:'m'}[LANG]; }
   function runChip(p, x, y){
     var m = Math.max(0, p.min || 0), t = runLabel(m), on = !p.brk, c = on ? '#1f9d55' : '#9aa7a2', n = Array.from(t).length;
-    var fl = p.cc ? 1 : 0, fs = n <= 3 ? 9.5 : 8.5, fit = n >= 4 ? ' textLength="' + (fl ? 19 : 21) + '" lengthAdjust="spacingAndGlyphs"' : '';
+    var fs = n <= 3 ? 9.5 : 8.5, fit = n >= 4 ? ' textLength="21" lengthAdjust="spacingAndGlyphs"' : '';
     return '<g class="run"><rect x="' + (x+25) + '" y="' + (y+3) + '" width="34" height="16" rx="8" fill="' + (on ? '#e9f7ef' : '#f1f4f2') + '" stroke="' + c + '" stroke-width="1.2"/>'
-      + (p.cc && /^[a-z]{2}$/.test(p.cc)
-        ? '<image href="https://www.apu2.com/worksheets/assets/cflags/' + p.cc + '.svg" x="' + (x+26.5) + '" y="' + (y+6.7) + '" width="11" height="8.3" preserveAspectRatio="none"' + (on ? '' : ' opacity=".5"') + '/><rect x="' + (x+26.5) + '" y="' + (y+6.7) + '" width="11" height="8.3" fill="none" stroke="#c9d3ce" stroke-width=".5"/>'
-        : '<circle cx="' + (x+31.2) + '" cy="' + (y+11.7) + '" r="3.7" fill="#fff" stroke="' + c + '" stroke-width="1.2"/>'
-        + '<path d="M' + (x+30) + ' ' + (y+6.6) + 'h2.4" stroke="' + c + '" stroke-width="1.2" stroke-linecap="round"/>'
-        + '<path class="' + (on ? 'sw' : '') + '" d="M' + (x+31.2) + ' ' + (y+11.7) + 'v-2.6" stroke="' + c + '" stroke-width="1.1" stroke-linecap="round"/>')
-      + '<text x="' + (x+46.5 + fl) + '" y="' + (y+14.8) + '" text-anchor="middle" font-size="' + fs + '"' + fit + ' font-weight="800" fill="' + (on ? '#17804a' : '#8a9893') + '">' + esc(t) + '</text></g>';
+      + '<circle cx="' + (x+31.2) + '" cy="' + (y+11.7) + '" r="3.7" fill="#fff" stroke="' + c + '" stroke-width="1.2"/>'
+      + '<path d="M' + (x+30) + ' ' + (y+6.6) + 'h2.4" stroke="' + c + '" stroke-width="1.2" stroke-linecap="round"/>'
+      + '<path class="' + (on ? 'sw' : '') + '" d="M' + (x+31.2) + ' ' + (y+11.7) + 'v-2.6" stroke="' + c + '" stroke-width="1.1" stroke-linecap="round"/>'
+      + '<text x="' + (x+46.5) + '" y="' + (y+14.8) + '" text-anchor="middle" font-size="' + fs + '"' + fit + ' font-weight="800" fill="' + (on ? '#17804a' : '#8a9893') + '">' + esc(t) + '</text></g>';
+  }
+  // 国旗（机の左。右の科目マークと対になる位置）
+  function flagItem(cc, x, y, on){
+    if(!/^[a-z]{2}$/.test(cc || '')) return '';
+    return '<image href="https://www.apu2.com/worksheets/assets/cflags/' + cc + '.svg" x="' + (x+9) + '" y="' + (y+5.5) + '" width="15" height="11.25" preserveAspectRatio="none"' + (on ? '' : ' opacity=".55"') + '/>'
+      + '<rect x="' + (x+9) + '" y="' + (y+5.5) + '" width="15" height="11.25" fill="none" stroke="#c9d3ce" stroke-width=".6"/>';
   }
 
   // 休憩中のしるし：机の上にコーヒー（湯気）と、頭の上の Zz
@@ -943,7 +949,9 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     if(st >= 4) s += '<ellipse class="glow" cx="' + (x+42) + '" cy="' + (y+36) + '" rx="44" ry="38" fill="#ffd84d"/>';
     s += '<rect class="desk" x="' + (x+4) + '" y="' + y + '" width="76" height="22" rx="4" fill="#fff" stroke="' + (p.me ? '#f6c27a' : '#d5ddd9') + '" stroke-width="1.5"/>';
     // 積まれた本（30分〜）
-    if(st >= 1){
+    var cc = flagOf(p);
+    if(cc) s += flagItem(cc, x, y, !p.brk);
+    else if(st >= 1){
       var books = st >= 3 ? 3 : 2, bc = ['#f2b84b', '#7cc4a4', '#9aa8ff'];
       for(var b = 0; b < books; b++) s += '<rect x="' + (x+7 + (b % 2)) + '" y="' + (y+16 - b*4) + '" width="16" height="4" rx="1" fill="' + bc[b] + '"/>';
     }
