@@ -180,6 +180,28 @@ class _TWBad:
 
 TW_WORDS = _TWBad()
 
+class _CNBad:
+    """English words, Taiwan words and traditional characters must not appear in the China pages"""
+    EN = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|mph)\b|[ぁ-んァ-ヶ가-힣]|"
+                    r"监理|公路局|记点|罚锾|新台币|新臺幣|机车|台湾|臺|公尺|回车|驾照|号志|停车再开|平交道|栅门|速限")
+    OK = set("著")
+
+    def __init__(self):
+        import opencc
+        self.cc = opencc.OpenCC("t2s")
+
+    def search(self, t):
+        m = self.EN.search(t)
+        if m:
+            return m
+        for ch in t:
+            if "\u3400" <= ch <= "\u9fff" and ch not in self.OK and self.cc.convert(ch) != ch:
+                return re.search(re.escape(ch), t)
+        return None
+
+
+CN_WORDS = _CNBad()
+
 TH_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
                       r"und|oder|nicht|señal|coche|rambu|jalan|biển|xe)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 
@@ -194,6 +216,16 @@ CONF = {
               "กฎหมาย อัตราโทษ และระบบตัดแต้มอาจเปลี่ยนแปลงได้ ก่อนสอบควรตรวจสอบข้อมูลล่าสุดจากกรมการขนส่งทางบก"),
         grades={"road-signs": (1, "ป้ายจราจร สัญญาณไฟ และเครื่องหมาย", "th_drv_d1"), "traffic-rules": (2, "กฎจราจร", "th_drv_d2"),
                 "safe-driving": (3, "การขับขี่อย่างปลอดภัยและผู้ขับขี่", "th_drv_d3")}),
+    "cn": dict(
+        country="cn", subject="driving-test", seed=12100000, bad=CN_WORDS, lang="zhs",
+        seo="科目一 %s：1000 题练习（附答案）",
+        code="机动车驾驶人科目一（小型汽车）：%s",
+        tail="（依据《道路交通安全法》《道路交通安全法实施条例》和 GB 5768《道路交通标志和标线》编写的科目一练习）",
+        note=("本页题目依据《道路交通安全法》《道路交通安全法实施条例》《机动车驾驶证申领和使用规定》《道路交通安全违法行为记分管理办法》"
+              "和 GB 5768《道路交通标志和标线》，由本站编写供练习使用，并不是公安机关交通管理部门的考试题库。"
+              "科目一考试共 100 题，满分 100 分，90 分及格。法规、罚款和记分规定可能修改，各地也有不同的规定，考试前请通过「交管 12123」或当地车管所确认最新的规定。"),
+        grades={"road-signs": (1, "交通标志、信号灯与标线", "cn_drv_d1"), "traffic-rules": (2, "道路通行规定", "cn_drv_d2"),
+                "safe-driving": (3, "安全驾驶与驾驶人的责任", "cn_drv_d3")}),
     "tw": dict(
         country="tw", subject="driving-test", seed=11000000, bad=TW_WORDS, lang="zh",
         seo="汽車駕照筆試 %s：1000 題練習附解答",
@@ -531,7 +563,7 @@ HEAD = {"en": ("How to think about it", "Common mistakes"), "de": ("So gehst du 
         "nl": ("Zo pak je het aan", "Veelgemaakte fouten"), "sv": ("Så tänker du", "Vanliga fel"), "nb": ("Slik tenker du", "Vanlige feil"), "da": ("Sådan tænker du", "Typiske fejl"),
         "ko": ("생각하는 방법", "자주 하는 실수"), "id": ("Cara berpikir", "Kesalahan yang sering terjadi"),
         "tr": ("Nasıl düşünürüz?", "Sık yapılan hatalar"), "vi": ("Cách làm", "Lỗi thường gặp"),
-        "zh": ("怎麼想", "常見錯誤"), "th": ("วิธีคิด", "ข้อผิดพลาดที่พบบ่อย")}
+        "zh": ("怎麼想", "常見錯誤"), "zhs": ("怎么想", "常见错误"), "th": ("วิธีคิด", "ข้อผิดพลาดที่พบบ่อย")}
 
 
 def body(cc, think, ex, mist):
@@ -565,6 +597,8 @@ def body(cc, think, ex, mist):
         from tw_common import example as ex_f
     if lang == "th":
         from th_common import example as ex_f
+    if lang == "zhs":
+        from cn_common import example as ex_f
     h = "<h2>%s</h2>" % HEAD[lang][0] + "".join("<p>%s</p>" % t for t in think)
     for q, steps, a in ex:
         h += ex_f(q, steps, a)
