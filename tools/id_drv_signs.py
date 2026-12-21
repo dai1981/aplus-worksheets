@@ -256,8 +256,8 @@ CENTRE = {
     "utuh": ("garis utuh", "S", False),
     "ganda": ("garis ganda utuh", "SS", False),
     "putus": ("garis putus-putus", "B", True),
-    "putus-utuh": ("garis ganda: garis putus-putus di sisi lajurmu dan garis utuh di sisi lain", "SB", True),
-    "utuh-putus": ("garis ganda: garis utuh di sisi lajurmu dan garis putus-putus di sisi lain", "BS", False),
+    "putus-utuh": ("garis ganda: garis putus-putus di sisi lajurmu dan garis utuh di sisi lain", "BS", True),
+    "utuh-putus": ("garis ganda: garis utuh di sisi lajurmu dan garis putus-putus di sisi lain", "SB", False),
 }
 
 

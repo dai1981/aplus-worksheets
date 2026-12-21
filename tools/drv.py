@@ -101,7 +101,21 @@ KO_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|
 ID_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
                       r"und|oder|nicht|señal|coche|kierowca|vägmärke|verkeer|polis|kenderaan|lesen|memandu|kerana)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 
+TR_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
+                      r"und|oder|nicht|señal|coche|kierowca|vägmärke|verkeer|lesen|memandu|rambu|jalan|"
+                      r"I(?:leri|ki|lk|şaret|nsan|ç|çin|zin|lgili|yi|htiyaç|ndir|stanbul|zmir)\w*)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
+
 CONF = {
+    "tr": dict(
+        country="tr", subject="ehliyet-sinavi", seed=10700000, bad=TR_WORDS, lang="tr",
+        seo="Ehliyet Sınavı Soruları – %s: 1000 Soru ve Cevap",
+        code="Ehliyet sınavı (B sınıfı sürücü adayı e-sınavı): %s",
+        tail=" (2918 sayılı Karayolları Trafik Kanunu ve Karayolları Trafik Yönetmeliği’ne göre B sınıfı ehliyet sınavı alıştırması)",
+        note=("Bu sorular 2918 sayılı Karayolları Trafik Kanunu, Karayolları Trafik Yönetmeliği ve sürücü kurslarında okutulan konulara göre bu site için hazırlanmış "
+              "alıştırma sorularıdır; MEB’in resmî sınav soruları değildir. Sürücü adayı e-sınavı 50 sorudan oluşur, süresi 45 dakikadır ve 70 puan alan başarılı sayılır. "
+              "Kurallar, cezalar ve hız sınırları değişebileceği için sınavdan önce sürücü kursundan veya resmî kaynaklardan güncel bilgileri kontrol et."),
+        grades={"trafik-isaretleri": (1, "Trafik İşaretleri", "tr_drv_d1"), "trafik-ve-cevre-bilgisi": (2, "Trafik ve Çevre Bilgisi", "tr_drv_d2"),
+                "ilk-yardim-motor-ve-trafik-adabi": (3, "İlk Yardım, Motor ve Trafik Adabı", "tr_drv_d3")}),
     "id": dict(
         country="id", subject="ujian-sim", seed=10600000, bad=ID_WORDS, lang="id",
         seo="Latihan Ujian Teori SIM A – %s: 1000 Soal dan Pembahasan",
@@ -305,7 +319,8 @@ HEAD = {"en": ("How to think about it", "Common mistakes"), "de": ("So gehst du 
         "it": ("Come si fa", "Errori frequenti"), "es": ("Cómo se hace", "Errores frecuentes"),
         "pt": ("Como pensar", "Erros comuns"), "pl": ("Jak myśleć", "Częste błędy"),
         "nl": ("Zo pak je het aan", "Veelgemaakte fouten"), "sv": ("Så tänker du", "Vanliga fel"),
-        "ko": ("생각하는 방법", "자주 하는 실수"), "id": ("Cara berpikir", "Kesalahan yang sering terjadi")}
+        "ko": ("생각하는 방법", "자주 하는 실수"), "id": ("Cara berpikir", "Kesalahan yang sering terjadi"),
+        "tr": ("Nasıl düşünürüz?", "Sık yapılan hatalar")}
 
 
 def body(cc, think, ex, mist):
@@ -331,6 +346,8 @@ def body(cc, think, ex, mist):
         from kr_common import example as ex_f
     if lang == "id":
         from id_common import example as ex_f
+    if lang == "tr":
+        from tr_common import example as ex_f
     h = "<h2>%s</h2>" % HEAD[lang][0] + "".join("<p>%s</p>" % t for t in think)
     for q, steps, a in ex:
         h += ex_f(q, steps, a)
@@ -379,6 +396,10 @@ def ptfix(t):
                                     "dias": "dia", "metros": "metro", "infrações": "infração", "copos": "copo"}[m.group(1)], t)
 
 
+def trfix(t):
+    return re.sub(r"(?<=[A-Za-zÇĞİÖŞÜçğıöşü0-9])'(?=[a-zçğıöşü])", "’", t)
+
+
 def kofix(t):
     import kr_common
     import kr_sci
@@ -424,6 +445,13 @@ def make(cc, grade, u, sets):
                 it["q"], it["e"] = fp(it["q"]), fp(it["e"])
                 it["c"] = [fp(c) if isinstance(c, str) else c for c in it["c"]]
         u = dict(u, faq=[(fp(a), fp(b)) for a, b in u["faq"]])
+    if C.get("lang") == "tr":
+        for s_ in sets:
+            for it in s_["items"]:
+                it["q"], it["e"] = trfix(it["q"]), trfix(it["e"])
+                it["c"] = [trfix(c) if isinstance(c, str) else c for c in it["c"]]
+        u = dict(u, faq=[(trfix(a), trfix(b)) for a, b in u["faq"]], body=trfix(u["body"]),
+                 std=trfix(u["std"]), meta=trfix(u["meta"]), kb=trfix(u["kb"]), ks=trfix(u["ks"]), title=trfix(u["title"]))
     if C.get("lang") == "ko":
         for s_ in sets:
             for it in s_["items"]:
@@ -481,7 +509,7 @@ def report(u, unit):
             k = re.sub(r"\d+", "#", plain(it["q"]))[:38]
             kinds[k] = kinds.get(k, 0) + 1
     tot = sum(kinds.values())
-    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these", "Lies diese", "Wie viele dieser", "Lis ces", "Combien de ces", "Leggi queste", "Quante di queste", "Lee estas", "¿Cuántas de estas", "Leia estas", "Quantas destas", "Przeczytaj te", "Lees deze", "Hoeveel van deze", "Läs påståendena", "Hur många av de här", "다음 보기 중", "아래 설명 중", "Bacalah pernyataan", "Berapa banyak pernyataan")))
+    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these", "Lies diese", "Wie viele dieser", "Lis ces", "Combien de ces", "Leggi queste", "Quante di queste", "Lee estas", "¿Cuántas de estas", "Leia estas", "Quantas destas", "Przeczytaj te", "Lees deze", "Hoeveel van deze", "Läs påståendena", "Hur många av de här", "다음 보기 중", "아래 설명 중", "Bacalah pernyataan", "Berapa banyak pernyataan", "Aşağıdaki bilgiler ", "Aşağıdaki bilgilerden kaç")))
     fx = sum(v for k, v in kinds.items() if k.startswith(("This sentence has", "Which choice correctly", "Which statement about",
                                                           "Der unterstrichene", "Welche Antwort ergänzt", "Welche Aussage über",
                                                           "La partie soulignée", "Quelle réponse complète", "Quelle affirmation sur",
@@ -490,7 +518,7 @@ def report(u, unit):
                                                           "A parte sublinhada", "Qual resposta completa", "Qual afirmação sobre",
                                                           "Podkreślona część", "Która odpowiedź poprawnie", "Które stwierdzenie o",
                                                           "Het onderstreepte", "Welk antwoord maakt", "Welke uitspraak over",
-                                                          "Den understrukna", "Vilket svar gör", "Vilket påstående om", "다음 문장", "다음 중 ", "Bagian yang bergaris", "Jawaban mana yang", "Pernyataan mana")))
+                                                          "Den understrukna", "Vilket svar gör", "Vilket påstående om", "다음 문장", "다음 중 ", "Bagian yang bergaris", "Jawaban mana yang", "Pernyataan mana", "Bu cümlenin altı", "Cümleyi doğru tamamlayan", "Aşağıdakilerden hangisi ")))
     print(u["slug"], "ok", len(kinds), "kinds; combos %d%% facts %d%%;" % (100 * combo // tot, 100 * fx // tot),
           sorted(kinds.items(), key=lambda x: -x[1])[:6])
 
