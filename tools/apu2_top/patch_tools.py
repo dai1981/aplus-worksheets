@@ -73,7 +73,7 @@ for p in sorted([os.path.join(TOP, 'index.html')] + glob.glob(os.path.join(TOP, 
     # 自習室（apu2.com/studyroom/。対応している言語のトップだけ）
     sl = {'': 'en', 'us': 'en', 'uk': 'en', 'au': 'en', 'ca': 'en', 'sg': 'en', 'ja': 'ja', 'zh': 'zh', 'tw': 'tw', 'ko': 'ko', 'vi': 'vi', 'id': 'id'}.get(d)
     sbtn = ('<a class="apf-t" href="/studyroom/?hl=%s"><span class="apf-ti" style="background:#f08c00">%s</span><span class="apf-tt"><b>%s</b><span>%s</span></span><svg class="apf-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>'
-            % ((sl,) + ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9l8-5 8 5v10"/><path d="M9 19v-5h6v5"/><path d="M2 19h20"/></svg>',) + STUDY[sl])) if sl else ''
+            % ((sl,) + ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M16.5 11a2.5 2.5 0 1 0 0-5"/><path d="M2.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><path d="M15.5 14.6c3 .2 6 1.9 6 5.4"/></svg>',) + STUDY[sl])) if sl else ''
     s = put(s, 'ap-css', '<link rel="stylesheet" href="/worksheets/assets/find.css?v=%s">' % VER, '</head>')
     s = re.sub(r'<!-- ap-find -->.*?<!-- /ap-find -->\n?', '', s, flags=re.S)
     hero = s.index('<div class="hero">'); pos = s.find('<div class="pick', hero)

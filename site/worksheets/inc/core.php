@@ -2121,12 +2121,14 @@ function site_header($crumbs) {
     $me = me_tx($ul);
     echo '<header class="ws-top"><div class="ws-top-in">';
     echo '<a class="ws-brand" href="' . h(SITE_HOME) . '">' . brand_svg() . '<span>' . h(SITE_NAME) . '</span></a>';
-    echo '<a class="ws-top-link" href="' . h(home_link()) . '">' . h(T('worksheets')) . '</a>';
+    $ic = function ($d) { return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="' . $d . '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
+    $wl = T('worksheets');
+    $ws = ($ul === 'en' || $ul === 'en-GB') ? 'Quizzes' : $wl;
+    // quizzes & worksheets: a sheet with a check; study room: people studying together; progress: a rising line
+    echo '<a class="ws-top-link ws-tb" href="' . h(home_link()) . '" title="' . h($wl) . '">' . $ic('M6 3h9l4 4v14H6zM14 3v5h5M9 14l2.2 2.2L16 11.5') . '<span class="l">' . h($wl) . '</span><span class="s">' . h($ws) . '</span></a>';
     $sr = study_room($ul);
-    echo '<a class="ws-top-sr" href="' . h($sr[0]) . '" title="' . h($sr[2]) . '" aria-label="' . h($sr[2]) . '"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">'
-       . '<path d="M4 19V9l8-5 8 5v10M9 19v-5h6v5M2 19h20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' . h($sr[1]) . '</span></a>';
-    echo '<a class="ws-top-me" href="' . h(me_url($ul)) . '" title="' . h($me['link']) . '" aria-label="' . h($me['link']) . '"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">'
-       . '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>' . h($me['link']) . '</span></a>';
+    echo '<a class="ws-top-sr ws-tb" href="' . h($sr[0]) . '" title="' . h($sr[2]) . '" aria-label="' . h($sr[2]) . '">' . $ic('M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16.5 11a2.5 2.5 0 1 0 0-5M2.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M15.5 14.6c3 .2 6 1.9 6 5.4') . '<span class="l">' . h($sr[1]) . '</span><span class="s">' . h($sr[1]) . '</span></a>';
+    echo '<a class="ws-top-me ws-tb" href="' . h(me_url($ul)) . '" title="' . h($me['link']) . '" aria-label="' . h($me['link']) . '">' . $ic('M3 20h18M4 16l5-5 4 3 7-8M15 6h5v5') . '<span class="l">' . h($me['link']) . '</span><span class="s">' . h($me['link']) . '</span></a>';
     echo "</div></header>\n";
     if ($crumbs) {
         echo '<nav class="ws-crumb" aria-label="Breadcrumb"><ol>';
@@ -2141,9 +2143,9 @@ function site_header($crumbs) {
 
 /* Online study room (apu2.com/studyroom/): [url, short label, full name] in the page language */
 function study_room($ul) {
-    $m = array('ja' => array('ja', '自習室', 'オンライン自習室'), 'zh-CN' => array('zh', '自习室', '在线自习室'), 'zh-TW' => array('tw', '自習室', '線上自習室'),
-               'ko' => array('ko', '스터디룸', '온라인 스터디룸'), 'vi' => array('vi', 'Phòng tự học', 'Phòng tự học online'), 'id' => array('id', 'Ruang belajar', 'Ruang belajar online'));
-    $r = isset($m[$ul]) ? $m[$ul] : array('en', 'Study room', 'Online study room');
+    $m = array('ja' => array('ja', 'みんなで自習', 'オンライン自習室'), 'zh-CN' => array('zh', '一起自习', '在线自习室'), 'zh-TW' => array('tw', '一起讀書', '線上自習室'),
+               'ko' => array('ko', '함께 공부', '온라인 스터디룸'), 'vi' => array('vi', 'Học cùng nhau', 'Phòng tự học online'), 'id' => array('id', 'Belajar bareng', 'Ruang belajar online'));
+    $r = isset($m[$ul]) ? $m[$ul] : array('en', 'Study together', 'Online study room');
     return array('/studyroom/?hl=' . $r[0], $r[1], $r[2]);
 }
 
