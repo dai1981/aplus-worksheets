@@ -855,7 +855,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   }
 
   // ================= 教室の絵 =================
-  var SUBJ = {'日本語':['#d6336c','日'],'英語':['#2f80ed','A'], '英検':['#1f9d55','E'], '数学':['#e5484d','tri'], '国語':['#8e5cd9','あ'],
+  var SUBJ = {'日本語':['#d6336c','日'],'英語':['#2f80ed','A'], '英検':['#1f9d55','E'], '数学':['#e5484d','÷'], '国語':['#8e5cd9','あ'],
               '理科':['#12a594','fl'], '社会':['#d9822b','gl'], 'その他':['#8a9893','pen']};
   var TODS = {};
   fillLang();
@@ -919,15 +919,15 @@ document.getElementById('ap-lang').addEventListener('change', function(){
       + '<text x="' + (x+46.5) + '" y="' + (y+14.8) + '" text-anchor="middle" font-size="' + fs + '"' + fit + ' font-weight="800" fill="' + (on ? '#17804a' : '#8a9893') + '">' + esc(t) + '</text></g>';
   }
 
-  // 休憩中のしるし（湯気の出るコーヒーカップ＋頭の上の Zz）
-  function brkMark(x, y, label, bw){
-    var bx = x + 88 - bw, s = '<g class="zz"><text x="' + (x+24) + '" y="' + (y+36) + '" font-size="9" font-weight="800" fill="#7b93c9">z</text><text x="' + (x+29) + '" y="' + (y+29) + '" font-size="12" font-weight="800" fill="#7b93c9">Z</text></g>';
-    s += '<g class="brkm"><rect x="' + bx + '" y="' + (y+25) + '" width="' + bw + '" height="21" rx="10.5" fill="#fff3dc" stroke="#e2a04a" stroke-width="1.5"/>'
-      + '<path class="steam" d="M' + (bx+8) + ' ' + (y+31) + 'q-1.4-1.8 0-3.6M' + (bx+11) + ' ' + (y+31) + 'q-1.4-1.8 0-3.6" fill="none" stroke="#c98b3a" stroke-width="1" stroke-linecap="round"/>'
-      + '<path d="M' + (bx+5.5) + ' ' + (y+32.5) + 'h8.5v4.5a3.4 3.4 0 0 1-3.4 3.4h-1.7a3.4 3.4 0 0 1-3.4-3.4z" fill="#a8672a"/>'
-      + '<path d="M' + (bx+14) + ' ' + (y+33.8) + 'a2 2 0 0 1 0 4" fill="none" stroke="#a8672a" stroke-width="1.3"/>'
-      + '<text x="' + (bx+18+(bw-20)/2) + '" y="' + (y+39.3) + '" text-anchor="middle" font-size="' + (Array.from(label).length >= 3 ? 9.5 : 10.5) + '" font-weight="800" fill="#8a5414">' + esc(label) + '</text></g>';
-    return s;
+  // 休憩中のしるし：机の上にコーヒー（湯気）と、頭の上の Zz
+  function cupItem(x, y){
+    var ix = x + 61, iy = y + 3;
+    return '<path class="steam" d="M' + (ix+4) + ' ' + (iy+5) + 'q-1.6-2 0-4M' + (ix+8) + ' ' + (iy+5) + 'q-1.6-2 0-4" fill="none" stroke="#c98b3a" stroke-width="1.2" stroke-linecap="round"/>'
+      + '<path d="M' + (ix+1) + ' ' + (iy+7) + 'h11v5.5a4 4 0 0 1-4 4h-3a4 4 0 0 1-4-4z" fill="#a8672a"/>'
+      + '<path d="M' + (ix+12) + ' ' + (iy+8.5) + 'a2.6 2.6 0 0 1 0 5.2" fill="none" stroke="#a8672a" stroke-width="1.5"/>';
+  }
+  function zzMark(x, y){
+    return '<g class="zz"><text x="' + (x+23) + '" y="' + (y+36) + '" font-size="9" font-weight="800" fill="#7b93c9">z</text><text x="' + (x+28) + '" y="' + (y+29) + '" font-size="12" font-weight="800" fill="#7b93c9">Z</text></g>';
   }
 
   // 1人分の席
@@ -944,7 +944,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     }
     // 連続勉強時間（ストップウォッチ＋分）
     s += runChip(p, x, y);
-    s += subjItem(p.sub, x, y);
+    s += p.brk ? cupItem(x, y) : subjItem(p.sub, x, y);
     // 人
     s += '<g class="hd"><circle cx="' + (x+42) + '" cy="' + (y+40) + '" r="9" fill="' + col + '"/>';
     if(st >= 2) s += '<rect x="' + (x+32.5) + '" y="' + (y+34) + '" width="19" height="3.6" rx="1.2" fill="#e5484d"/><path d="M' + (x+51) + ' ' + (y+35) + 'l6-2.5v5z" fill="#e5484d"/>';
@@ -954,7 +954,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     s += '<text x="' + (x+8) + '" y="' + (y+58) + '" font-size="11" fill="#9aa7a2" font-weight="700">' + p.seat + '</text>';
     // 応援の数
     // 応援ボタン（ハート）：ほかの人の席は「応援」ボタン、自分の席はもらった数
-    if(!p.brk && !p.me){
+    if(!p.me){
       var cw = (p.ch > 0 || CJK()) ? 38 : 46, cx = x + 88 - cw + (cw > 38 ? 4 : 0);
       s += '<g class="cheer"><rect x="' + cx + '" y="' + (y+25) + '" width="' + cw + '" height="21" rx="10.5" fill="#ff4d7d" stroke="#fff" stroke-width="1.5"/>'
         + '<path class="hb" d="' + heartPath(cx+10, y+35.5, 6) + '" fill="#fff"/>'
@@ -966,7 +966,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     }
     // 名前
     s += '<text x="' + (x+42) + '" y="' + (y+80) + '" text-anchor="middle" font-size="15" font-weight="700" fill="' + (p.brk ? '#9aa7a2' : p.me ? '#c76f00' : '#233') + '">' + esc(cutName(p.n)) + '</text>';
-    if(p.brk) s += brkMark(x, y, T('brk_s'), CJK() ? 45 : 46);
+    if(p.brk) s += zzMark(x, y);
     s += '<rect class="hit" x="' + x + '" y="' + y + '" width="84" height="84"/>';
     s += '</g>';
     return s;
