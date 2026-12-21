@@ -53,7 +53,13 @@ IE_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite
                       r"parking lot|hood|trunk|windshield|recognize|recognized|counterclockwise|kangaroos?|kiwi|P-plates?|state highway|"
                       r"roadwork|ute|911|lorry|zip merge|police officer)\b", re.I)
 
-ZA_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite|behavior|meter|meters|kilometer|kilometers|liter|liters|"
+NG_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite|behavior|meter|meters|kilometer|kilometers|liter|liters|"
+                      r"mph|miles?|inches|license|licenses|railroad|gray|traveling|traveled|neighbor|defense|DMV|NSW|Australian?|"
+                      r"curb|curbs|tire|tires|gasoline|gas station|crosswalk|crosswalks|freeway|motorway|motorways|robot|robots|hooter|bakkie|K53|"
+                      r"parking lot|hood|trunk|windshield|recognize|recognized|counterclockwise|kangaroos?|kiwi|P-plates?|N-plates?|state highway|"
+                      r"roadwork|ute|911|999|lorry|lorries|Garda|Gardaí|rand|Code 8|Singapore|province|provinces)\b", re.I)
+
+ZA_WORDS =re.compile(r"\b(color|colors|colored|center|centered|centers|favorite|behavior|meter|meters|kilometer|kilometers|liter|liters|"
                       r"mph|miles?|inches|license|licenses|railroad|gray|traveling|traveled|neighbor|defense|DMV|NSW|Australian?|"
                       r"curb|curbs|tire|tires|gasoline|gas station|crosswalk|crosswalks|give way|giving way|motorway|motorways|hard shoulder|"
                       r"parking lot|hood|trunk|windshield|recognize|recognized|counterclockwise|kangaroos?|kiwi|P-plates?|N-plates?|L-plates?|state highway|"
@@ -387,6 +393,16 @@ CONF = {
               "(for example the graduated licence changes from 25 January 2027), so check the current Road Code before your test."),
         grades={"road-signs": (1, "Road Signs", "nz_drv_d1"), "road-rules": (2, "Road Rules", "nz_drv_d2"),
                 "safe-driving": (3, "Safe Driving", "nz_drv_d3")}),
+    "ng": dict(
+        country="ng", subject="frsc-driving-test", seed=12000000, bad=NG_WORDS,
+        seo="FRSC Driving Test Practice: %s – 1000 Questions with Answers",
+        code="FRSC driver’s licence test: %s",
+        tail=" (practice for the computer-based driving test for a Nigerian driver’s licence (Class B, private car), based on the Nigeria Highway Code and the National Road Traffic Regulations of the Federal Road Safety Corps)",
+        note=("Questions are our own, based on the Nigeria Highway Code and the National Road Traffic Regulations (FRSC); they are not the official test questions. "
+              "The computer-based test usually has 35 questions in 30 minutes, and you need about 21 correct answers to pass. Fines, fees and procedures change "
+              "from time to time and can differ between states, so check with the FRSC or your driving school before your test."),
+        grades={"road-signs": (1, "Road Signs, Signals and Markings", "ng_drv_d1"), "rules-of-the-road": (2, "Rules of the Road", "ng_drv_d2"),
+                "safe-driving": (3, "Safe Driving and the Driver", "ng_drv_d3")}),
     "za": dict(
         country="za", subject="learners-licence-test", seed=9980000, bad=ZA_WORDS,
         seo="K53 Learner’s Licence Test Practice: %s – 1000 Questions with Answers",
