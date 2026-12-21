@@ -34,6 +34,8 @@ def dot(s):
     s = cap(s.strip())
     if s[-1:] in "。？！":
         return s
+    if re.search(r"[\u0e00-\u0e7f]", s):
+        return s.rstrip(".")
     if re.search(r"[\u3400-\u9fff]", s):
         return s + "。"
     return s if s[-1:] in ".?!" else s + "."
@@ -210,6 +212,16 @@ TPL = {
                r_true="%s 正確。", r_false="%s 錯誤：%s",
                count="下列關於%s的敘述，有幾項是正確的？<ol type='A'>%s</ol>",
                c_true="%s：正確。", c_false="%s：錯誤。%s", c_end=lambda k: "所以有 %d 項正確。" % k),
+    "th": dict(cloze="คำตอบใดเติมลงในช่องว่างได้ถูกต้อง<br><i>%s</i>",
+               fix="ส่วนที่ขีดเส้นใต้ในประโยคนี้ผิด ควรแก้เป็นข้อใด<br><i>%s</i>",
+               fix_none="ไม่ต้องแก้ ประโยคนี้ถูกต้องแล้ว", fix_e="ที่ถูกต้องคือ %s",
+               true="ข้อใดเป็นข้อความที่ถูกต้องเกี่ยวกับ%s", true_e=" ข้ออื่นผิดทั้งหมด",
+               false="ข้อใดเป็นข้อความที่ผิดเกี่ยวกับ%s", false_e="ข้อความนี้ผิด ที่ถูกต้องคือ %s",
+               roman="อ่านข้อความเกี่ยวกับ%s<br>I. %s<br>II. %s<br>III. %s<br>ข้อความใดถูกต้อง",
+               roman_opts=["ไม่มีข้อใดถูก", "I เท่านั้น", "II เท่านั้น", "III เท่านั้น", "I และ II", "I และ III", "II และ III", "I, II และ III"],
+               r_true="%s ถูกต้อง", r_false="%s ผิด: %s",
+               count="ข้อความเกี่ยวกับ%sต่อไปนี้ ถูกต้องกี่ข้อ<ol type='A'>%s</ol>",
+               c_true="%s: ถูก", c_false="%s: ผิด %s", c_end=lambda k: " ดังนั้นถูกต้อง %d ข้อ" % k),
     "es": dict(cloze="¿Qué respuesta completa correctamente la frase?<br><i>%s</i>",
                fix="La parte subrayada de esta frase es incorrecta. ¿Qué debería decir?<br><i>%s</i>",
                fix_none="Nada, la frase es correcta", fix_e="Correcto: %s",

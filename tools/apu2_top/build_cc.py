@@ -99,7 +99,7 @@ C = {
 
 
 GENRES = [("school", "School subjects"), ("lang", "World languages"), ("exam", "Exam prep"), ("state", "State tests"), ("adult", "Adult and career tests")]
-ADULT = ("ged", "asvab", "comptia", "citizenship-test", "dmv", "btt", "theory-test", "g1-test", "knowledge-test", "dkt", "ll-test", "lto-exam", "road-code-test", "driver-theory-test", "learners-licence-test")
+ADULT = ("ged", "asvab", "comptia", "citizenship-test", "dmv", "btt", "kpp-theory-test", "theory-test", "g1-test", "knowledge-test", "dkt", "ll-test", "lto-exam", "road-code-test", "driver-theory-test", "learners-licence-test")
 CSS_GENRE = ("<style>.pick .pk-h{grid-column:1/-1;margin:10px 0 -2px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ffd84d}"
              ".pick .pk-h:first-child{margin-top:0}.wt-gh{margin:22px 0 10px;font-size:18px}.wt-gh:first-of-type{margin-top:6px}</style>")
 

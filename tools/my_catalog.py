@@ -59,6 +59,8 @@ def main():
                     gname(g), WORD[s], curr(s, g), ", ".join(u["short_title"] for u in us))
             c["grades"].append({"country": "my", "subject": s, "slug": g, "name": gname(g), "intro": gi, "sort": i})
     json.dump(c, open(p, "w"), ensure_ascii=False, indent=1)
+    import my_kpp_catalog
+    my_kpp_catalog.main()
 
 
 if __name__ == "__main__":

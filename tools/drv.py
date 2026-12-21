@@ -65,6 +65,13 @@ SG_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite
                       r"hood|trunk|windshield|recognize|recognized|counterclockwise|kangaroos?|kiwi|P-plates?|N-plates?|state highway|"
                       r"roadwork|ute|bakkie|robots?|Garda|Gardaí|turn signal|national speed limit)\b", re.I)
 
+MY_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite|behavior|meter|meters|kilometer|kilometers|liter|liters|"
+                      r"mph|miles?|feet|inches|license|licenses|railroad|gray|traveling|traveled|neighbor|defense|DMV|NSW|Australian?|province|"
+                      r"curb|curbs|tire|tires|gasoline|gas station|crosswalk|crosswalks|yield|yields|yielding|freeway|"
+                      r"hood|trunk|windshield|recognize|recognized|counterclockwise|kangaroos?|kiwi|P-plates?|N-plates?|state highway|"
+                      r"roadwork|ute|bakkie|robots?|Garda|Gardaí|turn signal|Singapore|ERP|EMAS|LTA|silver zones?|BTT|FTT|DIPS|995|"
+                      r"PIE|AYE|CTE|ECP|KPE|TPE|SLE|BKE|KJE|MCE|HDB|MRT|Traffic Police)\b", re.I)
+
 DE_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|true|false|only|ahead|"
                       r"Strasse\w*|Fussg\w*|grösser\w*|Grösse|ausser\w*|Massnahme\w*|draussen|schliessen)\b")
 
@@ -126,6 +133,13 @@ MX_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|
                       r"carné|aparcar|aparcamiento|aparcado|turismo|autovía|arcén|móvil|ordenador|coche|autoescuela|DGT|vosotros|conducís|"
                       r"vuestro|vuestra|permiso B)\b|€")
 
+AR_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
+                      r"und|oder|nicht|Straße|panneau|voiture|strada|"
+                      r"carné|aparcar|aparcamiento|aparcado|autovía|arcén|móvil|ordenador|coche|autoescuela|DGT|vosotros|vuestro|vuestra|"
+                      r"camellón|banqueta|acotamiento|rebasar|rebasa|rebasó|glorieta|llanta|llantas|tope|topes|claxon|tarjeta de circulación|"
+                      r"INE|NOM|tenencia|verificación vehicular|refacción|balatas|cajuela|cofre|carretera|carreteras|manejas|puedes|debes|tienes|"
+                      r"oríllate|detente|ponte|cámbiate|federal|federales|neblina|Ángeles Verdes|pirámide de movilidad|uno y uno)\b|€", re.I)
+
 VN_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
                       r"und|oder|nicht|señal|coche|kierowca|verkeer|rambu|jalan|mph)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 
@@ -151,7 +165,20 @@ class _TWBad:
 
 TW_WORDS = _TWBad()
 
+TH_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
+                      r"und|oder|nicht|señal|coche|rambu|jalan|biển|xe)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
+
 CONF = {
+    "th": dict(
+        country="th", subject="driving-test", seed=11500000, bad=TH_WORDS, lang="th",
+        seo="ข้อสอบใบขับขี่รถยนต์ %s: 1000 ข้อพร้อมเฉลย",
+        code="ข้อสอบใบขับขี่รถยนต์ (ภาคทฤษฎี): %s",
+        tail=" (แนวข้อสอบใบขับขี่รถยนต์ตามพระราชบัญญัติจราจรทางบก พ.ศ. 2522 และกฎกระทรวงที่เกี่ยวข้อง)",
+        note=("ข้อสอบในหน้านี้เป็นแบบฝึกที่เว็บไซต์นี้เขียนขึ้นเองตามพระราชบัญญัติจราจรทางบก พ.ศ. 2522 ที่แก้ไขเพิ่มเติม และกฎกระทรวงที่เกี่ยวข้อง "
+              "ไม่ใช่ข้อสอบจริงของกรมการขนส่งทางบก ข้อสอบภาคทฤษฎีจริงมี 50 ข้อ ต้องตอบถูกอย่างน้อย 45 ข้อจึงจะผ่าน "
+              "กฎหมาย อัตราโทษ และระบบตัดแต้มอาจเปลี่ยนแปลงได้ ก่อนสอบควรตรวจสอบข้อมูลล่าสุดจากกรมการขนส่งทางบก"),
+        grades={"road-signs": (1, "ป้ายจราจร สัญญาณไฟ และเครื่องหมาย", "th_drv_d1"), "traffic-rules": (2, "กฎจราจร", "th_drv_d2"),
+                "safe-driving": (3, "การขับขี่อย่างปลอดภัยและผู้ขับขี่", "th_drv_d3")}),
     "tw": dict(
         country="tw", subject="driving-test", seed=11000000, bad=TW_WORDS, lang="zh",
         seo="汽車駕照筆試 %s：1000 題練習附解答",
@@ -181,6 +208,16 @@ CONF = {
               "son preguntas de práctica escritas para este sitio, no las del examen oficial de tu estado, así que revisa el reglamento vigente donde vas a tramitar tu licencia."),
         grades={"senales-de-transito": (1, "Señales de tránsito", "mx_drv_d1"), "reglas-de-transito": (2, "Reglas de tránsito", "mx_drv_d2"),
                 "manejo-seguro": (3, "Manejo seguro y responsabilidad", "mx_drv_d3")}),
+    "ar": dict(
+        country="ar", subject="examen-de-manejo", seed=11600000, bad=AR_WORDS, lang="es",
+        seo="Examen de manejo – %s: 1000 preguntas con respuestas",
+        code="Examen teórico para la Licencia Nacional de Conducir (clase B): %s",
+        tail=" (práctica para el examen teórico de la Licencia Nacional de Conducir clase B, según la Ley Nacional de Tránsito 24.449, su reglamentación y el Sistema de Señalización Vial Uniforme)",
+        note=("Las preguntas siguen la Ley Nacional de Tránsito 24.449, su reglamentación (Decreto 779/95), la Ley 27.714 de alcohol cero y el Sistema de Señalización Vial Uniforme. "
+              "Son preguntas de práctica escritas para este sitio, no las del examen oficial: cada municipio toma su propio examen y algunas provincias tienen normas propias. "
+              "Revisá la normativa vigente en el centro emisor donde vas a tramitar tu licencia."),
+        grades={"senales-de-transito": (1, "Señales de tránsito", "ar_drv_d1"), "reglas-de-transito": (2, "Reglas de tránsito", "ar_drv_d2"),
+                "manejo-seguro": (3, "Manejo seguro y responsabilidad", "ar_drv_d3")}),
     "tr": dict(
         country="tr", subject="ehliyet-sinavi", seed=10700000, bad=TR_WORDS, lang="tr",
         seo="Ehliyet Sınavı Soruları – %s: 1000 Soru ve Cevap",
@@ -337,6 +374,15 @@ CONF = {
               "(for example the stricter demerit point thresholds from 1 January 2027), so check the latest handbook before your test."),
         grades={"road-signs": (1, "Road Signs, Signals and Markings", "sg_drv_d1"), "rules-of-the-road": (2, "Rules of the Road", "sg_drv_d2"),
                 "safe-driving": (3, "Safe Driving and Licences", "sg_drv_d3")}),
+    "my": dict(
+        country="my", subject="kpp-theory-test", seed=11700000, bad=MY_WORDS,
+        seo="KPP Theory Test Malaysia (JPJ): %s – 1000 Questions with Answers",
+        code="KPP computerised theory test (JPJ): %s",
+        tail=" (practice for the computerised theory test of the Kurikulum Pendidikan Pemandu (KPP) for a Class D car licence in Malaysia, based on the Road Transport Act 1987 and the road rules of the Road Transport Department (JPJ))",
+        note=("Questions follow the Road Transport Act 1987, the KPP driver education curriculum of the Road Transport Department (JPJ) and the road signs used in Malaysia. "
+              "They are our own practice questions, not the official test questions. Fines, KEJARA points and licence rules change from time to time, so check with your driving institute before your test."),
+        grades={"road-signs": (1, "Road Signs, Signals and Markings", "my_drv_d1"), "rules-of-the-road": (2, "Rules of the Road", "my_drv_d2"),
+                "safe-driving": (3, "Safe Driving and Licences", "my_drv_d3")}),
     "de": dict(
         country="de", subject="fuehrerschein", seed=9930000, bad=DE_WORDS, lang="de",
         seo="Führerschein-Theorie %s: 1000 Übungsfragen mit Lösungen",
@@ -438,7 +484,7 @@ HEAD = {"en": ("How to think about it", "Common mistakes"), "de": ("So gehst du 
         "nl": ("Zo pak je het aan", "Veelgemaakte fouten"), "sv": ("Så tänker du", "Vanliga fel"),
         "ko": ("생각하는 방법", "자주 하는 실수"), "id": ("Cara berpikir", "Kesalahan yang sering terjadi"),
         "tr": ("Nasıl düşünürüz?", "Sık yapılan hatalar"), "vi": ("Cách làm", "Lỗi thường gặp"),
-        "zh": ("怎麼想", "常見錯誤")}
+        "zh": ("怎麼想", "常見錯誤"), "th": ("วิธีคิด", "ข้อผิดพลาดที่พบบ่อย")}
 
 
 def body(cc, think, ex, mist):
@@ -470,6 +516,8 @@ def body(cc, think, ex, mist):
         from vn_common import example as ex_f
     if lang == "zh":
         from tw_common import example as ex_f
+    if lang == "th":
+        from th_common import example as ex_f
     h = "<h2>%s</h2>" % HEAD[lang][0] + "".join("<p>%s</p>" % t for t in think)
     for q, steps, a in ex:
         h += ex_f(q, steps, a)
@@ -631,7 +679,7 @@ def report(u, unit):
             k = re.sub(r"\d+", "#", plain(it["q"]))[:38]
             kinds[k] = kinds.get(k, 0) + 1
     tot = sum(kinds.values())
-    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these", "Lies diese", "Wie viele dieser", "Lis ces", "Combien de ces", "Leggi queste", "Quante di queste", "Lee estas", "¿Cuántas de estas", "Leia estas", "Quantas destas", "Przeczytaj te", "Lees deze", "Hoeveel van deze", "Läs påståendena", "Hur många av de här", "다음 보기 중", "아래 설명 중", "Bacalah pernyataan", "Berapa banyak pernyataan", "Aşağıdaki bilgiler ", "Aşağıdaki bilgilerden kaç", "Đọc các nhận định", "Có bao nhiêu nhận định", "閱讀下列關於", "下列關於")))
+    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these", "Lies diese", "Wie viele dieser", "Lis ces", "Combien de ces", "Leggi queste", "Quante di queste", "Lee estas", "¿Cuántas de estas", "Leia estas", "Quantas destas", "Przeczytaj te", "Lees deze", "Hoeveel van deze", "Läs påståendena", "Hur många av de här", "다음 보기 중", "아래 설명 중", "Bacalah pernyataan", "Berapa banyak pernyataan", "Aşağıdaki bilgiler ", "Aşağıdaki bilgilerden kaç", "Đọc các nhận định", "Có bao nhiêu nhận định", "閱讀下列關於", "下列關於", "อ่านข้อความเกี่ยวกับ", "ข้อความเกี่ยวกับ")))
     fx = sum(v for k, v in kinds.items() if k.startswith(("This sentence has", "Which choice correctly", "Which statement about",
                                                           "Der unterstrichene", "Welche Antwort ergänzt", "Welche Aussage über",
                                                           "La partie soulignée", "Quelle réponse complète", "Quelle affirmation sur",
@@ -640,7 +688,7 @@ def report(u, unit):
                                                           "A parte sublinhada", "Qual resposta completa", "Qual afirmação sobre",
                                                           "Podkreślona część", "Która odpowiedź poprawnie", "Które stwierdzenie o",
                                                           "Het onderstreepte", "Welk antwoord maakt", "Welke uitspraak over",
-                                                          "Den understrukna", "Vilket svar gör", "Vilket påstående om", "다음 문장", "다음 중 ", "Bagian yang bergaris", "Jawaban mana yang", "Pernyataan mana", "Bu cümlenin altı", "Cümleyi doğru tamamlayan", "Aşağıdakilerden hangisi ", "Phần gạch chân", "Đáp án nào điền", "Nhận định nào", "下面句子中", "哪一個答案最適合", "關於")))
+                                                          "Den understrukna", "Vilket svar gör", "Vilket påstående om", "다음 문장", "다음 중 ", "Bagian yang bergaris", "Jawaban mana yang", "Pernyataan mana", "Bu cümlenin altı", "Cümleyi doğru tamamlayan", "Aşağıdakilerden hangisi ", "Phần gạch chân", "Đáp án nào điền", "Nhận định nào", "下面句子中", "哪一個答案最適合", "關於", "ส่วนที่ขีดเส้นใต้", "คำตอบใดเติมลงใน", "ข้อใดเป็นข้อความที่")))
     print(u["slug"], "ok", len(kinds), "kinds; combos %d%% facts %d%%;" % (100 * combo // tot, 100 * fx // tot),
           sorted(kinds.items(), key=lambda x: -x[1])[:6])
 
