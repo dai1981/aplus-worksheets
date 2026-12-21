@@ -42,6 +42,8 @@ def main():
                 WORD[s].capitalize(), gname(g), ", ".join(u["short_title"] for u in us))
             c["grades"].append({"country": "no", "subject": s, "slug": g, "name": gname(g), "intro": gi, "sort": i})
     json.dump(c, open(p, "w"), ensure_ascii=False, indent=1)
+    import no_teoriprove_catalog
+    no_teoriprove_catalog.main()
 
 
 if __name__ == "__main__":
