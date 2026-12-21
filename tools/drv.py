@@ -563,6 +563,24 @@ CONF = {
                 "geschichte-und-verantwortung": (2, "Geschichte und Verantwortung", "de_cit_d2"),
                 "mensch-und-gesellschaft": (3, "Mensch und Gesellschaft", "de_cit_d3"),
                 "bundeslaender": (4, "Die Bundesländer", "de_cit_d4")}),
+    "de-dtz": dict(
+        country="de", subject="dtz", seed=13000000, bad=DE_CIT_WORDS, lang="de",
+        seo="DTZ üben – %s: 1000 Aufgaben mit Lösungen (Deutsch-Test für Zuwanderer)",
+        code="Deutsch-Test für Zuwanderer (DTZ, A2–B1): %s",
+        tail=" (Übung für den Deutsch-Test für Zuwanderer (DTZ), Niveau A2 bis B1, nach dem Rahmencurriculum für Integrationskurse)",
+        note=("Das sind eigene Übungsaufgaben dieser Seite im Stil des DTZ, keine echten Prüfungsaufgaben. Hören und die mündliche Prüfung kann man hier nicht üben; "
+              "die Aufgaben zu Schreiben und Sprechen trainieren passende Sätze und Redemittel. Modelltests gibt es beim Prüfungsanbieter telc und beim BAMF."),
+        grades={"lesen": (1, "Lesen", "de_dtz_d1"), "sprachbausteine-grammatik-und-wortschatz": (2, "Sprachbausteine, Grammatik und Wortschatz", "de_dtz_d2"),
+                "schreiben-und-sprechen": (3, "Schreiben und Sprechen", "de_dtz_d3")}),
+    "de-b1": dict(
+        country="de", subject="goethe-zertifikat-b1", seed=13100000, bad=DE_CIT_WORDS, lang="de",
+        seo="Goethe-Zertifikat B1 üben – %s: 1000 Aufgaben mit Lösungen",
+        code="Goethe-Zertifikat B1: %s",
+        tail=" (Übung für das Goethe-Zertifikat B1 nach dem Gemeinsamen europäischen Referenzrahmen (GER), Module Lesen, Schreiben und Sprechen mit Grammatik und Wortschatz)",
+        note=("Das sind eigene Übungsaufgaben dieser Seite im Stil des Goethe-Zertifikats B1, keine echten Prüfungsaufgaben. Hören kann man hier nicht üben; "
+              "die Aufgaben zu Schreiben und Sprechen trainieren Redemittel, Textaufbau und passende Sätze. Modellsätze gibt es auf der Seite des Goethe-Instituts."),
+        grades={"lesen": (1, "Lesen", "de_gb1_d1"), "grammatik": (2, "Grammatik", "de_gb1_d2"), "wortschatz": (3, "Wortschatz", "de_gb1_d3"),
+                "schreiben-und-sprechen": (4, "Schreiben und Sprechen", "de_gb1_d4")}),
     "de": dict(
         country="de", subject="fuehrerschein", seed=9930000, bad=DE_WORDS, lang="de",
         seo="Führerschein-Theorie %s: 1000 Übungsfragen mit Lösungen",
