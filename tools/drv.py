@@ -82,6 +82,8 @@ MY_WORDS = re.compile(r"\b(color|colors|colored|center|centered|centers|favorite
 DE_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|true|false|only|ahead|"
                       r"Strasse\w*|Fussg\w*|grösser\w*|Grösse|ausser\w*|Massnahme\w*|draussen|schliessen)\b")
 
+FR_CIV_WORDS = re.compile(r"\b(the|and|you|your|which|what|true|false|only|und|oder|nicht|vous|votre|vos)\b")
+ES_CCSE_WORDS = re.compile(r"\b(the|and|you|your|which|what|true|false|only|und|oder|nicht|celular|carro|manejar|computadora|ustedes|vosotros|vuestro|vuestra)\b")
 NL_KNM_WORDS = re.compile(r"\b(the|and|you|your|which|what|true|false|only|gsm|kasticket|Januar|Bundestag)\b")
 AT_CIT_WORDS = re.compile(r"\b(the|and|you|your|which|what|true|false|only|Januar|Strasse\w*|ausser\w*|Massnahme\w*|Bundestag\w*)\b")
 DE_CIT_WORDS = re.compile(r"\b(the|and|you|your|which|what|true|false|only|Strasse\w*|ausser\w*|Massnahme\w*|gross|grösser\w*)\b")
@@ -499,6 +501,32 @@ CONF = {
               "They are our own practice questions, not the official test questions. Fines, KEJARA points and licence rules change from time to time, so check with your driving institute before your test."),
         grades={"road-signs": (1, "Road Signs, Signals and Markings", "my_drv_d1"), "rules-of-the-road": (2, "Rules of the Road", "my_drv_d2"),
                 "safe-driving": (3, "Safe Driving and Licences", "my_drv_d3")}),
+    "fr-civ": dict(
+        country="fr", subject="examen-civique", seed=12800000, bad=FR_CIV_WORDS, lang="fr",
+        seo="Examen civique – %s : 1000 questions corrigées",
+        code="Examen civique (titre de séjour et naturalisation) : %s",
+        tail=" (entraînement à l’examen civique obligatoire depuis le 1er janvier 2026 pour la carte de séjour pluriannuelle, la carte de résident et la naturalisation : 40 questions, 32 bonnes réponses pour réussir)",
+        note=("Les questions suivent les cinq thématiques de l’examen civique : principes et valeurs de la République, système institutionnel et politique, droits et devoirs, "
+              "histoire, géographie et culture, et vivre dans la société française. Ce sont des questions d’entraînement rédigées pour ce site, pas les questions officielles. "
+              "Les règles changent parfois : consulte avant l’examen le site officiel de la formation civique du ministère de l’Intérieur."),
+        grades={"principes-et-valeurs-de-la-republique": (1, "Principes et valeurs de la République", "fr_civ_d1"),
+                "systeme-institutionnel-et-politique": (2, "Système institutionnel et politique", "fr_civ_d2"),
+                "droits-et-devoirs": (3, "Droits et devoirs", "fr_civ_d3"),
+                "histoire-geographie-et-culture": (4, "Histoire, géographie et culture", "fr_civ_d4"),
+                "vivre-dans-la-societe-francaise": (5, "Vivre dans la société française", "fr_civ_d5")}),
+    "es-ccse": dict(
+        country="es", subject="ccse", seed=12900000, bad=ES_CCSE_WORDS, lang="es",
+        seo="Prueba CCSE (nacionalidad española) – %s: 1000 preguntas con respuestas",
+        code="Prueba CCSE (Conocimientos constitucionales y socioculturales de España): %s",
+        tail=" (práctica para la prueba CCSE del Instituto Cervantes, necesaria para obtener la nacionalidad española por residencia: 25 preguntas en cinco tareas, 15 aciertos para aprobar)",
+        note=("Las preguntas siguen las cinco tareas de la prueba CCSE: gobierno, legislación y participación ciudadana; derechos y deberes fundamentales; organización territorial y geografía; "
+              "cultura e historia de España; y sociedad española. Son preguntas de práctica escritas para este sitio, no las preguntas oficiales del Instituto Cervantes, "
+              "que publica cada año un manual con las preguntas de la prueba. Algunas normas y datos cambian: consulta el manual del año antes del examen."),
+        grades={"gobierno-legislacion-y-participacion": (1, "Gobierno, legislación y participación ciudadana", "es_ccse_d1"),
+                "derechos-y-deberes": (2, "Derechos y deberes fundamentales", "es_ccse_d2"),
+                "organizacion-territorial-y-geografia": (3, "Organización territorial y geografía", "es_ccse_d3"),
+                "cultura-e-historia": (4, "Cultura e historia de España", "es_ccse_d4"),
+                "sociedad-espanola": (5, "Sociedad española", "es_ccse_d5")}),
     "nl-knm": dict(
         country="nl", subject="knm", seed=12600000, bad=NL_KNM_WORDS, lang="nl",
         seo="KNM-examen oefenen (inburgering) – %s: 1000 vragen met antwoorden",
