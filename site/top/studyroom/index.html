@@ -359,6 +359,12 @@ button,select,a{cursor:pointer;}
 .js-scr i{position:absolute;bottom:18px;font-style:normal;font-size:0.85rem;color:#6f9583;}
 .js-tools{gap:5px;}
 .js-tool{min-width:32px;height:32px;padding:0 7px;}
+.js-stay{position:fixed;inset:0;z-index:9998;background:rgba(15,42,29,.55);display:flex;align-items:center;justify-content:center;padding:20px;}
+.js-stay>div{background:#fff;border-radius:16px;padding:22px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);}
+.js-stay b{display:block;font-size:1.2rem;margin-bottom:6px;}
+.js-stay p{color:var(--mu);font-size:0.9rem;margin:0 0 16px;}
+.js-stay .js-btn{width:100%;padding:12px;font-size:1rem;cursor:pointer;}
+.js-stay .js-link{display:block;margin:12px auto 0;cursor:pointer;}
 
 body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans JP","Noto Sans KR","Noto Sans SC",sans-serif;}
 .ap-top{background:#063d28;color:#fff;}
@@ -782,8 +788,8 @@ document.getElementById('ap-lang').addEventListener('change', function(){
       .then(function(d){ cb && cb(d); })
       .catch(function(){ cb && cb({ok:false, err:'net'}); });
   }
-  function room(act){
-    api(act, null, function(d){
+  function room(act, extra){
+    api(act, extra || null, function(d){
       if(!d.ok){ $('js-msg').textContent = ERR[d.err] || ''; return; }
       // 名前が使えないときは、名前を変えてもらってから入室
       if(act === 'enter' && (d.err === 'nick_ng' || d.err === 'nick_rsv' || d.err === 'nick') && !d.mySeat){
@@ -1444,7 +1450,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     // 先生から回答が届いたら、すぐ読み込み直す
     if(d.qa !== undefined){ if(lastQaFlag >= 0 && d.qa !== lastQaFlag) loadMine(askTab); lastQaFlag = d.qa; }
     if(d.mySeat){ $('js-myseat').textContent = d.mySeat; $('js-inseat').textContent = T('inseat', {n: d.mySeat}); if(!inRoom) setIn(true); }
-    else if(inRoom) setIn(false);
+    else if(inRoom){ setIn(false); if(d.kick === 'idle'){ leftNow = true; if(stayEl){ stayEl.remove(); stayEl = null; } toast(STAY.kick); $('js-msg').textContent = STAY.kick; } }
   }
 
   // 科目ごとの時間（いまの科目には、前回の記録からの時間を足して表示）
@@ -1486,7 +1492,20 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     if(on){ tick(); tickT = setInterval(tick, 1000); startBeat(); keepScreen(true); }
     else keepScreen(false);
   }
-  function startBeat(){ clearInterval(beatT); beatT = setInterval(function(){ room('beat'); }, 20000); }
+  function startBeat(){ clearInterval(beatT); beatT = setInterval(function(){ idleCheck(); room('beat', acted ? {ok: '1'} : null); acted = false; }, 20000); }
+
+  // 画面を開いたまま席を離れていないか（90分で時間を止め、120分で退室：サーバーで判定）
+  var STAY = {ja:{q:'まだ勉強中ですか？', sub:'しばらく操作がありません。勉強を続けるなら押してください', yes:'勉強中です', no:'退室する', kick:'長い時間操作がなかったので、自動で退室しました'},en:{"q": "Still studying?", "sub": "No activity for a while. Tap to keep studying", "yes": "I'm studying", "no": "Leave", "kick": "You were inactive for a long time, so you left the room automatically"},zh:{"q": "还在学习吗？", "sub": "有一段时间没有操作了。继续学习请点击", "yes": "正在学习", "no": "退出", "kick": "长时间没有操作，已自动退出"},tw:{"q": "還在讀書嗎？", "sub": "有一段時間沒有操作了。繼續讀書請點一下", "yes": "正在讀書", "no": "離開", "kick": "長時間沒有操作，已自動離開"},ko:{"q": "아직 공부 중인가요?", "sub": "한동안 조작이 없었어요. 계속 공부하려면 눌러 주세요", "yes": "공부 중이에요", "no": "퇴실하기", "kick": "오랫동안 조작이 없어서 자동으로 퇴실했어요"},vi:{"q": "Bạn vẫn đang học chứ?", "sub": "Một lúc rồi không có thao tác. Nhấn để tiếp tục học", "yes": "Tôi đang học", "no": "Rời phòng", "kick": "Không có thao tác trong thời gian dài nên đã tự động rời phòng"},id:{"q": "Masih belajar?", "sub": "Sudah lama tidak ada aktivitas. Ketuk untuk lanjut belajar", "yes": "Saya masih belajar", "no": "Keluar", "kick": "Tidak ada aktivitas dalam waktu lama, jadi kamu keluar otomatis"}}[LANG];
+  var lastAct = Date.now(), acted = false, stayEl = null;
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function(ev){ document.addEventListener(ev, function(){ lastAct = Date.now(); acted = true; }, {passive: true, capture: true}); });
+  function idleCheck(){
+    if(!inRoom || stayEl || Date.now() - lastAct < 80 * 60000) return;
+    stayEl = document.createElement('div'); stayEl.className = 'js-stay';
+    stayEl.innerHTML = '<div><b>' + STAY.q + '</b><p>' + STAY.sub + '</p><button type="button" class="js-btn" id="js-stay-y">' + STAY.yes + '</button><button type="button" class="js-link" id="js-stay-n">' + STAY.no + '</button></div>';
+    document.body.appendChild(stayEl);
+    $('js-stay-y').onclick = function(){ stayEl.remove(); stayEl = null; lastAct = Date.now(); acted = false; room('beat', {ok: '1'}); };
+    $('js-stay-n').onclick = function(){ stayEl.remove(); stayEl = null; $('js-leave') ? $('js-leave').click() : room('leave'); };
+  }
 
   // 入室中は画面を消さない（Wake Lock。紙で勉強していても時間が止まらない）
   var wakeLock = null;
