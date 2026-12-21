@@ -279,6 +279,43 @@ details.js-qa[open] summary .js-qa-q{display:block;}
 .js-board p.fade{opacity:0;}
 @media (max-width:575px){.js-roompanel .js-stage{border-radius:0;}.js-roompanel .js-tree,.js-roompanel .js-legend{margin-left:12px;margin-right:12px;}}
 button,select,a{cursor:pointer;}
+.js-h1{flex-wrap:wrap;white-space:nowrap;}
+.js-help{white-space:nowrap;}
+.js-tools{display:inline-flex;gap:6px;align-items:center;}
+.js-tool{position:relative;display:inline-flex;align-items:center;gap:4px;height:34px;min-width:34px;padding:0 8px;border:1.5px solid #cfe3d8;background:#fff;color:var(--gd);border-radius:999px;cursor:pointer;font-size:0.82rem;}
+.js-tool:hover,.js-tool.on{background:var(--gl);border-color:var(--g);}
+.js-tool b{font-weight:800;font-variant-numeric:tabular-nums;display:none;}
+.js-tool.run{background:var(--g);border-color:var(--g);color:#fff;}
+.js-tool.run.brk{background:#e2a04a;border-color:#e2a04a;}
+.js-tool.run b{display:inline;}
+.js-eq{display:none;align-items:flex-end;gap:2px;height:12px;}
+.js-eq i{display:block;width:3px;background:currentColor;border-radius:1px;animation:jsEq .9s ease-in-out infinite alternate;}
+.js-eq i:nth-child(2){animation-delay:.3s;}.js-eq i:nth-child(3){animation-delay:.6s;}
+.js-tool.run .js-eq{display:inline-flex;}
+@keyframes jsEq{from{height:3px;}to{height:12px;}}
+.js-pop{position:relative;z-index:30;max-width:420px;margin-left:auto !important;background:#fff;border:1px solid var(--ln);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:12px 14px 14px;margin:0 0 10px;}
+.js-pop-h{display:flex;align-items:center;justify-content:space-between;}
+.js-pop-h b{display:inline-flex;align-items:center;gap:6px;color:var(--gd);font-size:1rem;}
+.js-pop-x{border:0;background:#f1f4f2;width:30px;height:30px;border-radius:50%;font-size:1.2rem;line-height:1;color:#445;cursor:pointer;}
+.js-pop-tip{margin:4px 0 10px;font-size:0.82rem;color:var(--mu);}
+.js-pre{display:flex;gap:6px;flex-wrap:wrap;}
+.js-pre button,.js-snds button{border:1.5px solid #d5ddd9;background:#fff;border-radius:999px;padding:5px 11px;font-size:0.85rem;font-weight:700;color:var(--ink);cursor:pointer;}
+.js-pre button.on,.js-snds button.on{border-color:var(--g);background:var(--gl);color:var(--gd);}
+.js-clock{text-align:center;margin:12px 0 10px;}
+.js-clock span{display:block;font-size:0.85rem;font-weight:700;color:var(--gd);}
+.js-clock b{display:block;font-size:2.6rem;font-weight:800;color:var(--g);font-variant-numeric:tabular-nums;line-height:1.15;}
+.js-clock svg{width:100%;height:8px;display:block;}
+.js-clock #js-ft-pg{fill:var(--g);}
+.js-clock.brk span,.js-clock.brk b{color:#c47f22;}
+.js-clock.brk #js-ft-pg{fill:#e2a04a;}
+.js-pop-row{display:flex;gap:8px;align-items:center;}
+.js-pop-row .js-btn{flex:1;padding:9px 12px;font-size:0.95rem;}
+.js-snds{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px;}
+.js-snds button{border-radius:12px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--gd);}
+.js-snds button span{font-size:0.72rem;color:var(--ink);line-height:1.2;}
+.js-vol{flex:1;white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:0.85rem;font-weight:700;color:var(--mu);}
+.js-vol input{flex:1;cursor:pointer;accent-color:var(--g);}
+.js-btn:disabled{opacity:.45;cursor:default;}
 
 body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans JP","Noto Sans KR","Noto Sans SC",sans-serif;}
 .ap-top{background:#063d28;color:#fff;}
@@ -1524,6 +1561,161 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   };
   setInterval(function(){ if(!inRoom && !document.hidden) room('state'); }, 15000);
   setInterval(function(){ if(!document.hidden) loadChat(); }, 8000);
+
+  // ================= 集中ツール（自分だけが使う：ポモドーロタイマーと集中できる音）
+  var FT = {ja:{timer:'集中タイマー', music:'集中できる音', tip_t:'集中と休憩をくり返すと、集中が長く続きます', tip_m:'別のタブに切り替えても流れ続けます', focus:'集中', brk:'休憩', long:'長めの休憩', start:'スタート', pause:'一時停止', resume:'再開', reset:'リセット', round:'{n}回目', stop:'止める', vol:'音量', close:'閉じる', min:'分', rain:'雨', waves:'波', fire:'たき火', brown:'ブラウンノイズ', white:'ホワイトノイズ', done_f:'休憩しよう', done_b:'さあ、集中しよう'},en:{"timer": "Focus timer", "music": "Focus sounds", "tip_t": "Work and rest in turns to stay focused longer", "tip_m": "Keeps playing when you switch tabs", "focus": "Focus", "brk": "Break", "long": "Long break", "start": "Start", "pause": "Pause", "resume": "Resume", "reset": "Reset", "round": "Round {n}", "stop": "Stop", "vol": "Volume", "close": "Close", "min": " min", "rain": "Rain", "waves": "Waves", "fire": "Campfire", "brown": "Brown noise", "white": "White noise", "done_f": "Time for a break", "done_b": "Back to focus"},zh:{"timer": "专注计时器", "music": "专注白噪音", "tip_t": "专注与休息交替，专注更持久", "tip_m": "切换标签页也会继续播放", "focus": "专注", "brk": "休息", "long": "长休息", "start": "开始", "pause": "暂停", "resume": "继续", "reset": "重置", "round": "第{n}轮", "stop": "停止", "vol": "音量", "close": "关闭", "min": "分", "rain": "雨声", "waves": "海浪", "fire": "篝火", "brown": "棕噪音", "white": "白噪音", "done_f": "休息一下吧", "done_b": "开始专注吧"},tw:{"timer": "專注計時器", "music": "專注白噪音", "tip_t": "專注與休息交替，專注更持久", "tip_m": "切換分頁也會繼續播放", "focus": "專注", "brk": "休息", "long": "長休息", "start": "開始", "pause": "暫停", "resume": "繼續", "reset": "重設", "round": "第{n}輪", "stop": "停止", "vol": "音量", "close": "關閉", "min": "分", "rain": "雨聲", "waves": "海浪", "fire": "營火", "brown": "棕噪音", "white": "白噪音", "done_f": "休息一下吧", "done_b": "開始專注吧"},ko:{"timer": "집중 타이머", "music": "집중 사운드", "tip_t": "집중과 휴식을 반복하면 집중이 오래 갑니다", "tip_m": "다른 탭으로 바꿔도 계속 재생됩니다", "focus": "집중", "brk": "휴식", "long": "긴 휴식", "start": "시작", "pause": "일시정지", "resume": "계속", "reset": "리셋", "round": "{n}회차", "stop": "정지", "vol": "음량", "close": "닫기", "min": "분", "rain": "빗소리", "waves": "파도", "fire": "모닥불", "brown": "브라운 노이즈", "white": "화이트 노이즈", "done_f": "잠깐 쉬어요", "done_b": "다시 집중해요"},vi:{"timer": "Hẹn giờ tập trung", "music": "Âm thanh tập trung", "tip_t": "Xen kẽ học và nghỉ giúp tập trung lâu hơn", "tip_m": "Vẫn phát khi bạn chuyển tab", "focus": "Tập trung", "brk": "Nghỉ", "long": "Nghỉ dài", "start": "Bắt đầu", "pause": "Tạm dừng", "resume": "Tiếp tục", "reset": "Đặt lại", "round": "Lượt {n}", "stop": "Dừng", "vol": "Âm lượng", "close": "Đóng", "min": " phút", "rain": "Mưa", "waves": "Sóng", "fire": "Lửa trại", "brown": "Tiếng ồn nâu", "white": "Tiếng ồn trắng", "done_f": "Nghỉ một chút nhé", "done_b": "Quay lại tập trung"},id:{"timer": "Timer fokus", "music": "Suara fokus", "tip_t": "Bergantian fokus dan istirahat agar fokus lebih lama", "tip_m": "Tetap berbunyi saat pindah tab", "focus": "Fokus", "brk": "Istirahat", "long": "Istirahat panjang", "start": "Mulai", "pause": "Jeda", "resume": "Lanjut", "reset": "Ulang", "round": "Ronde {n}", "stop": "Stop", "vol": "Volume", "close": "Tutup", "min": " mnt", "rain": "Hujan", "waves": "Ombak", "fire": "Api unggun", "brown": "Derau cokelat", "white": "Derau putih", "done_f": "Waktunya istirahat", "done_b": "Ayo fokus lagi"}}[LANG];
+  function ft(k, n){ return (FT[k] || k).replace('{n}', n); }
+  var IC = {
+    timer:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10M10 3h4M18.5 6.5l1.5-1.5"/></svg>',
+    music:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.6"/></svg>',
+    rain:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 14a4.5 4.5 0 1 1 1.2-8.8A5.5 5.5 0 0 1 18.5 8 3 3 0 0 1 18 14z"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/></svg>',
+    waves:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 9q2.5-3 5 0t5 0 5 0 5 0M2 14q2.5-3 5 0t5 0 5 0 5 0M2 19q2.5-3 5 0t5 0 5 0 5 0"/></svg>',
+    fire:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5.5 1 1.5 2 2 2.5 2.5C12 8 11 6 12 3z"/><path d="M4 21h16"/></svg>',
+    brown:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h2l2-5 3 10 3-7 3 5 2-3h5"/></svg>',
+    white:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h1.5l1-6 1.5 12 1.5-9 1.5 7 1.5-10 1.5 12 1.5-8 1.5 6 1.5-9 1.5 11 1-6H22"/></svg>'
+  };
+  var fx = {pop:null, t:{pre:0, mode:'f', round:1, run:false, end:0, left:0}, snd:'', vol:0.5};
+  var PRE = [[25, 5], [50, 10], [15, 3]];
+  try{ var sv = JSON.parse(localStorage.getItem('jsFocus') || '{}'); if(sv.pre >= 0 && sv.pre < PRE.length) fx.t.pre = sv.pre; if(sv.vol >= 0) fx.vol = sv.vol; }catch(e){}
+  function fsave(){ try{ localStorage.setItem('jsFocus', JSON.stringify({pre: fx.t.pre, vol: fx.vol})); }catch(e){} }
+  var actx = null;
+  function ac(){ if(!actx){ var C = window.AudioContext || window.webkitAudioContext; if(!C) return null; actx = new C(); } if(actx.state === 'suspended') actx.resume(); return actx; }
+
+  // ボタン（タイトルの右）とポップアップ
+  var bar = document.createElement('span'); bar.className = 'js-tools';
+  bar.innerHTML = '<button type="button" class="js-tool" id="js-ft-tb" aria-label="' + ft('timer') + '" title="' + ft('timer') + '">' + IC.timer + '<b id="js-ft-tl"></b></button>'
+    + '<button type="button" class="js-tool" id="js-ft-mb" aria-label="' + ft('music') + '" title="' + ft('music') + '">' + IC.music + '<i class="js-eq"><i></i><i></i><i></i></i></button>';
+  $('js-help').parentNode.appendChild(bar);
+  var pop = document.createElement('div'); pop.className = 'js-pop'; pop.id = 'js-ft-pop'; pop.hidden = true;
+  $('js-help').parentNode.parentNode.insertBefore(pop, $('js-help').parentNode.nextSibling);
+  function openPop(k){
+    if(fx.pop === k){ closePop(); return; }
+    fx.pop = k; pop.hidden = false; pop.innerHTML = k === 't' ? timerHtml() : musicHtml(); bindPop(k);
+    $('js-ft-tb').classList.toggle('on', k === 't'); $('js-ft-mb').classList.toggle('on', k === 'm');
+  }
+  function closePop(){ fx.pop = null; pop.hidden = true; $('js-ft-tb').classList.remove('on'); $('js-ft-mb').classList.remove('on'); }
+  $('js-ft-tb').addEventListener('click', function(e){ e.stopPropagation(); openPop('t'); });
+  $('js-ft-mb').addEventListener('click', function(e){ e.stopPropagation(); openPop('m'); });
+  document.addEventListener('click', function(e){ if(fx.pop && !pop.contains(e.target)) closePop(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && fx.pop) closePop(); });
+  function head(k){ return '<div class="js-pop-h"><b>' + IC[k === 't' ? 'timer' : 'music'] + ft(k === 't' ? 'timer' : 'music') + '</b><button type="button" class="js-pop-x" aria-label="' + ft('close') + '">&times;</button></div><p class="js-pop-tip">' + ft(k === 't' ? 'tip_t' : 'tip_m') + '</p>'; }
+
+  // ---- ポモドーロタイマー
+  function tLen(){ var p = PRE[fx.t.pre], lb = fx.t.mode === 'b' && fx.t.round % 4 === 0; return (fx.t.mode === 'f' ? p[0] : lb ? p[1] * 3 : p[1]) * 60000; }
+  function tLeft(){ return fx.t.run ? Math.max(0, fx.t.end - Date.now()) : (fx.t.left || tLen()); }
+  function mmss(ms){ var s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function timerHtml(){
+    var h = head('t') + '<div class="js-pre">';
+    PRE.forEach(function(p, i){ h += '<button type="button" data-p="' + i + '"' + (i === fx.t.pre ? ' class="on"' : '') + '>' + p[0] + ft('min') + ' / ' + p[1] + ft('min') + '</button>'; });
+    return h + '</div><div class="js-clock" id="js-ft-ck"><span id="js-ft-md"></span><b id="js-ft-tm"></b><svg viewBox="0 0 120 8" preserveAspectRatio="none"><rect width="120" height="8" rx="4" fill="#e6eee9"/><rect id="js-ft-pg" width="0" height="8" rx="4"/></svg></div>'
+      + '<div class="js-pop-row"><button type="button" class="js-btn" id="js-ft-go"></button><button type="button" class="js-btn out" id="js-ft-rs">' + ft('reset') + '</button></div>';
+  }
+  function tDraw(){
+    var left = tLeft(), lb = fx.t.mode === 'b' && fx.t.round % 4 === 0, br = fx.t.mode === 'b';
+    var tb = $('js-ft-tb'), tl = $('js-ft-tl');
+    tl.textContent = (fx.t.run || fx.t.left) ? mmss(left) : '';
+    tb.classList.toggle('run', !!(fx.t.run || fx.t.left)); tb.classList.toggle('brk', br);
+    if(fx.pop !== 't') return;
+    $('js-ft-md').textContent = br ? ft(lb ? 'long' : 'brk') : ft('focus') + ' · ' + ft('round', fx.t.round);
+    $('js-ft-tm').textContent = mmss(left);
+    $('js-ft-ck').className = 'js-clock' + (br ? ' brk' : '');
+    $('js-ft-pg').setAttribute('width', (120 * (1 - left / tLen())).toFixed(1));
+    $('js-ft-go').textContent = fx.t.run ? ft('pause') : fx.t.left ? ft('resume') : ft('start');
+  }
+  var chimeNodes = [];
+  function chimeAt(sec){ // 終わる時刻に鳴らす（タブを切り替えていても鳴る）
+    var c = ac(); if(!c) return; var t0 = c.currentTime + Math.max(0, sec);
+    [[880, 0], [1175, .22], [1568, .44]].forEach(function(f){
+      var o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f[0];
+      g.gain.setValueAtTime(0, t0 + f[1]); g.gain.linearRampToValueAtTime(.28, t0 + f[1] + .02); g.gain.exponentialRampToValueAtTime(.001, t0 + f[1] + 1.2);
+      o.connect(g); g.connect(c.destination); o.start(t0 + f[1]); o.stop(t0 + f[1] + 1.3); chimeNodes.push(o);
+    });
+  }
+  function chimeCancel(){ chimeNodes.forEach(function(o){ try{ o.stop(); }catch(e){} }); chimeNodes = []; }
+  function tStart(){ var l = tLeft(); fx.t.run = true; fx.t.left = 0; fx.t.end = Date.now() + l; chimeCancel(); chimeAt(l / 1000); tDraw(); }
+  function tPause(){ fx.t.left = tLeft(); fx.t.run = false; chimeCancel(); tDraw(); }
+  function tReset(){ fx.t.run = false; fx.t.left = 0; fx.t.mode = 'f'; fx.t.round = 1; chimeCancel(); tDraw(); }
+  setInterval(function(){
+    if(!fx.t.run) return;
+    if(Date.now() >= fx.t.end){
+      chimeNodes = [];
+      if(fx.t.mode === 'f'){ fx.t.mode = 'b'; toast(ft('done_f'), true); } else { fx.t.mode = 'f'; fx.t.round++; toast(ft('done_b'), true); }
+      if(navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      fx.t.end = Date.now() + tLen(); chimeAt(tLen() / 1000);
+    }
+    tDraw();
+  }, 500);
+
+  // ---- 集中できる音（ブラウザの中で作る。ファイルは読み込まない）
+  var SNDS = ['rain', 'waves', 'fire', 'brown', 'white'], bufs = {}, src = null, gain = null;
+  function makeBuf(k){
+    var c = ac(), sr = c.sampleRate, N = sr * 16, F = sr, ch = [], b = c.createBuffer(2, N, sr);
+    for(var j = 0; j < 2; j++){
+      var a = new Float32Array(N + F), br = 0, p0 = 0, p1 = 0, p2 = 0, lp = 0, hp = 0, drop = 0, dv = 0, cr = 0, cv = 0;
+      for(var i = 0; i < N + F; i++){
+        var w = Math.random() * 2 - 1; br = (br + .02 * w) / 1.02;
+        p0 = .99765 * p0 + w * .099; p1 = .963 * p1 + w * .2965; p2 = .57 * p2 + w * 1.0527; var pk = (p0 + p1 + p2 + w * .1848) * .11;
+        var v;
+        if(k === 'white') v = w * .28;
+        else if(k === 'brown') v = br * 3.2;
+        else if(k === 'rain'){
+          hp = pk - lp; lp += (pk - lp) * .06;
+          if(Math.random() < 0.0016){ drop = 1; dv = .25 + Math.random() * .5; }
+          drop *= .9965; v = hp * 1.1 + pk * .25 + (Math.random() * 2 - 1) * drop * dv * .35;
+        } else if(k === 'waves'){
+          var ph = (i % N) / N * Math.PI * 2 * 2 + j * .6, env = .18 + .82 * Math.pow(.5 - .5 * Math.cos(ph), 1.6);
+          lp += (pk - lp) * (.03 + .08 * env); v = (lp * 2.6 + br * .9) * env * .55;
+        } else {
+          lp += (br - lp) * .2; if(Math.random() < 0.0009){ cr = 1; cv = .3 + Math.random() * .7; }
+          cr *= .985; v = lp * 2.4 + (Math.random() * 2 - 1) * cr * cv * .5 + pk * .05;
+        }
+        a[i] = v;
+      }
+      var o = b.getChannelData(j);
+      for(var i2 = 0; i2 < N; i2++) o[i2] = i2 < F ? a[i2] * (i2 / F) + a[N + i2] * (1 - i2 / F) : a[i2];
+    }
+    return b;
+  }
+  function play(k){
+    var c = ac(); if(!c) return;
+    stopSnd(true);
+    if(!bufs[k]) bufs[k] = makeBuf(k);
+    src = c.createBufferSource(); src.buffer = bufs[k]; src.loop = true;
+    gain = c.createGain(); gain.gain.setValueAtTime(0, c.currentTime); gain.gain.linearRampToValueAtTime(fx.vol, c.currentTime + 1.2);
+    src.connect(gain); gain.connect(c.destination); src.start(); fx.snd = k;
+    if('mediaSession' in navigator){ try{ navigator.mediaSession.metadata = new MediaMetadata({title: ft(k), artist: ft('music')}); }catch(e){} }
+    mDraw();
+  }
+  function stopSnd(quick){
+    if(src){ var s0 = src, g0 = gain, c = actx; try{ g0.gain.cancelScheduledValues(c.currentTime); g0.gain.setValueAtTime(g0.gain.value, c.currentTime); g0.gain.linearRampToValueAtTime(0, c.currentTime + (quick ? .15 : .6)); s0.stop(c.currentTime + (quick ? .2 : .7)); }catch(e){} }
+    src = null; gain = null; fx.snd = ''; mDraw();
+  }
+  function musicHtml(){
+    var h = head('m') + '<div class="js-snds">';
+    SNDS.forEach(function(k){ h += '<button type="button" data-k="' + k + '">' + IC[k] + '<span>' + ft(k) + '</span></button>'; });
+    return h + '</div><div class="js-pop-row"><label class="js-vol">' + ft('vol') + '<input type="range" id="js-ft-vol" min="0" max="1" step="0.05" value="' + fx.vol + '"></label><button type="button" class="js-btn out" id="js-ft-st">' + ft('stop') + '</button></div>';
+  }
+  function mDraw(){
+    $('js-ft-mb').classList.toggle('run', !!fx.snd);
+    if(fx.pop !== 'm') return;
+    [].forEach.call(pop.querySelectorAll('.js-snds button'), function(b){ b.classList.toggle('on', b.getAttribute('data-k') === fx.snd); });
+    $('js-ft-st').disabled = !fx.snd;
+  }
+  function bindPop(k){
+    pop.querySelector('.js-pop-x').onclick = closePop;
+    if(k === 't'){
+      [].forEach.call(pop.querySelectorAll('.js-pre button'), function(b){ b.onclick = function(){ fx.t.pre = +b.getAttribute('data-p'); fsave(); tReset(); [].forEach.call(pop.querySelectorAll('.js-pre button'), function(x){ x.classList.toggle('on', x === b); }); }; });
+      $('js-ft-go').onclick = function(){ fx.t.run ? tPause() : tStart(); };
+      $('js-ft-rs').onclick = tReset;
+      tDraw();
+    } else {
+      [].forEach.call(pop.querySelectorAll('.js-snds button'), function(b){ b.onclick = function(){ var s = b.getAttribute('data-k'); s === fx.snd ? stopSnd() : play(s); }; });
+      $('js-ft-vol').oninput = function(){ fx.vol = +this.value; fsave(); if(gain && actx){ gain.gain.cancelScheduledValues(actx.currentTime); gain.gain.setValueAtTime(fx.vol, actx.currentTime); } };
+      $('js-ft-st').onclick = function(){ stopSnd(); };
+      mDraw();
+    }
+  }
+  tDraw();
 })();
 </script>
 </body>
