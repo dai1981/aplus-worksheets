@@ -2112,6 +2112,9 @@ function site_header($crumbs) {
     echo '<header class="ws-top"><div class="ws-top-in">';
     echo '<a class="ws-brand" href="' . h(SITE_HOME) . '">' . brand_svg() . '<span>' . h(SITE_NAME) . '</span></a>';
     echo '<a class="ws-top-link" href="' . h(home_link()) . '">' . h(T('worksheets')) . '</a>';
+    $sr = study_room($ul);
+    echo '<a class="ws-top-sr" href="' . h($sr[0]) . '" title="' . h($sr[2]) . '" aria-label="' . h($sr[2]) . '"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">'
+       . '<path d="M4 19V9l8-5 8 5v10M9 19v-5h6v5M2 19h20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' . h($sr[1]) . '</span></a>';
     echo '<a class="ws-top-me" href="' . h(me_url($ul)) . '" title="' . h($me['link']) . '" aria-label="' . h($me['link']) . '"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">'
        . '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>' . h($me['link']) . '</span></a>';
     echo "</div></header>\n";
@@ -2124,6 +2127,14 @@ function site_header($crumbs) {
         }
         echo "</ol></nav>\n";
     }
+}
+
+/* Online study room (apu2.com/studyroom/): [url, short label, full name] in the page language */
+function study_room($ul) {
+    $m = array('ja' => array('ja', '自習室', 'オンライン自習室'), 'zh-CN' => array('zh', '自习室', '在线自习室'), 'zh-TW' => array('tw', '自習室', '線上自習室'),
+               'ko' => array('ko', '스터디룸', '온라인 스터디룸'), 'vi' => array('vi', 'Phòng tự học', 'Phòng tự học online'), 'id' => array('id', 'Ruang belajar', 'Ruang belajar online'));
+    $r = isset($m[$ul]) ? $m[$ul] : array('en', 'Study room', 'Online study room');
+    return array('/studyroom/?hl=' . $r[0], $r[1], $r[2]);
 }
 
 function breadcrumb_ld($crumbs) {
