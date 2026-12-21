@@ -113,7 +113,38 @@ MX_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|
 VN_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
                       r"und|oder|nicht|señal|coche|kierowca|verkeer|rambu|jalan|mph)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 
+class _TWBad:
+    """English words, mainland words and simplified characters must not appear in the Taiwan pages"""
+    EN = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|km/h|mph)\b|[ぁ-んァ-ヶ가-힣]|"
+                    r"司機|視頻|信息|質量|軟件|出租車|摩托車|高速路|斑馬線|紅綠燈|(?<!學習)駕駛證|交警|公里/小時")
+    OK = set("台干里占布只才祕著於後裡准")
+
+    def __init__(self):
+        import opencc
+        self.cc = opencc.OpenCC("s2tw")
+
+    def search(self, t):
+        m = self.EN.search(t)
+        if m:
+            return m
+        for ch in t:
+            if "\u3400" <= ch <= "\u9fff" and ch not in self.OK and self.cc.convert(ch) != ch:
+                return re.search(re.escape(ch), t)
+        return None
+
+
+TW_WORDS = _TWBad()
+
 CONF = {
+    "tw": dict(
+        country="tw", subject="driving-test", seed=11000000, bad=TW_WORDS, lang="zh",
+        seo="汽車駕照筆試 %s：1000 題練習附解答",
+        code="汽車駕照筆試（普通小型車）：%s",
+        tail="（依《道路交通管理處罰條例》《道路交通安全規則》與《道路交通標誌標線號誌設置規則》編寫的汽車駕照筆試練習）",
+        note=("本頁題目依《道路交通管理處罰條例》《道路交通安全規則》《道路交通標誌標線號誌設置規則》等規定，由本站編寫供練習使用，並不是公路局的筆試題庫。"
+              "自 2026 年 6 月 30 日起，汽車筆試取消是非題，改為 50 題選擇題，並加入危險感知影片題。法規、罰鍰與記點規定可能修正，考試前請到公路局監理服務網確認最新題庫與規定。"),
+        grades={"road-signs": (1, "標誌、標線與號誌", "tw_drv_d1"), "traffic-rules": (2, "行車規則", "tw_drv_d2"),
+                "safe-driving": (3, "安全駕駛與駕駛人責任", "tw_drv_d3")}),
     "vn": dict(
         country="vn", subject="thi-lai-xe", seed=10900000, bad=VN_WORDS, lang="vi",
         seo="Thi lý thuyết lái xe hạng B – %s: 1000 câu hỏi có đáp án",
@@ -348,7 +379,8 @@ HEAD = {"en": ("How to think about it", "Common mistakes"), "de": ("So gehst du 
         "pt": ("Como pensar", "Erros comuns"), "pl": ("Jak myśleć", "Częste błędy"),
         "nl": ("Zo pak je het aan", "Veelgemaakte fouten"), "sv": ("Så tänker du", "Vanliga fel"),
         "ko": ("생각하는 방법", "자주 하는 실수"), "id": ("Cara berpikir", "Kesalahan yang sering terjadi"),
-        "tr": ("Nasıl düşünürüz?", "Sık yapılan hatalar"), "vi": ("Cách làm", "Lỗi thường gặp")}
+        "tr": ("Nasıl düşünürüz?", "Sık yapılan hatalar"), "vi": ("Cách làm", "Lỗi thường gặp"),
+        "zh": ("怎麼想", "常見錯誤")}
 
 
 def body(cc, think, ex, mist):
@@ -378,6 +410,8 @@ def body(cc, think, ex, mist):
         from tr_common import example as ex_f
     if lang == "vi":
         from vn_common import example as ex_f
+    if lang == "zh":
+        from tw_common import example as ex_f
     h = "<h2>%s</h2>" % HEAD[lang][0] + "".join("<p>%s</p>" % t for t in think)
     for q, steps, a in ex:
         h += ex_f(q, steps, a)
@@ -539,7 +573,7 @@ def report(u, unit):
             k = re.sub(r"\d+", "#", plain(it["q"]))[:38]
             kinds[k] = kinds.get(k, 0) + 1
     tot = sum(kinds.values())
-    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these", "Lies diese", "Wie viele dieser", "Lis ces", "Combien de ces", "Leggi queste", "Quante di queste", "Lee estas", "¿Cuántas de estas", "Leia estas", "Quantas destas", "Przeczytaj te", "Lees deze", "Hoeveel van deze", "Läs påståendena", "Hur många av de här", "다음 보기 중", "아래 설명 중", "Bacalah pernyataan", "Berapa banyak pernyataan", "Aşağıdaki bilgiler ", "Aşağıdaki bilgilerden kaç", "Đọc các nhận định", "Có bao nhiêu nhận định")))
+    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these", "Lies diese", "Wie viele dieser", "Lis ces", "Combien de ces", "Leggi queste", "Quante di queste", "Lee estas", "¿Cuántas de estas", "Leia estas", "Quantas destas", "Przeczytaj te", "Lees deze", "Hoeveel van deze", "Läs påståendena", "Hur många av de här", "다음 보기 중", "아래 설명 중", "Bacalah pernyataan", "Berapa banyak pernyataan", "Aşağıdaki bilgiler ", "Aşağıdaki bilgilerden kaç", "Đọc các nhận định", "Có bao nhiêu nhận định", "閱讀下列關於", "下列關於")))
     fx = sum(v for k, v in kinds.items() if k.startswith(("This sentence has", "Which choice correctly", "Which statement about",
                                                           "Der unterstrichene", "Welche Antwort ergänzt", "Welche Aussage über",
                                                           "La partie soulignée", "Quelle réponse complète", "Quelle affirmation sur",
@@ -548,7 +582,7 @@ def report(u, unit):
                                                           "A parte sublinhada", "Qual resposta completa", "Qual afirmação sobre",
                                                           "Podkreślona część", "Która odpowiedź poprawnie", "Które stwierdzenie o",
                                                           "Het onderstreepte", "Welk antwoord maakt", "Welke uitspraak over",
-                                                          "Den understrukna", "Vilket svar gör", "Vilket påstående om", "다음 문장", "다음 중 ", "Bagian yang bergaris", "Jawaban mana yang", "Pernyataan mana", "Bu cümlenin altı", "Cümleyi doğru tamamlayan", "Aşağıdakilerden hangisi ", "Phần gạch chân", "Đáp án nào điền", "Nhận định nào")))
+                                                          "Den understrukna", "Vilket svar gör", "Vilket påstående om", "다음 문장", "다음 중 ", "Bagian yang bergaris", "Jawaban mana yang", "Pernyataan mana", "Bu cümlenin altı", "Cümleyi doğru tamamlayan", "Aşağıdakilerden hangisi ", "Phần gạch chân", "Đáp án nào điền", "Nhận định nào", "下面句子中", "哪一個答案最適合", "關於")))
     print(u["slug"], "ok", len(kinds), "kinds; combos %d%% facts %d%%;" % (100 * combo // tot, 100 * fx // tot),
           sorted(kinds.items(), key=lambda x: -x[1])[:6])
 

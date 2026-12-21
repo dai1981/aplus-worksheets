@@ -32,6 +32,10 @@ def cap(s):
 
 def dot(s):
     s = cap(s.strip())
+    if s[-1:] in "。？！":
+        return s
+    if re.search(r"[\u3400-\u9fff]", s):
+        return s + "。"
     return s if s[-1:] in ".?!" else s + "."
 
 
@@ -196,6 +200,16 @@ TPL = {
                r_true="%s đúng.", r_false="%s sai: %s",
                count="Có bao nhiêu nhận định về %s dưới đây là đúng?<ol type='A'>%s</ol>",
                c_true="%s: đúng.", c_false="%s: sai. %s", c_end=lambda k: " Vậy có %d nhận định đúng." % k),
+    "zh": dict(cloze="哪一個答案最適合填入空格？<br><i>%s</i>",
+               fix="下面句子中畫底線的部分是錯的，應該改成什麼？<br><i>%s</i>",
+               fix_none="不用改，這句話是正確的", fix_e="正確的是：%s",
+               true="關於%s，下列敘述何者正確？", true_e="其他敘述都是錯的。",
+               false="關於%s，下列敘述何者錯誤？", false_e="這個敘述是錯的。正確的是：%s",
+               roman="閱讀下列關於%s的敘述。<br>I. %s<br>II. %s<br>III. %s<br>哪些是正確的？",
+               roman_opts=["都不正確", "只有 I", "只有 II", "只有 III", "只有 I 和 II", "只有 I 和 III", "只有 II 和 III", "I、II、III 都正確"],
+               r_true="%s 正確。", r_false="%s 錯誤：%s",
+               count="下列關於%s的敘述，有幾項是正確的？<ol type='A'>%s</ol>",
+               c_true="%s：正確。", c_false="%s：錯誤。%s", c_end=lambda k: "所以有 %d 項正確。" % k),
     "es": dict(cloze="¿Qué respuesta completa correctamente la frase?<br><i>%s</i>",
                fix="La parte subrayada de esta frase es incorrecta. ¿Qué debería decir?<br><i>%s</i>",
                fix_none="Nada, la frase es correcta", fix_e="Correcto: %s",
