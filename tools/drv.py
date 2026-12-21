@@ -100,6 +100,13 @@ NL_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|
                       r"und|oder|nicht|Straße|panneau|voiture|strada|señal|coche|conductor|kierowca|"
                       r"Führerschein|Fahrer|gsm|kasticket|stilstaan verboden 1 minuut)\b")
 
+BEVL_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
+                        r"und|oder|nicht|Straße|panneau|voiture|strada|señal|coche|conductor|kierowca|"
+                        r"Führerschein|Fahrer|CBR|APK|Nederland\w*|RVV|BABW|vluchtstrook|gelijkwaardig\w*|erf|km/h|stilstaan verboden 1 minuut)\b")
+
+BEFR_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|true|false|only|ahead|"
+                        r"und|oder|nicht|Straße|Fahrer|Zeichen|Autobahn|Führerschein|France|probatoire|retrait de points|km/u)\b")
+
 SE_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
                       r"und|oder|nicht|Straße|panneau|voiture|strada|señal|coche|conductor|kierowca|verkeer|rijbewijs|"
                       r"Führerschein|Fahrer|kørekort|bilist|førerkort|vegen|kjøre|ikkje)\b")
@@ -340,6 +347,28 @@ CONF = {
               "prüfe vor der Prüfung den aktuellen Stand, zum Beispiel bei deiner Fahrschule."),
         grades={"verkehrszeichen": (1, "Verkehrszeichen", "de_drv_d1"), "verkehrsregeln": (2, "Verkehrsregeln", "de_drv_d2"),
                 "sicheres-fahren": (3, "Sicheres Fahren", "de_drv_d3")}),
+    "be-vl": dict(
+        country="be-vl", subject="rijbewijs", seed=11300000, bad=BEVL_WORDS, lang="nl",
+        seo="Theorie-examen rijbewijs B oefenen – %s: 1000 vragen met antwoorden",
+        code="Theorie-examen rijbewijs B (België): %s",
+        tail=" (oefenvragen voor het theorie-examen rijbewijs B in België, volgens de wegcode (KB 1 december 1975) en de regels voor het rijbewijs)",
+        note=("De vragen volgen de wegcode (koninklijk besluit van 1 december 1975) en de regels voor het rijbewijs B in België. "
+              "Het zijn oefenvragen die voor deze site zijn geschreven, geen officiële examenvragen. Het echte theorie-examen heeft 50 vragen; "
+              "je slaagt met minstens 41 op 50. Een gewone fout kost 1 punt, een zware fout 5 punten. "
+              "Regels, boetes en snelheden veranderen soms en verschillen soms per gewest. Controleer daarom voor je examen de actuele regels, bijvoorbeeld bij je rijschool."),
+        grades={"verkeersborden": (1, "Verkeersborden en verkeerstekens", "be_drv_d1"), "verkeersregels": (2, "Verkeersregels", "be_drv_d2"),
+                "bestuurder-en-veiligheid": (3, "Bestuurder en veiligheid", "be_drv_d3")}),
+    "be-fr": dict(
+        country="be-fr", subject="permis-de-conduire", seed=11400000, bad=BEFR_WORDS, lang="fr",
+        seo="Examen théorique permis B (Belgique) – %s : 1000 questions corrigées",
+        code="Examen théorique du permis B (Belgique) : %s",
+        tail=" (entraînement à l’examen théorique du permis B en Belgique, d’après le Code de la route (arrêté royal du 1er décembre 1975) et les règles du permis de conduire)",
+        note=("Les questions suivent le Code de la route (arrêté royal du 1er décembre 1975) et les règles du permis B en Belgique. "
+              "Ce sont des questions d’entraînement rédigées pour ce site, pas les questions officielles de l’examen. L’examen théorique compte 50 questions ; "
+              "il faut au moins 41 sur 50. Une faute ordinaire coûte 1 point, une faute grave 5 points. "
+              "Les règles, les amendes et les vitesses changent de temps en temps et diffèrent parfois selon la Région : vérifie les règles en vigueur avant l’examen, par exemple auprès de ton auto-école."),
+        grades={"signalisation": (1, "Signalisation", "be_drv_d1"), "regles-de-circulation": (2, "Règles de circulation", "be_drv_d2"),
+                "conducteur-et-securite": (3, "Conducteur et sécurité", "be_drv_d3")}),
     "at": dict(
         country="at", subject="fuehrerscheintest", seed=11200000, bad=AT_WORDS, lang="de",
         seo="Führerschein-Theorie Klasse B (Österreich) – %s: 1000 Übungsfragen mit Lösungen",
