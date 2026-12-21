@@ -105,7 +105,35 @@ TR_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|
                       r"und|oder|nicht|señal|coche|kierowca|vägmärke|verkeer|lesen|memandu|rambu|jalan|"
                       r"I(?:leri|ki|lk|şaret|nsan|ç|çin|zin|lgili|yi|htiyaç|ndir|stanbul|zmir)\w*)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 
+MX_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
+                      r"und|oder|nicht|Straße|panneau|voiture|patente|strada|"
+                      r"carné|aparcar|aparcamiento|aparcado|turismo|autovía|arcén|móvil|ordenador|coche|autoescuela|DGT|vosotros|conducís|"
+                      r"vuestro|vuestra|permiso B)\b|€")
+
+VN_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
+                      r"und|oder|nicht|señal|coche|kierowca|verkeer|rambu|jalan|mph)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
+
 CONF = {
+    "vn": dict(
+        country="vn", subject="thi-lai-xe", seed=10900000, bad=VN_WORDS, lang="vi",
+        seo="Thi lý thuyết lái xe hạng B – %s: 1000 câu hỏi có đáp án",
+        code="Thi lý thuyết sát hạch giấy phép lái xe hạng B: %s",
+        tail=" (luyện thi lý thuyết lái xe hạng B theo Luật Trật tự, an toàn giao thông đường bộ năm 2024 và Quy chuẩn kỹ thuật quốc gia về báo hiệu đường bộ)",
+        note=("Câu hỏi do trang web này biên soạn để luyện tập, dựa trên Luật Trật tự, an toàn giao thông đường bộ năm 2024, các văn bản hướng dẫn "
+              "và Quy chuẩn kỹ thuật quốc gia về báo hiệu đường bộ; đây không phải bộ câu hỏi sát hạch chính thức. Đề thi lý thuyết thật có câu hỏi điểm liệt: "
+              "trả lời sai câu điểm liệt là không đạt. Quy định, mức phạt và tốc độ có thể thay đổi, vì vậy hãy kiểm tra văn bản mới nhất trước khi thi."),
+        grades={"bien-bao-hieu": (1, "Biển báo hiệu và tín hiệu", "vn_drv_d1"), "quy-tac-giao-thong": (2, "Quy tắc giao thông", "vn_drv_d2"),
+                "lai-xe-an-toan": (3, "Lái xe an toàn và người lái xe", "vn_drv_d3")}),
+    "mx": dict(
+        country="mx", subject="examen-de-manejo", seed=10800000, bad=MX_WORDS, lang="es",
+        seo="Examen de manejo – %s: 1000 preguntas con respuestas",
+        code="Examen teórico para la licencia de manejo (automovilista): %s",
+        tail=" (práctica para el examen teórico de la licencia de manejo de automovilista en México, según la Ley General de Movilidad y Seguridad Vial y la NOM-034-SCT2-2011 de señalamiento vial)",
+        note=("Las preguntas siguen la Ley General de Movilidad y Seguridad Vial (2022) y la NOM-034-SCT2-2011 de señalamiento vial. "
+              "Cada estado y cada municipio tiene su propio reglamento de tránsito, con multas, trámites y algunos límites distintos: "
+              "son preguntas de práctica escritas para este sitio, no las del examen oficial de tu estado, así que revisa el reglamento vigente donde vas a tramitar tu licencia."),
+        grades={"senales-de-transito": (1, "Señales de tránsito", "mx_drv_d1"), "reglas-de-transito": (2, "Reglas de tránsito", "mx_drv_d2"),
+                "manejo-seguro": (3, "Manejo seguro y responsabilidad", "mx_drv_d3")}),
     "tr": dict(
         country="tr", subject="ehliyet-sinavi", seed=10700000, bad=TR_WORDS, lang="tr",
         seo="Ehliyet Sınavı Soruları – %s: 1000 Soru ve Cevap",
@@ -320,7 +348,7 @@ HEAD = {"en": ("How to think about it", "Common mistakes"), "de": ("So gehst du 
         "pt": ("Como pensar", "Erros comuns"), "pl": ("Jak myśleć", "Częste błędy"),
         "nl": ("Zo pak je het aan", "Veelgemaakte fouten"), "sv": ("Så tänker du", "Vanliga fel"),
         "ko": ("생각하는 방법", "자주 하는 실수"), "id": ("Cara berpikir", "Kesalahan yang sering terjadi"),
-        "tr": ("Nasıl düşünürüz?", "Sık yapılan hatalar")}
+        "tr": ("Nasıl düşünürüz?", "Sık yapılan hatalar"), "vi": ("Cách làm", "Lỗi thường gặp")}
 
 
 def body(cc, think, ex, mist):
@@ -348,6 +376,8 @@ def body(cc, think, ex, mist):
         from id_common import example as ex_f
     if lang == "tr":
         from tr_common import example as ex_f
+    if lang == "vi":
+        from vn_common import example as ex_f
     h = "<h2>%s</h2>" % HEAD[lang][0] + "".join("<p>%s</p>" % t for t in think)
     for q, steps, a in ex:
         h += ex_f(q, steps, a)
@@ -509,7 +539,7 @@ def report(u, unit):
             k = re.sub(r"\d+", "#", plain(it["q"]))[:38]
             kinds[k] = kinds.get(k, 0) + 1
     tot = sum(kinds.values())
-    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these", "Lies diese", "Wie viele dieser", "Lis ces", "Combien de ces", "Leggi queste", "Quante di queste", "Lee estas", "¿Cuántas de estas", "Leia estas", "Quantas destas", "Przeczytaj te", "Lees deze", "Hoeveel van deze", "Läs påståendena", "Hur många av de här", "다음 보기 중", "아래 설명 중", "Bacalah pernyataan", "Berapa banyak pernyataan", "Aşağıdaki bilgiler ", "Aşağıdaki bilgilerden kaç")))
+    combo = sum(v for k, v in kinds.items() if k.startswith(("Read these", "How many of these", "Lies diese", "Wie viele dieser", "Lis ces", "Combien de ces", "Leggi queste", "Quante di queste", "Lee estas", "¿Cuántas de estas", "Leia estas", "Quantas destas", "Przeczytaj te", "Lees deze", "Hoeveel van deze", "Läs påståendena", "Hur många av de här", "다음 보기 중", "아래 설명 중", "Bacalah pernyataan", "Berapa banyak pernyataan", "Aşağıdaki bilgiler ", "Aşağıdaki bilgilerden kaç", "Đọc các nhận định", "Có bao nhiêu nhận định")))
     fx = sum(v for k, v in kinds.items() if k.startswith(("This sentence has", "Which choice correctly", "Which statement about",
                                                           "Der unterstrichene", "Welche Antwort ergänzt", "Welche Aussage über",
                                                           "La partie soulignée", "Quelle réponse complète", "Quelle affirmation sur",
@@ -518,7 +548,7 @@ def report(u, unit):
                                                           "A parte sublinhada", "Qual resposta completa", "Qual afirmação sobre",
                                                           "Podkreślona część", "Która odpowiedź poprawnie", "Które stwierdzenie o",
                                                           "Het onderstreepte", "Welk antwoord maakt", "Welke uitspraak over",
-                                                          "Den understrukna", "Vilket svar gör", "Vilket påstående om", "다음 문장", "다음 중 ", "Bagian yang bergaris", "Jawaban mana yang", "Pernyataan mana", "Bu cümlenin altı", "Cümleyi doğru tamamlayan", "Aşağıdakilerden hangisi ")))
+                                                          "Den understrukna", "Vilket svar gör", "Vilket påstående om", "다음 문장", "다음 중 ", "Bagian yang bergaris", "Jawaban mana yang", "Pernyataan mana", "Bu cümlenin altı", "Cümleyi doğru tamamlayan", "Aşağıdakilerden hangisi ", "Phần gạch chân", "Đáp án nào điền", "Nhận định nào")))
     print(u["slug"], "ok", len(kinds), "kinds; combos %d%% facts %d%%;" % (100 * combo // tot, 100 * fx // tot),
           sorted(kinds.items(), key=lambda x: -x[1])[:6])
 
