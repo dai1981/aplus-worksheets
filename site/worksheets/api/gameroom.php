@@ -213,7 +213,7 @@ function room_view(&$d, $id, $r) {
         'rk' => $rk ? array('d' => $rows($rk['d']), 'w' => $rows($rk['w']), 'c' => $rows(isset($rk['c'][$me['cc']]) ? $rk['c'][$me['cc']] : array()), 'n' => $rk['n']) : null,
         'my' => array(isset($me['td']) ? $me['td'] : array(0, 0), isset($me['wk']) ? $me['wk'] : array(0, 0)),
         'rooms' => $rooms, 'tot' => $tot,
-        'next' => $tot < 100 ? 5 : ($tot < 250 ? 8 : 15));                                    // busy: every page asks less often
+        'next' => $tot < 100 ? 10 : ($tot < 250 ? 15 : 25));                                   // busy: every page asks less often
 }
 /* do something in a room as the person $ID (who gets a seat when needed) */
 function room_do($r, $f, $enter = true) {
