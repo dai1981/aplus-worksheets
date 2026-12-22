@@ -67,14 +67,14 @@ def apply(rules, t):
     return " ".join(out)
 
 
-def residue(t, allow=None):
-    """German left outside quotes, texts and tables"""
+def residue(t, allow=None, german=None):
+    """German left outside quotes, texts and tables (a pack may set its own GERMAN, e.g. without ä/ö for Swedish)"""
     if allow is not None:
         t = allow.sub(" ", t)
     m, _ = mask(t)
     m = re.sub(r"\u2060\d+\u2060", " ", m)
     m = re.sub(r"<[^>]+>", " ", m)
-    return GERMAN.findall(m)
+    return (german or GERMAN).findall(m)
 
 
 def quote_known(e, sources):
@@ -119,7 +119,7 @@ def xl(it, lang):
     q = unmask(apply(P.RQ, q), keep)
     c = [P.choice(x) if isinstance(x, str) else x for x in it["c"]]
     e = xl_e(it, P)
-    if residue(e, P.ALLOW):
+    if residue(e, P.ALLOW, getattr(P, "GERMAN", None)):
         return None
     if P.QLEFT.search(re.sub(r"<[^>]+>", " ", mask(q)[0])):
         return None

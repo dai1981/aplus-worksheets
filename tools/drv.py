@@ -150,6 +150,7 @@ NL_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text s
 ID_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|kerana|jawapan|ayat|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|risposta|parola|significato|resposta|lacuna|você|antwoord|zin)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡ãõç]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 KO_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|kamu|yang|dengan|bạn|của|và|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|risposta|parola|significato|resposta|lacuna|você|antwoord)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡ơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹđ]|[ぁ-んァ-ヶ]|[一-龥]")
 VI_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|kamu|yang|dengan|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|risposta|parola|significato|resposta|lacuna|você|antwoord)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
+SV_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|het|een|niet|antwoord|ikke|hvad|hvilket|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|risposta|parola|significato|resposta|lacuna|você)\b|[æøÆØąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 PT_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|risposta|parola|significato|della|nella)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 IT_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|phrase)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 FR_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|pone|frase|oración|también)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
@@ -732,6 +733,26 @@ CONF = {
               "de opbouw van een tekst en passende zinnen. Modeltoetsen staan op de site van het Goethe-Institut."),
         grades={"lezen": (1, "Lezen", "de_gb1_d1"), "grammatica": (2, "Grammatica", "de_gb1_d2"), "woordenschat": (3, "Woordenschat", "de_gb1_d3"),
                 "schrijven-en-spreken": (4, "Schrijven en spreken", "de_gb1_d4")}),
+    "sv-dtz": dict(
+        country="se", subject="dtz", seed=16600000, bad=SV_B1_WORDS, lang="sv",
+        seo="DTZ i tyska – %s: 1000 frågor med förklaringar på svenska",
+        code="Deutsch-Test für Zuwanderer (DTZ, A2–B1): %s",
+        tail=" (övningar till Deutsch-Test für Zuwanderer, DTZ, det tyska provet på nivå A2–B1 för den som flyttar till Tyskland, enligt programmet för integrationskurserna; förklaringar på svenska)",
+        note=("Det här är egna övningar på den här sajten i DTZ:s stil, inte riktiga provfrågor. Uppgifterna är på tyska, som på provet; "
+              "instruktioner och förklaringar är på svenska. Hörförståelse och muntligt samtal övar du inte här; "
+              "delarna om att skriva och tala lär dig användbara meningar och fasta fraser. Modellprov publiceras av telc och BAMF."),
+        grades={"lasa": (1, "Läsa", "de_dtz_d1"), "sprachbausteine-grammatik-och-ordforrad": (2, "Sprachbausteine, grammatik och ordförråd", "de_dtz_d2"),
+                "skriva-och-tala": (3, "Skriva och tala", "de_dtz_d3")}),
+    "sv-b1": dict(
+        country="se", subject="goethe-zertifikat-b1", seed=16700000, bad=SV_B1_WORDS, lang="sv",
+        seo="Goethe-Zertifikat B1 i tyska – %s: 1000 frågor med förklaringar på svenska",
+        code="Goethe-Zertifikat B1: %s",
+        tail=" (övningar till Goethe-Zertifikat B1 i tyska, nivå B1 i den gemensamma europeiska referensramen för språk: läsa, skriva och tala med grammatik och ordförråd; förklaringar på svenska)",
+        note=("Det här är egna övningar på den här sajten i stil med Goethe-Zertifikat B1, inte riktiga provfrågor. Uppgifterna är på tyska, som på provet; "
+              "instruktioner och förklaringar är på svenska. Hörförståelse övar du inte här; delarna om att skriva och tala lär dig fasta fraser, "
+              "hur en text byggs upp och passande meningar. Modellprov finns på Goethe-Institutets webbplats."),
+        grades={"lasa": (1, "Läsa", "de_gb1_d1"), "grammatik": (2, "Grammatik", "de_gb1_d2"), "ordforrad": (3, "Ordförråd", "de_gb1_d3"),
+                "skriva-och-tala": (4, "Skriva och tala", "de_gb1_d4")}),
     "pt-dtz": dict(
         country="br", subject="dtz", seed=15600000, bad=PT_B1_WORDS, lang="pt",
         seo="DTZ de alemão – %s: 1000 questões com explicações em português",
