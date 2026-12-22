@@ -146,6 +146,8 @@ KO_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|
 ID_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
                       r"und|oder|nicht|señal|coche|kierowca|vägmärke|verkeer|polis|kenderaan|lesen|memandu|kerana)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 
+TR_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|correct|sentence|text says|"
+                         r"I(?:leri|ki|lk|şaret|nsan|ç|çin|zin|lgili|yi|htiyaç|ndir|stanbul|zmir)\w*)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 TR_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
                       r"und|oder|nicht|señal|coche|kierowca|vägmärke|verkeer|lesen|memandu|rambu|jalan|"
                       r"I(?:leri|ki|lk|şaret|nsan|ç|çin|zin|lgili|yi|htiyaç|ndir|stanbul|zmir)\w*)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
@@ -601,6 +603,26 @@ CONF = {
               "and suitable sentences. Model papers are on the Goethe-Institut website."),
         grades={"reading": (1, "Reading", "de_gb1_d1"), "grammar": (2, "Grammar", "de_gb1_d2"), "vocabulary": (3, "Vocabulary", "de_gb1_d3"),
                 "writing-and-speaking": (4, "Writing and Speaking", "de_gb1_d4")}),
+    "tr-dtz": dict(
+        country="tr", subject="dtz", seed=14600000, bad=TR_B1_WORDS, lang="tr",
+        seo="DTZ Almanca Sınavı – %s: Türkçe Açıklamalı 1000 Soru",
+        code="Deutsch-Test für Zuwanderer (DTZ, A2–B1): %s",
+        tail=" (Deutsch-Test für Zuwanderer (DTZ, göçmenler için A2–B1 seviyesinde Almanca sınavı) için alıştırma; uyum kursları çerçeve programına göre; açıklamalar Türkçe)",
+        note=("Bunlar DTZ tarzında yazılmış özgün alıştırma sorularıdır, gerçek sınav soruları değildir. Sınavdaki gibi alıştırmalar Almanca kalır; "
+              "talimatlar ve açıklamalar Türkçedir. Dinleme ve sözlü sınav burada çalışılamaz; yazma ve konuşma üniteleri işe yarar cümleleri ve "
+              "kalıp ifadeleri çalıştırır. Örnek sınavları telc ve BAMF yayımlar."),
+        grades={"okuma": (1, "Okuma", "de_dtz_d1"), "dil-yapilari-dil-bilgisi-ve-kelime": (2, "Dil Yapıları, Dil Bilgisi ve Kelime", "de_dtz_d2"),
+                "yazma-ve-konusma": (3, "Yazma ve Konuşma", "de_dtz_d3")}),
+    "tr-b1": dict(
+        country="tr", subject="goethe-zertifikat-b1", seed=14700000, bad=TR_B1_WORDS, lang="tr",
+        seo="Goethe-Zertifikat B1 Almanca – %s: Türkçe Açıklamalı 1000 Soru",
+        code="Goethe-Zertifikat B1: %s",
+        tail=" (Avrupa Ortak Dil Referans Çerçevesi B1 seviyesindeki Goethe-Zertifikat B1 Almanca sınavı için alıştırma: dil bilgisi ve kelimeyle okuma, yazma ve konuşma; açıklamalar Türkçe)",
+        note=("Bunlar Goethe-Zertifikat B1 tarzında yazılmış özgün alıştırma sorularıdır, gerçek sınav soruları değildir. Sınavdaki gibi alıştırmalar Almanca kalır; "
+              "talimatlar ve açıklamalar Türkçedir. Dinleme burada çalışılamaz; yazma ve konuşma üniteleri kalıp ifadeleri, metin yapısını ve uygun "
+              "cümleleri çalıştırır. Örnek sınavlar Goethe-Institut sitesindedir."),
+        grades={"okuma": (1, "Okuma", "de_gb1_d1"), "dil-bilgisi": (2, "Dil Bilgisi", "de_gb1_d2"), "kelime": (3, "Kelime", "de_gb1_d3"),
+                "yazma-ve-konusma": (4, "Yazma ve Konuşma", "de_gb1_d4")}),
     "de": dict(
         country="de", subject="fuehrerschein", seed=9930000, bad=DE_WORDS, lang="de",
         seo="Führerschein-Theorie %s: 1000 Übungsfragen mit Lösungen",
