@@ -251,6 +251,10 @@ function room_do($r, $f, $enter = true) {
 /* ---------------------------------------------------------------- requests */
 $r = post('r'); $cl = num('cl', 0, 9999999, 0);
 if ($r !== '' && !room_ok($r)) $r = '';
+if (gr_banned($ID)) {                                  // banned by the teacher: the seat is taken away, nothing else is answered
+    if ($r !== '') { $n = jfile($r, function (&$d) use ($ID) { if (!isset($d['p'][$ID])) return null; unset($d['p'][$ID]); $d['_w'] = 1; return count($d['p']); }); if ($n !== null) sum_set($r, $n); }
+    bad('ban');
+}
 function done($o) { global $cl, $ID; if (!empty($o['ok'])) $o['ch'] = gr_new($cl, $ID); out($o); }
 
 if ($act === 'leave') {

@@ -332,6 +332,7 @@ re_to:['{n}さんへ返信','Replying to {n}','回复 {n}','回覆 {n}','{n}님�
 report:['通報','Report','举报','檢舉','신고','Báo cáo','Laporkan'],
 report_q:['通報する？','Report it?','确定举报？','確定檢舉？','신고할까요?','Báo cáo nhé?','Laporkan?'],
 report_ok:['通報しました。この書き込みは、あなたの画面から消しました。','Reported. The message is now hidden for you.','已举报。这条留言不会再显示给你。','已檢舉。這則留言不會再顯示給你。','신고했어요. 이 글은 내 화면에서 숨겼어요.','Đã báo cáo. Tin nhắn này đã được ẩn với bạn.','Sudah dilaporkan. Pesan ini disembunyikan untukmu.'],
+e_ban:['このゲームルームには参加できません。','You can\'t take part in this game room.','你无法参加这个游戏室。','你無法參加這個遊戲室。','이 게임룸에는 참여할 수 없어요.','Bạn không thể tham gia phòng trò chơi này.','Kamu tidak bisa ikut di ruang game ini.'],
 e_off:['いまは定型文だけ送れます。','Only the ready-made phrases can be sent right now.','现在只能发送固定短句。','現在只能傳送固定短句。','지금은 정해진 문구만 보낼 수 있어요.','Hiện chỉ gửi được các câu có sẵn.','Saat ini hanya kalimat siap pakai yang bisa dikirim.'],
 chat_rule:['悪口・連絡先・個人情報・URLは書き込めません。書き込みは運営が確認しています。','No insults, contact info, personal details or links. Messages are reviewed by the operator.','禁止辱骂、联系方式、个人信息和链接。留言会由运营者查看。','禁止辱罵、聯絡方式、個人資訊和連結。留言會由營運者查看。','욕설·연락처·개인정보·링크는 쓸 수 없어요. 글은 운영자가 확인해요.','Không chửi bới, không để thông tin liên lạc, thông tin cá nhân hay link. Tin nhắn được người quản lý xem lại.','Dilarang menghina, menulis kontak, data pribadi, atau link. Pesan diperiksa oleh pengelola.'],
 e_ng:['使えない言葉が入っています。','Some words can\'t be used here.','含有不能使用的词语。','含有不能使用的詞語。','쓸 수 없는 말이 들어 있어요.','Có từ không được dùng ở đây.','Ada kata yang tidak boleh dipakai.'],
@@ -506,6 +507,7 @@ function beat(){
   }).catch(function(){ busy = false; fail('net'); });
 }
 function fail(e){
+  if(e === 'ban') return banned();
   fails++; if(fails >= 2 || e === 'off' || e === 'full'){ online = false; S = null; drawTop(); drawSeats(); }
   nextAt = Date.now() + Math.min(120000, 5000 * Math.pow(2, fails)) * (.8 + Math.random() * .4);   // つながらないときは間隔を広げる
 }
@@ -623,7 +625,10 @@ function endGame(){
 }
 // 3回続けて操作がなければ休憩（席を空けて、通信も止める）
 function rest(){ kicked = true; leave(); $('gbox').setAttribute('data-v', 'rest'); $('gbox').innerHTML = '<div class="nextg"><b>' + esc(T('idle')) + '</b><p>' + esc(T('idle_p')) + '</p><button type="button" class="btn" id="cont">' + esc(T('idle_b')) + '</button></div>'; $('cont').onclick = back; S = null; drawSeats(); drawTop(); drawLive(); }
-function back(){ kicked = false; idleN = 0; G = null; phase = ''; nextAt = 0; }
+// 先生が参加禁止にした人：ゲームも通信も止める
+function banned(){ kicked = ban = true; G = null; S = null; CM = []; $('gbox').setAttribute('data-v', 'rest'); $('gbox').innerHTML = '<div class="nextg"><b>' + esc(T('e_ban')) + '</b></div>'; $('chatp').hidden = true; $('bchat').hidden = true; drawSeats(); drawTop(); drawLive(); }
+var ban = false;
+function back(){ if(ban) return; kicked = false; idleN = 0; G = null; phase = ''; nextAt = 0; }
 function leave(){ try{ if(navigator.sendBeacon && room) navigator.sendBeacon(API, body('leave')); }catch(e){} }
 
 /* ===== 休み時間：結果と次のゲーム ===== */
@@ -788,6 +793,7 @@ function say(x){
   if(reTo) x.re = reTo;
   send('chat', x).then(function(d){
     done();
+    if(d && d.err === 'ban') return banned();
     if(!d || !d.ok){ if(d && d.err === 'out') nextAt = 0; cmsg(T('e_net')); return; }
     chat(d.ch);
     if(d.err){ cmsg(D['e_' + d.err] ? T('e_' + d.err) : T('e_net')); return; }
@@ -842,7 +848,7 @@ function all(){
 }
 $('lang').onchange = function(){
   LANG = this.value; ls('aplus_lang', LANG); all();
-  if(kicked) rest(); else if(G && !G.over){ var q = G.q; $('gbox').querySelector('.nm span').textContent = T('g' + G.g); $('fb').textContent = T('h' + G.g);
+  if(ban) banned(); else if(kicked) rest(); else if(G && !G.over){ var q = G.q; $('gbox').querySelector('.nm span').textContent = T('g' + G.g); $('fb').textContent = T('h' + G.g);
     if(G.g === 3) $('play').querySelectorAll('.ch button').forEach(function(b, k){ b.textContent = cname(QF[q.o[k]]); }); }
   else drawBreak();
 };

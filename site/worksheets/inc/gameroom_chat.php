@@ -4,11 +4,13 @@
      chat.json          the newest GR_CHAT messages (what the pages show)
      chatu.json         who wrote when, warnings, stops (forgotten after a day)
      log-YYYYMM.jsonl   everything that was written this month, also what was refused and why; lines are only added
+     ban.json           devices that may not take part any more (teacher's page)
    Kept of a person: the hash of the random device key, and for one day a hash of the IP address made with a random
-   word that changes every day. The address itself is not kept. */
+   word that changes every day. The address itself is not kept. For a banned device a second hash of the address is kept for GR_BAN_IP seconds. */
 require_once __DIR__ . '/gameroom_ng.php';
 
 const GR_CHAT    = 60;              // messages kept for the pages
+const GR_BAN_IP  = 259200;          // three days: a new device key from the same address does not help (a school may share one address, so not for ever)
 const GR_LOG_MAX = 30000000;        // bytes of one month's log; after that nothing more is written to it
 
 function gr_dir() { return __DIR__ . '/live/gameroom'; }
@@ -46,12 +48,45 @@ function gr_new($cl, $id) {
         isset($m['re']) ? array($m['re'][0], $m['re'][1], $m['re'][2], $m['re'][3], $m['re'][4] === $id ? 1 : 0) : 0);
     return array('n' => $d['n'], 'm' => array_slice($o, -40), 'x' => isset($d['x']) ? $d['x'] : array(), 'f' => empty($d['fix']) ? 0 : 1);
 }
+/* the ban: a device for ever, its address for GR_BAN_IP seconds. Only this small file is read, and only when it exists */
+function gr_addr($salt) { return substr(hash_hmac('sha256', isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '', $salt), 0, 20); }
+function gr_banned($id) {
+    if (!is_file(gr_dir() . '/ban.json')) return false;
+    $b = gr_read('ban'); if (isset($b['b'][$id])) return true;
+    if (empty($b['ip'])) return false;
+    $a = gr_addr($b['salt']); return isset($b['ip'][$a]) && $b['ip'][$a][0] > time();
+}
+function gr_ban($id, $a, $k) {
+    $c = gr_read('chatu'); $ad = isset($c['u'][$id]['ad']) ? $c['u'][$id]['ad'] : '';
+    gr_file('ban', function (&$d) use ($id, $a, $k, $ad) {
+        if (!isset($d['b'])) $d['b'] = array(); if (!isset($d['ip'])) $d['ip'] = array();
+        foreach ($d['ip'] as $x => $v) if ($v[0] < time()) unset($d['ip'][$x]);
+        $d['b'][$id] = array('t' => time(), 'a' => $a, 'k' => $k); if ($ad !== '') $d['ip'][$ad] = array(time() + GR_BAN_IP, $id);
+        $d['_w'] = 1;
+    });
+    gr_file('chat', function (&$d) use ($id) {                          // what this device wrote goes away too
+        if (!isset($d['m'])) return;
+        foreach ($d['m'] as $m) if ($m['id'] === $id) $d['x'][] = $m['i'];
+        $d['m'] = array_values(array_filter($d['m'], function ($m) use ($id) { return $m['id'] !== $id; }));
+        $d['x'] = array_slice($d['x'], -60); $d['_w'] = 1;
+    });
+}
+function gr_unban($id) {
+    gr_file('ban', function (&$d) use ($id) {
+        unset($d['b'][$id]); foreach (isset($d['ip']) ? $d['ip'] : array() as $x => $v) if ($v[1] === $id) unset($d['ip'][$x]);
+        $d['_w'] = 1;
+    });
+}
+function gr_salt() {
+    $b = gr_read('ban'); if (!empty($b['salt'])) return $b['salt'];
+    return gr_file('ban', function (&$d) { if (empty($d['salt'])) { $d['salt'] = bin2hex(random_bytes(16)); $d['_w'] = 1; } return $d['salt']; });
+}
 /* write one message. $who = [id, animal, n, country, room, seat]. Answer: '' or the reason why not */
 function gr_say($who, $x, $text, $re) {
     $now = time(); $id = $who[0];
     if ($x < 0) { $text = gr_clean($text); if ($text === '') return 'empty'; if (gr_fixed()) return 'off'; } else $text = '';
-    $why = ''; $log = true;
-    $r = gr_file('chatu', function (&$d) use ($id, $x, $text, $now, &$why, &$log) {
+    $why = ''; $log = true; $ad = gr_addr((string)gr_salt());
+    $r = gr_file('chatu', function (&$d) use ($id, $x, $text, $now, $ad, &$why, &$log) {
         if (!isset($d['day']) || $d['day'] !== date('Y-m-d')) { $d['day'] = date('Y-m-d'); $d['salt'] = bin2hex(random_bytes(16)); $d['ip'] = array(); }
         if (!isset($d['u'])) $d['u'] = array();
         foreach ($d['u'] as $k => $u) if ($u['l'] < $now - 86400 && (!isset($u['mu']) || $u['mu'] < $now)) unset($d['u'][$k]);
@@ -63,7 +98,7 @@ function gr_say($who, $x, $text, $re) {
         $n30 = count(array_filter($u['t'], function ($t) use ($now) { return $t > $now - 30; }));
         if ((isset($u['mu']) && $u['mu'] > $now) || $q['mu'] > $now) { $log = false; return 'mute'; }
         if ($u['l'] > $now - 3 || $n30 >= 5 || count($u['t']) >= 30 || count($q['t']) >= 60) { $log = false; return 'fast'; }   // a class may share one address
-        $u['l'] = $now; $u['ip'] = $ip; $u['t'][] = $now; $q['t'][] = $now;
+        $u['l'] = $now; $u['ip'] = $ip; $u['ad'] = $ad; $u['t'][] = $now; $q['t'][] = $now;
         if ($x < 0) {
             $short = array(); foreach (array_slice($u['x'], -4) as $o) if ($o[0] > $now - 90 && $o[1] !== '' && mb_strlen($o[1], 'UTF-8') <= 8) $short[] = $o[1];
             $why = gr_check($text, $short);

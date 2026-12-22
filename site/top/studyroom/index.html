@@ -737,6 +737,7 @@ e_contact:['連絡先や個人情報は書き込めません。','You can\'t pos
 e_link:['URLやメールアドレスは書き込めません。','You can\'t post links or email addresses.','不能填写网址或邮箱。','不能填寫網址或電子郵件。','링크나 이메일 주소는 쓸 수 없어요.','Không được viết link hay email.','Tidak boleh menulis link atau email.'],
 e_fast:['少し待ってから送ってください。','Please wait a moment before sending.','请稍等一下再发送。','請稍等一下再送出。','잠시 후에 보내 주세요.','Chờ chút rồi gửi nhé.','Tunggu sebentar sebelum mengirim.'],
 e_not_in:['入室すると書き込めます。','Enter the room to write.','进入后即可留言。','進入後即可留言。','입실하면 쓸 수 있어요.','Vào phòng để viết.','Masuk ruang untuk menulis.'],
+e_ban:['この自習室には参加できません。','You can\'t join this study room.','你无法加入这个自习室。','你無法加入這個自習室。','이 스터디룸에는 참여할 수 없어요.','Bạn không thể tham gia phòng tự học này.','Kamu tidak bisa ikut di ruang belajar ini.'],
 e_login:['いまは書き込めません。','You can\'t post right now.','现在不能留言。','現在不能留言。','지금은 쓸 수 없어요.','Hiện không thể viết.','Tidak bisa menulis sekarang.'],
 e_db:['いまは書き込めません。','You can\'t post right now.','现在不能留言。','現在不能留言。','지금은 쓸 수 없어요.','Hiện không thể viết.','Tidak bisa menulis sekarang.'],
 e_net:['通信できませんでした。','Connection failed.','网络连接失败。','網路連線失敗。','연결하지 못했어요.','Không kết nối được.','Koneksi gagal.'],
@@ -830,7 +831,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   var SEATS_MAX = 30;  // jishu_api.php の1部屋の定員と同じに
   var SHOW = 10;
   var ERR = {};
-  function fillLang(){ 'nick nick_ng nick_rsv full ng contact link fast not_in login empty db net save spam dup mute wait_in'.split(' ').forEach(function(k){ ERR[k] = k === 'empty' ? '' : T('e_' + k); }); ['morning','day','evening','night','late'].forEach(function(k){ TODS[k] = T('tod_' + k); }); }
+  function fillLang(){ 'nick nick_ng nick_rsv full ng contact link fast not_in login empty db net save spam dup mute wait_in ban'.split(' ').forEach(function(k){ ERR[k] = k === 'empty' ? '' : T('e_' + k); }); ['morning','day','evening','night','late'].forEach(function(k){ TODS[k] = T('tod_' + k); }); }
   function $(id){ return document.getElementById(id); }
   function ls(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
