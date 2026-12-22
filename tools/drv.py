@@ -146,6 +146,7 @@ KO_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|
 ID_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
                       r"und|oder|nicht|señal|coche|kierowca|vägmärke|verkeer|polis|kenderaan|lesen|memandu|kerana)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 
+NL_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|risposta|parola|significato|della|nella|resposta|lacuna|frase|você)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡ãõç]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 PT_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|risposta|parola|significato|della|nella)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 IT_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|phrase)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 FR_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|pone|frase|oración|también)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
@@ -648,6 +649,26 @@ CONF = {
               "budowy tekstu i odpowiednich zdań. Testy modelowe są na stronie Goethe-Institut."),
         grades={"czytanie": (1, "Czytanie", "de_gb1_d1"), "gramatyka": (2, "Gramatyka", "de_gb1_d2"), "slownictwo": (3, "Słownictwo", "de_gb1_d3"),
                 "pisanie-i-mowienie": (4, "Pisanie i mówienie", "de_gb1_d4")}),
+    "nl-dtz": dict(
+        country="nl", subject="dtz", seed=15800000, bad=NL_B1_WORDS, lang="nl",
+        seo="DTZ Duits – %s: 1000 vragen met uitleg in het Nederlands",
+        code="Deutsch-Test für Zuwanderer (DTZ, A2–B1): %s",
+        tail=" (oefeningen voor de Deutsch-Test für Zuwanderer, DTZ, het Duitse examen op niveau A2–B1 voor mensen die naar Duitsland verhuizen, volgens het programma van de integratiecursussen; uitleg in het Nederlands)",
+        note=("Dit zijn eigen oefeningen van deze site in de stijl van de DTZ, geen echte examenvragen. De opdrachten zijn in het Duits, zoals in het examen; "
+              "instructies en uitleg zijn in het Nederlands. Luisteren en live spreken oefen je hier niet; "
+              "de delen schrijven en spreken leren je bruikbare zinnen en vaste formules. Modeltoetsen worden gepubliceerd door telc en het BAMF."),
+        grades={"lezen": (1, "Lezen", "de_dtz_d1"), "sprachbausteine-grammatica-en-woordenschat": (2, "Sprachbausteine, grammatica en woordenschat", "de_dtz_d2"),
+                "schrijven-en-spreken": (3, "Schrijven en spreken", "de_dtz_d3")}),
+    "nl-b1": dict(
+        country="nl", subject="goethe-zertifikat-b1", seed=15900000, bad=NL_B1_WORDS, lang="nl",
+        seo="Goethe-Zertifikat B1 Duits – %s: 1000 vragen met uitleg in het Nederlands",
+        code="Goethe-Zertifikat B1: %s",
+        tail=" (oefeningen voor het Goethe-Zertifikat B1 Duits, niveau B1 van het Europees Referentiekader: lezen, schrijven en spreken met grammatica en woordenschat; uitleg in het Nederlands)",
+        note=("Dit zijn eigen oefeningen van deze site in de stijl van het Goethe-Zertifikat B1, geen echte examenvragen. De opdrachten zijn in het Duits, zoals in het examen; "
+              "instructies en uitleg zijn in het Nederlands. Luisteren oefen je hier niet; de delen schrijven en spreken leren je vaste formules, "
+              "de opbouw van een tekst en passende zinnen. Modeltoetsen staan op de site van het Goethe-Institut."),
+        grades={"lezen": (1, "Lezen", "de_gb1_d1"), "grammatica": (2, "Grammatica", "de_gb1_d2"), "woordenschat": (3, "Woordenschat", "de_gb1_d3"),
+                "schrijven-en-spreken": (4, "Schrijven en spreken", "de_gb1_d4")}),
     "pt-dtz": dict(
         country="br", subject="dtz", seed=15600000, bad=PT_B1_WORDS, lang="pt",
         seo="DTZ de alemão – %s: 1000 questões com explicações em português",
