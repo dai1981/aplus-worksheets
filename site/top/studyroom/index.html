@@ -1192,11 +1192,13 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   function goalRing(p, x, y, pill){
     var gm = p.me ? (gGet().m || 0) : (p.gm || 0); if(!gm) return '';
     var pr = Math.min(1, (p.td || 0) / 60 / gm), ok = pr >= 1, R = 13, C = 2 * Math.PI * R, cx = x + 42, cy = y + 40;
-    var X = x - 5, Y = y + 25, W = 41, n3 = String(gm).length >= 3;
-    var ic = '<path d="M' + (X+6.5) + ' ' + (Y+4.5) + 'v12.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M' + (X+7) + ' ' + (Y+5) + 'h7.2l-2 2.7 2 2.7h-7.2z" fill="#fff"/>';
-    var tx = ok ? '<text x="' + (X+26.5) + '" y="' + (Y+14.5) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">' + esc(GT.ok2) + '</text>'
-      : '<text x="' + (X+27) + '" y="' + (Y+14.6) + '" text-anchor="middle" font-weight="800" fill="#fff"><tspan font-size="' + (n3 ? 10.5 : 12) + '">' + gm + '</tspan><tspan font-size="' + (n3 ? 7 : 8) + '">' + esc(GT.min) + '</tspan></text>';
-    if(pill) return '<g class="gpill' + (ok ? ' ok' : '') + '">' + '<rect x="' + X + '" y="' + Y + '" width="' + W + '" height="21" rx="10.5" fill="' + (ok ? '#f2b705' : '#f08c00') + '" stroke="#fff" stroke-width="1.5"/>' + ic + tx + '</g>';
+    var H = p.me ? 19 : 21, W = p.me ? 34 : 38, X = p.me ? x - 2 : x - 4, Y = p.me ? y + 26 : y + 25, my = Y + H / 2;
+    var ic = '<path d="M' + (X+6) + ' ' + (my-5) + 'v10" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><path d="M' + (X+6.4) + ' ' + (my-4.6) + 'h5.6l-1.6 2.1 1.6 2.1h-5.6z" fill="#fff"/>';
+    var l = X + 13, r = X + W - 3.5, av = r - l, fn = String(gm).length > 2 ? 10.5 : 11.5, fu = 7.5, est = String(gm).length * fn * .6 + fu;
+    var fit = est > av ? ' textLength="' + av.toFixed(1) + '" lengthAdjust="spacingAndGlyphs"' : '';
+    var tx = ok ? '<text x="' + ((l + r) / 2) + '" y="' + (my + 3.6) + '" text-anchor="middle" font-size="10" font-weight="800" fill="#fff"' + (Array.from(GT.ok2).length * 10 > av ? ' textLength="' + av.toFixed(1) + '" lengthAdjust="spacingAndGlyphs"' : '') + '>' + esc(GT.ok2) + '</text>'
+      : '<text x="' + ((l + r) / 2) + '" y="' + (my + 4) + '" text-anchor="middle" font-weight="800" fill="#fff"' + fit + '><tspan font-size="' + fn + '">' + gm + '</tspan><tspan font-size="' + fu + '">' + esc(GT.min) + '</tspan></text>';
+    if(pill) return '<g class="gpill' + (ok ? ' ok' : '') + '">' + '<rect x="' + X + '" y="' + Y + '" width="' + W + '" height="' + H + '" rx="' + (H / 2) + '" fill="' + (ok ? '#f2b705' : '#f08c00') + '" stroke="#fff" stroke-width="1.5"/>' + ic + tx + '</g>';
     return '<g class="gring' + (ok ? ' ok' : '') + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="' + (ok ? '#ffe27a' : '#f3e1c4') + '" stroke-width="2.6"/>'
       + (ok ? '' : '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="#f08c00" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="' + (C * pr).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>')
       + '</g>';
