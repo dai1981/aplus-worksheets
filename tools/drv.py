@@ -907,8 +907,8 @@ CONF = {
 }
 
 # The English DTZ and Goethe B1 practice in every English-speaking country site (same units, own seed and spelling).
-EN_B1_CC = ["us", "au", "ca-on", "ie", "nz", "sg", "in", "za", "ng", "ph", "my"]
-EN_SPELL = {"us": "us", "ph": "us", "ca-on": "ca"}
+EN_B1_CC = ["us", "au", "ca-on", "ie", "nz", "sg", "in", "za", "ng", "ph", "my", "us-tx", "ca-bc", "ca-ab"]
+EN_SPELL = {"us": "us", "ph": "us", "us-tx": "us", "ca-on": "ca", "ca-bc": "ca", "ca-ab": "ca"}
 _GB_US = [(r"\bfavour", "favor"), (r"\bFavour", "Favor"), (r"\bapologis", "apologiz"), (r"\brecognis", "recogniz"),
           (r"\bneighbour", "neighbor"), (r"\bpractised\b", "practiced"), (r"\bpractise\b", "practice"), (r"\bcolour", "color"),
           (r"\bcentre", "center"), (r"\bprogramme", "program"), (r"\bbehaviour", "behavior"), (r"\borganis", "organiz")]

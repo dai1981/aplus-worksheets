@@ -4,7 +4,7 @@ import json, os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 CAT = os.path.join(ROOT, "content", "catalog.json")
-CCS = ["uk", "us", "au", "ca-on", "ie", "nz", "sg", "in", "za", "ng", "ph", "my"]
+CCS = ["uk", "us", "au", "ca-on", "ie", "nz", "sg", "in", "za", "ng", "ph", "my", "us-tx", "ca-bc", "ca-ab"]
 SUBJ = [
     ("dtz", "DTZ German Test (Deutsch-Test für Zuwanderer)", 14,
      "Practice for the German test for immigrants (DTZ, A2–B1) with instructions and explanations in English: reading with signs, adverts, notices and letters, "
@@ -34,7 +34,7 @@ def main():
 def add(c, CC, top):
     for i, (slug, name, sort, intro, grades) in enumerate(SUBJ):
         sort = sort if CC == "uk" else top + 1 + i
-        if CC in ("us", "ph"):
+        if CC in ("us", "ph", "us-tx"):
             intro = intro.replace("favour", "favor")
         c["subjects"] = [s for s in c["subjects"] if not (s["country"] == CC and s["slug"] == slug)]
         c["grades"] = [g for g in c["grades"] if not (g["country"] == CC and g.get("subject") == slug)]
