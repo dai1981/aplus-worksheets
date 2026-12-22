@@ -92,6 +92,10 @@ body{color:var(--ink);}
 .js-m span .js-re:hover{text-decoration:underline;}
 .js-m .js-rq{display:block;margin:0 0 2px;font-size:0.72rem;color:var(--mu);border-left:3px solid #9fc9b0;padding:1px 6px;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
 .js-m.me .js-rq{display:inline-block;}
+.js-m.tc div{background:#e8f6ee;border-color:#8fd0a8;}
+.js-m.tc span b{display:inline-block;background:#1f9d55;color:#fff;border-radius:999px;padding:0 7px;font-size:0.68rem;margin-right:2px;}
+.js-m .js-mi{display:block;max-width:100%;max-height:220px;border-radius:8px;margin-top:4px;cursor:zoom-in;}
+.js-m .js-mv{display:block;width:260px;max-width:100%;max-height:300px;border-radius:8px;margin-top:4px;background:#000;}
 .js-m.tome div{border-color:#f0a24b;box-shadow:0 0 0 2px #ffe3bf;}
 .js-m.flash div{animation:js-flash 1.2s;}
 @keyframes js-flash{0%,60%{background:#fff3b0;}}
@@ -1577,7 +1581,10 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     if(m){ $('js-rbar-t').textContent = RP.to.replace('{n}', m.n) + '：' + m.b; if(!$('js-body').disabled) $('js-body').focus(); }
   }
   $('js-rbar-x').addEventListener('click', function(){ setReply(null); });
-  var chatMsgs = {};
+  var chatMsgs = {}, TCN = {ja:'先生',en:'Teacher',zh:'老师',tw:'老師',ko:'선생님',vi:'Giáo viên',id:'Guru'}[LANG], TCI = {ja:'画像を送りました',en:'Sent an image',zh:'发送了图片',tw:'傳送了圖片',ko:'이미지를 보냈어요',vi:'Đã gửi hình ảnh',id:'Mengirim gambar'}[LANG], TCV = {ja:'動画を送りました',en:'Sent a video',zh:'发送了视频',tw:'傳送了影片',ko:'동영상을 보냈어요',vi:'Đã gửi video',id:'Mengirim video'}[LANG];
+  // 画像が読みこまれて高さが変わっても、いちばん下を見ている人は下のままにする
+  $('js-chat').addEventListener('load', function(e){ var b = $('js-chat'); if(e.target.className === 'js-mi' && b.scrollHeight - b.scrollTop - b.clientHeight < e.target.clientHeight + 60) b.scrollTop = b.scrollHeight; }, true);
+  function cmUrl(f){ return API + '?act=cm&f=' + encodeURIComponent(f); }
   $('js-chat').addEventListener('click', function(e){
     var b = e.target.closest('.js-re');
     if(b){ var m = chatMsgs[b.getAttribute('data-re')]; if(m) setReply(m); return; }
@@ -1594,17 +1601,19 @@ document.getElementById('ap-lang').addEventListener('change', function(){
       if(!lastChat) box.innerHTML = '';
       box.insertAdjacentHTML('beforeend', d.msgs.map(function(m){
         chatMsgs[m.id] = m;
-        return '<div class="js-m' + (m.me ? ' me' : '') + (m.rme ? ' tome' : '') + '" data-id="' + m.id + '"><span>' + esc(m.n) + '・' + m.t
+        return '<div class="js-m' + (m.me ? ' me' : '') + (m.tc ? ' tc' : '') + (m.rme ? ' tome' : '') + '" data-id="' + m.id + '"><span>' + (m.tc ? '<b>' + esc(TCN) + '</b>' : esc(m.n) + '・') + m.t
           + (m.me ? '' : '<button type="button" class="js-re" data-re="' + m.id + '">' + RE_IC + esc(RP.re) + '</button>') + '</span>'
           + (m.ri ? '<a class="js-rq" data-ri="' + m.ri + '">' + RE_IC + ' ' + esc(m.rn) + '：' + esc(m.rb) + '</a>' : '')
-          + '<div>' + esc(m.b) + '</div></div>';
+          + '<div>' + esc(m.b)
+          + (m.mi ? '<a href="' + cmUrl(m.mi) + '" target="_blank" rel="noopener"><img class="js-mi" src="' + cmUrl(m.mi) + '" alt="" loading="lazy"></a>' : '')
+          + (m.mv ? '<video class="js-mv" src="' + cmUrl(m.mv) + '#t=0.1" controls playsinline preload="none"></video>' : '') + '</div></div>';
       }).join(''));
       lastChat = d.msgs[d.msgs.length-1].id;
       if(atEnd) box.scrollTop = box.scrollHeight;
       // 黒板に最新のひとことを黄色で（2行まで。押すと下のチャットへ）
       var last = d.msgs[d.msgs.length-1];
-      $('js-bc-n').textContent = last.n + '：';
-      $('js-bc-b').textContent = last.b;
+      $('js-bc-n').textContent = (last.tc ? TCN : last.n) + '：';
+      $('js-bc-b').textContent = last.b || (last.mv ? TCV : last.mi ? TCI : '');
       $('js-board-chat').hidden = false;
       // 2行に入りきらないときは「続きを見る」（押すと下のひとことへ）
       var bx = $('js-bc-box');
