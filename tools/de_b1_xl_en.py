@@ -153,7 +153,7 @@ RE[:0] = R([
     (r"^The text says: „(.+?): Q“$", r"The text says: „\1: \2“"),
     (r"^(der|die|das) ([^:\u2060]+): Q$", r"„\1 \2“ means \3"),
     (r"^(der|die|das) ([^:\u2060]+): ([^\u2060]+?)\.?$", r"„\1 \2“ means „\3“."),
-    (r"^Nur diese(?:r|s)? (\S+) findet (vormittags|nachmittags|abends|am Wochenende) statt\.",
+    (r"^Nur diese(?:r|s)? (.+?) findet (vormittags|nachmittags|abends|am Wochenende) statt\.",
      lambda m: "Only this „%s“ is %s." % (m.group(1), {"vormittags": "in the morning", "nachmittags": "in the afternoon", "abends": "in the evening", "am Wochenende": "at the weekend"}[m.group(2)])),
     (r"^Simple past \(Präteritum\) of Q: „(.+?)“\.", r"Simple past (Präteritum) of \1: „\2“."),
     (r"^Passive, present perfect: sein \+ past participle \+ Q \(not Q\)\.", r"Passive, present perfect: sein + past participle + \1 (not \2)."),
@@ -313,12 +313,13 @@ RQ = R([
     (r"Welche Endung ist richtig\?", r"Which ending is correct?"),
     (r"Welche Form passt\?", r"Which form fits?"),
     (r"Welches Verb passt\?", r"Which verb fits?"),
+    (r"Welches Wort hat \(fast\) die gleiche Bedeutung wie (<b>.+?</b>)\?", r"Which word has (almost) the same meaning as \1?"),
     (r"Welches Wort passt\?", r"Which word fits?"),
     (r"Was passt\?", r"What fits?"),
 ])
 for i, (p_, r_) in enumerate(RQ):
     RQ[i] = (re.compile(p_.pattern.replace("^", "(?:^|(?<=\\u2060)|(?<=> ))", 1) if p_.pattern.startswith("^") else p_.pattern), r_)
-QLEFT = re.compile(r"Was passt|passt\?|Ergänzen Sie|ist richtig\?|Welche[rs]? [A-ZÄÖÜ]\w+ (passt|ist)|Wer ist dafür|Wer ist dagegen|Was meint|Wozu |antworten Sie")
+QLEFT = re.compile(r"gleiche Bedeutung|Was passt|passt\?|Ergänzen Sie|ist richtig\?|Welche[rs]? [A-ZÄÖÜ]\w+ (passt|ist)|Wer ist dafür|Wer ist dagegen|Was meint|Wozu |antworten Sie")
 CH = {"Anzeige A": "Ad A", "Anzeige B": "Ad B", "Anzeige C": "Ad C", "Anzeige D": "Ad D", "Keine Anzeige passt.": "No ad fits.",
       "niemand": "nobody", "Er ist dafür.": "He is in favour.", "Er ist dagegen.": "He is against it.", "Er ist noch unentschieden.": "He has not decided yet.",
       "Er sieht Vor- und Nachteile.": "He sees advantages and disadvantages.", "Sie ist dafür.": "She is in favour.", "Sie ist dagegen.": "She is against it.",

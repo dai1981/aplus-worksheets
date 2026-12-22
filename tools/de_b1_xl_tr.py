@@ -144,7 +144,7 @@ RE[:0] = R([
     (r"^Q steht hier mit " + K + r"$", lambda m: "%s burada %s ister" % (m.group(1), CASE[m.group(2)])),
     (r"^(der|die|das) ([^:\u2060]+): Q$", r"„\1 \2“ anlamı: \3"),
     (r"^(der|die|das) ([^:\u2060]+): ([^\u2060]+?)\.?$", r"„\1 \2“ anlamı: „\3“."),
-    (r"^Nur diese(?:r|s)? (\S+) findet (vormittags|nachmittags|abends|am Wochenende) statt\.",
+    (r"^Nur diese(?:r|s)? (.+?) findet (vormittags|nachmittags|abends|am Wochenende) statt\.",
      lambda m: "Yalnızca bu „%s“ %s yapılıyor." % (m.group(1), TIME[m.group(2)])),
 ])
 
@@ -300,12 +300,13 @@ RQ = R([
     (r"Welche Endung ist richtig\?", r"Hangi ek doğrudur?"),
     (r"Welche Form passt\?", r"Hangi biçim uyar?"),
     (r"Welches Verb passt\?", r"Hangi fiil uyar?"),
+    (r"Welches Wort hat \(fast\) die gleiche Bedeutung wie (<b>.+?</b>)\?", r"Hangi kelime \1 ile (neredeyse) aynı anlama gelir?"),
     (r"Welches Wort passt\?", r"Hangi kelime uyar?"),
     (r"Was passt\?", r"Ne uyar?"),
 ])
 for i, (p_, r_) in enumerate(RQ):
     RQ[i] = (re.compile(p_.pattern.replace("^", "(?:^|(?<=\\u2060)|(?<=> ))", 1) if p_.pattern.startswith("^") else p_.pattern), r_)
-QLEFT = re.compile(r"Was passt|passt\?|Ergänzen Sie|ist richtig\?|Welche[rs]? [A-ZÄÖÜ]\w+ (passt|ist)|Wer ist dafür|Wer ist dagegen|Was meint|Wozu |antworten Sie")
+QLEFT = re.compile(r"gleiche Bedeutung|Was passt|passt\?|Ergänzen Sie|ist richtig\?|Welche[rs]? [A-ZÄÖÜ]\w+ (passt|ist)|Wer ist dafür|Wer ist dagegen|Was meint|Wozu |antworten Sie")
 CH = {"Anzeige A": "A ilanı", "Anzeige B": "B ilanı", "Anzeige C": "C ilanı", "Anzeige D": "D ilanı", "Keine Anzeige passt.": "Hiçbir ilan uymuyor.",
       "niemand": "hiç kimse", "Er ist dafür.": "Lehte.", "Er ist dagegen.": "Aleyhte.", "Er ist noch unentschieden.": "Henüz karar vermedi.",
       "Er sieht Vor- und Nachteile.": "Artıları ve eksileri görüyor.", "Sie ist dafür.": "Lehte.", "Sie ist dagegen.": "Aleyhte.",

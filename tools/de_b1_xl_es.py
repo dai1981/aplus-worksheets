@@ -151,7 +151,7 @@ RE[:0] = R([
     (r"^Q steht hier mit " + K + r"$", lambda m: "%s aquí va con %s" % (m.group(1), CASE[m.group(2)])),
     (r"^(der|die|das) ([^:\u2060]+): Q$", r"„\1 \2“ significa: \3"),
     (r"^(der|die|das) ([^:\u2060]+): ([^\u2060]+?)\.?$", r"„\1 \2“ significa: „\3“."),
-    (r"^Nur diese(?:r|s)? (\S+) findet (vormittags|nachmittags|abends|am Wochenende) statt\.",
+    (r"^Nur diese(?:r|s)? (.+?) findet (vormittags|nachmittags|abends|am Wochenende) statt\.",
      lambda m: "Solo „%s“ tiene lugar %s." % (m.group(1), TIME[m.group(2)])),
 ])
 
@@ -308,12 +308,13 @@ RQ = R([
     (r"Welche Endung ist richtig\?", r"¿Qué terminación es correcta?"),
     (r"Welche Form passt\?", r"¿Qué forma va?"),
     (r"Welches Verb passt\?", r"¿Qué verbo va?"),
+    (r"Welches Wort hat \(fast\) die gleiche Bedeutung wie (<b>.+?</b>)\?", r"¿Qué palabra significa (casi) lo mismo que \1?"),
     (r"Welches Wort passt\?", r"¿Qué palabra va?"),
     (r"Was passt\?", r"¿Qué va?"),
 ])
 for i, (p_, r_) in enumerate(RQ):
     RQ[i] = (re.compile(p_.pattern.replace("^", "(?:^|(?<=\\u2060)|(?<=> ))", 1) if p_.pattern.startswith("^") else p_.pattern), r_)
-QLEFT = re.compile(r"Was passt|passt\?|Ergänzen Sie|ist richtig\?|Welche[rs]? [A-ZÄÖÜ]\w+ (passt|ist)|Wer ist dafür|Wer ist dagegen|Was meint|Wozu |antworten Sie")
+QLEFT = re.compile(r"gleiche Bedeutung|Was passt|passt\?|Ergänzen Sie|ist richtig\?|Welche[rs]? [A-ZÄÖÜ]\w+ (passt|ist)|Wer ist dafür|Wer ist dagegen|Was meint|Wozu |antworten Sie")
 CH = {"Anzeige A": "Anuncio A", "Anzeige B": "Anuncio B", "Anzeige C": "Anuncio C", "Anzeige D": "Anuncio D", "Keine Anzeige passt.": "No encaja ningún anuncio.",
       "niemand": "nadie", "Er ist dafür.": "Está a favor.", "Er ist dagegen.": "Está en contra.", "Er ist noch unentschieden.": "Todavía no se ha decidido.",
       "Er sieht Vor- und Nachteile.": "Ve ventajas e inconvenientes.", "Sie ist dafür.": "Está a favor.", "Sie ist dagegen.": "Está en contra.",

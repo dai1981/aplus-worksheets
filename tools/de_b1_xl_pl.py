@@ -151,7 +151,7 @@ RE[:0] = R([
     (r"^Q steht hier mit " + K + r"$", lambda m: "%s łączy się tu z przypadkiem %s" % (m.group(1), CASE[m.group(2)])),
     (r"^(der|die|das) ([^:\u2060]+): Q$", r"„\1 \2“ znaczy: \3"),
     (r"^(der|die|das) ([^:\u2060]+): ([^\u2060]+?)\.?$", r"„\1 \2“ znaczy: „\3“."),
-    (r"^Nur diese(?:r|s)? (\S+) findet (vormittags|nachmittags|abends|am Wochenende) statt\.",
+    (r"^Nur diese(?:r|s)? (.+?) findet (vormittags|nachmittags|abends|am Wochenende) statt\.",
      lambda m: "Tylko „%s“ odbywa się %s." % (m.group(1), TIME[m.group(2)])),
 ])
 
@@ -308,12 +308,13 @@ RQ = R([
     (r"Welche Endung ist richtig\?", r"Która końcówka jest poprawna?"),
     (r"Welche Form passt\?", r"Która forma pasuje?"),
     (r"Welches Verb passt\?", r"Który czasownik pasuje?"),
+    (r"Welches Wort hat \(fast\) die gleiche Bedeutung wie (<b>.+?</b>)\?", r"Które słowo ma (prawie) takie samo znaczenie jak \1?"),
     (r"Welches Wort passt\?", r"Które słowo pasuje?"),
     (r"Was passt\?", r"Co pasuje?"),
 ])
 for i, (p_, r_) in enumerate(RQ):
     RQ[i] = (re.compile(p_.pattern.replace("^", "(?:^|(?<=\\u2060)|(?<=> ))", 1) if p_.pattern.startswith("^") else p_.pattern), r_)
-QLEFT = re.compile(r"Was passt|passt\?|Ergänzen Sie|ist richtig\?|Welche[rs]? [A-ZÄÖÜ]\w+ (passt|ist)|Wer ist dafür|Wer ist dagegen|Was meint|Wozu |antworten Sie")
+QLEFT = re.compile(r"gleiche Bedeutung|Was passt|passt\?|Ergänzen Sie|ist richtig\?|Welche[rs]? [A-ZÄÖÜ]\w+ (passt|ist)|Wer ist dafür|Wer ist dagegen|Was meint|Wozu |antworten Sie")
 CH = {"Anzeige A": "Ogłoszenie A", "Anzeige B": "Ogłoszenie B", "Anzeige C": "Ogłoszenie C", "Anzeige D": "Ogłoszenie D", "Keine Anzeige passt.": "Żadne ogłoszenie nie pasuje.",
       "niemand": "nikt", "Er ist dafür.": "Jest za.", "Er ist dagegen.": "Jest przeciw.", "Er ist noch unentschieden.": "Jeszcze nie zdecydował.",
       "Er sieht Vor- und Nachteile.": "Widzi zalety i wady.", "Sie ist dafür.": "Jest za.", "Sie ist dagegen.": "Jest przeciw.",
