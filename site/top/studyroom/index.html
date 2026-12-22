@@ -88,6 +88,18 @@ body{color:var(--ink);}
 .js-m.me div{background:#fff3e0;border-color:#ffd8a8;}
 .js-m span{display:block;font-size:0.7rem;color:var(--mu);margin:0 4px 1px;}
 .js-empty{color:var(--mu);font-size:0.85rem;margin:auto;}
+.js-m span .js-re{display:inline-flex;align-items:center;gap:2px;background:none;border:0;padding:0 2px;margin-left:6px;font-size:0.7rem;font-weight:700;color:var(--gd);cursor:pointer;vertical-align:middle;}
+.js-m span .js-re:hover{text-decoration:underline;}
+.js-m .js-rq{display:block;margin:0 0 2px;font-size:0.72rem;color:var(--mu);border-left:3px solid #9fc9b0;padding:1px 6px;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.js-m.me .js-rq{display:inline-block;}
+.js-m.tome div{border-color:#f0a24b;box-shadow:0 0 0 2px #ffe3bf;}
+.js-m.flash div{animation:js-flash 1.2s;}
+@keyframes js-flash{0%,60%{background:#fff3b0;}}
+.js-rbar{display:flex;align-items:center;gap:6px;margin-top:8px;background:#eef7f1;border-radius:8px;padding:5px 8px;font-size:0.8rem;color:var(--gd);font-weight:700;}
+.js-rbar[hidden]{display:none;}
+.js-rbar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.js-rbar button{background:none;border:0;color:var(--mu);font-size:1rem;line-height:1;cursor:pointer;padding:0 4px;}
+.js-cnote{font-size:0.74rem;color:var(--mu);margin-top:4px;line-height:1.5;padding:6px 8px;background:#f6f9f7;border-radius:8px;}
 .js-cform{display:flex;gap:6px;margin-top:8px;}
 .js-cform input{flex:1;min-width:0;}
 .js-msg{color:#c0392b;font-size:0.85rem;min-height:1.2em;margin-top:6px;}
@@ -453,12 +465,14 @@ body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI","No
     </div>
     <div id="js-pane-chat">
     <div class="js-chat" id="js-chat"><p class="js-empty" data-t="chat_empty"></p></div>
+    <div class="js-rbar" id="js-rbar" hidden><span id="js-rbar-t"></span><button type="button" id="js-rbar-x">×</button></div>
     <div class="js-cform">
       <input id="js-body" maxlength="80" autocomplete="off" disabled>
       <button class="js-btn" id="js-send" type="button"></button>
     </div>
     <div class="js-chatnote" data-t="chat_rule"></div>
     <div class="js-msg" id="js-cmsg"></div>
+    <div class="js-cnote" id="js-cnote"></div>
     </div>
     <!-- 先生に聞く -->
     <div id="js-pane-ask" hidden style="display:none">
@@ -488,7 +502,7 @@ body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI","No
           <button type="button" class="js-btn js-ask-send" id="js-ask-send">先生に送る</button>
         </div>
         <div class="js-ask-note" id="js-ask-note">科目：英検・今日あと3回質問できます</div>
-        <div class="js-ask-pub">質問と回答は、基本的に質問内容だけがみんなに公開されます。名前・学校・連絡先などの個人情報は書かないでね。公開を希望しないときは、質問文に「非公開希望」と書いてね。</div>
+        <div class="js-ask-pub">質問内容は、みんなに公開されます。名前・学校・連絡先などの個人情報は書かないでね。公開を希望しないときは、質問文に「非公開希望」と書いてね。</div>
         <div class="js-msg" id="js-ask-msg"></div>
       </div>
       <div class="js-qa-list" id="js-qa-mine"></div>
@@ -1552,13 +1566,38 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   });
 
   // ---- チャット ----
+  var RP = {ja:{re:'返信', to:'{n}さんに返信', cancel:'返信をやめる', note:'※世界中の国から参加しています。メッセージには、ぜひ英語かその人の国の言語でも返信してあげてください。'},en:{"re": "Reply", "to": "Replying to {n}", "cancel": "Cancel reply", "note": "People join from all over the world. Try replying in English or in the other person's language."},zh:{"re": "回复", "to": "回复 {n}", "cancel": "取消回复", "note": "※来自世界各国的人都在这里学习。回复时，也可以试试用英语或对方国家的语言。"},tw:{"re": "回覆", "to": "回覆 {n}", "cancel": "取消回覆", "note": "※來自世界各國的人都在這裡讀書。回覆時，也可以試試用英文或對方國家的語言。"},ko:{"re": "답장", "to": "{n}님에게 답장", "cancel": "답장 취소", "note": "※전 세계에서 참여하고 있어요. 메시지에는 영어나 상대방 나라의 언어로도 답장해 보세요."},vi:{"re": "Trả lời", "to": "Trả lời {n}", "cancel": "Hủy trả lời", "note": "※Mọi người tham gia từ khắp nơi trên thế giới. Hãy thử trả lời bằng tiếng Anh hoặc ngôn ngữ của người đó nhé."},id:{"re": "Balas", "to": "Membalas {n}", "cancel": "Batal membalas", "note": "※Peserta datang dari seluruh dunia. Coba balas pesan dalam bahasa Inggris atau bahasa negara orang itu."}}[LANG];
+  var replyTo = null;
+  $('js-cnote').textContent = RP.note;
+  $('js-rbar-x').title = RP.cancel; $('js-rbar-x').setAttribute('aria-label', RP.cancel);
+  var RE_IC = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v5"/></svg>';
+  function setReply(m){
+    replyTo = m;
+    $('js-rbar').hidden = !m;
+    if(m){ $('js-rbar-t').textContent = RP.to.replace('{n}', m.n) + '：' + m.b; if(!$('js-body').disabled) $('js-body').focus(); }
+  }
+  $('js-rbar-x').addEventListener('click', function(){ setReply(null); });
+  var chatMsgs = {};
+  $('js-chat').addEventListener('click', function(e){
+    var b = e.target.closest('.js-re');
+    if(b){ var m = chatMsgs[b.getAttribute('data-re')]; if(m) setReply(m); return; }
+    var q = e.target.closest('.js-rq');
+    if(q){ var t = document.querySelector('.js-m[data-id="' + q.getAttribute('data-ri') + '"]'); if(t){ t.scrollIntoView({block:'center', behavior:'smooth'}); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); } }
+  });
   function loadChat(){
     api('chat', {since: lastChat}, function(d){
-      if(!d.ok || !d.msgs.length) return;
+      if(!d.ok) return;
+      // 先生が消した書き込みは、開いている画面からも消す
+      (d.hid || []).forEach(function(i){ var el = document.querySelector('.js-m[data-id="' + i + '"]'); if(el) el.remove(); if(replyTo && replyTo.id == i) setReply(null); });
+      if(!d.msgs.length) return;
       var box = $('js-chat'), atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 40 || !lastChat;
       if(!lastChat) box.innerHTML = '';
       box.insertAdjacentHTML('beforeend', d.msgs.map(function(m){
-        return '<div class="js-m' + (m.me ? ' me' : '') + '"><span>' + esc(m.n) + '・' + m.t + '</span><div>' + esc(m.b) + '</div></div>';
+        chatMsgs[m.id] = m;
+        return '<div class="js-m' + (m.me ? ' me' : '') + (m.rme ? ' tome' : '') + '" data-id="' + m.id + '"><span>' + esc(m.n) + '・' + m.t
+          + (m.me ? '' : '<button type="button" class="js-re" data-re="' + m.id + '">' + RE_IC + esc(RP.re) + '</button>') + '</span>'
+          + (m.ri ? '<a class="js-rq" data-ri="' + m.ri + '">' + RE_IC + ' ' + esc(m.rn) + '：' + esc(m.rb) + '</a>' : '')
+          + '<div>' + esc(m.b) + '</div></div>';
       }).join(''));
       lastChat = d.msgs[d.msgs.length-1].id;
       if(atEnd) box.scrollTop = box.scrollHeight;
@@ -1580,10 +1619,10 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   function send(){
     var b = $('js-body').value.trim(); if(!b) return;
     $('js-send').disabled = true;
-    api('post', {body: b}, function(d){
+    api('post', replyTo ? {body: b, re: replyTo.id} : {body: b}, function(d){
       $('js-send').disabled = !inRoom;
       $('js-cmsg').textContent = d.ok ? '' : (ERR[d.err] || '');
-      if(d.ok){ $('js-body').value = ''; loadChat(); }
+      if(d.ok){ $('js-body').value = ''; setReply(null); loadChat(); }
     });
   }
   $('js-send').addEventListener('click', send);
