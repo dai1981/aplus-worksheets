@@ -147,6 +147,9 @@ ID_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|
                       r"und|oder|nicht|señal|coche|kierowca|vägmärke|verkeer|polis|kenderaan|lesen|memandu|kerana)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 
 NL_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|risposta|parola|significato|della|nella|resposta|lacuna|frase|você)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡ãõç]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
+ID_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|kerana|jawapan|ayat|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|risposta|parola|significato|resposta|lacuna|você|antwoord|zin)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡ãõç]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
+KO_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|kamu|yang|dengan|bạn|của|và|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|risposta|parola|significato|resposta|lacuna|você|antwoord)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡ơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹđ]|[ぁ-んァ-ヶ]|[一-龥]")
+VI_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|kamu|yang|dengan|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|risposta|parola|significato|resposta|lacuna|você|antwoord)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 PT_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|risposta|parola|significato|della|nella)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 IT_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|phrase)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 FR_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|pone|frase|oración|también)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
@@ -649,6 +652,66 @@ CONF = {
               "budowy tekstu i odpowiednich zdań. Testy modelowe są na stronie Goethe-Institut."),
         grades={"czytanie": (1, "Czytanie", "de_gb1_d1"), "gramatyka": (2, "Gramatyka", "de_gb1_d2"), "slownictwo": (3, "Słownictwo", "de_gb1_d3"),
                 "pisanie-i-mowienie": (4, "Pisanie i mówienie", "de_gb1_d4")}),
+    "id-dtz": dict(
+        country="id", subject="dtz", seed=16000000, bad=ID_B1_WORDS, lang="id",
+        seo="DTZ bahasa Jerman – %s: 1000 soal dengan penjelasan dalam bahasa Indonesia",
+        code="Deutsch-Test für Zuwanderer (DTZ, A2–B1): %s",
+        tail=" (latihan untuk Deutsch-Test für Zuwanderer, DTZ, ujian bahasa Jerman tingkat A2–B1 bagi orang yang pindah ke Jerman, sesuai program kursus integrasi; penjelasan dalam bahasa Indonesia)",
+        note=("Ini latihan buatan situs ini dengan gaya DTZ, bukan soal ujian asli. Tugasnya dalam bahasa Jerman, seperti di ujian; "
+              "petunjuk dan penjelasannya dalam bahasa Indonesia. Di sini kamu tidak berlatih mendengar dan berbicara langsung; "
+              "bagian menulis dan berbicara mengajarkan kalimat yang berguna dan ungkapan tetap. Contoh ujian diterbitkan oleh telc dan BAMF."),
+        grades={"membaca": (1, "Membaca", "de_dtz_d1"), "sprachbausteine-tata-bahasa-dan-kosakata": (2, "Sprachbausteine, tata bahasa dan kosakata", "de_dtz_d2"),
+                "menulis-dan-berbicara": (3, "Menulis dan berbicara", "de_dtz_d3")}),
+    "id-b1": dict(
+        country="id", subject="goethe-zertifikat-b1", seed=16100000, bad=ID_B1_WORDS, lang="id",
+        seo="Goethe-Zertifikat B1 bahasa Jerman – %s: 1000 soal dengan penjelasan dalam bahasa Indonesia",
+        code="Goethe-Zertifikat B1: %s",
+        tail=" (latihan untuk Goethe-Zertifikat B1 bahasa Jerman, tingkat B1 Kerangka Acuan Umum Eropa untuk Bahasa: membaca, menulis dan berbicara dengan tata bahasa dan kosakata; penjelasan dalam bahasa Indonesia)",
+        note=("Ini latihan buatan situs ini dengan gaya Goethe-Zertifikat B1, bukan soal ujian asli. Tugasnya dalam bahasa Jerman, seperti di ujian; "
+              "petunjuk dan penjelasannya dalam bahasa Indonesia. Di sini kamu tidak berlatih mendengar; bagian menulis dan berbicara mengajarkan ungkapan tetap, "
+              "susunan teks dan kalimat yang tepat. Contoh ujian ada di situs Goethe-Institut."),
+        grades={"membaca": (1, "Membaca", "de_gb1_d1"), "tata-bahasa": (2, "Tata bahasa", "de_gb1_d2"), "kosakata": (3, "Kosakata", "de_gb1_d3"),
+                "menulis-dan-berbicara": (4, "Menulis dan berbicara", "de_gb1_d4")}),
+    "ko-dtz": dict(
+        country="kr", subject="dtz", seed=16400000, bad=KO_B1_WORDS, lang="ko",
+        seo="독일어 DTZ %s: 한국어 해설이 있는 연습 문제 1000개",
+        code="Deutsch-Test für Zuwanderer (DTZ, A2–B1): %s",
+        tail=" (독일 이민자를 위한 A2–B1 수준 독일어 시험 Deutsch-Test für Zuwanderer(DTZ) 대비 연습 문제, 통합 과정 기본 교육과정에 따름, 한국어 해설)",
+        note=("이 사이트가 DTZ 형식에 맞추어 만든 연습 문제이며 실제 시험 문제가 아닙니다. 과제는 시험처럼 독일어로 되어 있고, "
+              "안내와 해설은 한국어입니다. 듣기와 실제 말하기는 여기서 연습하지 않으며, 쓰기와 말하기 문제로는 쓸모 있는 문장과 "
+              "정해진 표현을 익힙니다. 공식 모의 문제는 telc와 BAMF가 공개합니다."),
+        grades={"reading": (1, "읽기", "de_dtz_d1"), "sprachbausteine-grammar-and-vocabulary": (2, "Sprachbausteine, 문법, 어휘", "de_dtz_d2"),
+                "writing-and-speaking": (3, "쓰기와 말하기", "de_dtz_d3")}),
+    "ko-b1": dict(
+        country="kr", subject="goethe-zertifikat-b1", seed=16500000, bad=KO_B1_WORDS, lang="ko",
+        seo="독일어 Goethe-Zertifikat B1 %s: 한국어 해설이 있는 연습 문제 1000개",
+        code="Goethe-Zertifikat B1: %s",
+        tail=" (유럽 언어 공통 기준 B1 수준의 독일어 시험 Goethe-Zertifikat B1 대비 연습 문제: 읽기, 쓰기, 말하기와 문법, 어휘, 한국어 해설)",
+        note=("이 사이트가 Goethe-Zertifikat B1 형식에 맞추어 만든 연습 문제이며 실제 시험 문제가 아닙니다. 과제는 시험처럼 독일어로 되어 있고, "
+              "안내와 해설은 한국어입니다. 듣기는 여기서 연습하지 않으며, 쓰기와 말하기 문제로는 정해진 표현, 글의 구성, "
+              "알맞은 문장을 익힙니다. 모의 문제는 괴테 인스티투트 누리집에 있습니다."),
+        grades={"reading": (1, "읽기", "de_gb1_d1"), "grammar": (2, "문법", "de_gb1_d2"), "vocabulary": (3, "어휘", "de_gb1_d3"),
+                "writing-and-speaking": (4, "쓰기와 말하기", "de_gb1_d4")}),
+    "vi-dtz": dict(
+        country="vn", subject="dtz", seed=16200000, bad=VI_B1_WORDS, lang="vi",
+        seo="DTZ tiếng Đức – %s: 1000 câu hỏi có giải thích bằng tiếng Việt",
+        code="Deutsch-Test für Zuwanderer (DTZ, A2–B1): %s",
+        tail=" (bài luyện cho Deutsch-Test für Zuwanderer, DTZ, kỳ thi tiếng Đức trình độ A2–B1 dành cho người nhập cư vào Đức, theo chương trình các khóa hội nhập; giải thích bằng tiếng Việt)",
+        note=("Đây là bài luyện do trang này soạn theo phong cách DTZ, không phải đề thi thật. Đề bài bằng tiếng Đức, như trong kỳ thi; "
+              "hướng dẫn và giải thích bằng tiếng Việt. Ở đây không luyện nghe và nói trực tiếp; "
+              "phần viết và nói giúp bạn học những câu hữu ích và cách diễn đạt cố định. Đề mẫu do telc và BAMF công bố."),
+        grades={"doc": (1, "Đọc", "de_dtz_d1"), "sprachbausteine-ngu-phap-va-tu-vung": (2, "Sprachbausteine, ngữ pháp và từ vựng", "de_dtz_d2"),
+                "viet-va-noi": (3, "Viết và nói", "de_dtz_d3")}),
+    "vi-b1": dict(
+        country="vn", subject="goethe-zertifikat-b1", seed=16300000, bad=VI_B1_WORDS, lang="vi",
+        seo="Goethe-Zertifikat B1 tiếng Đức – %s: 1000 câu hỏi có giải thích bằng tiếng Việt",
+        code="Goethe-Zertifikat B1: %s",
+        tail=" (bài luyện cho Goethe-Zertifikat B1 tiếng Đức, trình độ B1 theo Khung tham chiếu chung châu Âu về ngôn ngữ: đọc, viết và nói cùng ngữ pháp và từ vựng; giải thích bằng tiếng Việt)",
+        note=("Đây là bài luyện do trang này soạn theo phong cách Goethe-Zertifikat B1, không phải đề thi thật. Đề bài bằng tiếng Đức, như trong kỳ thi; "
+              "hướng dẫn và giải thích bằng tiếng Việt. Ở đây không luyện nghe; phần viết và nói giúp bạn học cách diễn đạt cố định, "
+              "bố cục bài viết và những câu phù hợp. Đề mẫu có trên trang của Goethe-Institut."),
+        grades={"doc": (1, "Đọc", "de_gb1_d1"), "ngu-phap": (2, "Ngữ pháp", "de_gb1_d2"), "tu-vung": (3, "Từ vựng", "de_gb1_d3"),
+                "viet-va-noi": (4, "Viết và nói", "de_gb1_d4")}),
     "nl-dtz": dict(
         country="nl", subject="dtz", seed=15800000, bad=NL_B1_WORDS, lang="nl",
         seo="DTZ Duits – %s: 1000 vragen met uitleg in het Nederlands",
