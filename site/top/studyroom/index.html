@@ -984,7 +984,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   var gLastT = 0, gYay = false;
   function goalDraw(){
     var g = gGet(), el = $('js-goal'); if(!el) return;
-    if(!g.m){ el.innerHTML = '<button type="button" class="js-goal-set" id="js-goal-set"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>' + esc(GT.set) + '</button>'; return; }
+    if(!g.m){ el.innerHTML = '<button type="button" class="js-goal-set" id="js-goal-set"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-3 4.5 3 4.5H5" fill="currentColor"/></svg>' + esc(GT.set) + '</button>'; return; }
     var done = Math.floor(gLastT / 60), pc = Math.min(100, done / g.m * 100), ok = done >= g.m;
     var sub = (g.f ? '<span><i>' + esc(GT.fin) + '</i>' + esc(g.f) + '</span>' : '') + (g.w ? '<span><i>' + esc(GT.wk) + '</i>' + esc(g.w) + '</span>' : '');
     el.innerHTML = '<div class="js-goal-box' + (ok ? ' ok' : '') + '" id="js-goal-set" role="button" tabindex="0"><div class="js-goal-h">' + esc(GT.today) + ' <b>' + (ok ? esc(GT.done) + ' ' : '') + done + GT.of + gMinTxt(g.m) + '</b><em>' + esc(GT.edit) + '</em></div>'
@@ -1189,16 +1189,17 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   }
 
   // 今日の目標：頭のまわりの輪（どこまで来たか）と、左に目標の分
-  function goalRing(p, x, y){
+  function goalRing(p, x, y, pill){
     var gm = p.me ? (gGet().m || 0) : (p.gm || 0); if(!gm) return '';
     var pr = Math.min(1, (p.td || 0) / 60 / gm), ok = pr >= 1, R = 13, C = 2 * Math.PI * R, cx = x + 42, cy = y + 40;
-    var X = x - 4, Y = y + 25;
-    var ic = '<circle cx="' + (X+8.5) + '" cy="' + (Y+10.5) + '" r="4.3" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="' + (X+8.5) + '" cy="' + (Y+10.5) + '" r="1.6" fill="#fff"/>';
-    var tx = ok ? '<text x="' + (X+25) + '" y="' + (Y+14.6) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff"' + (Array.from(GT.ok2).length > 2 ? ' textLength="19" lengthAdjust="spacingAndGlyphs"' : '') + '>' + esc(GT.ok2) + '</text>'
-      : '<text x="' + (X+25) + '" y="' + (Y+14.8) + '" text-anchor="middle" font-weight="800" fill="#fff"' + (String(gm).length >= 3 ? ' textLength="20" lengthAdjust="spacingAndGlyphs"' : '') + '><tspan font-size="12.5">' + gm + '</tspan><tspan font-size="8">' + esc(GT.min) + '</tspan></text>';
+    var X = x - 5, Y = y + 25, W = 41, n3 = String(gm).length >= 3;
+    var ic = '<path d="M' + (X+6.5) + ' ' + (Y+4.5) + 'v12.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M' + (X+7) + ' ' + (Y+5) + 'h7.2l-2 2.7 2 2.7h-7.2z" fill="#fff"/>';
+    var tx = ok ? '<text x="' + (X+26.5) + '" y="' + (Y+14.5) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">' + esc(GT.ok2) + '</text>'
+      : '<text x="' + (X+27) + '" y="' + (Y+14.6) + '" text-anchor="middle" font-weight="800" fill="#fff"><tspan font-size="' + (n3 ? 10.5 : 12) + '">' + gm + '</tspan><tspan font-size="' + (n3 ? 7 : 8) + '">' + esc(GT.min) + '</tspan></text>';
+    if(pill) return '<g class="gpill' + (ok ? ' ok' : '') + '">' + '<rect x="' + X + '" y="' + Y + '" width="' + W + '" height="21" rx="10.5" fill="' + (ok ? '#f2b705' : '#f08c00') + '" stroke="#fff" stroke-width="1.5"/>' + ic + tx + '</g>';
     return '<g class="gring' + (ok ? ' ok' : '') + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="' + (ok ? '#ffe27a' : '#f3e1c4') + '" stroke-width="2.6"/>'
       + (ok ? '' : '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="#f08c00" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="' + (C * pr).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>')
-      + '<rect x="' + X + '" y="' + Y + '" width="40" height="21" rx="10.5" fill="' + (ok ? '#f2b705' : '#f08c00') + '" stroke="#fff" stroke-width="1.5"/>' + ic + tx + '</g>';
+      + '</g>';
   }
   // 1人分の席
   function seatSvg(p, i, cls){
@@ -1224,6 +1225,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     if(st >= 3) s += '<path d="M' + (x+35) + ' ' + (y+32) + 'l-1.5-7 4.5 3.5 3.5-5.5 3.5 5.5 4.5-3.5-1.5 7z" fill="#ffc533" stroke="#e0a100" stroke-width=".8" stroke-linejoin="round"/>';
     s += '</g>';
     s += '<path d="M' + (x+27) + ' ' + (y+63) + 'q0-13 15-13t15 13z" fill="' + col + '"/>';
+    s += goalRing(p, x, y, true);
     s += '<text x="' + (x+8) + '" y="' + (y+58) + '" font-size="11" fill="#9aa7a2" font-weight="700">' + p.seat + '</text>';
     // 応援の数
     // 応援ボタン（ハート）：ほかの人の席は「応援」ボタン、自分の席はもらった数
