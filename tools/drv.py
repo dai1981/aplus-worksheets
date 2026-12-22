@@ -151,6 +151,7 @@ ID_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text s
 KO_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|kamu|yang|dengan|bạn|của|và|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|risposta|parola|significato|resposta|lacuna|você|antwoord)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡ơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹđ]|[ぁ-んァ-ヶ]|[一-龥]")
 VI_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|kamu|yang|dengan|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|risposta|parola|significato|resposta|lacuna|você|antwoord)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 SV_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|het|een|niet|antwoord|ikke|hvad|hvilket|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|risposta|parola|significato|resposta|lacuna|você)\b|[æøÆØąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
+NB_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|het|een|niet|antwoord|och|inte|vad|också|mycket|frågan|hvad|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|risposta|parola|significato|resposta|lacuna|você)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 PT_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|risposta|parola|significato|della|nella)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 IT_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|phrase)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 FR_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|pone|frase|oración|también)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
@@ -753,6 +754,26 @@ CONF = {
               "hur en text byggs upp och passande meningar. Modellprov finns på Goethe-Institutets webbplats."),
         grades={"lasa": (1, "Läsa", "de_gb1_d1"), "grammatik": (2, "Grammatik", "de_gb1_d2"), "ordforrad": (3, "Ordförråd", "de_gb1_d3"),
                 "skriva-och-tala": (4, "Skriva och tala", "de_gb1_d4")}),
+    "nb-dtz": dict(
+        country="no", subject="dtz", seed=16800000, bad=NB_B1_WORDS, lang="nb",
+        seo="DTZ i tysk – %s: 1000 oppgaver med forklaringer på norsk",
+        code="Deutsch-Test für Zuwanderer (DTZ, A2–B1): %s",
+        tail=" (øvelser til Deutsch-Test für Zuwanderer, DTZ, den tyske prøven på nivå A2–B1 for dem som flytter til Tyskland, etter programmet for integreringskursene; forklaringer på norsk)",
+        note=("Dette er egne øvelser på dette nettstedet i samme stil som DTZ, ikke ekte eksamensoppgaver. Oppgavene er på tysk, som på prøven; "
+              "instruksjoner og forklaringer er på norsk. Lytteforståelse og muntlig samtale øver du ikke på her; "
+              "delene om å skrive og snakke lærer deg nyttige setninger og faste fraser. Modellprøver publiseres av telc og BAMF."),
+        grades={"lese": (1, "Lese", "de_dtz_d1"), "sprachbausteine-grammatikk-og-ordforrad": (2, "Sprachbausteine, grammatikk og ordforråd", "de_dtz_d2"),
+                "skrive-og-snakke": (3, "Skrive og snakke", "de_dtz_d3")}),
+    "nb-b1": dict(
+        country="no", subject="goethe-zertifikat-b1", seed=16900000, bad=NB_B1_WORDS, lang="nb",
+        seo="Goethe-Zertifikat B1 i tysk – %s: 1000 oppgaver med forklaringer på norsk",
+        code="Goethe-Zertifikat B1: %s",
+        tail=" (øvelser til Goethe-Zertifikat B1 i tysk, nivå B1 i Det felles europeiske rammeverket for språk: lese, skrive og snakke med grammatikk og ordforråd; forklaringer på norsk)",
+        note=("Dette er egne øvelser på dette nettstedet i samme stil som Goethe-Zertifikat B1, ikke ekte eksamensoppgaver. Oppgavene er på tysk, som på prøven; "
+              "instruksjoner og forklaringer er på norsk. Lytteforståelse øver du ikke på her; delene om å skrive og snakke lærer deg faste fraser, "
+              "hvordan en tekst bygges opp, og passende setninger. Modellprøver finnes på nettstedet til Goethe-Institut."),
+        grades={"lese": (1, "Lese", "de_gb1_d1"), "grammatikk": (2, "Grammatikk", "de_gb1_d2"), "ordforrad": (3, "Ordforråd", "de_gb1_d3"),
+                "skrive-og-snakke": (4, "Skrive og snakke", "de_gb1_d4")}),
     "pt-dtz": dict(
         country="br", subject="dtz", seed=15600000, bad=PT_B1_WORDS, lang="pt",
         seo="DTZ de alemão – %s: 1000 questões com explicações em português",

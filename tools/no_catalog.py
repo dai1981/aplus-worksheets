@@ -44,6 +44,8 @@ def main():
     json.dump(c, open(p, "w"), ensure_ascii=False, indent=1)
     import no_teoriprove_catalog
     no_teoriprove_catalog.main()
+    import no_b1_catalog
+    no_b1_catalog.main()
 
 
 if __name__ == "__main__":
