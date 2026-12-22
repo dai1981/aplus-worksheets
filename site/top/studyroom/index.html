@@ -1313,7 +1313,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
 
   // ---- 演出 ----
   function slotOfSeat(seat){ return slots.indexOf(seat); }
-  function fx(html, ms){
+  function fxUp(html, ms){   // 下の var fx（タイマー・音の設定）と名前が重なって動かなかったので別の名前に
     var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     g.innerHTML = html; $('js-fx').appendChild(g);
     setTimeout(function(){ if(g.parentNode) g.parentNode.removeChild(g); }, ms || 1800);
@@ -1325,7 +1325,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
       var a = Math.random() * Math.PI * 2, d = 24 + Math.random() * (big ? 46 : 30);
       s += '<rect class="cf" x="' + (cx-2) + '" y="' + (cy-3) + '" width="4" height="7" rx="1" fill="' + cols[k % cols.length] + '" style="--dx:' + (Math.cos(a)*d).toFixed(0) + 'px;--dy:' + (Math.sin(a)*d - 10).toFixed(0) + 'px;--r:' + (Math.random()*540-270).toFixed(0) + 'deg;animation-delay:' + (Math.random()*.15).toFixed(2) + 's"/>';
     }
-    fx(s, 1700);
+    fxUp(s, 1700);
   }
   // 応援されたとき：ハートがふわっと上がる
   function stars(seat){
@@ -1335,7 +1335,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
       var sx = q.x + 30 + k * 12, sy = q.y + 30 - (k % 2) * 6;
       s += '<path class="star" d="' + heartPath(sx, sy, 6) + '" fill="#ff4d7d" stroke="#fff" stroke-width=".8" style="animation-delay:' + (k * .15) + 's"/>';
     }
-    fx(s, 2100);
+    fxUp(s, 2100);
   }
   function heartPath(cx, cy, r){
     return 'M' + cx + ' ' + (cy + r * .85).toFixed(1)
@@ -1403,20 +1403,30 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     }
   }
 
-  // 席を押して応援
-  $('js-seats').addEventListener('click', function(e){
-    var g = e.target.closest ? e.target.closest('.seat.other') : null; if(!g) return;
-    var seat = +g.getAttribute('data-seat');
-    if(!inRoom){ toast(T('cheer_in')); return; }
+  // 席を押して応援。席は通信のたびに描き直され、押している間に描き直されるとブラウザは click を出さないので、
+  // 押した席を覚えておき、指をはなした時に受ける。ハートはサーバーの返事を待たずにすぐ出す
+  var chDown = null, chWait = null;
+  function cheerSeat(seat){
+    var c0 = $('js-seats').querySelector('.seat[data-seat="' + seat + '"] .cheer'); if(c0) c0.classList.add('pop');
+    if(!inRoom){ if(leftNow){ toast(T('cheer_in')); return; } stars(seat); chWait = {s: seat, r: ROOM, t: Date.now()}; setTimeout(function(){ if(chWait && !inRoom){ chWait = null; toast(T('cheer_in')); } }, 4000); return; }   // 入室の途中なら、入ってから送る
+    stars(seat); sendCheer(seat);
+  }
+  function sendCheer(seat){
     api('cheer', {to: seat}, function(d){
-      if(!d.ok) return;
-      if(d.err){ toast(d.err === 'cheer_wait' ? T('cheer_wait') : T('cheer_ng')); render(d, true); return; }
-      stars(seat); render(d, true);
-      var cg = $('js-seats').querySelector('.seat[data-seat="' + seat + '"] .cheer'); if(cg) cg.classList.add('pop');
+      if(!d.ok){ toast(T('cheer_ng')); return; }
+      render(d, true);
+      if(d.err){ toast(d.err === 'cheer_wait' ? T('cheer_wait') : T('cheer_ng')); return; }
       var tp = (d.room || []).filter(function(x){ return x.seat === seat; })[0];
       if(tp) toast(T('cheer_sent', {n: tp.n}));
     });
-  });
+  }
+  function cheerWaiting(){ var w = chWait; chWait = null; if(w && w.r === ROOM && Date.now() - w.t < 10000) sendCheer(w.s); }
+  function seatOf(e){ var g = e.target.closest ? e.target.closest('.seat.other') : null; return g ? +g.getAttribute('data-seat') : 0; }
+  if(window.PointerEvent){
+    $('js-seats').addEventListener('pointerdown', function(e){ var n = seatOf(e); chDown = n && !e.button ? {s: n, x: e.clientX, y: e.clientY} : null; });
+    document.addEventListener('pointerup', function(e){ var d = chDown; chDown = null; if(d && Math.abs(e.clientX - d.x) < 14 && Math.abs(e.clientY - d.y) < 14) cheerSeat(d.s); });
+    document.addEventListener('pointercancel', function(){ chDown = null; });
+  } else $('js-seats').addEventListener('click', function(e){ var n = seatOf(e); if(n) cheerSeat(n); });
   setInterval(drawSky, 60000);
   drawSky();
 
@@ -1659,7 +1669,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     $('js-send').textContent = T('send');
     $('js-body').placeholder = on ? T('ph_in') : T('ph_out');
     clearInterval(beatT); clearInterval(tickT);
-    if(on){ tick(); tickT = setInterval(tick, 1000); startBeat(); keepScreen(true); }
+    if(on){ tick(); tickT = setInterval(tick, 1000); startBeat(); keepScreen(true); setTimeout(cheerWaiting, 0); }
     else keepScreen(false);
   }
   function startBeat(){ clearInterval(beatT); beatT = setInterval(function(){ idleCheck(); room('beat', acted ? {ok: '1'} : null); acted = false; }, 20000); }
