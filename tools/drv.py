@@ -146,6 +146,7 @@ KO_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|
 ID_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
                       r"und|oder|nicht|señal|coche|kierowca|vägmärke|verkeer|polis|kenderaan|lesen|memandu|kerana)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 
+ES_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|correct|sentence|text says|bir|için|cümle|jest|oraz|zdanie)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆ]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 PL_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|correct|sentence|text says|bir|ve|için|cümle)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 TR_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|correct|sentence|text says|"
                          r"I(?:leri|ki|lk|şaret|nsan|ç|çin|zin|lgili|yi|htiyaç|ndir|stanbul|zmir)\w*)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
@@ -644,6 +645,26 @@ CONF = {
               "budowy tekstu i odpowiednich zdań. Testy modelowe są na stronie Goethe-Institut."),
         grades={"czytanie": (1, "Czytanie", "de_gb1_d1"), "gramatyka": (2, "Gramatyka", "de_gb1_d2"), "slownictwo": (3, "Słownictwo", "de_gb1_d3"),
                 "pisanie-i-mowienie": (4, "Pisanie i mówienie", "de_gb1_d4")}),
+    "es-dtz": dict(
+        country="es", subject="dtz", seed=15000000, bad=ES_B1_WORDS, lang="es",
+        seo="DTZ de alemán – %s: 1000 preguntas con explicaciones en español",
+        code="Deutsch-Test für Zuwanderer (DTZ, A2–B1): %s",
+        tail=" (ejercicios para el Deutsch-Test für Zuwanderer, DTZ, el examen de alemán de nivel A2–B1 para inmigrantes en Alemania, según el programa de los cursos de integración; explicaciones en español)",
+        note=("Son ejercicios propios al estilo del DTZ, no preguntas reales del examen. Las tareas están en alemán, como en el examen; "
+              "las instrucciones y las explicaciones están en español. Aquí no se practica la comprensión auditiva ni el examen oral en vivo; "
+              "las partes de expresión escrita y oral enseñan frases útiles y expresiones hechas. Los modelos de examen los publican telc y el BAMF."),
+        grades={"lectura": (1, "Lectura", "de_dtz_d1"), "sprachbausteine-gramatica-y-vocabulario": (2, "Sprachbausteine, gramática y vocabulario", "de_dtz_d2"),
+                "expresion-escrita-y-oral": (3, "Expresión escrita y oral", "de_dtz_d3")}),
+    "es-b1": dict(
+        country="es", subject="goethe-zertifikat-b1", seed=15100000, bad=ES_B1_WORDS, lang="es",
+        seo="Goethe-Zertifikat B1 de alemán – %s: 1000 preguntas con explicaciones en español",
+        code="Goethe-Zertifikat B1: %s",
+        tail=" (ejercicios para el Goethe-Zertifikat B1 de alemán, nivel B1 del Marco común europeo de referencia: lectura, expresión escrita y oral con gramática y vocabulario; explicaciones en español)",
+        note=("Son ejercicios propios al estilo del Goethe-Zertifikat B1, no preguntas reales del examen. Las tareas están en alemán, como en el examen; "
+              "las instrucciones y las explicaciones están en español. Aquí no se practica la comprensión auditiva; las partes de expresión escrita y oral "
+              "enseñan expresiones hechas, la estructura del texto y frases adecuadas. Los modelos de examen están en la web del Goethe-Institut."),
+        grades={"lectura": (1, "Lectura", "de_gb1_d1"), "gramatica": (2, "Gramática", "de_gb1_d2"), "vocabulario": (3, "Vocabulario", "de_gb1_d3"),
+                "expresion-escrita-y-oral": (4, "Expresión escrita y oral", "de_gb1_d4")}),
     "de": dict(
         country="de", subject="fuehrerschein", seed=9930000, bad=DE_WORDS, lang="de",
         seo="Führerschein-Theorie %s: 1000 Übungsfragen mit Lösungen",
