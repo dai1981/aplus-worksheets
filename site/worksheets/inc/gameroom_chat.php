@@ -42,14 +42,14 @@ function gr_new($cl, $id) {
     $d = gr_read('chat'); if (empty($d['m'])) return array('n' => 0, 'm' => array(), 'x' => array());
     if ($cl > $d['n']) $cl = 0;
     $o = array();
-    foreach ($d['m'] as $m) if ($m['i'] > $cl) $o[] = array($m['i'], $m['t'], $m['a'], $m['k'], $m['cc'], $m['id'] === $id ? 1 : 0, $m['x'], $m['m'], $m['r'], $m['s'],
+    foreach ($d['m'] as $m) if ($m['i'] > $cl && empty($m['h'])) $o[] = array($m['i'], $m['t'], $m['a'], $m['k'], $m['cc'], $m['id'] === $id ? 1 : 0, $m['x'], $m['m'], $m['r'], $m['s'],
         isset($m['re']) ? array($m['re'][0], $m['re'][1], $m['re'][2], $m['re'][3], $m['re'][4] === $id ? 1 : 0) : 0);
-    return array('n' => $d['n'], 'm' => array_slice($o, -40), 'x' => isset($d['x']) ? $d['x'] : array());
+    return array('n' => $d['n'], 'm' => array_slice($o, -40), 'x' => isset($d['x']) ? $d['x'] : array(), 'f' => empty($d['fix']) ? 0 : 1);
 }
 /* write one message. $who = [id, animal, n, country, room, seat]. Answer: '' or the reason why not */
 function gr_say($who, $x, $text, $re) {
     $now = time(); $id = $who[0];
-    if ($x < 0) { $text = gr_clean($text); if ($text === '') return 'empty'; } else $text = '';
+    if ($x < 0) { $text = gr_clean($text); if ($text === '') return 'empty'; if (gr_fixed()) return 'off'; } else $text = '';
     $why = ''; $log = true;
     $r = gr_file('chatu', function (&$d) use ($id, $x, $text, $now, &$why, &$log) {
         if (!isset($d['day']) || $d['day'] !== date('Y-m-d')) { $d['day'] = date('Y-m-d'); $d['salt'] = bin2hex(random_bytes(16)); $d['ip'] = array(); }
@@ -63,7 +63,7 @@ function gr_say($who, $x, $text, $re) {
         $n30 = count(array_filter($u['t'], function ($t) use ($now) { return $t > $now - 30; }));
         if ((isset($u['mu']) && $u['mu'] > $now) || $q['mu'] > $now) { $log = false; return 'mute'; }
         if ($u['l'] > $now - 3 || $n30 >= 5 || count($u['t']) >= 30 || count($q['t']) >= 60) { $log = false; return 'fast'; }   // a class may share one address
-        $u['l'] = $now; $u['t'][] = $now; $q['t'][] = $now;
+        $u['l'] = $now; $u['ip'] = $ip; $u['t'][] = $now; $q['t'][] = $now;
         if ($x < 0) {
             $short = array(); foreach (array_slice($u['x'], -4) as $o) if ($o[0] > $now - 90 && $o[1] !== '' && mb_strlen($o[1], 'UTF-8') <= 8) $short[] = $o[1];
             $why = gr_check($text, $short);
@@ -103,6 +103,37 @@ function gr_say($who, $x, $text, $re) {
     });
     return '';
 }
+/* only the ready-made phrases may be sent (a switch of the teacher's page) */
+function gr_fixed() { $d = gr_read('chat'); return !empty($d['fix']); }
+function gr_fix($on) { gr_file('chat', function (&$d) use ($on) { if (!isset($d['m'])) $d = array('n' => 0, 'm' => array(), 'x' => array()); $d['fix'] = $on ? 1 : 0; $d['_w'] = 1; }); }
+/* a player reports a message. Two reports from different devices at different addresses take it away for everybody
+   (one person alone cannot silence others); the teacher's page shows every report. Answer: '' or the reason why not */
+function gr_report($id, $i) {
+    $now = time(); $ip = '';
+    $r = gr_file('chatu', function (&$d) use ($id, $now, &$ip) {
+        if (!isset($d['day']) || $d['day'] !== date('Y-m-d')) { $d['day'] = date('Y-m-d'); $d['salt'] = bin2hex(random_bytes(16)); $d['ip'] = array(); }
+        $ip = substr(hash('sha256', $d['salt'] . (isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '')), 0, 16);
+        $q = isset($d['ip'][$ip]) ? $d['ip'][$ip] : array('t' => array(), 'b' => array(), 'mu' => 0);
+        $q['rp'] = array_values(array_filter(isset($q['rp']) ? $q['rp'] : array(), function ($t) use ($now) { return $t > $now - 3600; }));
+        if (count($q['rp']) >= 10) return 'fast';
+        $q['rp'][] = $now; $d['ip'][$ip] = $q; $d['_w'] = 1; return '';
+    });
+    if ($r !== '') return $r === null ? 'net' : $r;
+    $log = null;
+    gr_file('chat', function (&$d) use ($id, $i, $ip, $now, &$log) {
+        if (!isset($d['m'])) return;
+        foreach ($d['m'] as $k => $m) if ($m['i'] === $i && $m['id'] !== $id) {
+            $rp = isset($m['rp']) ? $m['rp'] : array();
+            foreach ($rp as $o) if ($o[0] === $id) return;
+            $rp[] = array($id, $ip); $d['m'][$k]['rp'] = array_slice($rp, -8); $d['_w'] = 1;
+            $n = count(array_unique(array_column($rp, 1)));
+            if ($n >= 2) { $d['m'][$k]['h'] = 1; $d['x'][] = $i; $d['x'] = array_values(array_slice(array_unique($d['x']), -20)); }
+            $log = array('t' => $now, 'id' => $m['id'], 'a' => $m['a'], 'k' => $m['k'], 'cc' => $m['cc'], 'r' => $m['r'], 'x' => $m['x'], 'm' => $m['m'], 'no' => $n >= 2 ? 'hid' : 'rep', 'mt' => $m['t']);
+        }
+    });
+    if ($log) gr_log($log);
+    return '';
+}
 /* for the teacher: take a message away, stop or free a device */
 function gr_remove($i) {
     gr_file('chat', function (&$d) use ($i) {
@@ -115,5 +146,7 @@ function gr_mute($id, $sec) {
     gr_file('chatu', function (&$d) use ($id, $sec) {
         if (!isset($d['u'][$id])) $d['u'][$id] = array('l' => time(), 't' => array(), 'b' => array(), 'x' => array());
         $d['u'][$id]['mu'] = $sec ? time() + $sec : 0; if (!$sec) $d['u'][$id]['b'] = array(); $d['_w'] = 1;
+        $ip = isset($d['u'][$id]['ip']) ? $d['u'][$id]['ip'] : '';                  // also the address, for a short time: a new device key does not help
+        if ($ip !== '' && isset($d['ip'][$ip])) { $d['ip'][$ip]['mu'] = $sec ? time() + 7200 : 0; if (!$sec) $d['ip'][$ip]['b'] = array(); }
     });
 }

@@ -56,7 +56,7 @@ const GR_RE_AD = '(?:(?:free|easy|fast|earn|make|win)\s+(?:money|cash|coins|gift
 /* Vietnamese with its accents (the same letters without accents are everyday words) */
 const GR_RE_VI = '(?<!\p{L})(?:địt|đjt|đụ|đéo|đếch|lồn|cặc|buồi|đĩ|điếm|cave|ngu|ngu\s*ngốc|óc\s*chó|chó\s*(?:má|đẻ|chết)|khốn\s*nạn|mất\s*dạy|vãi|đần|khùng|điên|câm\s*(?:mồm|miệng)|cút|đồ\s*(?:chó|lợn|ngu|khốn)|chết\s*(?:đi|mẹ|tiệt)|giết|giao\s*cấu|hiếp|dâm|khiêu\s*dâm|sex|thủ\s*dâm|bú|ma\s*túy|đánh\s*bạc|cờ\s*bạc|cá\s*độ|cá\s*cược|bọn\s*mọi|tàu\s*khựa)(?!\p{L})';
 /* Korean typed as single letters, before the letters are made one form */
-const GR_RE_JAMO = 'ㅅ\s*ㅂ|ㅆ\s*ㅂ|ㅂ\s*ㅅ|ㅄ|ㅈ\s*ㄹ|ㄲ\s*ㅈ|ㄷ\s*ㅊ|ㄴ\s*ㄱ\s*ㅁ|ㅁ\s*ㅊ|ㅗ|ㅈ\s*ㄴ|ㅅ\s*ㅋ|ㅈ\s*ㄲ|ㅇ\s*ㅁ';
+const GR_RE_JAMO = 'ㅂ\d?ㅅ|ㅅ\d?ㅂ|ㅅ\s*ㅂ|ㅆ\s*ㅂ|ㅂ\s*ㅅ|ㅄ|ㅈ\s*ㄹ|ㄲ\s*ㅈ|ㄷ\s*ㅊ|ㄴ\s*ㄱ\s*ㅁ|ㅁ\s*ㅊ|ㅗ|ㅈ\s*ㄴ|ㅅ\s*ㅋ|ㅈ\s*ㄲ|ㅇ\s*ㅁ';
 
 /* Japanese words that also turn up inside everyday words: they need a border. ($k = hiragana form, $r = as written) */
 const GR_RE_JA = '(?<!\p{Hiragana})ばか(?!り|ら|し)|ばか(?:やろ|だな|だろ|じゃ|じゃん|め$|$)|(?<!\p{Hiragana})あほ(?!うどり)|あほ(?:か|や|だ|$)|(?<![\p{Han}\p{Hiragana}])くそ|くそ(?:げえ|げい|がき|やろ|ったれ|むか|すぎ)|(?<!\p{Hiragana})うざ|(?<!\p{Hiragana})きも(?:い|っ|す|$)|(?<!\p{Hiragana})ぶす(?!っ)|(?<!\p{Hiragana})でぶ|(?<!\p{Hiragana})はげ(?!ま|し|た|み|わ|つ)|(?<![とこどんご])ころ(?:す(?!け)|した|して|し$)|(?<!\p{Hiragana})だまれ|(?<!\p{Hiragana})ざこ(?!ね)|(?<!\p{Hiragana})えっち(?!ら)|^えろ(?:い|$)|(?<!\p{Hiragana})ちんちん(?!電車)|(?<!が)まんこ(?!う)|(?<!\p{Hiragana})うんこ(?!ちら|れ|の|う|ん|こ)|(?<!\p{Hiragana})うんち(?!ょ|ゃ|が)|(?<!\p{Hiragana})のろま';
@@ -68,6 +68,26 @@ const GR_RE_KO_AD = '카지노|바카라|(?<!\p{Hangul})토토(?!로)|도박|배
 const GR_RE_VI_CONTACT = '(?<!\p{L})(?:số\s*(?:điện\s*thoại|đt)|kết\s*bạn|nhắn\s*(?:tin\s*)?riêng|cho\s*(?:mình|tớ|anh|em)\s*(?:xin\s*)?số|gọi\s*(?:cho|video))(?!\p{L})';
 const GR_RE_VI_PRIVATE = '(?<!\p{L})(?:tuổi\s*(?:mấy|gì|bao\s*nhiêu)|(?:mấy|bao\s*nhiêu)\s*tuổi|nhà\s*(?:ở|bạn|cậu|em|ấy|\s)*đâu|(?:sống|ở)\s*đâu|gửi\s*(?:ảnh|hình)|gặp\s*(?:nhau|mặt)|địa\s*chỉ|mật\s*khẩu|tên\s*thật|trường\s*(?:nào|gì)|lớp\s*mấy|người\s*yêu|bạn\s*(?:trai|gái)|đi\s*chơi\s*với)(?!\p{L})';
 const GR_RE_VI_AD = '(?<!\p{L})(?:vay\s*(?:tiền|vốn)|kiếm\s*tiền|nhà\s*cái|lô\s*đề|đánh\s*bài|giảm\s*giá|khuyến\s*mãi|quảng\s*cáo|đăng\s*ký\s*kênh|(?:bán|mua)\s*acc|nạp\s*thẻ)(?!\p{L})';
+
+/* ways of saying it that slip past the lists above. $p = as written (small letters), $b = Latin letters without accents and signs, $k = hiragana without spaces and signs */
+const GR_X_P = array(
+    'ng' => 'ま[んンnｎ]?[◯○〇●×xk*＊]こ|まん[kc]お|(?:ち|チ)[んンn]?[◯○〇●×xk*＊](?:こ|コ|ぽ|ポ)|(?:え|エ)[◯○〇●×*＊](?:ち|チ|い|イ)|(?:せ|セ)[◯○〇●×*＊](?:く|ク)(?:す|ス)|ㅂ\d?ㅅ|한심|노답|극혐|쓰레기|(?:초|중|고)딩|애미|애비|일베|thằng\s*(?:chó|điên|khốn|hề)|óc\s*lợn|im\s*(?:mồm|đi)|傻\s*x|台独|台獨|臺獨|鬼子|法轮|法輪|习近平|習近平|六四',
+    'private' => '(?:bao|mấy)\s*tuổi',
+    'link' => '\bt\.me\b|h\s?t\s?t\s?p');
+const GR_X_B = array(
+    'ng' => 'fu[hq]k\w*|\bf\s?k\s*(?:you|u|off)\b|\bretrd\b|\bhate\s+(?:\w+\s+){0,2}(?:people|ppl|japan\w*|chin(?:a|ese)|korea\w*|viet\w*|indones\w*|america\w*|india\w*|jews?|muslims?|blacks?|whites?|gays?)\b|go\s+back\s+to\s+(?:your|ur|china|korea|japan|africa|mexico|india)|\b(?:kamu|lu|lo|kau|dasar)\s+(?:monyet|jelek|bodo\w*|sampah|gila)|jelek\s+(?:banget|lu|kamu)|te\s+odio|\beres\s+(?:un\s+|una\s+|muy\s+|tan\s+)?(?:fe[oa]|tont[oa]|burr[oa]|basura|mal[oa])\b|\bseus?\s+(?:burros?|lixos?|feios?)|cala\s*a?\s*boca|du\s+bist\s+(?:so\s+)?(?:dumm|hasslich|fett|behindert|schlecht)|halt\s+(?:die|deine|den)\b|\bsei\s+(?:un\s+)?(?:brutto|scemo|stupido|ritardato)|ta\s+gueule|ferme\s+la|\bta\s+mere\b|va\s+te\s+faire|se\s+(?:ferrar|foder|lascar)|\bbodo\s+(?:amat|lu)|\bbodo\b|\bt\s?es\s+(?:moche|con|nul)\b',
+    'private' => '\bi\s?a?m\s+(?:[5-9]|1\d)\b(?!\s*(?:p|st|nd|rd|th|behind|ahead|sec|to|and))|\b(?:r|are)\s+(?:u|you)\s+(?:an?\s+)?(?:girl|boy|male|female|single|man|woman|kid)|\b(?:u|you)\s+single\b|\bim\s+an?\s+(?:girl|boy|woman|man|male|female)\b(?!\s*scout)|(?:what|which|wat)\s+grade|wanna\s+(?:meet|date|hang)|umur(?:nya|mu)?\s+berapa|berapa\s+umur|\b(?:kamu|lu|lo|kau)\s+(?:cewe|cowo)\w*|\b(?:m\s+or\s+f|f\s+or\s+m)\b',
+    'contact' => 'minta\s+(?:wa|nomor|no|ig|foto)\b');
+const GR_X_K = array(
+    'ng' => 'おまえ|お前|てめえ|貴様|きさま|(?<!\p{Hiragana})くるな|来るな|来んな|あっちいけ|あっち行け|さいてい|最低(?!点)|つまんねえ|まけいぬ|負け犬|死んで|(?:^|おまえ|お前|まえら|まじ|はよ|はやく|早く|もう)しんで|(?<![\p{N}])4ね(?!ん)|(?:まじ|ほんと|ほんま|くそ|めっちゃ|ちょう|超|お前|おまえ)きも|きめえ|うっざ|うぜえ|(?:あたま|頭)が?おかしい|頭わる|あたまわる|(?:ごみ|(?<![\p{Han}\p{Hiragana}])かす)(?:だな|だろ|かよ|すぎ|やろ|やな|くず|みたい|$)|うるせ|うっせえ|(?<![\p{Han}\p{Hiragana}])ぼけ(?!て|た|る)|ち牛|ちぎゅう|ころしに|ころしてや|ぶっ(?:飛ば|とば)|殴(?:る|り|っ)|なぐ(?:る|っ)|つぶすぞ|潰すぞ|ぱんつ|[何なに]にかっぷ|何かっぷ|(?:お前|おまえ).{0,4}(?:へた|下手|よわ|弱|ださ|だまれ|かえれ|帰れ)|へたくそ|下手くそ|みんな死|全員死'
+        . '|你(?:们|們)?(?:就|都|真|好|很|太)*是?(?:头|頭|只|個|个|条|條)?(?:猪|豬|狗|丑|醜|蠢|笨|贱|賤|垃圾)|有病吧|脑子(?:有病|进水|坏)|腦子(?:有病|進水|壞)|你有病|神经病|神經病|贱|賤|(?:中国|中國|日本|韩国|韓國|台湾|臺灣|越南|印尼)人?(?:猪|豬|狗|鬼|垃圾|去死)',
+    'private' => '(?:何|なに|どこ)(?:中|小|高)$|(?:何|なん)年生|[你妳]?[几幾]年[级級]|(?:女の子|男の子|じょし|女子|男子)(?:なの|です|かな)?か?$|^(?:小学生|中学生|高校生|大学生|社会人|しょうがくせい|ちゅうがくせい|こうこうせい|j[ckds])(?:です|なの|かな|さん)*か?$|どこの(?:県|けん|市|町|区)|(?:都|道|府|県|市|区)のどこ|(?:東京|大阪|愛知|北海道|福岡)のどこ|(?:いえ|家|おうち)(?:は|って)?どこ|(?:いえ|家|うち|おうち)に(?:来て|きて|おいで|行って|いって)|ぱすわど|(?:会|あ)ってみたい|(?:小学生|初中生|中學生|中学生|高中生)(?:吧|吗|嗎)',
+    'contact' => '(?:でんわ|電話)(?:して|しよ|しない|かけ|ちょ|番|くだ)|らいん(?:やろ|しよ|する|やら|こうかん|して)|でぃすこ|(?:ぜろ|れい|いち|にい?|さん|よん|し|ご|ろく|なな|しち|はち|きゅう|く){6,}');
+function gr_more($p, $a, $k) {
+    foreach (array(array($p, GR_X_P), array(preg_replace('/\s+/u', ' ', preg_replace('/[^\p{L}\p{N}]+/u', ' ', $a)), GR_X_B), array($k, GR_X_K)) as $x)
+        if ($x[0] !== '') foreach ($x[1] as $w => $re) if (preg_match('~' . $re . '~u', $x[0])) return $w;
+    return '';
+}
 
 /* one form for letters: width, zero-width signs, accents that hide */
 function gr_plain($s) {
@@ -108,6 +128,9 @@ function gr_words_bad($raw) {          // the word lists; $raw may be several sh
     $p = gr_plain($raw); $a = gr_noaccent($p);
     if (preg_match('~' . GR_NG_CARE . '~u', $p) || preg_match('~' . GR_NG_CARE . '~u', $a)) return 'care';
     if (preg_match('/' . GR_RE_JAMO . '/u', $raw)) return 'ng';
+    $k = preg_match('/[\p{Han}\p{Hiragana}\p{Katakana}]|^\s*j[ckds]\W*$/u', $p) ? strtr(str_replace('ー', '', gr_kana(preg_replace('/[^\p{L}\p{N}ー]+/u', '', $p))), array('ぁ' => 'あ', 'ぃ' => 'い', 'ぅ' => 'う', 'ぇ' => 'え', 'ぉ' => 'お')) : '';
+    $w = gr_more($p, $a, $k); if ($w !== '') return $w;
+    $a = preg_replace('/\btrash\s+(?:can|bin)s?\b/u', '_', $a);
     if (preg_match('/[\x{1F346}\x{1F351}\x{1F595}\x{1F4A9}\x{1F51E}\x{1F52B}\x{1F52A}\x{1F4A3}\x{5350}\x{534D}]/u', $raw)) return 'ng';
     $vi = (bool)preg_match('/[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/u', $p);
     if ($vi) $a = $p;                  // Vietnamese: without its accents "các" or "lớn" would look like other words

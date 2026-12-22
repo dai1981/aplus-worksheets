@@ -151,6 +151,7 @@ h2{font-size:1.05rem;font-weight:800;margin:0 0 10px;display:flex;align-items:ce
 .chat small img{width:15px;height:11.25px;border:1px solid #d5ddd9;margin-right:4px;vertical-align:-1px;}
 .chat time{font-weight:400;}
 .chat small button{border:0;background:none;color:var(--gd);font-size:.78rem;font-weight:700;padding:3px 7px;margin-left:2px;border-radius:6px;}.chat small button:hover{background:var(--gl);}
+.chat small button.rp{color:var(--mu);}.chat small button.rp.on{color:#c0392b;}
 .chat .m>div{display:inline-block;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:6px 11px;font-size:.95rem;text-align:start;overflow-wrap:anywhere;}
 .chat .m.my>div{background:#fff3e0;border-color:#f6d3a3;}.chat .m.to>div{background:var(--gl);border-color:#9fc9b0;}
 .chat q{display:block;quotes:none;border-left:3px solid #cfe3d8;padding-left:7px;margin-bottom:3px;font-size:.8rem;color:var(--mu);}
@@ -328,6 +329,10 @@ ph_in:['ひとこと（80文字まで）','Say something (up to 80 characters)',
 send:['送る','Send','发送','送出','보내기','Gửi','Kirim'],
 reply:['返信','Reply','回复','回覆','답장','Trả lời','Balas'],
 re_to:['{n}さんへ返信','Replying to {n}','回复 {n}','回覆 {n}','{n}님에게 답장','Trả lời {n}','Membalas {n}'],
+report:['通報','Report','举报','檢舉','신고','Báo cáo','Laporkan'],
+report_q:['通報する？','Report it?','确定举报？','確定檢舉？','신고할까요?','Báo cáo nhé?','Laporkan?'],
+report_ok:['通報しました。この書き込みは、あなたの画面から消しました。','Reported. The message is now hidden for you.','已举报。这条留言不会再显示给你。','已檢舉。這則留言不會再顯示給你。','신고했어요. 이 글은 내 화면에서 숨겼어요.','Đã báo cáo. Tin nhắn này đã được ẩn với bạn.','Sudah dilaporkan. Pesan ini disembunyikan untukmu.'],
+e_off:['いまは定型文だけ送れます。','Only the ready-made phrases can be sent right now.','现在只能发送固定短句。','現在只能傳送固定短句。','지금은 정해진 문구만 보낼 수 있어요.','Hiện chỉ gửi được các câu có sẵn.','Saat ini hanya kalimat siap pakai yang bisa dikirim.'],
 chat_rule:['悪口・連絡先・個人情報・URLは書き込めません。書き込みは運営が確認しています。','No insults, contact info, personal details or links. Messages are reviewed by the operator.','禁止辱骂、联系方式、个人信息和链接。留言会由运营者查看。','禁止辱罵、聯絡方式、個人資訊和連結。留言會由營運者查看。','욕설·연락처·개인정보·링크는 쓸 수 없어요. 글은 운영자가 확인해요.','Không chửi bới, không để thông tin liên lạc, thông tin cá nhân hay link. Tin nhắn được người quản lý xem lại.','Dilarang menghina, menulis kontak, data pribadi, atau link. Pesan diperiksa oleh pengelola.'],
 e_ng:['使えない言葉が入っています。','Some words can\'t be used here.','含有不能使用的词语。','含有不能使用的詞語。','쓸 수 없는 말이 들어 있어요.','Có từ không được dùng ở đây.','Ada kata yang tidak boleh dipakai.'],
 e_contact:['連絡先は書き込めません。','Contact info can\'t be posted.','不能填写联系方式。','不能填寫聯絡方式。','연락처는 쓸 수 없어요.','Không được viết thông tin liên lạc.','Kontak tidak boleh ditulis.'],
@@ -741,7 +746,7 @@ function events(d){
 
 /* ===== チャット（全部屋で1つ。新しい分は、いつもの通信の返事に付いてくる） =====
    1件 = [番号, 時刻, 動物, 番号, 国, 自分か, 定型文か-1, 文, 部屋, 席, 返信先[動物, 番号, 定型文, 文, 自分か]か0] */
-var CM = [], reTo = 0, chatBusy = false;
+var HID = {}, CM = [], reTo = 0, chatBusy = false;
 function ctext(x, m){ return x >= 0 && PH[x] ? PH[x][LI] : m; }
 function cut(t, n){ var a = Array.from(t); return a.length > n ? a.slice(0, n).join('') + '…' : t; }
 function chat(c, first){
@@ -749,8 +754,8 @@ function chat(c, first){
   if(c.n < lastChat){ CM = []; }
   var had = CM.length, L = c.m.filter(function(m){ return m[0] > (CM.length ? CM[CM.length - 1][0] : 0); });
   lastChat = c.n;
-  CM = CM.concat(L).filter(function(m){ return c.x.indexOf(m[0]) < 0; }).slice(-80);
-  if(L.length && had) L.slice(-3).forEach(function(m){ if(m[8] === room) setTimeout(function(){ bubble(m[9], cut(ctext(m[6], m[7]), 16)); }, 80); });
+  $('cform').hidden = !!c.f; CM = CM.concat(L).filter(function(m){ return c.x.indexOf(m[0]) < 0 && !HID[m[0]]; }).slice(-80);
+  if(L.length && had) L.slice(-3).forEach(function(m){ if(m[8] === room && !HID[m[0]] && c.x.indexOf(m[0]) < 0) setTimeout(function(){ bubble(m[9], cut(ctext(m[6], m[7]), 16)); }, 80); });
   if(L.length || CM.length !== had || first) drawChat(L.some(function(m){ return m[5]; }));
 }
 function hhmm(t){ var d = new Date(t * 1000), z = function(n){ return (n < 10 ? '0' : '') + n; }; return z(d.getHours()) + ':' + z(d.getMinutes()); }
@@ -758,7 +763,7 @@ function drawChat(down){
   var x = $('chat'), end = down || x.scrollHeight - x.scrollTop - x.clientHeight < 60;
   x.innerHTML = CM.length ? CM.map(function(m){
     var re = m[10], n = nm(m[2], m[3]);
-    return '<div class="m' + (m[5] ? ' my' : '') + (re && re[4] && !m[5] ? ' to' : '') + '"><small>' + flagImg(m[4]) + esc(n) + ' <time>' + hhmm(m[1]) + '</time>' + (m[5] ? '' : '<button type="button" data-re="' + m[0] + '" aria-label="' + esc(T('reply') + ' – ' + n) + '">' + esc(T('reply')) + '</button>') + '</small>'
+    return '<div class="m' + (m[5] ? ' my' : '') + (re && re[4] && !m[5] ? ' to' : '') + '"><small>' + flagImg(m[4]) + esc(n) + ' <time>' + hhmm(m[1]) + '</time>' + (m[5] ? '' : '<button type="button" data-re="' + m[0] + '" aria-label="' + esc(T('reply') + ' – ' + n) + '">' + esc(T('reply')) + '</button><button type="button" class="rp" data-rp="' + m[0] + '" aria-label="' + esc(T('report') + ' – ' + n) + '">' + esc(T('report')) + '</button>') + '</small>'
       + '<div dir="auto">' + (re ? '<q>' + esc(nm(re[0], re[1]) + '　' + cut(ctext(re[2], re[3]), 24)) + '</q>' : '') + esc(ctext(m[6], m[7])) + '</div></div>';
   }).join('') : '<p>' + esc(T('chat_0')) + '</p>';
   if(end) x.scrollTop = x.scrollHeight;
@@ -766,7 +771,13 @@ function drawChat(down){
   if(l) b.innerHTML = '<span>' + esc(nm(l[2], l[3])) + '</span> ' + esc(cut(ctext(l[6], l[7]), 40));
 }
 function setRe(i){ var m = CM.filter(function(q){ return q[0] === i; })[0]; reTo = m ? i : 0; $('rbar').hidden = !m; if(m){ $('rbar-t').textContent = T('re_to', {n: nm(m[2], m[3])}); $('body').focus(); } }
-$('chat').addEventListener('click', function(e){ var b = e.target.closest('[data-re]'); if(b) setRe(+b.getAttribute('data-re')); });
+$('chat').addEventListener('click', function(e){ var b = e.target.closest('[data-re]'); if(b) setRe(+b.getAttribute('data-re')); var q = e.target.closest('[data-rp]'); if(q) report(q); });
+// 通報：1回目で確認、2回目で送る。自分の画面からはすぐ消える
+function report(b){
+  if(!b.classList.contains('on')){ b.classList.add('on'); b.textContent = T('report_q'); setTimeout(function(){ b.classList.remove('on'); b.textContent = T('report'); }, 4000); return; }
+  var i = +b.getAttribute('data-rp'); HID[i] = 1; CM = CM.filter(function(m){ return m[0] !== i; }); if(reTo === i) setRe(0); drawChat(); cmsg(T('report_ok'));
+  send('report', {i: i}).then(function(d){ if(d && d.ok) chat(d.ch); }).catch(function(){});
+}
 $('rbar-x').onclick = function(){ setRe(0); };
 var cmsgT = 0;
 function cmsg(t){ $('cmsg').textContent = t || ''; clearTimeout(cmsgT); if(t) cmsgT = setTimeout(function(){ cmsg(''); }, 9000); }

@@ -12,12 +12,13 @@
 
    No login, no name, no e-mail: a device sends a random key (only its hash is kept) and the number of an animal + 1–99.
 
-   POST (form)  act = beat | leave | chat | cheer
+   POST (form)  act = beat | leave | chat | cheer | report
      id   device key          a, k   animal and number        cc  country (2 letters, optional)
      r    room (p01 …; empty = the server chooses)            cl  number of the last chat message the page has
      beat:   rd, c, w  right and wrong answers of round rd
      chat:   m  text (up to 80 letters)  or  x  phrase        re  number of the message this one answers
      cheer:  to  seat
+     report: i   number of a chat message
    The points are worked out here from c and w; answers faster than a person can give are not counted.
    ========================================================= */
 
@@ -268,6 +269,14 @@ if ($act === 'chat') {
     $p = $d['p'][$ID];
     $x = num('x', 0, GR_PHRASES - 1, -1); $m = post('m'); if (strlen($m) > 400) bad('spam');
     $e = gr_say(array($ID, $p['a'], $p['k'], $p['cc'], $r, $p['n']), $x, $m, num('re', 1, 9999999, 0));
+    $o = array('ok' => true, 'ch' => gr_new($cl, $ID)); if ($e !== '') $o['err'] = $e;
+    out($o);
+}
+if ($act === 'report') {
+    if ($r === '') bad('out');
+    $d = jread($r); if (!isset($d['p'][$ID])) bad('out');
+    $i = num('i', 1, 9999999, 0); if (!$i) bad('act');
+    $e = gr_report($ID, $i);
     $o = array('ok' => true, 'ch' => gr_new($cl, $ID)); if ($e !== '') $o['err'] = $e;
     out($o);
 }
