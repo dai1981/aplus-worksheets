@@ -146,6 +146,7 @@ KO_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|
 ID_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
                       r"und|oder|nicht|señal|coche|kierowca|vägmärke|verkeer|polis|kenderaan|lesen|memandu|kerana)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 
+PL_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|correct|sentence|text says|bir|ve|için|cümle)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 TR_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|correct|sentence|text says|"
                          r"I(?:leri|ki|lk|şaret|nsan|ç|çin|zin|lgili|yi|htiyaç|ndir|stanbul|zmir)\w*)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 TR_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
@@ -623,6 +624,26 @@ CONF = {
               "cümleleri çalıştırır. Örnek sınavlar Goethe-Institut sitesindedir."),
         grades={"okuma": (1, "Okuma", "de_gb1_d1"), "dil-bilgisi": (2, "Dil Bilgisi", "de_gb1_d2"), "kelime": (3, "Kelime", "de_gb1_d3"),
                 "yazma-ve-konusma": (4, "Yazma ve Konuşma", "de_gb1_d4")}),
+    "pl-dtz": dict(
+        country="pl", subject="dtz", seed=14800000, bad=PL_B1_WORDS, lang="pl",
+        seo="Egzamin DTZ z niemieckiego – %s: 1000 pytań z objaśnieniami po polsku",
+        code="Deutsch-Test für Zuwanderer (DTZ, A2–B1): %s",
+        tail=" (ćwiczenia do egzaminu Deutsch-Test für Zuwanderer, DTZ, czyli egzaminu z niemieckiego na poziomie A2–B1 dla imigrantów w Niemczech, według programu kursów integracyjnych; objaśnienia po polsku)",
+        note=("To własne ćwiczenia w stylu DTZ, a nie prawdziwe pytania egzaminacyjne. Zadania są po niemiecku, tak jak na egzaminie; "
+              "polecenia i objaśnienia są po polsku. Słuchania i egzaminu ustnego nie da się tu przećwiczyć; działy pisania i mówienia uczą "
+              "przydatnych zdań i gotowych zwrotów. Testy modelowe publikują telc i BAMF."),
+        grades={"czytanie": (1, "Czytanie", "de_dtz_d1"), "sprachbausteine-gramatyka-i-slownictwo": (2, "Sprachbausteine, gramatyka i słownictwo", "de_dtz_d2"),
+                "pisanie-i-mowienie": (3, "Pisanie i mówienie", "de_dtz_d3")}),
+    "pl-b1": dict(
+        country="pl", subject="goethe-zertifikat-b1", seed=14900000, bad=PL_B1_WORDS, lang="pl",
+        seo="Goethe-Zertifikat B1 z niemieckiego – %s: 1000 pytań z objaśnieniami po polsku",
+        code="Goethe-Zertifikat B1: %s",
+        tail=" (ćwiczenia do egzaminu Goethe-Zertifikat B1 z języka niemieckiego na poziomie B1 Europejskiego systemu opisu kształcenia językowego: czytanie, pisanie i mówienie z gramatyką i słownictwem; objaśnienia po polsku)",
+        note=("To własne ćwiczenia w stylu Goethe-Zertifikat B1, a nie prawdziwe pytania egzaminacyjne. Zadania są po niemiecku, tak jak na egzaminie; "
+              "polecenia i objaśnienia są po polsku. Słuchania nie da się tu przećwiczyć; działy pisania i mówienia uczą gotowych zwrotów, "
+              "budowy tekstu i odpowiednich zdań. Testy modelowe są na stronie Goethe-Institut."),
+        grades={"czytanie": (1, "Czytanie", "de_gb1_d1"), "gramatyka": (2, "Gramatyka", "de_gb1_d2"), "slownictwo": (3, "Słownictwo", "de_gb1_d3"),
+                "pisanie-i-mowienie": (4, "Pisanie i mówienie", "de_gb1_d4")}),
     "de": dict(
         country="de", subject="fuehrerschein", seed=9930000, bad=DE_WORDS, lang="de",
         seo="Führerschein-Theorie %s: 1000 Übungsfragen mit Lösungen",
