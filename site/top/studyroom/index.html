@@ -1188,21 +1188,28 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     return '<g class="zz"><text x="' + (x+23) + '" y="' + (y+36) + '" font-size="9" font-weight="800" fill="#7b93c9">z</text><text x="' + (x+28) + '" y="' + (y+29) + '" font-size="12" font-weight="800" fill="#7b93c9">Z</text></g>';
   }
 
-  // 今日の目標：頭のまわりの輪（どこまで来たか）と、左に目標の分
+  // 今日の目標：頭の左に目標の分。ラベル自体が横のバー（たまった分だけオレンジ）
   function goalRing(p, x, y, pill){
-    var gm = p.me ? (gGet().m || 0) : (p.gm || 0); if(!gm) return '';
-    var pr = Math.min(1, (p.td || 0) / 60 / gm), ok = pr >= 1, R = 13, C = 2 * Math.PI * R, cx = x + 42, cy = y + 40;
-    var H = p.me ? 19 : 21, W = p.me ? 34 : 38, X = p.me ? x - 2 : x - 4, Y = p.me ? y + 26 : y + 25, my = Y + H / 2;
-    var ic = '<path d="M' + (X+6) + ' ' + (my-5) + 'v10" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><path d="M' + (X+6.4) + ' ' + (my-4.6) + 'h5.6l-1.6 2.1 1.6 2.1h-5.6z" fill="#fff"/>';
+    var gm = p.me ? (gGet().m || 0) : (p.gm || 0); if(!gm || !pill) return '';
+    var pr = Math.min(1, (p.td || 0) / 60 / gm), ok = pr >= 1;
+    var H = p.me ? 19 : 21, W = p.me ? 34 : 38, X = p.me ? x - 2 : x - 4, Y = p.me ? y + 26 : y + 25, my = Y + H / 2, id = 'gp' + p.seat + (p.me ? 'm' : '');
     var l = X + 13, r = X + W - 3.5, av = r - l, fn = String(gm).length > 2 ? 10.5 : 11.5, fu = 7.5, est = String(gm).length * fn * .6 + fu;
     var fit = est > av ? ' textLength="' + av.toFixed(1) + '" lengthAdjust="spacingAndGlyphs"' : '';
-    var tx = ok ? '<text x="' + ((l + r) / 2) + '" y="' + (my + 3.6) + '" text-anchor="middle" font-size="10" font-weight="800" fill="#fff"' + (Array.from(GT.ok2).length * 10 > av ? ' textLength="' + av.toFixed(1) + '" lengthAdjust="spacingAndGlyphs"' : '') + '>' + esc(GT.ok2) + '</text>'
-      : '<text x="' + ((l + r) / 2) + '" y="' + (my + 4) + '" text-anchor="middle" font-weight="800" fill="#fff"' + fit + '><tspan font-size="' + fn + '">' + gm + '</tspan><tspan font-size="' + fu + '">' + esc(GT.min) + '</tspan></text>';
-    if(pill) return '<g class="gpill' + (ok ? ' ok' : '') + '">' + '<rect x="' + X + '" y="' + Y + '" width="' + W + '" height="' + H + '" rx="' + (H / 2) + '" fill="' + (ok ? '#f2b705' : '#f08c00') + '" stroke="#fff" stroke-width="1.5"/>' + ic + tx + '</g>';
-    return '<g class="gring' + (ok ? ' ok' : '') + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="' + (ok ? '#ffe27a' : '#f3e1c4') + '" stroke-width="2.6"/>'
-      + (ok ? '' : '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="#f08c00" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="' + (C * pr).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>')
-      + '</g>';
+    // 旗と分（色を変えて2回描く：たまった所は白、まだの所は濃いオレンジ）
+    function inner(c){
+      return '<path d="M' + (X+6) + ' ' + (my-5) + 'v10" stroke="' + c + '" stroke-width="1.5" stroke-linecap="round"/><path d="M' + (X+6.4) + ' ' + (my-4.6) + 'h5.6l-1.6 2.1 1.6 2.1h-5.6z" fill="' + c + '"/>'
+        + (ok ? '<text x="' + ((l + r) / 2) + '" y="' + (my + 3.6) + '" text-anchor="middle" font-size="10" font-weight="800" fill="' + c + '"' + (Array.from(GT.ok2).length * 10 > av ? ' textLength="' + av.toFixed(1) + '" lengthAdjust="spacingAndGlyphs"' : '') + '>' + esc(GT.ok2) + '</text>'
+          : '<text x="' + ((l + r) / 2) + '" y="' + (my + 4) + '" text-anchor="middle" font-weight="800" fill="' + c + '"' + fit + '><tspan font-size="' + fn + '">' + gm + '</tspan><tspan font-size="' + fu + '">' + esc(GT.min) + '</tspan></text>');
+    }
+    if(ok) return '<g class="gpill ok"><rect x="' + X + '" y="' + Y + '" width="' + W + '" height="' + H + '" rx="' + (H / 2) + '" fill="#f2b705" stroke="#fff" stroke-width="1.5"/>' + inner('#fff') + '</g>';
+    var fw = Math.max(0, W * pr);
+    return '<g class="gpill"><defs><clipPath id="' + id + 'c"><rect x="' + X + '" y="' + Y + '" width="' + W + '" height="' + H + '" rx="' + (H / 2) + '"/></clipPath><clipPath id="' + id + 'f"><rect x="' + X + '" y="' + Y + '" width="' + fw.toFixed(1) + '" height="' + H + '"/></clipPath></defs>'
+      + '<rect x="' + X + '" y="' + Y + '" width="' + W + '" height="' + H + '" rx="' + (H / 2) + '" fill="#ffe8c7" stroke="#fff" stroke-width="1.5"/>'
+      + '<g clip-path="url(#' + id + 'c)"><rect x="' + X + '" y="' + Y + '" width="' + fw.toFixed(1) + '" height="' + H + '" fill="#f08c00"/></g>'
+      + '<rect x="' + X + '" y="' + Y + '" width="' + W + '" height="' + H + '" rx="' + (H / 2) + '" fill="none" stroke="#f08c00" stroke-width="1"/>'
+      + inner('#c25e00') + '<g clip-path="url(#' + id + 'f)">' + inner('#fff') + '</g></g>';
   }
+
   // 1人分の席
   function seatSvg(p, i, cls){
     var q = cellXY(i), x = q.x, y = q.y, col = p.brk ? '#b4bfba' : p.me ? '#f08c00' : '#1f9d55', st = stageOf(p.td || 0), s = '';
@@ -1220,7 +1227,6 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     // 連続勉強時間（ストップウォッチ＋分）
     s += runChip(p, x, y);
     s += p.brk ? cupItem(x, y) : subjItem(p.sub, x, y);
-    s += goalRing(p, x, y);
     // 人
     s += '<g class="hd"><circle cx="' + (x+42) + '" cy="' + (y+40) + '" r="9" fill="' + col + '"/>';
     if(st >= 2) s += '<rect x="' + (x+32.5) + '" y="' + (y+34) + '" width="19" height="3.6" rx="1.2" fill="#e5484d"/><path d="M' + (x+51) + ' ' + (y+35) + 'l6-2.5v5z" fill="#e5484d"/>';
