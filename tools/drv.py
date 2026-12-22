@@ -146,6 +146,7 @@ KO_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|
 ID_WORDS = re.compile(r"\b(the|and|you|your|sign|road|which|what|driver|driving|licence|license|only|ahead|"
                       r"und|oder|nicht|señal|coche|kierowca|vägmärke|verkeer|polis|kenderaan|lesen|memandu|kerana)\b|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 
+PT_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|risposta|parola|significato|della|nella)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 IT_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|oración|también|vous|texte|réponse|phrase)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 FR_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|text says|bir|için|cümle|jest|oraz|zdanie|encaja|hueco|pone|frase|oración|también)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆñ¿¡]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
 ES_B1_WORDS = re.compile(r"\b(the|you|your|which|what|only|meaning|answer|correct|sentence|text says|bir|için|cümle|jest|oraz|zdanie)\b|[ąęłńśźżćĄĘŁŃŚŹŻĆ]|[ぁ-んァ-ヶ가-힣]|[一-龥]")
@@ -647,6 +648,26 @@ CONF = {
               "budowy tekstu i odpowiednich zdań. Testy modelowe są na stronie Goethe-Institut."),
         grades={"czytanie": (1, "Czytanie", "de_gb1_d1"), "gramatyka": (2, "Gramatyka", "de_gb1_d2"), "slownictwo": (3, "Słownictwo", "de_gb1_d3"),
                 "pisanie-i-mowienie": (4, "Pisanie i mówienie", "de_gb1_d4")}),
+    "pt-dtz": dict(
+        country="br", subject="dtz", seed=15600000, bad=PT_B1_WORDS, lang="pt",
+        seo="DTZ de alemão – %s: 1000 questões com explicações em português",
+        code="Deutsch-Test für Zuwanderer (DTZ, A2–B1): %s",
+        tail=" (exercícios para o Deutsch-Test für Zuwanderer, DTZ, a prova de alemão de nível A2–B1 para imigrantes na Alemanha, segundo o programa dos cursos de integração; explicações em português)",
+        note=("São exercícios próprios deste site, no estilo do DTZ, e não questões reais da prova. As tarefas estão em alemão, como na prova; "
+              "os enunciados e as explicações estão em português. Aqui não se treinam a compreensão auditiva nem a fala ao vivo; "
+              "as partes de produção escrita e oral ensinam frases úteis e fórmulas prontas. Os modelos de prova são publicados pela telc e pelo BAMF."),
+        grades={"leitura": (1, "Leitura", "de_dtz_d1"), "sprachbausteine-gramatica-e-vocabulario": (2, "Sprachbausteine, gramática e vocabulário", "de_dtz_d2"),
+                "producao-escrita-e-oral": (3, "Produção escrita e oral", "de_dtz_d3")}),
+    "pt-b1": dict(
+        country="br", subject="goethe-zertifikat-b1", seed=15700000, bad=PT_B1_WORDS, lang="pt",
+        seo="Goethe-Zertifikat B1 de alemão – %s: 1000 questões com explicações em português",
+        code="Goethe-Zertifikat B1: %s",
+        tail=" (exercícios para o Goethe-Zertifikat B1 de alemão, nível B1 do Quadro Europeu Comum de Referência: leitura, produção escrita e oral com gramática e vocabulário; explicações em português)",
+        note=("São exercícios próprios deste site, no estilo do Goethe-Zertifikat B1, e não questões reais da prova. As tarefas estão em alemão, como na prova; "
+              "os enunciados e as explicações estão em português. Aqui não se treina a compreensão auditiva; as partes de produção escrita e oral "
+              "ensinam fórmulas prontas, a estrutura do texto e frases adequadas. Os modelos de prova estão no site do Goethe-Institut."),
+        grades={"leitura": (1, "Leitura", "de_gb1_d1"), "gramatica": (2, "Gramática", "de_gb1_d2"), "vocabulario": (3, "Vocabulário", "de_gb1_d3"),
+                "producao-escrita-e-oral": (4, "Produção escrita e oral", "de_gb1_d4")}),
     "it-dtz": dict(
         country="it", subject="dtz", seed=15400000, bad=IT_B1_WORDS, lang="it",
         seo="DTZ di tedesco – %s: 1000 domande con spiegazioni in italiano",
