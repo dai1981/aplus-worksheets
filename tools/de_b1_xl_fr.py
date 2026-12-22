@@ -339,3 +339,6 @@ RE[:0] = R([
     (r"^Q / Q zeigt Gleichheit\.$", r"\1 / \2 exprime l’égalité."),
     (r"^Die Bedeutung ist (" + "|".join(re.escape(v) for v in MODAL.values()) + r"): (.+)$", r"Sens : \1 : „\2“"),
 ])
+
+# "„X“ → Perfekt: …" before the general "Q → …" rule
+RE[:0] = R([(r"^Q → Perfekt: (.+?)\.$", r"\1 → Perfekt : „\2“.")])
