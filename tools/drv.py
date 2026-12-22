@@ -921,6 +921,47 @@ for _i, _cc in enumerate(EN_B1_CC):
                                     bad=GB_WORDS if _sp == "us" else US_WORDS)
 
 
+# The DTZ and Goethe B1 practice with Spanish, French and Dutch explanations in the other countries that speak the language
+# (same units, own seed; "region" adapts a few words, and Argentina gets voseo).
+L_B1_CC = {"es": [("mx", "mx"), ("ar", "ar")], "fr": [("be-fr", "befr")], "nl": [("be-vl", "vl")]}
+for _lg, _ccs in L_B1_CC.items():
+    for _i, (_cc, _rg) in enumerate(_ccs):
+        for _k in (_lg + "-dtz", _lg + "-b1"):
+            CONF[_k + "-" + _cc] = dict(CONF[_k], country=_cc, seed=CONF[_k]["seed"] + 30000 * (_i + 1), region=_rg)
+_RG_ES = [(r"\bpisos\b", "departamentos"), (r"\bpiso\b", "departamento"), (r"\bfianza\b", "depósito"), (r"\btique\b", "ticket")]
+_VOS = {"Lee": "Leé", "Fíjate": "Fijate", "fíjate": "fijate", "Aprende": "Aprendé", "Comprueba": "Comprobá", 
+        "Completa": "Completá", "Compara": "Compará", "Busca": "Buscá", "Usa": "Usá", 
+        "Subraya": "Subrayá", "Elige": "Elegí", "Mira": "Mirá", "Piensa": "Pensá", 
+        "Recuerda": "Recordá", "Escribe": "Escribí", "Anota": "Anotá", "Relaciona": "Relacioná",
+        "Ordena": "Ordená", "Marca": "Marcá", "Presta": "Prestá", 
+        "Empieza": "Empezá", "Aprende": "Aprendé", "Repasa": "Repasá", "Practica": "Practicá", 
+        "Une": "Uní", "Tradúcelo": "Traducilo", "Pon": "Poné", "pon": "poné", "Haz": "Hacé", "haz": "hacé", "Ten": "Tené", "ten": "tené",
+        "Pregúntate": "Preguntate", "pregúntate": "preguntate", "Date": "Date", "Identifica": "Identificá", "Lee:": "Leé:",
+        "sabes": "sabés", "Sabes": "Sabés", "tienes": "tenés", "Tienes": "Tenés", "respondes": "respondés", "lees": "leés", "haces": "hacés", "hablas": "hablás",
+        "escribes": "escribís", "entiendes": "entendés", "eliges": "elegís", "buscas": "buscás", "dices": "decís", "puedes": "podés", "Puedes": "Podés",
+        "quieres": "querés", "Quieres": "Querés", "necesitas": "necesitás", "debes": "debés", "Debes": "Debés", "eres": "sos", "estás": "estás",
+        "tú": "vos", "Tú": "Vos", "contigo": "con vos", "ves": "ves", "encuentras": "encontrás", "piensas": "pensás", "olvidas": "olvidás", "confundes": "confundís",
+        "usas": "usás", "pones": "ponés", "marcas": "marcás", "comparas": "comparás", "compruebas": "comprobás", "empiezas": "empezás", "terminas": "terminás"}
+_VOS_RE = re.compile(r"(?<![\wáéíóúñÁÉÍÓÚÑ])(" + "|".join(sorted(map(re.escape, _VOS), key=len, reverse=True)) + r")(?![\wáéíóúñ])")
+_RG_VL = [(r"\bbonnetjes\b", "kastickets"), (r"\bbonnetje\b", "kasticket"), (r"\bBonnetjes\b", "Kastickets"), (r"\bBonnetje\b", "Kasticket")]
+
+
+def regional(t, rg):
+    if not isinstance(t, str) or not rg:
+        return t
+    if rg in ("mx", "ar"):
+        for a, b in _RG_ES:
+            t = re.sub(a, b, t)
+            t = re.sub(a.replace("\\b", "\\b", 1).replace(r"\b" + a[2], r"\b" + a[2].upper(), 1), b[0].upper() + b[1:], t)
+    if rg == "ar":
+        parts = re.split(r"(„[^“]*“|<span class='pas'>.*?</span>)", t, flags=re.S)
+        t = "".join(p if i % 2 else _VOS_RE.sub(lambda m: _VOS[m.group(1)], p) for i, p in enumerate(parts))
+    if rg == "vl":
+        for a, b in _RG_VL:
+            t = re.sub(a, b, t)
+    return t
+
+
 def respell(t, sp):
     for a, b in (_GB_US if sp == "us" else _GB_CA if sp == "ca" else []):
         t = re.sub(a, b, t)
@@ -1079,6 +1120,15 @@ def make(cc, grade, u, sets):
                 it["q"], it["e"] = kofix(it["q"]), kofix(it["e"])
                 it["c"] = [kofix(c) if isinstance(c, str) else c for c in it["c"]]
         u = dict(u, faq=[(kofix(a), kofix(b)) for a, b in u["faq"]], body=kofix(u["body"]))
+    rg = C.get("region")
+    if rg:
+        f_ = lambda t: regional(t, rg)
+        for s_ in sets:
+            for it in s_["items"]:
+                it["q"], it["e"] = f_(it["q"]), f_(it["e"])
+                it["c"] = [f_(c) if isinstance(c, str) else c for c in it["c"]]
+        u = dict(u, faq=[(f_(a), f_(b)) for a, b in u["faq"]], body=f_(u["body"]), std=f_(u["std"]),
+                 meta=f_(u["meta"]), kb=f_(u["kb"]), ks=f_(u["ks"]), title=f_(u["title"]), short=f_(u["short"]))
     sp = C.get("spell")
     if sp in ("us", "ca"):
         f_ = lambda t: respell(t, sp)
