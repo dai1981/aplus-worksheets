@@ -30,7 +30,8 @@ Format
   !circle r5_cm d12_m | c    !sectors 16 | c (why A = pi r r)    !cross 50 x 130° | c (crossing lines; labels right top left bottom)
   !box 0 50 10 A:4,10,20,30,44 B:... | c (box plots: min, Q1, median, Q3, max)
   !para 60 a b c d e f g h | c (parallel lines, transversal)   !pyth 3 4 | c (squares on a right triangle)     2^−3 x^n 2^(3+4) = exponents, x_1 a_(n−1) = small below
-  !fn -4 6 -6 8 1 2 x^2-2*x-3 A,1,-4 x=1 | c (graphs; x from to, y from to, steps; ~ dashed, >x+1 shaded, @0:3 part, o,2,3 open dot, .A / ^A name below / above)
+  !fn -4 6 -6 8 1 2 x^2-2*x-3 A,1,-4 x=1 | c (graphs; x from to, y from to, steps; ~ dashed, >x+1 shaded, @0:3 part, o,2,3 open dot, .A / ^A name below / above;
+      r:4*sin(3*t)@0:pi polar curve, c:5*cos(t);3*sin(t)@0:2*pi curve with x and y)      [[1 2; 3 4]] matrix, [[|1 2; 3 4|]] determinant
   !mul x 5 / x -2 / x^2 5x -2x -10 | c (multiplication grid with letters)
   !geo A=0,0 B=4,0 C=1,3 [ABC] AB:7_cm BC*1 ~AC <BAC:40° (A:2 )ABC AB> AB<> | c (free drawing, see geo())
   !bell 100 15 115:130 -:85 | c (bell curve, shaded parts)   !fn 0 2*pi -1 1 pi/2 1 sin(x) | c (marks in π)
@@ -49,6 +50,10 @@ G, O, INK = "#006633", "#d98a1f", "#2b2b2b"
 
 def inline(s):
     s = re.sub(r'"([^"]*)"', r"“\1”", html.escape(s, quote=False)).replace("'", "’")
+    def mx(m):
+        r = [z.split() for z in m.group(2).split(";")]
+        return "<span class='mx m%d%s'>%s</span>" % (len(r[0]), " det" if m.group(1) == "|" else "", "".join("<span>%s</span>" % c for z in r for c in z))
+    s = re.sub(r"\[\[(\|?)([^\[\]]+?)\|?\]\]", mx, s)
     s = re.sub(r"(?<=\S) ([=<>≤≥≈≠−+×÷·±]|&lt;|&gt;) (?=\S)", " \\1\u00a0", s)   # a line may end before a sign, not after it
     s = re.sub(r"(\d+) (\{\d+/\d+\})", r"<span style='white-space:nowrap'>\1\2</span>", s)   # a mixed number stays together
     s = re.sub(r"(?<![\w>])−(\{[^{}]+\})", r"<span style='white-space:nowrap'>−\1</span>", s)
@@ -529,7 +534,7 @@ def fn(a, cap):
         z = Fraction(v / math.pi).limit_denominator(24); n = abs(z.numerator)
         return "0" if not n else ("−" if z < 0 else "") + ("" if n == 1 else str(n)) + "π" + ("/%d" % z.denominator if z.denominator > 1 else "")
     env = {k: getattr(math, k) for k in ("sqrt", "sin", "cos", "tan", "exp", "pi", "e")}; env.update(abs=abs, ln=math.log, log=math.log10, cbrt=lambda v: math.copysign(abs(v) ** (1 / 3), v))
-    if not all(re.match(r"[-+*/^().,\d\w=<>~@:]+$", q) for q in a[6:]):
+    if not all(re.match(r"[-+*/^().,\d\w=<>~@:;]+$", q) for q in a[6:]):
         raise ValueError("fn: %s" % a)
     i = math.ceil(x0 / sx)
     while i * sx <= x1 + 1e-9:
@@ -554,6 +559,13 @@ def fn(a, cap):
                 dots += "<text x='%.1f' y='%.1f' font-size='16' font-weight='700' fill='%s'>%s</text>" % (X(px) + (-6 if nm[0] == "^" else 9), Y(py) + (22 if nm[0] == "." else -12 if nm[0] == "^" else -8), INK, html.escape(nm.lstrip(".^").replace("_", " ")))
             names.append("(%g, %g)" % (px, py)); continue
         q0, _, dom = q.partition("@"); d0, d1 = map(val, dom.split(":")) if dom else (x0, x1)
+        if q0.lstrip("~")[:2] in ("r:", "c:"):                 # polar curve, or x(t);y(t)
+            f = [compile(z.replace("^", "**"), "fn", "eval") for z in q0.lstrip("~")[2:].split(";")]; run = []
+            for j in range(361):
+                e = dict(env, t=d0 + (d1 - d0) * j / 360); v = [eval(z, {"__builtins__": {}}, e) for z in f]
+                run.append((X(v[0] * math.cos(e["t"])), Y(v[0] * math.sin(e["t"]))) if len(v) == 1 else (X(v[0]), Y(v[1])))
+            s += "<path d='M%s' fill='none' stroke='%s' stroke-width='3'%s/>" % ("L".join("%.1f %.1f" % u for u in run[::3]), cols[s.count("stroke-width='3'") % 3], " stroke-dasharray='8 6'" if q0[0] == "~" else "")
+            names.append(("r = " + q0.lstrip("~")[2:].replace("*", "").replace("t", "θ")) if len(f) == 1 else "a curve"); continue
         mode = q0[0] if q0[0] in "<>~" else ""; code = compile(q0.lstrip("<>~").replace("^", "**"), "fn", "eval"); pts, run = [], []
         for j in range(241):
             v = d0 + (d1 - d0) * j / 240
@@ -615,7 +627,7 @@ def mul(a, cap):
 
 
 def geo(a, cap):
-    """free drawing with named points (one letter): A=0,0 point (-A=0,0 without a name)  AB segment  ~AB dashed  AB>  ray  AB<> line
+    """free drawing with named points (one letter): A=0,0 point (-A=0,0 without a name)  AB segment  ~AB dashed  AB>  ray  AB<> line  AB>> arrow (vector)
     AB:7_cm length  AB*2 tick marks  [ABC] filled shape  <ABC:40° angle at B (a square for 90 degrees)  (O:3 circle  )OAB:80° arc from A to B"""
     import math
     P, show, todo = {}, [], []
@@ -656,7 +668,8 @@ def geo(a, cap):
         else:
             dash = q[0] == "~"; q = q.lstrip("~"); u, v = P[q[0]], P[q[1]]; e = q[2:]; x0, y0, x1, y1 = X(u), Y(u), X(v), Y(v); L = math.hypot(x1 - x0, y1 - y0); dx, dy = (x1 - x0) / L, (y1 - y0) / L; ar = ""
             head = lambda x, y, k: "<path d='M%.1f %.1fL%.1f %.1fL%.1f %.1f' fill='none' stroke='%s' stroke-width='2.4'/>" % (x - k * 9 * dx - 5 * dy, y - k * 9 * dy + 5 * dx, x, y, x - k * 9 * dx + 5 * dy, y - k * 9 * dy - 5 * dx, INK)
-            if ">" in e: x1 += 24 * dx; y1 += 24 * dy; ar += head(x1, y1, 1)
+            if ">>" in e: ar += head(x1, y1, 1)
+            elif ">" in e: x1 += 24 * dx; y1 += 24 * dy; ar += head(x1, y1, 1)
             if "<" in e: x0 -= 24 * dx; y0 -= 24 * dy; ar += head(x0, y0, -1)
             s += "<path d='M%.1f %.1fL%.1f %.1f' stroke='%s' stroke-width='2.8' stroke-linecap='round'%s/>%s" % (x0, y0, x1, y1, O if dash else INK, " stroke-dasharray='7 6'" if dash else "", ar)
             mx, my = (X(u) + X(v)) / 2, (Y(u) + Y(v)) / 2
@@ -780,6 +793,7 @@ def sums(src):
     """wrong calculations: 6 × 7 = 43, {1/2} + {1/4} = {2/6}, 2 {1/3} > 2 {1/2}, 47 ÷ 6 = 7 R 4"""
     bad = []
     src = re.sub(r"(?m)^!ineq [^|\n]*", "", src)
+    src = re.sub(r"\[\[[^\]]*\]\]|⟨[^⟩]*⟩", "☐", src)
     src = re.sub(r"\{[^{}]*//[^{}]*\}", "☐", src)
     src = re.sub(r"\([^()]*\)\^\d+|√\([^()]*\)|\b(?:log|ln)(?:[₀-₉]+|_\w)? (?:\([^()]*\)|\{[^{}]*\}|[^\s()]*[^\s().,:])", "☐", src)
     src = re.sub(r"(?<!\d)\d+:\d+(?: = \d+:\d+)+", lambda m: re.sub(r"(\d+):(\d+)", r"{\1/\2}", m.group(0)), src)   # ratios
