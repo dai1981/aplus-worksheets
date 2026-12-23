@@ -882,7 +882,9 @@ def check():
         if len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < 1200:
             errs.append("%s: only %d words" % (rel, len(w)))
         # "(wrong)" on the line, or <!--wrong--> (not shown), marks a mistake that is shown on purpose
-        for b in sums("\n".join(x for x in src.split("\n") if "(wrong)" not in x and "<!--wrong-->" not in x)):
+        # inline code, remainders (17 MOD 5 = 2) and binary numbers are not checked as sums
+        num = lambda x: re.sub(r"\b[01]{4,}\b", "x", re.sub(r"[\w.]+ (?:MOD|DIV|mod|//|%) [\w.]+", "x", re.sub(r"`[^`]*`", "x", x)))
+        for b in sums("\n".join(num(x) for x in src.split("\n") if "(wrong)" not in x and "<!--wrong-->" not in x)):
             errs.append("%s: wrong sum: %s" % (rel, b))
         for x in re.findall(r"\*\*|\{|\}", re.sub(r"\{[^{}]*,[^{}]*\}", "", re.sub(r"<[^>]+>", "", re.sub(r"<span class='code[^']*'>(?:<span[^>]*>[^<]*</span>|[^<]|<br>)*</span>", "", h)))):   # {1, 2} = a set
             errs.append("%s: leftover %s" % (rel, x))
