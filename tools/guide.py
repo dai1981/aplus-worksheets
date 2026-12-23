@@ -50,6 +50,8 @@ G, O, INK = "#006633", "#d98a1f", "#2b2b2b"
 
 
 def inline(s):
+    if "`" in s:   # `code` = one line of code
+        return "".join("<span class='code'>%s</span>" % html.escape(z, quote=False).replace("'", "’") if i % 2 else (inline(z) if z.strip() else "") for i, z in enumerate(s.split("`")))
     s = re.sub(r'"([^"]*)"', r"“\1”", html.escape(s, quote=False)).replace("'", "’")
     def mx(m):
         r = [z.split() for z in m.group(2).split(";")]
@@ -61,7 +63,7 @@ def inline(s):
     s = re.sub(r"\{([\w.^]+)/([\w.^]+)\}", r"<span class='fr'><span class='fn'>\1</span><span class='fd'>\2</span></span>", s)
     s = re.sub(r"\{([^{}]+?)//([^{}]+)\}", r"<span class='fr'><span class='fn' style='align-self:stretch;text-align:center;border-bottom:.09em solid'>\1</span><span class='fd' style='border:0'>\2</span></span>", s)
     s = re.sub(r"\blog_(\w)", r"log<sub>\1</sub>", s)
-    s = re.sub(r"(?<![A-Za-z])([A-Za-z])_(\w|\([^()]+\))", lambda m: m.group(1) + "<sub>%s</sub>" % m.group(2).strip("()"), s)
+    s = re.sub(r"(?<![A-Za-z])([A-Za-z])_([a-z]{2,}(?![\w])|\w|\([^()]+\))", lambda m: m.group(1) + "<sub>%s</sub>" % m.group(2).strip("()"), s)
     s = re.sub(r"([\w)])\^\(([^()]+)\)", r"\1<sup>\2</sup>", s)
     s = re.sub(r"([\w)])\^([−-]?(?:\d+|[A-Za-z]))", lambda m: m.group(1) + "<sup>%s</sup>" % m.group(2).replace("-", "−"), s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
