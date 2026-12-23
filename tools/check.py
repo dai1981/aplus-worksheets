@@ -123,6 +123,8 @@ def main():
             errs.append("%d unit(s) without an app number (e.g. %s): run python3 tools/build_app_ids.py" % (len(miss), miss[0]))
         elif not os.path.exists(pub) or json.load(open(pub, encoding="utf-8")) != ids:
             errs.append("site/worksheets/inc/app-ids.json is out of date: run python3 tools/build_app_ids.py")
+    import guide                                     # content/**/*.guide.md (long explanations)
+    errs += guide.check()[1]
     for w in warns:
         print("WARN ", w)
     for e in errs:

@@ -1,14 +1,15 @@
 <?php
 /* "10 questions with answers": real text in the page HTML (the quiz itself is only data for ws.js, so search engines may not read it).
-   Trial from 2026-12-23: only the units listed in inc/solved-trial.json ("on"). "off" = the pages we compare with (nothing is shown there).
-   To show it on every unit: make solved_on() return true. */
+   Shown on every school-subject unit since 2026-12-23. Not on exam units, not on jp (noindex), and not on the 20 units in
+   inc/solved-trial.json "off": those stay as they are to compare how many get indexed. */
 function solved_on($path) {
-    static $on = null;
-    if ($on === null) {
+    static $off = null;
+    if ($off === null) {
         $j = json_decode((string)@file_get_contents(__DIR__ . '/solved-trial.json'), true);
-        $on = is_array($j) && isset($j['on']) ? array_flip($j['on']) : array();
+        $off = is_array($j) && isset($j['off']) ? array_flip($j['off']) : array();
     }
-    return isset($on[trim($path, '/')]);
+    $p = trim($path, '/'); $s = explode('/', $p);
+    return !isset($off[$p]) && $s[0] !== 'jp' && isset($s[1]) && !is_exam_subject($s[1]);
 }
 /* [heading, lead, "Show answer", "Answer"] */
 function solved_text($lang) {

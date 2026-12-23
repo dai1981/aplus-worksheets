@@ -15,6 +15,8 @@ content/*.json  ->  DB の ws_ テーブル
 import glob, gzip, hashlib, hmac, json, os, subprocess, sys, tempfile, time, urllib.request, urllib.error
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import guide
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 CONTENT = os.path.join(ROOT, "content")
 URL = os.environ.get("WS_SYNC_URL", "https://www.apu2.com/worksheets/api/sync.php")
@@ -44,7 +46,8 @@ def changed_units(since):
     except subprocess.CalledProcessError:
         print("git diff failed, sending all units")
         return all_units()
-    return [os.path.join(ROOT, n) for n in names
+    names = {n[:-len(guide.EXT)] + ".json" if n.endswith(guide.EXT) else n for n in names}   # a new explanation sends its unit
+    return [os.path.join(ROOT, n) for n in sorted(names)
             if n.endswith(".json") and os.path.basename(n) != "catalog.json"]
 
 
@@ -117,7 +120,7 @@ def main():
         size += n
     chunks = chunks + [cur] if cur else (chunks or [[]])
     for i, ch in enumerate(chunks):
-        payload = {"units": [load(p) for p in ch]}
+        payload = {"units": [guide.apply(load(p), p) for p in ch]}   # lesson + explanation (tools/guide.py)
         if i == 0:
             payload["catalog"] = cat
         j = send(payload, key)
