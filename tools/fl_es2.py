@@ -135,7 +135,7 @@ def month_maker():
         if r < 0.8:
             a = MONTHS[(k + 1) % 12]
             return item("Which month comes after %s?" % b(MONTHS[k]), a, near(a, [m for m in MONTHS if m != MONTHS[k]], R), "After %s comes %s." % (b(MONTHS[k]), b(a)))
-        s = [0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 0][k]
+        s = [3, 3, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3][k]
         if k in (2, 5, 8, 11):
             return None
         a = SEASONS[s][0]

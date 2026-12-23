@@ -351,7 +351,9 @@ def article_maker(kind="def"):
 UNCOUNT = {"riz", "pain", "lait", "eau", "fromage", "viande", "jambon", "café", "thé", "chocolat", "pollution", "énergie", "électricité",
            "sommeil", "recyclage", "gaspillage", "plastique", "papier", "verre", "air", "neige", "pluie", "vent", "soleil", "brouillard",
            "foot", "basket", "tennis", "rugby", "ski", "natation", "danse", "musique", "lecture", "équitation", "santé", "régime", "harcèlement",
-           "sécurité", "circulation", "déforestation", "sécheresse", "réchauffement", "changement", "climat", "salaire", "avenir"}
+           "sécurité", "circulation", "déforestation", "sécheresse", "réchauffement", "changement", "climat", "salaire", "avenir",
+           "nord", "sud", "est", "ouest", "météo", "température", "printemps", "français", "géographie", "environnement", "fièvre", "toux", "grippe", "gorge",
+           "dessin", "anglais", "histoire", "informatique", "récré", "argent", "ciel", "mer", "campagne"}
 
 
 def a_an(en):
@@ -391,7 +393,7 @@ def plural(n):
 
 
 def plural_maker():
-    NS = [x for x in nouns() if "-" not in x[1]]
+    NS = [x for x in nouns() if "-" not in x[1] and x[1] not in UNCOUNT]
     def mk(R):
         art, n, en, g = R.choice(NS)
         pl = "les " + plural(n)

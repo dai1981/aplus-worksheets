@@ -255,8 +255,12 @@ def nouns():
 UN = {"el": "un", "la": "una", "los": "unos", "las": "unas"}
 
 
+def a_an(en):
+    return ("an " if en[:1].lower() in "aeio" or en.startswith(("um", "un")) and not en.startswith("uni") else "a ") + en
+
+
 def article_maker(kind="def"):
-    NS = [n for n in nouns() if n[0] in ("el", "la")]
+    NS = [n for n in nouns() if n[0] in ("el", "la") and (kind == "def" or n[1] not in UNCOUNT)]
     def mk(R):
         art, n, en = R.choice(NS)
         en0 = en.replace("the ", "")
@@ -266,7 +270,7 @@ def article_maker(kind="def"):
             ans = art
             e = "%s is %s, so it takes %s." % (b(n), "masculine" if art == "el" else "feminine", b(art))
         else:
-            q = "Choose the correct article: %s (a / an %s)" % (b("____ " + n), en0)
+            q = "Choose the correct article: %s (%s)" % (b("____ " + n), a_an(en0))
             opts = ["un", "una", "unos", "unas"]
             ans = UN[art]
             e = "%s is %s: %s." % (b(n), "masculine" if art == "el" else "feminine", b(ans + " " + n))
@@ -292,7 +296,20 @@ def gender_maker():
     return mk
 
 
+PL_IRR = {"examen": "exámenes", "joven": "jóvenes", "clóset": "clósets", "camping": "campings", "currículum": "currículums",
+          "laptop": "laptops", "jersey": "jerséis"}
+# nouns that are not counted: no "un / una" and no plural questions
+UNCOUNT = {"fútbol", "baloncesto", "básquetbol", "tenis", "natación", "ciclismo", "atletismo", "equitación", "esquí", "computación", "informática",
+           "música", "química", "física", "biología", "historia", "geografía", "inglés", "leche", "pan", "agua", "carne", "arroz", "pasta", "sal", "azúcar",
+           "mantequilla", "café", "té", "zumo", "jugo", "queso", "jamón", "pollo", "pescado", "dinero", "equipaje", "extranjero", "primavera", "verano",
+           "otoño", "invierno", "norte", "sur", "este", "oeste", "lluvia", "nieve", "viento", "sol", "trueno", "clima", "calor", "frío", "estrés", "ejercicio",
+           "contaminación", "deforestación", "reciclaje", "sequía", "privacidad", "ciberacoso", "campo", "cielo", "temperatura", "gripe", "gripa", "tos", "fiebre",
+           "pelo", "garganta", "tráfico", "energía", "electricidad", "basura", "plástico", "vidrio", "papel", "aire", "medio", "salud", "desempleo", "paro", "arte", "dibujo"}
+
+
 def plural(n):
+    if n in PL_IRR:
+        return PL_IRR[n]
     if n.endswith("z"):
         return n[:-1] + "ces"
     if n[-1] in "aeiouéá":
@@ -307,7 +324,7 @@ def plural(n):
 
 
 def plural_maker():
-    NS = [n for n in nouns() if n[0] in ("el", "la") and not n[1].endswith(("s", "x")) and n[1] not in ("bebé", "té", "café", "sofá", "menú", "jardín")]
+    NS = [n for n in nouns() if n[0] in ("el", "la") and not n[1].endswith(("s", "x")) and n[1] not in ("bebé", "té", "café", "sofá", "menú", "jardín") and n[1] not in UNCOUNT]
     def mk(R):
         art, n, en = R.choice(NS)
         pl = ("los " if art == "el" else "las ") + plural(n)
@@ -318,7 +335,8 @@ def plural_maker():
         if n.endswith(("ión", "ón", "án", "és", "ín")):
             w.append(("los " if art == "el" else "las ") + n + "es")
         q = "What is the plural of %s (%s)?" % (b(art + " " + n), en)
-        rule = ("add -s after a vowel" if n[-1] in "aeiouéá" else "change -z to -ces" if n.endswith("z") else
+        rule = ("a new accent keeps the stress in place" if n in ("examen", "joven") else "-y becomes -is" if n == "jersey" else
+                "words from other languages just add -s" if n in PL_IRR else "add -s after a vowel" if n[-1] in "aeiouéá" else "change -z to -ces" if n.endswith("z") else
                 "add -es and drop the written accent" if n.endswith(("ión", "ón", "án", "és", "ín")) else "add -es after a consonant")
         return item(q, pl, near(pl, w, R), "Plural: %s, and %s becomes %s: %s." % (rule, b(art), b("los" if art == "el" else "las"), b(pl)))
     mk.size = len(NS)
