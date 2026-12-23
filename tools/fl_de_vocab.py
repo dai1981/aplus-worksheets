@@ -5,7 +5,7 @@ PLURAL: nouns that are only used in the plural here (die Eltern …), so they ar
 Phrases: (german, english) whole sentences.
 """
 
-PLURAL = {"Eltern", "Großeltern", "Geschwister", "Hausaufgaben", "Ferien", "Haare", "Augen", "Pommes", "Leute", "Kopfschmerzen",
+PLURAL = {"Nudeln", "Handschuhe", "Eltern", "Großeltern", "Geschwister", "Hausaufgaben", "Ferien", "Haare", "Augen", "Pommes", "Leute", "Kopfschmerzen",
           "Bauchschmerzen", "Halsschmerzen", "Zähne", "Nachrichten", "Lebensmittel", "Jeans", "Klamotten", "Schuhe", "Möbel"}
 
 THEMES = {

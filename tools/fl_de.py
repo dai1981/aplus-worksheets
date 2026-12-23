@@ -637,6 +637,13 @@ def theme_nouns(theme):
     return out
 
 
+# not counted: only the der / die / das question, no “ein / eine”
+UNCOUNT_DE = set("""Käse Milch Wasser Fleisch Fisch Reis Gemüse Obst Schokolade Saft Tee Brot Frühstück Mittagessen Abendessen Erdgeschoss Post Freizeit Sport Fußball Tennis
+ Schwimmen Lesen Musik Kleidung Geld Wetter Regen Schnee Wind Nebel Blitz Donner Grad Frühling Sommer Herbst Winter Klima Himmel Hitze Kälte Sonne Fieber Husten
+ Schnupfen Grippe Gesundheit Schlaf Ernährung Ausland Meer Landschaft Arbeit Erfahrung Studium Zukunft Abitur Umwelt Natur Erde Klimawandel Verschmutzung Müll Plastik
+ Energie Strom Luft Sonnenenergie Windkraft Recycling Abfall Verkehr Treibhausgas Mülltrennung Internet Werbung Mobbing Privatsphäre Kino Urlaub Eis""".split())
+
+
 def gender_theme_maker(theme):
     NS = theme_nouns(theme)
     G = {"der": "m", "die": "f", "das": "n"}
@@ -644,7 +651,7 @@ def gender_theme_maker(theme):
     def mk(R):
         art, n, en = R.choice(NS)
         g = G[art]
-        if R.random() < 0.5:
+        if n in UNCOUNT_DE or R.random() < 0.5:
             return item("Choose the article: %s (%s)" % (b("____ " + n), en), art, [x for x in ("der", "die", "das", "den") if x != art],
                         "%s is %s: %s." % (b(n), GW[g], b(art + " " + n)))
         ans = ("eine " if g == "f" else "ein ") + n

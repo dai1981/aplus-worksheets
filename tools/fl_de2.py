@@ -504,7 +504,7 @@ def qmatch_maker():
         q, a, ans_ = R.choice(QW)
         full = q.replace("____", a)
         others = [x[0].replace("____", x[1]) for x in QW if x[2] != ans_ and x[1] != a]
-        return item("Which question goes with the answer %s?" % b(ans_), full, near(full, others, R), "%s → %s" % (b(full), b(ans_)))
+        return item("Which question goes with this answer? %s" % b(ans_), full, near(full, others, R), "%s → %s" % (b(full), b(ans_)))
     return mk
 
 

@@ -5,7 +5,7 @@ Nouns carry their article (le / la / l’ / les). Nouns written with l’ are li
 Phrases: (french, english) whole sentences.
 """
 
-FEM_L = {"école", "eau", "addition", "heure", "île", "église", "amie", "équipe", "histoire", "émission", "information", "entrée",
+FEM_L = {"EPS", "informatique", "étagère", "équitation", "auberge de jeunesse", "énergie solaire", "appli", "école", "eau", "addition", "heure", "île", "église", "amie", "équipe", "histoire", "émission", "information", "entrée",
          "assiette", "omelette", "orange", "armoire", "écharpe", "épaule", "oreille", "usine", "infirmière", "énergie", "électricité",
          "application", "imprimante", "auberge", "agence", "avenue", "aire", "allergie", "eau minérale", "pollution", "affiche",
          "étoile", "ordonnance", "université", "entreprise", "annonce", "émission de télé", "arrivée", "écologie", "inondation"}

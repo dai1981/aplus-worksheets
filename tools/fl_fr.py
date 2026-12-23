@@ -521,6 +521,11 @@ def vocab_makers(theme):
     return m1, m2, odd
 
 
+# nouns with l’ that you do not count: no “un / une” question for them
+NO_UN = {"eau", "électricité", "environnement", "énergie", "air", "informatique", "EPS", "équitation", "anglais", "histoire", "avenir", "est", "ouest", "été",
+         "automne", "hiver"}
+
+
 def gender_theme_maker(theme):
     title, words, _ = VOC.THEMES[theme]
     NS = []
@@ -531,11 +536,18 @@ def gender_theme_maker(theme):
         m = re.match(r"^l’([\wéèêàâîôûçœ-]+)$", fr)
         if m and en.startswith("the "):
             NS.append(("l’", m.group(1), en))
+    NS = [x for x in NS if not (x[0] == "l’" and x[1] in NO_UN)]
+
     def mk(R):
         art, n, en = R.choice(NS)
         g = gender_of(art, n)
-        ans = ("un " if g == "m" else "une ") + n
-        w = [("une " if g == "m" else "un ") + n, "des " + n, ("la " if g == "m" else "le ") + n if not vow(n) else ("le " if g == "f" else "la ") + n]
-        return item("Which is correct for “a / an %s”?" % en.replace("the ", ""), ans, w,
-                    "%s is %s: %s." % (b(n), "masculine" if g == "m" else "feminine", b(ans)))
+        if art == "l’":
+            ans = ("un " if g == "m" else "une ") + n
+            w = [("une " if g == "m" else "un ") + n, "des " + n, ("le " if g == "f" else "la ") + n]
+            e0 = en.replace("the ", "")
+            en = ("an " if e0[0] in "aeio" else "a ") + e0
+        else:
+            ans = art + " " + n
+            w = [("le " if art == "la" else "la ") + n, "l’" + n, ("un " if art == "la" else "une ") + n]
+        return item("Which is correct for “%s”?" % en, ans, w, "%s is %s: %s." % (b(n), "masculine" if g == "m" else "feminine", b(ans)))
     return mk

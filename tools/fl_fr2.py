@@ -459,7 +459,7 @@ def qmatch_maker():
         full = lambda r: (r[0].replace("____", r[1]) if not r[0].startswith("____") else r[1] + r[0][4:])
         right = full((q, a, ans_))
         others = [full(r) for r in QW if r[2] != ans_ and r[1].lower() != a.lower()]
-        return item("Which question goes with the answer %s?" % b(ans_), right, near(right, others, R),
+        return item("Which question goes with this answer? %s" % b(ans_), right, near(right, others, R),
                     "%s asks for this information (%s = %s)." % (b(right), b(a), QW_EN.get(a, QW_EN.get(cap(a), ""))))
     return mk
 
