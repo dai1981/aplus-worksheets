@@ -38,6 +38,7 @@ Format
   !hund 50 45 | c (grids of 100 squares)
   !ten 8+2 3 | c (ten frames)   !blocks 243 2,4,13 | c (base-ten blocks)   !pairs 8 7 5+3 | c   !coins 25 10 $1 | c
   !pics !flow !cycle !draw = pictures for science, see guide_sci.py
+  !mark !steps, "> text to read" with ==highlight== ~~second highlight~~: for language, see guide_ela.py
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
 """
 import glob, html, json, os, re, sys
@@ -66,8 +67,10 @@ def inline(s):
     s = re.sub(r"(?<![A-Za-z])([A-Za-z])_([a-z]{2,}(?![\w])|\w|\([^()]+\))", lambda m: m.group(1) + "<sub>%s</sub>" % m.group(2).strip("()"), s)
     s = re.sub(r"([\w)])\^\(([^()]+)\)", r"\1<sup>\2</sup>", s)
     s = re.sub(r"([\w)])\^([−-]?(?:\d+|[A-Za-z]))", lambda m: m.group(1) + "<sup>%s</sup>" % m.group(2).replace("-", "−"), s)
+    s = re.sub(r"==(\S.*?)==", r"<mark class='g-h1'>\1</mark>", s)
+    s = re.sub(r"~~(\S.*?)~~", r"<mark class='g-h2'>\1</mark>", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
-    return re.sub(r"(?<![\w*])\*([^*<>]+?)\*(?![\w*])", r"<i>\1</i>", s)
+    return re.sub(r"(?<![\w*])\*((?:[^*<>]|</?b>|</?mark[^>]*>)+?)\*(?![\w*])", r"<i>\1</i>", s)
 
 
 def fig(svg, w, h, label, cap):
@@ -707,6 +710,8 @@ FIG = {"geo": geo, "bell": bell, "fn": fn, "mul": mul, "para": para, "pyth": pyt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import guide_sci   # !pics !flow !cycle !draw: pictures for science
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_sci.FIG.items()})
+import guide_ela   # !mark !steps and "> " text boxes for language
+FIG.update({k: (lambda a, cap, f=f: f(a, cap, inline)) for k, f in guide_ela.FIG.items()})
 
 
 def render(src):
@@ -731,6 +736,13 @@ def render(src):
         if t.startswith("!"):
             a, _, cap = t[1:].partition("|"); a = a.split()
             out.append(FIG[a[0]](a[1:], cap.strip())); i += 1; continue
+        if t.startswith("> "):   # a text to read; "> # Title"
+            x = []
+            while i < len(L) and L[i].strip().startswith(">"):
+                u = L[i].strip()[1:].strip(); i += 1
+                if u:
+                    x.append("<p class='t'>%s</p>" % inline(u[2:]) if u.startswith("# ") else "<p>%s</p>" % inline(u))
+            out.append("<div class='g-tx'>%s</div>" % "".join(x)); continue
         if t.startswith("|"):
             rows = []
             while i < len(L) and L[i].strip().startswith("|"):
@@ -750,7 +762,7 @@ def render(src):
                 out.append(a + "".join(it) + b); break
         else:
             p = [t]; i += 1
-            while i < len(L) and L[i].strip() and not re.match(r"[#!|]|:::|- |\d+\. ", L[i].strip()):
+            while i < len(L) and L[i].strip() and not re.match(r"[#!|]|> |:::|- |\d+\. ", L[i].strip()):
                 p.append(L[i].strip()); i += 1
             out.append("<p>%s</p>" % inline(" ".join(p)))
     # small table of contents: links to the ## headings
