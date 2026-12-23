@@ -326,7 +326,7 @@ def hund(a, cap):
         n = int(n); X = 4 + 190 * k
         for i in range(100):
             s += "<rect x='%d' y='%d' width='17' height='17' fill='%s' stroke='#8fa396' stroke-width='.8'/>" % (X + 17 * (i // 10), 4 + 17 * (i % 10), "#6fb48d" if i < n else "#fff")
-        s += "<rect x='%d' y='4' width='170' height='170' fill='none' stroke='%s' stroke-width='2.5'/><text x='%d' y='198' text-anchor='middle' font-size='17' font-weight='700' fill='%s'>0.%02d</text>" % (X, INK, X + 85, G, n)
+        s += "<rect x='%d' y='4' width='170' height='170' fill='none' stroke='%s' stroke-width='2.5'/><text x='%d' y='198' text-anchor='middle' font-size='17' font-weight='700' fill='%s'>%s</text>" % (X, INK, X + 85, G, "1" if n == 100 else "0.%02d" % n)
     return fig(s, 190 * len(a) - 12, 206, "grids of 100 squares with %s shaded" % " and ".join(a), cap)
 
 
@@ -882,7 +882,7 @@ def check():
         except Exception as e:
             errs.append("%s: %s" % (rel, e)); continue
         if rel.startswith(("uk/", "ie/", "au/", "nz/")):
-            for x in set(re.findall(r"\b(?:colors?|centers?|meters|liters?|math|gray|mom|dimes?|nickels?|cookies?|candy|sidewalk|favorite|dollars?|graders?|kindergarten|recess|faucet|eraser)\b", re.sub(r"<svg.*?</svg>", "", h, flags=re.S), re.I)):
+            for x in set(re.findall(r"\b(?:colors?|centers?|meters|liters?|math|gray|mom|dimes?|nickels?|cookies?|candy|sidewalk|favorite|dollars?|graders?|kindergarten|recess|faucet|eraser)\b", re.sub(r"<svg.*?</svg>|<[^>]*>", " ", h, flags=re.S), re.I)):
                 errs.append("%s: American word: %s" % (rel, x))
         w = words(h)
         if len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < 1200:
@@ -893,7 +893,9 @@ def check():
         # mixed numbers 1{3/5} are read as {8/5}; 11 ÷ 4 = 2 r 3 is checked as 2 × 4 + 3 = 11
         mixed = lambda x: re.sub(r"(?<![\d/.,}])(\d+)\{(\d+)/(\d+)\}", lambda m: "{%d/%s}" % (int(m[1]) * int(m[3]) + int(m[2]), m[3]), x)
         rem = lambda x: re.sub(r"([\d,]+) ÷ (\d+) = ([\d,]+) r (\d+)", r"\3 × \2 + \4 = \1", x)
-        for b in sums("\n".join(num(rem(mixed(x))) for x in src.split("\n") if "(wrong)" not in x and "<!--wrong-->" not in x)):
+        # ratios (24 : 36 = 2 : 3), "48% of 25 = 12" and rounded decimals (0.333...) are not checked
+        skip = lambda x: re.sub(r"[\d.]+\.\.\.", "x", re.sub(r"% of (?:[£$€]?[\d,.]+|a \w+)", "x", re.sub(r"\S+(?: : \S+)+", "x", x)))
+        for b in sums("\n".join(num(rem(mixed(skip(x)))) for x in src.split("\n") if "(wrong)" not in x and "<!--wrong-->" not in x)):
             errs.append("%s: wrong sum: %s" % (rel, b))
         for x in re.findall(r"\*\*|\{|\}", re.sub(r"\{[^{}]*,[^{}]*\}", "", re.sub(r"<[^>]+>", "", re.sub(r"<span class='code[^']*'>(?:<span[^>]*>[^<]*</span>|[^<]|<br>)*</span>", "", h)))):   # {1, 2} = a set
             errs.append("%s: leftover %s" % (rel, x))
