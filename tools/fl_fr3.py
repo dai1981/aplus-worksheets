@@ -393,7 +393,7 @@ def subj_form_maker():
         else:
             how = "this verb has an irregular subjunctive stem"
         wr = [w for w in wr if w != ans]
-        return item("What is the present subjunctive of %s for %s?" % (b(v), b("que " + S.PRON[p] if p not in (0,) else "que je")), ans, near(ans, wr, R),
+        return item("What is the present subjunctive of %s for %s?" % (b(v), b(("qu’" if S.PRON[p][0] in "ieo" else "que ") + S.PRON[p])), ans, near(ans, wr, R),
                     "To form it, %s: %s." % (how, b(ans)))
     return mk
 
