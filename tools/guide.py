@@ -33,6 +33,7 @@ Format
   !fn -4 6 -6 8 1 2 x^2-2*x-3 A,1,-4 x=1 | c (graphs; x from to, y from to, steps; ~ dashed, >x+1 shaded, @0:3 part, o,2,3 open dot, .A / ^A name below / above)
   !mul x 5 / x -2 / x^2 5x -2x -10 | c (multiplication grid with letters)
   !geo A=0,0 B=4,0 C=1,3 [ABC] AB:7_cm BC*1 ~AC <BAC:40° (A:2 )ABC AB> AB<> | c (free drawing, see geo())
+  !bell 100 15 115:130 -:85 | c (bell curve, shaded parts)   !fn 0 2*pi -1 1 pi/2 1 sin(x) | c (marks in π)
   !hund 50 45 | c (grids of 100 squares)
   !ten 8+2 3 | c (ten frames)   !blocks 243 2,4,13 | c (base-ten blocks)   !pairs 8 7 5+3 | c   !coins 25 10 $1 | c
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
@@ -51,8 +52,9 @@ def inline(s):
     s = re.sub(r"(?<=\S) ([=<>≤≥≈≠−+×÷·±]|&lt;|&gt;) (?=\S)", " \\1\u00a0", s)   # a line may end before a sign, not after it
     s = re.sub(r"(\d+) (\{\d+/\d+\})", r"<span style='white-space:nowrap'>\1\2</span>", s)   # a mixed number stays together
     s = re.sub(r"(?<![\w>])−(\{[^{}]+\})", r"<span style='white-space:nowrap'>−\1</span>", s)
+    s = re.sub(r"\{([\w.^]+)/([\w.^]+)\}", r"<span class='fr'><span class='fn'>\1</span><span class='fd'>\2</span></span>", s)
     s = re.sub(r"\{([^{}]+?)//([^{}]+)\}", r"<span class='fr'><span class='fn' style='align-self:stretch;text-align:center;border-bottom:.09em solid'>\1</span><span class='fd' style='border:0'>\2</span></span>", s)
-    s = re.sub(r"\{(\w+)/(\w+)\}", r"<span class='fr'><span class='fn'>\1</span><span class='fd'>\2</span></span>", s)
+    s = re.sub(r"\blog_(\w)", r"log<sub>\1</sub>", s)
     s = re.sub(r"(?<![A-Za-z])([A-Za-z])_(\w|\([^()]+\))", lambda m: m.group(1) + "<sub>%s</sub>" % m.group(2).strip("()"), s)
     s = re.sub(r"([\w)])\^\(([^()]+)\)", r"\1<sup>\2</sup>", s)
     s = re.sub(r"([\w)])\^([−-]?(?:\d+|[A-Za-z]))", lambda m: m.group(1) + "<sup>%s</sup>" % m.group(2).replace("-", "−"), s)
@@ -516,10 +518,16 @@ def fn(a, cap):
     """graphs of functions: x from, x to, y from, y to, x step, y step, then expressions (2*x^2-3, ~ in front = dashed, @0:4 = only this part,
     >x+1 / <x+1 = shade above / below), x=2 (dashed upright line) and points (3,5 or A,3,5; o,3,5 = open dot)"""
     import math
-    x0, x1, y0, y1, sx, sy = map(float, a[:6]); W, H = 330, 290; l, t = 40, 12
+    val = lambda t: eval(t, {"__builtins__": {}}, {"pi": math.pi}) if re.match(r"[-\d.*/pi]+$", t) and "pi" in t else float(t)
+    x0, x1, y0, y1, sx, sy = map(val, a[:6]); pi_ = "pi" in a[4]; W, H = 330, 290; l, t = 40, 12
     X = lambda v: l + (W - l - 14) * (v - x0) / (x1 - x0); Y = lambda v: t + (H - t - 26) * (y1 - v) / (y1 - y0)
     ax, ay = min(max(0, x0), x1), min(max(0, y0), y1); s = back = lab = ""; cols = [G, O, "#3a6ea5"]
     num = lambda v: ("{:,g}".format(round(v, 6))).replace("-", "−")
+    def xnum(v):
+        if not pi_: return num(v)
+        from fractions import Fraction
+        z = Fraction(v / math.pi).limit_denominator(24); n = abs(z.numerator)
+        return "0" if not n else ("−" if z < 0 else "") + ("" if n == 1 else str(n)) + "π" + ("/%d" % z.denominator if z.denominator > 1 else "")
     env = {k: getattr(math, k) for k in ("sqrt", "sin", "cos", "tan", "exp", "pi", "e")}; env.update(abs=abs, ln=math.log, log=math.log10, cbrt=lambda v: math.copysign(abs(v) ** (1 / 3), v))
     if not all(re.match(r"[-+*/^().,\d\w=<>~@:]+$", q) for q in a[6:]):
         raise ValueError("fn: %s" % a)
@@ -527,8 +535,8 @@ def fn(a, cap):
     while i * sx <= x1 + 1e-9:
         v = i * sx; i += 1
         back += "<path d='M%.1f %.1fV%.1f' stroke='#dcdcdc'/>" % (X(v), Y(y1), Y(y0))
-        if abs(v) > 1e-9 or x0 >= 0:
-            lab += "<text x='%.1f' y='%.1f' text-anchor='middle' font-size='12' fill='%s'>%s</text>" % (X(v), Y(ay) + 15, INK, num(v))
+        if abs(v) > 1e-9 or x0 >= 0 and y0 >= 0:
+            lab += "<text x='%.1f' y='%.1f' text-anchor='middle' font-size='12' fill='%s'>%s</text>" % (X(v), Y(ay) + 15, INK, xnum(v))
     i = math.ceil(y0 / sy)
     while i * sy <= y1 + 1e-9:
         v = i * sy; i += 1
@@ -538,14 +546,14 @@ def fn(a, cap):
     k, dots, names = 0, "", []
     for q in a[6:]:
         if q.startswith("x="):
-            s += "<path d='M%.1f %.1fV%.1f' stroke='#8a6a3a' stroke-width='2' stroke-dasharray='6 5'/>" % (X(float(q[2:])), Y(y1), Y(y0)); continue
+            s += "<path d='M%.1f %.1fV%.1f' stroke='#8a6a3a' stroke-width='2' stroke-dasharray='6 5'/>" % (X(val(q[2:])), Y(y1), Y(y0)); continue
         if "," in q:
-            z = q.split(","); px, py = float(z[-2]), float(z[-1]); nm = z[0] if len(z) == 3 else ""
+            z = q.split(","); px, py = val(z[-2]), val(z[-1]); nm = z[0] if len(z) == 3 else ""
             dots += "<circle cx='%.1f' cy='%.1f' r='5.5' fill='%s' stroke='%s' stroke-width='2.5'/>" % (X(px), Y(py), "#fff" if nm == "o" else INK, INK)
             if nm and nm != "o":
                 dots += "<text x='%.1f' y='%.1f' font-size='16' font-weight='700' fill='%s'>%s</text>" % (X(px) + (-6 if nm[0] == "^" else 9), Y(py) + (22 if nm[0] == "." else -12 if nm[0] == "^" else -8), INK, html.escape(nm.lstrip(".^").replace("_", " ")))
             names.append("(%g, %g)" % (px, py)); continue
-        q0, _, dom = q.partition("@"); d0, d1 = map(float, dom.split(":")) if dom else (x0, x1)
+        q0, _, dom = q.partition("@"); d0, d1 = map(val, dom.split(":")) if dom else (x0, x1)
         mode = q0[0] if q0[0] in "<>~" else ""; code = compile(q0.lstrip("<>~").replace("^", "**"), "fn", "eval"); pts, run = [], []
         for j in range(241):
             v = d0 + (d1 - d0) * j / 240
@@ -575,12 +583,26 @@ def fn(a, cap):
     return fig(s, W, H, "graph with " + ", ".join(names).replace("-", "−"), cap)
 
 
+def bell(a, cap):
+    """bell curve: mean, standard deviation, then from:to (in values) = the shaded part (use - for no end), then labels under the marks are automatic"""
+    import math
+    m, sd = float(a[0]), float(a[1]); W, H = 340, 190; X = lambda z: 170 + 46 * z; Y = lambda z: 150 - 128 * math.exp(-z * z / 2); s = ""
+    for t in a[2:]:
+        u, v = t.split(":"); u = -3.4 if u == "-" else (float(u) - m) / sd; v = 3.4 if v == "-" else (float(v) - m) / sd
+        P = [u + (v - u) * j / 30 for j in range(31)]
+        s += "<path d='M%.1f 150%sL%.1f 150Z' fill='#f0c98c'/>" % (X(u), "".join("L%.1f %.1f" % (X(z), Y(z)) for z in P), X(v))
+    s += "<path d='M%s' fill='none' stroke='%s' stroke-width='3'/><path d='M10 150H330' stroke='%s' stroke-width='2.4'/>" % ("L".join("%.1f %.1f" % (X(z / 10), Y(z / 10)) for z in range(-34, 35, 2)), G, INK)
+    for z in range(-3, 4):
+        s += "<path d='M%d %.1fV155' stroke='%s' stroke-width='1.4'%s/><text x='%d' y='172' text-anchor='middle' font-size='14' font-weight='700' fill='%s'>%s</text>" % (X(z), Y(z), INK, "" if z == 0 else " stroke-dasharray='4 4'", X(z), INK, "{:,g}".format(round(m + z * sd, 4)).replace("-", "−"))
+    return fig(s, W, H - 10, "bell curve with the mean %g and the standard deviation %g" % (m, sd), cap)
+
+
 def mul(a, cap):
     """multiplication grid with letters: top parts / side parts / the products row by row, e.g. x 5 / x -2 / x^2 5x -2x -10"""
     top, side, cell = [q.split() for q in " ".join(a).split("/")]
     if len(cell) != len(top) * len(side):
         raise ValueError("mul: %s" % a)
-    tx = lambda q: re.sub(r"\^(\w+)", r"<tspan dy='-6' font-size='12'>\1</tspan>", html.escape(q.replace("-", "−")))
+    tx = lambda q: re.sub(r"\^(\d+|[A-Za-z])", r"<tspan dy='-6' font-size='12'>\1</tspan><tspan dy='6'>&#8203;</tspan>", html.escape(q.replace("-", "−")))
     w, h = 84, 52; s = ""
     for j, q in enumerate(top):
         s += "<text x='%d' y='24' text-anchor='middle' font-size='18' font-weight='700' fill='%s'>%s</text>" % (52 + w * j + w / 2, O, tx(q))
@@ -662,7 +684,7 @@ def geo(a, cap):
     return fig(back + s + top, 2 * m + U * w, 2 * m - 4 + U * h, "drawing with the points " + ", ".join(show) + (" and the labels " + ", ".join(words_) if words_ else ""), cap)
 
 
-FIG = {"geo": geo, "fn": fn, "mul": mul, "para": para, "pyth": pyth, "circle": circle, "sectors": sectors, "cross": cross, "box": box, "xy4": xy4, "ineq": ineq, "ten": ten, "blocks": blocks, "pairs": pairs, "coins": coins, "xy": xy, "over": over, "cubes": cubes, "angle": angle, "area": area, "hund": hund, "array": array, "line": line, "bars": bars, "clock": clock, "jumps": jumps, "grid": grid, "ruler": ruler,
+FIG = {"geo": geo, "bell": bell, "fn": fn, "mul": mul, "para": para, "pyth": pyth, "circle": circle, "sectors": sectors, "cross": cross, "box": box, "xy4": xy4, "ineq": ineq, "ten": ten, "blocks": blocks, "pairs": pairs, "coins": coins, "xy": xy, "over": over, "cubes": cubes, "angle": angle, "area": area, "hund": hund, "array": array, "line": line, "bars": bars, "clock": clock, "jumps": jumps, "grid": grid, "ruler": ruler,
        "plot": plot, "graph": graph, "poly": poly, "strip": strip}
 
 
@@ -759,7 +781,7 @@ def sums(src):
     bad = []
     src = re.sub(r"(?m)^!ineq [^|\n]*", "", src)
     src = re.sub(r"\{[^{}]*//[^{}]*\}", "☐", src)
-    src = re.sub(r"\([^()]*\)\^\d+", "☐", src)
+    src = re.sub(r"\([^()]*\)\^\d+|√\([^()]*\)|\b(?:log|ln)(?:[₀-₉]+|_\w)? (?:\([^()]*\)|\{[^{}]*\}|[^\s()]*[^\s().,:])", "☐", src)
     src = re.sub(r"(?<!\d)\d+:\d+(?: = \d+:\d+)+", lambda m: re.sub(r"(\d+):(\d+)", r"{\1/\2}", m.group(0)), src)   # ratios
     def root(m):
         k = 2 if m.group(1) == "√" else 3; n = round(float(m.group(2).replace(",", "")) * 10 ** (2 * k)); r = round(n ** (1 / k))

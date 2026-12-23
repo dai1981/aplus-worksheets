@@ -15,7 +15,8 @@ NEED = ["country", "subject", "grade", "slug", "title", "short_title", "domain",
 # 過去に実際に出た文法ミス
 BAD = [(re.compile(r"(?<![\d.,/])\b1 (minutes|hours|pencils|marks|apples|books|days|cups)\b"), "singular after 1"),
        (re.compile(r"\.\.(?!\.)"), "double period"),
-       (re.compile(r"\b\d{1,2}:6\d\b"), "time like 9:60")]
+       (re.compile(r"\b\d{1,2}:6\d\b"), "time like 9:60"),
+       (re.compile(r"\d[.,](?=\d{20})\d*(?:0{8,}[1-9]|9{8,})"), "a float with all its digits")]
 
 
 def text(s):
@@ -79,7 +80,7 @@ def main():
                     errs.append(where + ": backslash (use single quotes in HTML)")
                 allq.append(text(it.get("q")) + " | " + " | ".join(text(x) for x in c))
                 for rx, name in BAD:
-                    if name and rx.search(allq[-1]):
+                    if rx.search(allq[-1]) and not (name.startswith("a float") and "class='code'" in it["q"]):
                         warns.append("%s: %s" % (where, name))
         if u.get("more"):                                # extra questions for the second time (tools/more_build.py)
             try:

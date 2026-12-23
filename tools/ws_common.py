@@ -4,7 +4,7 @@ Shared helpers for unit generators (US Grade 7 and later).
 Same rules as the older generators: HTML attributes in single quotes, no backslashes,
 negative numbers with the real minus sign (U+2212), exact arithmetic with Fraction.
 """
-import json, os
+import json, os, re
 from fractions import Fraction as F
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -224,6 +224,22 @@ def example(q, steps, answer):
 
 
 # ------------------------------------------------------------ output
+FLOAT_RX = re.compile(r"(?<![\d.,])(\d[\d,\u202f\u00a0]*)([.,])(\d{18,})")
+
+
+def clean_floats(s):
+    """6.20000000000000017763… → 6.2 (a float written with all its digits)"""
+    def fix(m):
+        d = m.group(3)
+        if not re.search("0{8,}[1-9]|9{8,}", d):
+            return m.group(0)
+        whole = re.sub(r"\D", "", m.group(1))
+        a, b = divmod(round(int(whole + d) * 10 ** 9 / 10 ** len(d)), 10 ** 9)
+        b = ("%09d" % b).rstrip("0")
+        return (m.group(1) if str(a) == whole else str(a)) + (m.group(2) + b if b else "")
+    return FLOAT_RX.sub(fix, s)
+
+
 def write_unit(country, subject, grade, unit):
     out = os.path.join(HERE, "..", "content", country, subject, grade)
     os.makedirs(out, exist_ok=True)
@@ -236,7 +252,7 @@ def write_unit(country, subject, grade, unit):
         assert len(s["items"]) == 20, (s["title"], len(s["items"]))
         for it in s["items"]:
             assert len(it["c"]) == 4 and len({c for c in it["c"]}) == 4, it
-    blob = json.dumps(unit, ensure_ascii=False, indent=1)
+    blob = clean_floats(json.dumps(unit, ensure_ascii=False, indent=1))
     assert "\\" not in blob.replace('\\"', ""), "backslash in output"
     path = os.path.join(out, unit["slug"] + ".json")
     with open(path, "w", encoding="utf-8") as fh:
