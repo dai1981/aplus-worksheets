@@ -7,7 +7,7 @@
      p01–p15.json  the rooms         sum.json  people per room   day.json / week.json  points of today and this week (Japan time)
      chat.json, chatu.json, log-YYYYMM.jsonl   the chat: see inc/gameroom_chat.php (words that are refused: inc/gameroom_ng.php)
 
-   Nobody has to press "start" or choose anything: all rooms follow the same clock, a new round starts every minute, and
+   A page plays after its big "Start" button (before that the person only sits there); nothing is chosen: all rooms follow the same clock, a new round starts every minute, and
    the games of GR_ORDER take turns. One round = GR_BREAK seconds (results) + GR_PLAY seconds (everyone, same questions).
 
    No login, no name, no e-mail: a device sends a random key (only its hash is kept) and the number of an animal + 1–99.
@@ -36,11 +36,11 @@ const GR_KEEP  = 3000;      // people kept in day.json and week.json
 const GR_ANIMALS = 30;
 const GR_PHRASES = 12;
 /* game => [points for a right answer, minus for a wrong one, least milliseconds for one answer]
-   0 mental math, 1 make the number, 2 compare fractions, 3 flags, 5 number hunt (the page knows the same numbers) */
+   0 mental math, 1 make the number, 2 compare fractions, 3 flags, 4 English words, 5 number hunt (the page knows the same numbers) */
 const GR_GAMES = array(array(10, 5, 450), array(10, 5, 550), array(6, 6, 300), array(10, 5, 400), array(10, 5, 400), array(3, 2, 150));
 
-/* the games that take turns: hardly any words, so that everybody in the world can play. The page is told, so changing this line is enough */
-const GR_ORDER = array(3, 5, 0);
+/* the games that take turns: so that everybody in the world can play (the words are shown in the language of the page). The page is told, so changing this line is enough */
+const GR_ORDER = array(3, 4, 5, 0);
 
 $origin = isset($_SERVER['HTTP_ORIGIN']) ? $_SERVER['HTTP_ORIGIN'] : '';
 if (preg_match('#^https://(www\.)?(apu2|eigo-duke)\.com\z#', $origin)) { header('Access-Control-Allow-Origin: ' . $origin); header('Vary: Origin'); }
@@ -99,6 +99,10 @@ if (!preg_match('/^[A-Za-z0-9_-]{16,64}\z/', $key)) bad('id');
 $ID = substr(hash('sha256', 'gr:' . $key), 0, 20);
 $cc = strtolower(post('cc')); if (!preg_match('/^[a-z]{2}\z/', $cc)) $cc = '';
 $an = num('a', 0, GR_ANIMALS - 1, 0); $kn = num('k', 1, 99, 1);
+
+/* a page from before game 4 (no v) gets math instead: the points are the same */
+$OLD = num('v', 0, 99, 0) < 2;
+function gm($g) { global $OLD; return $OLD && $g === 4 ? 0 : $g; }
 
 /* ---------------------------------------------------------------- people per room */
 function sum_all() {                                   // [room => people] of the last minute
@@ -208,8 +212,8 @@ function room_view(&$d, $id, $r) {
     $sum = sum_all(); $tot = array_sum($sum); $rooms = array();
     foreach ($sum as $k => $n) if (room_ok($k)) $rooms[] = array($k, $n);
     sort($rooms);
-    return array('ok' => true, 'now' => (int)round($NOW * 1000), 'r' => $r, 'rd' => $RD, 'brk' => GR_BREAK, 'play' => GR_PLAY, 'lock' => GR_LOCK, 'nx' => $GAME, 'od' => GR_ORDER,
-        'g' => isset($d['g'][$RD]) ? $d['g'][$RD] : null, 'pg' => isset($d['g'][$pr]) ? $d['g'][$pr][0] : null,
+    return array('ok' => true, 'now' => (int)round($NOW * 1000), 'r' => $r, 'rd' => $RD, 'brk' => GR_BREAK, 'play' => GR_PLAY, 'lock' => GR_LOCK, 'nx' => gm($GAME), 'od' => array_map('gm', GR_ORDER),
+        'g' => isset($d['g'][$RD]) ? array(gm($d['g'][$RD][0]), $d['g'][$RD][1]) : null, 'pg' => isset($d['g'][$pr]) ? gm($d['g'][$pr][0]) : null,
         'p' => $S, 'ev' => array_map(function ($e) use ($id) { if (isset($e['id'])) { if ($e['id'] === $id) $e['me'] = 1; unset($e['id']); } return $e; }, $d['ev']),
         'rk' => $rk ? array('d' => $rows($rk['d']), 'w' => $rows($rk['w']), 'c' => $rows(isset($rk['c'][$me['cc']]) ? $rk['c'][$me['cc']] : array()), 'n' => $rk['n']) : null,
         'my' => array(isset($me['td']) ? $me['td'] : array(0, 0), isset($me['wk']) ? $me['wk'] : array(0, 0)),
