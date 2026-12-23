@@ -64,6 +64,16 @@ h2{font-size:1.05rem;font-weight:800;margin:0 0 10px;display:flex;align-items:ce
 .ava{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:var(--me);display:flex;align-items:center;justify-content:center;}
 .me b{font-size:1.1rem;line-height:1.2;}
 .me button{background:none;border:0;color:var(--gd);font-size:.8rem;font-weight:700;text-decoration:underline;padding:6px 4px;}
+#mycc{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;color:var(--mu);font-weight:700;white-space:nowrap;}
+.wpl{position:relative;overflow:hidden;box-sizing:border-box;width:100%;max-width:460px;min-height:118px;margin:10px auto;padding:10px 12px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:linear-gradient(135deg,#0b6b3a,#159a55 55%,#0b6b3a);box-shadow:0 4px 0 #064526;}
+.wpl[hidden]{display:none;}.gbox[data-v=r] .wpl{min-height:142px;}#mycc img{border:1px solid #cfd8d4;border-radius:2px;box-sizing:border-box;}.wpl small{font-size:.8rem;font-weight:700;line-height:1.4;}
+.wpl .wn{display:flex;align-items:center;justify-content:center;gap:8px;font-size:2.35rem;font-weight:900;line-height:1.2;color:#ffe27a;font-variant-numeric:tabular-nums;text-shadow:0 2px 0 rgba(0,0,0,.3);}.wpl .wn svg{width:36px;height:36px;fill:#ffd23f;flex:0 0 36px;}.wpl .q{font-size:1.4rem;}
+.wpl .wx{font-size:.92rem;font-weight:800;line-height:1.4;}.wpl em{font-style:normal;font-weight:800;font-size:.92rem;line-height:1.3;background:#fff;color:#0b6b3a;border-radius:99px;padding:2px 14px;margin:2px 0 3px;}
+.wpl.p1,.wpl.p2,.wpl.p3{color:#4a2c00;background:linear-gradient(135deg,#ffb703,#ffe27a 50%,#ffb703);box-shadow:0 4px 0 #b97700;}.wpl.p2{background:linear-gradient(135deg,#b9c6ce,#f3f7f9 50%,#b9c6ce);box-shadow:0 4px 0 #8296a1;}.wpl.p3{background:linear-gradient(135deg,#e39a63,#ffd7b3 50%,#e39a63);box-shadow:0 4px 0 #a8632f;}
+.wpl.p1 .wn,.wpl.p2 .wn,.wpl.p3 .wn{color:#4a2c00;text-shadow:none;}.wpl.p1 .wn svg,.wpl.p2 .wn svg,.wpl.p3 .wn svg{fill:#4a2c00;}
+.wpl::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);animation:shine 3.6s 1s infinite;pointer-events:none;}@keyframes shine{40%,100%{left:120%}}
+.wpl.wt .wn svg{animation:wtg 1s infinite ease-in-out;}@keyframes wtg{50%{transform:scale(1.25) rotate(8deg)}}
+.wpl.go1{animation:wpi .5s cubic-bezier(.2,1.6,.4,1);}@keyframes wpi{from{transform:scale(.7)}}.wpl.hit{animation:wph .6s cubic-bezier(.2,1.6,.4,1);}@keyframes wph{35%{transform:scale(1.08) rotate(-1deg)}}
 .me .tdp{margin-left:auto;text-align:right;font-size:.78rem;color:var(--mu);line-height:1.3;}
 .me .tdp b{display:block;font-size:1.15rem;color:var(--med);font-variant-numeric:tabular-nums;}
 .gbox{background:#fff8ee;border-radius:12px;padding:12px;min-height:356px;display:flex;flex-direction:column;}
@@ -260,7 +270,7 @@ h2{font-size:1.05rem;font-weight:800;margin:0 0 10px;display:flex;align-items:ce
 
   <section class="panel game" aria-label="Game">
     <div class="me"><span class="ava"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M3.500 21q0-7.500 8.500-7.500t8.500 7.500z"/></svg></span>
-      <div><b id="myname"></b><br><button type="button" id="rename" data-t="rename"></button></div>
+      <div><b id="myname"></b> <span id="mycc"></span><br><button type="button" id="rename" data-t="rename"></button></div>
       <div class="tdp"><span data-t="today_pts"></span><b id="mypts">0</b><span id="myrank"></span></div></div>
     <div class="gbox" id="gbox"></div><canvas id="spark" aria-hidden="true"></canvas>
     <div class="live" id="live"></div>
@@ -303,6 +313,16 @@ now_off:['ひとりで練習中（つながるとみんなと遊べます）','S
 room:['部屋{n}','Room {n}','房间{n}','房間{n}','방 {n}','Phòng {n}','Ruang {n}'],
 rename:['名前を変える','Change name','换个名字','換個名字','이름 바꾸기','Đổi tên','Ganti nama'],
 today_pts:['今日の点数','Today\'s points','今日得分','今日得分','오늘 점수','Điểm hôm nay','Poin hari ini'],
+wp_h:['今日の世界ランキング','World ranking today','今日世界排名','今日世界排名','오늘의 세계 랭킹','Hạng thế giới hôm nay','Peringkat dunia hari ini'],
+wp:['世界 {n}位','World #{n}','世界第{n}名','世界第{n}名','세계 {n}위','Hạng {n} thế giới','Peringkat {n} dunia'],
+wp_of:['{t}人中','of {t} players','共{t}人','共{t}人','{t}명 중','trong {t} người','dari {t} pemain'],
+wp_up:['{n}つ上がった！','Up {n}!','上升{n}名！','上升{n}名！','{n}계단 올랐어요!','Tăng {n} hạng!','Naik {n} peringkat!'],
+wp_1:['世界1位！すごすぎる！','You are the best in the world!','世界第一！太厉害了！','世界第一！太厲害了！','세계 1위! 정말 대단해요!','Số 1 thế giới! Quá đỉnh!','Nomor 1 dunia! Hebat sekali!'],
+wp_nx:['あと{s}点で {n}位','{s} more points to reach #{n}','再得{s}分就是第{n}名','再得{s}分就是第{n}名','{s}점 더 얻으면 {n}위','Thêm {s} điểm để lên hạng {n}','{s} poin lagi ke peringkat {n}'],
+wp_w:['世界の順位を発表します…','Your world rank is coming…','马上公布你的世界排名…','馬上公布你的世界排名…','세계 순위를 발표합니다…','Sắp công bố thứ hạng thế giới…','Peringkat duniamu segera muncul…'],
+wp_0:['あなたは世界で何位？','Where do you rank in the world?','你是世界第几名？','你是世界第幾名？','나는 세계에서 몇 위?','Bạn đứng thứ mấy thế giới?','Peringkat berapa kamu di dunia?'],
+wp_0p:['1回遊ぶと、世界の順位がすぐ出ます','Play one round to get your world rank','玩一局就能知道世界排名','玩一局就能知道世界排名','한 판 하면 세계 순위가 바로 나와요','Chơi một ván để biết thứ hạng','Main satu ronde untuk tahu peringkatmu'],
+wp_0f:['いま得点すれば、世界1位！','Score now and you are #1 in the world!','现在得分就是世界第一！','現在得分就是世界第一！','지금 점수를 얻으면 세계 1위!','Ghi điểm ngay để đứng số 1 thế giới!','Cetak poin sekarang, jadi nomor 1 dunia!'],
 place:['{n}位','#{n}','第{n}名','第{n}名','{n}위','Hạng {n}','Peringkat {n}'],
 g0:['計算スプリント','Math sprint','计算冲刺','計算衝刺','계산 스프린트','Tính nhanh','Hitung cepat'],
 g1:['足して作ろう','Make the number','凑数字','湊數字','더해서 만들기','Ghép số','Buat angkanya'],
@@ -724,7 +744,7 @@ function take(d, t0){
   if(d.r !== room){ room = d.r; slots = []; lastEv = -1; try{ sessionStorage.setItem('gr:r', room); }catch(e){} }
   S = d; chat(d.ch, first);
   nextAt = Date.now() + d.next * 1000 * (.9 + Math.random() * .2);
-  events(d); drawTop(); drawSeats(); drawRank(); drawLive(); drawMe();
+  events(d); drawTop(); drawSeats(); drawRank(); drawLive(); drawMe(); drawWp();
   var c = clock(); if(c.p < BRK) drawBreak(true); else if(c.rd === d.rd && d.g && can(c)) startGame(c.rd, d.g[0], d.g[1], true);
 }
 
@@ -772,8 +792,8 @@ function bar(g){ return '<div class="gbar"><span class="nm">' + ico(g) + '<span>
 // はじめの画面：大きなスタートボタン。押すまでゲームは始まらない（席・チャット・ランキングは使える）
 function drawStart(){
   $('gbox').setAttribute('data-v', 'start');
-  $('gbox').innerHTML = '<div class="nextg st"><div class="gi">' + OD.map(function(g){ return '<span>' + ico(g) + esc(T('g' + g)) + '</span>'; }).join('') + '</div>' + goBtn() + '<p>' + esc(T('st_p')) + '</p><p class="sn" id="stn"></p></div>';
-  $('go').onclick = go; var c = clock(); drawClock(c, c.p < BRK ? 'b' : 'p');
+  $('gbox').innerHTML = '<div class="nextg st"><div class="gi">' + OD.map(function(g){ return '<span>' + ico(g) + esc(T('g' + g)) + '</span>'; }).join('') + '</div><div class="wpl" id="wpl"></div>' + goBtn() + '<p>' + esc(T('st_p')) + '</p><p class="sn" id="stn"></p></div>';
+  wpKey = ''; drawWp(); $('go').onclick = go; var c = clock(); drawClock(c, c.p < BRK ? 'b' : 'p');
 }
 function go(){
   var c = clock(); on = true; idleN = 0; last = null; skip = c.p >= BRK && CYC - c.p < 13 ? c.rd : 0; rdy = Date.now() + (c.p < BRK ? 0 : 3000);   // 途中からは 3・2・1 のあとで入る
@@ -786,8 +806,10 @@ function waitGame(c){
   c = c || clock(); var g = gameOf(skip === c.rd ? c.rd + 1 : c.rd), n = skip === c.rd || Date.now() < rdy;
   $('gbox').setAttribute('data-v', 'wait'); $('gbox').innerHTML = '<div class="nextg"><p>' + esc(n ? T('next') : T('res_0')) + '</p>' + ico(g) + '<b>' + esc(T('g' + g)) + '</b><p>' + esc(T('h' + g)) + '</p>' + (n ? '<div class="cd" id="cd"></div><button type="button" class="qt">' + esc(T('quit')) + '</button>' : '') + '</div>'; drawClock(c, 'p');
 }
+var CROWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 7.500l4.700 4L12 4l4.800 7.500 4.700-4L19.500 18h-15zM4.500 19.500h15V21h-15z"/></svg>';
 var idleN = 0;
 function startGame(rd, g, seed, srv){
+  wpWas = S ? S.my[0][1] : 0;
   G = {rd: rd, g: g, R: mulb(seed), i: 0, c: 0, w: 0, st: 0, srv: srv, lock: false, over: false};
   gen.bag = null;
   $('gbox').setAttribute('data-v', 'game');
@@ -897,7 +919,7 @@ function resBox(anim){     // 自分の成績：星が1つずつ付き、点数�
   var n = starsOf(last), h = '<div class="res me1' + (anim && !CALM ? ' an' : '') + '"><div class="sts" role="img" aria-label="' + n + ' / 5">', k;
   for(k = 0; k < 5; k++) h += '<svg viewBox="0 0 24 24" aria-hidden="true"' + (k < n ? ' class="y" style="animation-delay:' + (.25 + k * .2) + 's"' : '') + '><path d="M12 2.300l3 6.200 6.800.9-5 4.700 1.300 6.800L12 17.600l-6.100 3.300 1.300-6.800-5-4.700 6.800-.9z"/></svg>';
   h += '</div><div class="big" id="r-s">' + esc(T('res_s', {n: last.s})) + '</div><div class="wd">' + esc(T('g_s' + n)) + '</div>' + (last.nb ? '<div class="nbst">' + esc(T('best_n')) + '</div>' : '<div class="pt">' + esc(T('best', {n: ME.best[last.g]})) + '</div>')
-    + '<div class="cps">' + [['n_c', last.c], ['n_w', last.w], ['n_m', last.mx]].map(function(x){ return '<span><b>' + x[1] + '</b>' + esc(T(x[0])) + '</span>'; }).join('') + '</div></div>' + goBtn() + '<p class="sn" id="stn"></p><div class="res"><div class="pl" id="r-p"></div><ol id="r-l"></ol></div>';
+    + '<div class="cps">' + [['n_c', last.c], ['n_w', last.w], ['n_m', last.mx]].map(function(x){ return '<span><b>' + x[1] + '</b>' + esc(T(x[0])) + '</span>'; }).join('') + '</div></div><div class="wpl" id="wpl"></div>' + goBtn() + '<p class="sn" id="stn"></p><div class="res"><div class="pl" id="r-p"></div><ol id="r-l"></ol></div>';
   return h;
 }
 function party(){
@@ -909,9 +931,34 @@ function goBtn(){ return '<button type="button" class="btn go" id="go"><svg view
 // 自分の成績。次のスタートを押すまで、このまま出しておく
 function drawResult(){
   var x = $('gbox'), first = drawResult.rd !== last.rd, c = clock(); if(first){ drawResult.rd = last.rd; drawResult.t = null; }
-  x.setAttribute('data-v', 'r'); x.innerHTML = resBox(first); $('go').onclick = go;
+  x.setAttribute('data-v', 'r'); x.innerHTML = resBox(first); wpKey = ''; drawWp(); $('go').onclick = go;
   if(first) party(); else if(drawResult.t !== null) resRank();
   drawClock(c, c.p < BRK ? 'b' : 'p');
+}
+// 世界の順位：始まる前はいまの順位、終わったあとは集計が済んだところで大きく発表する
+var wpKey = '', wpWas = 0, wpDone = -1;
+function drawWp(){
+  var e = $('wpl'); if(!e) return;
+  var fin = $('gbox').getAttribute('data-v') === 'r' && last, m = S ? S.my[0] : [0, 0], pl = m[1], n = S && S.rk ? S.rk.n : 0, k, h, nx = '', D;
+  if(!S){ e.hidden = true; return; } e.hidden = false;
+  var wait = fin && wpDone !== last.rd && !(S.rd > last.rd + 1 || S.rd === last.rd + 1 && S.g), show = fin && !wait && wpDone !== last.rd;
+  if(wait) k = 'w'; else k = [pl, m[0], n, fin ? 1 : 0].join();
+  if(k === wpKey) return; wpKey = k;
+  e.className = 'wpl' + (wait ? ' wt' : pl ? (pl < 4 ? ' p' + pl : '') : ' z');
+  if(wait) h = '<b class="wn">' + CROWN + '</b><span class="wx">' + esc(T('wp_w')) + '</span>';
+  else if(!pl) h = '<b class="wn q">' + esc(T('wp_0')) + '</b><span class="wx">' + esc(T(n ? 'wp_0p' : 'wp_0f')) + '</span>';
+  else {
+    D = S.rk ? S.rk.d : [];
+    if(pl === 1) nx = T('wp_1'); else { var t = Math.min(pl - 1, 10), o = D[t - 1]; if(o && !o[4] && o[3] >= m[0]) nx = T('wp_nx', {s: o[3] - m[0] + 1, n: t}); }
+    h = '<small>' + esc(T('wp_h')) + (n > 1 ? ' · ' + esc(T('wp_of', {t: Math.max(n, pl)})) : '') + '</small><b class="wn">' + (pl < 4 ? CROWN : '') + '<span id="wp-n">' + esc(T('wp', {n: pl})) + '</span></b>'
+      + (fin && wpWas > pl ? '<em>' + esc(T('wp_up', {n: wpWas - pl})) + '</em>' : '') + (nx ? '<span class="wx">' + esc(nx) + '</span>' : '');
+  }
+  e.innerHTML = h;
+  if(show && pl){                         // 発表：順位が上から下りてきて、紙吹雪
+    wpDone = last.rd; var id = last.rd, el = $('wp-n'), from = Math.max(pl, wpWas || n, pl + 9), t0 = performance.now(); again(e, 'go1');
+    if(!CALM) (function f(t){ var u = Math.max(0, Math.min(1, (t - t0) / 900)); el.textContent = T('wp', {n: Math.round(from + (pl - from) * (1 - Math.pow(1 - u, 3)))}); if(u < 1 && el.isConnected) requestAnimationFrame(f); })(t0);
+    setTimeout(function(){ if(!last || last.rd !== id || !e.isConnected) return; var p = mid(e), i; for(i = -1; i < 2; i++) burst(p[0] + i * 100, p[1], pl < 11 ? 16 : 10, 260); rainy(pl === 1 ? 150 : pl < 11 ? 90 : wpWas > pl ? 50 : 24); snd('win'); again(e, 'hit'); }, CALM ? 0 : 900);
+  } else if(show) wpDone = last.rd;
 }
 function resRank(){ $('r-l').innerHTML = drawResult.t; $('r-p').textContent = drawResult.p ? (drawResult.p[0] === 1 ? T('res_1') : T('res_n', {t: drawResult.p[1], n: drawResult.p[0]})) : ''; }
 function drawBreak(keep){
@@ -941,7 +988,7 @@ function drawTop(){
 }
 $('rooms').addEventListener('click', function(e){ var b = e.target.closest('[data-r]'); if(!b || b.getAttribute('data-r') === room) return; leave(); room = b.getAttribute('data-r'); S = null; slots = []; lastEv = -1; busy = false; if(G && !G.over) G.srv = false; nextAt = Date.now() + 300; });
 function drawMe(){
-  $('myname').textContent = nm(ME.a, ME.k);
+  $('myname').textContent = nm(ME.a, ME.k); $('mycc').innerHTML = CC ? flagImg(CC) + esc(cname(CC)) : '';
   var m = S ? S.my[0] : [0, 0]; $('mypts').textContent = m[0]; $('myrank').textContent = m[1] ? T('place', {n: m[1]}) : '';
 }
 function drawLive(){
