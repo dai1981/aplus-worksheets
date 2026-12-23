@@ -38,6 +38,7 @@ Format
   !hund 50 45 | c (grids of 100 squares)
   !ten 8+2 3 | c (ten frames)   !blocks 243 2,4,13 | c (base-ten blocks)   !pairs 8 7 5+3 | c   !coins 25 10 $1 | c
   !pics !flow !cycle !draw = pictures for science, see guide_sci.py
+  !usa !map !time = maps with real coastlines and timelines, see guide_map.py
   !mark !steps, "> text to read" with ==highlight== ~~second highlight~~: for language, see guide_ela.py
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
 """
@@ -710,6 +711,8 @@ FIG = {"geo": geo, "bell": bell, "fn": fn, "mul": mul, "para": para, "pyth": pyt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import guide_sci   # !pics !flow !cycle !draw: pictures for science
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_sci.FIG.items()})
+import guide_map   # !usa !map !time: maps and timelines for social studies
+FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_map.FIG.items()})
 import guide_ela   # !mark !steps and "> " text boxes for language
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, inline)) for k, f in guide_ela.FIG.items()})
 
