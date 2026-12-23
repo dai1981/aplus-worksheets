@@ -22,8 +22,8 @@ In many places people say *jugar **al** fútbol*. In Mexico and other countries 
 They go with **hacer** or have their own verb:
 
 - *hacer ejercicio, yoga, natación, atletismo, ciclismo*
-- *nadar, correr, patinar* (skate)*, esquiar, bailar*
-- *andar en bicicleta, en patineta* (skateboard)*, a caballo*
+- *nadar, correr, patinar* (skate), *esquiar, bailar*
+- *andar en bicicleta, en patineta* (skateboard), *a caballo*
 
 !steps Hago deporte ; Hago mucho deporte ; Soy deportista | *deportista* is for boys and girls alike.
 

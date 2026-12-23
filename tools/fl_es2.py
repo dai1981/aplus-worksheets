@@ -455,8 +455,7 @@ def demonstrative_maker():
         nn = S.noun_pl(n) if pl else n
         ans = DEM[k][0 if g == "m" else 1]
         allf = [x for pair in DEM.values() for x in pair]
-        sent = "____ %s %s %s." % (nn, "son" if pl else "es", R.choice(["caros", "nuevos", "bonitos"] if pl and g == "m" else ["caras", "nuevas", "bonitas"] if pl else
-                                                                          ["caro", "nuevo", "bonito"] if g == "m" else ["cara", "nueva", "bonita"]))
+        sent = "____ %s %s %s." % (nn, "son" if pl else "es", R.choice(["alt", "simpátic", "pelirroj"] if n in ("chico", "chica") else ["bonit", "alt"] if n in ("montaña", "árbol") else ["car", "nuev", "bonit"]) + ("o" if g == "m" else "a") + ("s" if pl else ""))
         q = "Complete with “%s”: %s" % (k, b(sent))
         return item(q, ans[0].upper() + ans[1:], [w[0].upper() + w[1:] for w in near(ans, allf, R)], "“%s” + %s %s = %s." % (k, "masculine" if g == "m" else "feminine",
                                                                                                                                "plural" if pl else "singular", b(ans)))
