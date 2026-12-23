@@ -3681,6 +3681,8 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - ELA の書き方は tools/guide_ela.py：`!mark The fluffy=adjective cat=noun | 説明`（文の下にラベル）、`!steps glance ; look ; stare | 説明`（だんだん強く）、`> # 題`／`> 本文`（読む文章。`==黄==`・`~~緑~~` は色の線で、取り消し線ではない）、詩は行末に ` /`。語の途中は `*斜体*` でなく `**太字**`、`c_t` のような `_` は下付きになるので書かない
 - 理科の図は tools/guide_sci.py（!pics・!flow・!cycle・!draw。書き方はファイルの先頭）。`!graph` は小数も可。`コード` は 1 行のコード表示、P_in のような下付きは小文字 2 文字以上も可
 - 書いたあと、図の文字の重なり・はみ出しと、シミュレーションの表の数（実際に計算する）を確かめる
+- 済み：US / Social Studies 全学年（Grade 3〜8、U.S. History・U.S. Government・World History・World Geography・Economics の 87 単元）。次は US / Computer Science → Spanish・French・German → UK
+- 社会の図は tools/guide_map.py：`!usa TX,OK=O=Southwest ; CO=B=West | 説明`（州を塗る）、`!map 西,南,東,北 borders ; Egypt,Sudan=O=Label ; r 経度,緯度 …（川） ; - / ~ / > 色 …（線・矢印） ; o 経度,緯度 "City" R|L|T|B ; t … | 説明`（国名は tools/map_data/world.json のキー、空白は _）、`!time 1607=Jamestown ; 1620=… | 説明`（年表）。グラフ（需要と供給など）は !draw で描く
 - 済み：US / Math / Grade 3（16単元）・Grade 4（18単元）・Grade 5（17単元）・Grade 2（16単元）・Grade 6（20単元）・Grade 1（16単元）・Kindergarten（15単元）・Grade 7（19単元）・Grade 8（17単元）・Algebra 1（20単元）・Geometry（23単元）・Algebra 2（16単元）・Precalculus（16単元）。US の算数は全学年できた。わざと見せる間違いの行には `<!--wrong-->`（画面には出ない）
 
 ## 本文に出す10問（インデックス対策、2026-12-23）
