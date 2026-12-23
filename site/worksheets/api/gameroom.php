@@ -120,12 +120,14 @@ function room_ok($r) {
 }
 
 /* ---------------------------------------------------------------- points of today and this week */
-function board_add($name, $period, $add) {             // $add: id => [animal, number, country, points]; answer: top 10, top 10 per country, place of each
+function board_add($name, $period, $add) {             // $add: id => [animal, number, country, points, game]; answer: top 10, top 10 per country, place of each
     return jfile($name, function (&$d) use ($period, $add) {
         if (!isset($d['t']) || $d['t'] !== $period) $d = array('t' => $period, 'p' => array());
         foreach ($add as $id => $x) {
-            $old = isset($d['p'][$id]) ? $d['p'][$id][3] : 0;
-            if ($x[3] > 0 || $old) $d['p'][$id] = array($x[0], $x[1], $x[2], $old + $x[3]);
+            $o = isset($d['p'][$id]) ? $d['p'][$id] : array(); $old = $o ? $o[3] : 0;
+            $b = isset($o[5]) ? array($o[4], $o[5]) : array(-1, 0);                       // the best single round: which game, how many points
+            if ($x[3] > $b[1]) $b = array($x[4], $x[3]);
+            if ($x[3] > 0 || $old) $d['p'][$id] = array($x[0], $x[1], $x[2], $old + $x[3], $b[0], $b[1]);
         }
         uasort($d['p'], function ($a, $b) { return $b[3] - $a[3]; });
         if (count($d['p']) > GR_KEEP) $d['p'] = array_slice($d['p'], 0, GR_KEEP, true);
@@ -134,10 +136,11 @@ function board_add($name, $period, $add) {             // $add: id => [animal, n
         foreach ($add as $x) if ($x[2] !== '') $ccs[$x[2]] = array();
         foreach ($d['p'] as $id => $x) {
             $i++;
-            $row = array($x[0], $x[1], $x[2], $x[3], $id);
+            $g = isset($x[5]) ? $x[4] : -1; $gp = isset($x[5]) ? $x[5] : 0;
+            $row = array($x[0], $x[1], $x[2], $x[3], $id, $g, $gp);
             if ($i <= 10) $top[] = $row;
             if (isset($ccs[$x[2]]) && count($ccs[$x[2]]) < 10) $ccs[$x[2]][] = $row;
-            if (isset($add[$id])) $me[$id] = array($x[3], $i);
+            if (isset($add[$id])) $me[$id] = array($x[3], $i, $g, $gp);
         }
         return array('top' => $top, 'cc' => $ccs, 'me' => $me, 'n' => $i);
     });
@@ -162,13 +165,13 @@ function room_step(&$d, $r) {
         if ($d['fin'] !== $pr && isset($d['g'][$pr])) {
             foreach ($d['p'] as $id => $p) {
                 $s = isset($p['s'][$pr]) ? pts($d['g'][$pr][0], $p['s'][$pr][0], $p['s'][$pr][1]) : 0;
-                $add[$id] = array($p['a'], $p['k'], $p['cc'], $s);
+                $add[$id] = array($p['a'], $p['k'], $p['cc'], $s, $d['g'][$pr][0]);
                 if ($s > 0) $played++;
                 if ($s > $best) { $best = $s; $who = array($id); } elseif ($s > 0 && $s === $best) $who[] = $id;
             }
             if ($played) {
                 $day = board_add('day', date('Y-m-d'), $add); $week = board_add('week', date('o-W'), $add);
-                $d['rk'] = array('d' => $day['top'], 'c' => $day['cc'], 'w' => $week['top'], 'n' => $day['n']);
+                $d['rk'] = array('d' => $day['top'], 'c' => $day['cc'], 'w' => $week['top'], 'n' => $day['n'], 'v' => 2);
                 foreach ($d['p'] as $id => $p) if (isset($day['me'][$id])) { $d['p'][$id]['td'] = $day['me'][$id]; $d['p'][$id]['wk'] = isset($week['me'][$id]) ? $week['me'][$id] : array(0, 0); }
                 if ($played >= 2) foreach ($who as $id) {
                     $p = $d['p'][$id]; $d['p'][$id]['win'] = 1 + (isset($p['win']) ? $p['win'] : 0);
@@ -208,7 +211,7 @@ function room_view(&$d, $id, $r) {
     }
     usort($S, function ($a, $b) { return $a['s'] - $b['s']; });
     $me = $d['p'][$id];
-    $rows = function ($L) use ($id) { $o = array(); foreach ((array)$L as $x) $o[] = array($x[0], $x[1], $x[2], $x[3], $x[4] === $id ? 1 : 0); return $o; };   // the hash is not sent
+    $rows = function ($L) use ($id) { $o = array(); foreach ((array)$L as $x) $o[] = array($x[0], $x[1], $x[2], $x[3], $x[4] === $id ? 1 : 0, isset($x[5]) ? $x[5] : -1, isset($x[6]) ? $x[6] : 0); return $o; };   // the hash is not sent
     $rk = $d['rk'];
     $sum = sum_all(); $tot = array_sum($sum); $rooms = array();
     foreach ($sum as $k => $n) if (room_ok($k)) $rooms[] = array($k, $n);
@@ -233,9 +236,15 @@ function room_do($r, $f, $enter = true) {
             $used = array(); foreach ($d['p'] as $p) $used[$p['n']] = 1;
             for ($s = 1; isset($used[$s]); $s++);
             $d['p'][$ID] = array('n' => $s, 'a' => $an, 'k' => $kn, 'cc' => $cc, 't' => $T, 's' => array());
-            foreach (array('td' => array('day', date('Y-m-d')), 'wk' => array('week', date('o-W'))) as $k => $b) {   // back again: the points of today are still there
+            if (empty($d['rk']['v']) || count($d['p']) === 1 || ($cc !== '' && !isset($d['rk']['c'][$cc]))) {   // first one in the room, or the first of a country: fetch the ranking, so that it is there before the first game
+                $z = array($ID => array($an, $kn, $cc, 0, -1)); $day = board_add('day', date('Y-m-d'), $z); $week = board_add('week', date('o-W'), $z);
+                $c = count($d['p']) > 1 && isset($d['rk']['c']) ? $d['rk']['c'] : array();
+                $d['rk'] = array('d' => $day['top'], 'c' => $day['cc'] + $c, 'w' => $week['top'], 'n' => $day['n'], 'v' => 2);
+                if (isset($day['me'][$ID])) $d['p'][$ID]['td'] = $day['me'][$ID];
+                if (isset($week['me'][$ID])) $d['p'][$ID]['wk'] = $week['me'][$ID];
+            } else foreach (array('td' => array('day', date('Y-m-d')), 'wk' => array('week', date('o-W'))) as $k => $b) {   // back again: the points of today are still there
                 $x = jread($b[0]);
-                if (isset($x['p'][$ID]) && $x['t'] === $b[1]) $d['p'][$ID][$k] = array($x['p'][$ID][3], array_search($ID, array_map('strval', array_keys($x['p'])), true) + 1);
+                if (isset($x['p'][$ID]) && $x['t'] === $b[1]) { $q = $x['p'][$ID]; $d['p'][$ID][$k] = array($q[3], array_search($ID, array_map('strval', array_keys($x['p'])), true) + 1, isset($q[5]) ? $q[4] : -1, isset($q[5]) ? $q[5] : 0); }
             }
             ev($d, array('k' => 'in', 'a' => $an, 'n' => $kn, 'cc' => $cc, 'id' => $ID)); $n = count($d['p']);
         }
