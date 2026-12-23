@@ -22,6 +22,9 @@ Format
   !bars 3/4 6/8 | caption                fraction bars of the same length
   !clock 3:25 5:50 | c     !jumps 3:40 20_min 4:00 15_min 4:15 | c     !grid 0,0,6,4 8,0,3,5 | c  (x,y,w,h in unit squares)
   !ruler 4 0 2.75 | c      !plot 2:1 2.25:3 | c (line plot)            !graph 5 40 Dog:35 Cat:20 | c (step, top, bars)
+  !area 30 4 x 20 7 | c (area model, products are filled in)
+  !angle 50 90 40+35 | c (angles; + = parts of one angle)     !poly ...=A~2,0,2,4 draws a dashed line on the shape
+  !hund 50 45 | c (grids of 100 squares)
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
 """
 import glob, html, json, os, re, sys
@@ -34,7 +37,8 @@ G, O, INK = "#006633", "#d98a1f", "#2b2b2b"
 
 
 def inline(s):
-    s = html.escape(s, quote=False).replace("'", "’")
+    s = re.sub(r'"([^"]*)"', r"“\1”", html.escape(s, quote=False)).replace("'", "’")
+    s = re.sub(r"(\d) (?=\{\d+/\d+\})", r"\1&#8288;", s)   # a mixed number stays together
     s = re.sub(r"\{(\w+)/(\w+)\}", r"<span class='fr'><span class='fn'>\1</span><span class='fd'>\2</span></span>", s)
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
 
@@ -60,9 +64,9 @@ def line(a, cap):
         v = lo + i * st; big = i in (0, n) or 2 * i == n
         s += "<path d='M%.1f %dV%d' stroke='%s' stroke-width='2'/>" % (x(v), 40 if big else 46, 64 if big else 58, INK)
         if big:
-            s += "<text x='%.1f' y='84' text-anchor='middle' font-size='16' fill='%s'>%d</text>" % (x(v), INK, v)
+            s += "<text x='%.1f' y='84' text-anchor='middle' font-size='16' fill='%s'>%s</text>" % (x(v), INK, format(v, ','))
     for p in pts:
-        s += "<circle cx='%.1f' cy='52' r='7' fill='%s'/><text x='%.1f' y='30' text-anchor='middle' font-size='17' font-weight='700' fill='%s'>%d</text>" % (x(p), G, x(p), G, p)
+        s += "<circle cx='%.1f' cy='52' r='7' fill='%s'/><text x='%.1f' y='30' text-anchor='middle' font-size='17' font-weight='700' fill='%s'>%s</text>" % (x(p), G, x(p), G, format(p, ','))
     return fig(s, W, 94, "number line from %d to %d with %s marked" % (lo, hi, ", ".join(map(str, pts))), cap)
 
 
@@ -121,9 +125,38 @@ def grid(a, cap):
 
 
 def mixed(v):
-    w, q = divmod(round(v * 4), 4)
-    f = {0: "", 1: "1/4", 2: "1/2", 3: "3/4"}[q]
-    return (str(w) if w or not q else "") + (" " if w and q else "") + f
+    from fractions import Fraction as F
+    f = F(v).limit_denominator(16); w, r = divmod(f, 1)
+    c = {F(1, 4): "¼", F(1, 2): "½", F(3, 4): "¾", F(1, 8): "⅛", F(3, 8): "⅜", F(5, 8): "⅝", F(7, 8): "⅞"}.get(r, "") if r else ""
+    return ("%d" % w if w or not r else "") + c
+
+
+def angle(a, cap):
+    """angles side by side; 40+35 = one angle in two parts, 0 <= sum <= 180"""
+    import math
+    s, X = "", 0
+    for t in a:
+        parts = [int(x) for x in t.split("+")]; tot = sum(parts); L = 105
+        left = max(0, -math.cos(math.radians(tot))) * L; cx, cy = X + 16 + left, 122
+        pt = lambda d, r: (cx + r * math.cos(math.radians(d)), cy - r * math.sin(math.radians(d)))
+        run = 0
+        for k, q in enumerate(parts):
+            r = 34 if len(parts) == 1 else 34 + 7 * k; x0, y0 = pt(run, r); x1, y1 = pt(run + q, r)
+            col = (G, O, "#3b6ea5")[k % 3]
+            if q == 90 and len(parts) == 1:
+                s += "<path d='M%.1f %.1fv-16h-16' fill='none' stroke='%s' stroke-width='2.5'/>" % (cx + 16, cy, col)
+            else:
+                s += "<path d='M%.1f %.1fA%d %d 0 0 0 %.1f %.1f' fill='none' stroke='%s' stroke-width='3'/>" % (x0, y0, r, r, x1, y1, col)
+            tx, ty = pt(run + q / 2, r + (22 if q > 25 else 34))
+            s += "<text x='%.1f' y='%.1f' text-anchor='middle' font-size='15' font-weight='700' fill='%s'>%d°</text>" % (tx, ty + 5, col, q)
+            run += q
+        run = 0
+        for q in [0] + parts:
+            run += q; x, y = pt(run, L)
+            s += "<path d='M%.1f %.1fL%.1f %.1f' stroke='%s' stroke-width='3' stroke-linecap='round'/>" % (cx, cy, x, y, INK)
+        s += "<circle cx='%.1f' cy='%d' r='4.5' fill='%s'/>" % (cx, cy, INK)
+        X = cx + L + 14
+    return fig(s, X, 134, "angles of " + ", ".join(x.replace("+", " and ") + " degrees" for x in a), cap)
 
 
 def ruler(a, cap):
@@ -146,7 +179,7 @@ def plot(a, cap):
     s = "<path d='M10 %dH%d' stroke='%s' stroke-width='2.5'/>" % (H, W * len(P) + 10, INK)
     for i, (v, c) in enumerate(P):
         x = 10 + W * (i + .5)
-        s += "<path d='M%.1f %dv8' stroke='%s' stroke-width='2'/><text x='%.1f' y='%d' text-anchor='middle' font-size='16' fill='%s'>%s</text>" % (x, H, INK, x, H + 26, INK, mixed(v))
+        s += "<path d='M%.1f %dv8' stroke='%s' stroke-width='2'/><text x='%.1f' y='%d' text-anchor='middle' font-size='21' fill='%s'>%s</text>" % (x, H, INK, x, H + 28, INK, mixed(v))
         s += "".join("<text x='%.1f' y='%d' text-anchor='middle' font-size='19' font-weight='700' fill='%s'>X</text>" % (x, H - 5 - 22 * j, G) for j in range(c))
     return fig(s, W * len(P) + 20, H + 34, "line plot: " + ", ".join("%d at %s" % (c, mixed(v)) for v, c in P), cap)
 
@@ -167,12 +200,16 @@ def poly(a, cap):
     """shapes side by side; corners x,y joined by ; and the name after =  (0,0;4,0;4,2;0,2=A)"""
     U, X, s, H = 24, 14, "", 0; names = []
     for t in a:
-        pts, _, n = t.partition("="); P = [tuple(map(float, p.split(","))) for p in pts.split(";")]; names.append(n)
+        pts, _, n = t.partition("="); P = [tuple(map(float, p.split(","))) for p in pts.split(";")]; names.append(n.split("~")[0].replace("_", " "))
         H = max(H, max(p[1] for p in P))
     for t in a:
-        pts, _, n = t.partition("="); P = [tuple(map(float, p.split(","))) for p in pts.split(";")]; w = max(p[0] for p in P)
+        pts, _, n = t.partition("="); n, _, ds = n.partition("~")
+        P = [tuple(map(float, p.split(","))) for p in pts.split(";")]; w = max(p[0] for p in P)
         s += "<path d='M%sZ' fill='#dcefe3' stroke='%s' stroke-width='2.5' stroke-linejoin='round'/>" % ("L".join("%.1f %.1f" % (X + U * x, 8 + U * y) for x, y in P), INK)
         s += "<text x='%.1f' y='%.1f' text-anchor='middle' font-size='16' font-weight='700' fill='%s'>%s</text>" % (X + U * w / 2, U * H + 32, G, n.replace("_", " "))
+        for d in filter(None, ds.split("~")):
+            q = list(map(float, d.split(",")))
+            s += "<path d='M%.1f %.1fL%.1f %.1f' stroke='%s' stroke-width='2.5' stroke-dasharray='6 5'/>" % (X + U * q[0], 8 + U * q[1], X + U * q[2], 8 + U * q[3], O)
         X += U * w + 34
     return fig(s, X - 20, U * H + 42, "shapes " + ", ".join(names), cap)
 
@@ -194,12 +231,40 @@ def strip(a, cap):
     return fig(s, W + 12, y - 4, "bar model: " + " / ".join(", ".join(n.lstrip("-") for n, v in r) for r in rows), cap)
 
 
-FIG = {"array": array, "line": line, "bars": bars, "clock": clock, "jumps": jumps, "grid": grid, "ruler": ruler,
+def hund(a, cap):
+    """grids of 100 squares with n shaded (filled column by column)"""
+    s = ""
+    for k, n in enumerate(a):
+        n = int(n); X = 4 + 190 * k
+        for i in range(100):
+            s += "<rect x='%d' y='%d' width='17' height='17' fill='%s' stroke='#8fa396' stroke-width='.8'/>" % (X + 17 * (i // 10), 4 + 17 * (i % 10), "#6fb48d" if i < n else "#fff")
+        s += "<rect x='%d' y='4' width='170' height='170' fill='none' stroke='%s' stroke-width='2.5'/><text x='%d' y='198' text-anchor='middle' font-size='17' font-weight='700' fill='%s'>0.%02d</text>" % (X, INK, X + 85, G, n)
+    return fig(s, 190 * len(a) - 12, 206, "grids of 100 squares with %s shaded" % " and ".join(a), cap)
+
+
+def area(a, cap):
+    """area model, not to scale: rows x columns, e.g. 30 4 x 20 7"""
+    k = a.index("x"); R, C = [[int(v) for v in t] for t in (a[:k], a[k + 1:])]
+    hs = [92 if i == 0 and len(R) > 1 else 62 for i in range(len(R))]; ws = [max(90, 170 - 50 * j) for j in range(len(C))]
+    col = ["#9fd0b4", "#f6d9a8", "#b9d3ee", "#e6c6dd", "#d9e8a8", "#f3c1b8", "#cfd3d8", "#fff2b3"]; s, y, n = "", 30, 0
+    for i, r in enumerate(R):
+        x = 60; s += "<text x='50' y='%d' text-anchor='end' font-size='18' font-weight='700' fill='%s'>%s</text>" % (y + hs[i] / 2 + 6, INK, format(r, ","))
+        for j, c in enumerate(C):
+            if i == 0:
+                s += "<text x='%d' y='22' text-anchor='middle' font-size='18' font-weight='700' fill='%s'>%s</text>" % (x + ws[j] / 2, INK, format(c, ","))
+            s += "<rect x='%d' y='%d' width='%d' height='%d' fill='%s' stroke='%s' stroke-width='2'/><text x='%d' y='%d' text-anchor='middle' font-size='19' fill='%s'>%s</text>" % (
+                x, y, ws[j], hs[i], col[n % 8], INK, x + ws[j] / 2, y + hs[i] / 2 + 6, INK, format(r * c, ","))
+            x += ws[j]; n += 1
+        y += hs[i]
+    return fig(s, 62 + sum(ws), y + 2, "area model: %s times %s" % (" + ".join(map(str, R)), " + ".join(map(str, C))), cap)
+
+
+FIG = {"angle": angle, "area": area, "hund": hund, "array": array, "line": line, "bars": bars, "clock": clock, "jumps": jumps, "grid": grid, "ruler": ruler,
        "plot": plot, "graph": graph, "poly": poly, "strip": strip}
 
 
 def render(src):
-    out, L, i = [], src.replace("\r", "").split("\n"), 0
+    out, L, i = [], src.replace("\r", "").replace("<!--wrong-->", "").split("\n"), 0
     if L and L[0].strip() == "!replace":
         i = 1
     while i < len(L):
@@ -226,7 +291,8 @@ def render(src):
                 rows.append([inline(c.strip()) for c in L[i].strip().strip("|").split("|")]); i += 1
             if len({len(r) for r in rows}) != 1:
                 raise ValueError("table rows of different length: %s" % rows[0])
-            out.append("<div class='sn-tw'><table class='sn-table'><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>" % (
+            out.append("<div class='sn-tw'><table class='sn-table%s'><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>" % (
+                " sn-sm" if len(rows[0]) <= 3 or max(sum(len(re.sub(r'<[^>]+>', '', c)) for c in r) for r in rows) <= 34 else "",
                 "".join("<th>%s</th>" % c for c in rows[0]),
                 "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % c for c in r) for r in rows[1:])))
             continue
@@ -272,19 +338,43 @@ def shingle(w, n=8):
     return {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}
 
 
+NUM = r"(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"
+TERM = r"\(*(?:(?:\d+ )?\{\d+/\d+\}|%s(?! \{\d))\)*" % NUM
+CHAIN = re.compile(r"(?<![\w.,/{])(?<![×÷+−=<>☐?] )(?<![×÷+−=<>☐?] \()%s(?: [×÷+−=<>] %s)+(?: R \d+)?(?! ?[×÷+−]| [=<>])(?![\w/%%]|\.\d|,\d)" % (TERM, TERM))
+
+
+def value(e):
+    from fractions import Fraction
+    e = re.sub(r"(\d+) \{(\d+)/(\d+)\}", r"(F(\1)+F(\2,\3))", e)
+    e = re.sub(r"\{(\d+)/(\d+)\}", r"F(\1,\2)", e)
+    e = re.sub(r"(?<![\w(,.])(?:%s)(?![\w,.]|\))|(?<=\()(?:%s)(?= )|(?<= )(?:%s)(?=\))" % (NUM, NUM, NUM), lambda m: "F('%s')" % m.group(0).replace(",", ""), e)
+    return eval(e.replace("×", "*").replace("÷", "/").replace("−", "-"), {"__builtins__": {}, "F": Fraction})
+
+
 def sums(src):
-    """wrong whole-number sums such as 6 × 7 = 43"""
-    num = r"\d[\d,]*"
-    t = re.sub(r"\{[^}]*\}", "F", src).replace("**", "")
+    """wrong calculations: 6 × 7 = 43, {1/2} + {1/4} = {2/6}, 2 {1/3} > 2 {1/2}, 47 ÷ 6 = 7 R 4"""
     bad = []
-    for m in re.finditer(r"(?<![\w.,/×÷+−=] )(?<![\w.,/$])((?:\(?%s\)? [×÷+−] )+\(?%s\)?) = (%s)(?![\d/]|\.\d| [×÷+−F])" % (num, num, num), t):
-        e = m.group(1).replace(",", "").replace("×", "*").replace("÷", "/").replace("−", "-")
+    for m in CHAIN.finditer(src.replace("**", "").replace("$", "")):
+        c = m.group(0)
         try:
-            v = eval(re.sub(r"\b0+(\d)", r"\1", e), {"__builtins__": {}})
-        except Exception:
-            continue
-        if abs(v - int(m.group(2).replace(",", ""))) > 1e-9:
-            bad.append(m.group(0))
+            r = re.match(r"(%s) ÷ (\d+) = (%s) R (\d+)$" % (NUM, NUM), c)
+            if r:
+                n, d, q, k = (int(x.replace(",", "")) for x in r.groups())
+                if n != d * q + k or k >= d:
+                    bad.append(c)
+                continue
+            if " R " in c:
+                continue
+            p = re.split(r" ([=<>]) ", c)
+            if any(p[i].count("(") != p[i].count(")") for i in range(0, len(p), 2)):
+                continue
+            if len(p) < 3:
+                continue
+            v = [value(x) for x in p[::2]]
+            if any(not {"=": x == y, "<": x < y, ">": x > y}[o] for x, y, o in zip(v, v[1:], p[1::2])):
+                bad.append(c)
+        except Exception as e:
+            bad.append("%s (cannot be read: %s)" % (c, e))
     return bad
 
 
@@ -303,8 +393,8 @@ def check():
         w = words(h)
         if len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < 1200:
             errs.append("%s: only %d words" % (rel, len(w)))
-        # "(wrong)" on the line marks a mistake that is shown on purpose
-        for b in sums("\n".join(x for x in src.split("\n") if "(wrong)" not in x)):
+        # "(wrong)" on the line, or <!--wrong--> (not shown), marks a mistake that is shown on purpose
+        for b in sums("\n".join(x for x in src.split("\n") if "(wrong)" not in x and "<!--wrong-->" not in x)):
             errs.append("%s: wrong sum: %s" % (rel, b))
         for x in re.findall(r"\*\*|\{|\}", re.sub(r"<[^>]+>", "", h)):
             errs.append("%s: leftover %s" % (rel, x))
