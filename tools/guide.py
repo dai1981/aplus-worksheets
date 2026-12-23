@@ -765,9 +765,9 @@ def render(src):
                 rows.append([inline(c.strip()) for c in L[i].strip().strip("|").split("|")]); i += 1
             if len({len(r) for r in rows}) != 1:
                 raise ValueError("table rows of different length: %s" % rows[0])
-            out.append("<div class='sn-tw'><table class='sn-table%s'><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>" % (
+            out.append("<div class='sn-tw'><table class='sn-table%s'>%s<tbody>%s</tbody></table></div>" % (
                 " sn-sm" if len(rows[0]) <= 3 or max(sum(len(re.sub(r'<[^>]+>', '', c)) for c in r) for r in rows) <= 34 else "",
-                "".join("<th>%s</th>" % c for c in rows[0]),
+                "<thead><tr>%s</tr></thead>" % "".join("<th>%s</th>" % re.sub(r"</?b>", "", c) for c in rows[0]) if any(rows[0]) else "",   # "| | |" as the first row = no header
                 "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % c for c in r) for r in rows[1:])))
             continue
         for rx, a, b in ((r"- (.+)", "<ul class='sn-ul'>", "</ul>"), (r"\d+\. (.+)", "<ol class='sn-steps'>", "</ol>")):
