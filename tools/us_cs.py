@@ -112,7 +112,8 @@ K8 = {
 UKMOD = {1: "uk_cs_ks1", 2: "uk_cs_ks1", 3: "uk_cs_ks2", 4: "uk_cs_ks2", 5: "uk_cs_ks2", 6: "uk_cs_ks2", 7: "uk_cs_ks3", 8: "uk_cs_ks3", 9: "uk_cs_ks3", 10: "uk_cs_gcse", 11: "uk_cs_gcse"}
 
 # British words and UK examples -> American (after cs_common.us_text)
-FIX = [(r"\bLondon Underground map\b", "subway map"), (r"\badverts\b", "ads"), (r"\badvert\b", "ad"), (r"\bAdverts\b", "Ads"), (r"\bAdvert\b", "Ad"),
+FIX = [(r"\brubbers\b", "erasers"), (r"\bA satnav\b", "A GPS"), (r"\ba satnav\b", "a GPS"), (r"\bsatnav\b", "GPS"), (r"\bpost box\b", "mailbox"), (r"\bsceptical\b", "skeptical"),
+       (r"phones, tills and", "phones, checkouts and"), (r"\bLondon Underground map\b", "subway map"), (r"\badverts\b", "ads"), (r"\badvert\b", "ad"), (r"\bAdverts\b", "Ads"), (r"\bAdvert\b", "Ad"),
        (r"\bmobile phones\b", "cell phones"), (r"\bmobile phone\b", "cell phone"), (r"Your picture is rubbish\.", "Your picture is terrible."),
        (r"\bschool jumper\b", "school sweatshirt"), (r"\ban ad for holidays\b", "an ad for vacations"), (r"\bholidays\b", "vacations"),
        (r"can be reported to CEOP", "can be reported to the NCMEC CyberTipline"), (r"\bCEOP\b", "the NCMEC CyberTipline"),

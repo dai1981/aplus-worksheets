@@ -17,7 +17,15 @@ COL = {"G": "#006633", "O": "#d98a1f", "K": "#2b2b2b", "R": "#c93c37", "B": "#2f
 INK = COL["K"]
 
 
+CS = "monitor laptop keyboard mouse printer speaker headphones microphone webcam tablet phone usb smartwatch games-controller padlock bug globe list router speech binary".split()
+
+
 def icon(k, x, y, s):   # the worm is drawn to the right of its centre
+    k2 = {"ladybug": "bug"}.get(k, k)
+    if k == "computerbug" or k in CS and k != "bug":   # computer pictures of cs_pics.py
+        import cs_pics
+        return "<g transform='translate(%.1f %.1f) scale(%.3f)'>%s</g>" % (x - 43 * s, y - 43 * s, .86 * s, cs_pics.draw("bug" if k == "computerbug" else k))
+    k = k2
     return K.icon(k, x - 15 * s if k == "worm" else x, y, s)
 
 

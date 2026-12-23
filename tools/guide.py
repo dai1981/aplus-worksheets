@@ -39,6 +39,7 @@ Format
   !ten 8+2 3 | c (ten frames)   !blocks 243 2,4,13 | c (base-ten blocks)   !pairs 8 7 5+3 | c   !coins 25 10 $1 | c
   !pics !flow !cycle !draw = pictures for science, see guide_sci.py
   !usa !map !time = maps with real coastlines and timelines, see guide_map.py
+  ``` programs with their output, !robot !bits !cells !pixel !chart !tree !net !gate = computer science, see guide_cs.py
   !mark !steps, "> text to read" with ==highlight== ~~second highlight~~: for language, see guide_ela.py
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
 """
@@ -713,6 +714,8 @@ import guide_sci   # !pics !flow !cycle !draw: pictures for science
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_sci.FIG.items()})
 import guide_map   # !usa !map !time: maps and timelines for social studies
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_map.FIG.items()})
+import guide_cs    # ``` programs, !robot !bits !cells !pixel !chart !tree !net !gate: computer science
+FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_cs.FIG.items()})
 import guide_ela   # !mark !steps and "> " text boxes for language
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, inline)) for k, f in guide_ela.FIG.items()})
 
@@ -728,10 +731,20 @@ def render(src):
         m = re.match(r"(#{2,3}) (.+)", t)
         if m:
             n = len(m.group(1)); out.append("<h%d>%s</h%d>" % (n, inline(m.group(2)), n)); i += 1; continue
+        if t.startswith("```"):   # a program
+            x = []; i += 1
+            while L[i].strip() != "```":
+                x.append(L[i].rstrip().replace("\x01", "|")); i += 1
+            out.append(guide_cs.fence(t[3:].strip(), x, fig)); i += 1; continue
         if t.startswith(":::"):
             x = ["<div class='sn-ex'><span class='sn-ex-t'>%s</span>" % inline(t[3:].strip())]; i += 1
             while L[i].strip() != ":::":
                 u = L[i].strip(); i += 1
+                if u.startswith("```"):
+                    y = []
+                    while L[i].strip() != "```":
+                        y.append(L[i].rstrip()); i += 1
+                    i += 1; x.append(guide_cs.fence(u[3:].strip(), y, fig)); continue
                 if u:
                     k = {"?": "q", "=": "a"}.get(u[0] if u[1:2] == " " else "", "s")
                     x.append("<p class='sn-ex-%s'>%s</p>" % (k, inline(u[2:] if k != "s" else u)))
@@ -815,6 +828,7 @@ def value(e):
 def sums(src):
     """wrong calculations: 6 × 7 = 43, {1/2} + {1/4} = {2/6}, 2 {1/3} > 2 {1/2}, 47 ÷ 6 = 7 R 4"""
     bad = []
+    src = re.sub(r"(?ms)^\s*```.*?^\s*```", "", src); src = re.sub(r"`[^`\n]*`", "☐", src); src = re.sub(r"(?m)^!(?:chart|net|tree|cells) .*", "", src)
     src = re.sub(r"(?m)^!ineq [^|\n]*", "", src)
     src = re.sub(r"\[\[[^\]]*\]\]|⟨[^⟩]*⟩", "☐", src)
     src = re.sub(r"\{[^{}]*//[^{}]*\}", "☐", src)
@@ -870,7 +884,7 @@ def check():
         # "(wrong)" on the line, or <!--wrong--> (not shown), marks a mistake that is shown on purpose
         for b in sums("\n".join(x for x in src.split("\n") if "(wrong)" not in x and "<!--wrong-->" not in x)):
             errs.append("%s: wrong sum: %s" % (rel, b))
-        for x in re.findall(r"\*\*|\{|\}", re.sub(r"\{[^{}]*,[^{}]*\}", "", re.sub(r"<[^>]+>", "", h))):   # {1, 2} = a set
+        for x in re.findall(r"\*\*|\{|\}", re.sub(r"\{[^{}]*,[^{}]*\}", "", re.sub(r"<[^>]+>", "", re.sub(r"<span class='code[^']*'>(?:<span[^>]*>[^<]*</span>|[^<]|<br>)*</span>", "", h)))):   # {1, 2} = a set
             errs.append("%s: leftover %s" % (rel, x))
         sh = shingle(w)
         if not src.startswith("!replace"):

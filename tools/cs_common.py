@@ -174,7 +174,7 @@ class K:
             g = R.R.choice(names)
             mine = groups[g]
             other = [(h, x) for h in names if h != g for x in groups[h] if x not in mine]
-            if neg and R.R.random() < 0.4 and len(mine) >= 3:
+            if neg and R.R.random() < 0.4 and len(mine) >= 3 and not g.startswith("not "):
                 h, a = R.R.choice(other)
                 return it(neg.format(g=g), a, R.R.sample(mine, 3), "%s: %s." % (up1(a), h))
             a = R.R.choice(mine)
