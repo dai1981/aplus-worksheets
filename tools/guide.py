@@ -40,6 +40,7 @@ Format
   !pics !flow !cycle !draw = pictures for science, see guide_sci.py
   !usa !map !time = maps with real coastlines and timelines, see guide_map.py
   ``` programs with their output, !robot !bits !cells !pixel !chart !tree !net !gate = computer science, see guide_cs.py
+  !ukcoins !pw !square !gattegno !beads !turns !balance !jugs !solids !track = British primary classroom, see guide_uk.py
   !mark !steps, "> text to read" with ==highlight== ~~second highlight~~: for language, see guide_ela.py
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
 """
@@ -716,6 +717,8 @@ import guide_map   # !usa !map !time: maps and timelines for social studies
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_map.FIG.items()})
 import guide_cs    # ``` programs, !robot !bits !cells !pixel !chart !tree !net !gate: computer science
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_cs.FIG.items()})
+import guide_uk
+FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_uk.FIG.items()})
 import guide_ela   # !mark !steps and "> " text boxes for language
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, inline)) for k, f in guide_ela.FIG.items()})
 
@@ -878,6 +881,9 @@ def check():
             h = render(src)
         except Exception as e:
             errs.append("%s: %s" % (rel, e)); continue
+        if rel.startswith(("uk/", "ie/", "au/", "nz/")):
+            for x in set(re.findall(r"\b(?:colors?|centers?|meters|liters?|math|gray|mom|dimes?|nickels?|cookies?|candy|sidewalk|favorite|dollars?|graders?|kindergarten|recess|faucet|eraser)\b", re.sub(r"<svg.*?</svg>", "", h, flags=re.S), re.I)):
+                errs.append("%s: American word: %s" % (rel, x))
         w = words(h)
         if len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < 1200:
             errs.append("%s: only %d words" % (rel, len(w)))
