@@ -293,10 +293,13 @@ def verify(files):
     for f in files:
         for m in re.finditer(r"(?ms)^```(\w+)([^\n]*)\n(.*?)^```", open(f, encoding="utf-8").read()):
             lang, code = m.group(1), m.group(3).rstrip("\n")
-            if lang not in ("py", "java") or "norun" in m.group(2): continue
+            if lang not in ("py", "java", "csp") or "norun" in m.group(2): continue
             code, _, res = code.partition("\n---\n"); inp = "\n".join(re.findall(r"(?m)^(?:#|//) input: ?(.*)$", code)) + "\n"; n += 1
             with tempfile.TemporaryDirectory() as d:
-                if lang == "py": r = subprocess.run([sys.executable, "-c", "import builtins\n_i = builtins.input\ndef input(p=''): return _i()\n" + code], input=inp, capture_output=True, text=True, timeout=10, cwd=d)
+                if lang == "csp":
+                    import csp_run
+                    r = subprocess.run([sys.executable, "-c", csp_run.to_py(code)], input=inp, capture_output=True, text=True, timeout=10, cwd=d)
+                elif lang == "py": r = subprocess.run([sys.executable, "-c", "import builtins\n_i = builtins.input\ndef input(p=''): return _i()\n" + code], input=inp, capture_output=True, text=True, timeout=10, cwd=d)
                 else:
                     src = "import java.util.*;\nimport java.io.*;\n"
                     cls = re.sub(r"public class", "class", code)
