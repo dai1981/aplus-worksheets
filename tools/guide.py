@@ -27,6 +27,7 @@ Format
   !over 3/4 1/2 | c (1/2 of 3/4 in a square)      !cubes 4x3x1 4x3x3 | c (unit cubes: length x width x height)
   !xy 10 1 A,3,5 - B,3,1 6,2 | c (coordinate grid: greatest number, step, points; - joins two points)      10^3 = exponent
   !hund 50 45 | c (grids of 100 squares)
+  !ten 8+2 3 | c (ten frames)   !blocks 243 2,4,13 | c (base-ten blocks)   !pairs 8 7 5+3 | c   !coins 25 10 $1 | c
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
 """
 import glob, html, json, os, re, sys
@@ -317,7 +318,70 @@ def area(a, cap):
     return fig(s, 62 + sum(ws), y + 2, "area model: %s times %s" % (" + ".join(map(str, R)), " + ".join(map(str, C))), cap)
 
 
-FIG = {"xy": xy, "over": over, "cubes": cubes, "angle": angle, "area": area, "hund": hund, "array": array, "line": line, "bars": bars, "clock": clock, "jumps": jumps, "grid": grid, "ruler": ruler,
+def ten(a, cap):
+    """ten frames: 8 8+2 3 (8+2 = 8 in the first colour and 2 in the second)"""
+    s, x = "", 6
+    for f in a:
+        n, m = (list(map(int, f.split("+"))) + [0])[:2]
+        for i in range(10):
+            cx, cy = x + 34 * (i % 5), 6 + 34 * (i // 5)
+            s += "<rect x='%d' y='%d' width='34' height='34' fill='#fff' stroke='%s' stroke-width='2'/>" % (cx, cy, INK)
+            if i < n + m:
+                s += "<circle cx='%d' cy='%d' r='12' fill='%s'/>" % (cx + 17, cy + 17, G if i < n else O)
+        x += 190
+    return fig(s, x - 14, 80, "ten frames with " + ", ".join(a), cap)
+
+
+def blocks(a, cap):
+    """base-ten blocks: 243 or 2,4,13 (hundreds, tens, ones); several numbers one below the other"""
+    s, y, W = "", 6, 0
+    for t in a:
+        h, d, o = map(int, t.split(",")) if "," in t else (int(t) // 100, int(t) // 10 % 10, int(t) % 10)
+        x = 6
+        for i in range(h):
+            s += "<rect x='%d' y='%d' width='70' height='70' fill='#dcefe3' stroke='%s' stroke-width='1.5'/>" % (x, y, G)
+            s += "<path d='%s' stroke='%s' stroke-width='.6' fill='none'/>" % ("".join("M%d %dv70M%d %dh70" % (x + 7 * k, y, x, y + 7 * k) for k in range(1, 10)), G)
+            x += 76
+        x += 6 if h else 0
+        for i in range(d):
+            s += "<rect x='%d' y='%d' width='8' height='70' fill='#f6d9a8' stroke='%s' stroke-width='1.2'/><path d='%s' stroke='%s' stroke-width='.8'/>" % (x, y, O, "".join("M%d %dh8" % (x, y + 7 * k) for k in range(1, 10)), O)
+            x += 13
+        x += 10 if d else 0
+        for i in range(o):
+            s += "<rect x='%d' y='%d' width='9' height='9' fill='#b9d3ee' stroke='#2f6db0' stroke-width='1.2'/>" % (x + 13 * (i // 5), y + 14 * (i % 5))
+        x += 13 * ((o + 4) // 5)
+        W, y = max(W, x), y + 84
+    return fig(s, W + 6, y - 6, "base-ten blocks: " + " and ".join(a), cap)
+
+
+def pairs(a, cap):
+    """counters in pairs: 8 7 5+3 (5+3: two colours)"""
+    s, x = "", 8
+    for f in a:
+        n, m = (list(map(int, f.split("+"))) + [0])[:2]; e = []
+        for k, c in ((n, G), (m, O)):
+            for i in range(k):
+                s += "<circle cx='%d' cy='%d' r='12' fill='%s'/>" % (x + 14 + 32 * (i // 2), 20 + 32 * (i % 2), c)
+            x += 32 * ((k + 1) // 2) + (14 if m and c == G else 0)
+        x += 40
+    return fig(s, x - 32, 72, "counters in pairs: " + ", ".join(a), cap)
+
+
+def coins(a, cap):
+    """coins and bills: 25 10 5 1 $1 $5"""
+    R = {"25": (27, "#d9dde2"), "10": (19, "#d9dde2"), "5": (23, "#d9dde2"), "1": (21, "#e5b48c")}; s, x = "", 6
+    for t in a:
+        if t[0] == "$":
+            s += "<rect x='%d' y='10' width='92' height='44' rx='4' fill='#dcefe3' stroke='%s' stroke-width='2'/><text x='%d' y='39' text-anchor='middle' font-size='20' font-weight='700' fill='%s'>%s</text>" % (x, G, x + 46, G, t)
+            x += 100
+        else:
+            r, c = R[t]
+            s += "<circle cx='%d' cy='32' r='%d' fill='%s' stroke='%s' stroke-width='2'/><text x='%d' y='38' text-anchor='middle' font-size='16' font-weight='700' fill='%s'>%s¢</text>" % (x + r, r, c, INK, x + r, INK, t)
+            x += 2 * r + 7
+    return fig(s, x, 64, "money: " + ", ".join(t if t[0] == "$" else t + "¢" for t in a), cap)
+
+
+FIG = {"ten": ten, "blocks": blocks, "pairs": pairs, "coins": coins, "xy": xy, "over": over, "cubes": cubes, "angle": angle, "area": area, "hund": hund, "array": array, "line": line, "bars": bars, "clock": clock, "jumps": jumps, "grid": grid, "ruler": ruler,
        "plot": plot, "graph": graph, "poly": poly, "strip": strip}
 
 
