@@ -7,6 +7,7 @@ header('Content-Type: application/xml; charset=UTF-8');
 header('Cache-Control: public, max-age=3600');
 require_once __DIR__ . '/../inc/topics.php';
 require_once __DIR__ . '/../inc/rank_text.php';
+require_once __DIR__ . '/../inc/angle3d.php';
 
 // newest unit per country / subject / grade
 $UP = array();
@@ -63,6 +64,7 @@ foreach (qa('SELECT slug FROM ws_subject WHERE country=? ORDER BY sort', array($
     $k = $cc . '/' . $s['slug'];
     if (!isset($UP[$k])) continue;
     $urls[] = array($k . '/', $UP[$k]);
+    if (($a3 = angle3d($cc)) && $a3['subject'] === $s['slug']) $urls[] = array(angle3d_path($cc), ANGLE3D_UPDATED, 'assets/a3/' . $cc . '-og.jpg');
     $tp = topics_for($cc, $s['slug']);
     if ($tp) {
         $urls[] = array($k . '/topics/', $UP[$k]);

@@ -3707,6 +3707,15 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - 学年ページ（英語の国）：h1 の下に短い説明、FAQ（FAQPage）。試験（is_exam_subject）は「SAT Math Practice Questions: 19,000 Free Questions with Answers」の形の title・h1、問題数は 1,000
 - gs() に ACT・GCSE・NAPLAN・JEE Main・NEET・CBSE・WAEC・JAMB（「GCSE Mathematics」）。英語の gws() は gs() が特別な名前のとき「GCSE Mathematics Quizzes & Worksheets」
 
+## 角度を3Dで動かすページ（2026-12-24）
+
+- `/worksheets/{国}/{算数}/angles-3d/`（独は `de/mathe/winkel-3d/`）。いまは us・uk・de。英語漬け.com の /sansu/kakudo-3d.html の海外版だが、**翻訳やコピーはしない**：扱う場面・順番・ことば・本文・FAQ をその国の教育課程で作り直す
+- 3D は `assets/angle3d.js`（全部の国で共通、文字は入れない。three.js r128 は CDN）と `angle3d.css`。ことばと国の設定は `inc/angle3d/{国}.json`（**直接なおさず** `tools/angle3d/{国}.py` を直して `python3 tools/angle3d/build.py`）。英語の共通の文は en.py、国で違う所だけ us.py・uk.py の S
+- 国の設定 opt：prot（double＝2段目盛りの分度器、geo＝Geodreieck）、ra（直角の印。sq＝四角、dot＝弧に点）、dec（小数点）、real（身のまわりの物）、pairs
+- build.py は、足りない文・無い単元へのリンク・国どうしの本文の重なり（3語の並び 15% 以上）で止まる
+- リンクは自動：算数トップ（学年の上）・学年・角度の単元のページに `angle3d_card()`（国の .py の grades・units）。`#3d-場面` でその場面が開く。サイトマップにも入る
+- 国を足す：近い国の .py をコピー → 場面・本文・FAQ を書き直す → COUNTRIES に足す → build.py → 絵（assets/a3/{国}-{場面}.webp と {国}-og.jpg）。angle3d.js・css を変えたら inc/angle3d.php の ANGLE3D_VER を上げる
+
 ## 触ってはいけないもの
 
 - `site/worksheets/inc/secret.php`（サーバーにだけある鍵。リポジトリに入れない）

@@ -20,6 +20,7 @@
    /worksheets/tools/en/timer/                -> one study tool
    /worksheets/tools/en/math-sprint/ranking/  -> ranking of one learning game (countries, your place)
    /worksheets/us/grade-calculator/           -> grade calculator of one country
+   /worksheets/us/math/angles-3d/             -> angles in 3D (inc/angle3d.php; de/mathe/winkel-3d/)
 */
 require __DIR__ . '/inc/core.php';
 
@@ -115,6 +116,17 @@ if (count($seg) === 2 && $seg[1] === 'grade-calculator') {
     try { require __DIR__ . '/views/tool.php'; }
     catch (PDOException $e) { http_response_code(503); header('Retry-After: 120'); echo 'Temporarily unavailable. Please try again in a moment.'; }
     exit;
+}
+
+// angles in 3D (inc/angle3d.php)
+if (count($seg) === 3) {
+    require_once __DIR__ . '/inc/angle3d.php';
+    $A3 = angle3d($seg[0]);
+    if ($A3 && $seg[1] === $A3['subject'] && $seg[2] === $A3['slug']) {
+        try { require __DIR__ . '/views/angle3d.php'; }
+        catch (PDOException $e) { http_response_code(503); header('Retry-After: 120'); echo 'Temporarily unavailable. Please try again in a moment.'; }
+        exit;
+    }
 }
 
 try {

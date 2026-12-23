@@ -75,6 +75,7 @@ site_header($crumbs);
   <a class="lv-mini" href="<?= url($gbase) ?>"<?= rank_attrs($seg[0], $seg[1], $seg[2], $siblings, gs($grade['name'], $subject['name']), 'mini') ?>></a>
   <div class="mx-title">
 <?= $TITLE ?>  </div>
+<?php require_once __DIR__ . '/../inc/angle3d.php'; echo angle3d_card($seg[0], $seg[1], $seg[2], $u['slug']); ?>
 
 <?php else: ?>
   <div class="qz-hook" data-k="<?= h($pkey) ?>" data-n="<?= count($sets) ?>">

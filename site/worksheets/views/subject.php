@@ -36,6 +36,7 @@ site_header($crumbs);
   <li><?= subj_icon('free') ?><span><?= h(T('free')) ?></span></li>
 </ul>
 </div>
+<?php require_once __DIR__ . '/../inc/angle3d.php'; echo angle3d_card($seg[0], $seg[1]); ?>
 <h2><?= h(T('pick_grade')) ?></h2>
 <ul class="sx-grades">
 <?php foreach ($grades as $gi => $g): ?>

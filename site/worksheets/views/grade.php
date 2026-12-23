@@ -96,6 +96,7 @@ site_header($crumbs);
 </ul>
 <?php endforeach; ?>
 
+<?php require_once __DIR__ . '/../inc/angle3d.php'; echo angle3d_card($seg[0], $seg[1], $seg[2]); ?>
 <p class="lv-clear"><button type="button" class="sp-clear" data-prog-clear="<?= h($gkey) ?>"><span class="sp-clear-t"><?= h(T('clear_grade')) ?></span></button></p>
 
 <?php
