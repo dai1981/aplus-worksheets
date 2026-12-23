@@ -24,6 +24,8 @@ Format
   !ruler 4 0 2.75 | c      !plot 2:1 2.25:3 | c (line plot)            !graph 5 40 Dog:35 Cat:20 | c (step, top, bars)
   !area 30 4 x 20 7 | c (area model, products are filled in)
   !angle 50 90 40+35 | c (angles; + = parts of one angle)     !poly ...=A~2,0,2,4 draws a dashed line on the shape
+  !over 3/4 1/2 | c (1/2 of 3/4 in a square)      !cubes 4x3x1 4x3x3 | c (unit cubes: length x width x height)
+  !xy 10 1 A,3,5 - B,3,1 6,2 | c (coordinate grid: greatest number, step, points; - joins two points)      10^3 = exponent
   !hund 50 45 | c (grids of 100 squares)
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
 """
@@ -40,6 +42,7 @@ def inline(s):
     s = re.sub(r'"([^"]*)"', r"“\1”", html.escape(s, quote=False)).replace("'", "’")
     s = re.sub(r"(\d) (?=\{\d+/\d+\})", r"\1&#8288;", s)   # a mixed number stays together
     s = re.sub(r"\{(\w+)/(\w+)\}", r"<span class='fr'><span class='fn'>\1</span><span class='fd'>\2</span></span>", s)
+    s = re.sub(r"(\d)\^(\d+)", r"\1<sup>\2</sup>", s)
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
 
 
@@ -57,17 +60,20 @@ def array(a, cap):
 
 
 def line(a, cap):
-    lo, hi, st = map(int, a[:3]); pts = [int(x) for x in a[3:]]
-    n = (hi - lo) // st; W = 560; x = lambda v: 40 + (W - 80) * (v - lo) / (hi - lo)
+    """number line with whole numbers or decimals: from, to, step, points..."""
+    from fractions import Fraction as F
+    lo, hi, st = map(F, a[:3]); pts = [F(x) for x in a[3:]]; dp = max(len(x.partition(".")[2]) for x in a[:2])
+    lab = lambda v, t=None: t if t and "." in t else "{:,.{}f}".format(float(v), dp)
+    n = int((hi - lo) / st); W = 560; x = lambda v: 40 + (W - 80) * float((v - lo) / (hi - lo))
     s = "<path d='M20 52H%d' stroke='%s' stroke-width='2.5'/>" % (W - 20, INK)
     for i in range(n + 1):
-        v = lo + i * st; big = i in (0, n) or 2 * i == n
+        v = lo + i * st; big = i in (0, n) or (2 * i == n and not dp)
         s += "<path d='M%.1f %dV%d' stroke='%s' stroke-width='2'/>" % (x(v), 40 if big else 46, 64 if big else 58, INK)
         if big:
-            s += "<text x='%.1f' y='84' text-anchor='middle' font-size='16' fill='%s'>%s</text>" % (x(v), INK, format(v, ','))
-    for p in pts:
-        s += "<circle cx='%.1f' cy='52' r='7' fill='%s'/><text x='%.1f' y='30' text-anchor='middle' font-size='17' font-weight='700' fill='%s'>%s</text>" % (x(p), G, x(p), G, format(p, ','))
-    return fig(s, W, 94, "number line from %d to %d with %s marked" % (lo, hi, ", ".join(map(str, pts))), cap)
+            s += "<text x='%.1f' y='84' text-anchor='middle' font-size='16' fill='%s'>%s</text>" % (x(v), INK, lab(v))
+    for p, t in zip(pts, a[3:]):
+        s += "<circle cx='%.1f' cy='52' r='7' fill='%s'/><text x='%.1f' y='30' text-anchor='middle' font-size='17' font-weight='700' fill='%s'>%s</text>" % (x(p), G, x(p), G, lab(p, t))
+    return fig(s, W, 94, "number line from %s to %s with %s marked" % (lab(lo), lab(hi), ", ".join(a[3:])), cap)
 
 
 def bars(a, cap):
@@ -122,6 +128,58 @@ def grid(a, cap):
         s += "<rect x='%d' y='%d' width='%d' height='%d' fill='none' stroke='%s' stroke-width='2.5'/>" % (4 + U * x, 4 + U * y, U * w, U * h, INK)
     return fig(s, U * max(x + w for x, y, w, h in R) + 8, U * max(y + h for x, y, w, h in R) + 8,
                "rectangles on a grid: " + ", ".join("%d by %d" % (w, h) for x, y, w, h in R), cap)
+
+
+def over(a, cap):
+    """one whole: first fraction as columns, second fraction as rows; the overlap is dark"""
+    (n, d), (m, e) = [tuple(map(int, x.split("/"))) for x in a]; S = 220; s = ""; w, h = S / d, S / e
+    for i in range(d):
+        for j in range(e):
+            col = "#4f9d73" if i < n and j < m else "#cfe8d8" if i < n else "#fff"
+            s += "<rect x='%.1f' y='%.1f' width='%.1f' height='%.1f' fill='%s' stroke='%s' stroke-width='1.6'/>" % (6 + w * i, 6 + h * j, w, h, col, INK)
+    s += "<text x='%.1f' y='%d' text-anchor='middle' font-size='18' font-weight='700' fill='%s'>%s</text><text x='%d' y='%.1f' font-size='18' font-weight='700' fill='%s'>%s</text>" % (
+        6 + w * n / 2, S + 30, G, a[0], S + 14, 12 + h * m / 2, G, a[1])
+    return fig(s, S + 60, S + 38, "square cut into %d columns and %d rows, %d of %d parts dark" % (d, e, n * m, d * e), cap)
+
+
+def xy(a, cap):
+    """coordinate grid: max step, then A,3,5 (named point), 3,5 (point) or - (joins the points before and after)"""
+    top, st = int(a[0]), int(a[1]); n = top // st; S = 26 if n <= 10 else 22; W = S * n; x = lambda v: 34 + W * v / top; y = lambda v: 14 + W - W * v / top
+    s = "".join("<path d='M%.1f %.1fV%.1fM%.1f %.1fH%.1f' stroke='#cfd8d2' stroke-width='1.2'/>" % (x(i * st), y(0), y(top), x(0), y(i * st), x(top)) for i in range(n + 1))
+    s += "<path d='M%.1f %.1fV%.1fH%.1f' fill='none' stroke='%s' stroke-width='2.5'/>" % (x(0), y(top) - 6, y(0), x(top) + 6, INK)
+    for i in range(n + 1):
+        if n <= 12 or i % 2 == 0:
+            s += "<text x='%.1f' y='%.1f' text-anchor='middle' font-size='14' fill='%s'>%d</text>" % (x(i * st), y(0) + 19, INK, i * st)
+            if i:
+                s += "<text x='%.1f' y='%.1f' text-anchor='end' font-size='14' fill='%s'>%d</text>" % (x(0) - 7, y(i * st) + 5, INK, i * st)
+    last, join, L, D = None, False, "", []
+    for t in a[2:]:
+        if t == "-":
+            join = True; continue
+        q = t.split(","); nm = q.pop(0) if len(q) == 3 else ""; P = (float(q[0]), float(q[1])); D.append("(%s, %s)" % tuple(q))
+        if join:
+            L += "<path d='M%.1f %.1fL%.1f %.1f' stroke='%s' stroke-width='3'/>" % (x(last[0]), y(last[1]), x(P[0]), y(P[1]), O)
+        join = False; last = P
+        s += "" if not nm else "<text x='%.1f' y='%.1f' font-size='16' font-weight='700' fill='%s'>%s</text>" % (x(P[0]) + 8, y(P[1]) - 8, G, nm.replace("_", " "))
+        L += "<circle cx='%.1f' cy='%.1f' r='5.5' fill='%s'/>" % (x(P[0]), y(P[1]), G)
+    return fig(s + L, W + 66, W + 40, "coordinate grid with points " + ", ".join(D), cap)
+
+
+def cubes(a, cap):
+    """boxes of unit cubes side by side: 4x3x2 (length x width x height)"""
+    s, X, U, K = "", 8, 30, 14; B = [tuple(map(int, t.split("x"))) for t in a]; H = max(h * U + w * K for l, w, h in B)
+    for l, w, h in B:
+        y0 = 8 + H - h * U; q = lambda pts, c: "<path d='M%sZ' fill='%s' stroke='%s' stroke-width='1.6' stroke-linejoin='round'/>" % ("L".join("%d %d" % z for z in pts), c, INK)
+        for i in range(l):
+            for j in range(h):
+                x, y = X + U * i, y0 + U * j; s += q([(x, y), (x + U, y), (x + U, y + U), (x, y + U)], "#a9d6ba")
+            for k in range(w):
+                x, y = X + U * i + K * k, y0 - K * k; s += q([(x, y), (x + U, y), (x + U + K, y - K), (x + K, y - K)], "#dcefe3")
+        for j in range(h):
+            for k in range(w):
+                x, y = X + U * l + K * k, y0 + U * j - K * k; s += q([(x, y), (x + K, y - K), (x + K, y - K + U), (x, y + U)], "#6fb48d")
+        X += U * l + K * w + 34
+    return fig(s, X - 24, H + 16, "boxes of unit cubes: " + ", ".join(x.replace("x", " by ") for x in a), cap)
 
 
 def mixed(v):
@@ -259,7 +317,7 @@ def area(a, cap):
     return fig(s, 62 + sum(ws), y + 2, "area model: %s times %s" % (" + ".join(map(str, R)), " + ".join(map(str, C))), cap)
 
 
-FIG = {"angle": angle, "area": area, "hund": hund, "array": array, "line": line, "bars": bars, "clock": clock, "jumps": jumps, "grid": grid, "ruler": ruler,
+FIG = {"xy": xy, "over": over, "cubes": cubes, "angle": angle, "area": area, "hund": hund, "array": array, "line": line, "bars": bars, "clock": clock, "jumps": jumps, "grid": grid, "ruler": ruler,
        "plot": plot, "graph": graph, "poly": poly, "strip": strip}
 
 
@@ -354,6 +412,7 @@ def value(e):
 def sums(src):
     """wrong calculations: 6 × 7 = 43, {1/2} + {1/4} = {2/6}, 2 {1/3} > 2 {1/2}, 47 ÷ 6 = 7 R 4"""
     bad = []
+    src = re.sub(r"(\d+)\^(\d+)", lambda m: str(int(m.group(1)) ** int(m.group(2))), src)
     for m in CHAIN.finditer(src.replace("**", "").replace("$", "")):
         c = m.group(0)
         try:
