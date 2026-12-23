@@ -17,6 +17,10 @@ COL = {"G": "#006633", "O": "#d98a1f", "K": "#2b2b2b", "R": "#c93c37", "B": "#2f
 INK = COL["K"]
 
 
+def icon(k, x, y, s):   # the worm is drawn to the right of its centre
+    return K.icon(k, x - 15 * s if k == "worm" else x, y, s)
+
+
 def col(c):
     return COL.get(c, c)
 
@@ -61,7 +65,7 @@ def pics(a, cap, fig):
         row = range(r, min(r + n, len(it))); h = 84 + 17 * max(len(L[i]) for i in row)
         off = (n - len(row)) * cw / 2
         for j, i in enumerate(row):
-            x = off + cw * j + cw / 2; s += K.icon(it[i][0], x, y + 40, .82)
+            x = off + cw * j + cw / 2; s += icon(it[i][0], x, y + 40, .82)
             s += "".join(txt(x, y + 94 + 17 * q, t, 14) for q, t in enumerate(L[i]))
         y += h + 8
     return fig(s, cw * n, y, "pictures: " + ", ".join(K.name(k) + (", " + w.replace("_", " ") if w else "") for k, w in it), cap)
@@ -71,7 +75,7 @@ def boxed(x, y, w, h, k, lines, size=14):
     s = "<rect x='%.1f' y='%.1f' width='%.1f' height='%.1f' rx='8' fill='#f2f8f4' stroke='%s' stroke-width='1.8'/>" % (x - w / 2, y - h / 2, w, h, COL["G"])
     t = y - h / 2 + 8
     if k:
-        s += K.icon(k, x, t + 26, .58); t += 54
+        s += icon(k, x, t + 26, .58); t += 54
     else:
         t = y - 8.5 * len(lines)
     return s + "".join(txt(x, t + 13 + 17 * i, l, size) for i, l in enumerate(lines))
@@ -146,7 +150,7 @@ def draw(a, cap, fig):
         elif k == "f":
             s += "<path d='%s' %s/>" % (q[2], paint(q[1]))
         else:
-            s += K.icon(k, float(q[1]), float(q[2]), float(q[3]) if len(q) > 3 else .8); said.append(K.name(k))
+            s += icon(k, float(q[1]), float(q[2]), float(q[3]) if len(q) > 3 else .8); said.append(K.name(k))
     return fig(s, W, H, "picture: " + ", ".join(dict.fromkeys(said)) if said else re.sub(r"[*{}^_]", "", cap), cap)
 
 
