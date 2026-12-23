@@ -10,8 +10,8 @@ sync_db.py puts the guide after body_html (first line "!replace": instead of bod
   python3 tools/guide.py next us/math [n]      units without a guide yet, in page order
 
 Format
-  ## Heading / ### Small heading         {3/4} = fraction         **bold**  *italic*
-  - item          1. step                | a | b |  (first row = header)
+  ## Heading / ### Small heading         {3/4} {x + 5//3} = fraction         **bold**  *italic*
+  - item          1. step                | a | b |  (first row = header; \\| = a bar)
   ::: Example title                      worked example; ? question, = answer, other lines = working
   ? 7 x 8 = ?
   7 x 5 = 35 ...
@@ -29,7 +29,9 @@ Format
   !xy4 6 A,-3,4 B,2,-5 | c (four quadrants)   !ineq 0 10 >= 4 | c (solutions on a number line)
   !circle r5_cm d12_m | c    !sectors 16 | c (why A = pi r r)    !cross 50 x 130° | c (crossing lines; labels right top left bottom)
   !box 0 50 10 A:4,10,20,30,44 B:... | c (box plots: min, Q1, median, Q3, max)
-  !para 60 a b c d e f g h | c (parallel lines, transversal)   !pyth 3 4 | c (squares on a right triangle)     2^−3 x^n 2^(3+4) = exponents
+  !para 60 a b c d e f g h | c (parallel lines, transversal)   !pyth 3 4 | c (squares on a right triangle)     2^−3 x^n 2^(3+4) = exponents, x_1 a_(n−1) = small below
+  !fn -4 6 -6 8 1 2 x^2-2*x-3 A,1,-4 x=1 | c (graphs; x from to, y from to, steps; ~ dashed, >x+1 shaded, @0:3 part, o,2,3 open dot, .A / ^A name below / above)
+  !mul x 5 / x -2 / x^2 5x -2x -10 | c (multiplication grid with letters)
   !hund 50 45 | c (grids of 100 squares)
   !ten 8+2 3 | c (ten frames)   !blocks 243 2,4,13 | c (base-ten blocks)   !pairs 8 7 5+3 | c   !coins 25 10 $1 | c
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
@@ -45,10 +47,14 @@ G, O, INK = "#006633", "#d98a1f", "#2b2b2b"
 
 def inline(s):
     s = re.sub(r'"([^"]*)"', r"“\1”", html.escape(s, quote=False)).replace("'", "’")
+    s = re.sub(r"(?<=\S) ([=<>≤≥≈≠−+×÷·±]|&lt;|&gt;) (?=\S)", " \\1\u00a0", s)   # a line may end before a sign, not after it
     s = re.sub(r"(\d+) (\{\d+/\d+\})", r"<span style='white-space:nowrap'>\1\2</span>", s)   # a mixed number stays together
+    s = re.sub(r"(?<![\w>])−(\{[^{}]+\})", r"<span style='white-space:nowrap'>−\1</span>", s)
+    s = re.sub(r"\{([^{}]+?)//([^{}]+)\}", r"<span class='fr'><span class='fn' style='align-self:stretch;text-align:center;border-bottom:.09em solid'>\1</span><span class='fd' style='border:0'>\2</span></span>", s)
     s = re.sub(r"\{(\w+)/(\w+)\}", r"<span class='fr'><span class='fn'>\1</span><span class='fd'>\2</span></span>", s)
+    s = re.sub(r"(?<![A-Za-z])([A-Za-z])_(\w|\([^()]+\))", lambda m: m.group(1) + "<sub>%s</sub>" % m.group(2).strip("()"), s)
     s = re.sub(r"([\w)])\^\(([^()]+)\)", r"\1<sup>\2</sup>", s)
-    s = re.sub(r"([\w)])\^([−-]?\w+)", lambda m: m.group(1) + "<sup>%s</sup>" % m.group(2).replace("-", "−"), s)
+    s = re.sub(r"([\w)])\^([−-]?(?:\d+|[A-Za-z]))", lambda m: m.group(1) + "<sup>%s</sup>" % m.group(2).replace("-", "−"), s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
     return re.sub(r"(?<![\w*])\*([^*<>]+?)\*(?![\w*])", r"<i>\1</i>", s)
 
@@ -505,12 +511,92 @@ def pyth(a, cap):
     return fig(s, 20 + (A + B + B) * u, 20 + (A + B + A) * u, "a right triangle with squares on its sides: %s and %s on the short sides, %s on the long side" % (lab(A), lab(B), lab(C)), cap)
 
 
-FIG = {"para": para, "pyth": pyth, "circle": circle, "sectors": sectors, "cross": cross, "box": box, "xy4": xy4, "ineq": ineq, "ten": ten, "blocks": blocks, "pairs": pairs, "coins": coins, "xy": xy, "over": over, "cubes": cubes, "angle": angle, "area": area, "hund": hund, "array": array, "line": line, "bars": bars, "clock": clock, "jumps": jumps, "grid": grid, "ruler": ruler,
+def fn(a, cap):
+    """graphs of functions: x from, x to, y from, y to, x step, y step, then expressions (2*x^2-3, ~ in front = dashed, @0:4 = only this part,
+    >x+1 / <x+1 = shade above / below), x=2 (dashed upright line) and points (3,5 or A,3,5; o,3,5 = open dot)"""
+    import math
+    x0, x1, y0, y1, sx, sy = map(float, a[:6]); W, H = 330, 290; l, t = 40, 12
+    X = lambda v: l + (W - l - 14) * (v - x0) / (x1 - x0); Y = lambda v: t + (H - t - 26) * (y1 - v) / (y1 - y0)
+    ax, ay = min(max(0, x0), x1), min(max(0, y0), y1); s = back = lab = ""; cols = [G, O, "#3a6ea5"]
+    num = lambda v: ("{:,g}".format(round(v, 6))).replace("-", "−")
+    env = {k: getattr(math, k) for k in ("sqrt", "sin", "cos", "tan", "exp", "pi", "e")}; env.update(abs=abs, ln=math.log, log=math.log10, cbrt=lambda v: math.copysign(abs(v) ** (1 / 3), v))
+    if not all(re.match(r"[-+*/^().,\d\w=<>~@:]+$", q) for q in a[6:]):
+        raise ValueError("fn: %s" % a)
+    i = math.ceil(x0 / sx)
+    while i * sx <= x1 + 1e-9:
+        v = i * sx; i += 1
+        back += "<path d='M%.1f %.1fV%.1f' stroke='#dcdcdc'/>" % (X(v), Y(y1), Y(y0))
+        if abs(v) > 1e-9 or x0 >= 0:
+            lab += "<text x='%.1f' y='%.1f' text-anchor='middle' font-size='12' fill='%s'>%s</text>" % (X(v), Y(ay) + 15, INK, num(v))
+    i = math.ceil(y0 / sy)
+    while i * sy <= y1 + 1e-9:
+        v = i * sy; i += 1
+        back += "<path d='M%.1f %.1fH%.1f' stroke='#dcdcdc'/>" % (X(x0), Y(v), X(x1))
+        if abs(v) > 1e-9:
+            lab += "<text x='%.1f' y='%.1f' text-anchor='end' font-size='12' fill='%s'>%s</text>" % (X(ax) - 5, Y(v) + 4, INK, num(v))
+    k, dots, names = 0, "", []
+    for q in a[6:]:
+        if q.startswith("x="):
+            s += "<path d='M%.1f %.1fV%.1f' stroke='#8a6a3a' stroke-width='2' stroke-dasharray='6 5'/>" % (X(float(q[2:])), Y(y1), Y(y0)); continue
+        if "," in q:
+            z = q.split(","); px, py = float(z[-2]), float(z[-1]); nm = z[0] if len(z) == 3 else ""
+            dots += "<circle cx='%.1f' cy='%.1f' r='5.5' fill='%s' stroke='%s' stroke-width='2.5'/>" % (X(px), Y(py), "#fff" if nm == "o" else INK, INK)
+            if nm and nm != "o":
+                dots += "<text x='%.1f' y='%.1f' font-size='16' font-weight='700' fill='%s'>%s</text>" % (X(px) + (-6 if nm[0] == "^" else 9), Y(py) + (22 if nm[0] == "." else -12 if nm[0] == "^" else -8), INK, html.escape(nm.lstrip(".^").replace("_", " ")))
+            names.append("(%g, %g)" % (px, py)); continue
+        q0, _, dom = q.partition("@"); d0, d1 = map(float, dom.split(":")) if dom else (x0, x1)
+        mode = q0[0] if q0[0] in "<>~" else ""; code = compile(q0.lstrip("<>~").replace("^", "**"), "fn", "eval"); pts, run = [], []
+        for j in range(241):
+            v = d0 + (d1 - d0) * j / 240
+            try:
+                y = eval(code, {"__builtins__": {}}, dict(env, x=v)); y = None if isinstance(y, complex) else y
+            except (ValueError, ZeroDivisionError, OverflowError):
+                y = None
+            if mode in ("<", ">") and mode:
+                run.append((X(v), Y(min(max(y, y0), y1)))); continue
+            if y is None or not y0 - 1e-6 <= y <= y1 + 1e-6:
+                if run: pts.append(run)
+                run = []
+            else:
+                run.append((X(v), Y(y)))
+        if run: pts.append(run)
+        if mode in ("<", ">") and mode:
+            e = Y(y1 if mode == ">" else y0); r = pts[0][::4] + pts[0][-1:]
+            back += "<path d='M%.1f %.1f%sL%.1f %.1fZ' fill='%s' fill-opacity='.18'/>" % (r[0][0], e, "".join("L%.1f %.1f" % u for u in r), r[-1][0], e, [G, O][k % 2]); k += 1; continue
+        c = cols[sum("stroke-width='3'" in u for u in s.split("<path")) % 3]
+        for r in pts:
+            if len(r) > 1:
+                straight = all(abs((u[1] - r[0][1]) * (r[-1][0] - r[0][0]) - (r[-1][1] - r[0][1]) * (u[0] - r[0][0])) < 5 for u in r)
+                r = [r[0], r[-1]] if straight else r[::3] + ([r[-1]] if (len(r) - 1) % 3 else [])
+                s += "<path d='M%s' fill='none' stroke='%s' stroke-width='3'%s/>" % ("L".join("%.1f %.1f" % u for u in r), c, " stroke-dasharray='8 6'" if mode else "")
+        names.append("y = " + q0.lstrip("~").replace("*", "").replace("-", "−"))
+    s = back + "<path d='M%.1f %.1fV%.1fM%.1f %.1fH%.1f' stroke='%s' stroke-width='2.2'/>" % (X(ax), Y(y1), Y(y0), X(x0), Y(ay), X(x1), INK) + s + lab + dots
+    return fig(s, W, H, "graph with " + ", ".join(names).replace("-", "−"), cap)
+
+
+def mul(a, cap):
+    """multiplication grid with letters: top parts / side parts / the products row by row, e.g. x 5 / x -2 / x^2 5x -2x -10"""
+    top, side, cell = [q.split() for q in " ".join(a).split("/")]
+    if len(cell) != len(top) * len(side):
+        raise ValueError("mul: %s" % a)
+    tx = lambda q: re.sub(r"\^(\w+)", r"<tspan dy='-6' font-size='12'>\1</tspan>", html.escape(q.replace("-", "−")))
+    w, h = 84, 52; s = ""
+    for j, q in enumerate(top):
+        s += "<text x='%d' y='24' text-anchor='middle' font-size='18' font-weight='700' fill='%s'>%s</text>" % (52 + w * j + w / 2, O, tx(q))
+    for i, q in enumerate(side):
+        s += "<text x='26' y='%d' text-anchor='middle' font-size='18' font-weight='700' fill='%s'>%s</text>" % (36 + h * i + h / 2 + 6, O, tx(q))
+        for j in range(len(top)):
+            s += "<rect x='%d' y='%d' width='%d' height='%d' fill='#eef6f1' stroke='%s' stroke-width='2'/><text x='%d' y='%d' text-anchor='middle' font-size='18' fill='%s'>%s</text>" % (
+                52 + w * j, 36 + h * i, w, h, G, 52 + w * j + w / 2, 36 + h * i + h / 2 + 6, INK, tx(cell[i * len(top) + j]))
+    return fig(s, 56 + w * len(top), 40 + h * len(side), "multiplication grid: %s times %s" % (" ".join(top), " ".join(side)), cap)
+
+
+FIG = {"fn": fn, "mul": mul, "para": para, "pyth": pyth, "circle": circle, "sectors": sectors, "cross": cross, "box": box, "xy4": xy4, "ineq": ineq, "ten": ten, "blocks": blocks, "pairs": pairs, "coins": coins, "xy": xy, "over": over, "cubes": cubes, "angle": angle, "area": area, "hund": hund, "array": array, "line": line, "bars": bars, "clock": clock, "jumps": jumps, "grid": grid, "ruler": ruler,
        "plot": plot, "graph": graph, "poly": poly, "strip": strip}
 
 
 def render(src):
-    out, L, i = [], src.replace("\r", "").replace("<!--wrong-->", "").split("\n"), 0
+    out, L, i = [], src.replace("\r", "").replace("<!--wrong-->", "").replace("\\|", "\x01").split("\n"), 0
     if L and L[0].strip() == "!replace":
         i = 1
     while i < len(L):
@@ -559,7 +645,7 @@ def render(src):
     for j, x in enumerate(out):
         if x.startswith("<h2>"):
             k += 1; out[j] = "<h2 id='g%d'>" % k + x[4:]; toc.append("<li><a href='#g%d'>%s</a></li>" % (k, x[4:-5]))
-    return ("<nav class='sn-toc'><ol>%s</ol></nav>" % "".join(toc) if len(heads) > 2 else "") + "".join(out)
+    return (("<nav class='sn-toc'><ol>%s</ol></nav>" % "".join(toc) if len(heads) > 2 else "") + "".join(out)).replace("\x01", "|")
 
 
 def path_of(unit_json):
@@ -601,6 +687,7 @@ def sums(src):
     """wrong calculations: 6 × 7 = 43, {1/2} + {1/4} = {2/6}, 2 {1/3} > 2 {1/2}, 47 ÷ 6 = 7 R 4"""
     bad = []
     src = re.sub(r"(?m)^!ineq [^|\n]*", "", src)
+    src = re.sub(r"\{[^{}]*//[^{}]*\}", "☐", src)
     src = re.sub(r"\([^()]*\)\^\d+", "☐", src)
     src = re.sub(r"(?<!\d)\d+:\d+(?: = \d+:\d+)+", lambda m: re.sub(r"(\d+):(\d+)", r"{\1/\2}", m.group(0)), src)   # ratios
     def root(m):
@@ -653,7 +740,7 @@ def check():
         # "(wrong)" on the line, or <!--wrong--> (not shown), marks a mistake that is shown on purpose
         for b in sums("\n".join(x for x in src.split("\n") if "(wrong)" not in x and "<!--wrong-->" not in x)):
             errs.append("%s: wrong sum: %s" % (rel, b))
-        for x in re.findall(r"\*\*|\{|\}", re.sub(r"<[^>]+>", "", h)):
+        for x in re.findall(r"\*\*|\{|\}", re.sub(r"\{[^{}]*,[^{}]*\}", "", re.sub(r"<[^>]+>", "", h))):   # {1, 2} = a set
             errs.append("%s: leftover %s" % (rel, x))
         sh = shingle(w)
         if not src.startswith("!replace"):
