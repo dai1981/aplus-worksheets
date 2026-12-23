@@ -29,7 +29,7 @@ X has hardly any oxygen. In Y there are about twice as many H as O, as in sugars
 **Dehydration synthesis:** two building blocks join, and one water molecule is released.
 **Hydrolysis:** one water is added, and the bond breaks. This is what digestion does.
 
-!draw 360 200 ; r 20 34 70 34 #f5d27a+O 8 ; r 116 34 70 34 #f5d27a+O 8 ; t 55 56 "glucose" 13 ; t 151 56 "glucose" 13 ; t 103 56 "+" 20 ; > 194,50 234,50 G "" 4 ; r 240 34 46 34 #f5d27a+O 8 ; r 292 34 46 34 #f5d27a+O 8 ; - 286,51 292,51 K 4 ; t 289 92 "one bond, C₁₂H₂₂O₁₁" 12 ; > 214,60 214,112 B "" 3.5 ; t 214 130 "H₂O out" 14 B ; t 180 166 "backward: H₂O in, the bond breaks" 14 ; t 180 186 "2 × C₆H₁₂O₆ minus H₂O" 13 | Every bond costs one water.
+!draw 360 200 ; r 20 34 70 34 #f5d27a+O 8 ; r 116 34 70 34 #f5d27a+O 8 ; t 55 56 "glucose" 13 ; t 151 56 "glucose" 13 ; t 103 56 "+" 20 ; > 194,50 234,50 G "" 4 ; r 240 34 46 34 #f5d27a+O 8 ; r 292 34 46 34 #f5d27a+O 8 ; - 286,51 292,51 K 4 ; t 290 88 "one bond" 13 ; t 290 106 "C₁₂H₂₂O₁₁" 13 ; > 214,60 214,112 B "" 3.5 ; t 214 130 "H₂O out" 14 B ; t 180 166 "backward: H₂O in, the bond breaks" 14 ; t 180 186 "2 × C₆H₁₂O₆ minus H₂O" 13 | Every bond costs one water.
 
 ::: Check with atoms
 ? 2 glucose (C₆H₁₂O₆) minus H₂O: what is the formula?

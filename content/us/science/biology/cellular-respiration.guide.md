@@ -14,7 +14,7 @@ And back again: with energy from food, ADP is recharged. You have only about 50 
 
 ## The three stages
 
-!draw 360 270 ; r 8 40 104 60 #fbe9c6+O 8 ; t 60 64 "glycolysis" 15 ; t 60 84 "2 ATP" 14 R ; r 132 16 220 200 #fbdcd3+R 26 ; r 150 34 184 164 #fff4ef+R 20 ; o 208 100 34 none+O 4 ; t 208 97 "Krebs" 14 ; t 208 114 "cycle" 14 ; t 208 154 "2 ATP" 14 R ; r 268 46 44 130 #f3a6a0+R 8 ; t 290 100 "ETC" 14 ; t 290 122 "~32" 13 R ; t 290 138 "ATP" 13 R ; > 112,70 170,88 K "" 4 ; > 244,100 266,100 K "" 4 ; > 60,10 60,36 G "" 4 ; t 92 14 "glucose" 13 ; > 200,66 200,6 S "" 3 ; t 228 10 "CO₂" 13 ; > 346,70 316,84 B "" 4 ; t 342 60 "O₂" 13 ; > 314,150 346,166 B "" 4 ; t 338 188 "H₂O" 13 ; t 60 124 "cytoplasm" 13 ; t 242 236 "mitochondrion" 14 ; t 180 262 "ETC: electron transport chain" 13 | Glucose in, CO₂ and water out, ATP all along.
+!draw 396 270 ; r 8 40 104 60 #fbe9c6+O 8 ; t 60 64 "glycolysis" 15 ; t 60 84 "2 ATP" 14 R ; r 132 16 220 200 #fbdcd3+R 26 ; r 150 34 184 164 #fff4ef+R 20 ; o 208 100 34 none+O 4 ; t 208 97 "Krebs" 14 ; t 208 114 "cycle" 14 ; t 208 154 "2 ATP" 14 R ; r 266 46 48 130 #f3a6a0+R 8 ; t 290 100 "ETC" 13 ; t 290 122 "~32" 13 R ; t 290 138 "ATP" 13 R ; > 112,70 170,88 K "" 4 ; > 244,100 264,100 K "" 4 ; > 40,6 40,36 G "" 4 ; t 76 20 "glucose" 13 ; > 200,64 200,4 S "" 3 ; t 222 13 "CO₂" 13 ; > 364,66 316,84 B "" 4 ; t 378 64 "O₂" 13 ; > 314,150 362,164 B "" 4 ; t 378 174 "H₂O" 13 ; t 60 124 "cytoplasm" 13 ; t 242 236 "mitochondrion" 14 ; t 180 262 "ETC: electron transport chain" 13 | Glucose in, CO₂ and water out, ATP all along.
 
 | Stage | Place | What happens | ATP |
 | **glycolysis** | cytoplasm | glucose is split into 2 pyruvate | 2 |

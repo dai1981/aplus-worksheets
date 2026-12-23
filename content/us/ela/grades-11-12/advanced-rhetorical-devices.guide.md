@@ -18,7 +18,7 @@ These suits have names from ancient Greece. The names are for looking them up. W
 
 | Suit | Device | How to recognize it |
 | 1 | asyndeton | the *and* is missing |
-| 2 | polysyndeton | too many *and*s |
+| 2 | polysyndeton | the word *and*, again and again |
 | 3 | epistrophe | the same words at the **end** |
 | 4 | hypophora | question, and the answer follows at once |
 | 5 | chiasmus | crossed: A – B, B – A |
