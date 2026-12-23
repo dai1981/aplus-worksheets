@@ -27,6 +27,8 @@ Format
   !over 3/4 1/2 | c (1/2 of 3/4 in a square)      !cubes 4x3x1 4x3x3 | c (unit cubes: length x width x height)
   !xy 10 1 A,3,5 - B,3,1 6,2 | c (coordinate grid: greatest number, step, points; - joins two points)      10^3 = exponent
   !xy4 6 A,-3,4 B,2,-5 | c (four quadrants)   !ineq 0 10 >= 4 | c (solutions on a number line)
+  !circle r5_cm d12_m | c    !sectors 16 | c (why A = pi r r)    !cross 50 x 130° | c (crossing lines; labels right top left bottom)
+  !box 0 50 10 A:4,10,20,30,44 B:... | c (box plots: min, Q1, median, Q3, max)
   !hund 50 45 | c (grids of 100 squares)
   !ten 8+2 3 | c (ten frames)   !blocks 243 2,4,13 | c (base-ten blocks)   !pairs 8 7 5+3 | c   !coins 25 10 $1 | c
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
@@ -415,7 +417,63 @@ def ineq(a, cap):
     return fig(s, W, 80, "number line: x %s %g" % (op, v), cap)
 
 
-FIG = {"xy4": xy4, "ineq": ineq, "ten": ten, "blocks": blocks, "pairs": pairs, "coins": coins, "xy": xy, "over": over, "cubes": cubes, "angle": angle, "area": area, "hund": hund, "array": array, "line": line, "bars": bars, "clock": clock, "jumps": jumps, "grid": grid, "ruler": ruler,
+def circle(a, cap):
+    """circles with a radius (r5_cm) or a diameter (d12_m), all drawn the same size"""
+    s = ""
+    for i, t in enumerate(a):
+        cx, lab = 84 + 170 * i, t[1:].replace("_", " "); x0 = cx - 70 if t[0] == "d" else cx
+        s += "<circle cx='%d' cy='84' r='70' fill='#e8f3ec' stroke='%s' stroke-width='3'/><path d='M%d 84H%d' stroke='%s' stroke-width='3'/><circle cx='%d' cy='84' r='4.5' fill='%s'/>" % (cx, G, x0, cx + 70, O, cx, INK)
+        s += "<text x='%d' y='74' text-anchor='middle' font-size='16' font-weight='700' fill='%s'>%s</text>" % ((x0 + cx + 70) // 2, INK, html.escape(lab))
+    return fig(s, 170 * len(a), 168, "circle with " + ", ".join(("radius " if t[0] == "r" else "diameter ") + t[1:].replace("_", " ") for t in a), cap)
+
+
+def sectors(a, cap):
+    """a circle cut into n equal pieces, and the pieces side by side"""
+    import math
+    n = int(a[0]); R = 80; th = 2 * math.pi / n; s = ""
+    w = 2 * R * math.sin(th / 2); h = R * math.cos(th / 2)
+    for k in range(n):
+        t0, t1 = k * th, (k + 1) * th; col = (G, O)[k % 2]
+        s += "<path d='M90 90L%.1f %.1fA%d %d 0 0 1 %.1f %.1fZ' fill='%s' fill-opacity='.75' stroke='#fff' stroke-width='1'/>" % (90 + R * math.cos(t0), 90 + R * math.sin(t0), R, R, 90 + R * math.cos(t1), 90 + R * math.sin(t1), col)
+        x = 215 + k * w / 2
+        if k % 2 == 0:
+            s += "<path d='M%.1f %.1fA%d %d 0 0 0 %.1f %.1fL%.1f %.1fZ' fill='%s' fill-opacity='.75' stroke='#fff' stroke-width='1'/>" % (x, 50 + h, R, R, x + w, 50 + h, x + w / 2, 50, col)
+        else:
+            s += "<path d='M%.1f 50A%d %d 0 0 1 %.1f 50L%.1f %.1fZ' fill='%s' fill-opacity='.75' stroke='#fff' stroke-width='1'/>" % (x, R, R, x + w, x + w / 2, 50 + h, col)
+    W = 215 + (n + 1) * w / 2
+    s += "<text x='%.1f' y='32' text-anchor='middle' font-size='16' font-weight='700' fill='%s'>half of the circumference</text><text x='%.1f' y='%.1f' font-size='16' font-weight='700' fill='%s'>r</text>" % (215 + (W - 215) / 2, INK, W + 8, 56 + h / 2, INK)
+    return fig(s, W + 30, 172, "a circle cut into %d equal pieces, and the pieces put side by side in a row" % n, cap)
+
+
+def cross(a, cap):
+    """two crossing lines; the angle on the right, and labels: right top left bottom"""
+    import math
+    d = int(a[0]); L = a[1:] or ["%d°" % x for x in (d, 180 - d, d, 180 - d)]; s = ""
+    for t in (-d / 2, d / 2):
+        c, q = math.cos(math.radians(t)), math.sin(math.radians(t))
+        s += "<path d='M%.1f %.1fL%.1f %.1f' stroke='%s' stroke-width='3' stroke-linecap='round'/>" % (170 - 140 * c, 100 + 140 * q, 170 + 140 * c, 100 - 140 * q, INK)
+    for i, (x, y) in enumerate(((1, 0), (0, -1), (-1, 0), (0, 1))):
+        g = d if i % 2 == 0 else 180 - d; r = min(100, 20 + 16 / math.sin(math.radians(g / 2)))
+        s += "<text x='%.1f' y='%.1f' text-anchor='middle' font-size='17' font-weight='700' fill='%s'>%s</text>" % (170 + x * r, 106 + y * r, (G, O)[i % 2], html.escape(L[i].replace("_", " ")))
+    return fig(s, 340, 200, "two crossing lines with the angles " + ", ".join(x.replace("_", " ") for x in L), cap)
+
+
+def box(a, cap):
+    """box plots: from, to, step, then Name:min,q1,median,q3,max ..."""
+    lo, hi, st = map(float, a[:3]); T = a[3:]; X = 90; W = 420
+    x = lambda v: X + W * (float(v) - lo) / (hi - lo); s = ""
+    for i, t in enumerate(T):
+        n, _, v = t.partition(":"); v = v.split(","); y = 34 + 54 * i; p = [x(k) for k in v]; col = (G, O)[i % 2]
+        s += "<text x='4' y='%d' font-size='15' font-weight='700' fill='%s'>%s</text>" % (y + 5, INK, html.escape(n.replace("_", " ")))
+        s += "<path d='M%.1f %dH%.1fM%.1f %dH%.1fM%.1f %dv20M%.1f %dv20' stroke='%s' stroke-width='2.5'/>" % (p[0], y, p[1], p[3], y, p[4], p[0], y - 10, p[4], y - 10, INK)
+        s += "<rect x='%.1f' y='%d' width='%.1f' height='32' fill='%s' fill-opacity='.25' stroke='%s' stroke-width='2.5'/><path d='M%.1f %dv32' stroke='%s' stroke-width='4'/>" % (p[1], y - 16, p[3] - p[1], col, INK, p[2], y - 16, col)
+    y = 34 + 54 * len(T); s += "<path d='M%d %dH%d' stroke='%s' stroke-width='2'/>" % (X, y, X + W, INK); v = lo
+    while v <= hi + 1e-9:
+        s += "<path d='M%.1f %dv8' stroke='%s' stroke-width='2'/><text x='%.1f' y='%d' text-anchor='middle' font-size='14' fill='%s'>%g</text>" % (x(v), y, INK, x(v), y + 24, INK, v); v += st
+    return fig(s, X + W + 20, y + 32, "box plots: " + "; ".join("%s: minimum %s, Q1 %s, median %s, Q3 %s, maximum %s" % ((t.partition(":")[0].replace("_", " "),) + tuple(t.partition(":")[2].split(","))) for t in T), cap)
+
+
+FIG = {"circle": circle, "sectors": sectors, "cross": cross, "box": box, "xy4": xy4, "ineq": ineq, "ten": ten, "blocks": blocks, "pairs": pairs, "coins": coins, "xy": xy, "over": over, "cubes": cubes, "angle": angle, "area": area, "hund": hund, "array": array, "line": line, "bars": bars, "clock": clock, "jumps": jumps, "grid": grid, "ruler": ruler,
        "plot": plot, "graph": graph, "poly": poly, "strip": strip}
 
 
@@ -496,7 +554,7 @@ def shingle(w, n=8):
 
 NUM = r"(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"
 TERM = r"\(*(?:(?:\d+ )?\{\d+/\d+\}|%s(?! \{\d))\)*" % NUM
-CHAIN = re.compile(r"(?!(?<=\d )\{)(?<![\w.,/{])(?<![×÷+−=<>☐?] )(?<![×÷+−=<>☐?] \()%s(?: [×÷+−=<>] %s)+(?: R \d+)?(?! ?[×÷+−]| [=<>])(?![\w/%%]|\.\d|,\d)" % (TERM, TERM))
+CHAIN = re.compile(r"(?!(?<=\d )\{)(?<![\w.,/{])(?<![×÷+−=<>☐?] )(?<![×÷+−=<>☐?] \()%s(?: [×÷+−=<>] %s)+(?: R \d+)?(?! ?[×÷+−]| [=<>])(?![\w/%%…]|\.\d|,\d)" % (TERM, TERM))
 
 
 def value(e):
