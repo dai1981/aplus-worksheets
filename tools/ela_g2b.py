@@ -285,11 +285,11 @@ def u_context_clues(U, P):
 # ------------------------------------------------------------ shades of meaning (L.2.5b)
 LAD4 = [["tiny", "small", "big", "huge"], ["whisper", "talk", "shout", "scream"], ["cool", "cold", "icy", "freezing"],
         ["warm", "hot", "burning", "scorching"], ["walk", "jog", "run", "sprint"], ["nibble", "bite", "eat", "gobble"],
-        ["sip", "drink", "gulp", "chug"], ["glad", "happy", "excited", "thrilled"], ["upset", "sad", "unhappy", "miserable"],
-        ["annoyed", "mad", "angry", "furious"], ["nervous", "scared", "afraid", "terrified"], ["drip", "trickle", "flow", "gush"],
-        ["damp", "wet", "soggy", "soaked"], ["tap", "pat", "hit", "smash"], ["good", "great", "wonderful", "amazing"],
+        ["sip", "drink", "gulp", "chug"], ["glad", "happy", "excited", "thrilled"], ["glum", "sad", "miserable", "heartbroken"],
+        ["bothered", "annoyed", "angry", "furious"], ["uneasy", "nervous", "scared", "terrified"], ["drip", "trickle", "flow", "gush"],
+        ["damp", "wet", "soggy", "soaked"], ["tap", "pat", "hit", "smash"], ["okay", "good", "great", "amazing"],
         ["breeze", "wind", "gust", "storm"], ["drizzle", "rain", "pour", "downpour"], ["sleepy", "tired", "worn out", "exhausted"],
-        ["toss", "throw", "fling", "hurl"], ["giggle", "laugh", "chuckle", "roar"], ["peek", "look", "stare", "gaze"],
+        ["toss", "throw", "fling", "hurl"], ["giggle", "chuckle", "laugh", "roar"], ["peek", "look", "stare", "glare"],
         ["like", "enjoy", "love", "adore"], ["thin", "slim", "skinny", "scrawny"], ["pretty", "lovely", "beautiful", "gorgeous"]]
 # words that go together in a sentence (verb pairs for "toss/throw/hurl")
 SH_FR = {("toss", "throw", "fling", "hurl"): ("Mia gently ____ the ball to her baby brother.", "toss"),
@@ -297,17 +297,17 @@ SH_FR = {("toss", "throw", "fling", "hurl"): ("Mia gently ____ the ball to her b
          ("sip", "drink", "gulp", "chug"): ("The cocoa is very hot, so take a tiny ____.", "sip"),
          ("nibble", "bite", "eat", "gobble"): ("The mouse took a tiny ____ of the cheese.", "nibble"),
          ("walk", "jog", "run", "sprint"): ("At the end of the race, Ben ran as fast as he could. He ____ed to the finish.", "sprint"),
-         ("peek", "look", "stare", "gaze"): ("I took a quick ____ at my present before my birthday.", "peek"),
+         ("peek", "look", "stare", "glare"): ("I took a quick ____ at my present before my birthday.", "peek"),
          ("drizzle", "rain", "pour", "downpour"): ("It was only a light ____, so we did not need an umbrella.", "drizzle"),
          ("tiny", "small", "big", "huge"): ("The whale was ____, as long as a school bus.", "huge"),
-         ("annoyed", "mad", "angry", "furious"): ("Dad was a little ____ when the dog chewed one sock.", "annoyed"),
+         ("bothered", "annoyed", "angry", "furious"): ("The giant stomped, shook his fists and roared. He was ____!", "furious"),
          ("damp", "wet", "soggy", "soaked"): ("I fell in the pool with my clothes on. I was ____!", "soaked"),
          ("warm", "hot", "burning", "scorching"): ("The bath water was nice and ____, not too hot.", "warm"),
          ("breeze", "wind", "gust", "storm"): ("A soft ____ moved the leaves a little.", "breeze"),
-         ("sleepy", "tired", "worn out", "exhausted"): ("After the very long hike, we were so ____ that we fell asleep at once.", "exhausted"),
+         ("sleepy", "tired", "worn out", "exhausted"): ("After the very long hike, we could not take one more step. We were ____!", "exhausted"),
          ("glad", "happy", "excited", "thrilled"): ("Zoe jumped and screamed with joy. She was ____!", "thrilled"),
          ("tap", "pat", "hit", "smash"): ("Give the door a light ____ so you do not wake the baby.", "tap"),
-         ("giggle", "laugh", "chuckle", "roar"): ("The joke was so funny that the whole room began to ____ with laughter.", "roar")}
+         ("giggle", "chuckle", "laugh", "roar"): ("The joke was so funny that the whole room began to ____ with laughter.", "roar")}
 
 
 def u_shades(U, P):

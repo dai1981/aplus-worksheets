@@ -31,7 +31,13 @@ COLL = {
 }
 NEARG = {("team", "crew"), ("band", "choir"), ("pod", "school"), ("herd", "flock"), ("crowd", "class"), ("bunch", "bouquet"),
          ("stack", "deck"), ("crowd", "team"), ("swarm", "colony")}
-WHERE = ["near the farm", "at the park", "on our trip", "by the river", "in the picture", "at the zoo", "in the story"]
+WHERE = ["in the picture", "in the story", "in the movie"]
+# a place that is right for every member of the group
+PLACE_OF = {"herd": "by the river", "flock": "by the river", "school": "in the lake", "pack": "in the woods", "swarm": "near the flowers", "team": "at school",
+            "class": "at the museum", "crew": "at the parade", "band": "on the stage", "choir": "on the stage", "bunch": "on the table", "stack": "on the table",
+            "pod": "in the ocean", "litter": "in the basket", "pride": "in the tall grass", "bouquet": "on the table", "deck": "on the table",
+            "pair": "under the bed", "fleet": "near the bay", "crowd": "at the game", "colony": "under the rock", "gaggle": "by the pond", "troop": "in the forest"}
+DO_OF = {("flock", "sheep"): "rested near the barn", ("fleet", "trucks"): "rolled into town"}
 DO = {"herd": "ate grass in the field", "flock": "flew over the barn", "school": "swam past the boat", "pack": "ran across the snow",
       "swarm": "buzzed around the tree", "team": "cheered after the game", "class": "lined up for lunch", "crew": "worked all night",
       "band": "played a loud song", "choir": "sang at the concert", "bunch": "sat on the table", "stack": "fell on the floor",
@@ -54,7 +60,7 @@ def u_collective(U, P):
 
     def m_fill():
         g, m = pick()
-        fr = R.choice(["We saw a ____ of %s %s.", "There was a ____ of %s %s.", "Look at that ____ of %s %s!"]) % (m, R.choice(WHERE))
+        fr = R.choice(["We saw a ____ of %s %s.", "There was a ____ of %s %s.", "Look at that ____ of %s %s!"]) % (m, R.choice(WHERE + [PLACE_OF[g]] * 3))
         return item("Which word completes the sentence?<br>%s" % q(fr), g, far_group(g, R, 3),
                     "A group of %s is called a <b>%s</b>." % (m, g))
 
@@ -70,11 +76,9 @@ def u_collective(U, P):
 
     def m_find():
         g, m = pick()
-        words = DO[g].split()
-        if g in ("bouquet", "deck", "pair"):
-            s_ = "The %s of %s %s." % (g, m, DO[g])
-        else:
-            s_ = "The %s of %s %s." % (g, m, DO[g])
+        do = DO_OF.get((g, m), DO[g])
+        words = do.split()
+        s_ = "The %s of %s %s." % (g, m, do)
         wrong = [m] + [w for w in words if len(w) > 3][:2]
         if len(set(wrong)) < 3:
             return None
@@ -749,6 +753,24 @@ BODY = ["Thank you for the book. I read it every night.", "I hope you can come t
         "Can you visit us this summer?", "My puppy learned to sit. He is very smart."]
 
 
+def letter_for(t):
+    """closings and messages that make sense for the person the letter goes to"""
+    book, game, farm, tooth, garden, scarf, visit, puppy = BODY
+    if t.startswith(("Grand", "Nana")):
+        return ["Love", "With love", "Hugs", "Your grandson", "Your granddaughter", "See you soon"], BODY
+    if t in ("Mom", "Dad"):
+        return ["Love", "With love", "Hugs", "Your son", "Your daughter"], [book, game, farm, garden, scarf]
+    if t.startswith(("Aunt", "Uncle")):
+        return ["Love", "With love", "Hugs", "See you soon", "Take care"], BODY
+    if t.startswith("Cousin"):
+        return ["Your cousin", "Your pal", "Your buddy", "See you soon"], [book, game, farm, tooth, garden, visit, puppy]
+    if t.startswith("Coach"):
+        return ["Sincerely", "Yours truly", "Best wishes", "Thank you"], [book, farm, tooth, puppy]
+    if t.startswith(("Dr.", "Officer")):
+        return ["Sincerely", "Yours truly", "Best wishes", "Thank you"], [book, farm, garden, puppy]
+    return ["Sincerely", "Your student", "Best wishes", "Yours truly", "Thank you"], [book, game, tooth, puppy]
+
+
 def u_letters(U, P):
     R = U.R
 
@@ -786,11 +808,14 @@ def u_letters(U, P):
 
     def m_letter():
         t = R.choice(TO)
-        c = R.choice(CLOSE)
+        cl, bodies = letter_for(t)
+        c = R.choice(cl)
+        b = R.choice(bodies)
         n, he, _ = P.next()
+        if c == "Thank you" and not b.startswith("Thank you"):
+            return None
         if c in ("Your grandson", "Your son") and he != "he" or c in ("Your granddaughter", "Your daughter") and he != "she":
             return None
-        b = R.choice(BODY)
         k = R.randint(0, 1)
         if k == 0:
             txt = "<span class='pas'>____<br>%s<br>%s,<br>%s</span>" % (b, c, n)

@@ -319,9 +319,9 @@ LITERAL = ["The cat sat on the warm windowsill.", "We ate pancakes for breakfast
 LADDERS = [["glance", "look", "stare"], ["nibble", "eat", "gobble"], ["walk", "jog", "sprint"], ["warm", "hot", "scorching"],
            ["cool", "cold", "freezing"], ["like", "love", "adore"], ["small", "tiny", "microscopic"], ["big", "huge", "gigantic"],
            ["damp", "wet", "soaked"], ["smile", "laugh", "roar"], ["whisper", "talk", "shout"], ["sip", "drink", "gulp"],
-           ["tap", "hit", "smash"], ["upset", "sad", "miserable"], ["annoyed", "angry", "furious"], ["nervous", "scared", "terrified"],
-           ["glad", "happy", "thrilled"], ["tired", "sleepy", "exhausted"], ["drizzle", "rain", "downpour"],
-           ["breeze", "wind", "gale"], ["good", "great", "fantastic"], ["bad", "awful", "horrible"],
+           ["tap", "hit", "smash"], ["glum", "sad", "miserable"], ["annoyed", "angry", "furious"], ["nervous", "scared", "terrified"],
+           ["glad", "happy", "thrilled"], ["tired", "weary", "exhausted"], ["drizzle", "rain", "downpour"],
+           ["breeze", "wind", "gale"], ["good", "great", "fantastic"], ["poor", "bad", "terrible"],
            ["toss", "throw", "hurl"], ["stroll", "walk", "march"], ["chilly", "cold", "frigid"], ["pretty", "beautiful", "gorgeous"],
-           ["full", "stuffed", "bursting"], ["hungry", "starving", "famished"]]
+           ["full", "stuffed", "bursting"], ["peckish", "hungry", "starving"]]
 CERTAINTY = ["wondered", "suspected", "believed", "knew"]

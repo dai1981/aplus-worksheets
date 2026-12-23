@@ -79,18 +79,30 @@ def u_plurals(U, P):
 
 
 # ------------------------------------------------------------ question words (L.K.1d)
-QW = [("____ is your name?", "What"), ("____ color is the sky?", "What"), ("____ is in the box?", "What"), ("____ do you like to eat?", "What"),
-      ("____ is your dog?", "Where"), ("____ do you live?", "Where"), ("____ are my shoes?", "Where"), ("____ did the cat go?", "Where"),
-      ("____ is your birthday?", "When"), ("____ do we eat lunch?", "When"), ("____ will Grandma come?", "When"), ("____ does school start?", "When"),
-      ("____ is your teacher?", "Who"), ("____ ate my cookie?", "Who"), ("____ can help me?", "Who"), ("____ is your best friend?", "Who"),
-      ("____ are you sad?", "Why"), ("____ is the baby crying?", "Why"), ("____ did you run?", "Why"), ("____ is the sky dark?", "Why"),
-      ("____ old are you?", "How"), ("____ many cats do you have?", "How"), ("____ are you today?", "How"), ("____ do you make a kite?", "How"),
-      ("____ is that big bird?", "What"), ("____ is the library?", "Where"), ("____ is the party?", "When"), ("____ is at the door?", "Who"),
-      ("____ is the ice cold?", "Why"), ("____ far is the park?", "How")]
-ANS = {"What": ["a red ball", "pizza", "a book", "a frog", "blue", "a toy car", "a cookie"], "Where": ["at the park", "under the bed", "in the box", "at school", "by the tree", "at the zoo", "on the shelf"],
-       "When": ["at noon", "on Monday", "after lunch", "in May", "at night", "in the morning", "tomorrow"], "Who": ["my mom", "Mr. Lee", "my sister", "the baby", "Grandpa", "my friend Sam", "the nurse"],
-       "Why": ["because I am tired", "because it is cold", "because I fell", "because it rained", "because I was late", "because I am happy", "because it is hot"],
-       "How": ["six years old", "three cats", "very well", "with paper and string", "fast", "two blocks away", "four dogs"]}
+# (question, question word, answers that really fit). Every question is shown with its own answers only.
+QW = [("____ is your name?", "What", ["Lily", "Ben", "Rosa"]), ("____ color is the sky?", "What", ["blue", "gray"]),
+      ("____ is in the lunch box?", "What", ["an apple", "a sandwich", "a cookie"]), ("____ do you like to eat?", "What", ["pizza", "soup", "corn"]),
+      ("____ toy do you want?", "What", ["the red ball", "the toy car", "the kite"]),
+      ("____ is your dog?", "Where", ["under the bed", "in the yard", "by the tree"]), ("____ do you live?", "Where", ["on Oak Street", "in a big city", "next to the park"]),
+      ("____ are my shoes?", "Where", ["by the door", "under the chair", "in the closet"]), ("____ did the cat go?", "Where", ["up the tree", "behind the couch", "into the kitchen"]),
+      ("____ is the milk?", "Where", ["on the table", "in the fridge"]),
+      ("____ is your birthday?", "When", ["in May", "on Friday", "next week"]), ("____ do we eat lunch?", "When", ["at noon", "after recess"]),
+      ("____ will Grandma come?", "When", ["tomorrow", "on Sunday", "after dinner"]), ("____ does school start?", "When", ["in the morning", "at eight o’clock"]),
+      ("____ is the party?", "When", ["on Saturday", "tonight", "after school"]),
+      ("____ is your teacher?", "Who", ["Mr. Lee", "Ms. Park"]), ("____ ate my cookie?", "Who", ["my brother", "Grandpa", "my friend Sam"]),
+      ("____ can help me?", "Who", ["the nurse", "my dad", "a police officer"]), ("____ is your best friend?", "Who", ["Mia", "my cousin Leo"]),
+      ("____ is at the door?", "Who", ["Aunt Rosa", "the mail carrier"]),
+      ("____ are you sad?", "Why", ["because I lost my teddy", "because my friend moved away"]), ("____ is the baby crying?", "Why", ["because he is hungry", "because she wants her mom"]),
+      ("____ did you run?", "Why", ["because I was late", "because a bee was near me"]), ("____ is the sky dark?", "Why", ["because it is night", "because a storm is coming"]),
+      ("____ do you need a coat?", "Why", ["because it is cold", "because it is snowing"]),
+      ("____ old are you?", "How", ["six years old", "five years old"]), ("____ many cats do you have?", "How", ["two cats", "just one cat"]),
+      ("____ do you make a kite?", "How", ["with paper and string"]), ("____ do you get to school?", "How", ["by bus", "on my bike"]),
+      ("____ are you today?", "How", ["very well, thank you", "fine, thanks"]), ("____ far is the park?", "How", ["two blocks away", "very far"])]
+ANS = {w: [a for _, k, xs in QW if k == w for a in xs] for w in ("What", "Where", "When", "Who", "Why", "How")}
+# kinds of answers that could also fit a question, so they are never used as wrong answers there
+NOT_WRONG = {"____ ate my cookie?": ("What",), "____ is at the door?": ("What",), "____ far is the park?": ("Where",), "____ is your name?": ("Who",),
+             "____ is your best friend?": ("What",), "____ is your teacher?": ("What",), "____ can help me?": ("What",)}
+NOT_WRONG.update({s_: ("How",) for s_, k, _ in QW if k == "Where"})
 ASK = {"What": "a thing", "Where": "a place", "When": "a time", "Who": "a person", "Why": "a reason", "How": "how or how many"}
 QWS = sorted(ANS)
 
@@ -99,15 +111,18 @@ def u_question_words(U, P):
     R = U.R
 
     def m_fill():
-        s_, a = R.choice(QW)
+        s_, a, good = R.choice(QW)
+        ans = R.choice(good)
         wr = R.sample([x for x in QWS if x != a], 3)
-        return item("Which question word fits?<br>%s" % q(s_), a, wr, "<b>%s</b> asks about %s." % (a, ASK[a]))
+        return item("Which question word fits?<br>%s<br>Answer: <b>%s</b>" % (q(s_), cap(ans) + "."), a, wr,
+                    "The answer tells %s, so we ask <b>%s</b>." % (ASK[a], a))
 
     def m_answer():
         a = R.choice(QWS)
-        ans = R.choice(ANS[a])
+        # an answer that could belong to two question words is not used here
+        ans = R.choice([x for x in ANS[a] if x not in ("Lily", "Ben", "Rosa", "Mia", "two blocks away")])
         wr = R.sample([x for x in QWS if x != a], 3)
-        return item("The answer is <b>%s</b>. Which word did the question start with?" % ans, a, wr, "<i>%s</i> tells %s, so the question starts with <b>%s</b>." % (ans, ASK[a], a))
+        return item("The answer is <b>%s</b>. Which word did the question start with?" % ans, a, wr, "<i>%s</i> tells %s, so the question starts with <b>%s</b>." % (cap(ans), ASK[a], a))
 
     def m_ask():
         a = R.choice(QWS)
@@ -115,11 +130,11 @@ def u_question_words(U, P):
         return item("What does <b>%s</b> ask about?" % a, ASK[a], wr, "<b>%s</b> asks about %s." % (a, ASK[a]))
 
     def m_match():
-        s_, a = R.choice(QW)
+        s_, a, fits = R.choice(QW)
         full = s_.replace("____", a)
-        good = R.choice(ANS[a])
-        wr = [R.choice(ANS[x]) for x in R.sample([x for x in QWS if x != a], 3)]
-        return item("Which is the best answer?<br>%s" % q(full), good, wr, "<b>%s</b> asks about %s." % (a, ASK[a]))
+        kinds = [x for x in QWS if x != a and x not in NOT_WRONG.get(s_, ())]
+        wr = [R.choice(ANS[x]) for x in R.sample(kinds, 3)]
+        return item("Which is the best answer?<br>%s" % q(full), R.choice(fits), wr, "<b>%s</b> asks about %s." % (a, ASK[a]))
 
     sets = U.sets([
         ("Who, what, where", [(m_fill, 14), (m_ask, 6)]),
