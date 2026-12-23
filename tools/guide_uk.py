@@ -226,17 +226,23 @@ def col(a, cap, fig):
 
 
 def bus(a, cap, fig):
-    """short division ("bus stop"): 98 7 or 432 5 (remainder shown as r)"""
-    n, d = a[0], int(a[1]); s = ""; x0 = 16 + 14 * len(a[1]) + 12; r = 0
-    s += T(12 + 7 * len(a[1]), 66, d, 24, INK, False) + "<path d='M%d 74V38H%d' fill='none' stroke='%s' stroke-width='2.2'/>" % (x0, x0 + 42 * len(n) + 8, INK); lead = True
-    for i, c in enumerate(n):
-        x = x0 + 26 + 42 * i; v = 10 * r + int(c); q, r2 = divmod(v, d)
-        s += T(x, 66, c, 24, INK, False) + (T(x - 14, 54, r, 14, R) if r else "")
-        if q or not lead or i == len(n) - 1: s += T(x, 30, q, 24, G); lead = False
-        r = r2
-    W = x0 + 42 * len(n) + 14
-    if r: s += T(W + 14, 30, "r %d" % r, 22, G); W += 40
-    return fig(s, W, 82, "short division: %s divided by %d is %d%s" % (n, d, int(n) // d, " remainder %d" % r if r else ""), cap)
+    """short division ("bus stop"): 98 7 or 432 5 (remainder shown as r); decimals 3.000 8; more than one: 738 6 / 9.20 8"""
+    S, X, names = "", 0, []
+    for g in " ".join(a).split("/"):
+        n, dv = g.split(); d = int(dv); s = ""; x0 = 16 + 14 * len(dv) + 12; r = 0; dig = n.replace(".", ""); pt = n.find(".")
+        s += T(12 + 7 * len(dv), 66, d, 24, INK, False) + "<path d='M%d 74V38H%d' fill='none' stroke='%s' stroke-width='2.2'/>" % (x0, x0 + 42 * len(dig) + 8, INK); lead = True; quo = ""
+        for i, c in enumerate(dig):
+            x = x0 + 26 + 42 * i; v = 10 * r + int(c); q, r2 = divmod(v, d)
+            s += T(x, 66, c, 24, INK, False) + (T(x - 14, 54, r, 14, R) if r else "")
+            if q or not lead or i == (pt - 1 if pt > 0 else len(dig) - 1): s += T(x, 30, q, 24, G); lead = False; quo += str(q)
+            if i == pt - 1:
+                s += T(x + 14, 66, ".", 24, INK, False) + T(x + 14, 30, ".", 24, G); quo += "."
+            r = r2
+        W = x0 + 42 * len(dig) + 14
+        if r: s += T(W + 14, 30, "r %d" % r, 22, G); W += 40
+        S += "<g transform='translate(%d 0)'>%s</g>" % (X, s) if X else s
+        X += W + 34; names.append("%s divided by %d is %s%s" % (n, d, quo, " remainder %d" % r if r else ""))
+    return fig(S, X - 34, 82, "short division: " + "; ".join(names), cap)
 
 
 ROM = "XII I II III IV V VI VII VIII IX X XI".split()
