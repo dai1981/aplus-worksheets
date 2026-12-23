@@ -6,6 +6,8 @@ Cut out a paper triangle. Fold the top corner down until it touches the bottom s
 
 If you draw all three midsegments, the triangle falls into four small triangles, all congruent. Each one has half the sides and a quarter of the area.
 
+How can we be sure that it is exactly half, and not only almost? Look at the triangles CDE and CAB. They share the angle at C. CD is half of CA, and CE is half of CB. Two sides in the same ratio and the angle between them equal: the triangles are similar (SAS), with the factor {1/2}. So DE is half of AB as well. And because the angles at D and A are equal corresponding angles, DE is parallel to AB.
+
 ::: Which one is doubled?
 ? D and E are midpoints. DE = 2x + 3 and AB = 7x − 9. Find AB.
 The long side is twice the midsegment: 7x − 9 = 2(2x + 3).

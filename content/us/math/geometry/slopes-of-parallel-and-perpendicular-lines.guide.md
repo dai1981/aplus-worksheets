@@ -16,6 +16,8 @@ So the numbers trade places, and one of them changes its direction. "Flip and ch
 
 Test your answer by multiplying: {5/4} × (−{4/5}) = −1. If you do not get −1, one of the two steps is missing.
 
+With letters, this is already the proof. The direction "a right, b up" has the slope {b//a}. After a quarter turn it is "b left, a up", with the slope −{a//b}. Their product is {b//a} × (−{a//b}) = −1, whatever a and b are. It only needs a and b not to be 0, and that is the exception in the next section.
+
 ## Two lines without a product
 
 A level line has slope 0, and an upright line has no slope. They are perpendicular, but there is no product to test. So treat these separately.

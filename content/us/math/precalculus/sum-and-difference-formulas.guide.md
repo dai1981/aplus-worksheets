@@ -22,6 +22,12 @@ Draw two right triangles on top of each other. The angle A is below, the angle B
 
 Together, this is the height of P, and that is exactly sin(A + B).
 
+The other formulas grow out of this one, so you never have to start again.
+
+- **Minus instead of plus:** put −B in place of B. cos(−B) = cos B stays, and sin(−B) = −sin B turns its sign around. So sin(A − B) = sin A cos B − cos A sin B.
+- **Cosine:** cos(A + B) is the distance to the right in the picture. Q is cos A cos B to the right, and P lies sin A sin B further left. So you subtract.
+- **Tangent:** divide sin(A + B) by cos(A + B), and then divide each of the four products by cos A cos B. Each {sin//cos} becomes a tangent, and cos A cos B itself becomes the 1 in the denominator.
+
 ## Which angles can I combine?
 
 From 30, 45, 60, 90, and their relatives you can build every multiple of 15°.

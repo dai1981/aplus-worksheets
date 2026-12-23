@@ -76,6 +76,19 @@ They cut each other in half, at a right angle: legs of 5 and 12.
 
 !geo A=0,2.5 B=6,0 C=12,2.5 D=6,5 E=6,2.5 [ABCD] AB BC CD DA AC BD <BEC | The diagonals cut a rhombus into four congruent right triangles.
 
+### Why are the opposite sides equal?
+
+"Parallelogram" only promises that the sides are **parallel**. That they are also equal has to be proved. One diagonal is enough.
+
+!geo A=0,0 B=6,0 C=8,3.5 D=2,3.5 [ABCD] AB BC CD DA ~AC <BAC:1 <DCA:1 <ACB:2 <CAD:2 | The diagonal AC cuts the parallelogram into two triangles.
+
+1. AB ∥ CD, so the angles marked 1 are equal (alternate interior angles).
+2. BC ∥ AD, so the angles marked 2 are equal, for the same reason.
+3. AC belongs to both triangles.
+4. Angle, side, angle: the triangles ABC and CDA are congruent (ASA).
+
+Everything else falls out of this: AB = CD and BC = DA, and also ∠B = ∠D. With the second diagonal, you can show in the same way that the diagonals bisect each other.
+
 ## Trapezoid: the middle line
 
 The midsegment of a trapezoid is the **average** of the two parallel sides. With bases 9 and 15, it is 12.

@@ -46,6 +46,8 @@ In an isosceles triangle, the two angles **opposite** the equal sides are equal.
 
 !geo A=0,0 B=2.2,3.4 C=6.25,3.4 [ABC] AB*1 BC*1 AC <BAC:28° <ACB:28° <ABC:124° | The equal sides meet at B, so B is the vertex angle.
 
+Why must they be equal? Draw the bisector from B down to the side AC, and call its end M. The triangles ABM and CBM have AB = CB (given), equal angles at B (it is the bisector), and the side BM in common. They are congruent by SAS, so ∠A = ∠C. On paper this is a fold along BM: one half covers the other.
+
 ::: Two possible triangles
 ? One angle of an isosceles triangle is 50°. What are the others?
 If 50° is the vertex angle, the others share 130°: 65° and 65°.

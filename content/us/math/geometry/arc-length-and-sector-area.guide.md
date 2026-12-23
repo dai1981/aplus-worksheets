@@ -89,6 +89,8 @@ Area: {1/2} × 100 × 1.2 = 60.
 
 With degrees, these short formulas give nonsense. 10 × 60 is not the length of an arc for 60°. If you see no degree sign, assume radians.
 
+The short formula for the area comes from the long one. A full turn is 2π, so the slice is {θ//2π} of the circle: {θ//2π} × πr^2. The π cancels, and {1/2}r^2θ is left. For the arc, {θ//2π} × 2πr = rθ, because 2π cancels.
+
 ## Things that turn
 
 ::: A clock

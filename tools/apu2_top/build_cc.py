@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://www.apu2.com"
 ICO_M = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h3M9.5 5.5v3M13 7h3M8 12.5l3 3M11 12.5l-3 3M13 14h3"/></svg>'
 ICO_S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6M10 2v6.5L4.5 18.5A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.8-3L14 8.5V2"/><path d="M7 15h10"/></svg>'
-FREE = ("A short lesson with worked examples and common mistakes, 100 practice questions in 5 sets from easy to hard, "
+FREE = ("A short lesson with worked examples and common mistakes, 100 practice questions in 10 sets from easy to hard, "
         "instant answers with explanations, and a 4-page printable PDF with an answer key.")
 
 # 国ごと：教科（id, 見出し, 説明, [(サブ見出し, 国コード, 教科, 基準)]）

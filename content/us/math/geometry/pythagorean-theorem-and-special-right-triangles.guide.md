@@ -14,6 +14,23 @@ The formula has three letters, and only c has a special place. It must be the si
 
 Is 12.6 possible? It must be shorter than the hypotenuse, 14. Yes. If you had added, you would get 15.2, a leg that is longer than the hypotenuse. This check takes one second.
 
+## Why it is true: one line, three triangles
+
+There are hundreds of proofs. This one uses nothing but similar triangles. Draw the altitude from the right angle down to the hypotenuse.
+
+!geo A=0,0 B=6.25,0 C=2.25,3 D=2.25,0 [ABC] AC:b BC:a ~CD AD:q DB:p <ACB <CDB | D cuts the hypotenuse c into the two pieces q and p.
+
+Triangle BDC has a right angle, and it shares the angle at B with the big triangle ABC. Two equal angles are enough: the triangles are similar. The same is true for triangle ADC, which shares the angle at A.
+
+1. Compare BDC with ABC, first the two hypotenuses, then the two legs at B: {a//c} = {p//a}, so a^2 = pc.
+2. Compare ADC with ABC in the same way, with the legs at A: {b//c} = {q//b}, so b^2 = qc.
+3. Add both lines: a^2 + b^2 = pc + qc = c(p + q).
+4. But p + q is the whole hypotenuse, c. So a^2 + b^2 = c × c = **c^2**.
+
+Try it with the triangle 3, 4, 5. The pieces are 9 ÷ 5 = 1.8 and 16 ÷ 5 = 3.2, and together they are 5.
+
+The proof also shows where the right angle is needed. Without it, the small triangles would not be similar to the big one, and step 1 would fail.
+
 ## Triples save time
 
 If three whole numbers fit, their multiples fit too.

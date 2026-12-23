@@ -14,6 +14,8 @@ If the center is (2, −1), you do not measure from zero any more. You measure f
 
 (x − 2)^2 + (y + 1)^2 = r^2
 
+This works for every circle. Let the center be (h, k), and let (x, y) be any point on the edge. Go from one to the other along a right triangle: x − h across and y − k up. The hypotenuse is the radius. So (x − h)^2 + (y − k)^2 = r^2, and that is the whole derivation.
+
 That explains the signs that seem to be "wrong". To read the center, ask: which number makes the parentheses **zero**?
 
 | Equation | Center | Radius |

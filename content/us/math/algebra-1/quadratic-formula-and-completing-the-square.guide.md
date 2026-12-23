@@ -31,6 +31,43 @@ Somebody completed the square with the letters a, b, and c instead of numbers. T
 
 x = {−b ± √(b^2 − 4ac)//2a}
 
+### Where the formula comes from
+
+Go through the same six steps twice, first with numbers and then with letters. Put a finger on each line, and compare.
+
+::: With numbers
+? 2x^2 + 5x − 3 = 0
+Divide by 2: x^2 + {5/2}x − {3/2} = 0.
+Number to the right: x^2 + {5/2}x = {3/2}.
+Add the corner {25/16} on both sides.
+Write the square: (x + {5/4})^2 = {49/16}.
+Take the root: x + {5/4} = ±{7/4}.
+Move {5/4} to the right.
+= x = {−5 ± 7//4}
+:::
+
+::: With letters
+? ax^2 + bx + c = 0
+Divide by a: x^2 + {b//a}x + {c//a} = 0.
+Number to the right: x^2 + {b//a}x = −{c//a}.
+Add the corner {b^2//4a^2} on both sides.
+Write the square: (x + {b//2a})^2 = {b^2 − 4ac//4a^2}.
+Take the root: x + {b//2a} = ±{√(b^2 − 4ac)//2a}.
+Move {b//2a} to the right.
+= x = {−b ± √(b^2 − 4ac)//2a}
+:::
+
+The numbers give x = {1/2} and x = −3. The letters give the formula.
+
+Two lines need a closer look.
+
+- **The corner.** Half of {b//a} is {b//2a}, and its square is {b^2//4a^2}. It is still "half of the middle number, squared".
+- **The right side.** −{c//a} and {b^2//4a^2} need the same denominator. Multiply the top and the bottom of {c//a} by 4a: it becomes {4ac//4a^2}. That is where the 4 in 4ac comes from.
+
+Now each piece of the formula has a meaning. −{b//2a} is the middle between the two solutions, the axis of symmetry of the parabola. The root part tells you how far to walk from there, once to the right and once to the left. And a must not be 0, because the very first step divides by it.
+
+### Three numbers, put in correctly
+
 So you never have to complete the square again if you do not want to. You only have to put in three numbers correctly. That is where the mistakes happen, so write them down first.
 
 ::: Label, then calculate

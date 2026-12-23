@@ -53,6 +53,16 @@ S = 3 + 6 + 12 + 24 + 48
 
 Subtract: almost everything disappears. 2S − S = 96 − 3 = 93.
 
+Now the same with letters, for n terms that start with a.
+
+S = a + ar + ar^2 + … + ar^(n−1)
+
+rS = ar + ar^2 + … + ar^(n−1) + ar^n
+
+Subtract the second line from the first. Every term in the middle appears in both lines, so only two are left: S − rS = a − ar^n.
+
+Take out S on the left and a on the right: S(1 − r) = a(1 − r^n). The last step is to divide by 1 − r. This is not allowed if r = 1, but then you do not need a formula: all terms are equal, and S = n × a.
+
 In general, with the factor r: S = a × {1 − r^n//1 − r}, where a is the first term.
 
 ::: A finite one

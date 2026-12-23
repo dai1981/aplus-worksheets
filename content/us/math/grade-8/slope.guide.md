@@ -17,6 +17,23 @@ Take a small step on the line, and then a large step. The two triangles below th
 
 This is good news: choose the ones that are easy to read, where the line goes exactly through a corner of the grid.
 
+### From the triangles to y = mx + b
+
+The same triangles give you the equation of the line. Take a line through (0, 0) with the slope m. Let (x, y) be **any** other point on it. From (0, 0) to this point you go x forward and y up. The slope is the same everywhere, so {y//x} = m. Multiply by x:
+
+**y = mx**
+
+Now slide the whole line up by b, so that it crosses the y-axis at (0, b). From there to a point (x, y), you go x forward, but only y − b up. So {y − b//x} = m, then y − b = mx, and finally:
+
+**y = mx + b**
+
+::: Watch it with numbers
+? A line goes through (0, 3) and has the slope 2. How high is it above x = 5?
+From (0, 3): 5 forward, so 2 × 5 = 10 up.
+You started at a height of 3: 10 + 3.
+= 13, and y = 2x + 3 gives the same
+:::
+
 ## Up or down, first of all
 
 Before you count, look at the line from left to right, like reading.

@@ -52,7 +52,7 @@ if ($pl) {
               'a' => 'Dział zaczyna się w ' . preg_replace('/^Klasa/u', 'klasie', $first['grade_name']) . ' tematem „' . $first['short_title'] . '”'
                    . ($first['grade'] === $last['grade'] ? '.' : ' i trwa do ' . preg_replace('/^Klasa/u', 'klasy', $last['grade_name']) . ' (temat „' . $last['short_title'] . '”).')),
         array('q' => 'Jak korzystać z kart pracy?',
-              'a' => 'Wybierz temat dla swojej klasy, przeczytaj krótkie wyjaśnienie i rozwiąż 5 serii po 20 pytań. '
+              'a' => 'Wybierz temat dla swojej klasy, przeczytaj krótkie wyjaśnienie i rozwiąż serie po 10 pytań. '
                    . 'Każda odpowiedź jest sprawdzana od razu. Jeśli chcesz poćwiczyć więcej, wydrukuj kartę pracy w formacie ' . $paper . '. Odpowiedzi są na ostatniej stronie.'),
         array('q' => 'Czy karty pracy są bezpłatne?',
               'a' => 'Tak. Wyjaśnienia, ćwiczenia online i karty pracy z odpowiedziami są bezpłatne do użytku w domu i w szkole. Nie trzeba się logować.'),
@@ -66,7 +66,7 @@ if ($pl) {
               'a' => 'Het thema begint in ' . mb_strtolower($first['grade_name']) . ' met ' . mb_strtolower($first['short_title'])
                    . ($first['grade'] === $last['grade'] ? '.' : ' en loopt door tot ' . mb_strtolower($last['grade_name']) . ' met ' . mb_strtolower($last['short_title']) . '.')),
         array('q' => 'Hoe gebruikt mijn kind de werkbladen?',
-              'a' => 'Kies een onderwerp voor de juiste groep, lees de korte uitleg en maak de 5 rondes van 20 vragen. '
+              'a' => 'Kies een onderwerp voor de juiste groep, lees de korte uitleg en maak de rondes van 10 vragen. '
                    . 'Elk antwoord wordt meteen nagekeken. Wil je meer oefenen, print dan het werkblad op ' . $paper . '. De antwoorden staan op de laatste pagina.'),
         array('q' => 'Zijn de werkbladen gratis?',
               'a' => 'Ja. De uitleg, de online oefeningen en de werkbladen met antwoorden zijn gratis te gebruiken, thuis en op school. Inloggen is niet nodig.'),
@@ -80,7 +80,7 @@ if ($pl) {
               'a' => 'หัวข้อนี้เริ่มที่ชั้น' . $first['grade_name'] . ' เรื่อง' . $first['short_title']
                    . ($first['grade'] === $last['grade'] ? '' : ' และต่อเนื่องถึงชั้น' . $last['grade_name'] . ' เรื่อง' . $last['short_title'])),
         array('q' => 'ควรใช้แบบฝึกหัดเหล่านี้อย่างไร',
-              'a' => 'เลือกเรื่องให้ตรงกับชั้นเรียน อ่านบทเรียนสั้น ๆ แล้วทำแบบฝึก 5 ชุด ชุดละ 20 ข้อ '
+              'a' => 'เลือกเรื่องให้ตรงกับชั้นเรียน อ่านบทเรียนสั้น ๆ แล้วทำแบบฝึกชุดละ 10 ข้อ '
                    . 'ทุกข้อตรวจคำตอบทันที ถ้าต้องการฝึกเพิ่ม พิมพ์ใบงานขนาด ' . $paper . ' ได้ เฉลยอยู่หน้าสุดท้าย'),
         array('q' => 'แบบฝึกหัดเหล่านี้ใช้ฟรีหรือไม่',
               'a' => 'ฟรี บทเรียน แบบฝึกออนไลน์ และใบงานพร้อมเฉลยใช้ได้ฟรีทั้งที่บ้านและที่โรงเรียน ไม่ต้องสมัครสมาชิก'),
@@ -94,7 +94,7 @@ if ($pl) {
               'a' => 'Chủ đề bắt đầu ở ' . mb_strtolower($first['grade_name']) . ' với bài ' . mb_strtolower($first['short_title'])
                    . ($first['grade'] === $last['grade'] ? '.' : ' và tiếp tục đến ' . mb_strtolower($last['grade_name']) . ' với bài ' . mb_strtolower($last['short_title']) . '.')),
         array('q' => 'Con tôi nên dùng các phiếu bài tập này thế nào?',
-              'a' => 'Chọn bài đúng lớp, đọc phần bài học ngắn rồi làm 5 lượt, mỗi lượt 20 câu. '
+              'a' => 'Chọn bài đúng lớp, đọc phần bài học ngắn rồi làm các lượt, mỗi lượt 10 câu. '
                    . 'Mỗi câu được chấm ngay. Muốn luyện thêm, hãy in phiếu bài tập khổ ' . $paper . '; đáp án ở trang cuối.'),
         array('q' => 'Các phiếu bài tập này có miễn phí không?',
               'a' => 'Có. Bài học, luyện tập trực tuyến và phiếu bài tập có đáp án đều miễn phí, dùng ở nhà và ở trường. Không cần đăng ký.'),
@@ -108,7 +108,7 @@ if ($pl) {
               'a' => 'Temat börjar i ' . mb_strtolower($first['grade_name']) . ' med ' . mb_strtolower($first['short_title'])
                    . ($first['grade'] === $last['grade'] ? '.' : ' och fortsätter till ' . mb_strtolower($last['grade_name']) . ' med ' . mb_strtolower($last['short_title']) . '.')),
         array('q' => 'Hur använder mitt barn arbetsbladen?',
-              'a' => 'Välj ett område för rätt årskurs, läs den korta genomgången och gör de 5 omgångarna med 20 uppgifter. '
+              'a' => 'Välj ett område för rätt årskurs, läs den korta genomgången och gör omgångarna med 10 uppgifter. '
                    . 'Varje svar rättas direkt. Vill du öva mer kan du skriva ut arbetsbladet i ' . $paper . '. Facit finns på sista sidan.'),
         array('q' => 'Är arbetsbladen gratis?',
               'a' => 'Ja. Genomgångar, övningar på nätet och arbetsblad med facit är gratis att använda hemma och i skolan. Ingen inloggning behövs.'),
@@ -122,7 +122,7 @@ if ($pl) {
               'a' => 'Bu konu ' . $first['grade_name'] . ' düzeyinde ' . $first['short_title'] . ' ile başlar'
                    . ($first['grade'] === $last['grade'] ? '.' : ' ve ' . $last['grade_name'] . ' düzeyinde ' . $last['short_title'] . ' ile devam eder.')),
         array('q' => 'Çocuğum bu çalışma kâğıtlarını nasıl kullanmalı?',
-              'a' => 'Sınıfına uygun konuyu seçsin, kısa konu anlatımını okusun, sonra 20 soruluk 5 seti çözsün. '
+              'a' => 'Sınıfına uygun konuyu seçsin, kısa konu anlatımını okusun, sonra 10 soruluk setleri çözsün. '
                    . 'Her cevap hemen kontrol edilir. Ek alıştırma için ' . $paper . ' çalışma kâğıdını yazdırabilirsiniz; cevap anahtarı son sayfadadır.'),
         array('q' => 'Bu çalışma kâğıtları ücretsiz mi?',
               'a' => 'Evet. Konu anlatımları, çevrim içi alıştırmalar ve cevap anahtarlı çalışma kâğıtları evde ve sınıfta ücretsiz kullanılabilir. Üyelik gerekmez.'),
@@ -136,7 +136,7 @@ if ($pl) {
               'a' => 'Topik ini dimulai di ' . $first['grade_name'] . ' dengan materi ' . $first['short_title']
                    . ($first['grade'] === $last['grade'] ? '.' : ' dan berlanjut sampai ' . $last['grade_name'] . ' dengan materi ' . $last['short_title'] . '.')),
         array('q' => 'Bagaimana anak saya sebaiknya memakai lembar kerja ini?',
-              'a' => 'Pilih materi sesuai kelasnya, baca penjelasan singkatnya, lalu kerjakan 5 set latihan yang masing-masing berisi 20 soal. '
+              'a' => 'Pilih materi sesuai kelasnya, baca penjelasan singkatnya, lalu kerjakan set latihan yang masing-masing berisi 10 soal. '
                    . 'Setiap jawaban langsung diperiksa. Untuk latihan tambahan, cetak lembar kerja ukuran ' . $paper . '; kunci jawaban ada di halaman terakhir.'),
         array('q' => 'Apakah lembar kerja ini gratis?',
               'a' => 'Ya. Penjelasan, latihan online, dan lembar kerja cetak dengan kunci jawaban gratis dipakai di rumah dan di kelas. Tidak perlu mendaftar.'),
@@ -150,7 +150,7 @@ if ($pl) {
               'a' => 'El tema empieza en ' . $first['grade_name'] . ' con «' . $first['short_title'] . '»'
                    . ($first['grade'] === $last['grade'] ? '.' : ' y llega hasta ' . $last['grade_name'] . ' con «' . $last['short_title'] . '».')),
         array('q' => '¿Cómo puede practicar mi hijo con estas fichas?',
-              'a' => 'Elige el tema de su curso, lee la lección breve y haz las 5 series de 20 ejercicios. '
+              'a' => 'Elige el tema de su curso, lee la lección breve y haz las series de 10 ejercicios. '
                    . 'Cada respuesta se corrige al momento. Para practicar más, imprime la ficha en ' . $paper . ': las soluciones están en la última página.'),
         array('q' => '¿Las fichas son gratis?',
               'a' => 'Sí. Las lecciones, los ejercicios en línea y las fichas con soluciones son gratis para usar en casa y en el aula. No hace falta registrarse.'),
@@ -164,7 +164,7 @@ if ($pl) {
               'a' => 'O tema começa no ' . $first['grade_name'] . ' com « ' . $first['short_title'] . ' »'
                    . ($first['grade'] === $last['grade'] ? '.' : ' e vai até o ' . $last['grade_name'] . ' com « ' . $last['short_title'] . ' ».')),
         array('q' => 'Como meu filho pode praticar com estas atividades?',
-              'a' => 'Escolha o conteúdo do ano dele, leia a aula curta e faça as 5 séries de 20 exercícios. '
+              'a' => 'Escolha o conteúdo do ano dele, leia a aula curta e faça as séries de 10 exercícios. '
                    . 'Cada resposta é corrigida na hora. Para praticar mais, imprima a atividade em ' . $paper . ': o gabarito está na última página.'),
         array('q' => 'As atividades são grátis?',
               'a' => 'Sim. As aulas, os exercícios on-line e as atividades com gabarito são grátis para usar em casa e na escola. Não precisa de cadastro.'),
@@ -178,7 +178,7 @@ if ($pl) {
               'a' => 'L’argomento comincia in ' . strtolower($first['grade_name']) . ' con « ' . $first['short_title'] . ' »'
                    . ($first['grade'] === $last['grade'] ? '.' : ' e arriva fino alla ' . strtolower($last['grade_name']) . ' con « ' . $last['short_title'] . ' ».')),
         array('q' => 'Come può esercitarsi mio figlio con queste schede?',
-              'a' => 'Scegli l’argomento della sua classe, leggi la lezione breve, poi fai le 5 serie da 20 esercizi. '
+              'a' => 'Scegli l’argomento della sua classe, leggi la lezione breve, poi fai le serie da 10 esercizi. '
                    . 'Ogni risposta viene corretta subito. Per esercitarsi ancora, stampa la scheda in formato ' . $paper . ': le soluzioni sono nell’ultima pagina.'),
         array('q' => 'Le schede sono gratis?',
               'a' => 'Sì. Le lezioni, gli esercizi online e le schede con le soluzioni sono gratis per la casa e la classe. Non serve registrarsi.'),
@@ -192,7 +192,7 @@ if ($pl) {
               'a' => 'Le thème commence en ' . $first['grade_name'] . ' avec « ' . $first['short_title'] . ' »'
                    . ($first['grade'] === $last['grade'] ? '.' : ' et va jusqu’au ' . $last['grade_name'] . ' avec « ' . $last['short_title'] . ' ».')),
         array('q' => 'Comment mon enfant peut-il s’entraîner avec ces fiches ?',
-              'a' => 'Choisis la notion de sa classe, lis la leçon courte, puis fais les 5 séries de 20 exercices. '
+              'a' => 'Choisis la notion de sa classe, lis la leçon courte, puis fais les séries de 10 exercices. '
                    . 'Chaque réponse est corrigée tout de suite. Pour s’entraîner encore, imprime la fiche au format ' . $paper . ' : le corrigé est sur la dernière page.'),
         array('q' => 'Les fiches sont-elles gratuites ?',
               'a' => 'Oui. Les leçons, les exercices en ligne et les fiches avec corrigé sont gratuits pour la maison et la classe. Aucune inscription n’est nécessaire.'),
@@ -206,7 +206,7 @@ if ($pl) {
               'a' => 'Das Thema beginnt in ' . $first['grade_name'] . ' mit „' . $first['short_title'] . '“'
                    . ($first['grade'] === $last['grade'] ? '.' : ' und geht bis ' . $last['grade_name'] . ' mit „' . $last['short_title'] . '“.')),
         array('q' => 'Wie übt mein Kind am besten mit diesen Arbeitsblättern?',
-              'a' => 'Wähle das Thema für die Klasse deines Kindes, lies die kurze Erklärung und löse dann die 5 Runden mit je 20 Aufgaben. '
+              'a' => 'Wähle das Thema für die Klasse deines Kindes, lies die kurze Erklärung und löse dann die Runden mit je 10 Aufgaben. '
                    . 'Jede Antwort wird sofort geprüft. Für zusätzliche Übung kannst du das Arbeitsblatt im Format ' . $paper . ' ausdrucken; die Lösungen stehen auf der letzten Seite.'),
         array('q' => 'Sind die Arbeitsblätter kostenlos?',
               'a' => 'Ja. Die Erklärungen, die Online-Übungen und die Arbeitsblätter mit Lösungen sind kostenlos für zu Hause und den Unterricht. Eine Anmeldung ist nicht nötig.'),
@@ -220,7 +220,7 @@ if ($pl) {
               'a' => $first['grade_name'] . '의 「' . $first['short_title'] . '」에서 시작해'
                    . ($first['grade'] === $last['grade'] ? '요.' : ' ' . $last['grade_name'] . '의 「' . $last['short_title'] . '」까지 배워요.')),
         array('q' => '아이가 이 학습지를 어떻게 쓰면 좋을까요?',
-              'a' => '아이 학년의 단원을 고르고 짧은 개념 정리를 읽은 다음, 20문제씩 5회 연습을 풀게 하세요. 답을 고르면 바로 채점됩니다. '
+              'a' => '아이 학년의 단원을 고르고 짧은 개념 정리를 읽은 다음, 10문제씩 나뉜 연습을 풀게 하세요. 답을 고르면 바로 채점됩니다. '
                    . '더 연습하려면 ' . $paper . ' 학습지를 인쇄하세요. 정답은 마지막 쪽에 있습니다.'),
         array('q' => '이 학습지는 무료인가요?',
               'a' => '네. 개념 정리, 온라인 연습, 정답이 있는 인쇄용 학습지 모두 가정과 교실에서 무료로 쓸 수 있습니다. 회원 가입도 필요 없습니다.'),
@@ -234,7 +234,7 @@ if ($pl) {
               'a' => $name . zt('從') . $first['grade_name'] . zt('的「') . $first['short_title'] . zt('」開始')
                    . ($first['grade'] === $last['grade'] ? '。' : zt('，一直學到') . $last['grade_name'] . zt('的「') . $last['short_title'] . '」。')),
         array('q' => zt('孩子要怎麼使用這些') . $name . zt('學習單？'),
-              'a' => zt('選擇孩子所在年級的單元，先讀簡短的說明，再做 5 組、每組 20 題的練習，每題作答後立刻知道對錯。')
+              'a' => zt('選擇孩子所在年級的單元，先讀簡短的說明，再做每組 10 題的練習，每題作答後立刻知道對錯。')
                    . zt('也可以列印 ') . $paper . zt(' 學習單多練習，最後一頁是解答。')),
         array('q' => zt('這些') . $name . zt('學習單免費嗎？'),
               'a' => zt('免費。說明、線上練習和附解答的列印學習單，在家裡和教室都可以免費使用，不需要註冊。')),
@@ -248,7 +248,7 @@ if ($pl) {
               'a' => $name . ' starts in ' . $first['grade_name'] . ' with ' . $first['short_title']
                    . ($first['grade'] === $last['grade'] ? '.' : ' and goes up to ' . $last['grade_name'] . ' with ' . $last['short_title'] . '.')),
         array('q' => 'How should my child use these ' . $lc . ' worksheets?',
-              'a' => 'Pick the skill for their ' . strtolower(rtrim(T('grades'), 's')) . ', read the short lesson, then do the 5 practice sets of 20 questions. '
+              'a' => 'Pick the skill for their ' . strtolower(rtrim(T('grades'), 's')) . ', read the short lesson, then do the practice sets of 10 questions. '
                    . 'Each answer is checked right away. Print the ' . $paper . ' worksheet for extra practice; the answer key is on the last page.'),
         array('q' => 'Are these ' . $lc . ' worksheets free?',
               'a' => 'Yes. The lessons, the online practice and the printable worksheets with answer keys are free for home and classroom use. No sign-up is needed.'),

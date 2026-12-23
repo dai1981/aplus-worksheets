@@ -12,6 +12,21 @@ How long is the string? Stand at the right end, at (5, 0). It is 1 to the right 
 
 And where are the foci? Stand at the top, at (0, 3). There both pieces are equally long, 5 each. The right triangle has the legs 3 and c, and the hypotenuse is 5. So c^2 = 25 − 9 = 16. That is the reason for the minus in **c^2 = a^2 − b^2**. You do not need to learn it if you see this triangle.
 
+### From the string to the equation
+
+Can we find the equation with only the string? The foci are (−c, 0) and (c, 0). Call the distance from (x, y) to the right focus R, and the distance to the left one L. The rule is L + R = 2a.
+
+1. L = 2a − R. Square both sides: L^2 = 4a^2 − 4aR + R^2.
+2. By the distance formula, L^2 − R^2 = (x + c)^2 − (x − c)^2 = 4cx. The y^2 cancels.
+3. So 4cx = 4a^2 − 4aR. Divide by 4 and sort: aR = a^2 − cx.
+4. Square again, with R^2 = (x − c)^2 + y^2: a^2x^2 − 2a^2cx + a^2c^2 + a^2y^2 = a^4 − 2a^2cx + c^2x^2.
+5. The terms −2a^2cx cancel. Sort: (a^2 − c^2)x^2 + a^2y^2 = a^2(a^2 − c^2).
+6. Call a^2 − c^2 by a shorter name, b^2, and divide by a^2b^2.
+
+What is left is {x^2//a^2} + {y^2//b^2} = 1. The letter b is not an extra invention. It is only a short name for what appears in step 5, and it turns out to be half of the height.
+
+For a hyperbola, start with L − R = 2a. The steps are the same, but now c is larger than a, so a^2 − c^2 is negative. You call it **−b^2**, and that is how the minus gets into the equation.
+
 ::: Read an ellipse
 ? Find the center, the ends of the long axis, and the foci of {(x − 2)^2//9} + {(y + 1)^2//25} = 1.
 Center: (2, −1).
