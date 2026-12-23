@@ -26,6 +26,7 @@ Format
   !angle 50 90 40+35 | c (angles; + = parts of one angle)     !poly ...=A~2,0,2,4 draws a dashed line on the shape
   !over 3/4 1/2 | c (1/2 of 3/4 in a square)      !cubes 4x3x1 4x3x3 | c (unit cubes: length x width x height)
   !xy 10 1 A,3,5 - B,3,1 6,2 | c (coordinate grid: greatest number, step, points; - joins two points)      10^3 = exponent
+  !xy4 6 A,-3,4 B,2,-5 | c (four quadrants)   !ineq 0 10 >= 4 | c (solutions on a number line)
   !hund 50 45 | c (grids of 100 squares)
   !ten 8+2 3 | c (ten frames)   !blocks 243 2,4,13 | c (base-ten blocks)   !pairs 8 7 5+3 | c   !coins 25 10 $1 | c
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
@@ -41,9 +42,9 @@ G, O, INK = "#006633", "#d98a1f", "#2b2b2b"
 
 def inline(s):
     s = re.sub(r'"([^"]*)"', r"“\1”", html.escape(s, quote=False)).replace("'", "’")
-    s = re.sub(r"(\d) (?=\{\d+/\d+\})", r"\1&#8288;", s)   # a mixed number stays together
+    s = re.sub(r"(\d+) (\{\d+/\d+\})", r"<span style='white-space:nowrap'>\1\2</span>", s)   # a mixed number stays together
     s = re.sub(r"\{(\w+)/(\w+)\}", r"<span class='fr'><span class='fn'>\1</span><span class='fd'>\2</span></span>", s)
-    s = re.sub(r"(\d)\^(\d+)", r"\1<sup>\2</sup>", s)
+    s = re.sub(r"([\w)])\^(\d+)", r"\1<sup>\2</sup>", s)
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
 
 
@@ -64,7 +65,7 @@ def line(a, cap):
     """number line with whole numbers or decimals: from, to, step, points..."""
     from fractions import Fraction as F
     lo, hi, st = map(F, a[:3]); pts = [F(x) for x in a[3:]]; dp = max(len(x.partition(".")[2]) for x in a[:2])
-    lab = lambda v, t=None: t if t and "." in t else "{:,.{}f}".format(float(v), dp)
+    lab = lambda v, t=None: (t if t and "." in t else "{:,.{}f}".format(float(v), dp)).replace("-", "−")
     n = int((hi - lo) / st); W = 560; x = lambda v: 40 + (W - 80) * float((v - lo) / (hi - lo))
     s = "<path d='M20 52H%d' stroke='%s' stroke-width='2.5'/>" % (W - 20, INK)
     for i in range(n + 1):
@@ -381,7 +382,39 @@ def coins(a, cap):
     return fig(s, x, 64, "money: " + ", ".join(t if t[0] == "$" else t + "¢" for t in a), cap)
 
 
-FIG = {"ten": ten, "blocks": blocks, "pairs": pairs, "coins": coins, "xy": xy, "over": over, "cubes": cubes, "angle": angle, "area": area, "hund": hund, "array": array, "line": line, "bars": bars, "clock": clock, "jumps": jumps, "grid": grid, "ruler": ruler,
+def xy4(a, cap):
+    """four quadrants: greatest number, then points as in !xy (A,-3,4 or -3,4 or -)"""
+    top = int(a[0]); U = 130 / top; c = 144; X = lambda v: c + U * v; Y = lambda v: c - U * v; s = ""
+    for i in range(-top, top + 1):
+        s += "<path d='M%.1f 14V274M14 %.1fH274' stroke='%s' stroke-width='%s'/>" % (X(i), Y(i), "#d5d5d5" if i else INK, 1 if i else 2.4)
+        if i and i % (1 if top <= 6 else 2) == 0:
+            t = str(i).replace("-", "−")
+            s += "<text x='%.1f' y='%.1f' text-anchor='middle' font-size='12' fill='%s'>%s</text><text x='%.1f' y='%.1f' text-anchor='end' font-size='12' fill='%s'>%s</text>" % (X(i), c + 16, INK, t, c - 6, Y(i) + 4, INK, t)
+    P = []
+    for t in a[1:]:
+        q = t.split(","); P.append(None if t == "-" else (q[0] if len(q) == 3 else "", float(q[-2]), float(q[-1])))
+    for i, p in enumerate(P):
+        if p is None:
+            s += "<path d='M%.1f %.1fL%.1f %.1f' stroke='%s' stroke-width='3'/>" % (X(P[i-1][1]), Y(P[i-1][2]), X(P[i+1][1]), Y(P[i+1][2]), O)
+    for p in P:
+        if p:
+            s += "<circle cx='%.1f' cy='%.1f' r='6' fill='%s'/><text x='%.1f' y='%.1f' font-size='17' font-weight='700' fill='%s'>%s</text>" % (X(p[1]), Y(p[2]), G, X(p[1]) + 8, Y(p[2]) - 8, G, html.escape(p[0].replace("_", " ")))
+    return fig(s, 288, 288, "coordinate plane with " + ", ".join("%s (%g, %g)" % p for p in P if p).replace("-", "−"), cap)
+
+
+def ineq(a, cap):
+    """solutions on a number line: from to sign number (0 10 >= 4), signs > < >= <="""
+    lo, hi, op, v = int(a[0]), int(a[1]), a[2], float(a[3]); W = 560; x = lambda t: 40 + (W - 80) * (t - lo) / (hi - lo); r = op[0] == ">"
+    s = "<path d='M14 40H%d' stroke='%s' stroke-width='2.5'/>" % (W - 14, INK)
+    for i in range(lo, hi + 1):
+        s += "<path d='M%.1f 33V47' stroke='%s' stroke-width='2'/><text x='%.1f' y='70' text-anchor='middle' font-size='17' fill='%s'>%s</text>" % (x(i), INK, x(i), INK, str(i).replace("-", "−"))
+    e = W - 12 if r else 12; d = -1 if r else 1
+    s += "<path d='M%.1f 40H%d' stroke='%s' stroke-width='6'/><path d='M%d 40l%d -10v20z' fill='%s'/>" % (x(v), e + 6 * d, G, e, 16 * d, G)
+    s += "<circle cx='%.1f' cy='40' r='9' fill='%s' stroke='%s' stroke-width='3.5'/>" % (x(v), G if "=" in op else "#fff", G)
+    return fig(s, W, 80, "number line: x %s %g" % (op, v), cap)
+
+
+FIG = {"xy4": xy4, "ineq": ineq, "ten": ten, "blocks": blocks, "pairs": pairs, "coins": coins, "xy": xy, "over": over, "cubes": cubes, "angle": angle, "area": area, "hund": hund, "array": array, "line": line, "bars": bars, "clock": clock, "jumps": jumps, "grid": grid, "ruler": ruler,
        "plot": plot, "graph": graph, "poly": poly, "strip": strip}
 
 
@@ -462,7 +495,7 @@ def shingle(w, n=8):
 
 NUM = r"(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"
 TERM = r"\(*(?:(?:\d+ )?\{\d+/\d+\}|%s(?! \{\d))\)*" % NUM
-CHAIN = re.compile(r"(?<![\w.,/{])(?<![×÷+−=<>☐?] )(?<![×÷+−=<>☐?] \()%s(?: [×÷+−=<>] %s)+(?: R \d+)?(?! ?[×÷+−]| [=<>])(?![\w/%%]|\.\d|,\d)" % (TERM, TERM))
+CHAIN = re.compile(r"(?!(?<=\d )\{)(?<![\w.,/{])(?<![×÷+−=<>☐?] )(?<![×÷+−=<>☐?] \()%s(?: [×÷+−=<>] %s)+(?: R \d+)?(?! ?[×÷+−]| [=<>])(?![\w/%%]|\.\d|,\d)" % (TERM, TERM))
 
 
 def value(e):
@@ -476,6 +509,9 @@ def value(e):
 def sums(src):
     """wrong calculations: 6 × 7 = 43, {1/2} + {1/4} = {2/6}, 2 {1/3} > 2 {1/2}, 47 ÷ 6 = 7 R 4"""
     bad = []
+    src = re.sub(r"(?m)^!ineq [^|\n]*", "", src)
+    src = re.sub(r"\([^()]*\)\^\d+", "☐", src)
+    src = re.sub(r"(?<!\d)\d+:\d+(?: = \d+:\d+)+", lambda m: re.sub(r"(\d+):(\d+)", r"{\1/\2}", m.group(0)), src)   # ratios
     src = re.sub(r"(\d+)\^(\d+)", lambda m: str(int(m.group(1)) ** int(m.group(2))), src)
     for m in CHAIN.finditer(src.replace("**", "").replace("$", "")):
         c = m.group(0)
