@@ -10,6 +10,9 @@ Pictures from British primary classrooms for the guides (used by guide.py):
   !balance big_ball stone R | c       seesaw balance, which side goes down (L, R or =)
   !jugs full half quarter empty | c
   !solids cube cuboid sphere cylinder cone pyramid prism | c
+  !col 367 + 258 / 563 - 128 / 47 x 3 / 124 x 26 | c     written methods, exchanged digits red (under the line, as in the English curriculum)
+  !fline 0 2 10 7/10 1_3/10 | c   number line in equal parts (parts in each whole), marks as fractions
+  !bus 98 7 | c     short division   !romanclock 3:23 | c   !compass | !compass 8 | c
   !track 1 12 5 +3 | c                number track, start, jump (+ or −)
 """
 import math
@@ -160,4 +163,125 @@ def track(a, cap, fig):
     return fig(s, U * (hi - lo + 1) + 8, 86, "number track from %d to %d, start on %d, %d jumps %s to %d" % (lo, hi, st, abs(j), "on" if j > 0 else "back", e), cap)
 
 
-FIG = dict(ukcoins=ukcoins, pw=pw, square=square, gattegno=gattegno, beads=beads, turns=turns, balance=balance, jugs=jugs, solids=solids, track=track)
+
+def _row(ds, x1, y, size=24, col=INK, b=False):
+    """digits right-aligned: the last one is centred at x1"""
+    return "".join(T(x1 - 30 * (len(ds) - 1 - i), y, d, size, col, b) for i, d in enumerate(ds) if d != " ")
+
+
+def _col1(a, op, b):
+    """one written method, returns (svg, width, height); decimals keep their point"""
+    dp = max(len(z.partition(".")[2]) for z in (a, b)) if op in "+-" else 0
+    A, B = [int((z.partition(".")[0] + z.partition(".")[2].ljust(dp, "0")) if op in "+-" else z) for z in (a, b)]
+    s = ""; sm = 15
+    if op in "+-":
+        C = A + B if op == "+" else A - B; n = max(len(str(A)), len(str(B)), len(str(C)), dp + 1); x1 = 24 + 30 * n
+        da, db, dc = [str(z).rjust(n) if not dp else str(z).zfill(dp + 1).rjust(n) for z in (A, B, C)]
+        X = lambda i: x1 - 30 * (n - 1 - i)
+        if op == "-":
+            w = [int(d) if d != " " else 0 for d in da]; bw = [int(d) if d != " " else 0 for d in db]; note = {}
+            for i in range(n - 1, -1, -1):
+                if w[i] < bw[i]:
+                    j = i - 1
+                    while w[j] == 0: j -= 1
+                    w[j] -= 1; note[j] = str(w[j])
+                    for k in range(j + 1, i):
+                        w[k] = 9; note[k] = "9"
+                    w[i] += 10; note[i] = str(w[i])
+            for i, t in note.items():
+                s += "<path d='M%.1f 50L%.1f 32' stroke='%s' stroke-width='2'/>" % (X(i) - 8, X(i) + 8, R) + T(X(i), 20, t, sm, R)
+        s += _row(da, x1, 50) + _row(db, x1, 82) + T(14, 82, "+" if op == "+" else "−", 24, INK, False) + "<path d='M4 92H%dM4 124H%d' stroke='%s' stroke-width='2'/>" % (x1 + 16, x1 + 16, INK) + _row(dc, x1, 117, 24, G, True)
+        if dp:
+            s += "".join("<circle cx='%.1f' cy='%d' r='2.6' fill='%s'/>" % (x1 - 30 * dp + 15, y, INK) for y in (49, 81, 116))
+        if op == "+":
+            c = 0
+            for i in range(n - 1, 0, -1):
+                c = (sum(int(d) for d in (da[i], db[i]) if d != " ") + c) // 10
+                if c: s += T(X(i - 1), 140, c, sm, R)
+        return s, x1 + 20, 146
+    if B < 10:
+        C = A * B; n = max(len(str(C)), len(str(A))); x1 = 24 + 30 * n; c = 0
+        s += _row(str(A), x1, 32) + _row(str(B), x1, 64) + T(14, 64, "×", 24, INK, False) + "<path d='M4 74H%dM4 106H%d' stroke='%s' stroke-width='2'/>" % (x1 + 16, x1 + 16, INK) + _row(str(C), x1, 99, 24, G, True)
+        for k, d in enumerate(reversed(str(A))):
+            c = (int(d) * B + c) // 10
+            if c: s += T(x1 - 30 * (k + 1), 122, c, sm, R)
+        return s, x1 + 20, 128
+    P = [A * (B % 10), A * (B - B % 10)] if B < 100 else [A * (B % 10), A * (B // 10 % 10 * 10), A * (B // 100 * 100)]
+    C = A * B; n = len(str(C)); x1 = 24 + 30 * n; y = 64
+    s += _row(str(A), x1, 32) + _row(str(B), x1, 64) + T(14, 64, "×", 24, INK, False) + "<path d='M4 74H%d' stroke='%s' stroke-width='2'/>" % (x1 + 16, INK)
+    for q in P:
+        y += 34; s += _row(str(q), x1, y)
+    s += "<path d='M4 %dH%dM4 %dH%d' stroke='%s' stroke-width='2'/>" % (y + 9, x1 + 16, y + 42, x1 + 16, INK) + _row(str(C), x1, y + 35, 24, G, True)
+    return s, x1 + 20, y + 48
+
+
+def col(a, cap, fig):
+    """written methods in columns, British layout: 367 + 258 / 563 - 128 / 47 x 3 / 124 x 26 (exchanged digits are red)"""
+    M = [m.split() for m in " ".join(a).replace("−", "-").replace("×", "x").split("/")]; s, x, H = "", 6, 0
+    for p, o, q in M:
+        g, w, h = _col1(p, {"x": "*"}.get(o, o), q); s += "<g transform='translate(%d 4)'>%s</g>" % (x, g); x += w + 34; H = max(H, h)
+    return fig(s, x - 26, H + 8, "written method: " + ", ".join(" ".join(m).replace("-", "−").replace("x", "×") for m in M), cap)
+
+
+def bus(a, cap, fig):
+    """short division ("bus stop"): 98 7 or 432 5 (remainder shown as r)"""
+    n, d = a[0], int(a[1]); s = ""; x0 = 16 + 14 * len(a[1]) + 12; r = 0
+    s += T(12 + 7 * len(a[1]), 66, d, 24, INK, False) + "<path d='M%d 74V38H%d' fill='none' stroke='%s' stroke-width='2.2'/>" % (x0, x0 + 42 * len(n) + 8, INK); lead = True
+    for i, c in enumerate(n):
+        x = x0 + 26 + 42 * i; v = 10 * r + int(c); q, r2 = divmod(v, d)
+        s += T(x, 66, c, 24, INK, False) + (T(x - 14, 54, r, 14, R) if r else "")
+        if q or not lead or i == len(n) - 1: s += T(x, 30, q, 24, G); lead = False
+        r = r2
+    W = x0 + 42 * len(n) + 14
+    if r: s += T(W + 14, 30, "r %d" % r, 22, G); W += 40
+    return fig(s, W, 82, "short division: %s divided by %d is %d%s" % (n, d, int(n) // d, " remainder %d" % r if r else ""), cap)
+
+
+ROM = "XII I II III IV V VI VII VIII IX X XI".split()
+
+
+def romanclock(a, cap, fig):
+    s = ""
+    for k, t in enumerate(a):
+        h, m = map(int, t.split(":")); cx, cy = 90 + 190 * k, 90
+        pt = lambda d, r: (cx + r * math.sin(math.radians(d)), cy - r * math.cos(math.radians(d)))
+        s += "<circle cx='%d' cy='%d' r='84' fill='#fff' stroke='%s' stroke-width='3'/>" % (cx, cy, INK)
+        for i in range(60):
+            (x1, y1), (x2, y2) = pt(6 * i, 82), pt(6 * i, 73 if i % 5 == 0 else 77)
+            s += "<path d='M%.1f %.1fL%.1f %.1f' stroke='%s' stroke-width='%s'/>" % (x1, y1, x2, y2, INK, 2 if i % 5 == 0 else 1)
+        for i in range(12):
+            x, y = pt(30 * i, 61); s += T(x, y + 5, ROM[i], 13)
+        x, y = pt(30 * (h % 12) + m / 2, 34); s += "<path d='M%d %dL%.1f %.1f' stroke='%s' stroke-width='6' stroke-linecap='round'/>" % (cx, cy, x, y, INK)
+        x, y = pt(6 * m, 50); s += "<path d='M%d %dL%.1f %.1f' stroke='%s' stroke-width='3.5' stroke-linecap='round'/><circle cx='%d' cy='%d' r='5' fill='%s'/>" % (cx, cy, x, y, R, cx, cy, INK)
+    return fig(s, 190 * len(a) - 10, 180, "clocks with Roman numerals showing " + ", ".join(a), cap)
+
+
+def compass(a, cap, fig):
+    P = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] if a and a[0] == "8" else ["N", "E", "S", "W"]; st = 360 / len(P); c = 100; s = ""
+    for i, p in enumerate(P):
+        d = math.radians(st * i); x, y = math.sin(d), -math.cos(d); r = 58 if len(p) == 1 else 44
+        s += "<path d='M%d %dL%.1f %.1f' stroke='%s' stroke-width='%s'/>" % (c, c, c + r * x, c + r * y, G if p == "N" else INK, 4 if len(p) == 1 else 2) + T(c + (r + 20) * x, c + (r + 20) * y + 6, p, 19 if len(p) == 1 else 15, G if p == "N" else INK)
+    return fig(s + "<path d='M100 34l8 14h-16z' fill='%s'/>" % G, 200, 196, "compass: " + ", ".join(P), cap)
+
+
+
+def fline(a, cap, fig):
+    """number line cut into equal parts: 0 1 5 2/5 4/5 (from, to, parts in each whole, marked numbers; 1_3/10 is a mixed number, a trailing ? hides the name)"""
+    from fractions import Fraction as F
+    val = lambda t: F(t) if "_" not in t else F(t.split("_")[0]) + F(t.split("_")[1])
+    lo, hi, n = val(a[0]), val(a[1]), int(a[2]); W = 460; X = lambda v: 26 + float((v - lo) / (hi - lo)) * W; s = "<path d='M26 62H%d' stroke='%s' stroke-width='2.4'/>" % (26 + W, INK)
+    for i in range(int((hi - lo) * n) + 1):
+        v = lo + F(i, n); w = v.denominator == 1
+        s += "<path d='M%.1f %dV%d' stroke='%s' stroke-width='%s'/>" % (X(v), 50 if w else 55, 74 if w else 69, INK, 2.4 if w else 1.6) + (T(X(v), 94, v, 17) if w else "")
+    for t in a[3:]:
+        q = t.endswith("?"); t = t.rstrip("?"); v = val(t); x = X(v); s += "<circle cx='%.1f' cy='62' r='6' fill='%s'/>" % (x, G)
+        if q: s += T(x, 42, "?", 20, G); continue
+        wh, _, fr = t.rpartition("_")
+        if "/" in fr:
+            u, d = fr.split("/"); w = 9 * max(len(u), len(d)); x2 = x + (7 if wh else 0)
+            s += T(x2, 18, u, 15, G) + "<path d='M%.1f 23H%.1f' stroke='%s' stroke-width='1.8'/>" % (x2 - w / 2 - 2, x2 + w / 2 + 2, G) + T(x2, 38, d, 15, G) + (T(x2 - w / 2 - 9, 29, wh, 18, G) if wh else "")
+        else: s += T(x, 42, t, 17, G)
+    return fig(s, W + 52, 100, "number line from %s to %s, each whole in %d equal parts" % (a[0], a[1], n), cap)
+
+
+FIG = dict(ukcoins=ukcoins, pw=pw, square=square, gattegno=gattegno, beads=beads, turns=turns, balance=balance, jugs=jugs, solids=solids, track=track, col=col, bus=bus, romanclock=romanclock, compass=compass, fline=fline)
