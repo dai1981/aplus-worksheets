@@ -164,7 +164,7 @@ def pixel(a, cap, fig):
 
 
 def chart(a, cap, fig):
-    it = [z.strip() for z in " ".join(a).split(" ; ")]; W, cx = 364, 182; s, y = "", 6; T = lambda t: t.replace("_", " ")
+    it = [z.strip() for z in " ".join(a).split(" ; ")]; W, cx = 364, 108 if any(z.startswith("loop ") for z in it) else 182; s, y = "", 6; T = lambda t: t.replace("_", " ")
     def box(x, y, w, t, shape="r"):
         L = S.wrap(t, max(6, int((w - (34 if shape == "d" else 14)) / 7.6))); h = (16 * len(L) + 14) if shape != "d" else 18 * len(L) + 36
         X = x - w / 2
@@ -179,14 +179,14 @@ def chart(a, cap, fig):
     for k, t in enumerate(it):
         if k: s += ar(cx, y, cx, y + 20); y += 20
         if t.startswith("?"):
+            if cx != 182: raise ValueError("!chart: a loop and a ? do not fit in one chart")
             q, yes, no = [T(z.strip()) for z in t[1:].split("=>")]; g, h = box(cx, y, 170, q, "d"); s += g; m = y + h / 2
             g1, h1 = box(76, m + 40, 128, yes); g2, h2 = box(288, m + 40, 128, no) if no != "-" else ("", 0)
             s += ln((97, m), (76, m)) + ar(76, m, 76, m + 40) + g1 + S.txt(84, m - 8, "Yes", 13, "G") + ln((267, m), (288, m)) + S.txt(280, m - 8, "No", 13, "R")
             b = max(m + 40 + h1, m + 40 + h2, y + h) + 14; s += (ar(288, m, 288, m + 40) + g2 if g2 else "") + ln((76, m + 40 + h1), (76, b), (288, b), (288, m + 40 + h2 if g2 else m)); y = b
         elif t.startswith("loop "):
-            q, body = [T(z.strip()) for z in t[5:].split("=>")]; g, h = box(cx - 40, y + 0, 170, q, "d"); m = y + h / 2; g1, h1 = box(296, m - 22, 120, body); s = s[:]
-            s += ln((cx, y), (cx - 40, y)) + g + ar(cx + 45, m, 236, m) + S.txt(cx + 47, m - 7, "Yes", 12, "G", True, "start") + g1 + ln((296, m - 22), (296, y - 10), (cx - 30, y - 10)) + ar(cx - 14, y - 10, cx - 4, y - 10)
-            s += ln((cx - 40, y + h), (cx - 40, y + h + 10), (cx, y + h + 10)) + S.txt(cx - 52, y + h + 14, "No", 12, "R", True, "end"); y = y + h + 10
+            q, body = [T(z.strip()) for z in t[5:].split("=>")]; g, h = box(cx, y, 172, q, "d"); m = y + h / 2; g1, h1 = box(299, m, 122, body); top = m - h1 / 2; g1, h1 = box(299, top, 122, body)
+            s += g + ar(cx + 86, m, 238, m) + S.txt(cx + 90, m - 8, "Yes", 13, "G", True, "start") + g1 + ln((299, top), (299, y - 11), (cx + 12, y - 11)) + ar(cx + 14, y - 11, cx + 1, y - 11) + S.txt(cx + 10, y + h + 15, "No", 13, "R", True, "start"); y += max(h, h / 2 + h1 / 2) + 2
         else:
             sh = "p" if t[0] == "/" else "o" if t in ("Start", "End", "Stop") else "r"; t = T(t.lstrip("/")); g, h = box(cx, y, 90 if sh == "o" else min(230, max(120, 30 + 7.8 * len(t))), t, sh); s += g; y += h
     return fig(s, W, y + 6, "flowchart: " + "; ".join(T(t).replace("=>", ", then") for t in it), cap)

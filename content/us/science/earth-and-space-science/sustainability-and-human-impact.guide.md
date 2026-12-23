@@ -122,3 +122,4 @@ What do they have in common? Someone measured, a rule was made, technology helpe
 - "Before − after" is not yet a percentage.
 - Two reductions of 50% are not 100% but 75%.
 - A model is no oracle. Change r by ±20% and look: if the result turns upside down, leave a margin for safety.
+

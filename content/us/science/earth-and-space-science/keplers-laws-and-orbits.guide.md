@@ -125,3 +125,4 @@ An orbit on the screen needs just four lines that are repeated:
 - days or km in T² = a³ (only years and AU, and only around the Sun)
 - the Sun in the center of the ellipse
 - "A heavier planet orbits faster." Its mass does not matter.
+

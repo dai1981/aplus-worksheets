@@ -116,3 +116,4 @@ Motor 90%, generator 90%: 0.9 × 0.9 = 0.81
 | "The energy is used up." | It has spread out as thermal energy. |
 | "The ball loses its energy." | It passes it on to the floor and the air. |
 | "Heavy cars roll faster." | v = √(2gh) has no m. (Air drag is less important for heavy ones.) |
+

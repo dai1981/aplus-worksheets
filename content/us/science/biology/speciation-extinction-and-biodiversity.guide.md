@@ -122,3 +122,4 @@ Tunnels: 25 − 21 = +4%. Speed limit: 25 − 24 = +1%.
 - Isolation starts the process, but only **time and differences** finish it.
 - Extinction is part of history. What is new is the speed, and the cause: us.
 - New species do form today, but far too slowly to replace those that are lost.
+
