@@ -32,6 +32,7 @@ Format
   !para 60 a b c d e f g h | c (parallel lines, transversal)   !pyth 3 4 | c (squares on a right triangle)     2^−3 x^n 2^(3+4) = exponents, x_1 a_(n−1) = small below
   !fn -4 6 -6 8 1 2 x^2-2*x-3 A,1,-4 x=1 | c (graphs; x from to, y from to, steps; ~ dashed, >x+1 shaded, @0:3 part, o,2,3 open dot, .A / ^A name below / above)
   !mul x 5 / x -2 / x^2 5x -2x -10 | c (multiplication grid with letters)
+  !geo A=0,0 B=4,0 C=1,3 [ABC] AB:7_cm BC*1 ~AC <BAC:40° (A:2 )ABC AB> AB<> | c (free drawing, see geo())
   !hund 50 45 | c (grids of 100 squares)
   !ten 8+2 3 | c (ten frames)   !blocks 243 2,4,13 | c (base-ten blocks)   !pairs 8 7 5+3 | c   !coins 25 10 $1 | c
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
@@ -591,7 +592,77 @@ def mul(a, cap):
     return fig(s, 56 + w * len(top), 40 + h * len(side), "multiplication grid: %s times %s" % (" ".join(top), " ".join(side)), cap)
 
 
-FIG = {"fn": fn, "mul": mul, "para": para, "pyth": pyth, "circle": circle, "sectors": sectors, "cross": cross, "box": box, "xy4": xy4, "ineq": ineq, "ten": ten, "blocks": blocks, "pairs": pairs, "coins": coins, "xy": xy, "over": over, "cubes": cubes, "angle": angle, "area": area, "hund": hund, "array": array, "line": line, "bars": bars, "clock": clock, "jumps": jumps, "grid": grid, "ruler": ruler,
+def geo(a, cap):
+    """free drawing with named points (one letter): A=0,0 point (-A=0,0 without a name)  AB segment  ~AB dashed  AB>  ray  AB<> line
+    AB:7_cm length  AB*2 tick marks  [ABC] filled shape  <ABC:40° angle at B (a square for 90 degrees)  (O:3 circle  )OAB:80° arc from A to B"""
+    import math
+    P, show, todo = {}, [], []
+    for t in a:
+        m = re.match(r"(-?)(\w)=(-?[\d.]+),(-?[\d.]+)$", t)
+        if m:
+            P[m.group(2)] = (float(m.group(3)), float(m.group(4)))
+            if not m.group(1): show.append(m.group(2))
+        else:
+            todo.append(t)
+    xs, ys = [p[0] for p in P.values()], [p[1] for p in P.values()]
+    for t in todo:
+        if t[0] == "(":
+            o, r = P[t[1]], float(t.split(":")[1]); xs += [o[0] - r, o[0] + r]; ys += [o[1] - r, o[1] + r]
+    w, h = max(xs) - min(xs) or 1, max(ys) - min(ys) or 1; U = min(268 / w, 206 / h); m = 32
+    X = lambda q: m + U * (q[0] - min(xs)); Y = lambda q: m - 4 + U * (max(ys) - q[1]); C = (sum(p[0] for p in P.values()) / len(P), sum(p[1] for p in P.values()) / len(P))
+    lab = lambda x, y, t, c=INK, z=15: "<text x='%.1f' y='%.1f' text-anchor='middle' font-size='%d' font-weight='700' fill='%s'>%s</text>" % (x, y + 5, z, c, html.escape(t.replace("_", " ").replace("-", "−")))
+    back = s = top = ""; words_ = []
+    for t in todo:
+        q, _, tx = t.partition(":")
+        if tx: words_.append(tx.replace("_", " "))
+        if q[0] == "[":
+            back += "<path d='M%sZ' fill='#dcefe3'/>" % "L".join("%.1f %.1f" % (X(P[c]), Y(P[c])) for c in q[1:-1])
+        elif q[0] == "(":
+            back += "<circle cx='%.1f' cy='%.1f' r='%.1f' fill='%s' stroke='%s' stroke-width='2.6'/>" % (X(P[q[1]]), Y(P[q[1]]), U * float(tx), "none" if back else "#f1f7f3", G); words_.pop()
+        elif q[0] == ")":
+            o, u, v = (P[c] for c in q[1:4]); r = math.dist(o, u) * U; g0, g1 = (math.atan2(z[1] - o[1], z[0] - o[0]) for z in (u, v)); d = (g1 - g0) % (2 * math.pi)
+            s += "<path d='M%.1f %.1fA%.1f %.1f 0 %d 0 %.1f %.1f' fill='none' stroke='%s' stroke-width='5'/>" % (X(u), Y(u), r, r, d > math.pi, X(v), Y(v), O)
+            if tx: top += lab(X(o) + (r + 21) * math.cos(g0 + d / 2), Y(o) - (r + 16) * math.sin(g0 + d / 2), tx, "#a8641a")
+        elif q[0] == "<":
+            u, b, v = (P[c] for c in q[1:4]); g0, g1 = (math.atan2(z[1] - b[1], z[0] - b[0]) for z in (u, v)); d = (g1 - g0) % (2 * math.pi)
+            if d > math.pi: g0, d = g1, 2 * math.pi - d
+            r = 26 if d > .6 else 38; pt = lambda g, k: (X(b) + k * math.cos(g), Y(b) - k * math.sin(g))
+            if abs(d - math.pi / 2) < .005 and tx in ("", "90°"):
+                s += "<path d='M%.1f %.1fL%.1f %.1fL%.1f %.1f' fill='none' stroke='%s' stroke-width='2'/>" % (pt(g0, 13) + pt(g0 + d / 2, 13 * 2 ** .5) + pt(g1 if d == (g1 - g0) % (2 * math.pi) else g0 + d, 13) + (INK,)); continue
+            s += "<path d='M%.1f %.1fA%d %d 0 0 0 %.1f %.1f' fill='none' stroke='%s' stroke-width='2.6'/>" % (pt(g0, r) + (r, r) + pt(g0 + d, r) + (O,))
+            if tx: x, y = pt(g0 + d / 2, r + (17 if d > .6 else 20) + 3 * max(0, len(tx) - 3)); top += lab(x, y, tx, "#a8641a")
+        else:
+            dash = q[0] == "~"; q = q.lstrip("~"); u, v = P[q[0]], P[q[1]]; e = q[2:]; x0, y0, x1, y1 = X(u), Y(u), X(v), Y(v); L = math.hypot(x1 - x0, y1 - y0); dx, dy = (x1 - x0) / L, (y1 - y0) / L; ar = ""
+            head = lambda x, y, k: "<path d='M%.1f %.1fL%.1f %.1fL%.1f %.1f' fill='none' stroke='%s' stroke-width='2.4'/>" % (x - k * 9 * dx - 5 * dy, y - k * 9 * dy + 5 * dx, x, y, x - k * 9 * dx + 5 * dy, y - k * 9 * dy - 5 * dx, INK)
+            if ">" in e: x1 += 24 * dx; y1 += 24 * dy; ar += head(x1, y1, 1)
+            if "<" in e: x0 -= 24 * dx; y0 -= 24 * dy; ar += head(x0, y0, -1)
+            s += "<path d='M%.1f %.1fL%.1f %.1f' stroke='%s' stroke-width='2.8' stroke-linecap='round'%s/>%s" % (x0, y0, x1, y1, O if dash else INK, " stroke-dasharray='7 6'" if dash else "", ar)
+            mx, my = (X(u) + X(v)) / 2, (Y(u) + Y(v)) / 2
+            if "*" in e:
+                n = int(e.split("*")[1])
+                for k in range(n):
+                    z = 6 * (k - (n - 1) / 2); s += "<path d='M%.1f %.1fL%.1f %.1f' stroke='%s' stroke-width='2.4'/>" % (mx + z * dx - 7 * dy, my + z * dy + 7 * dx, mx + z * dx + 7 * dy, my + z * dy - 7 * dx, G)
+            if tx:
+                nx, ny = -dy, dx
+                if nx * (mx - X(C)) + ny * (my - Y(C)) < -1e-6 or (abs(nx * (mx - X(C)) + ny * (my - Y(C))) <= 1e-6 and ny > 0): nx, ny = -nx, -ny
+                top += lab(mx + nx * (13 + 4 * len(tx) * abs(nx)), my + ny * 15, tx, G)
+    segs, texts = [(X(P[q[0]]), Y(P[q[0]]), X(P[q[1]]), Y(P[q[1]])) for q in (t.partition(":")[0].lstrip("~") for t in todo) if q[0] not in "[()<"], [tuple(map(float, z)) for z in re.findall(r"<text x='([\d.]+)' y='([\d.]+)'", top)]
+    texts += [(X(P[q[2]]) + 14 * math.cos(z), Y(P[q[2]]) + 5 - 14 * math.sin(z)) for q in (t for t in todo if t[0] == "<") for z in [math.atan2(sum(math.sin(w) for w in ww), sum(math.cos(w) for w in ww)) for ww in [[math.atan2(P[c][1] - P[q[2]][1], P[c][0] - P[q[2]][0]) for c in (q[1], q[3])]]]]
+    rings = [(X(P[t[1]]), Y(P[t[1]]), U * float(t.split(":")[1])) for t in todo if t[0] == "("]
+    def gap(px, py, g):
+        x0, y0, x1, y1 = g; L = (x1 - x0) ** 2 + (y1 - y0) ** 2 or 1; k = max(-.1, min(1.1, ((px - x0) * (x1 - x0) + (py - y0) * (y1 - y0)) / L)); return math.hypot(px - x0 - k * (x1 - x0), py - y0 - k * (y1 - y0))
+    for n in show:
+        x, y = X(P[n]), Y(P[n]); vx, vy = x - X(C), y - Y(C); k = math.hypot(vx, vy) or 1
+        if max(ys) == min(ys): vx, vy, k = 0, -1, 1
+        def score(d):
+            a0, b0 = x + 17 * math.cos(d), y + 17 * math.sin(d)
+            return min([13] + [gap(a0, b0, g) for g in segs] + [.6 * math.hypot(a0 - u, b0 + 5 - v) for u, v in texts] + [abs(math.hypot(a0 - u, b0 - v) - r) for u, v, r in rings]) + 3 * (math.cos(d) * vx + math.sin(d) * vy) / k
+        d = max((math.pi * z / 12 for z in range(24)), key=score); a0, b0 = x + 17 * math.cos(d), y + 17 * math.sin(d); texts.append((a0, b0 + 5))
+        top += "<circle cx='%.1f' cy='%.1f' r='4' fill='%s'/>" % (x, y, INK) + lab(a0, b0, n, INK, 17)
+    return fig(back + s + top, 2 * m + U * w, 2 * m - 4 + U * h, "drawing with the points " + ", ".join(show) + (" and the labels " + ", ".join(words_) if words_ else ""), cap)
+
+
+FIG = {"geo": geo, "fn": fn, "mul": mul, "para": para, "pyth": pyth, "circle": circle, "sectors": sectors, "cross": cross, "box": box, "xy4": xy4, "ineq": ineq, "ten": ten, "blocks": blocks, "pairs": pairs, "coins": coins, "xy": xy, "over": over, "cubes": cubes, "angle": angle, "area": area, "hund": hund, "array": array, "line": line, "bars": bars, "clock": clock, "jumps": jumps, "grid": grid, "ruler": ruler,
        "plot": plot, "graph": graph, "poly": poly, "strip": strip}
 
 
