@@ -84,6 +84,8 @@ body{color:var(--ink);}
 .js-chat{height:300px;overflow-y:auto;background:#f6f9f7;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;}
 .js-m{max-width:85%;align-self:flex-start;}
 .js-m.me{align-self:flex-end;text-align:right;}
+.lk{color:#1565c0;text-decoration:underline;word-break:break-all;cursor:pointer;}
+.lk:hover{color:#0b3f80;}
 .js-m div{display:inline-block;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:6px 10px;font-size:0.92rem;text-align:left;word-break:break-word;}
 .js-m.me div{background:#fff3e0;border-color:#ffd8a8;}
 .js-m span{display:block;font-size:0.7rem;color:var(--mu);margin:0 4px 1px;}
@@ -820,6 +822,18 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   function $(id){ return document.getElementById(id); }
   function ls(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  // 文の中の https:// をリンクにする（新しいウィンドウで開く）。後ろに続く日本語や句読点は含めない
+  function escUrl(t){
+    var re = /https:\/\/(?:[\w\-\u3040-\u30ff\u4e00-\u9fff]+\.)+[a-z]{2,}(?::\d+)?(?:[\/?#][\w\-.~:\/?#\[\]@!$&'()*+,;=%]*)?/gi, o = '', p = 0, m;
+    t = String(t == null ? '' : t);
+    while((m = re.exec(t))){
+      var u = m[0].replace(/[.,;:!?'\]]+$/, '');
+      if(/\)$/.test(u) && u.indexOf('(') < 0) u = u.replace(/\)+$/, '');
+      o += esc(t.slice(p, m.index)) + '<a class="lk" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(u) + '</a>';
+      p = re.lastIndex = m.index + u.length;
+    }
+    return o + esc(t.slice(p));
+  }
   function day(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
 
   // ゲストの番号（この端末だけ）。ログインすると英語漬けの番号に切りかわる
@@ -1763,7 +1777,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
         return '<div class="js-m' + (m.me ? ' me' : '') + (m.tc ? ' tc' : '') + (m.rme ? ' tome' : '') + '" data-id="' + m.id + '"><span>' + (m.tc ? '<b>' + esc(TCN) + '</b>' : esc(m.n) + '・') + m.t
           + (m.me ? '' : '<button type="button" class="js-re" data-re="' + m.id + '">' + RE_IC + esc(RP.re) + '</button>') + '</span>'
           + (m.ri ? '<a class="js-rq" data-ri="' + m.ri + '">' + RE_IC + ' ' + esc(m.rn) + '：' + esc(m.rb) + '</a>' : '')
-          + '<div>' + esc(m.b)
+          + '<div>' + (m.tc ? escUrl(m.b) : esc(m.b))
           + (m.mi ? '<a href="' + cmUrl(m.mi) + '" target="_blank" rel="noopener"><img class="js-mi" src="' + cmUrl(m.mi) + '" alt="" loading="lazy"></a>' : '')
           + (m.mv ? '<video class="js-mv" src="' + cmUrl(m.mv) + '#t=0.1" controls playsinline preload="none"></video>' : '') + '</div>' + rxBox('c' + m.id, m.me ? 'view' : 'pick') + '</div>';
       }).join(''));
