@@ -19,7 +19,7 @@ The first line slips from your tongue. In the second you stumble. Both are about
 | rhyme | the ending from the last stressed vowel on | s**and**, h**and** |
 | repetition | whole words or lines | Never, never, never |
 
-Remember: **sounds**, not letters. *Kn*ee and *n*ote alliterate. *C*ity and *c*at do not. *Though* and *cough* look like a rhyme and are none, while *blue* and *shoe* look different and rhyme perfectly.
+Remember: **sounds**, not letters. **Kn**ee and **n**ote alliterate. **C**ity and **c**at do not. *Though* and *cough* look like a rhyme and are none, while *blue* and *shoe* look different and rhyme perfectly.
 
 ## How to write down a rhyme scheme
 
