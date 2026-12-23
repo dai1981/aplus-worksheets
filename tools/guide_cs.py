@@ -75,7 +75,7 @@ def blocks(lines, cap, fig):
         nonlocal y
         while stack and stack[-1][0] >= d:
             dd, y0, c, w = stack.pop(); x = 8 + dd * 16
-            s.append("<path d='M%d %.1fV%.1f' stroke='%s' stroke-width='14'/>" % (x + 7, y0 + 10, y + 8, c))
+            s.insert(0, "<path d='M%d %.1fV%.1f' stroke='%s' stroke-width='14'/>" % (x + 7, y0 + 10, y + 8, c))
             s.append("<rect x='%d' y='%.1f' width='%.1f' height='13' rx='5' fill='%s'/>" % (x, y, w, c)); y += 15
     for d, t in items:
         c = kind(t); is_else = t.startswith("else")
@@ -219,7 +219,7 @@ def tree(a, cap, fig):
         for i, n in enumerate(L): n[2][1] = i
         k = len(L)
     else: k = sum(1 for z in N if z[3])
-    D = max(z[2] for z in N); W = 364; C = (W - 8) / k if not bst else min(44, (W - 8) / k); W = C * k + 8; R = 58 if not bst else 50; s = back = ""
+    D = max(z[2] for z in N); W = 364; C = (W - 8) / k if not bst else min(44, (W - 8) / k); W = C * k + 8; R = 58 + 16 * max(0, max(len(S.wrap(z[0], 14)) for z in N) - 2) if not bst else 50; s = back = ""
     X = lambda z: 4 + C * (z[1] + .5); Y = lambda z: 24 + R * z[2] + (6 if not bst else 0)
     def draw(n):
         nonlocal s, back
