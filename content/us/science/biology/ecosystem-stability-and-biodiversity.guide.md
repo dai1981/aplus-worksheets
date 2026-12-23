@@ -45,7 +45,7 @@ Both have 4 species and 100 trees. But in B you see almost only oaks. A has a be
 
 ::: Calculate
 ? Find D for A and B.
-A: each share is 0.25, squared 0.0625. Four times 0.0625 = 0.25. D = 1 − 0.25 = 0.75
+A: each share is 0.25, squared 0.0625. Added up for four species: 0.25. D = 1 − 0.25 = 0.75
 B: 0.97² ≈ 0.9409, three times 0.01² = 0.0003. D ≈ 1 − 0.9412 = 0.0588
 = A: 0.75, B: about 0.06. The index is the chance that two trees picked at random are of different species.
 :::
