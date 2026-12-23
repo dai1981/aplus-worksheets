@@ -888,7 +888,8 @@ def check():
             errs.append("%s: %s" % (rel, e)); continue
         if rel.startswith(("uk/", "ie/", "au/", "nz/")):
             for x in set(re.findall(r"\b(?:colors?|centers?|meters|liters?|math|gray|mom|dimes?|nickels|cookies?|candy|sidewalk|favorite|dollars?|graders?|kindergarten|recess|faucet|eraser)\b", re.sub(r"<svg.*?</svg>|<[^>]*>", " ", h, flags=re.S), re.I)):
-                errs.append("%s: American word: %s" % (rel, x))
+                if x != "Gray":    # a surname (Stephen Gray)
+                    errs.append("%s: American word: %s" % (rel, x))
         w = words(h)
         if len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < 1200:
             errs.append("%s: only %d words" % (rel, len(w)))
