@@ -113,6 +113,8 @@ site_header($crumbs);
   <script type="application/json" data-quiz-for="s<?= $n ?>"><?= json_encode(array('title' => $s['title'], 'key' => $pkey . '-' . $n, 'grade' => prog_key($seg[0], $seg[1], $seg[2]), 'items' => $s['items']), $JF) ?></script>
 <?php endforeach; ?>
 
+<?php require_once __DIR__ . '/../inc/solved.php'; if (solved_on($path)) echo solved_html($sets, $country['lang']);   // 10 questions as page text (trial) ?>
+
   <?php if ($u['standard_code']): ?>
   <p class="ws-std"><span><?= h($std_name) ?></span>
     <?php if ($u['standard_url']): ?><a href="<?= h($u['standard_url']) ?>" rel="noopener" target="_blank"><?= h($u['standard_code']) ?></a><?php else: ?><b><?= h($u['standard_code']) ?></b><?php endif; ?>

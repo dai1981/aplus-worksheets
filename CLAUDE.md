@@ -3667,6 +3667,12 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - 日本語辞書は /japanese/sitemap-{言語}.xml。jp（noindex）は載せない
 - 言語版がある PHP のページは page_head の alternates（hreflang => パス）で hreflang を出す
 
+## 本文に出す10問（インデックス対策のテスト、2026-12-23）
+
+- クイズの問題は script（data-quiz-for）のデータだけで、本文のHTMLには出ていない。inc/solved.php がセット1〜10から1問ずつ（図のない問題を優先）選び、答えと解説つきで本文に出す（クイズの後・FAQの前）
+- 出すのは `inc/solved-trial.json` の on の20単元だけ。off の20単元は比較用なので、結果が出るまで on・off どちらの中身も変えない
+- 全単元に広げるときは solved_on() が true を返すようにする。やめるときは on を空にする
+
 ## 国別の同じ単元を hreflang でつなぐ（2026-12-17）
 
 - ほかの国の単元から作った単元（UK→IE・AU・NZ・MY、DE→AT・CH、ES→MX・AR、FR→BE-FR、NL→BE-VL、US→US-TX・CA・PH、CN→TW など）は Google に重複と見られるので、単元ページの head とサイトマップ（xhtml:link）で hreflang を付ける
