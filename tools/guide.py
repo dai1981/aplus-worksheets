@@ -37,6 +37,7 @@ Format
   !bell 100 15 115:130 -:85 | c (bell curve, shaded parts)   !fn 0 2*pi -1 1 pi/2 1 sin(x) | c (marks in π)
   !hund 50 45 | c (grids of 100 squares)
   !ten 8+2 3 | c (ten frames)   !blocks 243 2,4,13 | c (base-ten blocks)   !pairs 8 7 5+3 | c   !coins 25 10 $1 | c
+  !pics !flow !cycle !draw = pictures for science, see guide_sci.py
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
 """
 import glob, html, json, os, re, sys
@@ -699,6 +700,11 @@ def geo(a, cap):
 
 FIG = {"geo": geo, "bell": bell, "fn": fn, "mul": mul, "para": para, "pyth": pyth, "circle": circle, "sectors": sectors, "cross": cross, "box": box, "xy4": xy4, "ineq": ineq, "ten": ten, "blocks": blocks, "pairs": pairs, "coins": coins, "xy": xy, "over": over, "cubes": cubes, "angle": angle, "area": area, "hund": hund, "array": array, "line": line, "bars": bars, "clock": clock, "jumps": jumps, "grid": grid, "ruler": ruler,
        "plot": plot, "graph": graph, "poly": poly, "strip": strip}
+
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import guide_sci   # !pics !flow !cycle !draw: pictures for science
+FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_sci.FIG.items()})
 
 
 def render(src):
