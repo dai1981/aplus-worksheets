@@ -74,13 +74,15 @@ def square(a, cap, fig):
 
 
 def gattegno(a, cap, fig):
-    on = {int(v) for v in a}; s = ""
-    top = [100, 10, 1] if max(on) >= 100 else [10, 1]
+    """tens number chart: 5000 300 40 2, or with decimals 7 0.8 0.03"""
+    from decimal import Decimal as D
+    on = {D(v) for v in a}; s = ""; hi, lo = max(0, max(v.adjusted() for v in on)), min(0, min(v.adjusted() for v in on)); top = [D(10) ** k for k in range(max(hi, 1 if lo == 0 else 0), lo - 1, -1)]
+    w = 44 if hi < 4 else 62
     for r, m in enumerate(top):
         for i in range(1, 10):
-            v = i * m; x, y = 4 + 44 * (i - 1), 4 + 36 * r; c = "#f3b765" if v in on else "#fff"
-            s += "<rect x='%d' y='%d' width='44' height='36' fill='%s' stroke='#8a9097' stroke-width='1.2'/>" % (x, y, c) + T(x + 22, y + 24, v, 16, INK, v in on)
-    return fig(s, 404, 36 * len(top) + 8, "Gattegno chart with %s tapped" % " and ".join(a), cap)
+            v = i * m; x, y = 4 + w * (i - 1), 4 + 36 * r; c = "#f3b765" if v in on else "#fff"
+            s += "<rect x='%d' y='%d' width='%d' height='36' fill='%s' stroke='#8a9097' stroke-width='1.2'/>" % (x, y, w, c) + T(x + w / 2, y + 24, "{:,f}".format(v), 16 if v < 1000 else 14, INK, v in on)
+    return fig(s, 9 * w + 8, 36 * len(top) + 8, "Gattegno chart with %s tapped" % " and ".join(a), cap)
 
 
 def beads(a, cap, fig):
