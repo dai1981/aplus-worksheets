@@ -271,7 +271,7 @@ def graph(a, cap):
     for v in range(0, top + 1, st):
         s += "<path d='M44 %.1fH%d' stroke='%s' stroke-width='%s'/><text x='36' y='%.1f' text-anchor='end' font-size='14' fill='%s'>%d</text>" % (y(v), W, INK if v == 0 else "#cfc8bb", 2 if v == 0 else 1, y(v) + 5, INK, v)
     for i, (n, v) in enumerate(B):
-        v = int(v); x = 66 + 90 * i
+        v = float(v); x = 66 + 90 * i
         s += "<rect x='%d' y='%.1f' width='50' height='%.1f' fill='%s'/><text x='%d' y='%d' text-anchor='middle' font-size='15' fill='%s'>%s</text>" % (x, y(v), H * v / top, "#5aa57d", x + 25, H + 32, INK, n.replace("_", " "))
     return fig(s, W + 6, H + 42, "bar graph: " + ", ".join("%s %s" % (n.replace("_", " "), v) for n, v in B), cap)
 
