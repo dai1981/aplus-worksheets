@@ -64,7 +64,7 @@ def sep_or_not_maker():
 MODAL_C = [("ins Kino gehen", "go to the movies"), ("heute Abend ausgehen", "go out tonight"), ("die Hausaufgaben machen", "do the homework"),
            ("lauter sprechen", "speak louder"), ("das Zimmer aufräumen", "tidy the room"), ("Brot kaufen", "buy bread"), ("mehr Gemüse essen", "eat more vegetables"),
            ("um acht Uhr abfahren", "leave at eight"), ("Tennis spielen", "play tennis"), ("gut schwimmen", "swim well"), ("den Bus nehmen", "take the bus"),
-           ("hier parken", "park here"), ("früh aufstehen", "get up early"), ("Gitarre spielen", "play the guitar"), ("dir helfen", "help you"),
+           ("hier parken", "park here"), ("früh aufstehen", "get up early"), ("Gitarre spielen", "play the guitar"), ("im Garten helfen", "help in the garden"),
            ("im Unterricht essen", "eat in class"), ("nach Berlin fahren", "go to Berlin"), ("ein Eis essen", "eat an ice cream")]
 MODAL_EN = {"können": "can / be able to", "müssen": "must / have to", "dürfen": "may / be allowed to", "sollen": "should / be supposed to",
             "wollen": "want to", "mögen": "like", "möchten": "would like to"}

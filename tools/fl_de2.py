@@ -577,7 +577,7 @@ NICHT = [("Ich spiele ____ Fußball.", "nicht", "kein", "Fußball has no article
 def neg_maker():
     def mk(R):
         s, a, other, why = R.choice(NICHT)
-        w = [other] + [x for x in ("nicht", "kein", "keine", "keinen", "keinem") if x not in (a, other)]
+        w = [other] + [x for x in ("nicht", "kein", "keine", "keinen", "keinem") if x not in (a, other) and not ("Fußball" in s and x == "keinen")]
         return item("Complete with %s or a form of %s: %s" % (b("nicht"), b("kein"), b(s)), a, near(a, w, R)[:3] if len(w) > 3 else w,
                     "%s: %s." % (cap(why), b(s.replace("____", a))))
     return mk
@@ -585,7 +585,7 @@ def neg_maker():
 
 NEG_POS = [("I don’t play tennis today.", "Ich spiele heute nicht Tennis.", ["Ich nicht spiele heute Tennis.", "Ich spiele nicht heute Tennis.", "Nicht ich spiele heute Tennis."]),
            ("I can’t come.", "Ich kann nicht kommen.", ["Ich kann kommen nicht.", "Ich nicht kann kommen.", "Nicht kann ich kommen."]),
-           ("We didn’t see the movie.", "Wir haben den Film nicht gesehen.", ["Wir haben nicht den Film gesehen.", "Wir nicht haben den Film gesehen.", "Wir haben den Film gesehen nicht."]),
+           ("We didn’t see the movie.", "Wir haben den Film nicht gesehen.", ["Wir haben den nicht Film gesehen.", "Wir nicht haben den Film gesehen.", "Wir haben den Film gesehen nicht."]),
            ("He doesn’t live here.", "Er wohnt nicht hier.", ["Er nicht wohnt hier.", "Er wohnt hier nicht kein.", "Nicht er wohnt hier."]),
            ("I don’t understand that.", "Ich verstehe das nicht.", ["Ich nicht verstehe das.", "Ich verstehe nicht das.", "Ich verstehe kein das."]),
            ("She isn’t at home.", "Sie ist nicht zu Hause.", ["Sie ist zu Hause nicht.", "Sie nicht ist zu Hause.", "Sie ist kein zu Hause."]),
@@ -629,7 +629,7 @@ def v2_maker(tenses=("pres",)):
             bad2 = "%s, %s %s %s." % (front, sl, f, c)
         else:
             bad2 = "%s %s %s %s %s." % (front, f, sl, r, c)
-        bad3 = "%s %s %s %s." % (sl[0].upper() + sl[1:] if sl == s else s, front.lower() if front.split()[0] in ("Heute", "Morgen", "Gestern", "Manchmal", "Danach") else front, f, tail)
+        bad3 = "%s %s %s %s." % (sl[0].upper() + sl[1:] if sl == s else s, front[0].lower() + front[1:], f, tail)
         return item("Which sentence has the correct word order?", good, [bad1, bad2, bad3],
                     "The verb is always the second idea. When %s comes first, the subject goes after the verb: %s." % (b(front), b(good)))
     return mk
@@ -714,7 +714,7 @@ def gern_maker():
         mode = R.random()
         if mode < 0.4:
             ans = ("%s %s gern %s." % (sl, f, c)).replace("  ", " ").replace(" .", ".")
-            w = [("%s %s %s gern." % (sl, f, c)).replace("  ", " ") if c else "%s gern %s." % (sl, f),
+            w = [("Gern %s %s %s." % (sl if sl[:3] in ("Len", "Jon", "Pau", "Tim", "Mia") else sl[0].lower() + sl[1:], f, c)).replace("  ", " "),
                  ("%s gern %s %s." % (sl, f, c)).replace("  ", " "), ("%s %s %s gern." % (sl, "liebe" if p == 0 else "liebt", v))]
             w = [x.replace(" .", ".") for x in w]
             be = {0: "like", 1: "like", 2: "likes", 3: "like"}[p]
@@ -728,9 +728,10 @@ def gern_maker():
         thing = R.choice([("Pizza", "f"), ("Hunde", "pl"), ("Mathe", "f"), ("den Winter", "m"), ("Schokolade", "f"), ("Katzen", "pl")])
         mag = S.TAB["mögen"]["pres"].split()[p]
         ans = "%s %s %s." % (sl, mag, thing[0])
-        w = ["%s %s %s." % (sl, S.TAB["mögen"]["k2"].split()[p], thing[0]), "%s %s gern %s." % (sl, mag, thing[0]),
+        w = ["%s %s %s." % (sl, S.TAB["mögen"]["k2"].split()[p], thing[0]), "%s gern %s." % (sl, thing[0]),
              "%s %s %s." % (sl, S.TAB["mögen"]["pres"].split()[(p + 1) % 4], thing[0])]
-        return item("Which sentence says that %s like %s (a fact, not a wish)?" % (s_en, thing[0].replace("den ", "")), ans, w,
+        en = {"Pizza": "pizza", "Hunde": "dogs", "Mathe": "math", "den Winter": "winter", "Schokolade": "chocolate", "Katzen": "cats"}[thing[0]]
+        return item("Which sentence says that %s %s %s (a fact, not a wish)?" % (s_en, "likes" if p == 2 else "like", en), ans, w,
                     "%s = like (things and people); %s = would like (a wish). %s" % (b("mögen"), b("möchten"), b(ans)))
     return mk
 
