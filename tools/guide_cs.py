@@ -141,7 +141,7 @@ def bits(a, cap, fig):
 def cells(a, cap, fig):
     idx = "noidx" not in a; a = [x for x in a if x != "noidx"]; rows = [r.split() for r in " ".join(a).split(" / ")]
     lab = [r.pop(0)[:-1].replace("_", " ") if r[0].endswith(":") else "" for r in rows]; n = max(map(len, rows)); clean = lambda t: t.rstrip("*!~").replace("_", " ")
-    m = max(len(clean(t)) for r in rows for t in r); L = (10 + 7.4 * max(map(len, lab))) if any(lab) else 0; C = max(34, min(16 + 8.2 * m, (352 - L) / n)); fs = 16 if 9 * m + 6 <= C else max(11, (C - 6) / m / .6); s, y = "", 6
+    m = max(len(clean(t)) for r in rows for t in r); L = (10 + 7.4 * max(map(len, lab))) if any(lab) else 0; C = max(34, min(16 + 8.2 * m, (352 - L) / n)); fs = 16 if 10.2 * m + 6 <= C else max(11, (C - 6) / m / .6); s, y = "", 6
     for r, l in zip(rows, lab):
         if l: s += S.txt(4, y + 24, l, 13, INK, True, "start")
         for i, t in enumerate(r):
