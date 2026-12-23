@@ -56,7 +56,7 @@ G, O, INK = "#006633", "#d98a1f", "#2b2b2b"
 def inline(s):
     if "`" in s:   # `code` = one line of code
         return "".join("<span class='code g-ic'>%s</span>" % html.escape(z, quote=False).replace("'", "&#39;") if i % 2 else (inline(z) if z.strip() else "") for i, z in enumerate(s.split("`")))
-    s = re.sub(r'"([^"]*)"', r"“\1”", html.escape(s, quote=False)).replace("'", "’")
+    s = re.sub(r'"([^"]*)"', r"“\1”", html.escape(s, quote=False)).replace("'", "’").replace("&amp;#123;", "&#123;").replace("&amp;#125;", "&#125;")
     def mx(m):
         r = [z.split() for z in m.group(2).split(";")]
         return "<span class='mx m%d%s'>%s</span>" % (len(r[0]), " det" if m.group(1) == "|" else "", "".join("<span>%s</span>" % c for z in r for c in z))
