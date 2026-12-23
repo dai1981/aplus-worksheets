@@ -7,17 +7,18 @@
      p01–p15.json  the rooms         sum.json  people per room   day.json / week.json  points of today and this week (Japan time)
      chat.json, chatu.json, log-YYYYMM.jsonl   the chat: see inc/gameroom_chat.php (words that are refused: inc/gameroom_ng.php)
 
-   A page plays after its big "Start" button (before that the person only sits there); nothing is chosen: all rooms follow the same clock, a new round starts every minute, and
+   A page plays after its big "Start" button (before that the person only sits there); nothing is chosen: all rooms follow the same clock, a new round starts every GR_BREAK + GR_PLAY seconds, and
    the games of GR_ORDER take turns. One round = GR_BREAK seconds (results) + GR_PLAY seconds (everyone, same questions).
 
    No login, no name, no e-mail: a device sends a random key (only its hash is kept) and the number of an animal + 1–99.
 
-   POST (form)  act = beat | leave | chat | cheer | report
+   POST (form)  act = beat | leave | chat | react | cheer | report
      id   device key          a, k   animal and number        cc  country (2 letters, optional)
      r    room (p01 …; empty = the server chooses)            cl  number of the last chat message the page has
      beat:   rd, c, w  right and wrong answers of round rd
      chat:   m  text (up to 80 letters)  or  x  phrase        re  number of the message this one answers
      cheer:  to  seat
+     react:  i   number of a chat message    v  one letter of GR_REACT, empty = take it back     (rv: the reactions the page has)
      report: i   number of a chat message
    The points are worked out here from c and w; answers faster than a person can give are not counted.
    ========================================================= */
@@ -26,7 +27,7 @@ require __DIR__ . '/../inc/gameroom_chat.php';
 
 const GR_ON    = true;      // false = the game room stops (the page goes on as practice for one). Nothing else is touched
 const GR_BREAK = 15;        // seconds
-const GR_PLAY  = 45;
+const GR_PLAY  = 30;
 const GR_LOCK  = 7;         // the points of the last round are counted this many seconds into the break
 const GR_LATE  = 6;         // the last scores of a round may arrive this late
 const GR_SEATS = 20;        // people in one room
@@ -253,13 +254,13 @@ function room_do($r, $f, $enter = true) {
 }
 
 /* ---------------------------------------------------------------- requests */
-$r = post('r'); $cl = num('cl', 0, 9999999, 0);
+$r = post('r'); $cl = num('cl', 0, 9999999, 0); $RV = post('rv') === '' ? -2 : num('rv', 0, 9999999, -1);
 if ($r !== '' && !room_ok($r)) $r = '';
 if (gr_banned($ID)) {                                  // banned by the teacher: the seat is taken away, nothing else is answered
     if ($r !== '') { $n = jfile($r, function (&$d) use ($ID) { if (!isset($d['p'][$ID])) return null; unset($d['p'][$ID]); $d['_w'] = 1; return count($d['p']); }); if ($n !== null) sum_set($r, $n); }
     bad('ban');
 }
-function done($o) { global $cl, $ID; if (!empty($o['ok'])) $o['ch'] = gr_new($cl, $ID); out($o); }
+function done($o) { global $cl, $ID, $RV; if (!empty($o['ok'])) $o['ch'] = gr_new($cl, $ID, $RV); out($o); }
 
 if ($act === 'leave') {
     if ($r === '') bad('room');
@@ -277,7 +278,7 @@ if ($act === 'chat') {
     $p = $d['p'][$ID];
     $x = num('x', 0, GR_PHRASES - 1, -1); $m = post('m'); if (strlen($m) > 400) bad('spam');
     $e = gr_say(array($ID, $p['a'], $p['k'], $p['cc'], $r, $p['n']), $x, $m, num('re', 1, 9999999, 0));
-    $o = array('ok' => true, 'ch' => gr_new($cl, $ID)); if ($e !== '') $o['err'] = $e;
+    $o = array('ok' => true, 'ch' => gr_new($cl, $ID, $RV)); if ($e !== '') $o['err'] = $e;
     out($o);
 }
 if ($act === 'report') {
@@ -285,7 +286,15 @@ if ($act === 'report') {
     $d = jread($r); if (!isset($d['p'][$ID])) bad('out');
     $i = num('i', 1, 9999999, 0); if (!$i) bad('act');
     $e = gr_report($ID, $i);
-    $o = array('ok' => true, 'ch' => gr_new($cl, $ID)); if ($e !== '') $o['err'] = $e;
+    $o = array('ok' => true, 'ch' => gr_new($cl, $ID, $RV)); if ($e !== '') $o['err'] = $e;
+    out($o);
+}
+if ($act === 'react') {
+    if ($r === '') bad('out');
+    $d = jread($r); if (!isset($d['p'][$ID])) bad('out');
+    $i = num('i', 1, 9999999, 0); if (!$i) bad('act');
+    $e = gr_react($ID, $i, post('v')); $RV = -1;
+    $o = array('ok' => true, 'ch' => gr_new($cl, $ID, $RV)); if ($e !== '') $o['err'] = $e;
     out($o);
 }
 if ($act === 'cheer') {

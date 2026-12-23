@@ -40,13 +40,20 @@ function gr_log($x) {
     $s = json_encode($x, JSON_UNESCAPED_UNICODE); if ($s !== false) @file_put_contents($f, $s . "\n", FILE_APPEND | LOCK_EX);
 }
 /* what a page has not seen yet. A message: [number, time, animal, n, country, mine, phrase or -1, text, room, seat, reply] */
-function gr_new($cl, $id) {
+function gr_new($cl, $id, $rv = -2) {                        // $rv: the reactions the page knows (-2: a page without reactions)
     $d = gr_read('chat'); if (empty($d['m'])) return array('n' => 0, 'm' => array(), 'x' => array());
     if ($cl > $d['n']) $cl = 0;
     $o = array();
     foreach ($d['m'] as $m) if ($m['i'] > $cl && empty($m['h'])) $o[] = array($m['i'], $m['t'], $m['a'], $m['k'], $m['cc'], $m['id'] === $id ? 1 : 0, $m['x'], $m['m'], $m['r'], $m['s'],
         isset($m['re']) ? array($m['re'][0], $m['re'][1], $m['re'][2], $m['re'][3], $m['re'][4] === $id ? 1 : 0) : 0);
-    return array('n' => $d['n'], 'm' => array_slice($o, -40), 'x' => isset($d['x']) ? $d['x'] : array(), 'f' => empty($d['fix']) ? 0 : 1);
+    $a = array('n' => $d['n'], 'm' => array_slice($o, -40), 'x' => isset($d['x']) ? $d['x'] : array(), 'f' => empty($d['fix']) ? 0 : 1);
+    $v = isset($d['rv']) ? $d['rv'] : 0;
+    if ($rv > -2 && $rv !== $v) {                              // reactions: number of the message => how many of each kind, and mine
+        $a['rv'] = $v; $a['rx'] = array();
+        foreach ($d['m'] as $m) if (!empty($m['rx']) && empty($m['h'])) { $c = array_count_values($m['rx']); if (isset($m['rx'][$id])) $c['me'] = $m['rx'][$id]; $a['rx'][$m['i']] = $c; }
+        $a['rx'] = (object)$a['rx'];
+    }
+    return $a;
 }
 /* the ban: a device for ever, its address for GR_BAN_IP seconds. Only this small file is read, and only when it exists */
 function gr_addr($salt) { return substr(hash_hmac('sha256', isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '', $salt), 0, 20); }
@@ -68,7 +75,8 @@ function gr_ban($id, $a, $k) {
         if (!isset($d['m'])) return;
         foreach ($d['m'] as $m) if ($m['id'] === $id) $d['x'][] = $m['i'];
         $d['m'] = array_values(array_filter($d['m'], function ($m) use ($id) { return $m['id'] !== $id; }));
-        $d['x'] = array_slice($d['x'], -60); $d['_w'] = 1;
+        foreach ($d['m'] as $k => $m) unset($d['m'][$k]['rx'][$id]);
+        $d['rv'] = (isset($d['rv']) ? $d['rv'] : 0) + 1; $d['x'] = array_slice(isset($d['x']) ? $d['x'] : array(), -60); $d['_w'] = 1;
     });
 }
 function gr_unban($id) {
@@ -135,6 +143,33 @@ function gr_say($who, $x, $text, $re) {
         if ($re) foreach ($d['m'] as $o) if ($o['i'] === $re) $m['re'] = array($o['a'], $o['k'], $o['x'], mb_substr($o['m'], 0, 24, 'UTF-8'), $o['id']);
         $d['m'][] = $m; if (count($d['m']) > GR_CHAT) $d['m'] = array_slice($d['m'], -GR_CHAT);
         $d['_w'] = 1;
+    });
+    return '';
+}
+/* a reaction to somebody else's message: one per device, '' takes it back. Only the letter is kept, so everybody sees it in the own language */
+const GR_REACT = 'ghkqnsupw';
+function gr_react($id, $i, $v) {
+    if ($v !== '' && (strlen($v) !== 1 || strpos(GR_REACT, $v) === false)) return 'net';
+    $now = time();
+    $r = gr_file('chatu', function (&$d) use ($id, $now) {
+        if (!isset($d['day']) || $d['day'] !== date('Y-m-d')) { $d['day'] = date('Y-m-d'); $d['salt'] = bin2hex(random_bytes(16)); $d['ip'] = array(); }
+        $ip = substr(hash('sha256', $d['salt'] . (isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '')), 0, 16);
+        $q = isset($d['ip'][$ip]) ? $d['ip'][$ip] : array('t' => array(), 'b' => array(), 'mu' => 0);
+        if (isset($d['u'][$id]['mu']) && $d['u'][$id]['mu'] > $now) return 'mute';
+        if (!isset($d['rt'][$id]) || $d['rt'][$id][0] < $now - 60) $d['rt'][$id] = array($now, 0);
+        if (!isset($q['rc']) || $q['rc'][0] < $now - 60) $q['rc'] = array($now, 0);
+        if ($d['rt'][$id][1] >= 15 || $q['rc'][1] >= 90) return 'fast';                              // in one minute; a class may share one address
+        $d['rt'][$id][1]++; $q['rc'][1]++; $d['ip'][$ip] = $q; if (count($d['rt']) > 500) $d['rt'] = array_slice($d['rt'], -500, null, true);
+        $d['_w'] = 1; return '';
+    });
+    if ($r !== '') return $r === null ? 'net' : $r;
+    gr_file('chat', function (&$d) use ($id, $i, $v) {
+        if (!isset($d['m'])) return;
+        foreach ($d['m'] as $k => $m) if ($m['i'] === $i && $m['id'] !== $id && empty($m['h'])) {
+            $x = isset($m['rx']) ? $m['rx'] : array();
+            if ($v === '') unset($x[$id]); elseif (isset($x[$id]) || count($x) < 300) $x[$id] = $v;
+            $d['m'][$k]['rx'] = $x; $d['rv'] = (isset($d['rv']) ? $d['rv'] : 0) + 1; $d['_w'] = 1;
+        }
     });
     return '';
 }
