@@ -184,7 +184,7 @@ THEMES = {
     ("El verano pasado fui a México con mi familia.", "Last summer I went to Mexico with my family."), ("Nos alojamos en un hotel cerca de la playa.", "We stayed in a hotel near the beach."),
     ("Viajamos en avión.", "We traveled by plane."), ("Hizo sol todos los días.", "It was sunny every day."),
     ("Quisiera reservar una habitación doble.|Quisiera reservar un cuarto doble.", "I would like to book a double room."), ("¿A qué hora sale el tren?", "What time does the train leave?"),
-    ("Un billete de ida y vuelta, por favor.|Un boleto de ida y vuelta, por favor.", "A return ticket, please."), ("Lo pasé muy bien.", "I had a great time."),
+    ("Un billete de ida y vuelta, por favor.|Un boleto de ida y vuelta, por favor.", "A round-trip ticket, please."), ("Lo pasé muy bien.", "I had a great time."),
     ("El año que viene iré a Perú.", "Next year I will go to Peru."), ("Perdí mi maleta en el aeropuerto.", "I lost my suitcase at the airport."),
  ]),
  "jobs": ("jobs and the future", [
@@ -201,7 +201,7 @@ THEMES = {
  ], [
     ("En el futuro quiero ser médico.", "In the future I want to be a doctor."), ("Me gustaría trabajar en el extranjero.", "I would like to work abroad."),
     ("Voy a estudiar en la universidad.", "I am going to study at university."), ("Mi trabajo ideal sería bien pagado.", "My ideal job would be well paid."),
-    ("Trabajo los sábados en una cafetería.", "I work on Saturdays in a café."), ("Gano diez dólares por hora.|Gano diez euros por hora.", "I earn ten (dollars/euros) an hour."),
+    ("Trabajo los sábados en una cafetería.", "I work on Saturdays in a café."), ("Gano diez euros por hora.|Gano diez dólares por hora.", "I earn ten (dollars/euros) an hour."),
     ("No quiero un trabajo estresante.", "I don’t want a stressful job."), ("Espero casarme algún día.", "I hope to get married one day."),
     ("Primero tendré que aprobar los exámenes.", "First I will have to pass the exams."), ("Hice mis prácticas en una oficina.|Hice mis pasantías en una oficina.", "I did my work experience in an office."),
  ]),
@@ -231,7 +231,7 @@ THEMES = {
     ("enviar", "to send"), ("compartir", "to share"), ("borrar", "to delete"), ("guardar", "to save (a file)"), ("conectarse", "to log on, connect"),
     ("el ciberacoso", "cyberbullying"), ("la privacidad", "privacy"), ("el peligro", "the danger"), ("adicto", "addicted"),
     ("la televisión", "television"), ("el programa", "the program, show"), ("las noticias", "the news"), ("la película", "the film, movie"),
-    ("la serie", "the series"), ("el anuncio", "the advert, commercial"), ("la revista", "the magazine"), ("el periódico", "the newspaper"),
+    ("la serie", "the series"), ("el anuncio", "the ad, commercial"), ("la revista", "the magazine"), ("el periódico", "the newspaper"),
  ], [
     ("Uso el móvil para chatear con mis amigos.|Uso el celular para chatear con mis amigos.", "I use my phone to chat with my friends."),
     ("Paso dos horas al día en internet.", "I spend two hours a day on the internet."), ("No compartas tu contraseña.", "Don’t share your password."),

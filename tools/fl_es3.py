@@ -541,7 +541,7 @@ FALSE_FR = [
     ("discusión", "argument", "discussion", "conversación"), ("dormitorio", "bedroom", "dormitory", "residencia"), ("en absoluto", "not at all", "absolutely", "totalmente"),
     ("fútbol", "soccer", "American football", "fútbol americano"), ("grabar", "to record", "to grab", "agarrar"), ("pretender", "to try, aim to", "to pretend", "fingir"),
     ("suceso", "event", "success", "éxito"), ("tópico", "cliché", "topic", "tema"), ("bizarro", "brave", "bizarre", "raro"), ("contestar", "to answer", "to contest", "disputar"),
-    ("disgusto", "upset, annoyance", "disgust", "asco"), ("excitante", "thrilling, arousing", "exciting (in general)", "emocionante"), ("mayor", "older", "mayor", "alcalde"),
+    ("disgusto", "upset, annoyance", "disgust", "asco"), ("excitante", "thrilling, stimulating", "exciting (in general)", "emocionante"), ("mayor", "older", "mayor", "alcalde"),
     ("nudo", "knot", "nude", "desnudo"), ("once", "eleven", "once", "una vez"), ("sopa", "soup", "soap", "jabón"),
     ("advertir", "to warn", "to advertise", "anunciar"), ("atender", "to look after, serve", "to attend", "asistir a"), ("billón", "a trillion", "a billion", "mil millones"),
     ("casualidad", "coincidence", "casualty", "víctima"), ("envolver", "to wrap", "to involve", "implicar"), ("educado", "polite", "educated", "culto"),

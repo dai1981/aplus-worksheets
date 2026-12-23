@@ -212,6 +212,30 @@ def tidy(t):
     return t
 
 
+# natural American English, Latin-American nouns on the US Spanish pages, and lower-case usted in the middle of a sentence
+_US_FIX = [(r"\bdo sport\b(?!s)", "play sports"), (r"\bdoes sport\b(?!s)", "plays sports"), (r"\bdid sport\b(?!s)", "played sports"), (r"\bdoing sport\b(?!s)", "playing sports"),
+           (r"\bat university\b", "in college"), (r"\b([Pp])ublic transport\b", r"\1ublic transportation")]
+_LA_FIX = [(r"\bcoche(s?)\b", r"carro\1"), (r"\bCoche(s?)\b", r"Carro\1"), (r"\bbillete(s?)\b", r"boleto\1"), (r"\bUso el móvil\b", "Uso el celular")]
+_USTED = (r"(?<=[a-záéíóúñ,] )Usted(es)?\b", r"usted\1")
+
+
+def finetune_text(s, country, subject):
+    pairs = (_US_FIX if country == "us" else []) + (_LA_FIX if country == "us" and subject == "spanish" else []) + ([_USTED] if subject == "spanish" else [])
+    for a, b_ in pairs:
+        s = re.sub(a, b_, s)
+    return s
+
+
+def finetune(x, country, subject):
+    if isinstance(x, str):
+        return finetune_text(x, country, subject)
+    if isinstance(x, list):
+        return [finetune(y, country, subject) for y in x]
+    if isinstance(x, dict):
+        return {k: (v if k in ("slug", "standard_url", "pdf_url") else finetune(v, country, subject)) for k, v in x.items()}
+    return x
+
+
 def finish(u, sets, country, subject, grade, sort, std_code, std_url, std_text, seo, meta, R, dry=False, updated="2026-12-17"):
     unit = {"slug": u["slug"], "title": u["title"], "seo_title": seo, "short_title": u["short"], "domain": u["dom"],
             "standard_code": std_code, "standard_url": std_url, "standard_text": std_text, "meta_desc": meta,
@@ -222,6 +246,7 @@ def finish(u, sets, country, subject, grade, sort, std_code, std_url, std_text, 
             it["q"], it["e"] = tidy(it["q"]), tidy(it["e"])
     assert len(unit["title"]) <= 70 and len(unit["key_big"]) <= 60 and len(unit["key_sub"]) <= 160, (u["slug"], len(unit["key_sub"]))
     localize(unit, country)
+    unit = finetune(unit, country, subject)
     balance(unit["sets"], random.Random("pos:" + country + subject + grade + u["slug"]))
     if dry:
         d = os.environ.get("FLDUMP")
