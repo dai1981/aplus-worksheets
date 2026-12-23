@@ -15,7 +15,7 @@ The **receiver** stands in the dative. English shows the receiver with *to* or b
 
 The endings of the dative make a melody: **m – r – m – n + n**.
 
-!cells deM deR deM deN…+N noidx | der-word – die-word – das-word – plural
+!cells deM deR deM deN noidx | der-word – die-word – das-word – plural (and the noun gets an extra **-n**)
 
 | | m | f | n | plural |
 | the | de**m** | de**r** | de**m** | de**n** … **-n** |

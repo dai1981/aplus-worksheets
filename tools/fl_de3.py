@@ -718,7 +718,7 @@ def adj_end_maker(arts=("def", "indef"), cases=("nom", "acc", "dat")):
             nn = noun_case(n, g, c)
         frame = R.choice(FRAMES[c])
         if art == "none":
-            frame = R.choice(["Ich trinke {adj} {n}.", "Ich mag {adj} {n}."]) if c == "acc" else "Ich spiele mit {adj} {n}."
+            frame = R.choice(["Ich sehe {adj} {n}.", "Ich mag {adj} {n}."]) if c == "acc" else "Ich spiele mit {adj} {n}."
             nn = NOUN[n][2] if c == "acc" else noun_case(n, g, "dat", pl=True)
             gg = "pl"
             e = adj_end("none", c, "pl")
