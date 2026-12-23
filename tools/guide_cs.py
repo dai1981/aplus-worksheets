@@ -146,7 +146,7 @@ def cells(a, cap, fig):
         if l: s += S.txt(4, y + 24, l, 13, INK, True, "start")
         for i, t in enumerate(r):
             f = {"*": "#bfe3cb", "!": "#fbd9a8", "~": "#e4e4e4"}.get(t[-1] if len(t) > 1 else "", "#fff")
-            s += "<rect x='%.1f' y='%d' width='%.1f' height='36' fill='%s' stroke='%s' stroke-width='1.6'/>" % (L + 4 + C * i, y, C, f, INK) + S.txt(L + 4 + C * (i + .5), y + 24, clean(t) if len(t) > 1 else t, fs, "S" if t[-1] == "~" and len(t) > 1 else INK)
+            s += "<rect x='%.1f' y='%d' width='%.1f' height='36' fill='%s' stroke='%s' stroke-width='1.6'/>" % (L + 4 + C * i, y, C, f, INK) + S.txt(L + 4 + C * (i + .5), y + 24, clean(t) if len(t) > 1 else t.replace("_", " "), fs, "S" if t[-1] == "~" and len(t) > 1 else INK)
         y += 42
     if idx:
         for i in range(n): s += S.txt(L + 4 + C * (i + .5), y + 8, str(i), 13, "#5f5a52", False)
