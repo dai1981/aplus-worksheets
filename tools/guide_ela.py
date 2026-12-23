@@ -5,7 +5,8 @@ Pictures for the language guides, made of real text (no SVG), so that long sente
   !mark un=prefix + lock=root + ed=ending → unlocked | caption     word building
   !steps glance ; look ; stare | caption                           weak → strong
   > # Title                                                        a box with a text to read
-  > The path was slick. ==We walked carefully.== ~~second colour~~
+  > The path was slick. ==We walked carefully.== ~~second color~~
+  > a line of a poem /                                             " /" at the end: no space before the next line
 """
 import html
 

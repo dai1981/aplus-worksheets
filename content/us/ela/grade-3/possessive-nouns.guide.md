@@ -78,10 +78,10 @@ And now the great exception: **its, his, hers, ours, yours, theirs** have no apo
 ## Lost and found
 
 > # Lost and Found Box, Room 12
-> one glove (Aiden)
-> two hats (the twins)
-> a lunch bag (Ms. Ortiz)
-> four scarves (the children in Room 9)
+> one glove (Aiden) /
+> two hats (the twins) /
+> a lunch bag (Ms. Ortiz) /
+> four scarves (the children in Room 9) /
 > a key (the janitor)
 
 Write a label for each: *Aiden's glove, the twins' hats, Ms. Ortiz's lunch bag, the children's scarves, the janitor's key*.

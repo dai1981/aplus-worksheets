@@ -742,7 +742,7 @@ def render(src):
                 u = L[i].strip()[1:].strip(); i += 1
                 if u:
                     x.append("<p class='t'>%s</p>" % inline(u[2:]) if u.startswith("# ") else "<p>%s</p>" % inline(u))
-            out.append("<div class='g-tx'>%s</div>" % "".join(x)); continue
+            out.append("<div class='g-tx'>%s</div>" % "".join(x).replace(" /</p><p>", "<br>")); continue   # " /" at the end: the next line follows closely (poems)
         if t.startswith("|"):
             rows = []
             while i < len(L) and L[i].strip().startswith("|"):

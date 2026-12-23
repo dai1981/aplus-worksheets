@@ -62,8 +62,8 @@ The other half of this page is about addresses. The comma separates the small pa
 
 !flow 12 Oak Street ; Denver ; Colorado | Street, comma, city, comma, state: each part lies inside the next one.
 
-> Mrs. Ruth Bell
-> 12 Oak Street
+> Mrs. Ruth Bell /
+> 12 Oak Street /
 > Denver, CO 80203
 
 On an envelope each part has its own line, so you need only one comma, between city and state. There is **no** comma between the state and the ZIP code. In a sentence, everything stands in one line, and the commas come back: *She lives at 12 Oak Street, Denver, Colorado.*

@@ -22,15 +22,15 @@ No! A nonfiction book is built like a house with signs at every door. The signs 
 The table of contents and the index are easy to mix up, because both have page numbers. Here is how they look for the same book.
 
 > # Contents
-> 1 Life in the Ocean … 4
-> 2 Sea Turtles … 12
-> 3 Whales and Dolphins … 24
+> 1 Life in the Ocean … 4 /
+> 2 Sea Turtles … 12 /
+> 3 Whales and Dolphins … 24 /
 > 4 Saving the Sea … 40
 
 > # Index
-> algae, 6, 9
-> beaches, 14, 16, 43
-> breathing, 15, 27–28
+> algae, 6, 9 /
+> beaches, 14, 16, 43 /
+> breathing, 15, 27–28 /
 > eggs, 16–17
 
 The contents page follows the **book** from beginning to end. It shows only the big chapters. The index follows the **alphabet**. It shows small topics, and it sends you to every page.
