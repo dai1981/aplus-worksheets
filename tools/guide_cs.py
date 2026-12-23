@@ -311,6 +311,7 @@ def verify(files):
                     name = re.search(r"class (\w+)[^{]*\{(?:(?!\nclass ).)*? main\(", src, re.S); name = "Main" if "class Main" in src else name.group(1)
                     open(os.path.join(d, name + ".java"), "w").write(src); r = subprocess.run(["javac", name + ".java"], capture_output=True, text=True, cwd=d)
                     if r.returncode == 0: r = subprocess.run(["java", name], input=inp, capture_output=True, text=True, timeout=20, cwd=d)
+            r.stderr = re.sub(r'(?m)^Picked up .*\n?', '', r.stderr)
             out = [x.rstrip() for x in r.stdout.rstrip("\n").split("\n")]; want = [x.rstrip() for x in res.split("\n")]
             if r.stderr and "norm" not in m.group(2) and not (want and want[-1].split(":")[0] in r.stderr and out == [x for x in want[:-1]] or (len(want) == 1 and want[0].split(":")[0] and want[0].split(":")[0] in r.stderr)):
                 bad += 1; print("ERROR", f, "\n", code[:200], "\n", r.stderr[-400:])
