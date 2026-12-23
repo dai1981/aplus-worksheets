@@ -888,7 +888,7 @@ def check():
             errs.append("%s: %s" % (rel, e)); continue
         if rel.startswith(("uk/", "ie/", "au/", "nz/")):
             for x in set(re.findall(r"\b(?:colors?|centers?|meters|liters?|math|gray|mom|dimes?|nickels|cookies?|candy|sidewalk|favorite|dollars?|graders?|kindergarten|recess|faucet|eraser)\b", re.sub(r"<svg.*?</svg>|<[^>]*>", " ", h, flags=re.S), re.I)):
-                if x != "Gray":    # a surname (Stephen Gray)
+                if x != "Gray" and not ("/computing/" in rel and x.lower() in ("cookie", "cookies")):    # a surname (Stephen Gray); web cookies
                     errs.append("%s: American word: %s" % (rel, x))
         w = words(h)
         if len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < 1200:
