@@ -890,7 +890,10 @@ def check():
         # "(wrong)" on the line, or <!--wrong--> (not shown), marks a mistake that is shown on purpose
         # inline code, remainders (17 MOD 5 = 2) and binary numbers are not checked as sums
         num = lambda x: re.sub(r"\b[01]{4,}\b", "x", re.sub(r"[\w.]+ (?:MOD|DIV|mod|//|%) [\w.]+", "x", re.sub(r"`[^`]*`", "x", x)))
-        for b in sums("\n".join(num(x) for x in src.split("\n") if "(wrong)" not in x and "<!--wrong-->" not in x)):
+        # mixed numbers 1{3/5} are read as {8/5}; 11 ÷ 4 = 2 r 3 is checked as 2 × 4 + 3 = 11
+        mixed = lambda x: re.sub(r"(?<![\d/.,}])(\d+)\{(\d+)/(\d+)\}", lambda m: "{%d/%s}" % (int(m[1]) * int(m[3]) + int(m[2]), m[3]), x)
+        rem = lambda x: re.sub(r"([\d,]+) ÷ (\d+) = ([\d,]+) r (\d+)", r"\3 × \2 + \4 = \1", x)
+        for b in sums("\n".join(num(rem(mixed(x))) for x in src.split("\n") if "(wrong)" not in x and "<!--wrong-->" not in x)):
             errs.append("%s: wrong sum: %s" % (rel, b))
         for x in re.findall(r"\*\*|\{|\}", re.sub(r"\{[^{}]*,[^{}]*\}", "", re.sub(r"<[^>]+>", "", re.sub(r"<span class='code[^']*'>(?:<span[^>]*>[^<]*</span>|[^<]|<br>)*</span>", "", h)))):   # {1, 2} = a set
             errs.append("%s: leftover %s" % (rel, x))
