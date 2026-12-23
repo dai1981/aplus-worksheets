@@ -19,7 +19,7 @@ So a state is a kind of contest: **motion** pulls the particles apart, **attract
 
 ## Six changes of state
 
-!draw 360 250 ; r 128 10 104 38 #fbe3c8+O 8 ; t 180 35 "gas" 16 ; r 8 188 104 38 #d5ecfb+B 8 ; t 60 213 "solid" 16 ; r 248 188 104 38 #8cc3ec+B 8 ; t 300 213 "liquid" 16 ; > 116,196 244,196 R "" 4 ; > 244,218 116,218 B "" 4 ; t 180 188 "melting" 13 R ; t 180 238 "freezing" 13 B ; > 296,184 226,54 R "" 4 ; > 254,184 194,54 B "" 4 ; t 310 104 "evaporation," 13 R ; t 310 120 "boiling" 13 R ; t 180 150 "condensation" 13 B ; > 52,184 132,54 R "" 4 ; > 152,54 84,184 B "" 4 ; t 44 104 "sublimation" 13 R ; t 175 88 "deposition" 13 B | Red: energy is added. Blue: energy is taken away.
+!draw 360 250 ; r 128 10 104 38 #fbe3c8+O 8 ; t 180 35 "gas" 16 ; r 8 188 104 38 #d5ecfb+B 8 ; t 60 213 "solid" 16 ; r 248 188 104 38 #8cc3ec+B 8 ; t 300 213 "liquid" 16 ; > 116,196 244,196 R "" 4 ; > 244,218 116,218 B "" 4 ; t 180 188 "melting" 13 R ; t 180 238 "freezing" 13 B ; > 296,184 226,54 R "" 4 ; > 254,184 194,54 B "" 4 ; t 310 104 "evaporation," 13 R ; t 310 120 "boiling" 13 R ; t 180 150 "condensation" 13 B ; > 52,184 132,54 R "" 4 ; > 152,54 84,184 B "" 4 ; t 44 104 "sublimation" 13 R ; t 172 88 "deposition" 12 B | Red: energy is added. Blue: energy is taken away.
 
 Two of them surprise people. In **sublimation** a solid turns straight into a gas: dry ice does it, and so does snow on a cold, sunny day. **Deposition** is the opposite: water vapor turns straight into frost on a window.
 
