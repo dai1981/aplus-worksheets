@@ -431,11 +431,16 @@ def xy4(a, cap):
 
 
 def ineq(a, cap):
-    """solutions on a number line: from to sign number (0 10 >= 4), signs > < >= <="""
+    """solutions on a number line: from to sign number (0 10 >= 4), signs > < >= <= ; two ends: 5 9 >= 6.5 < 7.5"""
     lo, hi, op, v = int(a[0]), int(a[1]), a[2], float(a[3]); W = 560; x = lambda t: 40 + (W - 80) * (t - lo) / (hi - lo); r = op[0] == ">"
     s = "<path d='M14 40H%d' stroke='%s' stroke-width='2.5'/>" % (W - 14, INK)
     for i in range(lo, hi + 1):
         s += "<path d='M%.1f 33V47' stroke='%s' stroke-width='2'/><text x='%.1f' y='70' text-anchor='middle' font-size='17' fill='%s'>%s</text>" % (x(i), INK, x(i), INK, str(i).replace("-", "−"))
+    if len(a) > 5:
+        s += "<path d='M%.1f 40H%.1f' stroke='%s' stroke-width='6'/>" % (x(v), x(float(a[5])), G)
+        for o, z in ((op, v), (a[4], float(a[5]))):
+            s += "<circle cx='%.1f' cy='40' r='9' fill='%s' stroke='%s' stroke-width='3.5'/>" % (x(z), G if "=" in o else "#fff", G)
+        return fig(s, W, 80, "number line: x %s %g and x %s %g" % (op, v, a[4], float(a[5])), cap)
     e = W - 12 if r else 12; d = -1 if r else 1
     s += "<path d='M%.1f 40H%d' stroke='%s' stroke-width='6'/><path d='M%d 40l%d -10v20z' fill='%s'/>" % (x(v), e + 6 * d, G, e, 16 * d, G)
     s += "<circle cx='%.1f' cy='40' r='9' fill='%s' stroke='%s' stroke-width='3.5'/>" % (x(v), G if "=" in op else "#fff", G)
