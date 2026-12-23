@@ -3677,6 +3677,8 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - 順番：学校の教科（US 算数 Grade 3 → 4・5・2・6… → 表示回数の多い国と教科）→ 州テスト（州ごとの試験の形・配点・レベルの説明を足す。noindex にはしない）
 - 基準（standard_text）に derive・prove・explain why とあるときは、結果だけでなく導出・証明を必ず guide に書く（2026-12-23 に US 算数を見直して足した）。数字版と文字版の例題の箱を並べると分かりやすい。表に長い式を入れるとスマホで折れるので使わない
 - 済み：US / Science 全学年（Kindergarten〜Grade 8、Biology・Chemistry・Physics・Earth and Space Science。比較用の 2 単元は除く）
+- 済み：US / ELA 全学年（Kindergarten〜Grades 11–12。比較用の grade-3/sequence は除く）。K〜2 は短い文・絵（!pics）・親子で読む形で
+- ELA の書き方は tools/guide_ela.py：`!mark The fluffy=adjective cat=noun | 説明`（文の下にラベル）、`!steps glance ; look ; stare | 説明`（だんだん強く）、`> # 題`／`> 本文`（読む文章。`==黄==`・`~~緑~~` は色の線で、取り消し線ではない）、詩は行末に ` /`。語の途中は `*斜体*` でなく `**太字**`、`c_t` のような `_` は下付きになるので書かない
 - 理科の図は tools/guide_sci.py（!pics・!flow・!cycle・!draw。書き方はファイルの先頭）。`!graph` は小数も可。`コード` は 1 行のコード表示、P_in のような下付きは小文字 2 文字以上も可
 - 書いたあと、図の文字の重なり・はみ出しと、シミュレーションの表の数（実際に計算する）を確かめる
 - 済み：US / Math / Grade 3（16単元）・Grade 4（18単元）・Grade 5（17単元）・Grade 2（16単元）・Grade 6（20単元）・Grade 1（16単元）・Kindergarten（15単元）・Grade 7（19単元）・Grade 8（17単元）・Algebra 1（20単元）・Geometry（23単元）・Algebra 2（16単元）・Precalculus（16単元）。US の算数は全学年できた。わざと見せる間違いの行には `<!--wrong-->`（画面には出ない）

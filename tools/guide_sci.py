@@ -61,6 +61,7 @@ def part(s):
 def pics(a, cap, fig):
     it = [part(x) for x in a]; n = min(4, len(it)) if len(it) != 6 else 3; cw = 92 if n == 4 else 112
     L = [wrap(w, 12 if n == 4 else 14) for k, w in it]; s, y = "", 0
+    y = 8 if any(k == "rabbit" for k, w in it) else 0
     for r in range(0, len(it), n):
         row = range(r, min(r + n, len(it))); h = 84 + 17 * max(len(L[i]) for i in row)
         off = (n - len(row)) * cw / 2
