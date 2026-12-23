@@ -1158,8 +1158,10 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   // 国旗（頭の左）
   function flagItem(cc, x, y, on){
     if(!/^[a-z]{2}$/.test(cc || '')) return '';
-    return '<image href="https://www.apu2.com/worksheets/assets/cflags/' + cc + '.svg" x="' + (x+3) + '" y="' + (y+35) + '" width="19" height="14.25" preserveAspectRatio="none"' + (on ? '' : ' opacity=".55"') + '/>'
-      + '<rect x="' + (x+3) + '" y="' + (y+35) + '" width="19" height="14.25" fill="none" stroke="#c9d3ce" stroke-width=".6"/>';
+    // 右のハート（幅24・高さ13.5）と同じ大きさ・同じ高さで、頭をはさんで左右対称
+    var X = x + 6.5, Y = y + 28.75, id = 'fl' + Math.round(x) + '_' + Math.round(y), r = 'x="' + X + '" y="' + Y + '" width="24" height="13.5"';
+    return '<g' + (on ? '' : ' opacity=".55"') + '><clipPath id="' + id + '"><rect ' + r + ' rx="4"/></clipPath><image href="https://www.apu2.com/worksheets/assets/cflags/' + cc + '.svg" x="' + X + '" y="' + (Y - 2.25) + '" width="24" height="18" clip-path="url(#' + id + ')"/>'
+      + '<rect ' + r + ' rx="4" fill="none" stroke="#b9c5bf" stroke-width=".8"/></g>';
   }
 
   // 休憩中のしるし：机の上にコーヒー（湯気）と、頭の上の Zz
@@ -1169,7 +1171,8 @@ document.getElementById('ap-lang').addEventListener('change', function(){
       + '<path d="M' + (ix+1) + ' ' + (iy+7) + 'h11v5.5a4 4 0 0 1-4 4h-3a4 4 0 0 1-4-4z" fill="#a8672a"/>'
       + '<path d="M' + (ix+12) + ' ' + (iy+8.5) + 'a2.6 2.6 0 0 1 0 5.2" fill="none" stroke="#a8672a" stroke-width="1.5"/>';
   }
-  function zzMark(x, y){
+  function zzMark(x, y, low){
+    if(low) return '<g class="zz"><text x="' + (x+9) + '" y="' + (y+60) + '" font-size="9" font-weight="800" fill="#7b93c9">z</text><text x="' + (x+14) + '" y="' + (y+54) + '" font-size="12" font-weight="800" fill="#7b93c9">Z</text></g>';   // 国旗があるときは、その下に
     return '<g class="zz"><text x="' + (x+23) + '" y="' + (y+36) + '" font-size="9" font-weight="800" fill="#7b93c9">z</text><text x="' + (x+28) + '" y="' + (y+29) + '" font-size="12" font-weight="800" fill="#7b93c9">Z</text></g>';
   }
 
@@ -1201,7 +1204,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     }
     // 名前
     s += '<text x="' + (x+42) + '" y="' + (y+80) + '" text-anchor="middle" font-size="15" font-weight="700" fill="' + (p.brk ? '#9aa7a2' : p.me ? '#c76f00' : '#233') + '">' + esc(cutName(p.n)) + '</text>';
-    if(p.brk) s += zzMark(x, y);
+    if(p.brk) s += zzMark(x, y, !!cc);
     s += '<rect class="hit" x="' + x + '" y="' + y + '" width="84" height="84"/>';
     s += '</g>';
     return s;
