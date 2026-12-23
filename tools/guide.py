@@ -10,7 +10,7 @@ sync_db.py puts the guide after body_html (first line "!replace": instead of bod
   python3 tools/guide.py next us/math [n]      units without a guide yet, in page order
 
 Format
-  ## Heading / ### Small heading         {3/4} = fraction         **bold**
+  ## Heading / ### Small heading         {3/4} = fraction         **bold**  *italic*
   - item          1. step                | a | b |  (first row = header)
   ::: Example title                      worked example; ? question, = answer, other lines = working
   ? 7 x 8 = ?
@@ -45,7 +45,8 @@ def inline(s):
     s = re.sub(r"(\d+) (\{\d+/\d+\})", r"<span style='white-space:nowrap'>\1\2</span>", s)   # a mixed number stays together
     s = re.sub(r"\{(\w+)/(\w+)\}", r"<span class='fr'><span class='fn'>\1</span><span class='fd'>\2</span></span>", s)
     s = re.sub(r"([\w)])\^(\d+)", r"\1<sup>\2</sup>", s)
-    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    return re.sub(r"(?<![\w*])\*([^*<>]+?)\*(?![\w*])", r"<i>\1</i>", s)
 
 
 def fig(svg, w, h, label, cap):

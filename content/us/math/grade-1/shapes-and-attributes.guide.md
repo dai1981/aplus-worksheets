@@ -2,7 +2,7 @@
 
 A detective looks for clues. For shapes there are two important ones: **How many sides? How many corners?** The color is no clue. A red triangle can paint itself blue, and it is still a triangle.
 
-!poly 0,0;3,0;1.5,3 0,0;3,0;0,2 0,0;4,0;3,1 | Three triangles. They look very different, but all of them have 3 sides and 3 corners.
+!poly 0,3;3,3;1.5,0 0,2;3,2;0,0 0,1;4,1;3,0 | Three triangles. They look very different, but all of them have 3 sides and 3 corners.
 
 ## What a shape must have
 
