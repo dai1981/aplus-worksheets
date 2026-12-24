@@ -10,6 +10,9 @@ Pictures from Australian classrooms for the guides (used by guide.py):
   !scale Snow_in_Darwin:0 Heads:50 | c  chance scale from impossible (0) to certain (100)
   !tally AFL:8 Netball:7 | c            tally marks with a frequency column
   !picto 2 AFL:8 Netball:7 | c          pictograph, one circle = 2 (half circles are drawn)
+  !trend 0 5 30 6_am:14 8_am:16 / Perth 10 12 | c   line graph: lowest, step, greatest, points; / name and values = second line (then name the first: 6_am:14 … =Hobart)
+  !prot 50 | !prot 130 L | c            protractor with an angle (L = the other arm points left); the two readings are coloured
+  !cnet .A../BCDE/.F.. ##/## | c        patterns of squares (nets): rows from the top, . = empty, # = no letter
 Numbers in the Australian guides are written 4536 and 45 307 (a space, never a comma): tidy() puts a fixed space in, and changes 45,307 inside pictures."""
 import math
 import re
@@ -190,14 +193,78 @@ def picto(a, cap, fig):
     return fig(s, max(W, 446), y + 40, "pictograph, one circle = %d: " % k + ", ".join(t.replace("_", " ").replace(":", " ") for t in a[1:]), cap)
 
 
-FIG = dict(mab=mab, aucoins=aucoins, empty=empty, gmap=gmap, spin=spin, bag=bag, scale=scale, tally=tally, picto=picto)
+def trend(a, cap, fig):
+    lo, st, hi = [float(v) for v in a[:3]]; rest = " ".join(a[3:]).split(" / ")
+    one = rest[0].split(); nm = ""
+    if one[-1][0] == "=":
+        nm = one.pop()[1:]
+    labs = [p.rsplit(":", 1)[0].replace("_", " ") for p in one]; S = [(nm, [float(p.rsplit(":", 1)[1]) for p in one])]
+    for r in rest[1:]:
+        q = r.split(); S.append((q[0], [float(v) for v in q[1:]]))
+    n = len(labs); H = 190; dx = 360 / max(1, n - 1); X = lambda i: 62 + dx * i; Y = lambda v: 24 + H - H * (v - lo) / (hi - lo)
+    s = ""
+    v = lo
+    while v <= hi + 1e-9:
+        s += "<path d='M56 %.1fH%d' stroke='%s' stroke-width='1'/>" % (Y(v), 430, "#d5ddd8") + _t(48, Y(v) + 5, ("%g" % v if v < 1e4 else "{:,}".format(int(v))), 13, INK, "end")
+        v += st
+    s += "<path d='M56 16V%dH434' fill='none' stroke='%s' stroke-width='2'/>" % (24 + H, INK)
+    for i, l in enumerate(labs):
+        s += "<path d='M%.1f %dv5' stroke='%s' stroke-width='1.6'/>" % (X(i), 24 + H, INK) + T(X(i), 46 + H, l, 13)
+    for k, (m, V) in enumerate(S):
+        c = (G, O)[k]
+        assert len(V) == n, (m, len(V), n)
+        s += "<path d='M%s' fill='none' stroke='%s' stroke-width='3' stroke-linejoin='round'%s/>" % ("L".join("%.1f %.1f" % (X(i), Y(v)) for i, v in enumerate(V)), c, " stroke-dasharray='7 5'" if k else "")
+        s += "".join("<circle cx='%.1f' cy='%.1f' r='4.5' fill='%s'/>" % (X(i), Y(v), c) for i, v in enumerate(V))
+        if m:
+            x = 90 + 170 * k
+            s += "<path d='M%d %dh34' stroke='%s' stroke-width='3'%s/>" % (x, 68 + H, c, " stroke-dasharray='7 5'" if k else "") + _t(x + 42, 73 + H, m.replace("_", " "), 14, INK, "start")
+    d = "; ".join((m.replace("_", " ") + ": " if m else "") + ", ".join("%s %g" % (l, v) for l, v in zip(labs, V)) for m, V in S)
+    return fig(s, 446, (84 if S[0][0] else 58) + H, "line graph: " + d, cap)
+
+
+def prot(a, cap, fig):
+    d = int(a[0]); left = "L" in a; ang = 180 - d if left else d      # ang: from the right, anticlockwise
+    cx, cy, r = 190, 178, 150; P = lambda g, q: (cx + q * math.cos(math.radians(g)), cy - q * math.sin(math.radians(g)))
+    s = "<path d='M%d %dA%d %d 0 0 1 %d %dZ' fill='#eef6f1' stroke='%s' stroke-width='2'/>" % (cx - r, cy, r, r, cx + r, cy, INK)
+    for g in range(0, 181, 5):
+        x, y = P(g, r); u, w = P(g, r - (10 if g % 10 == 0 else 6))
+        s += "<path d='M%.1f %.1fL%.1f %.1f' stroke='%s' stroke-width='1.2'/>" % (x, y, u, w, INK)
+    z = ""
+    for g in range(0, 181, 10):
+        for q, v, inner in ((r - 20, 180 - g, 0), (r - 42, g, 1)):
+            x, y = P(g, q); good = (inner == 0) == left; on = g == ang
+            h = T(x, y + 4 - (8 if g in (0, 180) else 0), v, 15 if on else 10, ("#c93c37" if not good else G) if on else (INK if good else "#8a948e"), on)
+            z += h.replace("<text", "<text stroke='#fff' stroke-width='5' stroke-linejoin='round' paint-order='stroke'") if on else h
+    x, y = P(ang, r + 26)
+    s += "<path d='M%.1f %.1fL%d %dH%d' fill='none' stroke='%s' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/>" % (x, y, cx, cy, cx + (-r - 24 if left else r + 24), O) + z
+    s += "<circle cx='%d' cy='%d' r='5' fill='%s'/>" % (cx, cy, INK)
+    return fig(s, 380, 192, "protractor measuring an angle of %d degrees" % d, cap)
+
+
+def cnet(a, cap, fig):
+    s, x, H, q = "", 6, 0, 34; C = "#cfe8d8"
+    for net in a:
+        rows = net.split("/"); w = max(len(r) for r in rows); H = max(H, len(rows))
+        for j, r in enumerate(rows):
+            for i, c in enumerate(r):
+                if c != ".":
+                    s += "<rect x='%d' y='%d' width='%d' height='%d' fill='%s' stroke='%s' stroke-width='2'/>" % (x + i * q, 6 + j * q, q, q, C, INK)
+                    if c != "#":
+                        s += T(x + i * q + q / 2, 6 + j * q + q / 2 + 6, c, 17)
+        x += w * q + 28
+    return fig(s, x - 22, H * q + 12, "%d pattern%s of squares" % (len(a), "" if len(a) == 1 else "s"), cap)
+
+
+FIG = dict(trend=trend, prot=prot, cnet=cnet, mab=mab, aucoins=aucoins, empty=empty, gmap=gmap, spin=spin, bag=bag, scale=scale, tally=tally, picto=picto)
 
 _SP = re.compile(r"(?<![\d.,\u00a0])(?<!\d )(\d{1,3})((?: \d{3})+)(?![\d])")
 
 
 def join(src):
     """45 307 -> 45307, so that the sums can be checked"""
-    return _SP.sub(lambda m: m.group(0).replace(" ", ""), src)
+    j = lambda x: _SP.sub(lambda m: m.group(0).replace(" ", ""), x)
+    # in a picture line only the caption is text (!draw 340 150 is a width and a height)
+    return "\n".join(l[:l.index("|")] + j(l[l.index("|"):]) if l[:1] == "!" and "|" in l else j(l) for l in src.split("\n"))
 
 
 def _com(m):
