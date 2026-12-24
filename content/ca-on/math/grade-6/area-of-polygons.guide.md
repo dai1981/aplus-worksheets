@@ -10,7 +10,7 @@ You only need one formula by heart: length × width. All the others are made wit
 
 ## The height is straight up
 
-!geo A=0,0 B=9,0 C=12,4 D=3,4 -H=3,0 [ABCD] AB:9_m BC CD DA:5_m ~DH:4_m | Base 9 m, height 4 m, side 5 m. The area is 36 m². You don't need the 5.
+!geo A=0,0 B=9,0 C=12,4 D=3,4 -P=6,0 -Q=6,4 [ABCD] AB:9_m BC CD DA:5_m ~PQ:4_m | Base 9 m, height 4 m, side 5 m. The area is 36 m². You don't need the 5.
 
 The slanted side is there to tempt you. The height always meets the base at a right angle, like you when somebody measures how tall you are. Leaning doesn't count.
 
