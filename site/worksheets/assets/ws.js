@@ -1038,7 +1038,7 @@
     r.className = "fq-r " + (right ? "ok" : "ng");
     r.innerHTML = '<p><span class="k">' + t(right ? "ok" : "ng") + "</span> " + (right || it.c[0] === "✓" ? "" : t("ans") + " <b>" + it.c[0] + "</b>") + "</p>" + (ex ? "<p>" + ex + "</p>" : "")
       + (right && !last ? "" : '<button type="button" class="sn-next">' + t(last ? "result" : "next") + "</button>");
-    var tip = box.querySelector(".fq-t"), go = box.querySelector(".fq-go"), nx = r.querySelector(".sn-next");
+    var tip = box.querySelector(".fq-t"), go = box.querySelector(".fq-b"), nx = r.querySelector(".sn-next");
     if (tip) box.removeChild(tip);
     if (go) box.removeChild(go);
     box.appendChild(r);
