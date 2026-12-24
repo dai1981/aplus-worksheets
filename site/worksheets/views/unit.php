@@ -73,6 +73,7 @@ site_header($crumbs);
 <?php if ($next): ?>    <a class="nx" href="<?= url($gbase . $next['slug'] . '/') ?>"><?= h(T('mix_next')) ?><small><?= h($next['short_title']) ?></small></a>
 <?php endif; ?>
   </nav>
+<?php if ($FIG) echo lab_html($FIG);   // free play with the figure of this unit ?>
   <a class="lv-mini" href="<?= url($gbase) ?>"<?= rank_attrs($seg[0], $seg[1], $seg[2], $siblings, gs($grade['name'], $subject['name']), 'mini') ?>></a>
   <div class="mx-title">
 <?= $TITLE ?>  </div>

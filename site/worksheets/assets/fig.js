@@ -224,5 +224,5 @@ function tab(n,go){[].forEach.call(tb,function(b){var on=b.getAttribute("data-ta
 var half=null;try{half=localStorage.getItem("wsr:"+X.key+"-mix")}catch(e){}
 if(half||/[?&](mq|room)=/.test(location.search))tab("quiz");
 ask();
-window.FIGT={T:T,NETS:NETS,BAD:BAD,cells:cells,isCube:isCube,opp:opp,boxnet:boxnet,cur:function(){return cur},draw:draw,check:check,next:next,set:function(u){i=0;done=0;wrong=0;tr=0;u=u.split(":");cur=T[u[0]](u[1]);$("fgq").innerHTML=cur.q;msg("");draw();ready()},state:function(){return{i:i,done:done,tr:tr,right:right}}};
+window.FIGT={H:{P:P,A:A,ln:ln,pg:pg,tx:tx,dot:dot,arc:arc,mark:mark,grid:grid,snap:snap,clamp:clamp,r2:r2,dif:dif,area:area,ev:ev,D:D,RED:RED,BLU:BLU,GRN:GRN,ORG:ORG,INK:INK,still:still},T:T,NETS:NETS,BAD:BAD,cells:cells,isCube:isCube,opp:opp,boxnet:boxnet,cur:function(){return cur},draw:draw,check:check,next:next,set:function(u){i=0;done=0;wrong=0;tr=0;u=u.split(":");cur=T[u[0]](u[1]);$("fgq").innerHTML=cur.q;msg("");draw();ready()},state:function(){return{i:i,done:done,tr:tr,right:right}}};
 })();
