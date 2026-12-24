@@ -32,7 +32,7 @@ If it doesn't start at 0, the end number is *not* the length.
 
 A fence around a yard. Lights around a window. Tape around a hockey rink. The distance all the way around is the **perimeter**.
 
-!geo A=0,0 B=8,0 C=8,3 D=0,3 [ABCD] AB:8_m BC:3_m | A rectangle, 8 m long and 3 m wide.
+!geo A=0,0 B=8,0 C=8,3 D=0,3 [ABCD] AB:8_m BC:3_m CD DA | A rectangle, 8 m long and 3 m wide.
 
 ::: Walk around it
 ? The picture shows only 8 m and 3 m.
