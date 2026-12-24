@@ -3718,8 +3718,8 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - 型を足す：T.xxx が {q, s, ans, ok, no, ex, h, draw} を返す。JS・CSS を変えたら FIG_VER を上げる
 - 英語漬け.com（/sansu/・/sugaku/ の図形30ページ）も同じ fig.js・fig-lab.js：ことばは t/ja.txt・ja-chu.txt（中学、π）・ja-kid.txt（小学）、ページの一覧とふりがなは `tools/fig/ja.py`。`python3 tools/fig/ja.py 出力フォルダ` で common/js/fig.js・fig-main.js を作り、ユーザーに送る（common.js に1行足すだけで、HTML と sansu-quiz.js は直さない）
 - 途中の10問クイズ（wsr:）がある人と ?mq= で来た人には、クイズのタブを先に出す
-- **10問クイズの中の図の問題（US・UK の算数、2026-12-24）**：単位の換算・数直線・時計・分数・グラフなどを動かして答える問題が、10問に3つ入る（3問で1、5問で2、20問以上で6）。点数・ランキング・続きからに入り、復習の記録（wsm:）には残さない（毎回ちがう数）。`assets/fig-num.js`（型 T.*、FIGQ、クイズの下の lab は FIGLX で fig-lab.js に足す）、ws.js の withFigs・figHit、`inc/fig.php` の num_unit・num_open。図形の単元は fig.js の型（net のほか）がそのままクイズにも入る
-  - 単元と型の表は `tools/fig/units_num.py`、ことばは `tools/fig/n/{言語}.txt`（en-gb は1行目 @en でちがう行だけ）→ `python3 tools/fig/build_num.py`（inc/fig/num-{国}.json・n/{言語}.json）。ほかの国は、ことばのファイルと units_num.py の表を足す。JS を変えたら FIG_VER、ws.js は ASSET_VER。GA4 は quiz_figure（fig_type・fig_ok）
+- **10問クイズの中の図の問題（US・UK・AU の算数、2026-12-24。guide を書く国には必ず先にこれを入れる）**：単位の換算・数直線・時計・分数・グラフなどを動かして答える問題が、10問に3つ入る（3問で1、5問で2、20問以上で6）。点数・ランキング・続きからに入り、復習の記録（wsm:）には残さない（毎回ちがう数）。`assets/fig-num.js`（型 T.*、FIGQ、クイズの下の lab は FIGLX で fig-lab.js に足す）、ws.js の withFigs・figHit、`inc/fig.php` の num_unit・num_open。図形の単元は fig.js の型（net のほか）がそのままクイズにも入る
+  - 単元と型の表は `tools/fig/units_num.py`、ことばは `tools/fig/n/{言語}.txt`（en-gb は1行目 @en でちがう行だけ）→ `python3 tools/fig/build_num.py`（inc/fig/num-{国}.json・n/{言語}.json）。ほかの国は、ことばのファイルと units_num.py の表を足す。国の設定は units_num.CC の o：cur（usd・gbp・aud。硬貨と札は fig-num.js の CUR）・sep（この数から桁を区切る。AU は 10000）・th（区切りの文字）・tsep（時刻）。図には今の値の枠・Hint（hi_型_種類）・矢印ボタン（c.nud）を付ける。JS を変えたら FIG_VER、ws.js は ASSET_VER。GA4 は quiz_figure（fig_type・fig_ok）
 - 効果は GA4 の fig_start・fig_answer・fig_complete・fig_to_quiz・fig_tab（fig_unit つき）と quiz_start・quiz_complete でくらべる。2027年1月上旬に見る
 
 ## 角度を3Dで動かすページ（2026-12-24）

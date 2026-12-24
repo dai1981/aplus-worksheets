@@ -3,7 +3,8 @@ Question types: fig-num.js T.* with arguments (nl:add:20). Lab: "name", "name:fi
 Units in inc/fig/{country}.json (geometry: fig.js) and the 40 units of inc/solved-trial.json are left out."""
 import json, os, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", "subject": "maths", "o": {"cur": "gbp"}}}
+CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", "subject": "maths", "o": {"cur": "gbp"}},
+      "au": {"lang": "en-au", "subject": "maths", "o": {"cur": "aud", "sep": 10000, "th": "\u00a0"}}}
 UNITS = {}
 UNITS["us"] = """
 [kindergarten]
@@ -349,6 +350,158 @@ product-and-quotient-rules|tan|calc=tan
 radians-arcs-and-sectors|uc:rad uc:deg|uc
 sequences-and-series|nl:seq:geo nl:nth|line=hop
 trigonometric-functions-and-formulae|uc:val sine|uc
+"""
+UNITS["au"] = """
+[foundation]
+numbers-to-20|frame:show:20|ten=fr10
+subitising-to-5|frame:show:5 frame:add:5|ten=fr10
+counting-and-comparing-collections|nl:cmp:10 frame:show|ten=fr10
+part-part-whole-to-10|frame:make10 frame:add:10|ten=fr10
+adding-and-taking-away|frame:add:10 frame:sub:10|ten=fr10
+sorting-and-data|data:tally|
+[year-1]
+numbers-to-120|nl:more:1 nl:hop:10 nl:more:10|line=hop
+tens-and-ones|ten:2 ten:ex ten:teen|ten=b10
+addition-and-subtraction-within-20|frame:add:20 nl:add:20 frame:sub:20|ten=fr10
+skip-counting-by-2s-5s-and-10s|nl:hop:lo nl:hop:10|line=hop
+word-problems-and-money|nl:add:20 money:small|line=add20
+sharing-and-grouping|arr:add|array=mul
+data-and-tally-marks|data:tally|
+[year-2]
+place-value-to-1000|ten:3 ten:2 nl:int:1000|ten=b10
+addition-and-subtraction-facts-to-20|nl:add:20 frame:add:20 frame:sub:20|ten=fr10
+adding-and-subtracting-2-digit-numbers|nl:add:100 nl:more:10|line=add100
+word-problems-and-number-sentences|nl:add:100 bal:eq|line=add100
+twos-doubling-and-halving|nl:hop:lo arr:add|array=mul
+multiplying-and-dividing-with-groups|arr:mul:lo arr:div:lo|array=mul
+money|money:mid money:small|
+halves-quarters-and-eighths|shade:part:lo|frac=one
+number-patterns|nl:hop:lo nl:hop:10|line=hop
+telling-the-time-to-the-quarter-hour|clock:q clock:half clock:h|clock=read
+data-tables-and-graphs|data:bar:1 data:pic data:tally|
+[year-3]
+place-value-to-10000|ten:3 shift:mul10:w nl:near:1000|ten=b10
+adding-and-subtracting|nl:add:1000 nl:more:100|ten=b10
+mental-strategies-and-number-sentences|nl:add:100 bal:eq nl:more:100|line=add100
+multiplication-facts-3-4-5-and-10|arr:mul nl:hop|array=mul
+multiplying-and-dividing|arr:div arr:mul|array=mul
+fractions|shade:part nl:frac shade:eq|frac=one,cmp
+money|money:big money:change|
+measuring-length-mass-and-capacity|conv:cm+mm+kg+L:r conv:cm+mm+kg+L:e|units=cm,mm,kg,L
+telling-the-time|clock:one clock:five:w clock:el|clock
+data-and-graphs|data:bar data:pic|
+[year-4]
+multiplication-facts-to-10-x-10|arr:mul nl:hop|array=mul
+decimals-tenths-and-hundredths|nl:dec nl:dec:2 pct:d+f|pct=grid
+equivalent-fractions|shade:eq nl:frac|frac=one,cmp
+multiplication-and-division-strategies|arr:mul arr:div|array=big
+adding-and-subtracting-large-numbers|nl:add:1000 nl:more:100|ten=b10
+multiplying-and-dividing-by-10-and-100|shift:mul+div:w|slide
+counting-by-fractions-and-mixed-numerals|nl:mixed nl:frac:up|frac=one
+rounding-and-estimation|nl:round:10 nl:round:100 nl:round:1000|line=round
+money-and-financial-problems|money:big money:change|
+number-sentences-addition-and-subtraction|bal:eq nl:add:100|line=add100
+reading-scales-and-temperature|conv:cm+mm+kg+L:r nl:temp conv:cm+mm+kg+L:e|units=cm,mm,kg,L
+time-am-pm-and-duration|clock:el clock:one clock:five:w|clock
+data-and-graphs|data:bar data:pic|
+chance|nl:likely shade:prob|chance
+[year-5]
+decimals|nl:dec:2 nl:roundd:1 shift:div|slide
+factors-and-multiples|arr:fac nl:hop:any|array=mul
+comparing-fractions|nl:mixed shade:eq nl:frac:up|frac=cmp,one
+percentages|pct:p+d+f ratio:pct|pct=grid,of
+adding-and-subtracting-fractions|shade:add shade:sub|frac=add
+multiplication|arr:mul shift:mul:w|array=big
+division|arr:div shift:div:w|array=mul
+estimation-and-money-problems|nl:round:1000 money:change nl:round:100|line=round
+number-sentences-multiplication-and-division|bal:one arr:div|bal
+metric-units|conv:km+cm+mm+kg+L shift:convS+convB conv:cm+mm+kg+L:e|units=km,cm,mm,kg,L
+12-and-24-hour-time|clock:24 clock:el clock:one|clock
+line-graphs-and-data|rate:dt data:bar|
+chance|shade:prob nl:likely|chance
+[year-6]
+integers-and-negative-numbers|nl:neg nl:temp nl:opp|line=neg
+prime-composite-and-square-numbers|arr:fac nl:hop:any|array=mul
+comparing-and-ordering-fractions|nl:mixed shade:eq nl:nfrac|frac=cmp
+adding-and-subtracting-fractions|shade:addu shade:subu|frac=add
+adding-and-subtracting-decimals|nl:dec:2 nl:roundd:1 nl:dec|pct=grid
+multiplying-and-dividing-decimals-by-powers-of-10|shift:mul+div|slide
+percentages-of-quantities|ratio:pct pct:p nl:ofn|pct=of,grid
+estimation-and-financial-problems|nl:round:1000 money:change nl:roundd:1|line=round
+multiplying-and-dividing-larger-numbers|shift:mul:w shift:div:w arr:div|array=big
+number-patterns|nl:seq nl:nth|line=hop
+order-of-operations-and-equations|bal:eq bal:one|bal
+converting-metric-units|conv:km+cm+mm+kg+L shift:convS+convB|units=km,cm,mm,kg,L
+timetables-and-itineraries|clock:24 clock:el|clock
+interpreting-data|data:bar data:pie|
+probability|nl:likely shade:prob:pct shade:prob|chance
+[year-7]
+square-numbers-and-square-roots|nl:root|
+prime-factorisation-and-index-notation|arr:fac nl:lcm|array=mul
+fractions-decimals-and-percentages|pct:p+d+f nl:fdp|pct=grid
+rounding-and-estimation|nl:roundd:01 nl:roundd:1 nl:round:1000|line=round
+adding-and-subtracting-fractions|shade:addu shade:subu|frac=add
+multiplying-and-dividing-fractions|fxf shade:divu|frac=mul
+percentages-and-discounts|ratio:pct ratio:whole pct:p|pct=of,chg
+adding-and-subtracting-integers|nl:add:neg nl:subn nl:temp|line=neg
+ratios|ratio:rec ratio:scale|ratio
+formulas-and-substitution|nl:nth rate:prop|
+algebraic-expressions|tiles:exp nl:nth|tiles=exp
+solving-linear-equations|bal:one bal:two|bal
+mean-median-mode-and-range|data:mean data:median|data=mean,dots
+stem-and-leaf-plots|data:median|data=dots
+probability|shade:prob:pct nl:likely shade:prob|chance
+[year-8]
+irrational-numbers-and-recurring-decimals|nl:irr nl:root|
+integers-and-rational-numbers|nl:add:neg nl:mulneg nl:nfrac nl:subn|line=neg
+percentages-profit-and-loss|ratio:pct ratio:whole|pct=chg,of
+expanding-and-factorising|tiles:exp tiles:fac|tiles=exp
+linear-equations|bal:both bal:two|bal
+linear-inequalities|ineq ineq:solve|
+time-zones-and-duration|clock:el clock:24|clock
+rates|ratio:rate rate:dt+water+pay|ratio=line
+sampling-and-data|data:median data:mean|data=dots,mean
+probability-of-two-events|venn:lo venn shade:prob|chance
+[year-9]
+real-numbers-and-surds|nl:irr nl:root|
+expanding-and-factorising-quadratics|tiles:fac tiles:exp|tiles=exp
+quadratic-graphs|shiftg:sq|graph=par
+real-life-graphs|rate:dt+water+pay|graph=line
+scientific-notation|shift:sci|slide
+ratio-rates-and-best-buys|ratio:rec ratio:rate|ratio
+comparing-data-sets|data:mean data:median|data=dots,mean
+compound-events-and-tree-diagrams|shade:prob venn|chance
+[year-10]
+simultaneous-equations|sys:show sys|graph=sys
+inequalities|ineq:solve ineq|
+exponential-and-other-non-linear-graphs|expo shiftg:exp circ:o|graph=exp,circ
+growth-and-decay|expo|graph=exp
+box-plots|data:median data:q1 data:q3|data=dots
+scatterplots-and-correlation|data:fit|data=fit
+venn-diagrams-and-conditional-probability|venn|
+solving-quadratic-equations|tiles:fac tiles:sq|tiles
+[year-11]
+quadratics|shiftg:sq tiles:sq|graph=par
+equations-and-inequalities|ineq:solve sys|graph=sys
+polynomials-and-the-factor-theorem|shiftg:cub|graph=shift
+graphs-and-transformations|shiftg:abs+sq+cub+rec|graph=shift
+straight-lines-and-circles|circ line:st line:par|graph=circ,line
+probability|venn|chance
+trigonometry|sine:lo:deg uc:val|graph=sine
+radians-arcs-and-sectors|uc:rad uc:deg|uc
+exponentials-and-logarithms|nl:log expo shiftg:exp|graph=exp
+sequences-and-series|nl:seq nl:seq:geo nl:nth|line=hop
+differentiation|tan|calc=tan
+vectors|vec:tip vec:add+sub+scal|vec
+[year-12]
+differentiation-techniques|tan|calc=tan
+integration|integ|calc=area
+conditional-probability|venn|
+normal-distribution|data:norm|data=norm
+functions-and-modulus|shiftg:abs|graph=shift
+trigonometric-functions-and-formulae|uc:val sine|uc
+integration-techniques|integ|calc=area
+kinematics|rate:vt|calc=area
 """
 def for_country(cc):
     sub = CC[cc]["subject"]; out = {}; g = None
