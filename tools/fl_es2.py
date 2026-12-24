@@ -386,12 +386,17 @@ QW_EN = {"Cómo": "how / what", "Dónde": "where", "Cuántos": "how many", "Cuá
          "Qué": "what", "Con quién": "who … with", "A qué hora": "at what time"}
 
 
+# question words that would also be possible in that question
+QW_ALSO = {"¿____ es tu profesor?": ["Cuál"], "¿____ es esa chica?": ["Cuál"], "¿____ vas?": ["Dónde", "Cuándo"], "¿____ son tus amigos?": ["Cuáles", "Cómo"],
+           "¿____ libro prefieres, este o ese?": ["Cuál"], "¿____ termina la película?": ["Cuándo"], "¿____ de estos zapatos te gustan?": ["Cuál"]}
+
+
 def qword_maker():
     rows = [r for r in QW if S.REG == "es" or "colegio" not in r[0]]
     def mk(R):
         q, a, ans_ = R.choice(rows)
         if R.random() < 0.7:
-            w = near(a, [x for x in QW_EN if x != a and QW_EN[x] != QW_EN[a]], R)
+            w = near(a, [x for x in QW_EN if x != a and QW_EN[x] != QW_EN[a] and x not in QW_ALSO.get(q, ())], R)
             return item("Choose the question word. Answer: “%s” %s" % (ans_, b(q)), a, w, "%s means %s: %s" % (b(a), QW_EN[a], b(q.replace("____", a))))
         w = near(QW_EN[a], [QW_EN[x] for x in QW_EN if QW_EN[x] != QW_EN[a]], R)
         return item("What does %s mean in %s?" % (b(a.lower() if a not in ("Qué",) else a), b(q.replace("____", a))), QW_EN[a], w,
@@ -400,7 +405,7 @@ def qword_maker():
 
 
 # ------------------------------------------------------------------ possessives, demonstratives
-POSS = {0: ("mi", "mis", "my"), 1: ("tu", "tus", "your"), 2: ("su", "sus", "his / her / its"), 3: ("nuestro", "nuestros", "our"),
+POSS = {0: ("mi", "mis", "my"), 1: ("tu", "tus", "your (tú)"), 2: ("su", "sus", "his / her / its"), 3: ("nuestro", "nuestros", "our"),
         4: ("vuestro", "vuestros", "your (plural)"), 5: ("su", "sus", "their")}
 OBJ = [("casa", "f"), ("perro", "m"), ("coche", "m"), ("bicicleta", "f"), ("profesor", "m"), ("abuela", "f"), ("libro", "m"), ("mochila", "f"),
        ("hermano", "m"), ("hermana", "f"), ("ciudad", "f"), ("jardín", "m"), ("amigo", "m"), ("amiga", "f"), ("habitación", "f"), ("gato", "m")]

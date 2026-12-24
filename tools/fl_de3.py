@@ -88,18 +88,18 @@ def modal_maker(tenses=("pres",), verbs=("können", "müssen", "dürfen", "solle
         if t == "prat":
             wr += [TAB[key]["pres"].split()[p], TAB[key]["k2"].split()[p]]
         sent = "%s ____ %s." % (s, c)
-        return item("Complete with %s (%s%s): %s" % (b(v), MODAL_EN[v], ", simple past" if t == "prat" else "", b(sent)), ans, near(ans, [w for w in dict.fromkeys(wr) if w != ans], R),
+        return item("Complete with %s (%s%s): %s" % (b(v), MODAL_EN[v], ", simple past" if t == "prat" else ", present" if v != "möchten" else "", b(sent)), ans, near(ans, [w for w in dict.fromkeys(wr) if w != ans], R),
                     "%s → %s; the infinitive goes to the end: %s." % (b(PNAME[p].split(" (")[0]), b(ans), b(sent.replace("____", ans))) +
                     (" The ich and er forms of modals have no ending: ich kann, er kann." if t == "pres" and p in (0, 2) and v != "möchten" else "") +
                     (" Modals lose the umlaut in the simple past: %s." % b(TAB[key]["prat"].split()[0]) if t == "prat" and key in ("können", "müssen", "dürfen", "mögen") else ""))
     return mk
 
 
-MODAL_MEAN = [("Du ____ hier nicht rauchen. (not allowed)", "darfst", ["musst", "kannst", "willst"]), ("Ich ____ morgen früh aufstehen. (have to)", "muss", ["darf", "will", "kann"]),
+MODAL_MEAN = [("Du ____ hier nicht rauchen. (not allowed)", "darfst", ["musst", "magst", "willst"]), ("Ich ____ morgen früh aufstehen. (have to)", "muss", ["darf", "will", "kann"]),
               ("____ du schwimmen? (able to)", "Kannst", ["Musst", "Darfst", "Sollst"]), ("Wir ____ nach Italien fahren. (want to)", "wollen", ["müssen", "dürfen", "sollen"]),
               ("Der Arzt sagt, ich ____ mehr schlafen. (supposed to)", "soll", ["will", "darf", "kann"]), ("Ich ____ einen Tee, bitte. (would like)", "möchte", ["mag", "will", "muss"]),
               ("Du ____ keine Hausaufgaben machen, es sind Ferien. (don’t have to)", "musst", ["darfst", "sollst", "kannst"]),
-              ("Ihr ____ jetzt nach Hause gehen. (are allowed to)", "dürft", ["müsst", "wollt", "könnt"]), ("Er ____ sehr gut Gitarre spielen. (can)", "kann", ["muss", "darf", "will"]),
+              ("Ihr ____ jetzt nach Hause gehen. (are allowed to)", "dürft", ["müsst", "wollt", "sollt"]), ("Er ____ sehr gut Gitarre spielen. (can)", "kann", ["muss", "darf", "will"]),
               ("____ ich bitte das Fenster öffnen? (may I)", "Darf", ["Muss", "Will", "Soll"]), ("Ich ____ keine Tomaten. (like)", "mag", ["möchte", "will", "kann"]),
               ("Was ____ ich tun? (should)", "soll", ["darf", "mag", "will"])]
 
@@ -189,7 +189,7 @@ def imper_maker(kinds=("du", "ihr", "Sie")):
         c2 = c
         if k == "du":
             ans = "%s %s!" % (cap(du), c)
-            w = ["%s du %s!" % (cap(du), c), "%s %s!" % (cap(S.pres_forms(base_inf, V[v]["chg"] if v in V else "")[1]), c), "%s %s!" % (cap(ihr), c)]
+            w = ["%s %s!" % (cap(base_inf), c), "%s %s!" % (cap(S.pres_forms(base_inf, V[v]["chg"] if v in V else "")[1]), c), "%s %s!" % (cap(ihr), c)]
             if v in V and V[v]["chg"] and not V[v]["chg"].split("/")[0].startswith(("ä", "fä", "lä", "sch", "tr", "w", "f")):
                 pass
             e = "The du-command is the stem without -st and without du: %s." % b(ans)
@@ -199,7 +199,7 @@ def imper_maker(kinds=("du", "ihr", "Sie")):
                 e += " a → ä verbs do not keep the umlaut: %s." % b(du)
         elif k == "ihr":
             ans = "%s %s!" % (cap(ihr), c)
-            w = ["%s ihr %s!" % (cap(ihr), c), "%s %s!" % (cap(du), c), "%s Sie %s!" % ("Seien" if v == "sein" else cap(base_inf), c)]
+            w = ["%s %s!" % (cap(base_inf), c), "%s %s!" % (cap(du), c), "%s Sie %s!" % ("Seien" if v == "sein" else cap(base_inf), c)]
             e = "The ihr-command is the ihr-form without ihr: %s." % b(ans)
         else:
             inf = SIE_IMP.get(v, cap(base_inf))
@@ -247,6 +247,8 @@ def pp_maker(kinds=("weak", "strong", "mixed", "nonge", "sep")):
 def aux_maker():
     def mk(R):
         v = R.choice(S.SEIN_V if R.random() < 0.5 else S.HABEN_V)
+        if v in S.BOTH_AUX:
+            return None
         a = V[v]["aux"]
         p, s, _, _ = S.subj(R)
         f = TAB[a]["pres"].split()[p]
@@ -488,7 +490,7 @@ def passive_maker(tenses=("pres", "prat")):
             en = "%s %s been %s." % (cap(en_s), "have" if pl else "has", en_pp)
             w = ["%s %s %s geworden." % (s, aux, pp), "%s %s %s worden." % (s, "haben" if pl else "hat", pp), "%s %s %s." % (s, "wurden" if pl else "wurde", pp)]
             e = "Perfect passive = %s + participle + %s (not geworden): %s." % (b("sein"), b("worden"), b(ans))
-        return item("Which sentence means “%s”?" % en, ans, w, e)
+        return item("Which sentence means “%s” (something is done to it: %s passive)?" % (en, {"pres": "present", "prat": "simple past"}.get(t, "perfect")), ans, w, e)
     return mk
 
 
@@ -508,9 +510,12 @@ def active_passive_maker():
     def mk(R):
         a, p = R.choice(rows)
         parts = p.split(" von ") if " von " in p else p.split(" vom ")
-        w = [p.replace(" wird ", " ist ").replace(" werden ", " sind ").replace(" wurde ", " war "), p.replace(" vom ", " durch den ").replace(" von ", " durch "),
-             re.sub(r" (wird|werden|wurde) ", " hat ", p)]
-        return item("Change to the passive: %s" % b(a), p, [x for x in dict.fromkeys(w) if x != p],
+        doer = a.split(" ")[:1] if a.split(" ")[0] in ("Goethe", "Mozart") else a.split(" ")[:2]
+        wrong_by = ("mit " + doer[0]) if len(doer) == 1 else "von " + S.low(" ".join(doer))
+        w = [re.sub(r" (wird|werden|wurden|wurde) ", lambda m: {"wird": " ist ", "werden": " sind ", "wurden": " waren ", "wurde": " war "}[m.group(1)], p),
+             re.sub(r" (?:vom|von) .* (\S+\.)$", lambda m: " %s %s" % (wrong_by, m.group(1)), p),
+             re.sub(r" (wird|werden|wurden|wurde) ", lambda m: " haben " if m.group(1) in ("werden", "wurden") else " hat ", p)]
+        return item("Change to the passive, using a form of %s in the same tense: %s" % (b("werden"), b(a)), p, [x for x in dict.fromkeys(w) if x != p],
                     "The object becomes the subject, the verb becomes %s + participle, and the doer goes after %s: %s." % (b("werden"), b("von + dative"), b(p)))
     return mk
 
@@ -519,7 +524,7 @@ def active_passive_maker():
 ZU = [("Ich habe keine Lust, ____ (schwimmen).", "zu schwimmen", ["schwimmen", "zu schwimmt", "um schwimmen"]),
       ("Es ist schwer, Deutsch ____ (lernen).", "zu lernen", ["lernen", "zu gelernt", "zu lerne"]),
       ("Ich versuche, früh ____ (aufstehen).", "aufzustehen", ["zu aufstehen", "aufstehen zu", "aufstehen"]),
-      ("Vergiss nicht, mich ____ (anrufen).", "anzurufen", ["zu anrufen", "anrufen", "an zu rufen."]),
+      ("Vergiss nicht, mich ____ (anrufen).", "anzurufen", ["zu anrufen", "anrufen", "an zu rufen"]),
       ("Er hat angefangen, Gitarre ____ (spielen).", "zu spielen", ["spielen", "zu spielt", "gespielt"]),
       ("Hast du Zeit, mir ____ (helfen)?", "zu helfen", ["helfen", "zu hilfst", "um helfen"]),
       ("Ich hoffe, dich bald ____ (sehen).", "zu sehen", ["sehen", "zu siehst", "gesehen"]),
@@ -545,7 +550,7 @@ def zu_maker():
 
 
 def umzu_maker():
-    return bank_maker([("Complete (in order to): %s" % b(s), a, w,
+    return bank_maker([("Complete (in order to): %s" % b(s), a, w if a == "um" else ["ohne" if x == "weil" else x for x in w],
                         ("%s + %s + infinitive when the subject is the same in both parts: %s." % (b("um"), b("zu"), b(s.replace("____", a))) if a == "um"
                          else "%s + subordinate clause when the subjects are different (or no zu-infinitive): %s." % (b("damit"), b(s.replace("____", a))))) for s, a, w in UMZU])
 
@@ -587,10 +592,14 @@ VP = [("warten", "auf", "acc", "wait for", "Ich warte ____ den Bus."), ("denken"
 PREPS = ["auf", "an", "für", "über", "vor", "von", "um", "nach", "mit", "in"]
 
 
+VP_ALSO = {"sich streiten": ("um",), "sich bewerben": ("auf", "für"), "sich vorbereiten": ("für",), "sprechen": ("von",), "erzählen": ("über",), "träumen": ("über",)}
+VP_NEAR = [{"talk about", "discuss", "tell about"}, {"think of", "think of (opinion)", "remember"}, {"meet up with", "make a date with"}, {"take care of", "look after", "deal with"}]
+
+
 def verb_prep_maker():
     def mk(R):
         v, p, c, en, s = R.choice(VP)
-        w = [x for x in PREPS if x != p]
+        w = [x for x in PREPS if x != p and x not in VP_ALSO.get(v, ())]
         return item("Complete (%s): %s" % (en, b(s)), p, near(p, w, R),
                     "%s + %s: %s." % (b(v), b(p + " + " + ("accusative" if c == "acc" else "dative")), b(s.replace("____", p))))
     return mk
@@ -610,7 +619,7 @@ def da_wo_maker():
         if R.random() < 0.5:
             ans = cap(wo)
             w = [cap(p) + " was", "Was " + p, cap("wo" + p if r else "wor" + p)]
-            q = "Which question word asks about the thing in %s?" % b(s.replace("____", p))
+            q = "Which one question word asks about the thing in %s?" % b(s.replace("____", p))
             return item(q, ans, w, "For things, %s + preposition becomes %s (add -r- before a vowel): %s." % (b("was"), b(wo), b(ans)))
         ans = da
         w = [p + " es", p + " das", "da" + p if r else "dar" + p]
@@ -624,15 +633,21 @@ GEN_N = ["Vater", "Mutter", "Lehrer", "Lehrerin", "Bruder", "Schwester", "Freund
 GEN_OBJ = ["Auto", "Haus", "Fahrrad", "Handy", "Hund", "Katze", "Tasche", "Zimmer", "Computer", "Jacke"]
 GEN_P = [("wegen", "because of", ["Regen", "Wetter", "Stau", "Krankheit"]), ("trotz", "despite", ["Regen", "Wetter", "Kälte", "Stau"]),
          ("während", "during", ["Ferien", "Unterricht", "Film", "Reise"]), ("statt", "instead of", ["Kaffee", "Auto", "Buch", "Jacke"])]
+GEN_MAIN = {"wegen": ["kommen wir zu spät.", "bleiben wir zu Hause.", "fällt das Spiel aus."], "trotz": ["gehen wir spazieren.", "sind alle pünktlich.", "hatten wir Spaß."],
+            "während": ["darf man nicht telefonieren.", "ist mein Bruder eingeschlafen.", "habe ich viel gelesen."], "statt": ["möchte ich etwas anderes.", "habe ich ein Fahrrad bekommen."]}
 for _n, _g, _pl, _en in [("Regen", "m", "Regen", "rain"), ("Wetter", "n", "Wetter", "weather"), ("Stau", "m", "Staus", "traffic jam"), ("Krankheit", "f", "Krankheiten", "illness"),
                          ("Kälte", "f", "Kälte", "cold"), ("Unterricht", "m", "Unterricht", "class"), ("Reise", "f", "Reisen", "trip"), ("Kaffee", "m", "Kaffees", "coffee"),
                          ("Ferien", "pl", "Ferien", "vacation")]:
     NOUN.setdefault(_n, (_n, _g, _pl, _en))
 
 
-def gen_maker():
+def gen_prep_maker():
+    return gen_maker(0)
+
+
+def gen_maker(share=0.55):
     def mk(R):
-        if R.random() < 0.55:
+        if R.random() < share:
             o = R.choice(GEN_OBJ)
             og = NOUN[o][1]
             n = R.choice(GEN_N)
@@ -650,7 +665,8 @@ def gen_maker():
         nn = n if g in ("f", "pl") else noun_case(n, g, "gen")
         if n in ("Wetter", "Regen", "Stau", "Unterricht", "Kaffee", "Film") or g == "m" or g == "n":
             nn = noun_case(n, g, "gen") if n != "Film" else "Films"
-        sent = "%s ____ %s" % (cap(p), nn)
+        m = R.choice(GEN_MAIN[p])
+        sent = "%s ____ %s %s" % (cap(p), nn, m)
         w = [DEF["dat"]["pl" if g == "pl" else g], DEF["acc"]["pl" if g == "pl" else g], "dem" if ans != "dem" else "den"]
         return item("Complete with the article (%s = %s): %s" % (b(p), en, b(sent)), ans, [x for x in dict.fromkeys(w) if x != ans],
                     "%s takes the genitive: %s." % (b(p), b(sent.replace("____", ans))))
@@ -680,7 +696,7 @@ ADJ_PEOPLE = {"Mann", "Lehrer", "Freund", "Frau", "Lehrerin", "Freundin", "Kind"
 ADJ_OK_P = {"klein", "alt", "jung", "nett", "lustig", "klug", "neu", "interessant"}
 ADJ_OK_T = {"groß", "klein", "neu", "alt", "rot", "blau", "schön", "billig", "teuer", "schwarz", "gut", "modern", "grün", "weiß", "dunkel", "interessant"}
 FRAMES = {"nom": ["Das ist {art} {adj} {n}.", "{Art} {adj} {n} ist hier."], "acc": ["Ich habe {art} {adj} {n}.", "Ich sehe {art} {adj} {n}."],
-          "dat": ["Ich spiele mit {art} {adj} {n}.", "Wir sprechen von {art} {adj} {n}."]}
+          "dat": ["Ich träume von {art} {adj} {n}.", "Wir sprechen von {art} {adj} {n}."]}
 
 
 def adj_form(a, e):
@@ -718,7 +734,7 @@ def adj_end_maker(arts=("def", "indef"), cases=("nom", "acc", "dat")):
             nn = noun_case(n, g, c)
         frame = R.choice(FRAMES[c])
         if art == "none":
-            frame = R.choice(["Ich sehe {adj} {n}.", "Ich mag {adj} {n}."]) if c == "acc" else "Ich spiele mit {adj} {n}."
+            frame = R.choice(["Ich sehe {adj} {n}.", "Ich mag {adj} {n}."]) if c == "acc" else "Ich träume von {adj} {n}."
             nn = NOUN[n][2] if c == "acc" else noun_case(n, g, "dat", pl=True)
             gg = "pl"
             e = adj_end("none", c, "pl")
@@ -745,7 +761,7 @@ FALSE_DE = [
  ("das Rezept", "the recipe or prescription", "a receipt (die Quittung)"), ("der Rock", "the skirt", "a rock (der Felsen)"), ("die Hose", "the pants", "a hose (der Schlauch)"),
  ("die Art", "the kind, type", "art (die Kunst)"), ("die Mappe", "the folder", "a map (die Karte)"), ("bald", "soon", "bald (kahl)"), ("brav", "well-behaved", "brave (mutig)"),
  ("der Rat", "the advice", "a rat (die Ratte)"), ("spenden", "to donate", "to spend (ausgeben)"), ("wer", "who", "where (wo)"), ("will", "want(s)", "will (wird)"),
- ("die Bank", "the bank or the bench", "a bunk (das Etagenbett)"), ("der Mist", "the manure, rubbish", "mist (der Nebel)"), ("die Kaution", "the deposit", "caution (die Vorsicht)"),
+ ("der Mist", "the manure, rubbish", "mist (der Nebel)"), ("die Kaution", "the deposit", "caution (die Vorsicht)"),
  ("das Kind", "the child", "kind, nice (nett)"), ("der Fabrik", "", ""), ("die Fabrik", "the factory", "fabric (der Stoff)"), ("blank", "shiny, polished", "blank, empty (leer)"),
  ("die Lust", "desire, wanting to do something", "lust only in a sexual sense (Lust haben = feel like)"), ("der Dom", "the cathedral", "a dome (die Kuppel)"),
  ("der Herd", "the stove", "a herd (die Herde)"), ("die Wand", "the wall", "a wand (der Zauberstab)"), ("der See", "the lake", "the sea (das Meer)"),
@@ -1007,7 +1023,7 @@ FALSE_DE += [r for r in [
  ("die Marmelade", "the jam", "marmalade only (die Orangenmarmelade)"), ("dick", "fat, thick", "a rude word in English (no German meaning)"),
  ("der Flipper", "the pinball machine", "a flipper (die Flosse)"), ("der Oldtimer", "the vintage car", "an old-timer (ein alter Hase)"),
  ("der Beamer", "the projector", "a BMW car (der BMW)"), ("der Billion", "", ""), ("die Billion", "a million million (10¹²)", "a billion (die Milliarde)"),
- ("ordinär", "vulgar, common", "ordinary (gewöhnlich)"), ("genial", "brilliant", "genial (freundlich)"), ("famos", "splendid", "famous (berühmt)"),
+ ("ordinär", "vulgar, common", "ordinary (gewöhnlich)"), ("genial", "brilliant", "genial (freundlich)"),
  ("die Hochschule", "the university, college", "a high school (die Oberschule)"), ("der Zylinder", "the top hat or cylinder", "a cylinder only (der Zylinder)"),
  ("die Promotion", "the doctorate (PhD)", "a promotion at work (die Beförderung)"), ("der Igel", "the hedgehog", "an eagle (der Adler)"),
  ("die Kost", "the food, diet", "the cost (die Kosten)"), ("die Hut", "", ""), ("der Hut", "the hat", "a hut (die Hütte)"),
@@ -1044,7 +1060,7 @@ def vp_case_maker():
 def vp_meaning_maker():
     def mk(R):
         v, p, c, en, s = R.choice(VP)
-        others = [x[3] for x in VP if x[3] != en and not (x[0] == v)]
+        others = [x[3] for x in VP if x[3] != en and x[0] != v and not any({en, x[3]} <= g for g in VP_NEAR)]
         return item("What does %s mean?" % b("%s %s" % (v, p)), en, near(en, others, R), "%s = “%s”: %s." % (b(v + " " + p), en, b(s.replace("____", p))), en=True)
     return mk
 

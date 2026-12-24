@@ -56,7 +56,7 @@ THEMES = {
     ("la pomme de terre", "the potato"), ("la carotte", "the carrot"), ("les haricots verts", "the green beans"), ("la tomate", "the tomato"),
     ("le gâteau", "the cake"), ("la glace", "the ice cream"), ("le chocolat", "the chocolate"), ("les frites", "the French fries"),
     ("le petit-déjeuner", "breakfast"), ("le déjeuner", "lunch"), ("le dîner", "dinner"), ("le goûter", "the afternoon snack"),
-    ("le restaurant", "the restaurant"), ("le serveur", "the waiter"), ("la carte", "the menu"), ("l’addition", "the check, bill"),
+    ("le restaurant", "the restaurant"), ("le serveur", "the waiter"), ("la carte", "the menu"), ("l’addition", "the check"),
     ("le plat principal", "the main course"), ("le dessert", "the dessert"), ("délicieux", "delicious"), ("sucré", "sweet"),
  ], [
     ("J’ai faim.", "I am hungry."), ("J’ai soif.", "I am thirsty."), ("Je voudrais un café, s’il vous plaît.", "I would like a coffee, please."),

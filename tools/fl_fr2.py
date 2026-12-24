@@ -425,7 +425,7 @@ def depuis_maker():
     def mk(R):
         s, a, why = R.choice(DEPUIS)
         w = [x for x in ("depuis", "pendant", "il y a", "pour") if x != a]
-        return item("Complete: %s" % b(s), a, w, "%s means “%s”: %s." % (b(a), why, b(s.replace("____", a))))
+        return item("Complete (“%s”): %s" % (why, b(s)), a, w, "%s means “%s”: %s." % (b(a), why, b(s.replace("____", a))))
     return mk
 
 
@@ -735,6 +735,8 @@ def article_choice_maker(kinds=("part", "like", "neg")):
             why = "After verbs of liking (aimer, adorer, détester, préférer) French uses the definite article: %s." % b(ans)
         else:
             v, ven = R.choice([x for x in EAT_V if not (x[0] == "boire" and n not in DRINK) and not (x[0] == "manger" and n in DRINK)])
+            if n == "argent":
+                v = "vouloir"
             f = V[v]["pres"][p]
             if k == "part":
                 ans = part(n, g)
@@ -746,7 +748,7 @@ def article_choice_maker(kinds=("part", "like", "neg")):
         sent = "%s ____." % sv
         w = {part(n, g), defart(n, g), el("de", n), "un " + n if g != "pl" else "des " + n, "de le " + n}
         w.discard(ans)
-        return item("Complete (%s): %s" % (en, b(sent)), ans, near(ans, sorted(w), R), why)
+        return item("Complete (%s): %s" % ({"part": "some %s", "neg": "not … any %s", "like": "%s in general"}[k] % en, b(sent)), ans, near(ans, sorted(w), R), why)
     return mk
 
 

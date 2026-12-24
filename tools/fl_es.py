@@ -5,7 +5,7 @@ Region: "la" (Latin-American Spanish, no vosotros: US pages) or "es" (Spain Span
 Call setup(region) before using the makers.
 """
 import json, os, re
-from fl_core import item, near, bank_maker, pairs_maker
+from fl_core import COMMON_GENDER, word_class, item, near, bank_maker, pairs_maker
 import fl_es_vocab as VOC
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -113,7 +113,7 @@ PP_IRR = ["hacer", "decir", "escribir", "abrir", "romper", "volver", "ver", "pon
 
 MARK = {"pres": ["todos los días", "normalmente", "los lunes"], "pret": ["ayer", "la semana pasada", "el sábado pasado", "anoche"],
         "imp": ["antes", "cada verano", "entonces"], "fut": ["mañana", "el año que viene", "la próxima semana"],
-        "cond": ["con más tiempo", "con más dinero", "en ese caso"], "perf": ["hoy", "esta semana", "ya"], "plup": ["antes de la clase", "ya"],
+        "cond": ["con más tiempo", "sin problema", "en ese caso"], "perf": ["hoy", "esta semana", "ya"], "plup": ["antes de la clase", "ya"],
         "prog": ["ahora mismo", "en este momento"]}
 
 
@@ -260,7 +260,7 @@ def a_an(en):
 
 
 def article_maker(kind="def"):
-    NS = [n for n in nouns() if n[0] in ("el", "la") and (kind == "def" or n[1] not in UNCOUNT)]
+    NS = [n for n in nouns() if n[0] in ("el", "la") and n[1] not in COMMON_GENDER and (kind == "def" or n[1] not in UNCOUNT)]
     def mk(R):
         art, n, en = R.choice(NS)
         en0 = en.replace("the ", "")
@@ -280,7 +280,7 @@ def article_maker(kind="def"):
 
 
 def gender_maker():
-    NS = [n for n in nouns() if n[0] in ("el", "la")]
+    NS = [n for n in nouns() if n[0] in ("el", "la") and n[1] not in COMMON_GENDER]
     def mk(R):
         art, n, en = R.choice(NS)
         g = "masculine" if art == "el" else "feminine"
@@ -442,10 +442,12 @@ def vocab_makers(theme):
                      "<b>{t}</b> means “{g}”.", "“{g}” is <b>{t}</b>.")
     others = [(rg(es), en, k) for k, (_, ws, _) in VOC.THEMES.items() if k != theme for es, en in ws]
 
+    NW = [x for x in W if word_class(x[0]) == "n"]   # nouns only: an adjective or a verb can fit many topics
+
     def odd(R):
-        a = R.choice(W)
+        a = R.choice(NW)
         own = {x[0] for x in W}
-        w = [x for x in others if x[0] not in own]
+        w = [x for x in others if x[0] not in own and word_class(x[0]) == "n"]
         w = R.sample(w, 30)
         tags = []
         out = []
@@ -466,7 +468,7 @@ def gender_theme_maker(theme):
     for es, en in words:
         es = rg(es)
         m = re.match(r"^(el|la) (\w+)$", es)
-        if m and m.group(2) not in FEM_EL:
+        if m and m.group(2) not in FEM_EL and m.group(2) not in COMMON_GENDER:
             NS.append((m.group(1), m.group(2), en))
     def mk(R):
         art, n, en = R.choice(NS)

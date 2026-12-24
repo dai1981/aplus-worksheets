@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """German for English speakers: makers (part 2) — greetings, numbers, dates, time, sein / haben, pronouns, questions, negation,
 word order, likes, cases (accusative, dative, genitive), prepositions, possessives, personal pronouns, comparison."""
+import re
 from fl_core import item, near, bank_maker, pairs_maker
 import fl_de as S
 from fl_de import b, cap, PNAME, NOUN, NOUNS, ART, GW, DEF, INDEF, KEIN, noun_case, poss, adj_end
@@ -484,12 +485,15 @@ QW_EN = {"Wie": "how / what", "Wo": "where", "Woher": "where … from", "Wohin":
          "Worauf": "what … for (auf)"}
 
 
+QW_ALSO = {"____ kostet das?": ("Was",), "____ ist dein Lieblingsfach?": ("Welches", "Welche")}      # also correct in German, so never offered as a mistake
+
+
 def qword_maker():
     words = sorted({x[1] for x in QW})
 
     def mk(R):
         q, a, ans_ = R.choice(QW)
-        w = [x for x in words if x != a and not (a.startswith("Wie") and x.startswith("Wie") and R.random() < 0.5)]
+        w = [x for x in words if x != a and x not in QW_ALSO.get(q, ()) and not (a.startswith("Wie") and x.startswith("Wie") and R.random() < 0.5)]
         if a in ("Wo", "Woher", "Wohin"):
             w = [x for x in ("Wo", "Woher", "Wohin", "Wann", "Wie") if x != a]
         if a in ("Wen", "Wem", "Wer"):
@@ -503,27 +507,27 @@ def qmatch_maker():
     def mk(R):
         q, a, ans_ = R.choice(QW)
         full = q.replace("____", a)
-        others = [x[0].replace("____", x[1]) for x in QW if x[2] != ans_ and x[1] != a]
+        others = [x[0].replace("____", x[1]) for x in QW if x[2] != ans_ and x[1] != a and not ("Uhr" in x[2] and "Uhr" in ans_)]
         return item("Which question goes with this answer? %s" % b(ans_), full, near(full, others, R), "%s → %s" % (b(full), b(ans_)))
     return mk
 
 
-QFORM = [("Du spielst Tennis.", "Spielst du Tennis?", ["Du spielst Tennis?", "Spielt du Tennis?", "Tust du spielen Tennis?"]),
-         ("Er wohnt in Berlin.", "Wohnt er in Berlin?", ["Er wohnt in Berlin?", "Wohnt in Berlin er?", "Tut er wohnen in Berlin?"]),
-         ("Ihr habt einen Hund.", "Habt ihr einen Hund?", ["Ihr habt einen Hund?", "Haben ihr einen Hund?", "Habt einen Hund ihr?"]),
-         ("Sie kommen aus Österreich.", "Kommen Sie aus Österreich?", ["Sie kommen aus Österreich?", "Kommt Sie aus Österreich?", "Aus Österreich Sie kommen?"]),
+QFORM = [("Du spielst Tennis.", "Spielst du Tennis?", ["Spielst Tennis du?", "Spielt du Tennis?", "Tust du spielen Tennis?"]),
+         ("Er wohnt in Berlin.", "Wohnt er in Berlin?", ["Er in Berlin wohnt?", "Wohnt in Berlin er?", "Tut er wohnen in Berlin?"]),
+         ("Ihr habt einen Hund.", "Habt ihr einen Hund?", ["Ihr einen Hund habt?", "Haben ihr einen Hund?", "Habt einen Hund ihr?"]),
+         ("Sie kommen aus Österreich.", "Kommen Sie aus Österreich?", ["Kommen aus Österreich Sie?", "Kommt Sie aus Österreich?", "Aus Österreich Sie kommen?"]),
          ("Du kannst schwimmen.", "Kannst du schwimmen?", ["Kannst du schwimmen können?", "Kannst schwimmen du?", "Du schwimmen kannst?"]),
-         ("Lena liest gern.", "Liest Lena gern?", ["Lena liest gern?", "Lest Lena gern?", "Gern liest Lena?"]),
-         ("Du stehst früh auf.", "Stehst du früh auf?", ["Aufstehst du früh?", "Stehst du auf früh?", "Du stehst früh auf?"]),
-         ("Ihr fahrt nach Hamburg.", "Fahrt ihr nach Hamburg?", ["Fährt ihr nach Hamburg?", "Ihr fahrt nach Hamburg?", "Nach Hamburg fahrt ihr?"]),
-         ("Das Kind hat Hunger.", "Hat das Kind Hunger?", ["Das Kind hat Hunger?", "Hat Hunger das Kind?", "Habt das Kind Hunger?"]),
-         ("Du hast den Film gesehen.", "Hast du den Film gesehen?", ["Hast du gesehen den Film?", "Du hast den Film gesehen?", "Gesehen hast du den Film?"]),
-         ("Er isst kein Fleisch.", "Isst er kein Fleisch?", ["Esst er kein Fleisch?", "Er isst kein Fleisch?", "Isst kein Fleisch er?"]),
-         ("Du willst mitkommen.", "Willst du mitkommen?", ["Willst du kommen mit?", "Du willst mitkommen?", "Willst mitkommen du?"]),
-         ("Wir gehen ins Kino.", "Gehen wir ins Kino?", ["Wir gehen ins Kino?", "Geht wir ins Kino?", "Ins Kino gehen wir?"]),
-         ("Ihr seid müde.", "Seid ihr müde?", ["Ihr seid müde?", "Sind ihr müde?", "Seid müde ihr?"]),
-         ("Du trinkst Kaffee.", "Trinkst du Kaffee?", ["Du trinkst Kaffee?", "Trinkt du Kaffee?", "Tust du Kaffee trinken?"]),
-         ("Paul hat Geschwister.", "Hat Paul Geschwister?", ["Paul hat Geschwister?", "Haben Paul Geschwister?", "Hat Geschwister Paul?"])]
+         ("Lena liest gern.", "Liest Lena gern?", ["Liest gern Lena lesen?", "Lest Lena gern?", "Lena gern liest?"]),
+         ("Du stehst früh auf.", "Stehst du früh auf?", ["Aufstehst du früh?", "Stehst du auf früh?", "Du früh aufstehst?"]),
+         ("Ihr fahrt nach Hamburg.", "Fahrt ihr nach Hamburg?", ["Fährt ihr nach Hamburg?", "Ihr nach Hamburg fahrt?", "Fahrt nach Hamburg ihr?"]),
+         ("Das Kind hat Hunger.", "Hat das Kind Hunger?", ["Das Kind Hunger hat?", "Hat Hunger das Kind?", "Habt das Kind Hunger?"]),
+         ("Du hast den Film gesehen.", "Hast du den Film gesehen?", ["Hast du gesehen den Film?", "Du den Film gesehen hast?", "Hast den Film du gesehen?"]),
+         ("Er isst kein Fleisch.", "Isst er kein Fleisch?", ["Esst er kein Fleisch?", "Er kein Fleisch isst?", "Isst kein Fleisch er?"]),
+         ("Du willst mitkommen.", "Willst du mitkommen?", ["Willst du kommen mit?", "Du mitkommen willst?", "Willst mitkommen du?"]),
+         ("Wir gehen ins Kino.", "Gehen wir ins Kino?", ["Wir ins Kino gehen?", "Geht wir ins Kino?", "Gehen ins Kino wir?"]),
+         ("Ihr seid müde.", "Seid ihr müde?", ["Ihr müde seid?", "Sind ihr müde?", "Seid müde ihr?"]),
+         ("Du trinkst Kaffee.", "Trinkst du Kaffee?", ["Du Kaffee trinkst?", "Trinkt du Kaffee?", "Tust du Kaffee trinken?"]),
+         ("Paul hat Geschwister.", "Hat Paul Geschwister?", ["Paul Geschwister hat?", "Haben Paul Geschwister?", "Hat Geschwister Paul?"])]
 
 
 def question_form_maker():
@@ -568,7 +572,7 @@ NICHT = [("Ich spiele ____ Fußball.", "nicht", "kein", "Fußball has no article
          ("Sie hat ____ Bruder.", "keinen", "nicht", "einen Bruder → keinen Bruder"),
          ("Das ist ____ Katze, das ist ein Hund.", "keine", "nicht", "eine Katze → keine Katze"),
          ("Ich mag ____ Tomaten.", "keine", "nicht", "plural without article → keine"),
-         ("Er spricht ____ Englisch.", "kein", "nicht", "language without article: kein Englisch (nicht Englisch is also heard; kein is standard here)"),
+         ("Er hat ____ Handy.", "kein", "nicht", "ein Handy → kein Handy"),
          ("Ich finde das ____ lustig.", "nicht", "kein", "nicht goes before the adjective"),
          ("Heute regnet es ____.", "nicht", "kein", "nicht negates the verb"),
          ("Wir haben heute ____ Schule.", "keine", "nicht", "Schule (f), no article → keine Schule")]
@@ -583,13 +587,13 @@ def neg_maker():
     return mk
 
 
-NEG_POS = [("I don’t play tennis today.", "Ich spiele heute nicht Tennis.", ["Ich nicht spiele heute Tennis.", "Ich spiele nicht heute Tennis.", "Nicht ich spiele heute Tennis."]),
+NEG_POS = [("I don’t play tennis today.", "Ich spiele heute nicht Tennis.", ["Ich nicht spiele heute Tennis.", "Ich spiele heute kein Tennis nicht.", "Nicht spiele ich heute Tennis."]),
            ("I can’t come.", "Ich kann nicht kommen.", ["Ich kann kommen nicht.", "Ich nicht kann kommen.", "Nicht kann ich kommen."]),
            ("We didn’t see the movie.", "Wir haben den Film nicht gesehen.", ["Wir haben den nicht Film gesehen.", "Wir nicht haben den Film gesehen.", "Wir haben den Film gesehen nicht."]),
-           ("He doesn’t live here.", "Er wohnt nicht hier.", ["Er nicht wohnt hier.", "Er wohnt hier nicht kein.", "Nicht er wohnt hier."]),
-           ("I don’t understand that.", "Ich verstehe das nicht.", ["Ich nicht verstehe das.", "Ich verstehe nicht das.", "Ich verstehe kein das."]),
+           ("He doesn’t live here.", "Er wohnt nicht hier.", ["Er nicht wohnt hier.", "Er wohnt kein hier.", "Nicht wohnt er hier."]),
+           ("I don’t understand that.", "Ich verstehe das nicht.", ["Ich nicht verstehe das.", "Nicht verstehe ich das.", "Ich verstehe kein das."]),
            ("She isn’t at home.", "Sie ist nicht zu Hause.", ["Sie ist zu Hause nicht.", "Sie nicht ist zu Hause.", "Sie ist kein zu Hause."]),
-           ("They don’t get up early.", "Sie stehen nicht früh auf.", ["Sie stehen früh nicht auf.", "Sie nicht stehen früh auf.", "Sie stehen früh auf nicht."]),
+           ("They don’t get up early.", "Sie stehen nicht früh auf.", ["Sie stehen nicht auf früh.", "Sie nicht stehen früh auf.", "Sie stehen früh auf nicht."]),
            ("I don’t want to go.", "Ich will nicht gehen.", ["Ich will gehen nicht.", "Ich nicht will gehen.", "Ich will kein gehen."]),
            ("We aren’t going to school.", "Wir gehen nicht in die Schule.", ["Wir gehen in die Schule nicht.", "Wir nicht gehen in die Schule.", "Wir gehen keine Schule in."]),
            ("You never help.", "Du hilfst nie.", ["Du nie hilfst.", "Du hilfst nicht nie.", "Nie du hilfst."]),
@@ -622,11 +626,15 @@ def v2_maker(tenses=("pres",)):
         sl = S.low(s)
         f, r = S.form(v, t, p)
         c = S.V[v]["comp"]
+        if re.search(r"\b(Uhr|am Samstag|früh)\b", c) and front in ("Um acht Uhr", "Nach der Schule", "Gestern Abend"):
+            return None
+        if "am Samstag" in c and front not in ("Manchmal", "Danach", "Im Sommer"):
+            return None
         tail = c + (" " + r if r else "")
         good = "%s %s %s %s." % (front, f, sl, tail)
         bad1 = "%s %s %s %s." % (front, sl, f, tail)
-        if not r:
-            bad2 = "%s, %s %s %s." % (front, sl, f, c)
+        if not r or S.LOOSE.match(c):   # "Wir kommen mit ins Kino", "Sie sind gefahren nach …" are heard, so they are no wrong answers
+            bad2 = "%s, %s %s %s." % (front, sl, f, tail)
         else:
             bad2 = "%s %s %s %s %s." % (front, f, sl, r, c)
         bad3 = "%s %s %s %s." % (sl[0].upper() + sl[1:] if sl == s else s, front[0].lower() + front[1:], f, tail)
@@ -764,10 +772,12 @@ def acc_maker(art="def", which=("m", "f", "n")):
         g = NOUN[n][1]
         if R.random() < 0.15 and art == "def":
             pl = NOUN[n][2]
-            vs, ven = R.choice(ACC_V)
+            vs, ven = R.choice(ACC_V) if n not in PEOPLE_N else ("Ich sehe", "see")
             return item("Complete with the article: %s" % b("%s ____ %s." % (vs, pl)), "die", ["den", "der", "dem"],
                         "Plural accusative is %s, like the nominative: %s." % (b("die"), b("%s die %s." % (vs, pl))))
         vs, ven = R.choice(ACC_V)
+        if n in PEOPLE_N:
+            vs, ven = R.choice([("Ich sehe", "see"), ("Ich suche", "look for"), ("Ich kenne", "know"), ("Ich frage", "ask")] if art == "def" else [("Ich sehe", "see"), ("Ich suche", "look for")])
         if (ven == "like") and art != "def":
             vs = "Ich kaufe"
         tab = DEF if art == "def" else INDEF
@@ -776,6 +786,7 @@ def acc_maker(art="def", which=("m", "f", "n")):
         sent = "%s ____ %s." % (vs, nn)
         w = [tab["nom"][g], tab["dat"][g]] + [x for x in (["den", "der", "das", "die", "dem"] if art == "def" else ["ein", "eine", "einen", "einem", "einer"])
                                               if x not in (ans, tab["nom"][g], tab["dat"][g])]
+        w = [x for x in w if x != ans and not (x == "die" and NOUN[n][2] == nn)]      # die Koffer would be a correct plural
         e = "%s is the direct object (accusative). %s is %s: %s → %s." % (b(n), b(n), GW[g], b(tab["nom"][g]), b(ans))
         if g != "m":
             e = "%s is the direct object (accusative). Only masculine changes; %s stays %s." % (b(n), GW[g], b(ans))
@@ -813,7 +824,7 @@ def kein_maker():
         else:
             sent = "Ich habe ____ %s." % n
         ans = KEIN[c][g]
-        w = [x for x in ("kein", "keine", "keinen", "keinem", "nicht") if x != ans]
+        w = [x for x in ("kein", "keine", "keinen", "keinem", "keiner", "nicht") if x != ans and not (x == "keine" and c == "acc" and NOUN[n][2] == n)]
         return item("Complete with %s: %s" % (b("kein"), b(sent)), ans, near(ans, w, R),
                     "%s works like %s: %s → %s." % (b("kein"), b("ein"), b(INDEF[c][g] + " " + n), b(ans + " " + n)))
     return mk
@@ -836,13 +847,15 @@ def dat_maker(art="def"):
                         "Dative plural is %s, and the noun adds -n: %s." % (b("den"), b(sent.replace("____", "den"))))
         n = R.choice(PEOPLE_N + ["Hund", "Katze", "Pferd"])
         g = NOUN[n][1]
-        pat, ven = R.choice(DAT_V)
+        pat, ven = R.choice(DAT_V) if n in PEOPLE_N else ("Ich helfe ____ %s.", "help")
         tab = DEF if art == "def" else INDEF
         ans = tab["dat"][g]
         nn = noun_case(n, g, "dat")
         sent = pat % nn
         w = [tab["acc"][g], tab["nom"][g]] + [x for x in (["dem", "der", "den", "das", "die"] if art == "def" else ["einem", "einer", "einen", "ein", "eine"])
                                               if x not in (ans, tab["acc"][g], tab["nom"][g])]
+        if noun_case(n, g, "dat", pl=True) == nn:
+            w = [x for x in w if x != "den"]                # den Mädchen would be a correct plural
         return item("Complete with the article: %s" % b(sent), ans, near(ans, w, R),
                     "The person who receives / is helped is in the dative. %s is %s: %s." % (b(n), GW[g], b(ans + " " + nn)))
     return mk
@@ -909,7 +922,7 @@ WECHSEL = [("in", "in / into"), ("an", "at / on (vertical)"), ("auf", "on (top o
 WO_S = [("Die Katze liegt %s ____ %s.", "dat", "where something is (wo?)"), ("Das Buch ist %s ____ %s.", "dat", "where something is (wo?)"),
         ("Ich lege das Buch %s ____ %s.", "acc", "movement to a place (wohin?)"), ("Er stellt die Lampe %s ____ %s.", "acc", "movement to a place (wohin?)"),
         ("Wir sitzen %s ____ %s.", "dat", "where something is (wo?)"), ("Ich hänge das Bild %s ____ %s.", "acc", "movement to a place (wohin?)"),
-        ("Die Schuhe stehen %s ____ %s.", "dat", "where something is (wo?)"), ("Der Hund springt %s ____ %s.", "acc", "movement to a place (wohin?)")]
+        ("Die Schuhe stehen %s ____ %s.", "dat", "where something is (wo?)"), ("Ich stelle den Korb %s ____ %s.", "acc", "movement to a place (wohin?)")]
 WS_N = {"in": ["Schrank", "Tasche", "Zimmer", "Garten", "Küche"], "an": ["Wand", "Tür", "Fenster", "Tafel"], "auf": ["Tisch", "Stuhl", "Bett", "Sofa"],
         "über": ["Tisch", "Bett", "Sofa"], "unter": ["Tisch", "Bett", "Stuhl", "Sofa"], "vor": ["Tür", "Haus", "Fenster", "Schrank"],
         "hinter": ["Tür", "Haus", "Schrank", "Sofa"], "neben": ["Tisch", "Bett", "Lampe", "Fenster", "Schrank"]}
@@ -919,14 +932,21 @@ for _n, _g, _pl, _en in [("Schrank", "m", "Schränke", "closet"), ("Küche", "f"
 IN_C = {("in", "m", "dat"): "im", ("in", "n", "dat"): "im", ("in", "n", "acc"): "ins", ("an", "m", "dat"): "am", ("an", "n", "dat"): "am", ("an", "n", "acc"): "ans"}
 
 
-def two_way_maker():
+# which places make sense for which action
+WO_P = {WO_S[0][0]: "in auf unter vor hinter neben", WO_S[1][0]: "in auf unter neben", WO_S[2][0]: "in auf unter neben", WO_S[3][0]: "in auf neben vor",
+        WO_S[4][0]: "in an auf vor neben", WO_S[5][0]: "an über neben", WO_S[6][0]: "in unter vor hinter neben", WO_S[7][0]: "in auf hinter"}
+WO_NOUN = {(WO_S[3][0], "in"): ["Zimmer", "Garten", "Küche", "Schrank"], (WO_S[4][0], "in"): ["Zimmer", "Garten", "Küche"], (WO_S[4][0], "an"): ["Fenster", "Tisch"],
+           (WO_S[4][0], "auf"): ["Bett", "Sofa"], (WO_S[4][0], "vor"): ["Haus", "Fenster"], (WO_S[4][0], "neben"): ["Lampe", "Fenster", "Tür"],
+           (WO_S[5][0], "an"): ["Wand", "Tür", "Tafel"], (WO_S[5][0], "neben"): ["Fenster", "Tür", "Schrank"], (WO_S[7][0], "in"): ["Garten", "Küche", "Zimmer"],
+           (WO_S[7][0], "hinter"): ["Haus", "Schrank", "Sofa"]}
+
+
+def two_way_maker(case=None):
     def mk(R):
-        pat, c, why = R.choice(WO_S)
-        p = R.choice([x for x in WS_N if not (x == "über" and "liegt" in pat)])
-        n = R.choice(WS_N[p])
+        pat, c, why = R.choice([x for x in WO_S if case is None or x[1] == case])
+        p = R.choice(WO_P[pat].split())
+        n = R.choice(WO_NOUN.get((pat, p)) or WS_N[p])
         g = NOUN[n][1]
-        if "springt" in pat and p not in ("in", "auf", "unter", "hinter", "neben"):
-            p = "auf"; n = R.choice(WS_N["auf"]); g = NOUN[n][1]
         ans = DEF[c][g]
         sent = pat % (p, n)
         other = DEF["acc" if c == "dat" else "dat"][g]
@@ -977,7 +997,7 @@ def possessive_maker(cases=("nom", "acc")):
         c = R.choice(cases)
         n = R.choice(["Bruder", "Schwester", "Freund", "Freundin", "Lehrer", "Lehrerin", "Mutter", "Vater", "Arzt"] if c == "dat" else THINGS[:30] + ["Bruder", "Schwester", "Freund", "Freundin", "Lehrer"])
         g = NOUN[n][1]
-        pl = R.random() < 0.15 and c != "dat"
+        pl = R.random() < 0.15 and c != "dat" and NOUN[n][2] != n
         gg = "pl" if pl else g
         nn = NOUN[n][2] if pl else n
         ans = S.poss(st, c, gg) if st != "euer" else S.poss("euer", c, gg)
@@ -1052,9 +1072,9 @@ CMP = [("groß", "größer", "am größten", "tall / big"), ("klein", "kleiner",
        ("hoch", "höher", "am höchsten", "high"), ("nah", "näher", "am nächsten", "near"), ("dunkel", "dunkler", "am dunkelsten", "dark")]
 CMP_SUBJ = [("Mein Bruder", "meine Schwester"), ("Berlin", "Bonn"), ("Der Zug", "der Bus"), ("Die Katze", "der Hund"), ("Das Buch", "der Film"),
             ("Mein Opa", "meine Oma"), ("Der Sommer", "der Winter"), ("Lena", "Jonas")]
-CMP_OK = {"Mein Bruder": "groß klein alt jung stark klug lustig schnell langsam", "Berlin": "groß klein alt schön interessant teuer billig",
+CMP_OK = {"Mein Bruder": "groß klein alt jung stark klug lustig schnell langsam", "Berlin": "groß interessant teuer",
           "Der Zug": "schnell langsam teuer billig lang kurz", "Die Katze": "klein groß alt jung schnell langsam lustig klug",
-          "Das Buch": "gut interessant lang kurz lustig teuer billig", "Mein Opa": "alt jung groß klein stark lustig", "Der Sommer": "warm kalt lang kurz schön",
+          "Das Buch": "gut interessant lang kurz lustig teuer billig", "Mein Opa": "alt jung groß klein stark lustig", "Der Sommer": "warm schön",
           "Lena": "groß klein alt jung stark klug lustig schnell langsam"}
 
 
@@ -1079,7 +1099,7 @@ def compar_maker():
             w = wrong_comp(a[0], a[1]) + [a[2], a[0], "so " + a[0]]
             return item("Complete with the comparative (%s): %s" % (a[3], b(sent)), ans, near(ans, [x for x in w if x != ans], R),
                         "Comparative = adjective + -er%s, and “than” is %s: %s." % (", often with an umlaut" if any(ch in a[1] for ch in "äöü") and not any(ch in a[0] for ch in "äöü") else "", b("als"), b(sent.replace("____", ans))))
-        if r < 0.8:
+        if r < 0.8 and s not in ("Berlin", "Der Sommer"):
             sent = "%s ist so %s ____ %s." % (s, a[0], o)
             return item("Complete (as … as): %s" % b(sent), "wie", ["als", "dass", "wenn"], "Equal comparison: %s + adjective + %s: %s." % (b("so"), b("wie"), b(sent.replace("____", "wie"))))
         sent = "Von allen ist %s ____." % s.replace("Mein ", "mein ").replace("Die ", "die ").replace("Der ", "der ").replace("Das ", "das ")
@@ -1156,18 +1176,18 @@ QW += [("____ fängt das Konzert an?", "Wann", "Um halb acht."), ("____ hat dir 
        ("____ hast du Ferien?", "Wann", "Im Juli."), ("____ lernst du für den Test?", "Wo", "In der Bibliothek."), ("____ fährst du am Wochenende?", "Wohin", "Zu meiner Oma."),
        ("____ ist dein Hund so nass?", "Warum", "Weil er im See geschwommen ist."), ("____ ist deine Lieblingsfarbe?", "Was", "Grün."),
        ("____ ist das Wetter heute?", "Wie", "Sonnig und warm."), ("____ hat Lena Geburtstag?", "Wann", "Am zwölften März.")]
-QFORM += [("Du gehst morgen schwimmen.", "Gehst du morgen schwimmen?", ["Du gehst morgen schwimmen?", "Geht du morgen schwimmen?", "Tust du morgen schwimmen gehen?"]),
-          ("Sie sprechen Deutsch.", "Sprechen Sie Deutsch?", ["Sie sprechen Deutsch?", "Spricht Sie Deutsch?", "Deutsch sprechen Sie?"]),
-          ("Er hat eine Schwester.", "Hat er eine Schwester?", ["Er hat eine Schwester?", "Habt er eine Schwester?", "Hat eine Schwester er?"]),
-          ("Ihr wohnt in Wien.", "Wohnt ihr in Wien?", ["Ihr wohnt in Wien?", "Wohnen ihr in Wien?", "In Wien wohnt ihr?"]),
-          ("Du musst heute arbeiten.", "Musst du heute arbeiten?", ["Du musst heute arbeiten?", "Musst du arbeiten heute?", "Muss du heute arbeiten?"]),
-          ("Mia fährt nach Berlin.", "Fährt Mia nach Berlin?", ["Mia fährt nach Berlin?", "Fahrt Mia nach Berlin?", "Nach Berlin fährt Mia?"]),
-          ("Du siehst gern fern.", "Siehst du gern fern?", ["Fernsiehst du gern?", "Siehst du fern gern?", "Du siehst gern fern?"]),
-          ("Ihr habt Hunger.", "Habt ihr Hunger?", ["Ihr habt Hunger?", "Hat ihr Hunger?", "Haben ihr Hunger?"]),
-          ("Er ist nach Hause gegangen.", "Ist er nach Hause gegangen?", ["Ist er gegangen nach Hause?", "Er ist nach Hause gegangen?", "Hat er nach Hause gegangen?"]),
-          ("Du liest die Zeitung.", "Liest du die Zeitung?", ["Lest du die Zeitung?", "Du liest die Zeitung?", "Tust du die Zeitung lesen?"]),
-          ("Ihr könnt gut tanzen.", "Könnt ihr gut tanzen?", ["Ihr könnt gut tanzen?", "Können ihr gut tanzen?", "Könnt ihr tanzen gut?"]),
-          ("Der Film ist spannend.", "Ist der Film spannend?", ["Der Film ist spannend?", "Ist spannend der Film?", "Sind der Film spannend?"])]
+QFORM += [("Du gehst morgen schwimmen.", "Gehst du morgen schwimmen?", ["Du morgen schwimmen gehst?", "Geht du morgen schwimmen?", "Tust du morgen schwimmen gehen?"]),
+          ("Sie sprechen Deutsch.", "Sprechen Sie Deutsch?", ["Sie Deutsch sprechen?", "Spricht Sie Deutsch?", "Sprechen Deutsch Sie?"]),
+          ("Er hat eine Schwester.", "Hat er eine Schwester?", ["Er eine Schwester hat?", "Habt er eine Schwester?", "Hat eine Schwester er?"]),
+          ("Ihr wohnt in Wien.", "Wohnt ihr in Wien?", ["Ihr in Wien wohnt?", "Wohnen ihr in Wien?", "Wohnt in Wien ihr?"]),
+          ("Du musst heute arbeiten.", "Musst du heute arbeiten?", ["Du heute arbeiten musst?", "Musst heute arbeiten du?", "Muss du heute arbeiten?"]),
+          ("Mia fährt nach Berlin.", "Fährt Mia nach Berlin?", ["Mia nach Berlin fährt?", "Fahrt Mia nach Berlin?", "Fährt nach Berlin Mia?"]),
+          ("Du siehst gern fern.", "Siehst du gern fern?", ["Fernsiehst du gern?", "Siehst du fern gern?", "Du gern fernsiehst?"]),
+          ("Ihr habt Hunger.", "Habt ihr Hunger?", ["Ihr Hunger habt?", "Hat ihr Hunger?", "Haben ihr Hunger?"]),
+          ("Er ist nach Hause gegangen.", "Ist er nach Hause gegangen?", ["Ist nach Hause gegangen er?", "Er nach Hause gegangen ist?", "Hat er nach Hause gegangen?"]),
+          ("Du liest die Zeitung.", "Liest du die Zeitung?", ["Lest du die Zeitung?", "Du die Zeitung liest?", "Tust du die Zeitung lesen?"]),
+          ("Ihr könnt gut tanzen.", "Könnt ihr gut tanzen?", ["Ihr gut tanzen könnt?", "Können ihr gut tanzen?", "Könnt ihr tanzen gut?"]),
+          ("Der Film ist spannend.", "Ist der Film spannend?", ["Der Film spannend ist?", "Ist spannend der Film?", "Sind der Film spannend?"])]
 PREP_S += [("Ich kaufe Blumen für ____ %s.", "für"), ("Er geht ohne ____ %s zur Schule.", "ohne"), ("Der Ball fliegt gegen ____ %s.", "gegen"),
            ("Wir fahren mit ____ %s in die Stadt.", "mit"), ("Ich spreche oft mit ____ %s.", "mit"), ("Er kommt gerade aus ____ %s.", "aus"),
            ("Ich habe eine Karte von ____ %s bekommen.", "von"), ("Heute Abend gehe ich zu ____ %s.", "zu"), ("Nach ____ %s gehe ich nach Hause.", "nach"),
@@ -1185,4 +1205,4 @@ for _n, _g, _pl, _en in [("Oma", "f", "Omas", "grandma"), ("Opa", "m", "Opas", "
                          ("Essen", "n", "Essen", "meal"), ("Training", "n", "Trainings", "training"), ("Unterricht", "m", "Unterrichte", "lessons"), ("Rathaus", "n", "Rathäuser", "town hall")]:
     NOUN.setdefault(_n, (_n, _g, _pl, _en))
 NOUN["Nachbarn"] = ("Nachbarn", "m", "Nachbarn", "neighbor")
-QFORM += [("Sie hat ein Auto.", "Hat sie ein Auto?", ["Sie hat ein Auto?", "Haben sie ein Auto?", "Hat ein Auto sie?"])]
+QFORM += [("Sie hat ein Auto.", "Hat sie ein Auto?", ["Sie ein Auto hat?", "Haben sie ein Auto?", "Hat ein Auto sie?"])]

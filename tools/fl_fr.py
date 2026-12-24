@@ -4,7 +4,7 @@ French for English speakers: core data and question makers (verbs, nouns, articl
 French is the same on the US and UK pages (France French); setup() exists for symmetry with fl_es.
 """
 import json, os, re
-from fl_core import item, near, bank_maker, pairs_maker
+from fl_core import COMMON_GENDER, word_class, item, near, bank_maker, pairs_maker
 import fl_fr_vocab as VOC
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -188,9 +188,9 @@ ETRE_V = [v for v in FR if v in V and V[v]["aux"] == "être"]
 ALL = list(FR)
 STATIVE = {"être", "avoir", "savoir", "connaître", "vouloir", "préférer", "croire", "comprendre", "vivre", "habiter"}
 
-MARK = {"pres": ["tous les jours", "le samedi", "souvent"], "pc": ["hier", "la semaine dernière", "samedi dernier", "hier soir"],
+MARK = {"pres": ["tous les jours", "le samedi", "d’habitude"], "pc": ["hier", "la semaine dernière", "samedi dernier", "hier soir"],
         "imp": ["autrefois", "chaque été", "à l’époque"], "fut": ["demain", "l’année prochaine", "la semaine prochaine"],
-        "cond": ["avec plus de temps", "avec plus d’argent", "dans ce cas"], "pqp": ["avant le cours", "avant la fête"],
+        "cond": ["avec plus de temps", "sans problème", "dans ce cas"], "pqp": ["avant le cours", "avant la fête"],
         "near": ["demain", "ce soir", "ce week-end"], "subj": [""]}
 
 
@@ -329,6 +329,10 @@ def article_maker(kind="def"):
     NS = nouns()
     def mk(R):
         art, n, en, g = R.choice(NS)
+        if n in COMMON_GENDER and art != "l’":
+            return None
+        if n in COMMON_GENDER and kind != "def":
+            return None
         en0 = en.replace("the ", "")
         if kind == "def":
             q = "Choose the correct article: %s (%s)" % (b("____ " + n), en)
@@ -361,7 +365,7 @@ def a_an(en):
 
 
 def gender_maker():
-    NS = nouns()
+    NS = [x for x in nouns() if x[1] not in COMMON_GENDER]
     def mk(R):
         art, n, en, g = R.choice(NS)
         gw = "masculine" if g == "m" else "feminine"
@@ -479,7 +483,7 @@ def adj_agree_maker():
 
 def adj_position_maker():
     def mk(R):
-        a = R.choice([x for x in ADJ if "T" in ADJ_FOR[x[0]] or "P" in ADJ_FOR[x[0]]])
+        a = R.choice([x for x in ADJ if ("T" in ADJ_FOR[x[0]] or "P" in ADJ_FOR[x[0]]) and x[0] not in ("long", "nouveau")])   # both positions exist for these two
         kinds = ADJ_FOR[a[0]]
         pool = dict(THING_N) if "T" in kinds else dict(PEOPLE_N)
         n = R.choice(sorted(pool))
@@ -508,9 +512,11 @@ def vocab_makers(theme):
     others = [(fr, en, k) for k, (_, ws, _) in VOC.THEMES.items() if k != theme for fr, en in ws]
     own = {x[0] for x in W}
 
+    NW = [x for x in W if word_class(x[0]) == "n"]   # nouns only: an adjective or a verb can fit many topics
+
     def odd(R):
-        a = R.choice(W)
-        cand = R.sample([x for x in others if x[0] not in own], 30)
+        a = R.choice(NW)
+        cand = R.sample([x for x in others if x[0] not in own and word_class(x[0]) == "n"], 30)
         tags, out = [], []
         for x in cand:
             if x[2] not in tags:
@@ -536,7 +542,7 @@ def gender_theme_maker(theme):
         m = re.match(r"^l’([\wéèêàâîôûçœ-]+)$", fr)
         if m and en.startswith("the "):
             NS.append(("l’", m.group(1), en))
-    NS = [x for x in NS if not (x[0] == "l’" and x[1] in NO_UN)]
+    NS = [x for x in NS if not (x[0] == "l’" and x[1] in NO_UN) and x[1] not in COMMON_GENDER]
 
     def mk(R):
         art, n, en = R.choice(NS)

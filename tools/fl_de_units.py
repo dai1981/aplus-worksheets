@@ -3,6 +3,7 @@
 import fl_de as S
 import fl_de2 as T
 import fl_de3 as X
+import fl_de4 as D
 
 UNITS = {}
 
@@ -12,6 +13,7 @@ def U(slug, title, short, dom, kb, ks, std, think, ex, mist, faq, sets):
 
 
 cm = S.conj_maker
+ck, sp = D.as_check, D.as_spot
 PRES_V = [v for v in S.PLAIN if v not in ("wissen",)]
 
 # ------------------------------------------------------------------ basics
@@ -151,9 +153,9 @@ U("stem-changing-verbs", "Stem-Changing Verbs", "Stem-changing verbs", "Present 
   [("How do I know if a verb changes?", "Learn it with its forms. Dictionaries show the er form: fahren (fährt), sehen (sieht)."),
    ("Do these verbs change in other tenses?", "Many are also irregular in the past: fuhr, aß, sah. Learn the principal parts: fahren, fährt, fuhr, ist gefahren.")],
   lambda: [("a → ä", [(cm(["fahren", "laufen", "schlafen", "tragen", "waschen", "fangen", "fallen"], ["pres"]), 1)]),
-           ("e → i and e → ie", [(cm(["essen", "geben", "helfen", "nehmen", "sprechen", "treffen", "werfen", "vergessen", "lesen", "sehen"], ["pres"]), 1)]),
-           ("Forms", [(cm(S.STEMCH, ["pres"], "ask"), 1)]), ("Which subject?", [(S.person_id_maker(S.STEMCH, ["pres"]), 1), (cm(S.STEMCH, ["pres"]), 1)]),
-           ("Mixed review", [(cm(S.STEMCH, ["pres"]), 2), (cm(S.WEAK, ["pres"]), 1)])])
+           ("e → i and e → ie", [(cm(["essen", "geben", "helfen", "nehmen", "sprechen", "treffen", "werfen", "vergessen", "lesen", "sehen"], ["pres"]), 1), (ck(cm(["essen", "geben", "helfen", "nehmen", "sprechen", "treffen", "werfen", "vergessen", "lesen", "sehen"], ["pres"])), 1)]),
+           ("Forms", [(cm(S.STEMCH, ["pres"], "ask"), 1)]), ("Which subject?", [(S.person_id_maker(S.STEMCH, ["pres"]), 1)]),
+           ("Mixed review", [(cm(S.STEMCH, ["pres"]), 1), (ck(cm(S.STEMCH, ["pres"])), 1), (cm(S.WEAK, ["pres"]), 1)])])
 
 U("word-order-verb-second", "Word Order: The Verb in Second Place", "Verb second", "Grammar", "Heute spiele ich Tennis",
   "In a German main clause the verb is always the second idea. When something else comes first, the subject moves after the verb.", "apply verb-second word order in main clauses",
@@ -164,9 +166,9 @@ U("word-order-verb-second", "Word Order: The Verb in Second Place", "Verb second
   ["Keeping English order: <b>Heute ich spiele Tennis</b>.", "Putting a comma after the first element: <b>Heute, spiele ich</b>."],
   [("Does “second” mean the second word?", "No, the second element. Am nächsten Samstag (three words) is one element, so the verb comes next."),
    ("What about und, aber, oder?", "These join two main clauses and do not count: Ich bin müde, aber ich gehe ins Kino.")],
-  lambda: [("Time first", [(T.v2_maker(), 1)]), ("Questions and statements", [(T.question_form_maker(), 1), (T.v2_maker(), 1)]),
-           ("Verb second in the perfect", [(T.v2_maker(("perf",)), 1)]), ("Separable verbs", [(X.sep_maker(), 1), (T.v2_maker(), 1)]),
-           ("Mixed review", [(T.v2_maker(), 1), (T.v2_maker(("perf",)), 1), (T.question_form_maker(), 1)])])
+  lambda: [("Time first", [(T.v2_maker(), 1), (D.v2_rewrite(("pres",)), 1)]), ("Questions and statements", [(T.question_form_maker(), 1), (D.v2_rewrite(("pres",)), 1)]),
+           ("Verb second in the perfect", [(D.v2_rewrite(("perf",)), 1), (T.v2_maker(("perf",)), 1), (D.v2_spot(("perf",)), 1)]), ("Separable verbs", [(X.sep_maker(), 1), (T.v2_maker(), 1)]),
+           ("Mixed review", [(D.v2_spot(), 2), (D.v2_rewrite(), 1), (T.question_form_maker(), 1)])])
 
 U("negation-nicht-and-kein", "Negation: Nicht and Kein", "Negation", "Grammar", "Ich habe keinen Hund",
   "Make sentences negative with nicht and kein, and answer negative questions with doch.", "make sentences negative with nicht and kein",
@@ -213,8 +215,8 @@ U("the-accusative-case", "The Accusative Case", "Accusative", "Cases", "Ich habe
   ["Changing feminine or neuter articles: <b>Ich sehe den Katze</b>; it is <b>die Katze</b>.", "Using the accusative after <b>sein</b>: <b>Das ist ein Hund</b> (nominative)."],
   [("Which verbs take the accusative?", "Most verbs with a direct object: haben, sehen, kaufen, brauchen, mögen, finden, es gibt …"),
    ("Do nouns change too?", "Usually not. A few masculine nouns add -n: den Jungen, den Elefanten, den Menschen.")],
-  lambda: [("den or der?", [(T.acc_maker("def"), 1)]), ("einen or ein?", [(T.acc_maker("indef"), 1)]), ("Subject or object?", [(T.nom_acc_maker(), 1), (T.acc_maker("def"), 1)]),
-           ("kein in the accusative", [(T.kein_maker(), 1), (T.es_gibt_maker(), 1)]), ("Mixed review", [(T.acc_maker("def"), 1), (T.acc_maker("indef"), 1), (T.nom_acc_maker(), 1)])])
+  lambda: [("den, die or das?", [(T.acc_maker("def"), 1)]), ("einen, eine or ein?", [(T.acc_maker("indef"), 2), (ck(T.acc_maker("indef")), 1)]), ("Subject or object?", [(T.nom_acc_maker(), 2), (T.acc_maker("def"), 1)]),
+           ("kein in the accusative", [(T.kein_maker(), 1), (T.es_gibt_maker(), 1)]), ("Mixed review", [(sp(T.acc_maker("def")), 2), (ck(T.acc_maker("indef")), 1), (T.nom_acc_maker(), 1), (T.acc_maker("indef"), 1)])])
 
 # ------------------------------------------------------------------ german 2
 U("separable-verbs", "Separable Verbs", "Separable verbs", "Present tense", "Ich stehe um sieben Uhr auf",
@@ -239,9 +241,9 @@ U("modal-verbs", "Modal Verbs", "Modal verbs", "Present tense", "Ich kann, ich m
    "Reading <b>ich will</b> as “I will”; it means “I want”. The future uses <b>werden</b>."],
   [("Can I leave out the infinitive?", "Sometimes, when it is clear: Ich muss nach Hause (gehen). Kannst du Deutsch (sprechen)?"),
    ("What is the past of modals?", "konnte, musste, durfte, sollte, wollte, mochte — the umlaut disappears.")],
-  lambda: [("Forms", [(X.modal_maker(), 1)]), ("Meanings", [(X.modal_meaning_maker(), 1)]), ("können and müssen", [(X.modal_maker(("pres",), ("können", "müssen")), 1)]),
-           ("dürfen, sollen, wollen", [(X.modal_maker(("pres",), ("dürfen", "sollen", "wollen", "möchten")), 1), (X.modal_meaning_maker(), 1)]),
-           ("Mixed review", [(X.modal_maker(), 2), (X.modal_meaning_maker(), 1)])])
+  lambda: [("Forms", [(X.modal_maker(), 1)]), ("Meanings", [(D.modal_mean(), 2), (X.modal_meaning_maker(), 1)]), ("können and müssen", [(X.modal_maker(("pres",), ("können", "müssen")), 1), (ck(X.modal_maker(("pres",), ("können", "müssen"))), 1)]),
+           ("dürfen, sollen, wollen", [(X.modal_maker(("pres",), ("dürfen", "sollen", "wollen", "möchten")), 1), (D.modal_mean(), 1)]),
+           ("Mixed review", [(X.modal_maker(), 1), (ck(X.modal_maker()), 1), (D.modal_mean(), 1)])])
 
 U("possessive-determiners", "Possessive Determiners", "Possessives", "Cases", "mein Bruder, meine Schwester",
   "Use mein, dein, sein, ihr, unser, euer, ihr, Ihr with the endings of ein in all cases.", "use possessive determiners with the correct endings",
@@ -254,7 +256,7 @@ U("possessive-determiners", "Possessive Determiners", "Possessives", "Cases", "m
   [("Why is it euer but eure?", "euer drops its second e when an ending is added: euer Hund, eure Katze, euren Hund."),
    ("How do I say “Lena’s”?", "Add -s without an apostrophe: Lenas Bruder. In speech people also say der Bruder von Lena.")],
   lambda: [("my, your, his, her", [(T.possessive_maker(("nom",)), 1)]), ("Accusative", [(T.possessive_maker(("acc",)), 1)]), ("sein or ihr?", [(T.poss_choice_maker(), 1)]),
-           ("Dative", [(T.possessive_maker(("dat",)), 1)]), ("Mixed review", [(T.possessive_maker(("nom", "acc", "dat")), 2), (T.poss_choice_maker(), 1)])])
+           ("Dative", [(T.possessive_maker(("dat",)), 1)]), ("Mixed review", [(ck(T.possessive_maker(("nom", "acc", "dat"))), 1), (T.poss_choice_maker(), 1)])])
 
 U("accusative-prepositions", "Prepositions with the Accusative", "Accusative prepositions", "Cases", "für den Lehrer, ohne meinen Bruder",
   "Use für, durch, gegen, ohne and um, which are always followed by the accusative.", "use prepositions that take the accusative",
@@ -265,9 +267,9 @@ U("accusative-prepositions", "Prepositions with the Accusative", "Accusative pre
   ["Using the dative after für: <b>für dem Vater</b>.", "Translating “around” with um for movement in all cases: <b>um</b> means around a place or at a time (<b>um acht Uhr</b>)."],
   [("Is there a short form like ins?", "durchs (durch das), fürs (für das) and ums (um das) are used in speech: fürs Wochenende."),
    ("What about bis?", "bis (until) also takes the accusative, but usually comes without an article: bis Montag, bis nächste Woche.")],
-  lambda: [("Which case?", [(T.prep_case_maker(("acc",)), 1), (T.prep_maker(("acc",)), 1)]), ("Articles", [(T.prep_maker(("acc",)), 1)]),
-           ("Pronouns", [(T.pers_pron_maker(("acc",)), 1)]), ("Accusative review", [(T.prep_maker(("acc",)), 1), (T.acc_maker("def"), 1)]),
-           ("Mixed review", [(T.prep_maker(("acc",)), 2), (T.prep_case_maker(("acc", "dat")), 1)])])
+  lambda: [("Which case?", [(T.prep_case_maker(("acc",)), 1), (T.prep_maker(("acc",)), 1)]), ("Articles", [(T.prep_maker(("acc",)), 2), (ck(T.prep_maker(("acc",))), 1)]),
+           ("Pronouns", [(T.pers_pron_maker(("acc",)), 1)]), ("Accusative review", [(ck(T.prep_maker(("acc",))), 1), (T.acc_maker("def"), 1), (sp(T.prep_maker(("acc",))), 1)]),
+           ("Mixed review", [(T.prep_maker(("acc",)), 1), (sp(T.prep_maker(("acc", "dat"))), 1), (T.prep_case_maker(("acc", "dat")), 1)])])
 
 U("dative-case", "The Dative Case", "Dative", "Cases", "Ich gebe dem Lehrer das Buch",
   "Use the dative for the indirect object (the person who receives something) and after dative verbs like helfen and danken.", "use the dative case",
@@ -279,8 +281,8 @@ U("dative-case", "The Dative Case", "Dative", "Cases", "Ich gebe dem Lehrer das 
   [("How do I find the dative object?", "Ask “to whom?” or “for whom?”: Ich schenke meiner Oma Blumen — to whom? meiner Oma."),
    ("What is the dative of ich and du?", "mir and dir: Kannst du mir helfen? Ich gebe dir das Buch.")],
   lambda: [("dem, der, den", [(T.dat_maker("def"), 1)]), ("einem, einer", [(T.dat_maker("indef"), 1)]), ("Dative pronouns", [(T.pers_pron_maker(("dat",)), 1)]),
-           ("Possessives in the dative", [(T.possessive_maker(("dat",)), 1), (T.dat_maker("def"), 1)]),
-           ("Mixed review", [(T.dat_maker("def"), 2), (T.dat_maker("indef"), 1), (T.pers_pron_maker(("dat",)), 1)])])
+           ("Possessives in the dative", [(T.possessive_maker(("dat",)), 1), (ck(T.dat_maker("def")), 1)]),
+           ("Mixed review", [(sp(T.dat_maker("def")), 1), (ck(T.dat_maker("indef")), 1), (T.pers_pron_maker(("dat",)), 1)])])
 
 U("dative-prepositions", "Prepositions with the Dative", "Dative prepositions", "Cases", "mit dem Bus, zum Bahnhof",
   "Use aus, bei, mit, nach, seit, von, zu and gegenüber, which are always followed by the dative, and the short forms zum, zur, beim, vom.", "use prepositions that take the dative",
@@ -291,9 +293,9 @@ U("dative-prepositions", "Prepositions with the Dative", "Dative prepositions", 
   ["Saying <b>mit den Bus</b>; mit always takes the dative: <b>mit dem Bus</b>.", "Using zu for countries: <b>zu Spanien</b>; use <b>nach Spanien</b>."],
   [("What is the difference between nach and zu?", "nach for towns, countries and nach Hause; zu for people, buildings and places: zum Arzt, zur Schule."),
    ("How do I use seit?", "seit + present = for / since (still true): Ich wohne seit drei Jahren hier (I have lived here for three years).")],
-  lambda: [("Which case?", [(T.prep_case_maker(("dat",)), 1), (T.prep_maker(("dat",)), 1)]), ("Articles", [(T.prep_maker(("dat",)), 1)]),
-           ("zum, zur, beim, vom", [(T.prep_maker(("dat",), True), 1)]), ("Countries and places", [(T.country_maker(), 1), (T.prep_maker(("dat",)), 1)]),
-           ("Mixed review", [(T.prep_maker(("dat",)), 2), (T.prep_maker(("acc", "dat")), 1), (T.prep_case_maker(), 1)])])
+  lambda: [("Which case?", [(T.prep_case_maker(("dat",)), 1), (T.prep_maker(("dat",)), 1)]), ("Articles", [(T.prep_maker(("dat",)), 2), (ck(T.prep_maker(("dat",))), 1)]),
+           ("zum, zur, beim, vom", [(T.prep_maker(("dat",), True), 1)]), ("Countries and places", [(T.country_maker(), 1), (ck(T.prep_maker(("dat",))), 1)]),
+           ("Mixed review", [(sp(T.prep_maker(("dat",))), 2), (T.prep_maker(("acc", "dat")), 1), (T.prep_case_maker(), 1)])])
 
 U("two-way-prepositions", "Two-Way Prepositions", "Two-way prepositions", "Cases", "Ich gehe ins Kino. Ich bin im Kino.",
   "in, an, auf, über, unter, vor, hinter, neben and zwischen take the accusative for movement (wohin?) and the dative for position (wo?).", "use two-way prepositions with the accusative or dative",
@@ -304,8 +306,8 @@ U("two-way-prepositions", "Two-Way Prepositions", "Two-way prepositions", "Cases
   ["Using the dative for movement: <b>Ich gehe im Kino</b>; it is <b>ins Kino</b>.", "Using the accusative for position: <b>Ich bin in die Stadt</b> → <b>in der Stadt</b>."],
   [("Is every movement verb followed by the accusative?", "Only movement to a new place. Movement inside a place is dative: Wir laufen im Park (we run around in the park)."),
    ("How do I remember the nine prepositions?", "Picture a box: in, an, auf, über, unter, vor, hinter, neben, zwischen — all describe a position or a direction.")],
-  lambda: [("Wo or wohin?", [(T.wo_wohin_maker(), 1)]), ("Position: dative", [(T.two_way_maker(), 1)]), ("Movement: accusative", [(T.two_way_maker(), 1)]),
-           ("Short forms", [(T.two_way_maker(), 1), (T.prep_maker(("dat",), True), 1)]), ("Mixed review", [(T.two_way_maker(), 2), (T.wo_wohin_maker(), 1)])])
+  lambda: [("Wo or wohin?", [(T.wo_wohin_maker(), 1)]), ("Position: dative", [(T.two_way_maker("dat"), 1)]), ("Movement: accusative", [(T.two_way_maker("acc"), 1)]),
+           ("Short forms", [(ck(T.two_way_maker()), 1), (T.prep_maker(("dat",), True), 1)]), ("Mixed review", [(sp(T.two_way_maker()), 2), (T.two_way_maker(), 1), (T.wo_wohin_maker(), 1)])])
 
 U("personal-pronouns-accusative-and-dative", "Personal Pronouns in the Accusative and Dative", "Object pronouns", "Cases", "Ich sehe ihn. Ich helfe ihm.",
   "Replace objects with pronouns: mich / mir, dich / dir, ihn / ihm, sie / ihr, uns, euch, sie / ihnen.", "use personal pronouns in the accusative and dative",
@@ -317,8 +319,8 @@ U("personal-pronouns-accusative-and-dative", "Personal Pronouns in the Accusativ
   [("When two objects are pronouns, which comes first?", "The accusative pronoun comes first: Ich gebe es ihm."),
    ("What is the polite form?", "Sie (accusative) and Ihnen (dative), always with a capital letter: Wie geht es Ihnen?")],
   lambda: [("Accusative pronouns", [(T.pers_pron_maker(("acc",)), 1)]), ("Dative pronouns", [(T.pers_pron_maker(("dat",)), 1)]),
-           ("Accusative or dative?", [(T.pers_pron_maker(), 1)]), ("Pronouns for things", [(T.noun_pronoun_maker(), 1), (T.pers_pron_maker(), 1)]),
-           ("Mixed review", [(T.pers_pron_maker(), 2), (T.haben_exp_maker(), 1)])])
+           ("Accusative or dative?", [(ck(T.pers_pron_maker()), 1)]), ("Pronouns for things", [(T.noun_pronoun_maker(), 1)]),
+           ("Mixed review", [(T.pers_pron_maker(), 1), (ck(T.pers_pron_maker()), 1), (T.haben_exp_maker(), 1)])])
 
 U("reflexive-verbs-and-daily-routine", "Reflexive Verbs and Daily Routine", "Reflexive verbs", "Grammar", "Ich ziehe mich an",
   "Use reflexive verbs with mich, dich, sich, uns, euch, sich, and describe your daily routine.", "use reflexive verbs and describe a daily routine",
@@ -404,9 +406,11 @@ U("subordinate-clauses-weil-dass-wenn", "Subordinate Clauses: Weil, Dass, Wenn",
   ["Keeping main-clause order: <b>…, weil ich bin müde</b>.", "Forgetting the comma before weil / dass."],
   [("What is the difference between weil and denn?", "Both mean because. weil sends the verb to the end; denn keeps normal word order: …, denn ich bin müde."),
    ("Is dass the same as das?", "No. dass (double s) is the conjunction “that”; das is the article or the pronoun “that / which”.")],
-  lambda: [("Choose the conjunction", [(T.conj_pick_maker(), 1)]), ("weil and dass", [(T.sub_clause_maker(("weil", "dass")), 1)]),
-           ("wenn and obwohl", [(T.sub_clause_maker(("wenn", "obwohl")), 1)]), ("Separable verbs and the perfect", [(T.sub_clause_maker(), 1), (T.conj_pick_maker(), 1)]),
-           ("Mixed review", [(T.sub_clause_maker(), 2), (T.conj_pick_maker(), 1)])])
+  lambda: [("Choose the conjunction", [(D.sub_conj(), 1)]),
+           ("weil and dass", [(D.sub_order(("weil", "dass")), 3), (D.sub_join(("weil",)), 2), (D.sub_conj(("weil", "dass")), 1)]),
+           ("wenn, obwohl and ob", [(D.sub_order(("wenn", "obwohl", "ob")), 3), (D.sub_front_maker(("wenn", "obwohl")), 3), (D.sub_join(("obwohl",)), 2)]),
+           ("Separable verbs and the perfect", [(D.sub_order(None, True), 3), (D.sub_join(("weil", "obwohl", "wenn"), True), 2), (D.sub_spot(), 2)]),
+           ("Mixed review", [(D.sub_spot(), 3), (D.sub_front_maker(), 3), (D.sub_conj(), 2), (D.sub_order(), 2)])])
 
 # ------------------------------------------------------------------ german 3
 U("the-simple-past", "The Simple Past (Präteritum)", "Simple past", "Past tenses", "Er ging, sie kam, wir spielten",
@@ -455,8 +459,8 @@ U("adjective-endings", "Adjective Endings", "Adjective endings", "Cases", "der g
   [("Is there a shortcut?", "In the dative and genitive and in all plurals after an article, the ending is always -en."),
    ("What about teuer and dunkel?", "They drop the e: ein teures Auto, ein dunkles Zimmer.")],
   lambda: [("After der, die, das", [(X.adj_end_maker(("def",)), 1)]), ("After ein and kein", [(X.adj_end_maker(("indef",)), 1)]),
-           ("Accusative and dative", [(X.adj_end_maker(("def", "indef"), ("acc", "dat")), 1)]), ("No article", [(X.adj_end_maker(("none",), ("acc", "dat")), 1)]),
-           ("Mixed review", [(X.adj_end_maker(("def", "indef")), 2), (X.adj_end_maker(("none",), ("acc", "dat")), 1)])])
+           ("Accusative and dative", [(ck(X.adj_end_maker(("def", "indef"), ("acc", "dat"))), 1)]), ("No article", [(X.adj_end_maker(("none",), ("acc", "dat")), 1)]),
+           ("Mixed review", [(sp(X.adj_end_maker(("def", "indef"))), 2), (ck(X.adj_end_maker(("def", "indef"))), 1), (X.adj_end_maker(("none",), ("acc", "dat")), 1)])])
 
 U("the-genitive-case", "The Genitive Case", "Genitive", "Cases", "das Auto meines Vaters",
   "Show possession with the genitive (des / der + -s) and use wegen, trotz, während and statt.", "use the genitive case",
@@ -467,8 +471,8 @@ U("the-genitive-case", "The Genitive Case", "Genitive", "Cases", "das Auto meine
   ["Forgetting the -s: <b>des Vater</b> → <b>des Vaters</b>.", "Using an apostrophe with names: <b>Anna’s Bruder</b> → <b>Annas Bruder</b>."],
   [("When is it -es and when -s?", "One-syllable nouns often take -es (des Hauses, des Mannes); longer nouns take -s (des Lehrers, des Computers)."),
    ("Is wegen + dative wrong?", "In speech many people say wegen dem Wetter; in writing and exams use the genitive: wegen des Wetters.")],
-  lambda: [("des or der?", [(X.gen_maker(), 1)]), ("Possession", [(X.gen_s_maker(), 1), (X.gen_maker(), 1)]), ("wegen, trotz, während", [(X.gen_maker(), 1)]),
-           ("Cases review", [(X.gen_maker(), 1), (T.dat_maker("def"), 1), (T.acc_maker("def"), 1)]), ("Mixed review", [(X.gen_maker(), 2), (X.gen_s_maker(), 1)])])
+  lambda: [("des or der?", [(X.gen_maker(), 1)]), ("Possession", [(X.gen_s_maker(), 1), (ck(X.gen_maker()), 1)]), ("wegen, trotz, während", [(X.gen_prep_maker(), 1)]),
+           ("Cases review", [(X.gen_maker(), 1), (ck(T.dat_maker("def")), 1), (T.acc_maker("def"), 1)]), ("Mixed review", [(sp(X.gen_maker()), 2), (X.gen_s_maker(), 1), (ck(X.gen_maker()), 1)])])
 
 U("relative-pronouns", "Relative Clauses", "Relative clauses", "Grammar", "der Mann, der hier wohnt",
   "Join sentences with relative pronouns (der, die, das, den, dem, denen, dessen, deren); the verb goes to the end.", "build relative clauses",
@@ -504,8 +508,8 @@ U("the-passive-voice", "The Passive Voice", "Passive", "Grammar", "Das Haus wird
   ["Using sein: <b>Das Haus ist gebaut</b> describes a finished state, not the action.", "Writing <b>geworden</b> in the perfect passive; it is <b>worden</b>."],
   [("Is the passive common in German?", "Yes, in news, instructions and science: Hier wird Deutsch gesprochen. Die Kartoffeln werden geschält."),
    ("What is man?", "man (one / people) is an active way to avoid the doer: Man spricht hier Deutsch = Hier wird Deutsch gesprochen.")],
-  lambda: [("Present passive", [(X.passive_maker(("pres",)), 1)]), ("Past passive", [(X.passive_maker(("prat",)), 1)]), ("Active to passive", [(X.active_passive_maker(), 2), (X.passive_maker(("pres",)), 1)]),
-           ("Perfect passive", [(X.passive_maker(("perf",)), 1), (X.passive_maker(("pres", "prat")), 1)]), ("Mixed review", [(X.passive_maker(("pres", "prat", "perf")), 2), (X.active_passive_maker(), 1), (X.passive_id_maker(), 1)])])
+  lambda: [("Present passive", [(X.passive_maker(("pres",)), 1), (D.passive_gap(("pres",)), 1)]), ("Past passive", [(X.passive_maker(("prat",)), 1), (D.passive_gap(("prat",)), 1)]), ("Active to passive", [(X.active_passive_maker(), 1)]),
+           ("Perfect passive", [(X.passive_maker(("perf",)), 1), (X.passive_id_maker(), 1)]), ("Mixed review", [(X.passive_maker(("pres", "prat", "perf")), 1), (D.passive_gap(), 1), (X.active_passive_maker(), 1), (X.passive_id_maker(), 1)])])
 
 U("infinitive-with-zu", "Infinitives with Zu and Um … Zu", "Zu + infinitive", "Grammar", "Ich habe keine Lust, zu lernen",
   "Use zu + infinitive after many verbs and expressions, and um … zu for “in order to”.", "use infinitive clauses with zu, um … zu and damit",
@@ -528,8 +532,11 @@ U("wenn-als-and-wann", "Wenn, Als and Wann", "Wenn, als, wann", "Grammar", "Als 
   ["Using <b>wenn</b> for one past event: <b>Wenn ich klein war</b> → <b>Als ich klein war</b>.", "Using <b>wann</b> in a statement: <b>Wann es regnet …</b> → <b>Wenn es regnet …</b>"],
   [("Are wenn and als followed by verb-final order?", "Yes, both are subordinating conjunctions: …, als ich ankam. wann in an indirect question also sends the verb to the end."),
    ("What about repeated past events?", "Use wenn (often with immer): Immer wenn es regnete, spielten wir drinnen.")],
-  lambda: [("als or wenn?", [(X.wenn_als_maker(), 1)]), ("wann", [(X.wenn_als_maker(), 1)]), ("Word order", [(T.sub_clause_maker(("wenn", "als")), 1)]),
-           ("Conjunctions", [(T.conj_pick_maker(), 1), (X.wenn_als_maker(), 1)]), ("Mixed review", [(X.wenn_als_maker(), 2), (T.sub_clause_maker(("wenn", "als", "weil")), 1)])])
+  lambda: [("als or wenn?", [(D.waw_fill(), 7), (D.en_when(("als", "wenn")), 3), (D.why_maker(), 5), (D.build_maker(), 5)]),
+           ("wann", [(D.wann_fill(), 7), (D.wann_answer(), 3), (D.since_maker(), 5), (D.en_when(("wann",)), 2), (D.wann_fill(("ind",)), 3)]),
+           ("Word order", [(D.join_waw(), 6), (D.build_maker(), 5), (D.wann_indirect(), 6), (D.waw_spot(), 3)]),
+           ("wenn, als or wann?", [(D.waw_fill(), 5), (D.wann_fill(), 4), (D.en_when(), 4), (D.why_maker(), 3), (D.waw_spot(), 4)]),
+           ("Mixed review", [(D.waw_fill(), 4), (D.wann_fill(), 2), (D.since_maker(), 2), (D.build_maker(), 4), (D.wann_indirect(), 3), (D.waw_spot(), 5)])])
 
 U("verbs-with-prepositions-and-da-compounds", "Verbs with Prepositions and Da- / Wo-Compounds", "Verbs + prepositions", "Grammar", "Ich warte auf den Bus. Worauf?",
   "Learn verbs with fixed prepositions (warten auf, sich freuen auf, Angst haben vor) and use darauf / worauf for things.", "use verbs with prepositions and da- / wo-compounds",
@@ -576,8 +583,8 @@ U("translation-practice", "Translation Practice", "Translation", "Reading and tr
   ["Translating word for word: “I am 12” is <b>Ich bin zwölf</b>, but “I am hungry” is <b>Ich habe Hunger</b>.", "Keeping English word order after a time word: <b>Gestern ich habe …</b>"],
   [("Is German word order very different?", "Main clauses put the verb second and other verb parts at the end; subordinate clauses put the verb at the end."),
    ("How do I translate “do” in questions?", "German has no helper verb: Do you speak German? = Sprichst du Deutsch?")],
-  lambda: [("Present", [(X.translate_maker(("pres",)), 1)]), ("Perfect", [(X.translate_maker(("perf",)), 1)]), ("Future", [(X.translate_maker(("fut",)), 1)]),
-           ("Simple past", [(X.translate_maker(("prat",)), 1)]), ("Mixed review", [(X.translate_maker(("pres", "perf", "fut", "prat")), 1)])])
+  lambda: [("Present", [(X.translate_maker(("pres",)), 1), (D.translate_back(("pres",)), 1)]), ("Perfect", [(X.translate_maker(("perf",)), 1), (D.translate_back(("perf",)), 1)]), ("Future", [(X.translate_maker(("fut",)), 1), (D.translate_back(("fut",)), 1)]),
+           ("Simple past", [(X.translate_maker(("prat",)), 1), (D.translate_back(("prat",)), 1)]), ("Mixed review", [(X.translate_maker(("pres", "perf", "fut", "prat")), 1), (D.translate_back(("pres", "perf", "fut", "prat")), 1)])])
 
 # ------------------------------------------------------------------ vocabulary
 VOCAB = [("family", "family-and-descriptions", "Family and Descriptions", "Family", "Meine Mutter ist groß und nett",

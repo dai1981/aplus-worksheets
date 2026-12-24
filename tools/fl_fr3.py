@@ -131,22 +131,22 @@ PI = [  # sentence with ____ (verb), verb, person, tense, reason, gender
     ("Hier, j’____ (avoir) un examen.", "avoir", 0, "pc", "a single event yesterday", "m"),
     ("Quand je suis arrivé, mes frères ____ (dormir).", "dormir", 5, "imp", "what was going on at that moment", "m"),
     ("Quand le réveil a sonné, je me ____ (lever).", "lever", 0, "pc", "an action that followed another", "m"),
-    ("D’habitude, nous ____ (prendre) des céréales.", "prendre", 3, "imp", "a habit in the past (d’habitude)", "m"),
+    ("À cette époque, nous ____ (prendre) d’habitude des céréales.", "prendre", 3, "imp", "a habit in the past (d’habitude)", "m"),
     ("Ce matin, nous ____ (prendre) des croissants.", "prendre", 3, "pc", "a finished action this morning", "m"),
-    ("Le concert ____ (commencer) à neuf heures.", "commencer", 2, "pc", "an event at a specific moment", "m"),
+    ("Le concert ____ (commencer) à neuf heures et a fini à onze heures.", "commencer", 2, "pc", "an event at a specific moment", "m"),
     ("Les enfants ____ (être) fatigués parce qu’il était tard.", "être", 5, "imp", "a state in the past", "m"),
     ("Mes parents se sont mariés en 2001. Ils ____ (partir) en Italie.", "partir", 5, "pc", "a one-off event", "m"),
-    ("Il ____ (pleuvoir) souvent en novembre.", "pleuvoir", 2, "imp", "a repeated situation in the past", "m"),
+    ("Quand j’habitais à Brest, il ____ (pleuvoir) souvent en novembre.", "pleuvoir", 2, "imp", "a repeated situation in the past", "m"),
     ("Hier, il ____ (pleuvoir) toute la journée.", "pleuvoir", 2, "pc", "a finished period of time (toute la journée)", "m"),
-    ("Mon chien ____ (être) très joueur.", "être", 2, "imp", "a description of character in the past", "m"),
-    ("Elles ____ (arriver) en retard à la fête.", "arriver", 5, "pc", "a single finished action", "f"),
-    ("Je ____ (vouloir) venir, mais je n’ai pas pu.", "vouloir", 0, "imp", "a state of mind in the past", "m"),
+    ("Quand il était petit, mon chien ____ (être) très joueur.", "être", 2, "imp", "a description of character in the past", "m"),
+    ("Hier soir, elles ____ (arriver) en retard à la fête.", "arriver", 5, "pc", "a single finished action", "f"),
+    ("Quand j’étais petit, je ____ (vouloir) être astronaute.", "vouloir", 0, "imp", "a state of mind in the past", "m"),
     ("Trois fois, nous ____ (rater) le bus.", "rater", 3, "pc", "a counted number of times", "m"),
     ("Pendant que je cuisinais, mon père ____ (chanter).", "chanter", 2, "imp", "two actions in progress at the same time", "m"),
     ("Neil Armstrong ____ (marcher) sur la Lune en 1969.", "marcher", 2, "pc", "a historical event with a date", "m"),
     ("Quand il était petit, il n’____ (aimer) pas les légumes.", "aimer", 2, "imp", "a past like or dislike", "m"),
     ("Pendant deux heures, j’____ (étudier) pour l’examen.", "étudier", 0, "pc", "a closed period of time (pendant deux heures)", "m"),
-    ("Chaque jour, elle ____ (aller) à l’école à pied.", "aller", 2, "imp", "a daily habit in the past", "f"),
+    ("Quand elle était petite, elle ____ (aller) chaque jour à l’école à pied.", "aller", 2, "imp", "a daily habit in the past", "f"),
     ("Un jour, elle ____ (trouver) un chat dans la rue.", "trouver", 2, "pc", "a single event (un jour)", "f"),
     ("Il ____ (être) huit heures quand le film a commencé.", "être", 2, "imp", "the time in the past", "m"),
 ]
@@ -246,17 +246,28 @@ def si_maker(kind="1"):
             cf, rf = V[cv]["imp"][p], V[rv]["cond"][p]
         gap = R.choice(["c", "r"])
         si = "S’" if pr in ("il", "ils") else "Si"
+        if cv == "faire":          # il fait beau: only the impersonal il
+            cf, si = V[cv]["pres" if kind == "1" else "imp"][2], "S’"
+        cp, cpr = (2, "il") if cv == "faire" else (p, pr)
         if gap == "c":
-            sent = "%s %s ____ %s, %s %s." % (si, pr, cc, _subj_clause(pr, rf), rc)
+            sent = "%s %s ____ %s, %s %s." % (si, cpr, cc, _subj_clause(pr, rf), rc)
             ans = cf
-            wr = [V[cv]["fut"][p], V[cv]["cond"][p], V[cv]["subj"][p]] + ([V[cv]["imp"][p]] if kind == "1" else [V[cv]["pres"][p]])
+            wr = [V[cv]["fut"][cp], V[cv]["cond"][cp], V[cv]["subj"][cp]] + ([V[cv]["imp"][cp]] if kind == "1" else [V[cv]["pres"][cp]])
         else:
-            sent = "%s %s %s %s, %s ____ %s." % (si, pr, cf, cc, pr if pr != "je" else "je", rc)
+            sent = "%s %s %s, %s ____ %s." % (si, _subj_clause(cpr, cf), cc, pr, rc)
             ans = rf
-            wr = [V[rv]["pres"][p], V[rv]["fut" if kind == "2" else "cond"][p], V[rv]["imp"][p], V[rv]["subj"][p]]
-        sent = re.sub(r"\s+", " ", sent)
+            # “si + présent, présent” and “si + imparfait, imparfait” are possible sentences, so these tenses are not offered
+            wr = [V[rv]["fut" if kind == "2" else "cond"][p], V[rv]["subj"][p], V[rv]["fut" if kind == "1" else "cond"][(p + 1) % 6], rv]
+            wr = [w for w in wr if w not in (V[rv]["pres"][p], V[rv]["imp"][p])]
+        sent = re.sub(r"\s+", " ", sent).replace("S’ ", "S’")
+        if "je ____" in sent:
+            vs = {bool(vow(x)) for x in [ans] + wr}
+            if len(vs) > 1:
+                return None
+            if vow(ans):
+                sent = sent.replace("je ____", "j’____")
         rule = "si + present, future" if kind == "1" else "si + imperfect, conditional"
-        filled = sent.replace("je ____", _subj_clause("je", ans)).replace("____", ans)
+        filled = sent.replace("____", ans)
         return item("Complete the %s condition: %s" % ("real (likely)" if kind == "1" else "unreal (unlikely)", b(sent)), ans, near(ans, wr, R),
                     "Pattern: %s → %s." % (b(rule), b(filled)))
     return mk
@@ -369,7 +380,9 @@ def subj_maker(with_ind=True):
         ans = V[v]["pres" if use_ind else "subj"][p]
         head = lead + _que(tr_, pr)
         sent = "%s ____ %s%s" % (head, c, tail)
-        wr = [V[v]["subj" if use_ind else "pres"][p], v, V[v]["fut"][p], V[v]["imp"][p], V[v]["subj" if not use_ind else "pres"][(p + 1) % 6]]
+        wr = [V[v]["subj" if use_ind else "pres"][p], v, V[v]["subj" if not use_ind else "pres"][(p + 1) % 6]]
+        # after an indicative trigger the future and the imperfect are correct too, so they are never wrong options there
+        wr += [V[v]["subj"][(p + 1) % 6]] if use_ind else [V[v]["fut"][p], V[v]["imp"][p]]
         wr = [w for w in wr if w != ans]
         if use_ind:
             ex = "%s expresses %s, so it takes the indicative: %s." % (b(tr), why, b(sent.replace("____", ans)))
@@ -523,7 +536,7 @@ def pron_pc_maker():
         aux = V["avoir"]["pres"][p]
         if R.random() < 0.55:
             pp = V[v]["pp"]
-            ppa = agree(pp, "f" if g == "f" else "m", g == "pl")
+            ppa = agree(pp, "f" if g == "f" or o in ("les fleurs", "les clés", "les photos", "les chaussures") else "m", g == "pl")
             head = "%s %s %s" % (S_, "les" if pr == "les" else "l’" + aux, "")
             head = ("%s les %s" % (S_, aux)) if pr == "les" else ("%s l’%s" % (S_, aux))
             ans = "%s %s." % (head, ppa)
@@ -602,15 +615,15 @@ def superl_maker():
                   "sportier": "sportiest"}.get(adj[2], adj[2].replace("more", "most"))
         bad = ["%s est %s plus %s dans %s." % (cap(a), art, f, pl), "%s est plus %s %s." % (cap(a), f, de), "%s est %s %s plus %s." % (cap(a), art, f, de),
                "%s est %s plus %s que %s." % (cap(a), "le" if g == "f" else "la", f, pl)]
-        return item("Which sentence means “%s is the %s in %s”?" % (a if a[0].isupper() else a, sup_en, pen), good, bad,
+        return item("Which sentence means “%s is the %s in %s”?" % ({"ma sœur": "My sister", "mon cousin": "My cousin"}.get(a, a), sup_en, pen), good, bad,
                     "Superlative = le / la / les + plus + adjective + %s (not “dans”): %s" % (b("de"), b(good)))
     return mk
 
 
 # ------------------------------------------------------------------ savoir / connaître
-SAVOIR = [("nager", "how to swim"), ("cuisiner", "how to cook"), ("la réponse", "the answer"), ("où est le musée", "where the museum is"),
-          ("parler anglais", "how to speak English"), ("son numéro", "his number"), ("la vérité", "the truth"), ("quelle heure il est", "what time it is"),
-          ("jouer de la guitare", "how to play the guitar"), ("l’adresse", "the address"), ("pourquoi elle pleure", "why she is crying"), ("conduire", "how to drive")]
+SAVOIR = [("nager", "how to swim"), ("cuisiner", "how to cook"), ("que tu as raison", "that you are right"), ("où est le musée", "where the museum is"),
+          ("parler anglais", "how to speak English"), ("faire du ski", "how to ski"), ("combien ça coûte", "how much it costs"), ("quelle heure il est", "what time it is"),
+          ("jouer de la guitare", "how to play the guitar"), ("quand commence le film", "when the film starts"), ("pourquoi elle pleure", "why she is crying"), ("conduire", "how to drive")]
 CONNAITRE = [("mon professeur", "my teacher"), ("Paris", "Paris"), ("la nouvelle élève", "the new pupil"), ("ce restaurant", "this restaurant"),
              ("un bon médecin", "a good doctor"), ("la ville", "the town"), ("tes parents", "your parents"), ("la musique de Stromae", "Stromae’s music"),
              ("beaucoup de gens", "lots of people"), ("le Canada", "Canada"), ("ce roman", "this novel"), ("le quartier", "the neighborhood")]
@@ -789,8 +802,8 @@ def translate_maker(tenses=("pres",)):
             return "%s %s%s." % (S.sv(s, f) if pp == p else S.sv(s, f), c_fr, m_fr)
         ans = fr_s(p, t)
         others = [x for x in S.PERS if x != p and form(v, t, x, g) != form(v, t, p, g)]
-        alt = {"pres": "pc", "pc": "imp", "fut": "cond", "imp": "pc", "near": "fut"}[t]
-        wr = [fr_s(R.choice(others), t), fr_s(p, alt), fr_s(p, "pres" if t != "pres" else "fut")]
+        alt = {"pres": "pc", "pc": "imp", "fut": "cond", "imp": "pc", "near": "pc"}[t]
+        wr = [fr_s(R.choice(others), t), fr_s(p, alt), fr_s(p, {"pres": "fut", "near": "cond", "fut": "pc"}.get(t, "pres"))]
         if t == "near":
             wr.append("%s %s%s." % (S.sv(s, V["aller"]["pres"][p] + " " + V[v]["pres"][p]), c_fr, m_fr))
         else:

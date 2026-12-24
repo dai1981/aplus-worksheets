@@ -92,7 +92,7 @@ def do_maker():
         f = form(v, "pres", p)
         ans = DOP[(g, pl)]
         sent = "%s %s %s. → ____ %s." % (cap(f), o, R.choice(["hoy", "ahora", "siempre"]), f)
-        wr = [x for x in ("lo", "la", "los", "las", "le", "les") if x != ans]
+        wr = [x for x in ("lo", "la", "los", "las", "le", "les") if x != ans and not (o in ("a Pedro", "a mis abuelos") and x in ("le", "les"))]   # leísmo de persona is accepted
         q = "Replace the object with a pronoun: %s" % b(sent)
         return item(q, cap(ans), [cap(w) for w in near(ans, wr, R)], "%s is %s %s, so the direct object pronoun is %s." % (b(o), "masculine" if g == "m" else "feminine",
                                                                                                                           "plural" if pl else "singular", b(ans)))
@@ -123,7 +123,7 @@ def io_maker():
 def double_maker():
     def mk(R):
         to, pr, tp = R.choice([x for x in IO_TO if x[2] in S.PERS])
-        o, g, pl = R.choice([r for r in DO_OBJ if not r[0].startswith("a ")])
+        o, g, pl = R.choice([r for r in DO_OBJ if not r[0].startswith("a ") and r[0] not in ("la película", "la ventana", "el coche", "los deberes")])
         v = R.choice(["dar", "enviar", "comprar", "mostrar", "traer"])
         p = R.choice([q for q in (0, 3, 5) if q != tp and not (q == 0 and tp == 3) and not (q == 3 and tp == 0)])
         f = form(v, "pres", p)
@@ -161,7 +161,7 @@ def compar_maker():
 
 IRR_CMP = [("Este libro es ____ que la película.", "mejor", ["más bueno", "más mejor", "bueno"], "better"),
            ("El tiempo hoy es ____ que ayer.", "peor", ["más malo", "más peor", "malo"], "worse"),
-           ("Mi hermana es ____ que yo.", "mayor", ["más mayor", "más vieja", "grande"], "older"),
+           ("Mi hermana es ____ que yo.", "mayor", ["más mayor", "mayora", "grande"], "older"),
            ("Mi primo es ____ que yo.", "menor", ["más menor", "más joven de", "pequeño"], "younger"),
            ("Juego al tenis ____ que mi padre.", "mejor", ["más bien", "más mejor", "bueno"], "better"),
            ("Canto ____ que mi hermano.", "peor", ["más mal", "más peor", "malo"], "worse"),
@@ -199,7 +199,7 @@ PI = [  # sentence with ____, verb, person, tense, reason
     ("De niño, siempre ____ (jugar) en el parque.", "jugar", 0, "imp", "a habit in the past (siempre, de niño)"),
     ("El sábado pasado mis amigos ____ (ir) a la playa.", "ir", 5, "pret", "a finished event at a specific time"),
     ("Cuando era pequeña, mi abuela ____ (vivir) en el campo.", "vivir", 2, "imp", "background in the past"),
-    ("____ (hacer) sol y ____ calor.", "hacer", 2, "imp", "a description of the weather in the past"),
+    ("Era verano: ____ (hacer) sol y los niños jugaban.", "hacer", 2, "imp", "a description of the weather in the past"),
     ("Mientras yo ____ (leer), sonó el teléfono.", "leer", 0, "imp", "an action in progress that was interrupted"),
     ("Mientras yo leía, el teléfono ____ (sonar).", "sonar", 2, "pret", "the action that interrupted"),
     ("En 2010 nosotros ____ (viajar) a Perú.", "viajar", 3, "pret", "a finished event at a specific time"),
@@ -215,23 +215,23 @@ PI = [  # sentence with ____, verb, person, tense, reason
     ("Ayer ____ (tener, yo) un examen.", "tener", 0, "pret", "a single event yesterday"),
     ("Cuando llegué, mis hermanos ____ (dormir).", "dormir", 5, "imp", "what was going on at that moment"),
     ("Cuando sonó la alarma, me ____ (levantar).", "levantar", 0, "pret", "an action that followed another"),
-    ("Normalmente ____ (desayunar, nosotros) cereales.", "desayunar", 3, "imp", "a habit in the past"),
+    ("En aquella época ____ (desayunar, nosotros) cereales.", "desayunar", 3, "imp", "a habit in the past"),
     ("Esta mañana ____ (desayunar, nosotros) tostadas.", "desayunar", 3, "pret", "a finished action this morning"),
-    ("El concierto ____ (empezar) a las nueve.", "empezar", 2, "pret", "a specific moment"),
+    ("El concierto ____ (empezar) a las nueve y terminó a las once.", "empezar", 2, "pret", "a specific moment"),
     ("____ (ser) las nueve cuando empezó el concierto.", "ser", 5, "imp", "the time in the past"),
     ("Los niños ____ (estar) cansados porque era tarde.", "estar", 5, "imp", "a state in the past"),
     ("Mis padres se ____ (casar) en 1998.", "casar", 5, "pret", "a one-off event with a date"),
-    ("Siempre ____ (llover) en noviembre.", "llover", 2, "imp", "a repeated situation in the past"),
+    ("Cuando vivíamos en Galicia, siempre ____ (llover) en noviembre.", "llover", 2, "imp", "a repeated situation in the past"),
     ("Ayer ____ (llover) toda la tarde.", "llover", 2, "pret", "a finished period of time (toda la tarde)"),
-    ("Mi perro ____ (ser) muy juguetón.", "ser", 2, "imp", "a description of character in the past"),
-    ("Ellos ____ (llegar) tarde a la fiesta.", "llegar", 5, "pret", "a single finished action"),
-    ("Yo ____ (querer) ir, pero no pude.", "querer", 0, "imp", "a mental state in the past"),
+    ("De cachorro, mi perro ____ (ser) muy juguetón.", "ser", 2, "imp", "a description of character in the past"),
+    ("Anoche ellos ____ (llegar) tarde a la fiesta.", "llegar", 5, "pret", "a single finished action"),
+    ("De pequeño, yo ____ (querer) ser astronauta.", "querer", 0, "imp", "a mental state in the past"),
     ("Tres veces ____ (perder, nosotros) el autobús.", "perder", 3, "pret", "a counted number of times"),
     ("Mientras cocinaba, mi padre ____ (cantar).", "cantar", 2, "imp", "two actions in progress at the same time"),
     ("Cristóbal Colón ____ (llegar) a América en 1492.", "llegar", 2, "pret", "a historical event with a date"),
     ("Cuando era niño, no me ____ (gustar) las verduras.", "gustar", 5, "imp", "a past like or dislike"),
     ("Durante dos horas ____ (estudiar, yo) para el examen.", "estudiar", 0, "pret", "a closed period of time (durante dos horas)"),
-    ("Cada día ____ (caminar, ella) al colegio.", "caminar", 2, "imp", "a daily habit in the past"),
+    ("Cuando era niña, cada día ____ (caminar, ella) al colegio.", "caminar", 2, "imp", "a daily habit in the past"),
     ("Un día ____ (encontrar, ella) un gato en la calle.", "encontrar", 2, "pret", "a single event (un día)"),
 ]
 EXTRA_V = {"sonar": {"pret": "soné sonaste sonó sonamos sonasteis sonaron".split(), "imp": "sonaba sonabas sonaba sonábamos sonabais sonaban".split(),
@@ -347,8 +347,8 @@ POR_PARA = [
     ("Trabajo ____ la mañana.", "por", "a part of the day"), ("Este libro es ____ niños.", "para", "who something is intended for"),
     ("Viajamos ____ avión.", "por", "a means of transport (also en avión)"), ("Lo hago ____ ti.", "por", "on behalf of / because of someone"),
     ("Corro tres veces ____ semana.", "por", "frequency (per)"), ("____ mí, el español es fácil.", "Para", "an opinion (for me / in my opinion)"),
-    ("Estudio ____ ser médico.", "para", "a goal"), ("No pude salir ____ la lluvia.", "por", "a cause"), ("Me quedé en Chile ____ dos semanas.", "por", "a length of time"),
-    ("El tren ____ Sevilla sale a las diez.", "para", "a destination"), ("Compré flores ____ el cumpleaños de Ana.", "para", "a purpose / occasion"),
+    ("Estudio ____ ser médico.", "para", "a goal"), ("El partido se canceló ____ la lluvia.", "por", "a cause"), ("Me quedé en Chile ____ dos semanas.", "por", "a length of time"),
+    ("El tren ____ Sevilla sale a las diez.", "para", "a destination"), ("Necesitamos platos ____ la fiesta.", "para", "a purpose / occasion"),
     ("Paseo ____ la playa todas las tardes.", "por", "movement along a place"), ("Te llamo ____ la noche.", "por", "a part of the day"),
     ("La carta fue escrita ____ mi hermano.", "por", "the agent of a passive sentence (by)"), ("Es demasiado difícil ____ un niño.", "para", "a comparison with what is expected"),
     ("Voy al mercado ____ comprar fruta.", "para", "a purpose (in order to)"), ("Cambié mi bici ____ un monopatín.", "por", "an exchange"),
@@ -375,6 +375,14 @@ POR_PARA = [
 ]
 
 
+# the two filler options must be impossible: “a” and “de” would be right in some of these sentences
+PP_FILL = [("regalo es", "a en"), ("Gracias", "de en"), ("Salimos", "con entre"), ("Trabajo ____ la mañana", "de con"), ("____ mí", "con de"), ("El tren", "con sin"), ("Paseo", "de con"),
+           ("Te llamo", "de con"), ("La carta fue", "de en"), ("Voy al mercado", "de en"), ("para mañana", "con a"), ("libro ____ mañana", "con a"), ("Pasé", "con en"),
+           ("regalo ____ cada", "a en"), ("Salgo", "con entre"), ("Mañana salgo", "con entre"), ("cinco dólares", "de en"), ("Me enfadé", "a en"), ("flores son", "a en"),
+           ("____ nosotros", "de en"), ("Te espero", "de con"), ("Vamos al parque", "de en"), ("Viajo", "de con"), ("____ eso", "de con"), ("Corro ____ las", "de con"),
+           ("Hay una carta", "a en"), ("libro es", "a en")]
+
+
 def por_para_maker(reason=False):
     rows = [r for r in POR_PARA if S.REG == "es" or "euros" not in r[0]]
     def mk(R):
@@ -385,14 +393,15 @@ def por_para_maker(reason=False):
             return item("Why is %s used in %s?" % (b(a.lower()), b(s.replace("____", a))), "it expresses " + why, ["it expresses " + x for x in w],
                         "%s: %s." % (b(a.lower()), why), en=True)
         cap_ = s.startswith("____")
-        opts = ["por", "para", "a", "de"] if not cap_ else ["Por", "Para", "A", "De"]
+        opts = ["por", "para"] + next((f for k, f in PP_FILL if k in s), "a de").split()
+        opts = [cap(o) for o in opts] if cap_ else opts
         return item("Choose %s or %s: %s" % (b("por"), b("para"), b(s)), a, [o for o in opts if o != a], "%s shows %s: %s." % (b(a.lower()), why, b(s.replace("____", a))))
     return mk
 
 
-SABER = [("nadar", "how to swim"), ("cocinar", "how to cook"), ("la respuesta", "the answer"), ("dónde está el museo", "where the museum is"),
-         ("hablar francés", "how to speak French"), ("su número de teléfono", "his phone number"), ("la verdad", "the truth"), ("qué hora es", "what time it is"),
-         ("tocar la guitarra", "how to play the guitar"), ("la dirección", "the address"), ("por qué llora", "why she is crying"), ("conducir", "how to drive")]
+SABER = [("nadar", "how to swim"), ("cocinar", "how to cook"), ("que tienes razón", "that you are right"), ("dónde está el museo", "where the museum is"),
+         ("hablar francés", "how to speak French"), ("esquiar", "how to ski"), ("cuánto cuesta", "how much it costs"), ("qué hora es", "what time it is"),
+         ("tocar la guitarra", "how to play the guitar"), ("cuándo empieza la película", "when the movie starts"), ("por qué llora", "why she is crying"), ("conducir", "how to drive")]
 CONOCER = [("a mi profesor", "my teacher"), ("Madrid", "Madrid"), ("a la nueva alumna", "the new pupil"), ("este restaurante", "this restaurant"),
            ("un buen médico", "a good doctor"), ("la ciudad", "the city"), ("a tus padres", "your parents"), ("la música de Shakira", "Shakira’s music"),
            ("a mucha gente", "lots of people"), ("México", "Mexico"), ("esta novela", "this novel"), ("al presidente", "the president")]
@@ -448,7 +457,9 @@ def subj_maker(with_ind=True, only_forms=False):
         else:
             sent = "%s %s ____ %s." % (tr, low(s_es), S.comp(v))
         ans = V[v]["pres" if use_ind else "subj"][p]
-        wr = [V[v]["subj" if use_ind else "pres"][p], v, V[v]["subj" if not use_ind else "pres"][(p + 2) % 6 if (p + 2) % 6 in S.PERS else 2], V[v]["fut"][p], V[v]["pret"][p]]
+        wr = [V[v]["subj" if use_ind else "pres"][p], v, V[v]["subj" if not use_ind else "pres"][(p + 2) % 6 if (p + 2) % 6 in S.PERS else 2]]
+        # after an indicative trigger the future and the preterite are correct too, so they are never wrong options there
+        wr += [V[v]["subj"][(p + 2) % 6 if (p + 2) % 6 in S.PERS else 2]] if use_ind else [V[v]["fut"][p], V[v]["pret"][p]]
         if use_ind:
             ex = "%s expresses %s, so it takes the indicative: %s." % (b(tr), why, b(sent.replace("____", ans)))
         else:
@@ -513,14 +524,19 @@ def si_maker(kind="1"):
             cf, rf = V[cv]["pres"][p], V[rv]["fut"][p]
         else:
             cf, rf = V[cv]["subj_imp"][p], V[rv]["cond"][p]
+        cp, who = p, low(s_es) + " "
+        if (cv, cc) == ("hacer", "buen tiempo"):      # impersonal: hace buen tiempo
+            cp, who = 2, ""
+            cf = V[cv]["pres" if kind == "1" else "subj_imp"][2]
         if gap == "c":
-            sent = "Si %s ____ %s, %s %s." % (low(s_es), cc, rf, rc)
+            sent = "Si %s____ %s, %s %s." % (who, cc, rf, rc)
             ans = cf
-            wr = [V[cv]["fut"][p], V[cv]["subj"][p], V[cv]["cond"][p]] + ([V[cv]["subj_imp"][p]] if kind == "1" else [V[cv]["pres"][p], V[cv]["imp"][p]])
+            wr = [V[cv]["fut"][cp], V[cv]["subj"][cp], V[cv]["cond"][cp]] + ([V[cv]["subj_imp"][cp]] if kind == "1" else [V[cv]["pres"][cp], V[cv]["imp"][cp]])
         else:
-            sent = "Si %s %s %s, ____ %s." % (low(s_es), cf, cc, rc)
+            sent = "Si %s%s %s, ____ %s." % (who, cf, cc, rc)
             ans = rf
-            wr = [V[rv]["pres"][p], V[rv]["fut" if kind == "2" else "cond"][p], V[rv]["subj"][p], V[rv]["imp"][p]]
+            # “si + presente, presente” is a possible sentence, so the present is not offered
+            wr = [V[rv]["fut" if kind == "2" else "cond"][p], V[rv]["subj"][p], V[rv]["fut" if kind == "1" else "cond"][2 if p != 2 else 0], rv]
         sent = re.sub(r"\s+,", ",", re.sub(r"\s+", " ", sent))
         rule = "si + present, future" if kind == "1" else "si + imperfect subjunctive, conditional"
         return item("Complete the %s condition: %s" % ("real (likely)" if kind == "1" else "unreal (unlikely)", b(sent)), ans, near(ans, wr, R),
@@ -620,7 +636,7 @@ def translate_maker(tenses=("pres",)):
         wr = [es_s(R.choice(others), t), es_s(p, "pret" if t != "pret" else "pres"), es_s(p, "fut" if t not in ("fut",) else "cond"),
               es_s(p, "imp" if t != "imp" else "pret")]
         if t == "ira":
-            wr = [es_s(R.choice(others), t), "%s %s %s %s%s." % (s_es, V["ir"]["pres"][p], v, S.comp(v), mark_es), es_s(p, "fut"),
+            wr = [es_s(R.choice(others), t), "%s %s %s %s%s." % (s_es, V["ir"]["pres"][p], v, S.comp(v), mark_es), es_s(p, "imp"),
                   "%s %s a %s %s%s." % (s_es, V["ir"]["pret"][p], v, S.comp(v), mark_es)]
         wr = [w for w in wr if w != ans]
         return item("Which sentence means “%s”?" % en, ans, near(ans, wr, R), "“%s” = %s (%s, %s)." % (en, b(ans), TNAME.get(t, "ir a + infinitive"), PNAME[p].split(" (")[0]))

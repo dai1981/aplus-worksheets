@@ -830,6 +830,8 @@ FRONT = ["Heute", "Morgen", "Am Montag", "Am Wochenende", "Jeden Tag", "Nach der
 
 def satzbau(R, lv):
     v, d = _verb(R)
+    if v in D.STATIVE:
+        return None
     p, s = subj(R)
     f, pre = fin(v, "pres", p)
     fr = R.choice(FRONT)

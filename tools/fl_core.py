@@ -23,7 +23,7 @@ US2UK = [
     ("organize", "organise"), ("recognize", "recognise"), ("realize", "realise"), ("apologize", "apologise"),
     ("traveled", "travelled"), ("traveling", "travelling"), ("canceled", "cancelled"), ("jewelry", "jewellery"),
     ("mom", "mum"), ("moms", "mums"), ("math", "maths"), ("soccer", "football"), ("vacation", "holiday"), ("vacations", "holidays"),
-    ("apartment", "flat"), ("apartments", "flats"), ("cell phone", "mobile phone"), ("cell phones", "mobile phones"),
+    ("an apartment", "a flat"), ("apartment", "flat"), ("an eraser", "a rubber"), ("an elevator", "a lift"), ("apartments", "flats"), ("cell phone", "mobile phone"), ("cell phones", "mobile phones"),
     ("French fries", "chips"), ("potato chips", "crisps"), ("candy", "sweets"), ("cookie", "biscuit"), ("cookies", "biscuits"),
     ("eraser", "rubber"), ("sneakers", "trainers"), ("sweater", "jumper"), ("pants", "trousers"), ("store", "shop"), ("stores", "shops"),
     ("elevator", "lift"), ("subway", "underground"), ("trash", "rubbish"), ("garbage", "rubbish"), ("sidewalk", "pavement"),
@@ -108,6 +108,28 @@ def bank_maker(rows, en=False):
     return mk
 
 
+def word_class(t, g=""):
+    """noun / verb / phrase / other — so that the options of a vocabulary question are of one kind and the kind gives nothing away"""
+    if re.match(r"(der|die|das|le|la|les|un|une|el|los|las|una) |l’|(du|des|de la) ", t):
+        return "n"
+    if re.match(r"to [a-z]", g):
+        return "v"
+    return "s" if re.search(r"[.?!]$", t) else "o"
+
+
+# professions and people with one form for men and women: never ask for their gender
+COMMON_GENDER = set("journaliste vétérinaire élève professeur médecin dentiste secrétaire architecte artiste collègue camarade touriste enfant chef athlète propriétaire "
+                    "scientifique guide pilote juge prof auteur maire ministre photographe libraire bibliothécaire fonctionnaire interprète comptable garagiste fleuriste "
+                    "réceptionniste locataire partenaire adulte vedette pompier policier ingénieur "
+                    "periodista dentista artista estudiante recepcionista cantante futbolista deportista turista policía modelo testigo guía gerente atleta electricista taxista "
+                    "conserje cliente piloto médico joven adolescente ayudante".split()) - {"vedette", "policier", "pompier", "ingénieur"}
+
+
+# pairs that are both right answers to "How do you say …?"
+NEAR_SYN = {frozenset(x) for x in [("Es tut mir leid.", "Entschuldigung!"), ("Tschüss!", "Auf Wiedersehen."), ("Tschüss!", "Bis später!"), ("Tschüss!", "Bis bald!"),
+                                   ("Bis später!", "Bis bald!"), ("Guten Tag.", "Hallo!")]}
+
+
 def pairs_maker(rows, q_fwd, q_back, e_fwd, e_back, en_fwd=True, en_back=False, tagged=False):
     """rows [(target, english[, tag])]; asks target→English (options English) and English→target."""
     def mk(R):
@@ -117,6 +139,10 @@ def pairs_maker(rows, q_fwd, q_back, e_fwd, e_back, en_fwd=True, en_back=False, 
         same = [x for x in rows if (not tagged or (len(x) > 2 and x[2] == tag)) and x is not r]
         if len(same) < 3:
             same = [x for x in rows if x is not r]
+        kind = [x for x in same if word_class(x[0], x[1]) == word_class(t, g)]
+        if len(kind) >= 3:
+            same = kind
+        same = [x for x in same if frozenset((x[0], t)) not in NEAR_SYN]
         if R.random() < 0.5:
             w = near(g, [x[1] for x in same], R)
             return item(q_fwd.format(t=t, g=g), g, w, e_fwd.format(t=t, g=g), en_fwd)

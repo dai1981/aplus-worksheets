@@ -7,7 +7,7 @@ Tenses: pres, prat (Präteritum), perf (Perfekt), plus (Plusquamperfekt), fut (F
 form(v, t, p) -> (finite, rest): rest is the separable prefix, the participle or the infinitive that goes to the end of the clause.
 """
 import re
-from fl_core import item, near, pairs_maker
+from fl_core import word_class, item, near, pairs_maker
 import fl_de_vocab as VOC
 
 REG = "de"
@@ -168,10 +168,11 @@ def stem(inf):
 
 
 def needs_e(st):
-    """arbeit-est, find-et, öffn-et, rechn-et"""
+    """arbeit-est, find-et, öffn-et, rechn-et (but beginn-t, kenn-t)"""
     if st.endswith(("d", "t")):
         return True
-    return bool(re.search(r"[^aeiouäöülrhm][mn]$", st))
+    # a cluster before -m / -n needs the extra e (öffnet, rechnet), a double nn / mm does not (beginnt, kennt, schwimmt)
+    return bool(re.search(r"[^aeiouäöülrhmn][mn]$|ch[mn]$", st))
 
 
 def hiss(st):
@@ -318,6 +319,12 @@ MARK = {"pres": ["jeden Tag", "oft", "am Wochenende", "heute"], "prat": ["gester
         "plus": ["vorher", "schon"], "fut": ["morgen", "nächste Woche", "bald"], "k2": ["gern", "lieber"]}
 
 
+LOOSE = re.compile(r"(in|ins|im|am|um|zum|zur|an|auf|nach|bei|mit|von|vor|über|aus|acht)\b")
+
+
+BOTH_AUX = ("sitzen", "stehen", "liegen")   # ich habe / ich bin gesessen: both are standard, depending on the region
+
+
 def _ok_mark(v, t, mk):
     if t == "pres" and v in STATIVE and mk in ("jeden Tag", "oft"):
         return False
@@ -366,7 +373,7 @@ def conj_maker(verbs, tenses, mode="fill", show_tense=True, note=None):
         if t in ("perf", "plus"):
             other = "haben" if V[v]["aux"] == "sein" else "sein"
             oa = TAB[other]["pres" if t == "perf" else "prat"].split()[p]
-            wr += [oa + " … " + r, f + " … " + wrong_pp(v), oa + " … " + wrong_pp(v)]
+            wr += [f + " … " + wrong_pp(v), oa + " … " + wrong_pp(v)] + ([] if v in BOTH_AUX else [oa + " … " + r])
         if t == "prat" and V[v]["prat"] and not V[v]["prat"].endswith("te"):
             wr.append(weak_prat(base(v)) + (" … " + r if r else ""))
         if t == "fut":
@@ -615,9 +622,11 @@ def vocab_makers(theme):
     others = [(de, en, k) for k, (_, ws, _) in VOC.THEMES.items() if k != theme for de, en in ws]
     own = {x[0] for x in W}
 
+    NW = [x for x in W if word_class(x[0]) == "n"]   # nouns only: an adjective or a verb can fit many topics
+
     def odd(R):
-        a = R.choice(W)
-        cand = R.sample([x for x in others if x[0] not in own], 30)
+        a = R.choice(NW)
+        cand = R.sample([x for x in others if x[0] not in own and word_class(x[0]) == "n"], 30)
         tags, out = [], []
         for x in cand:
             if x[2] not in tags:
