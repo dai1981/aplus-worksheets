@@ -35,7 +35,7 @@ PIC["inside"] = ("Inside a computer", "", [
 # ---- the network at home
 def wave(x, y, r=1): return "".join(P("M%s,%sA%s,%s 0 0 1 %s,%s" % (x - q, y, q * 1.2, q * 1.2, x + q, y), "none", 2.6, BLU) for q in (7, 13))
 PIC["homenet"] = ("A home network", P("M70,66C120,60 130,110 160,118", "none", 4, "#6b7a84") + P("M196,132H276", "none", 4, "#6b7a84"), [
- ("cloud", "the internet", "joins networks all over the world", P("M26,76C6,76 6,50 26,48C28,26 62,22 70,42C94,34 104,76 80,78Z", "#e9f3fb", 2.6, BLU), 56, 94),
+ ("cloud", "internet", "joins networks all over the world", P("M26,76C6,76 6,50 26,48C28,26 62,22 70,42C94,34 104,76 80,78Z", "#e9f3fb", 2.6, BLU), 56, 94),
  ("rou", "router", "sends data between your network and the internet", R(148, 116, 70, 28, "#4a555e", 2.4, 6) + P("M160,116V92M206,116V92", "none", 4) + "".join(E(164 + i * 12, 130, 3, 3, "#8cd49a", 0) for i in range(4)), 183, 158),
  ("wifi", "Wi-Fi signal", "carries data through the air", wave(183, 84) + wave(120, 160) + HIT(183, 78, 22, 14), 183, 52),
  ("pho", "phone", "joins the network without a cable", R(62, 156, 38, 66, "#3b4650", 2.4, 7) + R(67, 163, 28, 48, SC, 1.2, 2), 34, 190),

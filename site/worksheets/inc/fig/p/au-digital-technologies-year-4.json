@@ -1,0 +1,733 @@
+{
+ "w": "en-au-cs",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "au",
+  "sep": 10000,
+  "th": " "
+ },
+ "u": {
+  "variables-in-programs": {
+   "q": [
+    "s:0",
+    "cd:blk:set",
+    "cd:blk:repi",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "fm",
+     "q": "A game starts with {a} coins. You find {b} more and then spend {c}. What is in the variable <b>coins</b>?",
+     "v": {
+      "a": [
+       10,
+       20,
+       1
+      ],
+      "b": [
+       3,
+       12,
+       1
+      ],
+      "c": [
+       2,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "Coins",
+      0,
+      35,
+      1,
+      ""
+     ],
+     "f": "a+b-c",
+     "k2": [
+      "set coins to {a}",
+      "change by {b}",
+      "change by −{c}"
+     ],
+     "e": "{a} + {b} − {c} = {x}."
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the block that <b>starts the score at zero</b>.",
+       [
+        "when flag clicked",
+        "set score to 0",
+        "forever",
+        "  if touching ball then",
+        "    change score by 1"
+       ],
+       1,
+       "Set throws away the old value. Change adds to it."
+      ],
+      [
+       "Tap the block that <b>wipes out</b> the points from before.",
+       [
+        "set points to 5",
+        "change points by 3",
+        "set points to 1",
+        "change points by 4"
+       ],
+       2,
+       "After it, points is 1, whatever it was."
+      ],
+      [
+       "The water in the tank should go down. Tap the <b>bug</b>.",
+       [
+        "set litres to 50",
+        "repeat 5",
+        "  water the garden",
+        "  change litres by 4",
+        "say litres"
+       ],
+       3,
+       "It should be change by −4."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Set or change?",
+     "l": [
+      "Set",
+      [
+       "a new game begins with 3 lives",
+       "the timer starts at 60",
+       "the player goes back to level 1"
+      ]
+     ],
+     "r": [
+      "Change",
+      [
+       "you lose a life",
+       "you score a goal",
+       "one more second is gone"
+      ]
+     ]
+    }
+   ]
+  },
+  "selection-and-conditions": {
+   "q": [
+    "s:0",
+    "cd:blk:bif",
+    "fl",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "zone",
+     "z": [
+      [
+       "magpie",
+       30
+      ],
+      [
+       "cockatoo",
+       35
+      ],
+      [
+       "emu",
+       35
+      ]
+     ],
+     "c": [
+      [
+       "A quiz sorts birds by height in cm. Under 45: magpie. From 45 to 99: cockatoo. 100 or more: emu. A bird of <b>40 cm</b>?",
+       "magpie",
+       "40 < 45, so the first condition is true."
+      ],
+      [
+       "Under 45: magpie. From 45 to 99: cockatoo. 100 or more: emu. A bird of <b>45 cm</b>?",
+       "cockatoo",
+       "45 is not under 45. Always test the number at the border."
+      ],
+      [
+       "Under 45: magpie. From 45 to 99: cockatoo. 100 or more: emu. A bird of <b>160 cm</b>?",
+       "emu",
+       "160 is 100 or more."
+      ]
+     ],
+     "ends": [
+      "short",
+      "tall"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "The gate at the pool opens if you are 10 or older AND can swim 50 m.",
+     "l": [
+      "It opens",
+      [
+       "12, swims 50 m",
+       "10, swims 100 m",
+       "11, swims 200 m"
+      ]
+     ],
+     "r": [
+      "It stays shut",
+      [
+       "9, swims 50 m",
+       "14, swims 25 m",
+       "8, cannot swim"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "It is 38 °C and lunchtime. Which conditions are {g}?",
+     "g": {
+      "true": [
+       "temperature > 35",
+       "it is lunchtime OR it is raining",
+       "NOT raining"
+      ],
+      "false": [
+       "temperature < 35",
+       "it is lunchtime AND it is raining",
+       "it is midnight"
+      ]
+     },
+     "ask": [
+      "true"
+     ]
+    }
+   ]
+  },
+  "flowcharts": {
+   "q": [
+    "s:0",
+    "fl",
+    "fl",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "flow_au"
+    },
+    {
+     "k": "sort",
+     "q": "Which shape?",
+     "l": [
+      "Diamond",
+      [
+       "Is the tank full?",
+       "Any more books?",
+       "UV over 2?"
+      ]
+     ],
+     "r": [
+      "Rectangle",
+      [
+       "add 1 litre",
+       "close the tap",
+       "count the books"
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Walk through the flowchart of a drink machine.",
+     "i": [
+      "start",
+      "input the drink",
+      "is there any left?",
+      "give out the drink",
+      "end"
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Hat rule: is it play time?",
+      "Is the UV index 3 or more?",
+      "Is it home time?"
+     ],
+     "i": [
+      "put on your hat",
+      "play without one",
+      "walk to the bus",
+      "go on with class"
+     ]
+    }
+   ]
+  },
+  "spreadsheets-and-formulas": {
+   "q": [
+    "s:0",
+    "sh:range",
+    "sh:max",
+    "sh:cell",
+    "sh:rel",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "cells",
+   "d": [
+    {
+     "k": "fm",
+     "q": "Column B has the kilometres of a road trip: {a}, {b} and {c}. What does <b>=SUM(B2:B4)</b> show?",
+     "v": {
+      "a": [
+       80,
+       200,
+       20
+      ],
+      "b": [
+       60,
+       150,
+       10
+      ],
+      "c": [
+       50,
+       100,
+       10
+      ]
+     },
+     "x": [
+      "Kilometres",
+      0,
+      500,
+      10,
+      "km"
+     ],
+     "f": "a+b+c",
+     "k2": [
+      "B2: {a}",
+      "B3: {b}",
+      "B4: {c}"
+     ],
+     "e": "{a} + {b} + {c} = {x} km."
+    },
+    {
+     "k": "pick",
+     "q": "Look at the cells A1 to A5. Which formulas {g}?",
+     "g": {
+      "add numbers": [
+       "=SUM(A1:A5)",
+       "=A1+A2",
+       "=SUM(A1:A2)"
+      ],
+      "show one of the numbers itself": [
+       "=MAX(A1:A5)",
+       "=MIN(A1:A5)"
+      ],
+      "do something else": [
+       "=A1*2"
+      ]
+     },
+     "ask": [
+      "add numbers",
+      "show one of the numbers itself"
+     ]
+    },
+    {
+     "k": "ud",
+     "c": [
+      [
+       "You type a bigger number into one cell of the list",
+       [
+        [
+         "result of SUM",
+         "u"
+        ],
+        [
+         "number of cells in the list",
+         "s"
+        ]
+       ],
+       "The formula works again by itself."
+      ],
+      [
+       "You type the hottest temperature a second time in another row",
+       [
+        [
+         "result of MAX",
+         "s"
+        ],
+        [
+         "result of SUM",
+         "u"
+        ]
+       ],
+       "The highest value is the same, but the total grows."
+      ]
+     ]
+    }
+   ]
+  },
+  "how-search-engines-work": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "browser_au"
+    },
+    {
+     "k": "order",
+     "q": "What does a search engine do before you even search?",
+     "i": [
+      "it sends out a crawler",
+      "the crawler follows links from page to page",
+      "it notes the words on each page",
+      "the words are stored in a huge index"
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Which results are {g}?",
+     "g": {
+      "adverts that somebody paid for": [
+       "a result marked Sponsored",
+       "a result marked Ad"
+      ],
+      "ordinary results": [
+       "a page from Parks Australia",
+       "a school’s page about frogs",
+       "a page from a museum",
+       "a library catalogue"
+      ]
+     },
+     "ask": [
+      "adverts that somebody paid for"
+     ]
+    },
+    {
+     "k": "ud",
+     "c": [
+      [
+       "You search for <b>frogs</b> and then for <b>green tree frog Queensland</b>",
+       [
+        [
+         "number of results",
+         "d"
+        ],
+        [
+         "how well they fit",
+         "u"
+        ]
+       ],
+       "More exact words leave out the pages you do not want."
+      ]
+     ]
+    }
+   ]
+  },
+  "networks-and-packets": {
+   "q": [
+    "s:0",
+    "pk",
+    "nw:reach",
+    "nw:route",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "network",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "satnet_au"
+    },
+    {
+     "k": "fm",
+     "q": "A drawing is cut into {n} packets. {l} get lost on the way and are sent again. How many packets travel altogether?",
+     "v": {
+      "n": [
+       8,
+       20,
+       1
+      ],
+      "l": [
+       1,
+       6,
+       1
+      ]
+     },
+     "x": [
+      "Packets",
+      0,
+      30,
+      1,
+      ""
+     ],
+     "f": "n+l",
+     "k2": [
+      "{n} packets",
+      "{l} lost"
+     ],
+     "e": "{n} + {l} = {x}. The numbers on the packets show which ones are missing."
+    },
+    {
+     "k": "sort",
+     "q": "Cable or wireless?",
+     "l": [
+      "Cable",
+      [
+       "NBN fibre under the street",
+       "a cable under the sea to Asia",
+       "the plug in the back of a router"
+      ]
+     ],
+     "r": [
+      "Wireless",
+      [
+       "Wi-Fi at the library",
+       "Bluetooth headphones",
+       "a satellite dish on a farm"
+      ]
+     ]
+    }
+   ]
+  },
+  "digital-footprint-and-wellbeing": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "pick",
+     "q": "Which leave {g}?",
+     "g": {
+      "a digital footprint": [
+       "a comment under a video",
+       "a photo in a group chat",
+       "a search",
+       "an app that knows where you are"
+      ],
+      "no digital footprint": [
+       "a drawing on paper",
+       "a talk at recess",
+       "a book from the shelf"
+      ]
+     },
+     "ask": [
+      "a digital footprint"
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Have you been on the screen for more than an hour?",
+      "Do your eyes or neck hurt?",
+      "Is it nearly bedtime?"
+     ],
+     "i": [
+      "stop and go outside",
+      "take a short break",
+      "put it away for the night",
+      "carry on"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "What do you want people to find about you in ten years?",
+     "l": [
+      "Fine to find",
+      [
+       "my science fair prize",
+       "my poem in the school magazine",
+       "a photo of my surf club team"
+      ]
+     ],
+     "r": [
+      "Better not",
+      [
+       "a mean joke",
+       "my home address",
+       "a fight in the comments"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "p": {
+  "flow_au": {
+   "t": "The symbols of a flowchart",
+   "b": "<path d='M180,42V56M174,50L180,56L186,50' fill='none' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><path d='M180,92V106M174,100L180,106L186,100' fill='none' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><path d='M180,142V156M174,150L180,156L186,150' fill='none' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><path d='M126,184H60V52M54,60L60,52L66,60' fill='none' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><text x='104' y='174' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>No</text>",
+   "p": [
+    [
+     "ter",
+     "start or end",
+     "is the place where the algorithm begins",
+     "<rect x='134' y='10' width='92' height='32' rx='16' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.4'/><text x='180' y='27' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Start</text>",
+     262,
+     26
+    ],
+    [
+     "io",
+     "input or output",
+     "asks for data or displays it",
+     "<path d='M128,58H246L232,92H114Z' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><text x='180' y='76' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>INPUT temp</text>",
+     300,
+     76
+    ],
+    [
+     "pro",
+     "process",
+     "works something out",
+     "<rect x='116' y='108' width='128' height='34' rx='0' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.4'/><text x='180' y='126' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>over = temp − 35</text>",
+     300,
+     126
+    ],
+    [
+     "dec",
+     "decision",
+     "is a branch with a yes way and a no way",
+     "<path d='M180,158L234,184L180,210L126,184Z' fill='#f7b5a6' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><text x='180' y='185' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>over &gt; 0?</text>",
+     262,
+     198
+    ],
+    [
+     "sub",
+     "flow line",
+     "leads to the next symbol",
+     "<path d='M234,184H282' fill='none' stroke='#2b3a33' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M274,178L282,184L274,190' fill='none' stroke='#2b3a33' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><text x='256' y='174' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Yes</text><ellipse cx='260' cy='184' rx='26' ry='12' fill='transparent'/>",
+     316,
+     184
+    ]
+   ]
+  },
+  "browser_au": {
+   "t": "A web browser",
+   "b": "<rect x='8' y='10' width='344' height='222' rx='8' fill='#fff' stroke='#2b3a33' stroke-width='2.6'/><path d='M8,40V18Q8,10 16,10H344Q352,10 352,18V40Z' fill='#d5dce0' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "tab",
+     "tab",
+     "keeps another page open behind this one",
+     "<path d='M54,40V24Q54,17 61,17H146Q153,17 153,24V40Z' fill='#fff' stroke='#2b3a33' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><text x='104' y='29' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Zoo</text>",
+     190,
+     28
+    ],
+    [
+     "back",
+     "back button",
+     "goes to the page you were on before",
+     "<ellipse cx='28' cy='58' rx='13' ry='13' fill='#eef2f4' stroke='#2b3a33' stroke-width='2'/><path d='M34,58H22M27,52L21,58L27,64' fill='none' stroke='#2b3a33' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' />",
+     28,
+     82
+    ],
+    [
+     "url",
+     "address bar",
+     "shows the address of the page",
+     "<rect x='50' y='46' width='250' height='25' rx='12' fill='#f3f6f8' stroke='#2b3a33' stroke-width='2'/><text x='76' y='59' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>https://www.zoo.org</text>",
+     190,
+     84
+    ],
+    [
+     "lock",
+     "padlock",
+     "shows that the connection is encrypted",
+     "<rect x='57' y='57' width='11' height='9' rx='2' fill='#4f9a6d' stroke='#2b3a33' stroke-width='1.4'/><path d='M59,57V53A3.500,3.500 0 0 1 66,53V57' fill='none' stroke='#2b3a33' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='62' cy='58' rx='10' ry='12' fill='transparent'/>",
+     94,
+     98
+    ],
+    [
+     "link",
+     "link",
+     "takes you to a different page when you tap it",
+     "<text x='82' y='128' font-size='17' font-weight='700' fill='#1a5ca3' text-anchor='middle' dominant-baseline='central'>Our tigers</text><path d='M44,138H121' fill='none' stroke='#1a5ca3' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><rect x='38' y='114' width='90' height='28' fill='transparent'/>",
+     82,
+     156
+    ],
+    [
+     "img",
+     "image",
+     "is a picture that belongs to the page",
+     "<rect x='206' y='100' width='126' height='84' rx='3' fill='#cfe8bf' stroke='#2b3a33' stroke-width='2'/><ellipse cx='269' cy='146' rx='30' ry='24' fill='#f0a34b' stroke='#2b3a33' stroke-width='2'/><ellipse cx='250' cy='126' rx='7' ry='7' fill='#f0a34b' stroke='#2b3a33' stroke-width='2'/><ellipse cx='288' cy='126' rx='7' ry='7' fill='#f0a34b' stroke='#2b3a33' stroke-width='2'/><path d='M256,152Q269,164 282,152M258,142v2M280,142v2M269,122v10M258,124l4,8M280,124l-4,8' fill='none' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' />",
+     269,
+     196
+    ],
+    [
+     "scr",
+     "scroll bar",
+     "moves you further down the page",
+     "<rect x='336' y='78' width='11' height='148' rx='5' fill='#e6eaec' stroke='#2b3a33' stroke-width='1'/><rect x='336' y='84' width='11' height='46' rx='5' fill='#8b98a0' stroke='#2b3a33' stroke-width='1'/>",
+     306,
+     220
+    ]
+   ]
+  },
+  "satnet_au": {
+   "t": "Internet for a cattle station",
+   "b": "<rect x='0' y='196' width='360' height='44' rx='0' fill='#e2b98a' stroke='#2b3a33' stroke-width='0'/><path d='M0,196Q90,184 180,196T360,196' fill='none' stroke='#a5703a' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "sat",
+     "satellite",
+     "passes the signal on from 36,000 km above the equator",
+     "<path d='M140,30H166M194,30H220' fill='none' stroke='#2b3a33' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><rect x='98' y='18' width='44' height='24' rx='2' fill='#3f6fa8' stroke='#2b3a33' stroke-width='2.2'/><rect x='218' y='18' width='44' height='24' rx='2' fill='#3f6fa8' stroke='#2b3a33' stroke-width='2.2'/><rect x='166' y='16' width='28' height='28' rx='4' fill='#ffd23f' stroke='#2b3a33' stroke-width='2.4'/><ellipse cx='180' cy='52' rx='11' ry='6' fill='#eef2f4' stroke='#2b3a33' stroke-width='2'/>",
+     180,
+     74
+    ],
+    [
+     "sig",
+     "radio signal",
+     "carries the data where no cable reaches",
+     "<path d='M164,60L72,140M196,60L296,140' fill='none' stroke='#5b9bd5' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M122,86L128,94' fill='none' stroke='#5b9bd5' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><path d='M104,102L110,110' fill='none' stroke='#5b9bd5' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><path d='M238,86L232,94' fill='none' stroke='#5b9bd5' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><path d='M256,102L250,110' fill='none' stroke='#5b9bd5' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='118' cy='100' rx='30' ry='22' fill='transparent'/><ellipse cx='246' cy='100' rx='30' ry='22' fill='transparent'/>",
+     250,
+     78
+    ],
+    [
+     "dis",
+     "dish on the roof",
+     "catches the signal and sends the answer up",
+     "<path d='M42,132A24,24 0 0 0 80,160Z' fill='#eef2f4' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M61,146L74,132M60,150V172' fill='none' stroke='#2b3a33' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='75' cy='131' rx='4' ry='4' fill='#e5523a' stroke='#2b3a33' stroke-width='1.6'/>",
+     20,
+     134
+    ],
+    [
+     "hom",
+     "homestead",
+     "is where School of the Air students log in",
+     "<path d='M22,172H112V212H22Z' fill='#fbf3df' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M14,172L36,156H98L120,172Z' fill='#b5553a' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><rect x='58' y='184' width='16' height='28' rx='0' fill='#8a6a4a' stroke='#2b3a33' stroke-width='1.8'/><rect x='82' y='182' width='18' height='14' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='1.8'/><rect x='32' y='182' width='18' height='14' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='1.8'/>",
+     68,
+     226
+    ],
+    [
+     "gro",
+     "ground station",
+     "joins the satellite link to cables in the city",
+     "<path d='M270,132A34,34 0 0 0 322,164Z' fill='#eef2f4' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M296,148L280,130M298,154V176' fill='none' stroke='#2b3a33' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round' /><rect x='276' y='176' width='48' height='34' rx='3' fill='#c4ccd0' stroke='#2b3a33' stroke-width='2.4'/><rect x='284' y='184' width='12' height='10' rx='0' fill='#2b3a33' stroke='#2b3a33' stroke-width='1.4'/><ellipse cx='312' cy='190' rx='4' ry='4' fill='#8cd49a' stroke='#2b3a33' stroke-width='1'/>",
+     300,
+     226
+    ],
+    [
+     "ser",
+     "web server",
+     "has the lesson that the student asked for",
+     "<path d='M324,196H336' fill='none' stroke='#2b3a33' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><rect x='334' y='150' width='22' height='58' rx='3' fill='#59656e' stroke='#2b3a33' stroke-width='2.2'/><path d='M338,162H352' fill='none' stroke='#8cd49a' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M338,174H352' fill='none' stroke='#8cd49a' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M338,186H352' fill='none' stroke='#8cd49a' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M338,198H352' fill='none' stroke='#8cd49a' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' />",
+     344,
+     140
+    ]
+   ]
+  }
+ }
+}

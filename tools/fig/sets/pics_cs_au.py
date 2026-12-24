@@ -1,0 +1,79 @@
+"""Pictures for Digital Technologies in Australia: a school weather station, satellite internet for a station in the outback, a ticket gate,
+a database table, a class in Python, and the shared pictures (pics_cs.py, pics_cs_gb.py) with their own words."""
+from pics_sci import P, E, R, T, HIT, K
+from pics_cs import M, SC, G3, BLU, PIC as BASE
+import pics_cs_gb
+GB = pics_cs_gb.PIC
+PIC = {}
+W = {
+ "pc": {"mon": ("screen", "shows the pictures and words"), "tow": ("computer box", "does the thinking"), "key": ("keyboard", "is for typing letters and numbers"), "mou": ("mouse", "slides on the desk and moves the pointer"), "spk": ("speaker", "plays songs and sounds")},
+ "tablet": {"scr": ("touchscreen", "feels a tap or a swipe"), "app": ("app", "opens when you tap its little picture"), "cam": ("camera", "takes photos"), "spk": ("speaker", "plays sound"), "pow": ("power button", "turns the tablet on and off"), "plu": ("charger", "fills the battery")},
+ "devices": {"lap": ("laptop", "opens and closes like a book"), "pho": ("phone", "fits in a pocket and makes calls"), "wat": ("smart watch", "is worn on your wrist"), "tra": ("traffic lights", "tell the cars when to stop"), "con": ("game controller", "is held with two hands to play")},
+ "sensors": {"cam": ("camera", "takes in light, so it is an input"), "lamp": ("light", "gives out light, so it is an output"), "proc": ("processor", "turns the inputs into decisions"), "whe": ("motor and wheel", "makes the robot move, so it is an output"), "bum": ("touch sensor", "notices when the robot hits something, so it is an input"), "spk": ("speaker", "makes a sound, so it is an output")},
+ "storage": {"ssd": ("SSD", "keeps data in memory chips and has nothing that spins"), "hdd": ("hard disk", "keeps data on spinning magnetic plates"), "usb": ("USB stick", "goes from one computer to another in your pocket"), "dvd": ("DVD", "is read by a beam of laser light"), "clo": ("cloud storage", "keeps your files in a data centre far away")},
+ "inside": {"mbo": ("motherboard", "connects all the other parts"), "cpu": ("CPU", "carries out the instructions of every program"), "ram": ("RAM", "holds open programs and is empty after a blackout"), "gpu": ("graphics card", "works out millions of pixels for games and video"), "ssd": ("SSD", "keeps files when the computer is off"), "psu": ("power supply", "turns 230 V from the wall into the low voltage the parts need")},
+ "homenet": {"cloud": ("internet", "is the network of networks outside the home"), "rou": ("router", "is the gateway between the home network and the internet"), "wifi": ("Wi-Fi", "carries data through the air as radio waves"), "pho": ("phone", "joins the home network without a cable"), "cab": ("network cable", "is a wired connection"), "pc": ("desktop computer", "is connected by cable"), "pri": ("printer", "is a peripheral that everybody at home can use")},
+ "browser": {"tab": ("tab", "keeps another page open behind this one"), "back": ("back button", "goes to the page you were on before"), "url": ("address bar", "shows the address of the page"), "lock": ("padlock", "shows that the connection is encrypted"), "link": ("link", "takes you to a different page when you tap it"), "img": ("image", "is a picture that belongs to the page"), "scr": ("scroll bar", "moves you further down the page")},
+ "sheet": {"bar": ("formula bar", "shows the formula and not just the result"), "col": ("column letter", "names everything below it"), "row": ("row number", "names everything beside it"), "act": ("active cell", "is where your typing goes"), "lab": ("label", "says in words what the data is about")},
+ "ide": {"run": ("run button", "starts the program"), "num": ("line number", "lets an error message say where the problem is"), "ed": ("code editor", "is where you write the program"), "err": ("error message", "says what the translator could not understand"), "out": ("output window", "shows what the program prints")},
+ "func": {"nam": ("function name", "is what you write to use the function"), "par": ("parameter", "is waiting for a value"), "bod": ("body", "is indented and runs each time the function is used"), "ret": ("return statement", "sends the answer back"), "cal": ("function call", "tells the function to run now"), "arg": ("argument", "is the value sent into the function")},
+ "cpureg": {"ram": ("main memory", "stores the program and its data in numbered places"), "pc": ("program counter (PC)", "remembers which instruction comes next"), "mar": ("memory address register (MAR)", "says which place in memory is wanted"), "mdr": ("memory data register (MDR)", "receives what memory sends back"), "cu": ("control unit (CU)", "works out what the instruction means and directs the other parts"), "alu": ("arithmetic logic unit (ALU)", "adds, subtracts and compares"), "acc": ("accumulator (ACC)", "catches the result from the ALU")},
+ "layers": {"app": ("application layer", "speaks the language of the program: HTTPS for a website, SMTP for an email"), "tra": ("transport layer", "cuts the data into numbered segments and asks again for lost ones"), "int": ("internet layer", "gives each packet its IP addresses"), "lnk": ("link layer", "puts the bits on fibre, copper or radio waves")},
+ "packet": {"src": ("source IP address", "tells the other end where to answer"), "dst": ("destination IP address", "tells routers where to send it"), "num": ("sequence number", "lets the receiver rebuild the message"), "dat": ("payload", "is the part of the message you wanted to send"), "chk": ("checksum", "is compared at the other end to find damaged packets")},
+ "webpage": {"h1": ("&lt;h1&gt;", "makes the main heading"), "p": ("&lt;p&gt;", "holds ordinary text"), "img": ("&lt;img&gt;", "puts a photo on the page"), "ul": ("&lt;ul&gt;", "holds a list with dots"), "a": ("&lt;a&gt;", "holds a link to another page")},
+ "phish": {"sen": ("fake sender", "uses an address that is not the real one"), "hey": ("no name", "says “Dear customer” because the scammer does not know you"), "urg": ("threat with a deadline", "tries to make you panic"), "lin": ("scam link", "opens a fake login page"), "ask": ("request for a password", "asks for something no real company wants by email"), "att": ("strange attachment", "could install malware if you open it")},
+}
+for k, w in W.items():
+    t, b, p = BASE[k]; assert {x[0] for x in p} == set(w), k
+    PIC[k + "_au"] = (t, b, [(x[0],) + w[x[0]] + tuple(x[3:]) for x in p])
+def again(name, words, sub=()):
+    t, b, p = GB[name]; assert {x[0] for x in p} == set(words), name
+    def f(s):
+        for a, c in sub: s = s.replace(a, c)
+        return s
+    PIC[name + "_au"] = (t, f(b), [(x[0],) + words[x[0]] + (f(x[3]),) + tuple(x[4:]) for x in p])
+again("floorbot", {"fwd": ("forward", "makes the robot go one step ahead"), "back": ("back", "makes the robot go one step back"), "left": ("left turn", "spins the robot to its left"), "right": ("right turn", "spins the robot to its right"), "go": ("GO", "makes the robot start"), "clr": ("clear", "wipes the old steps away")})
+again("flow", {"ter": ("start or end", "is the place where the algorithm begins"), "io": ("input or output", "asks for data or displays it"), "pro": ("process", "works something out"), "dec": ("decision", "is a branch with a yes way and a no way"), "sub": ("flow line", "leads to the next symbol")},
+      [("INPUT age", "INPUT temp"), ("years = 18 − age", "over = temp − 35"), ("years &gt; 0?", "over &gt; 0?")])
+again("microbit", {"led": ("LED display", "is an output that shows letters and pictures"), "a": ("button A", "is an input on the left"), "b": ("button B", "is an input on the right"), "usb": ("USB socket", "is where the program comes in from the laptop"), "pin": ("pin", "joins on extra parts, such as a soil sensor"), "bat": ("battery socket", "lets the board work outside")})
+again("schoolnet", {"wan": ("internet connection", "links the school to the rest of the world"), "rou": ("router", "sends packets between the school network and the internet"), "srv": ("server", "keeps shared files and accounts in one place"), "sw": ("switch", "links the wired devices of the building"), "wap": ("wireless access point", "gives the library and the oval Wi-Fi"), "nic": ("network card", "is the hardware that puts one computer on the network"), "pc": ("client computer", "uses the services of the server")})
+again("topo", {"star": ("star topology", "gives each device its own cable to the centre"), "sw": ("switch", "is the single point of failure of the star"), "mesh": ("mesh topology", "keeps working when one link breaks")})
+def seg(x, w, t, c, z=14): return R(x, 96, w, 44, c, 2.2, 6) + M(x + w / 2, 119, t, z, K, "middle")
+PIC["url_au"] = ("The parts of a web address", M(180, 46, "https://reef.example.org.au/fish/clown.html", 13, "#1a3f63", "middle"), [
+ ("pro", "protocol", "is the set of rules for the connection; the s means secure", seg(6, 72, "https://", "#ffd89a"), 42, 158),
+ ("dom", "domain name", "is the name of the site; .au means it is registered in Australia", seg(82, 158, "reef.example.org.au", "#bfe6cb", 13), 161, 158),
+ ("pat", "path", "leads through the folders of the website", seg(244, 46, "fish/", "#d9e8f7"), 267, 158),
+ ("fil", "file", "is the page that the server sends back", seg(294, 62, "clown", "#e9def4"), 325, 158)])
+PIC["weather_au"] = ("A school weather station", R(0, 204, 360, 36, "#cfe3b4", 0) + P("M180,204V44M104,60H262", "none", 7, "#8b98a0"), [
+ ("sun", "solar panel", "makes the electricity, so no cable is needed", P("M206,112L292,92L300,124L214,144Z", "#3f6fa8", 2.4) + P("M235,105L243,137M264,98L272,131M210,128L296,108", "none", 1.6, "#cfe0f2") + P("M182,140L214,130", "none", 5, "#8b98a0"), 322, 140),
+ ("cup", "wind sensor", "is an input: its cups spin faster in a strong wind", P("M104,60V34M80,34H128", "none", 4, "#59656e") + E(78, 34, 11, 11, "#f7b5a6", 2.2) + E(130, 34, 11, 11, "#f7b5a6", 2.2) + E(104, 34, 9, 9, "#f7b5a6", 2.2), 48, 58),
+ ("rai", "rain gauge", "is an input: it measures millimetres of rain", P("M240,60V20H284V60L272,72H252Z", "#d9e8f7", 2.4) + P("M240,44H284V60L272,72H252L240,60Z", BLU, 0) + P("M240,60V20H284V60L272,72H252Z", "none", 2.4) + P("M284,30H274M284,40H274M284,50H274", "none", 1.8), 318, 40),
+ ("tem", "temperature sensor", "is an input: it sits in the shade of white plates", "".join(R(150, 88 + i * 9, 60, 6, "#fff", 1.8, 3) for i in range(4)), 112, 104),
+ ("log", "data logger", "stores a reading every ten minutes and sends it to the classroom", R(152, 142, 56, 48, "#4f9a6d", 2.4, 5) + R(160, 150, 40, 18, "#dff0d8", 1.4, 2) + T(180, 160, "31.4", 13) + E(168, 179, 3.5, 3.5, "#ffd23f", 1) + P("M208,150H222V120M216,118A9,9 0 0 1 228,118", "none", 2.4), 112, 168)])
+PIC["satnet_au"] = ("Internet for a cattle station", R(0, 196, 360, 44, "#e2b98a", 0) + P("M0,196Q90,184 180,196T360,196", "none", 2, "#a5703a"), [
+ ("sat", "satellite", "passes the signal on from 36,000 km above the equator", P("M140,30H166M194,30H220", "none", 4) + "".join(R(x, 18, 44, 24, "#3f6fa8", 2.2, 2) for x in (98, 218)) + R(166, 16, 28, 28, "#ffd23f", 2.4, 4) + E(180, 52, 11, 6, "#eef2f4", 2), 180, 74),
+ ("sig", "radio signal", "carries the data where no cable reaches", P("M164,60L72,140M196,60L296,140", "none", 3.4, BLU) + "".join(P(p, "none", 3, BLU) for p in ("M122,86L128,94", "M104,102L110,110", "M238,86L232,94", "M256,102L250,110")) + HIT(118, 100, 30, 22) + HIT(246, 100, 30, 22), 250, 78),
+ ("dis", "dish on the roof", "catches the signal and sends the answer up", P("M42,132A24,24 0 0 0 80,160Z", "#eef2f4", 2.4) + P("M61,146L74,132M60,150V172", "none", 3) + E(75, 131, 4, 4, "#e5523a", 1.6), 20, 134),
+ ("hom", "homestead", "is where School of the Air students log in", P("M22,172H112V212H22Z", "#fbf3df", 2.4) + P("M14,172L36,156H98L120,172Z", "#b5553a", 2.4) + R(58, 184, 16, 28, "#8a6a4a", 1.8) + R(82, 182, 18, 14, SC, 1.8) + R(32, 182, 18, 14, SC, 1.8), 68, 226),
+ ("gro", "ground station", "joins the satellite link to cables in the city", P("M270,132A34,34 0 0 0 322,164Z", "#eef2f4", 2.4) + P("M296,148L280,130M298,154V176", "none", 3.4) + R(276, 176, 48, 34, "#c4ccd0", 2.4, 3) + R(284, 184, 12, 10, "#2b3a33", 1.4) + E(312, 190, 4, 4, "#8cd49a", 1), 300, 226),
+ ("ser", "web server", "has the lesson that the student asked for", P("M324,196H336", "none", 3) + R(334, 150, 22, 58, "#59656e", 2.2, 3) + "".join(P("M338,%dH352" % y, "none", 2.4, "#8cd49a") for y in (162, 174, 186, 198)), 344, 140)])
+PIC["gate_au"] = ("A ticket gate at the station", R(0, 206, 360, 34, "#d9d4c6", 0) + R(70, 96, 70, 112, "#c4ccd0", 2.4, 6) + R(238, 96, 70, 112, "#c4ccd0", 2.4, 6), [
+ ("car", "travel card", "holds only a number; the money is stored by the system", P("M20,36L84,26L90,62L26,72Z", "#4f9a6d", 2.4) + T(55, 50, "TAP", 15, "#fff"), 54, 90),
+ ("rea", "card reader", "is an input: it reads the card by radio", E(105, 84, 32, 14, "#ffd23f", 2.6) + P("M95,84a10,5 0 0 1 20,0M100,84a5,2.5 0 0 1 10,0", "none", 2.2), 150, 66),
+ ("scr", "small screen", "is an output: it shows the fare", R(252, 104, 42, 28, "#2b3a33", 2.2, 3) + T(273, 119, "$2.10", 13, "#8cd49a"), 330, 118),
+ ("gat", "gate with a motor", "is an output: it opens when the program says so", R(140, 124, 46, 56, "#e5806a", 2.4, 6) + R(192, 124, 46, 56, "#e5806a", 2.4, 6), 189, 196),
+ ("lig", "light and beeper", "is an output: green and one beep mean go", E(273, 78, 14, 14, "#6fd08a", 2.4) + P("M250,70A28,28 0 0 1 256,58M296,70A28,28 0 0 0 290,58", "none", 2.6), 273, 46),
+ ("con", "controller", "is the computer inside: input, decision, output", R(82, 134, 46, 38, "#4f9a6d", 2.2, 3) + R(95, 144, 20, 18, "#2b2b33", 1.4, 2) + "".join(P("M%d,144H%d" % (a, b), "none", 1.4) for a, b in ((88, 95), (115, 122))) + "".join(P("M%d,156H%d" % (a, b), "none", 1.4) for a, b in ((88, 95), (115, 122))), 46, 154)])
+def cell(x, y, w, t, f="#fff"): return R(x, y, w, 28, f, 1.6) + T(x + w / 2, y + 15, t, 14)
+rows = [("B01", "bilby", "NT"), ("K07", "koala", "Vic"), ("K08", "koala", "Qld"), ("Q02", "quokka", "WA")]
+PIC["table_au"] = ("One table of a database", "".join(cell(120, 72 + i * 28, 100, r[1]) + cell(220, 72 + i * 28, 90, r[2]) for i, r in enumerate(rows) if i != 1) + cell(60, 72, 60, "B01", "#ffe7bd") + cell(60, 156, 60, "Q02", "#ffe7bd"), [
+ ("tab", "table name", "is what you write after FROM in a query", R(60, 8, 250, 28, "#e9def4", 2, 4) + T(185, 23, "Animals", 16), 336, 22),
+ ("fie", "field name", "says what is in the whole column", cell(120, 42, 100, "species", "#bfe6cb") + cell(220, 42, 90, "state", "#bfe6cb") + cell(60, 42, 60, "tag", "#bfe6cb"), 336, 56),
+ ("rec", "record", "is everything stored about one animal", cell(60, 100, 60, "K07", "#d9e8f7") + cell(120, 100, 100, "koala", "#d9e8f7") + cell(220, 100, 90, "Vic", "#d9e8f7") + R(58, 98, 254, 32, "none", 3.4, 3, ), 336, 114),
+ ("key", "primary key", "is different in each record, so two koalas cannot be mixed up", cell(60, 128, 60, "K08", "#ffd23f"), 34, 142)])
+PIC["oop_au"] = ("A class in Python", R(4, 4, 352, 232, "#f6f8fb", 2, 8), [
+ ("cls", "class", "is the plan from which objects are made", R(12, 12, 336, 26, "#ffd89a", 1.6, 4) + M(16, 26, "class Ferry(Boat):", 14), 300, 26),
+ ("con", "constructor", "runs once for each new object", R(28, 46, 320, 26, "#d9e8f7", 1.6, 4) + M(34, 60, "def __init__(self, name):", 14), 306, 60),
+ ("att", "attribute", "is a value that each object keeps for itself", R(48, 78, 300, 26, "#bfe6cb", 1.6, 4) + M(54, 92, "self.seats = 400", 14), 284, 92),
+ ("met", "method", "is something an object can do", R(28, 114, 320, 48, "#e9def4", 1.6, 4) + M(34, 128, "def board(self, n):", 14) + M(54, 148, "self.seats -= n", 14), 306, 138),
+ ("obj", "object", "is one real ferry with its own data", R(12, 180, 336, 44, "#f7c9bd", 1.6, 4) + M(16, 194, 'f = Ferry("Kookaburra")', 14) + M(16, 212, "f.board(35)", 14), 306, 202)])
