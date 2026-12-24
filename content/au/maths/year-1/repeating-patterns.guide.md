@@ -45,7 +45,7 @@ Can you make an ABB with shoes and socks? With a drum?
 | 1, 2, 1, 2, 1, 2 | Yes, the unit's 1, 2. |
 | 1, 2, 3, 4, 5, 6 | No, it gets bigger and bigger. |
 | dog, dog, dog, dog | Yes, a very boring one. |
-| red, blue, blue, green, red | You can't tell yet. No part has come again. |
+| red, blue, blue, green, red | You can't tell yet. The row is too short. |
 
 ## The missing bead
 
