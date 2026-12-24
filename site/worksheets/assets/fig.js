@@ -2,8 +2,8 @@
    No words and no country in this file: the text and the list of units are in inc/fig/{country}.json (see inc/fig.php).
    Types: angle, pairs, para, rect, tri, line, mirror, move, net, circle, roll, vol, pyth, coord, sim, insc, sides, quad. Plain SVG, also for the folding nets. */
 (function(){"use strict";
-var R=document.getElementById("fig");if(!R||!window.FIG)return;
-var X=window.FIG,W=X.t,D=Math.PI/180,RED="#e4573d",BLU="#2f7fc6",GRN="#2f9a5f",YEL="#f2c14e",ORG="#f08a24",INK="#2b3a31",still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+var R=document.getElementById("fig");if((!R||!window.FIG)&&!window.FIGN&&!window.FIGLAB)return;   /* the drawing helpers are also used by fig-num.js and fig-lab.js */
+var X=window.FIG||{},W=X.t||(window.FIGN||window.FIGLAB).t,D=Math.PI/180,RED="#e4573d",BLU="#2f7fc6",GRN="#2f9a5f",YEL="#f2c14e",ORG="#f08a24",INK="#2b3a31",still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function pick(a){return a[rnd(0,a.length-1)]}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
@@ -304,6 +304,8 @@ T.quad=function(k){
   h:function(s){return[[s.p[0],s.p[1],function(p){var a=clamp(A(A0,p)>270?20:A(A0,p),20,130),r=clamp(Math.hypot(p[0]-A0[0],p[1]-A0[1]),40,165);if(k==="rhom")r=snap(r,[140],8);if(k==="rect")a=snap(a,[90],3);s.p=P(A0,a,Math.min(r,170/Math.sin(a*D)))}]]},
   draw:function(s,d){var v=M(s),c=[B0[0]+s.p[0]-A0[0],s.p[1]];return pg([A0,B0,c,s.p],"#fffaf0",INK,3.5)+mark(A0,28,0,v[1],RED)+(d?ln(A0,c,BLU,2,'stroke-dasharray="6 5"')+ln(B0,s.p,BLU,2,'stroke-dasharray="6 5"'):"")+tx(P(A0,v[1]/2,50),v[1]+"°","#b5331b",16)+tx([(A0[0]+B0[0])/2,A0[1]+17],"AB = 5 cm",INK,15)+tx([(A0[0]+s.p[0])/2-49,(A0[1]+s.p[1])/2-6],"AD = "+v[0]+" cm","#8a4500",14)}}};
 
+window.FIGT={H:{loc:loc,P:P,A:A,ln:ln,pg:pg,tx:tx,dot:dot,arc:arc,mark:mark,grid:grid,snap:snap,clamp:clamp,r2:r2,dif:dif,area:area,ev:ev,D:D,pv:pv,boxv:boxv,upr:upr,psq:psq,rt2:rt2,pp:pp,lat:lat,plane:plane,co2:co2,RED:RED,BLU:BLU,GRN:GRN,ORG:ORG,INK:INK,still:still},T:T,NETS:NETS,BAD:BAD,cells:cells,isCube:isCube,opp:opp,boxnet:boxnet};
+if(!R||!window.FIG)return;
 /* ------------------------------------------------ player */
 var i=0,right=0,cur,wrong,done,tr=0,started=0,B={},hs=[];
 R.innerHTML='<div class="fg-h"><b>'+m("title")+'</b><span class="fg-d" id="fgd"></span></div><div class="fg-b"><p class="fg-q" id="fgq"></p><div class="fg-s"><svg id="fgs" viewBox="0 0 360 240" role="group" aria-labelledby="fgq"><g id="fgg"></g><g id="fgh"></g></svg></div><p class="fg-m" id="fgm" aria-live="polite"></p><div class="fg-c" id="fgc"></div></div>';
@@ -354,5 +356,5 @@ function tab(n,go){[].forEach.call(tb,function(b){var on=b.getAttribute("data-ta
 var half=null;try{half=localStorage.getItem("wsr:"+X.key+"-mix")}catch(e){}
 if(half||/[?&](mq|room)=/.test(location.search))tab("quiz");
 ask();
-window.FIGT={H:{loc:loc,P:P,A:A,ln:ln,pg:pg,tx:tx,dot:dot,arc:arc,mark:mark,grid:grid,snap:snap,clamp:clamp,r2:r2,dif:dif,area:area,ev:ev,D:D,pv:pv,boxv:boxv,upr:upr,psq:psq,rt2:rt2,pp:pp,lat:lat,plane:plane,co2:co2,RED:RED,BLU:BLU,GRN:GRN,ORG:ORG,INK:INK,still:still},T:T,NETS:NETS,BAD:BAD,cells:cells,isCube:isCube,opp:opp,boxnet:boxnet,cur:function(){return cur},draw:draw,check:check,next:next,set:function(u){i=0;done=0;wrong=0;tr=0;u=u.split(":");cur=T[u[0]](u[1]);$("fgq").innerHTML=cur.q;msg("");draw();ready()},state:function(){return{i:i,done:done,tr:tr,right:right}}};
+Object.assign(window.FIGT,{cur:function(){return cur},draw:draw,check:check,next:next,set:function(u){i=0;done=0;wrong=0;tr=0;u=u.split(":");cur=T[u[0]](u[1]);$("fgq").innerHTML=cur.q;msg("");draw();ready()},state:function(){return{i:i,done:done,tr:tr,right:right}}});
 })();
