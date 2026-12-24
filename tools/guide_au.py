@@ -16,6 +16,7 @@ Pictures from Australian classrooms for the guides (used by guide.py):
   !thermo -10 30 10 5 -2 18 | c         thermometers: lowest, greatest, labels go up by, spaces between labels, then one reading for each
   !dial 1000 200 4 650 g | c            kitchen scales: greatest, labels go up by, spaces between labels, reading, unit
   !mgrid ##:oo/#.:.o/.#:o. | c          squares with a mirror line (:); # green, o orange, . empty; rows from the top; - as a row = mirror line across
+  !ptree R:3/8 B:5/8 ; R:2/7 B:5/7 ; R:3/7 B:4/7 | c   probability tree, two stages: first branches ; second branches of each one in turn (the ends show the path and its probability)
 Numbers in the Australian guides are written 4536 and 45 307 (a space, never a comma): tidy() puts a fixed space in, and changes 45,307 inside pictures."""
 import math
 import re
@@ -305,7 +306,38 @@ def mgrid(a, cap, fig):
     return fig(s + ln.replace("stroke='#c93c37' stroke-width='3' stroke-dasharray='7 5'", "stroke='#fff' stroke-width='5'") + ln, x - 26, H + 8, "squares on a grid with a mirror line", cap)
 
 
-FIG = dict(thermo=thermo, dial=dial, mgrid=mgrid, trend=trend, prot=prot, cnet=cnet, mab=mab, aucoins=aucoins, empty=empty, gmap=gmap, spin=spin, bag=bag, scale=scale, tally=tally, picto=picto)
+def ptree(a, cap, fig):
+    from fractions import Fraction as F
+    P = [[b.rsplit(":", 1) for b in g.split()] for g in " ".join(a).split(";")]
+    P = [[(n.replace("_", " "), v) for n, v in g] for g in P]
+    assert len(P) == len(P[0]) + 1, "ptree: one group of second branches for each first branch"
+    s = ""; y = 26; ys = []; lab = lambda v: v
+    fv = lambda v: F(v)
+    for g in P:
+        assert sum(fv(v) for _, v in g) == 1, "ptree: the branches must add up to 1"
+    def frac(x, yy, v):
+        if "/" not in v:
+            return "<rect x='%.1f' y='%.1f' width='34' height='20' fill='#fff'/>" % (x - 17, yy - 10) + T(x, yy + 5, v, 15, O)
+        n, d = v.split("/")
+        return "<rect x='%.1f' y='%.1f' width='%d' height='36' fill='#fff'/>" % (x - 12, yy - 18, 24) + T(x, yy - 4, n, 15, O) + "<path d='M%.1f %.1fh18' stroke='%s' stroke-width='1.8'/>" % (x - 9, yy, O) + T(x, yy + 14, d, 15, O)
+    for (n1, v1), g in zip(P[0], P[1:]):
+        E = []
+        for n2, v2 in g:
+            E.append(y); y += 76
+        m = sum(E) / len(E); ys.append(m)
+        for e, (n2, v2) in zip(E, g):
+            s += "<path d='M176 %.1fL300 %.1f' stroke='%s' stroke-width='2.2'/>" % (m, e, INK)
+            s += frac(248, m + (e - m) * .62, v2) + T(316, e + 6, n2, 17)
+            r = fv(v1) * fv(v2); d = (int(v1.split("/")[1]) * int(v2.split("/")[1])) if "/" in v1 and "/" in v2 else 0
+            s += T(400, e + 6, "%s, %s: " % (n1, n2) + ("%d/%d" % (r * d, d) if d else ("%g" % float(r))), 16, G)
+        y += 10
+    mid = sum(ys) / len(ys)
+    for (n1, v1), m in zip(P[0], ys):
+        s = "<path d='M14 %.1fL144 %.1f' stroke='%s' stroke-width='2.2'/>" % (mid, m, INK) + frac(82, mid + (m - mid) * .55, v1) + T(160, m + 6, n1, 17) + s
+    return fig(s, 470, y - 48, "probability tree with two stages", cap)
+
+
+FIG = dict(ptree=ptree, thermo=thermo, dial=dial, mgrid=mgrid, trend=trend, prot=prot, cnet=cnet, mab=mab, aucoins=aucoins, empty=empty, gmap=gmap, spin=spin, bag=bag, scale=scale, tally=tally, picto=picto)
 
 _SP = re.compile(r"(?<![\d.,\u00a0])(?<!\d )(\d{1,3})((?: \d{3})+)(?![\d])")
 
