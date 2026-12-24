@@ -1,0 +1,113 @@
+"""Which unit gets which figures. LANG = country -> word file (tools/fig/t).
+P = preset -> (question types in order, free-play unit[:first mode]).
+RULES: "PRESET slug slug@cc slug@cc:grade" (grade = the last part of the grade slug, e.g. grade-4 -> 4, form-1 -> form-1). The first rule that fits is used;
+"-" as the preset = no figure. A slug without @ is used in every country that has it."""
+import json, glob, os, re
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+LANG = {"us": "en", "us-tx": "en", "ph": "en", "uk": "en-gb", "ie": "en-gb", "in": "en-gb", "ng": "en-gb", "my": "en-sg", "sg": "en-sg", "au": "en-au", "nz": "en-au", "za": "en-za", "ca-on": "en-ca", "ca-bc": "en-ca", "ca-ab": "en-ca",
+        "de": "de", "at": "de", "ch": "de-ch", "fr": "fr", "be-fr": "fr", "it": "it", "es": "es", "mx": "es-mx", "ar": "es-ar", "br": "pt", "nl": "nl", "be-vl": "nl", "pl": "pl", "se": "sv", "no": "nb", "dk": "da",
+        "tr": "tr", "id": "id", "vn": "vi", "th": "th", "kr": "ko", "cn": "zh-cn", "tw": "zh-tw"}
+P = {
+ "A3": (["rect:area", "rect:side", "rect:square"], "rect3"),
+ "AP": (["rect:side", "rect:peri", "rect:both", "rect:most"], "rect4"),
+ "PE": (["rect:peri", "rect:both", "rect:most"], "rect4:peri"),
+ "AT": (["angle:type", "angle:type", "angle:est"], "angle"),
+ "AM": (["angle:type", "angle:make", "angle:est", "angle:make"], "angle"),
+ "SY": (["line", "mirror", "line"], "sym"),
+ "SM": (["mirror", "line", "mirror"], "sym:draw"),
+ "TP": (["tri:tri", "tri:par", "tri:trap", "tri:right"], "poly"),
+ "TT": (["tri:tri", "tri:right", "tri:tri"], "poly"),
+ "TQ": (["tri:tri", "tri:par", "tri:right", "tri:par"], "poly:par"),
+ "AQ": (["rect:side", "tri:tri", "tri:par", "rect:both"], "poly"),
+ "NC": (["net:yn", "net:opp", "net:yn"], "net"),
+ "NB": (["net:yn", "net:opp", "net:box"], "net"),
+ "PR": (["pairs:supp", "pairs:vert", "pairs:comp"], "pairs"),
+ "PA": (["para:corr", "para:alt", "para:same"], "para"),
+ "TS": (["tsum:two", "tsum:iso", "tsum:right"], "para:tri"),
+ "TI": (["tsum:iso", "tsum:two", "tsum:iso"], "para:tri"),
+ "PT": (["para:corr", "tsum:two", "para:alt", "tsum:iso"], "para"),
+ "CI": (["circle:diam", "roll", "circle:area", "circle:circ", "circle:times"], "circle"),
+ "CC": (["circle:diam", "roll", "circle:circ"], "circle"),
+ "CA": (["circle:diam", "circle:area", "circle:times"], "circle:cut"),
+ "MV": (["move:trans", "move:refl", "move:rot"], "move"),
+ "MR": (["move:refl", "move:trans", "move:refl"], "move:refl"),
+ "MT": (["move:trans", "move:refl", "move:trans"], "move"),
+ "MO": (["move:rot", "move:refl", "move:rot"], "move:rot"),
+}
+# words for the angle pairs differ: these languages do not teach a name for the third pair
+PARA2 = {"de", "de-ch", "fr", "nl", "sv", "ko"}
+PARA1 = {"nb", "da"}
+RULES = """
+- triangles@in:10 angles@sg:3,my:3,tw:3 rotation@cn:5
+# area and perimeter
+A3 area@us:3,us-tx:3,ca-on:3,cn:3,br:3,br:4 area-with-square-units area-square-centimeters area-of-rectangles@ca-on:4 dikdortgenin-alani 
+AP area-perimeter-formulas area-and-perimeter-formulas area-and-perimeter@uk:4,ie:third-class,my:3,my:4,sg:3,sg:4,tw:4,ca-bc:5,ca-ab:5 perimeter-and-area@au:4,au:5,nz:5,nz:6,ng:3,ng:4,ng:5,za:3,th:4 area-of-rectangles area-units-and-rectangles perimetro-y-area@es:4,ar:4-grado,mx:4 perimetro-e-area@br:5 area@it:classe-quarta umfang-und-flaecheninhalt flaecheninhalt-und-umfang aires@fr:cm1,be-fr:p4 obwod-i-pole-prostokata chu-vi-va-dien-tich cevre-ve-alan cevre-ve-alan-iliskisi omtrek-en-oppervlakte@nl:groep-5,nl:groep-6,be-vl:leerjaar-3,be-vl:leerjaar-4 omkrets-och-area@se:4,se:5 omkrets-og-areal@no:5,no:6,dk:4,dk:5 rectangles@th:4 perimeter-area-and-volume@za:4,za:5,za:6 area-and-perimeter@uk:5,ie:fourth-class
+PE perimeter length-and-perimeter perimeter-of-polygons perimeter-of-complex-shapes rectangles-and-squares perimetro longueurs-et-perimetres@fr:ce2,fr:cm1,fr:cm2,be-fr:p3,be-fr:p4,be-fr:p5 figury-i-obwod dikdortgenin-cevresi cevre-uzunlugu figure-piane-e-perimetro
+# polygons
+TT area-of-triangles hinh-tam-giac-dien-tich-hinh-tam-giac triangles@th:6 ucgenin-alani
+TQ area-of-parallelograms-and-triangles area-of-triangles-and-parallelograms flaecheninhalt-von-parallelogramm-und-dreieck paralelkenar-ve-ucgenin-alani aires@fr:cm2,be-fr:p5,fr:5e,be-fr:s1
+AQ area-perimeter-and-volume perimeter-and-area@ie:sixth-class,uk:7,in:6,ng:6,ng:jss-1,my:form-1,sg area-and-perimeter@za:7,za:8,za:9 omtrek-en-oppervlakte@nl:klas-1,be-vl:secundair-1 oppervlakte-en-inhoud omkrets-och-area@se:6,se:7 omkrets-og-areal@no:7,no:8,dk:6,dk:7 perimetro-y-area@mx:5,mx:6 perimetro-e-area@br:6 perimetres-et-aires luas-bangun-datar-dan-gabungan
+TP area-of-polygons area-of-triangles-parallelograms-and-trapezoids area-of-composite-figures area-and-perimeter-of-composite-shapes area-of-plane-shapes lengths-and-areas-of-plane-shapes area@in:8 area-of-parallelograms-triangles-trapezoids-and-rhombuses area-of-triangles-and-quadrilaterals perimeter-and-area-of-quadrilaterals area-surface-area-volume flaecheninhalt-von-vierecken area-de-figuras-planas poligonos-y-areas perimetro-y-area-de-poligonos perimetro-y-area-de-figuras-compuestas area-dei-poligoni perimetro-e-area-dei-poligoni pole-wielokatow pola-figur-plaskich eskenar-dortgen-ve-yamugun-alani hinh-thang-dien-tich-hinh-thang keliling-dan-luas-bangun-datar segitiga-dan-segi-empat area-de-figuras-planas-e-do-circulo areas@mx medidas-de-superficie
+# angles
+AT angles@cn:2,za:5,za:6 comparing-angles angles@fr:cm1,be-fr:p4 angles-as-turns@in:5 angles-and-rectangles@ca-on:4 lines-angles-shapes angles-and-shapes lines-angles-and-triangles rectas-y-angulos@es:3,ar:3-grado linee-e-angoli
+AM measuring-angles angles@my:4,sg:4,ph:4,ca-ab:6,ca-bc:6,tw:4,th:4,fr:cm2,be-fr:p5,fr:6e,be-fr:p6,ng:5 winkel hoeken hoeken-en-figuren angoli@it:classe-quarta angulos vinklar@se:4,se:5,se:6 vinkler@no:5,no:6,no:7,dk:4,dk:5,dk:6 katy-i-figury acilar aci-olcme mengukur-sudut goc goc-nhon-goc-tu-goc-bet-do-goc rotation@tw:4
+PR angles@uk:6,uk:7,ie:fifth-class,ie:sixth-class,my:5,sg:5,ng:6,ng:jss-1 angle-relationships angle-pairs angles-on-a-line-and-at-a-point lines-and-angles angoli@it:prima-media rectas-y-angulos vinklar@se:7 vinkler@no:8,dk:7 katy dogrularin-olusturdugu-acilar geometry-of-straight-lines@za:7 angles-in-composite-figures geometric-figures@cn:7 equations-with-angles-and-triangles
+PA angle-relationships-parallel-lines angle-relationships-and-parallel-lines angles-and-parallel-lines parallel-lines-and-transversals parallel-and-intersecting-lines intersecting-and-parallel-lines parallel-lines@tw,th points-lines-planes-and-angles winkel-an-geradenkreuzungen angulos-e-retas-paralelas angulos-entre-rectas angles-et-parallelisme rette-parallele-e-perpendicolari rette-perpendicolari-e-parallele paralel-dogrular-ve-kesen garis-dan-sudut goc-va-duong-thang-song-song geometry-of-straight-lines
+PT parallel-lines-and-polygons angles-in-parallel-lines-and-polygons angle-properties
+TS triangle-angle-theorems triangle-properties angle-sum-of-triangles-and-polygons angles-in-triangles-and-polygons angles-triangles-and-quadrilaterals triangles-and-congruence triangles-and-polygons interior-and-exterior-angles-of-polygons angle-sums-of-triangles-and-quadrilaterals triangle-and-quadrilateral-properties polygon-angle-sums polygons@kr:7 winkelsummen-in-dreiecken-und-vielecken dreiecke-und-vierecke triangles-et-quadrilateres triangulos@br triangulos-y-cuadrilateros@es:4,ar:4-grado,mx poligonos-e-angulos-internos triangoli trojkaty-i-czworokaty ucgen-ve-dortgende-acilar vinklar-och-polygoner vinkler-og-polygoner sudut-dan-segitiga quan-he-giua-cac-yeu-to-trong-tam-giac tam-giac-bang-nhau triangles-and-quadrilaterals
+TI isosceles-triangles triangles tam-giac-can-duong-trung-truc
+# symmetry
+SY line-symmetry@us:4,ca-ab,ca-bc,my,ph,sg,tw:5 lines-of-symmetry symmetry axial-symmetry@cn:4 shapes-and-symmetry@th:3,ng:3 symmetrical-designs fun-with-symmetry achsensymmetrie achsen-und-punktsymmetrie symetrie-axiale@fr:ce2,fr:cm1,fr:cm2,be-fr:p3,be-fr:p4,be-fr:p5 simetria-y-coordenadas orientacion-y-simetria simmetria-e-percorsi@it:classe-terza simetria-de-reflexao symmetri@se:3,se:4,se:5,no:4,no:5,no:6,dk:3,dk:4,dk:5 symetrie simetri@tr:3,tr:4 hinh-co-truc-doi-xung-tam-doi-xung line-and-point-symmetry reflectional-and-rotational-symmetry line-symmetry axial-symmetry
+SM coordenadas-y-movimientos@es:5,ar:5-grado trasformazioni-e-piano-cartesiano transformations@za:5 reflection-and-translation reflection-and-glide-reflection single-transformations combinations-of-transformations@ca-ab:6,ca-bc:6 isometrie yansima-donusumu
+# moving figures
+MV transformations transformation-geometry transformations-on-the-cartesian-plane congruence-and-similarity@us:8 rigid-transformations combinations-of-transformations@ca-ab:7,ca-bc:7 coordinates-and-transformations@uk:6,ie:fifth-class cartesian-plane-and-transformations transformations-and-dilations transformations-and-tessellations tessellations-and-transformations geometric-transformations transformacoes-no-plano-cartesiano transformacoes-geometricas transformacoes-isometricas-e-homotetias movimientos-en-el-plano coordenadas-y-movimientos trasformazioni-isometriche trasformazioni-geometriche geometrik-donusumler transformasi-geometri transformasi-geometri-dan-komposisinya
+MT oteleme-donusumu koordinat-duzleminde-oteleme-ve-yansima translations-and-reflections
+MO rotation@cn:9 symetrie-centrale
+# circles
+CC circumference-and-pi circumference@tw circunferencia-y-pi circunferencia-e-comprimento cember-uzunlugu-ve-pi
+CA area-of-circles dairenin-ve-daire-diliminin-alani
+CI circles-area-and-circumference circles@ca-on:7,ie:first-year,ng:6,uk:8,cn:6,th:6 area-and-circumference-of-circles circumference-and-area-of-circles circles-and-sectors kreisumfang-und-kreisflaeche circunferencia-y-circulo longitud-y-area-del-circulo perimetro-y-area-del-circulo lunghezza-della-circonferenza-e-area-del-cerchio cerchio-e-circonferenza cirkels cirkeln sirkelen kolo-i-okrag lingkaran duong-tron-chu-vi-dien-tich-hinh-tron areas-related-to-circles
+# solids and nets
+NC nets prisms-and-pyramids@ca-ab:5,ca-bc:5 cuboids-and-cubes solidi@it:classe-terza solides@fr:ce2,be-fr:p3 solides-et-patrons cuerpos-geometricos@es:4,ar:4-grado figuras-espaciais-e-planificacoes geometrik-cisimlerin-acinimlari wuerfel-und-quader kubus-dan-balok solids@tw:5 circles-and-nets prismas-y-piramides 3d-objects@za:6,za:7 2d-and-3d-shapes@th:matthayom-1,th
+NB surface-area-nets surface-area-and-volume surface-area-and-volume-of-cuboids volume-and-surface-area views-and-nets 3d-objects-views-and-nets surface-area lateral-and-total-surface-area surface-area-of-prisms-and-cylinders surface-area-and-volume-of-prisms-and-cylinders volume-and-surface-area-of-prisms volume-and-surface-area-of-prisms-and-cylinders surface-areas-and-volumes surface-area-and-volume-of-solids volume-of-prisms-and-cylinders@tw volumen-und-oberflaeche-von-quadern prismen dien-tich-the-tich-hinh-hop-chu-nhat-hinh-lap-phuong luas-permukaan-dan-volume-kubus-dan-balok dikdortgenler-prizmasinin-yuzey-alani cisimlerin-yuzey-acinimlari areas-de-superficies begransningsarea overflateareal overfladeareal poliedri-prismi-e-piramidi solidi-e-volume areas-y-volumenes-de-cuerpos cuerpos-y-volumen prostopadloscian-i-szescian graniastoslupy graniastoslupy-objetosc-i-pole prisma-dan-limas prisms-and-cylinders 3d-objects@za:8 hinh-hop-chu-nhat-lang-tru-dung
+"""
+SUBJ = {"math", "maths", "mathe", "mathematik", "matematica", "matematicas", "matematika", "matematik", "matematikk", "matematyka", "rekenen", "wiskunde", "toan"}
+TRIAL = json.load(open(os.path.join(ROOT, "site/worksheets/inc/solved-trial.json")))
+TRIAL = set(TRIAL["on"]) | set(TRIAL["off"])
+def rules():
+    R = {}
+    for ln in RULES.splitlines():
+        if not ln.strip() or ln[0] == "#": continue
+        p, *w = ln.split()
+        for x in w:
+            s, _, c = x.partition("@"); R.setdefault(s, []).append((p, c.split(",") if c else None))
+    return R
+R = rules(); USED = set()
+def pick(cc, g, slug):
+    gs = {g, re.sub(r"^(grade|year|primary|class|klasse|schulstufe|klasa|kelas|lop|prathom|arskurs)-", "", g), re.sub(r"-(primaria|ano|sinif|klasse|trinn)$", "", g)}
+    for p, c in R.get(slug, []):
+        for x in c or [cc]:
+            a, _, b = x.partition(":")
+            if a == cc and (not b or b in gs): USED.add((slug, x)); return p
+def for_country(cc):
+    U, L, lang = {}, {}, LANG[cc]
+    for f in sorted(glob.glob(os.path.join(ROOT, "content", cc, "*", "*", "*.json"))):
+        s, g, u = f.split(os.sep)[-3:]; u = u[:-5]
+        if s not in SUBJ or "/".join((cc, s, g, u)) in TRIAL: continue
+        p = pick(cc, g, u)
+        if not p or p == "-": continue
+        q, l = P[p]
+        if lang in PARA2: q = [x for x in q if x != "para:same"]; q = q + ["para:corr"] if len(q) == 2 else q
+        if lang in PARA1: q = [{"para:alt": "pairs:vert", "para:same": "pairs:supp"}.get(x, x) for x in q]
+        k = "/".join((s, g, u)); U[k] = q; L[k] = l
+    return U, L
+if __name__ == "__main__":
+    n = 0
+    for cc in LANG:
+        u, l = for_country(cc); n += len(u); print("\n##", cc, len(u)); print("  ".join("%s=%s" % (k.split("/", 1)[1], l[k]) for k in u))
+    print(n)
+    for ln in RULES.splitlines():
+        if ln and ln[0] not in "#-":
+            for x in ln.split()[1:]:
+                s, _, c = x.partition("@")
+                if not any(a == s for a, b in USED): print("unused:", x)

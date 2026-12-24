@@ -1,16 +1,18 @@
-/* Free play with the figure of a unit (under the quiz): sliders, handles, live numbers. Words: "lab" in inc/fig/{country}.json.
+/* Free play with the figure of a unit (under the quiz): sliders, handles, live numbers. Words: "lab" in inc/fig/t/{language}.json.
    Uses the drawing helpers of fig.js. L.<lab> = {mode: {s: state, c: controls, d: svg, h: handles, o: live text}}.
    Controls: [key,"r",min,max,step,unit] slider, [key,"t"] switch, [key,"o",[values]] choice, [key,"b"] button. min/max may be functions of the state. */
 (function(){"use strict";
 var X=window.FIGLAB,F=window.FIGT,R=document.getElementById("lbx");if(!X||!F||!R)return;
 var W=X.t,h=F.H,P=h.P,A=h.A,ln=h.ln,pg=h.pg,tx=h.tx,dot=h.dot,mark=h.mark,grid=h.grid,clamp=h.clamp,D=h.D,RED=h.RED,BLU=h.BLU,GRN=h.GRN,ORG=h.ORG,INK=h.INK,DB="#b5331b",DL="#1a5ca3",DASH='stroke-dasharray="6 5"',WOOD="#b97a34";
-function m(k){var a=arguments;return String(W[k]==null?"["+k+"]":W[k]).replace(/\{(\d)\}/g,function(_,i){return a[+i+1]})}
+function m(k){var a=arguments;return h.loc(String(W[k]==null?"["+k+"]":W[k]).replace(/\{(\d)\}/g,function(_,i){return a[+i+1]}))}
+/* letters of the formulas: area, perimeter, circumference */
+var sA=W.sA||"A",sP=W.sP||"P",sC=W.sC||"C";
 function f(v,n){var p=Math.pow(10,n==null?2:n);return String(Math.round(v*p+1e-9)/p).replace("-","−")}
 function rd(v,s){return Math.round(v/s)*s}
 function mv(p,x,y){return p.map(function(q){return[q[0]+x,q[1]+y]})}
 function rot(p,c,a){var u=Math.cos(a*D),v=Math.sin(a*D);return p.map(function(q){var x=q[0]-c[0],y=q[1]-c[1];return[c[0]+x*u+y*v,c[1]-x*v+y*u]})}
 function cen(p){return p.reduce(function(a,q){return[a[0]+q[0]/p.length,a[1]+q[1]/p.length]},[0,0])}
-function row(a){return a.map(function(l){return"<p>"+l+"</p>"}).join("")}
+function row(a){return h.loc(a.map(function(l){return"<p>"+l+"</p>"}).join(""))}
 function cel(O,S,w,ht,fl,st){var o=pg([O,[O[0]+w*S,O[1]],[O[0]+w*S,O[1]-ht*S],[O[0],O[1]-ht*S]],fl,st,3),i;for(i=1;i<w;i++)o+=ln([O[0]+i*S,O[1]-1.5],[O[0]+i*S,O[1]-ht*S+1.5],st,.8);for(i=1;i<ht;i++)o+=ln([O[0]+1.5,O[1]-i*S],[O[0]+w*S-1.5,O[1]-i*S],st,.8);return o}
 var L={};
 
@@ -28,7 +30,7 @@ L.rect3={
 
 /* ---- area and perimeter (Grade 4) */
 function lwfig(l,w,S,g){var x=180-l*S/2,y=118+w*S/2,o=g||"";o+=cel([x,y],S,l,w,"#ffe9b0",S<12?"#f3b45f":ORG)+pg([[x,y],[x+l*S,y],[x+l*S,y-w*S],[x,y-w*S]],"none",GRN,5);return o+tx([180,y+16],l,"#1d6b40",16)+tx([Math.max(16,x-16),118],w,"#1d6b40",16)}
-function lwout(l,w){return row(["A = "+l+" × "+w+" = <b>"+l*w+" "+W.su+"</b>","P = 2 × "+l+" + 2 × "+w+" = <b>"+2*(l+w)+" "+W.un+"</b>"])}
+function lwout(l,w){return row([sA+" = "+l+" × "+w+" = <b>"+l*w+" "+W.su+"</b>",sP+" = 2 × "+l+" + 2 × "+w+" = <b>"+2*(l+w)+" "+W.un+"</b>"])}
 function lwpairs(a){var o=[];for(var w=1;w*w<=a;w++)if(a%w===0)o.push([a/w,w]);return o}
 L.rect4={
  free:{s:{l:9,w:5},c:[["l","r",1,14,1],["w","r",1,9,1]],h:function(s){return[[180+s.l*11,118-s.w*11,function(p){s.l=clamp(Math.round((p[0]-180)/11),1,14);s.w=clamp(Math.round((118-p[1])/11),1,9)}]]},d:function(s){return lwfig(s.l,s.w,22)},o:function(s){return lwout(s.l,s.w)}},
@@ -41,7 +43,7 @@ function prot(C,r,t){var o='<g transform="rotate('+(-t)+" "+C+')"><path d="M'+(C
 function kind(a){return m(a===0?"k0":a<90?"kA":a===90?"kR":a<180?"kO":a===180?"kS":a<360?"kX":"kF")}
 var AC=[180,132];
 L.angle={
- one:{s:{a:50,t:0,g:100,p:1},c:[["a","r",0,180,1,"°"],["t","r",0,360,5,"°"],["g","r",40,115,5,"",function(){return""}],["p","t"]],
+ one:{s:{a:50,t:0,g:100,p:1},c:[["a","r",0,180,1,"°"],["t","r",0,360,5,"°"],["g","r",40,105,5,"",function(){return""}],["p","t"]],
   h:function(s){var q=P(AC,s.a+s.t,s.g);return[[q[0],q[1],function(p){var a=(A(AC,p)-s.t+720)%360;s.a=Math.round(a>270?0:clamp(a,0,180))}]]},
   d:function(s){return(s.p?prot(AC,100,s.t):"")+mark(AC,30,s.t,s.t+s.a,RED)+ln(AC,P(AC,s.t,s.g),INK,4.5)+ln(AC,P(AC,s.t+s.a,s.g),WOOD,4.5)+dot(AC,5)+tx(P(AC,s.t+s.a/2,s.a<35?62:50),s.a+"°",DB,17)},
   o:function(s){return row(["<b>"+s.a+"°</b> "+kind(s.a),s.a&&s.a<180&&s.a!==90?m(s.a<90?"lessR":"moreR",Math.abs(90-s.a)):m("size")])}},
@@ -88,7 +90,7 @@ function polyM(kd){
    if(s.x>s.b)o+=ln(E,F0,"#7a857d",1.5,DASH);
    o+=ln(q,F0,RED,2.5,DASH)+(s.x<s.b||kd!=="tri"?pg([F0,[F0[0]+9,F0[1]],[F0[0]+9,F0[1]-9],[F0[0],F0[1]-9]],"none",RED,1.5):"")+tx([F0[0]+15,(q[1]+PO[1])/2],s.h,DB,17)+tx([(B[0]+E[0])/2,PO[1]+15],s.b,INK,17);
    if(kd==="trap")o+=tx([q[0]+s.c*PS/2,q[1]+(s.h>8?14:-14)],s.c,INK,17);return o},
-  o:function(s){var a=kd==="tri"?s.b*s.h/2:kd==="par"?s.b*s.h:(s.b+s.c)*s.h/2;return row([kd==="tri"?"A = ½ × "+s.b+" × "+s.h+" = <b>"+f(a)+" "+W.su+"</b>":kd==="par"?"A = "+s.b+" × "+s.h+" = <b>"+a+" "+W.su+"</b>":"A = ½ × ("+s.b+" + "+s.c+") × "+s.h+" = <b>"+f(a)+" "+W.su+"</b>",s.k>99?(kd==="par"?m("whyPar",s.b,s.h):m("whyTwo",2*a,f(a))):m("same")])}}}
+  o:function(s){var a=kd==="tri"?s.b*s.h/2:kd==="par"?s.b*s.h:(s.b+s.c)*s.h/2;return row([kd==="tri"?sA+" = ½ × "+s.b+" × "+s.h+" = <b>"+f(a)+" "+W.su+"</b>":kd==="par"?sA+" = "+s.b+" × "+s.h+" = <b>"+a+" "+W.su+"</b>":sA+" = ½ × ("+s.b+" + "+s.c+") × "+s.h+" = <b>"+f(a)+" "+W.su+"</b>",s.k>99?(kd==="par"?m("whyPar",s.b,s.h):m("whyTwo",2*a,f(a))):m("same")])}}}
 L.poly={tri:polyM("tri"),par:polyM("par"),trap:polyM("trap"),
  house:{s:{w:8,h:4,r:3,x:4},c:[["w","r",2,14,1],["h","r",1,5,1],["r","r",1,4,1]],h:function(s){var q=px(s.x,s.h+s.r);return[[q[0],q[1],function(p){s.x=clamp(Math.round((p[0]-PO[0])/PS),0,s.w);s.r=clamp(Math.round((PO[1]-p[1])/PS)-s.h,1,4)}]]},
   d:function(s){s.x=Math.min(s.x,s.w);var q=px(s.x,s.h+s.r),g=px(s.x,s.h);return grid(PO[0],PO[1]-9*PS,PS,15,9)+pg([px(0,0),px(s.w,0),px(s.w,s.h),px(0,s.h)],"#ffe9b0",ORG,3)+pg([px(0,s.h),px(s.w,s.h),q],"#cfe6ff",BLU,3)+ln(q,g,RED,2.5,DASH)+tx([g[0]+14,(q[1]+g[1])/2],s.r,DB,16)+tx([PO[0]+s.w*PS/2,PO[1]+15],s.w,INK,17)+tx([PO[0]-15,PO[1]-s.h*PS/2],s.h,INK,17)},
@@ -128,7 +130,7 @@ L.pairs={
 L.circle={
  size:{s:{r:3},c:[["r","r",.5,5,.5," cm"]],h:function(s){var q=P(CC,20,s.r*21);return[[q[0],q[1],function(p){s.r=clamp(rd(Math.hypot(p[0]-180,p[1]-120)/21,.5),.5,5)}]]},
   d:function(s){var q=s.r*21;return grid(12,15,21,16,10)+'<circle cx="180" cy="120" r="'+q+'" fill="#ffe9b0" fill-opacity=".8" stroke="'+GRN+'" stroke-width="4"/>'+ln([180-q,120],[180+q,120],BLU,3)+ln(CC,P(CC,20,q),RED,3)+dot(CC,4.5)+(s.r>1?tx(P(CC,s.r>2?32:62,q*.62),"r","#b5331b",17)+tx([180-q*.55,134],"d",DL,17):"")},
-  o:function(s){return row(["d = 2 × "+s.r+" = <b>"+2*s.r+" cm</b>","C ≈ 3.14 × "+2*s.r+" = <b>"+f(6.28*s.r)+" cm</b>","A ≈ 3.14 × "+s.r+" × "+s.r+" = <b>"+f(3.14*s.r*s.r,3)+" cm²</b>"])}},
+  o:function(s){return row(["d = 2 × "+s.r+" = <b>"+2*s.r+" cm</b>",sC+" ≈ 3.14 × "+2*s.r+" = <b>"+f(6.28*s.r)+" cm</b>",sA+" ≈ 3.14 × "+s.r+" × "+s.r+" = <b>"+f(3.14*s.r*s.r,3)+" cm²</b>"])}},
  roll:{s:{d:3,k:0},c:[["d","r",1,4,.5," cm"],["k","r",0,100,1,"%"]],h:function(){return[]},
   d:function(s){var U=21,O=[50,185],R0=s.d*U/2,x=O[0]+s.k/100*Math.PI*s.d*U,cy=185-R0,o=ln([8,185],[354,185],INK,3),i;for(i=0;i<=14;i++)o+=ln([50+i*U,185],[50+i*U,185+(i%2?5:8)],INK,1.5)+(i%2?"":tx([50+i*U,203],i,INK,11));for(i=1;i<=3;i++)o+=ln([50+(i-1)*s.d*U+2,222],[50+i*s.d*U-2,222],BLU,4)+tx([50+(i-.5)*s.d*U,222],"d",DL,13);
    if(s.k)o+=ln(O,[x,185],RED,7);var q=P([x,cy],-90-s.k*3.6,R0);return o+'<circle cx="'+h.r2(x)+'" cy="'+cy+'" r="'+R0+'" fill="#bcdcff" fill-opacity=".8" stroke="'+BLU+'" stroke-width="4"/>'+ln([x,cy],q,RED,3)+dot(q,5,RED)+dot([x,cy],4)},
@@ -138,16 +140,16 @@ L.circle={
    for(i=0;i<n;i++){var t=90+(i+.5)*360/n,up=i%2===0,g=up?90:270,d=((g-t+540)%360)-180,a=t+d*k,X1=180+(i-(n-1)/2)*ch/2,Y1=up?160:160-R0*Math.cos(H*D),c=[180+(X1-180)*k,120+(Y1-120)*k],p=P(c,a-H,R0),q=P(c,a+H,R0);
     o+='<path d="M'+h.r2(c[0])+","+h.r2(c[1])+"L"+h.r2(p[0])+","+h.r2(p[1])+"A"+R0+","+R0+" 0 0,0 "+h.r2(q[0])+","+h.r2(q[1])+'Z" fill="'+(up?"#ffd98a":"#a9d3ff")+'" stroke="#4d443b" stroke-width="'+(n>16?.8:1.5)+'" stroke-linejoin="round"/>'}
    if(s.k>99){o+=ln([180-n*ch/4,176],[180+n*ch/4,176],GRN,3)+tx([180,194],m("halfC"),"#1d6b40",15)+ln([336,160],[336,160-R0*Math.cos(H*D)],RED,3)+tx([348,120],"r",DB,17)}return o},
-  o:function(s){return row([s.k>99?m("cutEnd"):m("cutIt"),"<b>A = π × r × r = πr²</b>"])}}};
+  o:function(s){return row([s.k>99?m("cutEnd"):m("cutIt"),"<b>"+sA+" = π × r × r = πr²</b>"])}}};
 
 /* ---- parallel lines, triangle angles (Grade 8) */
 var U0=[200,72],PR={corr:[2,6],altin:[3,6],altex:[2,7],same:[3,5],vert:[1,4],lin:[1,2]};
 L.para={
  two:{s:{v:"corr",t:65,d:0},c:[["v","o",Object.keys(PR),1],["t","r",35,145,1,"°"],["d","r",-25,25,1,"°"]],
-  h:function(s){var l=low(s),q=P(U0,s.t,58),r=P(l,s.d,324-l[0]);return[[q[0],q[1],function(p){s.t=clamp(Math.round(A(U0,p)),35,145)}],[r[0],r[1],function(p){var a=A(l,p);if(a>180)a-=360;s.d=h.snap(Math.round(clamp(a,-25,25)),[0],1)}]]},
+  h:function(s){var l=low(s),q=P(U0,s.t,58),r=P(l,s.d,llen(s));return[[q[0],q[1],function(p){s.t=clamp(Math.round(A(U0,p)),35,145)}],[r[0],r[1],function(p){var a=A(l,p);if(a>180)a-=360;s.d=h.snap(Math.round(clamp(a,-25,25)),[0],1)}]]},
   d:function(s){var l=low(s),t=s.t,d=s.d,G=angs(s),o="",z=PR[s.v];z.forEach(function(n,i){var c=n<5?U0:l;o+=mark(c,30,G[n][0],G[n][1],i?BLU:RED)});
-   o+=ln(P(U0,t,58),P(l,t+180,48),WOOD,4)+ln([24,72],[336,72],GRN,4)+ln(P(l,d+180,l[0]-26),P(l,d,324-l[0]),GRN,4);
-   z.forEach(function(n,i){var c=n<5?U0:l,w=G[n][1]-G[n][0];o+=tx(P(c,(G[n][0]+G[n][1])/2,w<50?60:50),f(w)+"°",i?DL:DB,16)});return o},
+   o+=ln(P(U0,t,58),P(l,t+180,48),WOOD,4)+ln([24,72],[336,72],GRN,4)+ln(P(l,d+180,l[0]-26),P(l,d,llen(s)),GRN,4);
+   z.forEach(function(n,i){var c=n<5?U0:l,w=G[n][1]-G[n][0];var e=P(c,(G[n][0]+G[n][1])/2,w<50?60:50);o+=tx([clamp(e[0],20,340),e[1]],f(w)+"°",i?DL:DB,16)});return o},
   o:function(s){var G=angs(s),z=PR[s.v],a=G[z[0]][1]-G[z[0]][0],b=G[z[1]][1]-G[z[1]][0],sum=s.v==="same"||s.v==="lin",loc=s.v==="vert"||s.v==="lin";
    return row([sum?a+"° + "+b+"° = <b>"+(a+b)+"°</b>":a+"° "+(a===b?"=":"≠")+" "+b+"°",loc?m("always"):m(s.d?"meet":sum?"parS":"parE")])}},
  tri:{s:{p:[[60,190],[300,190],[210,60]],k:0},c:[["k","r",0,100,1,"%"]],h:function(s){return s.p.map(function(q,i){return[q[0],q[1],function(z){if(s.k)return;var o=s.p[i];s.p[i]=[clamp(z[0],24,336),clamp(z[1],24,215)];if(h.area(s.p)<2500||tang(s.p).some(function(a){return a<12}))s.p[i]=o}]})},
@@ -156,6 +158,7 @@ L.para={
    p.forEach(function(q,i){var u=A(q,p[(i+1)%3]),v=A(q,p[(i+2)%3]),b=(v-u+360)%360<180?u:v,d=((at[i]-b+540)%360)-180,w=b+d*k,x=[q[0]+(C[0]-q[0])*k,q[1]+(C[1]-q[1])*k];o+=h.arc(x,30+20*k,w,w+G[i],col[i])+tx(P(x,w+G[i]/2,46+24*k),G[i]+"°",dk[i],16)});return o},
   o:function(s){var G=tang(s.p);return row([G[0]+"° + "+G[1]+"° + "+G[2]+"° = <b>180°</b>",m(s.k>99?"lineUp":"triIt")])}}};
 function low(s){return[200-104*Math.cos(s.t*D)/Math.sin(s.t*D)*.9,166]}
+function llen(s){var l=324-low(s)[0];return s.d<0?Math.min(l,68/Math.sin(-s.d*D)):l}
 function angs(s){var t=s.t,d=s.d;return{1:[t,180],2:[0,t],3:[180,180+t],4:[180+t,360],5:[t,180+d],6:[d,t],7:[180+d,180+t],8:[180+t,360+d]}}
 function tang(p){var g=p.map(function(q,i){var a=h.dif(A(q,p[(i+1)%3]),A(q,p[(i+2)%3]));return a}),a=Math.round(g[0]),b=Math.round(g[1]);return[a,b,180-a-b]}
 
@@ -181,7 +184,7 @@ var LB=L[X.name],MO=Object.keys(LB),md,s,M,hs=[],used=0,idea=0,NS="http://www.w3
 R.innerHTML='<div class="lb-m" role="group"></div><div class="lb-g"><div class="lb-s"><svg viewBox="0 0 360 240" role="group" aria-labelledby="lbt"><g></g><g></g></svg></div><div class="lb-p"><div class="lb-o" aria-live="off"></div><div class="lb-c"></div></div></div><div class="lb-i"><p><b></b><span></span></p><button type="button"></button></div>';
 var $=function(q){return R.querySelector(q)},svg=$("svg"),G=svg.children[0],H=svg.children[1],C=$(".lb-c");
 function use(){if(!used){used=1;h.ev("fig_lab_start",{lab:X.name+":"+md})}}
-function val(c){var v=s[c[0]];return typeof c[6]==="function"?c[6](s):f(v)+(c[5]||"")}
+function val(c){var v=s[c[0]];return h.loc(typeof c[6]==="function"?c[6](s):f(v)+(c[5]||""))}
 function lim(c,i){return typeof c[i]==="function"?c[i](s):c[i]}
 function draw(){
  M.c.forEach(function(c){if(c[1]==="r"){s[c[0]]=clamp(s[c[0]],lim(c,2),Math.max(lim(c,2),lim(c,3)))}});
@@ -196,7 +199,7 @@ function ctl(){C.innerHTML="";M.c.forEach(function(c){var k=md+"_"+c[0],t=W[k]||
  else{e.innerHTML='<button type="button" class="fg-btn">'+t+"</button>";e.firstChild.onclick=function(){use();s.p=[];draw()}}
  C.appendChild(e)});
  var e=document.createElement("div");e.className="lb-r z";e.innerHTML='<button type="button">'+W.reset+"</button>";e.firstChild.onclick=function(){s=JSON.parse(JSON.stringify(M.s));draw()};C.appendChild(e)}
-function tip(){var l=W["i_"+md]||[];$(".lb-i span").innerHTML=l[idea%l.length]||"";$(".lb-i button").hidden=l.length<2}
+function tip(){var l=W["i_"+md]||[];$(".lb-i span").innerHTML=h.loc(l[idea%l.length]||"");$(".lb-i button").hidden=l.length<2}
 function mode(k){md=k;M=LB[k];s=JSON.parse(JSON.stringify(M.s));idea=0;[].forEach.call($(".lb-m").children,function(b){b.setAttribute("aria-pressed",b.getAttribute("data-m")===k)});svg.setAttribute("class",M.free?"pen":M.spin?"spin":"");ctl();draw();tip()}
 MO.forEach(function(k){var b=document.createElement("button");b.type="button";b.setAttribute("data-m",k);b.textContent=W["m_"+k]||"["+k+"]";b.onclick=function(){mode(k);h.ev("fig_lab_mode",{lab:X.name+":"+k})};$(".lb-m").appendChild(b)});
 $(".lb-i b").textContent=W.tryit+" ";$(".lb-i button").textContent=W.more;$(".lb-i button").onclick=function(){idea++;tip()};
@@ -210,6 +213,6 @@ svg.addEventListener("pointermove",function(e){if(!dr)return;var p=pos(e);if(dr.
 ["pointerup","pointercancel"].forEach(function(n){svg.addEventListener(n,function(){dr=null;svg.classList.remove("on")})});
 svg.addEventListener("touchstart",function(e){if(dr&&(dr.pen||dr.h!=null))e.preventDefault()},{passive:false});
 H.addEventListener("keydown",function(e){var v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key],j=[].indexOf.call(H.children,e.target);if(!v||j<0)return;e.preventDefault();use();var a=JSON.stringify(s),q=hs[j];for(var n=2;n<=24&&JSON.stringify(s)===a;n+=2)q[2]([q[0]+v[0]*n,q[1]+v[1]*n]);draw()});
-mode(MO[0]);
+mode(MO.indexOf(X.mode)>0?X.mode:MO[0]);
 window.FIGLABT={modes:MO,mode:mode,get:function(){return{s:s,M:M}},draw:draw,solid:solid,nbox:nbox,npyr:npyr,npri:npri,W:W};
 })();

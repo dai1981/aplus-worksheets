@@ -1,8 +1,9 @@
 <?php
 /* Figure quiz: 3 questions answered by moving the figure, first tab at the top of a geometry unit (the 10-question quiz is the second tab).
-   Words and units: inc/fig/{country}.json ("units": "subject/grade/slug" => question types). Drawing: assets/fig.js + fig.css.
+   Units: inc/fig/{country}.json ("u": "subject/grade/slug" => question types), words: inc/fig/t/{language}.json. Both are made by
+   tools/fig/build.py (edit tools/fig/units.py and tools/fig/t/{language}.txt, not the JSON). Drawing: assets/fig.js + fig.css.
    A country without a file, or a unit that is not in the list, keeps the page as it was. */
-define('FIG_VER', '20261224b');            // ?v= of fig.js / fig.css: change it when they change
+define('FIG_VER', '20261224d');            // ?v= of fig.js / fig.css: change it when they change
 
 function fig_unit($cc, $subject, $grade, $slug) {
     static $C = array();
@@ -11,7 +12,12 @@ function fig_unit($cc, $subject, $grade, $slug) {
         $C[$cc] = preg_match('/^[a-z-]{2,6}$/', $cc) && is_file($f) ? json_decode((string)file_get_contents($f), true) : array();
     }
     $k = $subject . '/' . $grade . '/' . $slug;
-    return isset($C[$cc]['units'][$k]) ? array('t' => $C[$cc]['t'], 'list' => $C[$cc]['units'][$k], 'lab' => lab_text($C[$cc], $k)) : null;
+    if (isset($C[$cc]['u'][$k]) && !isset($C[$cc]['t'])) {          // the words of the language
+        $w = json_decode((string)@file_get_contents(__DIR__ . '/fig/t/' . $C[$cc]['lang'] . '.json'), true);
+        if (!$w) return null;
+        $C[$cc] += $w;
+    }
+    return isset($C[$cc]['u'][$k]) ? array('t' => $C[$cc]['t'], 'list' => $C[$cc]['u'][$k], 'lab' => lab_text($C[$cc], $k)) : null;
 }
 /* tabs + the figure box; the quiz follows inside <div id="figquiz"> (closed by the caller) */
 function fig_open($f, $pkey) {
@@ -27,8 +33,10 @@ function fig_open($f, $pkey) {
 
 /* Free play under the quiz: assets/fig-lab.js. "labs": unit => lab name, "lab": words (common "all" + one block for each lab) */
 function lab_text($c, $k) {
-    $n = isset($c['labs'][$k]) ? $c['labs'][$k] : '';
-    return $n !== '' && isset($c['lab'][$n]) ? array('name' => $n, 't' => $c['lab'][$n] + $c['lab']['all']) : null;
+    $n = explode(':', isset($c['labs'][$k]) ? $c['labs'][$k] : '');      // "lab" or "lab:first mode"
+    if ($n[0] === '' || !isset($c['lab'][$n[0]])) return null;
+    foreach (array('dec', 'mul', 'div', 'pt') as $x) if (isset($c['t'][$x])) $c['lab']['all'][$x] = $c['t'][$x];
+    return array('name' => $n[0], 'mode' => isset($n[1]) ? $n[1] : '', 't' => $c['lab'][$n[0]] + $c['lab']['all']);
 }
 function lab_html($f) {
     if (!$f['lab']) return '';
