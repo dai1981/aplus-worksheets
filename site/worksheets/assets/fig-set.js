@@ -91,11 +91,11 @@ function ev(f,v){var k=Object.keys(v);return Function.apply(null,k.concat("retur
 function fill(s,v,x){return s.replace(/\{(\w+)\}/g,function(_,k){return k==="x"?n(x):typeof v[k]==="number"?n(v[k]):v[k]})}
 B.fm=function(d){var v,t,x=d.x,g=0;do{v=fval(d);t=ev(d.f,v);if(g++>300)return null}while(!(t>=x[1]&&t<=x[2])||Math.abs(t/x[3]-Math.round(t/x[3]))>1e-6||(d.no&&ev(d.no,v)));t=Math.round(t/x[3])*x[3];
  var L=x[2]-x[1],c=Math.round(L/x[3]),X=function(z){return 26+(z-x[1])/L*308},s0=t-x[1]>L/2?x[1]+Math.round(c*.1)*x[3]:x[1]+Math.round(c*.9)*x[3],ks=(d.k2||[]).map(function(z){return fill(z,v,t)}),mj=d.mj||[1,2,5,10,20,25,50,100].map(function(z){return z*x[3]}).filter(function(z){return L/z<=6&&Math.abs(L/z-Math.round(L/z))<1e-6})[0]||L;
- return{q:fill(d.q,v,t),a:n(t)+(x[4]?" "+x[4]:""),s:{v:s0},ans:{v:t},ok:function(s){return Math.abs(s.v-t)<x[3]*.4},ex:fill(d.e,v,t),hint:d.h?fill(d.h,v,"?"):m("hiFm"),
+ return{q:fill(d.q,v,t),a:n(t)+(x[4]?(/^(:|p$)/.test(x[4])?"":" ")+x[4]:""),s:{v:s0},ans:{v:t},ok:function(s){return Math.abs(s.v-t)<x[3]*.4},ex:fill(d.e,v,t),hint:d.h?fill(d.h,v,"?"):m("hiFm"),
   h:function(s){return[[X(s.v),166,function(p){s.v=clamp(x[1]+Math.round((p[0]-26)/308*c)*x[3],x[1],x[2]);s.v=Math.round(s.v*1e6)/1e6}]]},
   draw:function(s,e){var o="",i,w=ks.length?Math.min(170,(348-(ks.length-1)*8)/ks.length):0,x0=180-(ks.length*w+(ks.length-1)*8)/2;ks.forEach(function(k,j){o+=rc(x0+j*(w+8),12,w,62,"#e9f3fb","#9cc3e6",2,12)+wt(x0+j*(w+8)+w/2,43,k,w-10,54,"#1a5ca3",17)});
    o+=wt(180,104,x[0],340,24,INK,17)+rc(26,161,308,10,"#e6e0d4","none",0,5)+rc(26,161,X(s.v)-26,10,e?GRN:ORG,"none",0,5);if(c<=60)for(i=0;i<=c;i++)o+=ln([X(x[1]+i*x[3]),174],[X(x[1]+i*x[3]),178],GRY,1);for(i=x[1];i<=x[2]+1e-9;i+=mj)o+=ln([X(i),174],[X(i),183],INK,2)+tx([X(i),196],n(i),INK,13);
-   return o+tag(X(s.v),134,n(Math.round(s.v/x[3])*x[3])+(x[4]?" "+x[4]:""),e?GRN:ORG)}}};
+   return o+tag(X(s.v),134,n(Math.round(s.v/x[3])*x[3])+(x[4]?(/^(:|p$)/.test(x[4])?"":" ")+x[4]:""),e?GRN:ORG)}}};
 
 /* ---- food web: d.n {key: [name, x, y, picture]}, d.e "a>b c>d" (from the food to the eater) */
 function web(d,s,e){var o="",N0=d.n;d.e.split(" ").forEach(function(l){var a=N0[l.split(">")[0]],b=N0[l.split(">")[1]],x=b[1]-a[1],y=b[2]-a[2],q=Math.hypot(x,y),u=x/q,v=y/q,c1=Math.min(34/Math.max(.01,Math.abs(u)),24/Math.max(.01,Math.abs(v))),hi=e&&e.indexOf(l)>=0;o+=arr([a[1]+u*c1,a[2]+v*c1],[b[1]-u*(c1+3),b[2]-v*(c1+3)],hi?GRN:"#9aa39c",hi?4:2.6)});

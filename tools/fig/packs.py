@@ -19,8 +19,10 @@ sys.path[:0] = [H, os.path.join(H, "sets"), os.path.join(ROOT, "tools")]
 PACK = {("us", "science"): ("en-sci", ["fig-set", "fig-sci"], {"grp": "us"}), ("uk", "science"): ("en-gb-sci", ["fig-set", "fig-sci"], {"grp": "uk"}),
         ("au", "science"): ("en-au-sci", ["fig-set", "fig-sci"], {"hemi": "s", "grp": "au", "sep": 10000, "th": "\u00a0"})}
 PACK[("us", "social-studies")] = ("en-soc", ["fig-set", "fig-soc"], {"cur": "$", "grp": "us"})
+for _s in ("history", "geography"): PACK[("uk", _s)] = ("en-gb-soc", ["fig-set", "fig-soc"], {"cur": "£", "grp": "uk"})
 import pics_sci, pics_soc
 pics_sci.PIC.update(pics_soc.PIC); pics_sci.CV.update(pics_soc.CV)
+for _k, (_n, _w) in pics_soc.REWORD.items(): pics_sci.PIC[_k] = pics_sci.PIC[_n][:2] + ([(a[0],) + _w[a[0]] + tuple(a[3:]) for a in pics_sci.PIC[_n][2]],)
 ICON, BAD = {}, []
 def icon(k):
     if k not in ICON:
