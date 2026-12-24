@@ -3707,6 +3707,15 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - 学年ページ（英語の国）：h1 の下に短い説明、FAQ（FAQPage）。試験（is_exam_subject）は「SAT Math Practice Questions: 19,000 Free Questions with Answers」の形の title・h1、問題数は 1,000
 - gs() に ACT・GCSE・NAPLAN・JEE Main・NEET・CBSE・WAEC・JAMB（「GCSE Mathematics」）。英語の gws() は gs() が特別な名前のとき「GCSE Mathematics Quizzes & Worksheets」
 
+## 図形を動かす3問（単元ページのいちばん上のタブ、2026-12-24 から US 10単元で試行）
+
+- 図形の単元は、上のタブ「図形を動かす」（先に表示）と「10問クイズ」。図形は3問だけで、終わったら10問クイズへ。`inc/fig.php`（unit.php から）・`assets/fig.js`・`fig.css`
+- fig.js は全部の国で共通、文字は入れない。2D の SVG だけ（展開図の折りたたみも自前。three.js は使わない）。ことばと対象の単元は `inc/fig/{国}.json`（units: 教科/学年/単元 → 型のリスト。3問は並びの順に出て、「もう3問」で続きから）
+- 型：angle(make・est・type) pairs(supp・comp・vert) para(corr・alt・same) rect(area・side・square・peri・both・most) tri(tri・right・par・trap) line mirror move(trans・refl・rot) net(yn・opp・box) circle(diam・area・circ・times) roll
+- 国を足す：{国}.json を作る（用語・単位・掛け算の記号はその国の単元に合わせる）。型を足す：T.xxx が {q, s, ans, ok, no, ex, h, draw} を返す。JS・CSS を変えたら FIG_VER を上げる
+- 途中の10問クイズ（wsr:）がある人と ?mq= で来た人には、クイズのタブを先に出す
+- 効果は GA4 の fig_start・fig_answer・fig_complete・fig_to_quiz・fig_tab（fig_unit つき）と quiz_start・quiz_complete でくらべる。2027年1月上旬に見て、広げるか決める
+
 ## 角度を3Dで動かすページ（2026-12-24）
 
 - `/worksheets/{国}/{算数}/angles-3d/`（独は `de/mathe/winkel-3d/`）。いまは us・uk・de・fr・kr・in。英語漬け.com の /sansu/kakudo-3d.html の海外版だが、**翻訳やコピーはしない**：扱う場面・順番・ことば・本文・FAQ をその国の教育課程で作り直す
