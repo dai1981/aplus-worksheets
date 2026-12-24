@@ -1,5 +1,5 @@
 """Which unit gets which figures. LANG = country -> word file (tools/fig/t).
-P = preset -> (question types in order, free-play unit[:first mode]).
+P = preset -> (question types in order, free-play unit, "lab", "lab:first mode" or "lab=only,these,modes").
 RULES: "PRESET slug slug@cc slug@cc:grade" (grade = the last part of the grade slug, e.g. grade-4 -> 4, form-1 -> form-1). The first rule that fits is used;
 "-" as the preset = no figure. A slug without @ is used in every country that has it."""
 import json, glob, os, re
@@ -32,6 +32,18 @@ P = {
  "MV": (["move:trans", "move:refl", "move:rot"], "move"),
  "MR": (["move:refl", "move:trans", "move:refl"], "move:refl"),
  "MT": (["move:trans", "move:refl", "move:trans"], "move"),
+ "VB": (["vol:box", "vol:side", "vol:cube"], "vol=box"),
+ "VP": (["vol:pri", "vol:cyl", "vol:side"], "vol=pri,cyl,box"),
+ "VT": (["vol:pri", "vol:side", "vol:pri"], "vol=pri,box"),
+ "VC": (["vol:cone", "vol:cyl", "vol:cone"], "vol=cone,cyl,pri"),
+ "PY": (["pyth:sq", "pyth:leg", "pyth:sq"], "pyth"),
+ "PD": (["pyth:dist", "pyth:leg", "pyth:dist"], "pyth"),
+ "SC": (["sim:scale", "sim:area", "sim:scale"], "sim=scale"),
+ "SI": (["sim:scale", "sim:par", "sim:area"], "sim"),
+ "TH": (["sim:par", "sim:mid", "sim:par"], "sim:par"),
+ "IN": (["insc:insc", "insc:dia", "insc:quad", "insc:cen"], "insc"),
+ "CO": (["coord:pt", "coord:sym", "coord:pt"], "coord=pt"),
+ "LI": (["coord:slope", "coord:pt", "coord:slope"], "coord:line"),
  "MO": (["move:rot", "move:refl", "move:rot"], "move:rot"),
 }
 # words for the angle pairs differ: these languages do not teach a name for the third pair
@@ -47,7 +59,7 @@ PE perimeter length-and-perimeter perimeter-of-polygons perimeter-of-complex-sha
 TT area-of-triangles hinh-tam-giac-dien-tich-hinh-tam-giac triangles@th:6 ucgenin-alani
 TQ area-of-parallelograms-and-triangles area-of-triangles-and-parallelograms flaecheninhalt-von-parallelogramm-und-dreieck paralelkenar-ve-ucgenin-alani aires@fr:cm2,be-fr:p5,fr:5e,be-fr:s1
 AQ area-perimeter-and-volume perimeter-and-area@ie:sixth-class,uk:7,in:6,ng:6,ng:jss-1,my:form-1,sg area-and-perimeter@za:7,za:8,za:9 omtrek-en-oppervlakte@nl:klas-1,be-vl:secundair-1 oppervlakte-en-inhoud omkrets-och-area@se:6,se:7 omkrets-og-areal@no:7,no:8,dk:6,dk:7 perimetro-y-area@mx:5,mx:6 perimetro-e-area@br:6 perimetres-et-aires luas-bangun-datar-dan-gabungan
-TP area-of-polygons area-of-triangles-parallelograms-and-trapezoids area-of-composite-figures area-and-perimeter-of-composite-shapes area-of-plane-shapes lengths-and-areas-of-plane-shapes area@in:8 area-of-parallelograms-triangles-trapezoids-and-rhombuses area-of-triangles-and-quadrilaterals perimeter-and-area-of-quadrilaterals area-surface-area-volume flaecheninhalt-von-vierecken area-de-figuras-planas poligonos-y-areas perimetro-y-area-de-poligonos perimetro-y-area-de-figuras-compuestas area-dei-poligoni perimetro-e-area-dei-poligoni pole-wielokatow pola-figur-plaskich eskenar-dortgen-ve-yamugun-alani hinh-thang-dien-tich-hinh-thang keliling-dan-luas-bangun-datar segitiga-dan-segi-empat area-de-figuras-planas-e-do-circulo areas@mx medidas-de-superficie
+TP area-of-polygons area-of-triangles-parallelograms-and-trapezoids area-of-composite-figures area-and-perimeter-of-composite-shapes area-of-plane-shapes lengths-and-areas-of-plane-shapes area@in:8 area-of-triangles-and-quadrilaterals perimeter-and-area-of-quadrilaterals area-surface-area-volume flaecheninhalt-von-vierecken area-de-figuras-planas poligonos-y-areas perimetro-y-area-de-poligonos perimetro-y-area-de-figuras-compuestas area-dei-poligoni perimetro-e-area-dei-poligoni pole-wielokatow pola-figur-plaskich eskenar-dortgen-ve-yamugun-alani hinh-thang-dien-tich-hinh-thang keliling-dan-luas-bangun-datar segitiga-dan-segi-empat area-de-figuras-planas-e-do-circulo areas@mx medidas-de-superficie
 # angles
 AT angles@cn:2,za:5,za:6 comparing-angles angles@fr:cm1,be-fr:p4 angles-as-turns@in:5 angles-and-rectangles@ca-on:4 lines-angles-shapes angles-and-shapes lines-angles-and-triangles rectas-y-angulos@es:3,ar:3-grado linee-e-angoli
 AM measuring-angles angles@my:4,sg:4,ph:4,ca-ab:6,ca-bc:6,tw:4,th:4,fr:cm2,be-fr:p5,fr:6e,be-fr:p6,ng:5 winkel hoeken hoeken-en-figuren angoli@it:classe-quarta angulos vinklar@se:4,se:5,se:6 vinkler@no:5,no:6,no:7,dk:4,dk:5,dk:6 katy-i-figury acilar aci-olcme mengukur-sudut goc goc-nhon-goc-tu-goc-bet-do-goc rotation@tw:4
@@ -70,6 +82,23 @@ CI circles-area-and-circumference circles@ca-on:7,ie:first-year,ng:6,uk:8,cn:6,t
 # solids and nets
 NC nets prisms-and-pyramids@ca-ab:5,ca-bc:5 cuboids-and-cubes solidi@it:classe-terza solides@fr:ce2,be-fr:p3 solides-et-patrons cuerpos-geometricos@es:4,ar:4-grado figuras-espaciais-e-planificacoes geometrik-cisimlerin-acinimlari wuerfel-und-quader kubus-dan-balok solids@tw:5 circles-and-nets prismas-y-piramides 3d-objects@za:6,za:7 2d-and-3d-shapes@th:matthayom-1,th
 NB surface-area-nets surface-area-and-volume surface-area-and-volume-of-cuboids volume-and-surface-area views-and-nets 3d-objects-views-and-nets surface-area lateral-and-total-surface-area surface-area-of-prisms-and-cylinders surface-area-and-volume-of-prisms-and-cylinders volume-and-surface-area-of-prisms volume-and-surface-area-of-prisms-and-cylinders surface-areas-and-volumes surface-area-and-volume-of-solids volume-of-prisms-and-cylinders@tw volumen-und-oberflaeche-von-quadern prismen dien-tich-the-tich-hinh-hop-chu-nhat-hinh-lap-phuong luas-permukaan-dan-volume-kubus-dan-balok dikdortgenler-prizmasinin-yuzey-alani cisimlerin-yuzey-acinimlari areas-de-superficies begransningsarea overflateareal overfladeareal poliedri-prismi-e-piramidi solidi-e-volume areas-y-volumenes-de-cuerpos cuerpos-y-volumen prostopadloscian-i-szescian graniastoslupy graniastoslupy-objetosc-i-pole prisma-dan-limas prisms-and-cylinders 3d-objects@za:8 hinh-hop-chu-nhat-lang-tru-dung
+# volume
+VB volume@us:5,ng:6,br:5-ano,tw:4 volume-fractional-edges volume-of-cubes-and-cuboids volume-of-rectangular-prisms volume-de-blocos-retangulares volume-and-capacity@ng:5,th:5,ca-bc:6,ca-ab:6 capacity-and-volume@za:6 dikdortgenler-prizmasinin-hacmi perimeter-area-and-volume-problems inhoud-en-ruimtefiguren the-tich-don-vi-do-the-tich volumes@fr:6e,be-fr:p6 volumen@mx:5-primaria,mx:6-primaria bangun-ruang-dan-volume
+VT volume-of-prisms
+VP volume-of-prisms-and-cylinders volume-of-cylinders volume-of-prisms-and-pyramids volume-and-capacity@au:8,nz:9 inhoud-van-prisma-en-cilinder volume-de-prismas-e-cilindros volume-e-capacidade silindirin-yuzey-alani-ve-hacmi zylinder prisma-och-cylinder prisme-og-cylinder prisme-og-sylinder volumes-et-conversions solids-and-volume composite-area-and-volume prismas-e-piramides@br:2-serie
+VC volume-of-cones-and-spheres volume-of-cylinders-cones-and-spheres volume-of-cylinders-cones-spheres volume-of-prisms-cylinders-cones-and-spheres volume-of-pyramids volume-of-solids volume@us-tx cylinders-and-cones pyramide-und-kegel pyramides-et-cones pyramids-cones-and-spheres pyramid-kon-och-klot pyramide-kegle-og-kugle pyramide-kjegle-og-kule piramit-koni-ve-kure cilindros-cones-e-esferas volumen-de-prismas-piramides-y-cilindros esfera-cono-y-cilindro solidi-di-rotazione volumes@fr:3e,be-fr:s3 volumes-e-principio-de-cavalieri area-and-volume-of-solids volume-and-surface-area-of-composite-objects
+# Pythagorean theorem
+PY pythagoras-theorem pythagorean-theorem pythagoras-in-figuren-und-koerpern pythagoras-saetning pythagoras-sats satz-des-pythagoras stelling-van-pythagoras theoreme-de-pythagore reciproque-et-contraposee-de-pythagore teorema-de-pitagoras teorema-di-pitagora applicazioni-del-teorema-di-pitagora teorema-pythagoras theorem-of-pythagoras the-baudhayana-pythagoras-theorem twierdzenie-pitagorasa pisagor-bagintisi dinh-li-pythagore pythagorean-theorem-and-special-right-triangles pitagoras-congruencia-y-semejanza equivalenza-e-teoremi-di-euclide-e-pitagora
+PD distance-on-coordinate-plane distance-on-the-coordinate-plane distance-formula distance-and-midpoint-formulas distance-slope-and-midpoint-formulas midpoint-and-length-of-a-line-segment distance-and-internal-division gradient-midpoint-and-distance
+# similarity
+SC enlargement-and-reduction dilations dilations-and-similar-figures dilations-and-similarity dilatasi dimensional-change area-and-volume-of-similar-figures area-and-volume-of-similar-shapes agrandissements-reductions-et-echelles ampliacao-e-reducao transformations-enlargements-and-reductions scale-models-and-similarity similar-shapes-and-scale-diagrams
+SI similar-figures similar-shapes similarity similarity-and-congruence similarity-and-enlargement similar-and-congruent-triangles congruence-and-similarity congruence-and-similarity-proofs congruent-and-similar-triangles triangles-congruence-and-similarity aehnlichkeit-und-zentrische-streckung semejanza semejanza-y-teorema-de-tales semelhanca-de-triangulos similitudine-e-talete similitudine-e-teorema-di-talete gelijkvormigheid likformighet formlikhet benzerlik benzer-ucgenler-olusturma eslik-ve-benzerlik-kosullari eslik-ve-benzerlik-problemleri kesebangunan tam-giac-dong-dang congruencia-y-semejanza-de-triangulos podobienstwo-i-twierdzenie-talesa euclidean-geometry-proportionality-and-similarity
+TH similar-triangles similar-triangles-and-proportionality strahlensaetze theoreme-de-thales dinh-li-thales-duong-trung-binh proportional-segments parallel-lines-and-segment-ratios droite-des-milieux midsegments-and-triangle-centers midsegments-bisectors-and-medians
+# circle angles
+IN inscribed-angles circle-theorems circle-angles-and-arcs circle-angles-chords-tangents-and-secants angle-properties-of-circles symmetry-properties-of-circles circle-geometry circles@th:matthayom-3,in:9 euclidean-geometry-circle-theorems satz-des-thales katy-w-okregu-i-wielokaty goc-noi-tiep-tu-giac-noi-tiep cemberde-acilar angulos-en-la-circunferencia angulos-na-circunferencia circonferenza-e-poligoni-inscritti sudut-pusat-dan-sudut-keliling
+# coordinates and lines through the origin
+CO coordinate-plane@us-tx:6,cn:7,tw:7 coordinate-plane-four-quadrants cartesian-coordinates-and-graphing cartesian-plane-four-quadrants coordinates-and-graphs dik-koordinat-sistemi assenstelsel coordinate-geometry@in:9 coordenadas-y-graficas plano-cartesiano@mx coordinates-and-transformations@ca-on:5
+LI slope proportional-relationships constant-of-proportionality linear-functions@us:8,kr:8,cn:8,tw:8 linear-graphs@ie:first-year,uk:8 linear-graphs-and-gradient coordinates-and-straight-line-graphs graphing-linear-functions graphing-linear-relations slope-and-rate-of-change slope-and-linear-functions graphs-of-linear-functions graphs-of-linear-equations lineare-funktionen fonctions-lineaires-et-affines funciones-lineales piano-cartesiano-e-retta persamaan-garis-lurus ham-so-bac-nhat-va-do-thi dogrusal-fonksiyonlarin-grafikleri egim linear-relations-and-graphs linjara-funktioner lineaire-verbanden funkcja-liniowa lineaere-funktioner lineaere-funksjoner linear-relationships linear-relations@ca-on:9,ca-bc:8,ca-ab:8 graphs-and-linear-relations writing-linear-equations@us-tx:8 forms-of-linear-equations proportional-and-non-proportional-relationships
 """
 SUBJ = {"math", "maths", "mathe", "mathematik", "matematica", "matematicas", "matematika", "matematik", "matematikk", "matematyka", "rekenen", "wiskunde", "toan"}
 TRIAL = json.load(open(os.path.join(ROOT, "site/worksheets/inc/solved-trial.json")))

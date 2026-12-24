@@ -3712,10 +3712,11 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 
 - 図形の単元は、上のタブ「図形を動かす」（先に表示）と「10問クイズ」。図形は3問だけで、終わったら10問クイズへ。`inc/fig.php`（unit.php から）・`assets/fig.js`・`fig.css`
 - fig.js は全部の国で共通、文字は入れない。2D の SVG だけ（展開図の折りたたみも自前。three.js は使わない）。ことばは `inc/fig/t/{言語}.json`、対象の単元は `inc/fig/{国}.json`（u: 教科/学年/単元 → 型のリスト、labs: 自由に動かすユニット。3問は並びの順に出て、「もう3問」で続きから）。**JSON は直接なおさず** `tools/fig/t/{言語}.txt` と `tools/fig/units.py` を直して `python3 tools/fig/build.py`
-- 型：angle(make・est・type) pairs(supp・comp・vert) para(corr・alt・same) rect(area・side・square・peri・both・most) tri(tri・right・par・trap) line mirror move(trans・refl・rot) net(yn・opp・box) circle(diam・area・circ・times) roll
-- クイズの下の「自由に動かすユニット」：`assets/fig-lab.js`（L.名前 = {動かし方: {s 初期値, c スライダーなど, d 図, h つまみ, o 数字の行}}）。ことばは t/{言語}.txt の [all] [rect3] …（all は共通、m_ 動かし方の名前、i_ お題、c_ または 動かし方_キー がスライダーの名前）。rect3 rect4 angle sym poly net pairs circle para move。GA4 は fig_lab_start・fig_lab_mode
+- 型：angle(make・est・type) pairs(supp・comp・vert) para(corr・alt・same) rect(area・side・square・peri・both・most) tri(tri・right・par・trap) line mirror move(trans・refl・rot) net(yn・opp・box) circle(diam・area・circ・times) roll vol(box・side・cube・pri・cyl・cone) pyth(sq・leg・dist) sim(scale・area・par・mid) insc(insc・cen・dia・quad) coord(pt・sym・slope)、日本語だけ sides・quad・circle:rad
+- クイズの下の「自由に動かすユニット」：`assets/fig-lab.js`（L.名前 = {動かし方: {s 初期値, c スライダーなど, d 図, h つまみ, o 数字の行}}）。ことばは t/{言語}.txt の [all] [rect3] …（all は共通、m_ 動かし方の名前、i_ お題、c_ または 動かし方_キー がスライダーの名前）。rect3 rect4 angle sym poly net pairs circle para move vol pyth sim insc coord。units.py の書き方は `lab`・`lab:最初の動かし方`・`lab=この,動かし方,だけ`。GA4 は fig_lab_start・fig_lab_mode
 - 新しい図形の単元：units.py が slug で型を決める（`RULES` に合うか確かめ、build.py を実行）。新しい言語：en.txt と同じキーで {言語}.txt を作る（1 行目 `@es` のように書くと、その言語とちがう行だけでよい）。[t] の設定：dec 小数点、mul かけ算、div わり算、pt 座標の区切り（最後の空白も要る）、sq マス目の説明、col|1 フランス語の : ; ? ! の前の空白。文は × ÷ 3.14 (x, y) で書けば自動で変わる。[all] の sA・sP・sC は公式の文字、su・un は単位
 - 型を足す：T.xxx が {q, s, ans, ok, no, ex, h, draw} を返す。JS・CSS を変えたら FIG_VER を上げる
+- 英語漬け.com（/sansu/・/sugaku/ の図形30ページ）も同じ fig.js・fig-lab.js：ことばは t/ja.txt・ja-chu.txt（中学、π）・ja-kid.txt（小学）、ページの一覧とふりがなは `tools/fig/ja.py`。`python3 tools/fig/ja.py 出力フォルダ` で common/js/fig.js・fig-main.js を作り、ユーザーに送る（common.js に1行足すだけで、HTML と sansu-quiz.js は直さない）
 - 途中の10問クイズ（wsr:）がある人と ?mq= で来た人には、クイズのタブを先に出す
 - 効果は GA4 の fig_start・fig_answer・fig_complete・fig_to_quiz・fig_tab（fig_unit つき）と quiz_start・quiz_complete でくらべる。2027年1月上旬に見る
 

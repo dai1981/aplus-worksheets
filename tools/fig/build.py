@@ -7,7 +7,8 @@ import json, os, re, sys, glob
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(H, "..", ".."); OUT = os.path.join(ROOT, "site/worksheets/inc/fig")
 sys.path.insert(0, H)
 import units
-EXTRA = {"dec", "mul", "div", "pt", "sq", "col"}
+EXTRA = {"dec", "mul", "div", "pt", "sq", "col", "pi", "jp", "hun", "rl", "dl", "ul", "k15", "sD", "cirA", "simple", "tm", "rS", "dS",
+  "qRad", "exRad", "exCube", "exSymx", "exSymy", "exSymo", "qShrink", "exMid", "qI_dia", "exI_cen", "exI_dia", "qS_iso", "qS_eq", "noS", "exS_iso", "exS_eq", "qQ_para", "qQ_rhom", "qQ_rect", "noQ_para", "noQ_rhom", "noQ_rect", "exQ_para", "exQ_rhom", "exQ_rect", "sq_a", "sq_b", "pt_x", "pt_y", "line_a", "line_b"}
 def parse(lang):
     base, cur, d = None, None, {}
     for ln in open(os.path.join(H, "t", lang + ".txt"), encoding="utf-8"):
