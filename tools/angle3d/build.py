@@ -4,7 +4,7 @@
    New country: copy the module that is closest, choose the scenes of that curriculum (tabs), write body and faq new (do not translate), add the code to COUNTRIES."""
 import json, os, re, sys, itertools
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, "..", ".."); sys.path.insert(0, H)
-COUNTRIES = ["us", "uk", "de"]
+COUNTRIES = ["us", "uk", "de", "fr", "kr", "in"]
 import en
 JS = open(os.path.join(R, "site/worksheets/assets/angle3d.js"), encoding="utf-8").read()
 IMG = os.path.join(R, "site/worksheets/assets/a3")

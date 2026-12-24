@@ -2,7 +2,7 @@
 /* Angles in 3D: /worksheets/{country}/{math}/{slug}/ (us/math/angles-3d/, uk/maths/angles-3d/, de/mathe/winkel-3d/ …).
    Words, scenes and links: inc/angle3d/{country}.json, made by tools/angle3d/build.py. Page: views/angle3d.php, 3D: assets/angle3d.js.
    A country without a JSON file has no page and no links. */
-define('ANGLE3D_VER', '20261224a');        // ?v= of angle3d.js / angle3d.css: change it when they change
+define('ANGLE3D_VER', '20261224b');        // ?v= of angle3d.js / angle3d.css: change it when they change
 define('ANGLE3D_UPDATED', '2026-12-24');   // lastmod in the sitemap
 
 function angle3d($cc) {

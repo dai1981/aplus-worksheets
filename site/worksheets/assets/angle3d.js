@@ -184,7 +184,7 @@ real:{s0:{o:"door",a:60,h:3},view:{az:56,el:44,d:9,ty:.8},vw:function(o){return{
   handle(V(ex,ey,.93),function(p){set("a",turn(s.a,(Math.atan2(p.y-.05,p.x-x0)/D+360)%360,0,60))},{pl:"z.93"});return{b:a+"°",m:m(a<=O.ramp[0]?"ramp0":a<25?"ramp1":a<=40?"ramp2":"ramp3",a)}}},
 /* fraction of a circle */
 frac:{s0:{n:8,k:1},view:{az:0,el:56,d:9},
- ui:function(s){return[{t:"seg",k:"n",re:1,set:function(v){return{k:1}},label:m("cut"),i:[2,3,4,6,8,10,12].map(function(n){return[n,""+n]})},{t:"slider",k:"k",label:m("take"),min:1,max:s.n,step:1,pm:1}]},
+ ui:function(s){return[{t:"seg",k:"n",re:1,set:function(v){return{k:1}},label:m("cut"),i:(O.frac||[2,3,4,6,8,10,12]).map(function(n){return[n,""+n]})},{t:"slider",k:"k",label:m("take"),min:1,max:s.n,step:1,pm:1}]},
  draw:function(s){var n=s.n,k=Math.round(s.k),c=360/n;put(new T.CylinderGeometry(2.75,2.75,.06,64),mat(0xffffff)).position.y=.03;
   for(var i=0;i<n;i++){var on=i<k,q=P(i*c+c/2,on?.32:0),pts=[[q.x,q.z]],top=[[q.x,q.z]];for(var j=0;j<=16;j++){var e=P(i*c+c*j/16,2.3);pts.push([e.x+q.x,e.z+q.z]);e=P(i*c+c*j/16,2.02);top.push([e.x+q.x,e.z+q.z])}
    poly(pts,.07+(on?.05:0),.16,0xd9964e);poly(top,.235+(on?.05:0),.02,on?0xf6c342:0xf3dcb2);
