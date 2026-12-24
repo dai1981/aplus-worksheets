@@ -3,7 +3,7 @@
    Units: inc/fig/{country}.json ("u": "subject/grade/slug" => question types), words: inc/fig/t/{language}.json. Both are made by
    tools/fig/build.py (edit tools/fig/units.py and tools/fig/t/{language}.txt, not the JSON). Drawing: assets/fig.js + fig.css.
    A country without a file, or a unit that is not in the list, keeps the page as it was. */
-define('FIG_VER', '20261224u');            // ?v= of fig.js / fig.css: change it when they change
+define('FIG_VER', '20261224v');            // ?v= of fig.js / fig.css: change it when they change
 
 function fig_unit($cc, $subject, $grade, $slug) {
     static $C = array();
@@ -37,7 +37,7 @@ function lab_text($c, $k) {
     $n = explode(':', $l[0]);
     if ($n[0] === '' || !isset($c['lab'][$n[0]])) return null;
     foreach (array('dec', 'mul', 'div', 'pt') as $x) if (isset($c['t'][$x])) $c['lab']['all'][$x] = $c['t'][$x];
-    return array('name' => $n[0], 'mode' => isset($n[1]) ? $n[1] : '', 'modes' => isset($l[1]) ? explode(',', $l[1]) : null, 't' => $c['lab'][$n[0]] + $c['lab']['all']);
+    return array('name' => $n[0], 'mode' => isset($n[1]) ? $n[1] : '', 'modes' => isset($l[1]) ? explode(',', $l[1]) : null, 't' => $c['lab'][$n[0]] + (isset($c['lab']['all']) ? $c['lab']['all'] : array()));
 }
 function lab_html($f) {
     if (!$f['lab']) return '';
@@ -81,6 +81,7 @@ function pack_unit($c, $slug) {
         $k += array_flip($w['k']['s:' . $d['k']]);
         if (isset($d['p_'])) $p[$d['p_']] = $c['p'][$d['p_']];
     }
+    if (!empty($u['w'])) $p['#world'] = $c['p']['#world'];          // the world map behind the grid (latitude and longitude)
     foreach ($u['q'] as $q) { $x = explode(':', $q); if ($x[0] !== 's' && isset($w['k'][$x[0]])) $k += array_flip($w['k'][$x[0]]); }
     $x = 'l:' . strtok($u['lab'], ':=');
     if (isset($w['k'][$x])) $k += array_flip($w['k'][$x]);

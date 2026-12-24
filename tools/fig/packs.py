@@ -9,13 +9,18 @@ Run by build_num.py. The text file, one block for each unit (written for the cur
    ud Situation => name u; name s; name d ! reason | Situation => ...
    zone name:width; name:width | Question => name ! explanation | ends = left; right
    fm Question with {a} | a = 1..10/1 | b = 2,5 | x = name; from; to; step; unit | f = a*b | e = explanation {x} | k = card; card | h = hint | no = a==b
-   spot picture (sets/pics_*.py) [- part,part = not asked]     web name (sets/pics_*.py)     cv name (sets/pics_*.py)"""
+   spot picture (sets/pics_*.py) [- part,part = not asked]     web name (sets/pics_*.py)     cv name (sets/pics_*.py)
+  social studies (fig-soc.js, sets/pics_soc*.py):
+   map name [- not asked] [+ only these asked]        mapg name | Question with {g}? | Group = key,key | -Group ... | !Group = explanation
+   tl from,to,step | 1776=Event ! note | -3100=Event         sd Situation => d+ ! why      ll Paris=48.9,2.4      cg Place | t = 12 numbers | r = 12 numbers | !note"""
 import glob, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(H, "..", ".."); OUT = os.path.join(ROOT, "site/worksheets/inc/fig")
 sys.path[:0] = [H, os.path.join(H, "sets"), os.path.join(ROOT, "tools")]
 PACK = {("us", "science"): ("en-sci", ["fig-set", "fig-sci"], {"grp": "us"}), ("uk", "science"): ("en-gb-sci", ["fig-set", "fig-sci"], {"grp": "uk"}),
         ("au", "science"): ("en-au-sci", ["fig-set", "fig-sci"], {"hemi": "s", "grp": "au", "sep": 10000, "th": "\u00a0"})}
-import pics_sci
+PACK[("us", "social-studies")] = ("en-soc", ["fig-set", "fig-soc"], {"cur": "$", "grp": "us"})
+import pics_sci, pics_soc
+pics_sci.PIC.update(pics_soc.PIC); pics_sci.CV.update(pics_soc.CV)
 ICON, BAD = {}, []
 def icon(k):
     if k not in ICON:
@@ -103,6 +108,42 @@ def parse(ln, cc, w):
             else: d["v"][a] = [num(z) for z in b.split(",")]; d["v"][a] += [d["v"][a][-1]] if len(d["v"][a]) == 3 else []
         if not {"x", "f", "e"} <= set(d): bad("fm")
         return d
+    if k in ("map", "mapg"):
+        if k == "map": q = re.match(r"(\w+)(?: - ([\w,]+))?(?: \+ ([\w,]+))?$", r); d = {"k": k, "p_": q[1]}; d.update({a: b.split(",") for a, b in (("no", q[2]), ("only", q[3])) if b})
+        else:
+            d = {"k": k, "p_": p[0], "q": p[1], "g": {}, "e": {}}; ask = []
+            for x in p[2:]:
+                if x[0] == "!": a, _, b = x[1:].partition(" = "); d["e"][a] = b; continue
+                a, _, b = x.partition(" = "); no = a[0] == "-"; a = a.lstrip("-"); d["g"][a] = b.split(",")
+                if not no: ask.append(a)
+            if len(ask) < len(d["g"]): d["ask"] = ask
+            if not d["e"]: del d["e"]
+        if d["p_"] not in pics_soc.MAP: bad("no map"); return
+        K = [x[0] for x in pics_soc.MAP[d["p_"]][4]]
+        for x in d.get("no", []) + d.get("only", []) + [y for v in d.get("g", {}).values() for y in v]:
+            if x not in K: bad("no place " + x)
+        return d
+    if k == "tl":
+        d = {"k": "tl", "r": [num(x) for x in p[0].split(",")], "v": []}
+        for x in p[1:]:
+            a, _, b = x.partition("="); b, _, e = b.partition(" ! "); d["v"].append([num(a), b.strip()] + ([e.strip()] if e else []))
+            if not d["r"][0] <= num(a) <= d["r"][1]: bad("year " + a)
+        if len(d["v"]) < 4 or (d["r"][1] - d["r"][0]) / d["r"][2] > 8: bad("tl")
+        return d
+    if k == "sd":
+        d = {"k": k, "c": []}
+        for x in p:
+            a, _, b = x.partition(" => "); b, _, e = b.partition(" ! "); d["c"].append([a, b.strip(), e.strip()])
+            if b.strip() not in ("s+", "s-", "d+", "d-") or not e: bad("sd")
+        return d
+    if k == "ll": return {"k": k, "v": [[x.split("=")[0]] + [num(y) for y in x.split("=")[1].split(",")] for x in p]}
+    if k == "cg":
+        d = {"k": k, "n": p[0]}
+        for x in p[1:]:
+            if x[0] == "!": d["e"] = x[1:]
+            else: a, b = x.split(" = "); d[a] = [num(y) for y in b.split()]
+        if len(d["t"]) != 12 or len(d["r"]) != 12: bad("12 months")
+        return d
     if k in ("spot", "web", "cv"):
         d = {"k": k, "p_": r.split(" - ")[0].strip()}
         if d["p_"] not in {"spot": pics_sci.PIC, "web": pics_sci.WEB, "cv": pics_sci.CV}[k]: bad("no " + r)
@@ -110,11 +151,12 @@ def parse(ln, cc, w):
         return d
     bad("kind " + k)
 def picture(cc, k, n):
+    if k in ("map", "mapg"): return pics_soc.build(n)
     if k == "web": return pics_sci.web(n, icon)
     if k == "cv": return json.loads(loc(cc, json.dumps(pics_sci.CV[n], ensure_ascii=False)))
     t, b, p = pics_sci.PIC[n]
     return {"t": loc(cc, t), "b": b, "p": [[x[0], loc(cc, x[1]), loc(cc, x[2])] + list(x[3:]) for x in p]}
-LABW = {"ptable": ["el_", "famC_"], "atom": ["el_"], "motion": ["axD", "axT", "axV"], "light": ["mat_"], "phs": ["phList"], "decay": ["axDay"], "plates": ["plEx_", "plA_"], "sky": ["east"], "states": ["sta_"], "space": ["sea_", "ph_", "phEx_", "home", "other"]}       # labs that draw with the words of a question type
+LABW = {"ptable": ["el_", "famC_"], "atom": ["el_"], "motion": ["axD", "axT", "axV"], "light": ["mat_"], "phs": ["phList"], "decay": ["axDay"], "plates": ["plEx_", "plA_"], "sky": ["east"], "states": ["sta_"], "space": ["sea_", "ph_", "phEx_", "home", "other"], "compass": ["c_"]}       # labs that draw with the words of a question type
 def words_of(js):
     """type -> the word keys it can use, from the source of the scripts"""
     K = {}; common = set("tipTap tipDrag check hint handle part".split())
@@ -145,6 +187,7 @@ def build(dump, parse_words):
                 d = parse(ln.strip(), cc, w); x = G[g]["u"][u]
                 if not d: continue
                 if "p_" in d and d["p_"] not in G[g]["p"]: G[g]["p"][d["p_"]] = picture(cc, d["k"], d["p_"])
+                if d["k"] == "ll": x["w"] = 1
                 x["d"].append(d); x["q"].insert(0 if len(x["d"]) == 1 else len(x["q"]), "s:%d" % (len(x["d"]) - 1)); continue
             p = [x.strip() for x in ln.split("|")] + ["", ""]; u = p[0]; k = "%s/%s/%s/%s" % (cc, subj, g, u)
             if not os.path.isfile(os.path.join(ROOT, "content", k + ".json")): BAD.append("no unit " + k)
@@ -153,8 +196,12 @@ def build(dump, parse_words):
             lab = p[2]
             if lab and lab.split(":")[0].split("=")[0] not in W: BAD.append(k + " lab " + lab)
             G[g]["u"][u] = {"q": p[1].split(), "lab": lab, "d": []}; n += 1
+
         for g, x in G.items():
             for k, y in x["u"].items():
+                if y["lab"] == "globe" or y.get("w"): y["w"] = 1; x["p"]["#world"] = {"d": pics_soc.world_bg()}
+                if not y["lab"] and any(d["k"] in ("map", "tl", "cv") for d in y["d"]): y["lab"] = "parts"      # something to explore: always show it under the quiz
+                if y["lab"].split(":")[0] == "parts" and not any(d["k"] in ("spot", "map", "mapg", "tl", "cv") for d in y["d"]): BAD.append("%s/%s/%s: nothing to explore for parts" % (cc, g, k))
                 if not y["q"]: BAD.append("%s/%s/%s: no question" % (cc, g, k))
             dump("%s/p/%s-%s-%s.json" % (OUT, cc, subj, g), {"w": lang, "js": js, "o": o, "u": x["u"], "p": x["p"]})
         allu = {os.path.relpath(p, os.path.join(ROOT, "content", cc, subj))[:-5] for p in glob.glob(os.path.join(ROOT, "content", cc, subj, "*/*.json"))}
