@@ -264,7 +264,7 @@ L.coord={
   d:function(s){function y(x){return h.pp([x,s.a*x+s.b])}var a=h.pp([1,s.b]),b=h.pp([1,s.b+s.a]),c=h.pp([0,s.b]),ok=Math.abs(s.a+s.b)<=5;return h.plane()+'<svg x="12" y="15" width="336" height="210" viewBox="12 15 336 210">'+ln(y(-9),y(9),RED,3.5)+(ok&&s.a?ln(c,a,BLU,3)+ln(a,b,GRN,3):"")+"</svg>"+(ok&&s.a?tx([a[0]-10,a[1]+(s.a>0?12:-12)],"1",DL,14)+tx([b[0]+16,(a[1]+b[1])/2],f(s.a),"#1d6b40",14):"")},
   o:function(s){return row(["<b>y = "+(s.a?sx(s.a):"")+(s.b||!s.a?(s.a?(s.b<0?" − ":" + ")+Math.abs(s.b):f(s.b)):"")+"</b>",m(s.a>0?"up":s.a<0?"dn":"flat")])}}};
 
-if(window.FIGLX)window.FIGLX(L,{m:m,row:row,W:W});
+if(window.FIGLX)window.FIGLX(L,{m:m,row:row,W:W});if(window.FIGLY)window.FIGLY(L,{m:m,row:row,W:W});
 /* ------------------------------------------------ the box */
 var LB=L[X.name],MO=(X.modes||Object.keys(LB)).slice(),md,s,M,hs=[],used=0,idea=0,NS="http://www.w3.org/2000/svg";
 R.innerHTML='<div class="lb-m" role="group"></div><div class="lb-g"><div class="lb-s"><svg viewBox="0 0 360 240" role="group" aria-labelledby="lbt"><g></g><g></g></svg></div><div class="lb-p"><div class="lb-o" aria-live="off"></div><div class="lb-c"></div></div></div><div class="lb-i"><p><b></b><span></span></p><button type="button"></button></div>';
@@ -298,7 +298,7 @@ function within(p,z){for(var i=0,j=p.length-1,c=false;i<p.length;j=i++)if((p[i][
 function grab(p){if(M.g)return M.g(s,p);var a=M.a?M.a(s):[],o=JSON.parse(JSON.stringify(s)),i=0;for(;i<a.length&&!within(a[i].p,p);)i++;return i<a.length?function(z){var q=M.a(s)[i];if(q)q.f(p,z,o)}:null}
 function pos(e){var r=svg.getBoundingClientRect();return[(e.clientX-r.left)*360/r.width,(e.clientY-r.top)*240/r.height]}
 svg.addEventListener("pointerdown",function(e){var p=pos(e),b=-1,d=30;if(M.free){dr={pen:1};use();M.pen(s,p,1);draw();e.preventDefault()}
- else{hs.forEach(function(q,j){var v=Math.hypot(clamp(q[0],10,350)-p[0],clamp(q[1],10,230)-p[1]);if(v<d){d=v;b=j}});if(b>=0){dr={h:b,o:[hs[b][0]-p[0],hs[b][1]-p[1]]};use();e.preventDefault()}else if((b=grab(p))){dr={g:b};use();e.preventDefault()}else if(M.spin){dr={z:s.z,x:p[0]};use()}else if(!hs.length&&(b=sl())){dr={c:b,v:s[b[0]],x:p[0]};use()}else return}
+ else{hs.forEach(function(q,j){var v=Math.hypot(clamp(q[0],10,350)-p[0],clamp(q[1],10,230)-p[1]);if(v<d){d=v;b=j}});if(b>=0){dr={h:b,o:[hs[b][0]-p[0],hs[b][1]-p[1]]};use();e.preventDefault()}else if((b=grab(p))){dr={g:b};use();draw();e.preventDefault()}else if(M.spin){dr={z:s.z,x:p[0]};use()}else if(!hs.length&&(b=sl())){dr={c:b,v:s[b[0]],x:p[0]};use()}else return}
  svg.classList.add("on");try{svg.setPointerCapture(e.pointerId)}catch(x){}});
 svg.addEventListener("pointermove",function(e){if(!dr)return;var p=pos(e);if(dr.pen)M.pen(s,p);else if(dr.g)dr.g(p);else if(dr.c)s[dr.c[0]]=clamp(Math.round((dr.v+(p[0]-dr.x)/240*(lim(dr.c,3)-lim(dr.c,2)))/dr.c[4])*dr.c[4],lim(dr.c,2),lim(dr.c,3));else if(dr.h!=null){if(hs[dr.h])hs[dr.h][2]([p[0]+dr.o[0],p[1]+dr.o[1]])}else s.z=((dr.z-(p[0]-dr.x)*.8+540)%360+360)%360-180;draw()});
 ["pointerup","pointercancel"].forEach(function(n){svg.addEventListener(n,function(){dr=null;svg.classList.remove("on")})});

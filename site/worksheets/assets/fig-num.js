@@ -319,7 +319,7 @@ window.FIGQ={item:item,n:N.q?N.q.length:0,
   if(hs.length&&!it.gm){var ax=[0,0];hs.forEach(function(h,j){if(can(j,[1,0])||can(j,[-1,0]))ax[0]=1;if(can(j,[0,1])||can(j,[0,-1]))ax[1]=1});if(c.nud)ax=[1,0];
    [[-1,0],[0,1],[0,-1],[1,0]].forEach(function(v){if(!ax[v[0]?0:1])return;var x=document.createElement("button"),a=v[0]<0?180:v[0]>0?0:v[1]<0?270:90;x.type="button";x.className="fq-n";x.setAttribute("aria-label",m("handle"));x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l9 8-9 8z" transform="rotate('+a+' 12 12)"/></svg>';x.onclick=function(e){e.stopPropagation();if(end)return;tch();step(cur,v);draw()};nb.push(x);if(v[0]<0||(v[1]>0))go.parentNode.insertBefore(x,go);else go.parentNode.appendChild(x)})}
   return{state:function(){return c.s},draw:draw,go:go}}};
-window.FIGNT={T:T,make:make,rnd:rnd};
+window.FIGNT={T:T,make:make,rnd:rnd,U:{rnd:rnd,pick:pick,shuf:shuf,n:n,m:m,g:g,fr:fr,rc:rc,ci:ci,key:key,sup:sup,tag:tag,path:path,arr:arr,axis:axis,W:W,O:O,GRY:GRY,DASH:DASH}};
 
 /* ------------------------------------------------ free play under the quiz (fig-lab.js calls this before it opens the box) */
 var mq=m;

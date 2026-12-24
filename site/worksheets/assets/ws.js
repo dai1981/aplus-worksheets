@@ -1036,7 +1036,7 @@
     if (this.mix) this.liveRank(right);
     gaEv("quiz_figure", { fig_type: it.id.split("~")[0].slice(2), fig_ok: right ? 1 : 0 });
     r.className = "fq-r " + (right ? "ok" : "ng");
-    r.innerHTML = '<p><span class="k">' + t(right ? "ok" : "ng") + "</span> " + (right || it.c[0] === "✓" ? "" : t("ans") + " <b>" + it.c[0] + "</b>") + "</p>" + (ex ? "<p>" + ex + "</p>" : "")
+    r.innerHTML = '<p><span class="k">' + t(right ? "ok" : "ng") + "</span> " + (right || it.c[0] === "✓" ? "" : t("ans") + " <b>" + it.c[0] + "</b>") + "</p>" + (ex && (!right || last) ? "<p>" + ex + "</p>" : "")
       + (right && !last ? "" : '<button type="button" class="sn-next">' + t(last ? "result" : "next") + "</button>");
     var tip = box.querySelector(".fq-t"), go = box.querySelector(".fq-b"), nx = r.querySelector(".sn-next");
     if (tip) box.removeChild(tip);
@@ -1048,7 +1048,7 @@
       try { nx.focus({ preventScroll: true }); } catch (e) {}
     }
     this.hG = Math.max(this.hG || 0, this.eStage.scrollHeight);
-    if (right) this.timer = setTimeout(function () { self.next(); }, 1700);
+    if (right) this.timer = setTimeout(function () { self.next(); }, 1000);   // right: enjoy the figure for a moment, then go on by itself
   };
 
   Quiz.prototype.show = function (right, it) {
@@ -1408,10 +1408,10 @@
   }
   // figure questions are made with new numbers every time: they are not kept as "seen" or "missed"
   function noFig(it) { return !it.fig; }
-  // about 3 of 10 questions are answered by moving a figure (questions to review stay)
+  // up to 6 of 10 questions are answered by moving a figure, as many as the unit has good figures for: 2 for each type (questions to review stay)
   function withFigs(out, M) {
     if (!window.FIGQ || !FIGQ.n || !out.length) return out;
-    var N = out.length, k = N <= 3 ? 1 : N <= 5 ? 2 : N <= 10 ? 3 : 6, at = [], i;
+    var N = out.length, k = Math.min(Math.ceil(N * 0.6), Math.max(3, FIGQ.n * 2)), at = [], i;
     for (i = 0; i < k; i++) { var j = Math.floor(i * N / k); while (j < N && (M[out[j].id] || at.indexOf(j) >= 0)) j++; if (j < N) at.push(j); }
     FIGQ.list(at.length).forEach(function (it, n) { out[at[n]] = it; });
     return out;

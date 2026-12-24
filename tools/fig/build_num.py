@@ -36,3 +36,4 @@ if __name__ == "__main__":
     for cc, c in units_num.CC.items():
         u = units_num.for_country(cc)
         dump("%s/num-%s.json" % (OUT, cc), {"lang": c["lang"], "o": c["o"], "u": u}); print(cc, len(u), "units,", sum(1 for x in u.values() if x["q"]), "with questions,", sum(1 for x in u.values() if x.get("lab")), "with a lab")
+    import packs; packs.build(dump, parse)

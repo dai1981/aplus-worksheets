@@ -1,0 +1,169 @@
+"""Figures for the other subjects (science, social studies, computing): site/worksheets/assets/fig-set.js, fig-sci.js ...
+tools/fig/sets/{country}-{subject}.txt -> site/worksheets/inc/fig/p/{country}-{subject}-{grade}.json, words tools/fig/n/{words}.txt -> inc/fig/n/{words}.json
+Run by build_num.py. The text file, one block for each unit (written for the curriculum of that country, never copied from another country):
+  [grade-3]
+  slug | question types (cir:sw ma ...; the sets under it are added by themselves) | lab ("circuit:two", "parts", ...)
+   pick Question with {g}? | Group = a; b; c | -Group that is never asked = d; e | !Group = explanation     (item@icon = with a picture)
+   sort Question | Left = a; b; c | Right = d; e | !explanation
+   order Question | a > b > c | !explanation            chain = 5 in a row out of a longer list
+   ud Situation => name u; name s; name d ! reason | Situation => ...
+   zone name:width; name:width | Question => name ! explanation | ends = left; right
+   fm Question with {a} | a = 1..10/1 | b = 2,5 | x = name; from; to; step; unit | f = a*b | e = explanation {x} | k = card; card | h = hint | no = a==b
+   spot picture (sets/pics_*.py) [- part,part = not asked]     web name (sets/pics_*.py)     cv name (sets/pics_*.py)"""
+import glob, json, os, re, sys
+H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(H, "..", ".."); OUT = os.path.join(ROOT, "site/worksheets/inc/fig")
+sys.path[:0] = [H, os.path.join(H, "sets"), os.path.join(ROOT, "tools")]
+PACK = {("us", "science"): ("en-sci", ["fig-set", "fig-sci"], {"grp": "us"}), ("uk", "science"): ("en-gb-sci", ["fig-set", "fig-sci"], {"grp": "uk"}),
+        ("au", "science"): ("en-au-sci", ["fig-set", "fig-sci"], {"hemi": "s", "grp": "au"})}
+import pics_sci
+ICON, BAD = {}, []
+def icon(k):
+    if k not in ICON:
+        if k in pics_sci.IC: ICON[k] = pics_sci.IC[k]
+        else:
+            import guide_sci, sci_kids, k_pics, au_pics
+            f = guide_sci if k in sci_kids.NAMES or k in k_pics.NAMES else au_pics
+            ICON[k] = re.sub(r"(\d+\.\d)\d+", r"\1", f.icon(k, 0, 0, 1.0))
+    return ICON[k]
+def item(s):
+    s = s.strip(); m = re.match(r"(.+?)@(\w+)$", s)
+    return [m[1].strip(), icon(m[2])] if m else s
+def items(s): return [item(x) for x in s.split(";") if x.strip()]
+def num(x):
+    x = x.strip()
+    try: return int(x)
+    except ValueError:
+        try: return float(x)
+        except ValueError: return x
+GB = [("colored", "coloured"), ("color", "colour"), ("vapor", "vapour"), ("fertiliz", "fertilis"), ("esophagus", "oesophagus"), ("behavior", "behaviour"), ("depolariz", "depolaris"), ("repolariz", "repolaris"), ("neutraliz", "neutralis"), ("toward ", "towards ")]
+def loc(cc, s): 
+    if cc[:2] == "us": return s.replace("dentine", "dentin")
+    for a, b in GB: s = re.sub(r"\b" + a, b, s)
+    return s
+def parse(ln, cc, w):
+    k, _, r = ln.partition(" "); p = [x.strip() for x in r.split(" | ")]
+    bad = lambda t: BAD.append("%s: %s: %s" % (w, t, ln[:90]))
+    if k in ("pick", "sort"):
+        d = {"k": k, "e": {}}; g = {}; ask = []
+        if p[0]: d["q"] = p[0]
+        for x in p[1:]:
+            if x[0] == "!":
+                a, _, b = x[1:].partition(" = ") if " = " in x else ("", "", x[1:])
+                if k == "sort": d["e"] = x[1:]
+                else: d["e"][a] = b
+                continue
+            a, _, b = x.partition(" = "); no = a[0] == "-" and k == "pick"; a = a.lstrip("-") if no else a
+            g[a] = items(b)
+            if not no: ask.append(a)
+        if not d["e"]: del d["e"]
+        n = [len(v) for v in g.values()]; nm = [i[0] if isinstance(i, list) else i for v in g.values() for i in v]
+        if len(set(nm)) != len(nm): bad("twice")
+        if k == "sort":
+            if len(g) != 2 or min(n) < 3: bad("2 sides with 3")
+            a = list(g.items()); d["l"], d["r"] = list(a[0]), list(a[1])
+        else:
+            if any(len(g[a]) < 2 or sum(n) - len(g[a]) < 3 for a in ask): bad("too few")
+            if len(ask) > 1 and "q" in d and "{g}" not in d["q"]: bad("{g}")
+            d["g"] = g
+            if len(ask) < len(g): d["ask"] = ask
+        return d
+    if k in ("order", "chain"):
+        d = {"k": "order", "q": p[0], "i": [item(x) for x in p[1].split(" > ")]}
+        if k == "chain": d["c"] = 1
+        for x in p[2:]:
+            if x[0] == "!": d["e"] = x[1:]
+            elif x.startswith("top = "): d["top"] = x[6:]
+        if len(d["i"]) < 3: bad("3 steps")
+        return d
+    if k == "ud":
+        c = []
+        for x in p:
+            a, _, b = x.partition(" => "); b, _, e = b.partition(" ! ")
+            v = [re.match(r"(.+) ([usd])$", y.strip()) for y in b.split(";")]
+            if not e or not all(v) or not 2 <= len(v) <= 4: bad("ud"); continue
+            c.append([a, [[y[1], y[2]] for y in v], e.strip()])
+        return {"k": "ud", "c": c}
+    if k == "zone":
+        d = {"k": "zone", "z": [], "c": []}
+        for x in p[0].split(";"): a, b = x.rsplit(":", 1); d["z"].append([a.strip(), num(b)])
+        for x in p[1:]:
+            if x.startswith("ends = "): d["ends"] = [y.strip() for y in x[7:].split(";")]; continue
+            a, _, b = x.partition(" => "); b, _, e = b.partition(" ! ")
+            if b.strip() not in [z[0] for z in d["z"]] or not e: bad("zone " + b)
+            d["c"].append([a, b.strip(), e.strip()])
+        return d
+    if k == "fm":
+        d = {"k": "fm", "q": p[0], "v": {}}
+        for x in p[1:]:
+            a, _, b = x.partition(" = ")
+            if a == "x": y = [num(z) for z in b.split(";")]; d["x"] = y
+            elif a in ("f", "e", "h", "no"): d[a] = b
+            elif a == "k": d["k2"] = [z.strip() for z in b.split(";")]
+            elif ".." in b: m = re.match(r"(-?[\d.]+)\.\.(-?[\d.]+)/([\d.]+)$", b); d["v"][a] = [num(m[1]), num(m[2]), num(m[3])]
+            else: d["v"][a] = [num(z) for z in b.split(",")]; d["v"][a] += [d["v"][a][-1]] if len(d["v"][a]) == 3 else []
+        if not {"x", "f", "e"} <= set(d): bad("fm")
+        return d
+    if k in ("spot", "web", "cv"):
+        d = {"k": k, "p_": r.split(" - ")[0].strip()}
+        if d["p_"] not in {"spot": pics_sci.PIC, "web": pics_sci.WEB, "cv": pics_sci.CV}[k]: bad("no " + r)
+        if " - " in r: d["no"] = r.split(" - ")[1].split(",")
+        return d
+    bad("kind " + k)
+def picture(cc, k, n):
+    if k == "web": return pics_sci.web(n, icon)
+    if k == "cv": return json.loads(loc(cc, json.dumps(pics_sci.CV[n], ensure_ascii=False)))
+    t, b, p = pics_sci.PIC[n]
+    return {"t": loc(cc, t), "b": b, "p": [[x[0], loc(cc, x[1]), loc(cc, x[2])] + list(x[3:]) for x in p]}
+LABW = {"ptable": ["el_"], "sky": ["east"], "states": ["sta_"]}       # labs that draw with the words of a question type
+def words_of(js):
+    """type -> the word keys it can use, from the source of the scripts"""
+    K = {}; common = set("tipTap tipDrag check hint handle part".split())
+    for f in js:
+        s = open(os.path.join(ROOT, "site/worksheets/assets", f + ".js"), encoding="utf-8").read(); q = s.find("window.FIGLY=function"); s = s[:q] if q > 0 else s
+        P = [(m.start(), m[1], m[2]) for m in re.finditer(r"^(T|B)\.(\w+)=", s, re.M)]; ends = [x[0] for x in P[1:]] + [len(s)]
+        keys = lambda t: (set(re.findall(r'\bm\("(\w+)"[,)]', t)), set(re.findall(r'\bm\("(\w+)"\+', t)))
+        for (a, t, n), b in zip(P, ends):
+            seg = s[a:b]; cut = seg.find("\nfunction "); 
+            if cut > 0: common |= keys(seg[cut:])[0]; seg = seg[:cut]
+            c, pre = keys(seg); c |= set(re.findall(r'"(\w+)"', seg))   # also m(x ? "a" : "b")
+            K[("s:" if t == "B" else "") + n] = (c, pre | {"hi_" + n})
+        common |= keys(s[:P[0][0]])[0]
+    return common, K
+def build(dump, parse_words):
+    done = set(json.load(open(os.path.join(ROOT, "site/worksheets/inc/solved-trial.json")))["on"]) | set(json.load(open(os.path.join(ROOT, "site/worksheets/inc/solved-trial.json")))["off"])
+    os.makedirs(OUT + "/p", exist_ok=True); langs = {}
+    for (cc, subj), (lang, js, o) in PACK.items():
+        f = os.path.join(H, "sets", cc + "-" + subj + ".txt")
+        if not os.path.isfile(f): continue
+        langs[lang] = js; G, g, u, n = {}, None, None, 0; W = parse_words(lang)
+        for ln in open(f, encoding="utf-8"):
+            ln = ln.rstrip()
+            if not ln or ln[0] == "#": continue
+            if ln[0] == "[": g = ln[1:-1]; G[g] = {"u": {}, "p": {}}; continue
+            w = "%s/%s" % (g, u)
+            if ln[0] == " ":
+                d = parse(ln.strip(), cc, w); x = G[g]["u"][u]
+                if not d: continue
+                if "p_" in d and d["p_"] not in G[g]["p"]: G[g]["p"][d["p_"]] = picture(cc, d["k"], d["p_"])
+                x["d"].append(d); x["q"].insert(0 if len(x["d"]) == 1 else len(x["q"]), "s:%d" % (len(x["d"]) - 1)); continue
+            p = [x.strip() for x in ln.split("|")] + ["", ""]; u = p[0]; k = "%s/%s/%s/%s" % (cc, subj, g, u)
+            if not os.path.isfile(os.path.join(ROOT, "content", k + ".json")): BAD.append("no unit " + k)
+            if k in done: BAD.append("test unit " + k)
+            if u in G[g]["u"]: BAD.append("twice " + k)
+            lab = p[2]
+            if lab and lab.split(":")[0].split("=")[0] not in W: BAD.append(k + " lab " + lab)
+            G[g]["u"][u] = {"q": p[1].split(), "lab": lab, "d": []}; n += 1
+        for g, x in G.items():
+            for k, y in x["u"].items():
+                if not y["q"]: BAD.append("%s/%s/%s: no question" % (cc, g, k))
+            dump("%s/p/%s-%s-%s.json" % (OUT, cc, subj, g), {"w": lang, "js": js, "o": o, "u": x["u"], "p": x["p"]})
+        allu = {os.path.relpath(p, os.path.join(ROOT, "content", cc, subj))[:-5] for p in glob.glob(os.path.join(ROOT, "content", cc, subj, "*/*.json"))}
+        rest = sorted(a for a in allu if a.split("/")[1] not in G.get(a.split("/")[0], {"u": {}})["u"] and "%s/%s/%s" % (cc, subj, a) not in done)
+        print(cc, subj, n, "units,", len(rest), "without a figure", " ".join(rest[:12]))
+    for lang, js in langs.items():
+        d = parse_words(lang); t = d.pop("t"); c, K = words_of(js)
+        for k, v in parse_words(re.sub(r"-(sci|soc|cs)$", "", lang))["t"].items():      # buttons and tips: the same words as the number figures
+            if k in ("tipTap", "tipDrag", "check", "hint", "handle"): t.setdefault(k, v)
+        ex = lambda a, pre: sorted(k for k in t if k in a or any(k.startswith(p) for p in pre))
+        dump("%s/n/%s.json" % (OUT, lang), {"t": t, "lab": d, "c": ex(c, ()), "k": dict({n: ex(*v) for n, v in K.items()}, **{"l:" + n: ex((), v) for n, v in LABW.items() if n in d})})
+    if BAD: sys.exit("\n".join(BAD))
