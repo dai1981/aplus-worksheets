@@ -284,7 +284,7 @@ WEB = {
  "woodland-uk": (["oak@tree; bluebell@flower; bramble@plant", "caterpillar@caterpillar; wood mouse@mouse; rabbit@rabbit", "great tit@bird; weasel; fox@fox", "sparrowhawk@hawk"], "oak>caterpillar bramble>woodmouse oak>woodmouse bluebell>rabbit bramble>rabbit caterpillar>greattit woodmouse>weasel rabbit>fox rabbit>weasel woodmouse>fox greattit>sparrowhawk"),
  # Australia
  "bush": (["eucalypt@gumtree; native grass@grass", "ringtail possum@possum; kangaroo@kangaroo; grasshopper@bug", "powerful owl@owl; dingo@dog; magpie@magpie"], "eucalypt>ringtailpossum nativegrass>kangaroo nativegrass>grasshopper ringtailpossum>powerfulowl kangaroo>dingo grasshopper>magpie"),
- "reef": (["algae@kelp; plankton@plankton", "parrotfish@fish; coral; sea snail@snail", "crown-of-thorns starfish; reef octopus; coral trout@fish", "reef shark@shark"], "algae>parrotfish plankton>coral algae>seasnail coral>crown-of-thornsstarfish seasnail>reefoctopus parrotfish>coraltrout reefoctopus>reefshark coraltrout>reefshark"),
+ "reef": (["algae@kelp; plankton@plankton", "parrotfish@fish; coral; sea snail@snail", "crown-of- thorns; reef octopus; coral trout@fish", "reef shark@shark"], "algae>parrotfish plankton>coral algae>seasnail coral>crown-of-thorns seasnail>reefoctopus parrotfish>coraltrout reefoctopus>reefshark coraltrout>reefshark"),
  "outback": (["spinifex grass@grass; saltbush@plant", "termite@ant; hopping mouse@mouse", "gecko@gecko; goanna@goanna", "wedge-tailed eagle@hawk"], "spinifexgrass>termite saltbush>hoppingmouse termite>gecko gecko>goanna hoppingmouse>goanna goanna>wedge-tailedeagle"),
 }
 def cv(x, y, p, c, **o): return dict(x=x, y=y, p=p, c=c, **o)

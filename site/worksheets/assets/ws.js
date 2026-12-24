@@ -1412,9 +1412,10 @@
   // up to 6 of 10 questions are answered by moving a figure, as many as the unit has good figures for: 2 for each type (questions to review stay)
   function withFigs(out, M) {
     if (!window.FIGQ || !FIGQ.n || !out.length) return out;
-    var N = out.length, k = Math.min(Math.ceil(N * 0.6), Math.max(3, FIGQ.n * 2)), at = [], i;
+    // as many figure questions as the page has different ones: at most 6 in 10, and never the same one twice
+    var N = out.length, L = FIGQ.list(Math.min(Math.ceil(N * 0.6), Math.max(3, FIGQ.n * 2))), k = L.length, at = [], i;
     for (i = 0; i < k; i++) { var j = Math.floor(i * N / k); while (j < N && (M[out[j].id] || at.indexOf(j) >= 0)) j++; if (j < N) at.push(j); }
-    FIGQ.list(at.length).forEach(function (it, n) { out[at[n]] = it; });
+    at.forEach(function (j, n) { out[j] = L[n]; });
     return out;
   }
   function mixPick(mix) {

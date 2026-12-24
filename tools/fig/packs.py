@@ -14,7 +14,7 @@ import glob, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(H, "..", ".."); OUT = os.path.join(ROOT, "site/worksheets/inc/fig")
 sys.path[:0] = [H, os.path.join(H, "sets"), os.path.join(ROOT, "tools")]
 PACK = {("us", "science"): ("en-sci", ["fig-set", "fig-sci"], {"grp": "us"}), ("uk", "science"): ("en-gb-sci", ["fig-set", "fig-sci"], {"grp": "uk"}),
-        ("au", "science"): ("en-au-sci", ["fig-set", "fig-sci"], {"hemi": "s", "grp": "au"})}
+        ("au", "science"): ("en-au-sci", ["fig-set", "fig-sci"], {"hemi": "s", "grp": "au", "sep": 10000, "th": "\u00a0"})}
 import pics_sci
 ICON, BAD = {}, []
 def icon(k):
@@ -114,7 +114,7 @@ def picture(cc, k, n):
     if k == "cv": return json.loads(loc(cc, json.dumps(pics_sci.CV[n], ensure_ascii=False)))
     t, b, p = pics_sci.PIC[n]
     return {"t": loc(cc, t), "b": b, "p": [[x[0], loc(cc, x[1]), loc(cc, x[2])] + list(x[3:]) for x in p]}
-LABW = {"ptable": ["el_"], "sky": ["east"], "states": ["sta_"], "space": ["sea_", "ph_", "home", "other"]}       # labs that draw with the words of a question type
+LABW = {"ptable": ["el_", "famC_"], "atom": ["el_"], "motion": ["axD", "axT", "axV"], "light": ["mat_"], "phs": ["phList"], "decay": ["axDay"], "plates": ["plEx_", "plA_"], "sky": ["east"], "states": ["sta_"], "space": ["sea_", "ph_", "phEx_", "home", "other"]}       # labs that draw with the words of a question type
 def words_of(js):
     """type -> the word keys it can use, from the source of the scripts"""
     K = {}; common = set("tipTap tipDrag check hint handle part".split())

@@ -294,7 +294,7 @@ function item(id){var c=make(id);if(!c)return null;var gm=!T[id.slice(2).split("
 function exf(c,a){var s=c.s;if(!c.exf)return"";if(a)s=Object.assign(JSON.parse(JSON.stringify(s)),JSON.parse(JSON.stringify(c.ans)));try{return c.exf(s)||""}catch(e){return""}}
 function idOf(sp){return"f."+sp+"~"+(1+Math.floor(Math.random()*2147483000))}
 window.FIGQ={item:item,n:N.q?N.q.length:0,
- list:function(k){var q=(N.q||[]).slice(),o=[],i,g=0;if(!q.length)return o;for(i=0;o.length<k&&g<60;i++,g++){var t=item(idOf(q[(FN+i)%q.length]));if(t&&!o.some(function(z){return z.q===t.q&&z.fig.draw(z.fig.s,1)===t.fig.draw(t.fig.s,1)}))o.push(t)}FN+=k;return o},
+ list:function(k){var q=(N.q||[]).slice(),o=[],i,g=0;if(!q.length)return o;for(i=0;o.length<k&&g<60;i++,g++){var t=item(idOf(q[(FN+i)%q.length]));if(t&&!o.some(function(z){return z.q===t.q&&(t.id.indexOf("f.s:")===0||z.fig.draw(z.fig.s,1)===t.fig.draw(t.fig.s,1))}))o.push(t)}FN+=k;return o},
  /* box: element to fill; done(right) is called once after Check */
  mount:function(box,it,done){var c=it.fig,W0=it.gm?null:c,s0=c.s;c.s=JSON.parse(JSON.stringify(c.s0||(c.s0=JSON.parse(JSON.stringify(s0)))));var end=0,hs=[],dr=null,mv=0,NS="http://www.w3.org/2000/svg";
   box.innerHTML='<div class="fq"><svg viewBox="0 0 360 240" role="group"><g></g><g></g></svg><p class="fq-t"><span>'+m(c.tap?"tipTap":"tipDrag")+"</span>"+(c.hint?' <button type="button" class="fq-h">'+m("hint")+"</button>":"")+'</p><div class="fq-b"><button type="button" class="fq-go">'+m("check")+"</button></div></div>";
