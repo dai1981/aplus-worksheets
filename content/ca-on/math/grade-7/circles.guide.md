@@ -41,7 +41,7 @@ A quick check for the area: draw a square around the circle. Its area is 4 × r^
 
 ::: How thick is the old maple?
 ? A tape around the trunk shows 2.2 m. What's the diameter?
-2.2 ÷ 3.14 = 0.7006
+2.2 ÷ 3.14 is about 0.70 m
 = about 70 cm
 :::
 
