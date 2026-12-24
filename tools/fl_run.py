@@ -10,6 +10,7 @@ import os, random, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import fl_core as F
+import fl_vary as FV
 
 LANGS = {"es": ("spanish", "Spanish", 0), "fr": ("french", "French", 1), "de": ("german", "German", 2)}
 ACTFL = "https://www.actfl.org/educator-resources/world-readiness-standards-for-learning-languages"
@@ -115,7 +116,7 @@ def run(lang, country, want_grade=None, want=(), dry=False):
             seed = 3000000 + 100000 * li + 10000 * (1 if country == "uk" else 0) + 1000 * gi + sort
             R = random.Random(seed)
             try:
-                sets = F.build_sets(u["sets"](), R)
+                sets = F.build_sets(FV.vary(u["sets"](), lang, mod), R)
             except SystemExit as e:
                 print("FAIL", grade, slug, e)
                 if dry:

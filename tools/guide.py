@@ -41,6 +41,7 @@ Format
   !usa !map !time = maps with real coastlines and timelines, see guide_map.py
   ``` programs with their output, !robot !bits !cells !pixel !chart !tree !net !gate = computer science, see guide_cs.py
   !ukcoins !pw !square !gattegno !beads !turns !balance !jugs !solids !track = British primary classroom, see guide_uk.py
+  !aucoins !mab !empty !gmap !spin !bag !scale !tally !picto = Australian classroom, see guide_au.py; in au/ write 4536 and 45 307, never a comma
   !mark !steps, "> text to read" with ==highlight== ~~second highlight~~: for language, see guide_ela.py
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
 """
@@ -724,6 +725,8 @@ import guide_cs    # ``` programs, !robot !bits !cells !pixel !chart !tree !net 
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_cs.FIG.items()})
 import guide_uk
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_uk.FIG.items()})
+import guide_au
+FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_au.FIG.items()})
 import guide_ela   # !mark !steps and "> " text boxes for language
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, inline)) for k, f in guide_ela.FIG.items()})
 
@@ -807,7 +810,8 @@ def apply(u, unit_json):
     p = path_of(unit_json)
     if os.path.exists(p):
         src = open(p, encoding="utf-8").read()
-        u["body_html"] = render(src) if src.startswith("!replace") else u.get("body_html", "") + render(src)
+        h = guide_au.tidy(render(src)) if u.get("country") == "au" else render(src)
+        u["body_html"] = h if src.startswith("!replace") else u.get("body_html", "") + h
     return u
 
 
@@ -882,13 +886,15 @@ def check():
         if not os.path.exists(j):
             errs.append("%s: no unit with this name" % rel); continue
         src = open(f, encoding="utf-8").read()
+        if rel.startswith("au/"):
+            src = guide_au.join(src)
         try:
             h = render(src)
         except Exception as e:
             errs.append("%s: %s" % (rel, e)); continue
         if rel.startswith(("uk/", "ie/", "au/", "nz/")):
             for x in set(re.findall(r"\b(?:colors?|centers?|meters|liters?|math|gray|mom|dimes?|nickels|cookies?|candy|sidewalk|favorite|dollars?|graders?|kindergarten|recess|faucet|eraser)\b", re.sub(r"<svg.*?</svg>|<[^>]*>", " ", h, flags=re.S), re.I)):
-                if x != "Gray" and not ("/spanish/" in rel and x in ("color", "dime")) and not ("/computing/" in rel and x.lower() in ("cookie", "cookies")) and not (re.search("html|web", rel) and x in ("color", "center")):    # a surname (Stephen Gray); web cookies
+                if x != "Gray" and not (rel[:3] in ("au/", "nz/") and x.lower() in ("dollar", "dollars", "recess")) and not ("/spanish/" in rel and x in ("color", "dime")) and not ("/computing/" in rel and x.lower() in ("cookie", "cookies")) and not (re.search("html|web", rel) and x in ("color", "center")):    # a surname (Stephen Gray); web cookies
                     errs.append("%s: American word: %s" % (rel, x))
         w = words(h)
         if len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < 1200:

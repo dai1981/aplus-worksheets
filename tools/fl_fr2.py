@@ -588,6 +588,27 @@ def negation_maker(tenses=("pres",), words=("pas",)):
         bad = [x for x in bad if x.lower() != good.lower()]
         note = " After a negative, un / une / du / de la / des become %s." % b("de (d’)") if cn != c else ""
         pl = "around the auxiliary" if t in ("pc", "pqp") else "around the verb"
+        x = R.random()
+        if x > 0.42 and len(bad) > 2:
+            first = s.split(" ")[0] if s in ("Je", "Tu", "Il", "Elle", "On", "Nous", "Vous", "Ils", "Elles") else s
+            w1 = "n’" if ne.startswith("n’") else "ne"
+            if x < 0.62:
+                full = el("ne", (f if t not in ("pc", "pqp") else aux))
+                verb = full[2:].strip()
+                gap = "%s ____ %s ____ %s." % (first, verb, (pp + " " if t in ("pc", "pqp") else "") + cn)
+                return item("Complete with the words for “%s”: %s" % (en, b(re.sub(r"\s+", " ", gap).replace(" .", "."))), "%s … %s" % (w1, word),
+                            R.sample(["%s … %s" % (w1, y) for y in ("pas", "jamais", "plus", "rien") if y != word], 2) + ["%s … %s" % ("n’" if w1 == "ne" else "ne", word)],
+                            "%s goes %s: %s.%s" % (b("ne … " + word), pl, b(good[:-1]), note))
+            if x < 0.80 and R.random() < 0.8:
+                h, k = good[len(first) + 1:-1], R.choice([y for y in bad if y.startswith(first + " ")] or bad)
+                shown = good if R.random() < 0.25 else k
+                return item("Check the underlined part. What should it be? (%s) %s" % (en, b(first + " <u>" + shown[len(first) + 1:-1] + "</u>.")), h, [y[len(first) + 1:-1] for y in bad if y.startswith(first + " ")],
+                            ("It is already right. " if shown == good else "") + "%s goes %s: %s.%s" % (b("ne … " + word), pl, b(good[:-1]), note)) if h and k != good else None
+            if word == "pas":
+                return None
+            m = {"pas": "not", "jamais": "never", "plus": "no longer, not any more"}[word]
+            return item("What does %s mean in %s?" % (b("ne … " + word), b(good[:-1])), m, [y for y in ("not", "never", "no longer, not any more", "nobody", "nothing") if y != m][:3] if R.random() < 0.5 else [y for y in ("nothing", "never", "no longer, not any more", "not", "not yet") if y != m][:3],
+                        "%s = %s. It goes %s.%s" % (b("ne … " + word), m, pl, note), en=True)
         return item("Make it negative with %s (%s): %s" % (b("ne … " + word), en, b(pos)), good, near(good, bad, R),
                     "%s goes %s: %s.%s" % (b("ne … " + word), pl, b(good[:-1]), note))
     return mk

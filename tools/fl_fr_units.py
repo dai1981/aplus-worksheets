@@ -590,8 +590,8 @@ U("translation-practice", "Translation Practice", "Translation", "Reading and tr
   ["Translating word for word: “I am 12” is <b>J’ai douze ans</b>, not <b>Je suis douze</b>.", "Choosing the right verb but the wrong person."],
   [("Is word order the same as in English?", "Mostly subject–verb–object, but most adjectives follow the noun and object pronouns go before the verb."),
    ("How do I translate “do” in questions?", "French has no helper verb: Do you speak French? = Tu parles français ? / Est-ce que tu parles français ?")],
-  lambda: [("Present", [(X.translate_maker(("pres",)), 1)]), ("Passé composé", [(X.translate_maker(("pc",)), 1)]), ("Future", [(X.translate_maker(("fut", "near")), 1)]),
-           ("Imperfect", [(X.translate_maker(("imp",)), 1)]), ("Mixed review", [(X.translate_maker(("pres", "pc", "fut", "near", "imp")), 1)])])
+  lambda: [("Present", [(X.translate_maker(("pres",)), 1), (X.translate_back(("pres",)), 1)]), ("Passé composé", [(X.translate_maker(("pc",)), 1), (X.translate_back(("pc",)), 1)]), ("Future", [(X.translate_maker(("fut", "near")), 1), (X.translate_back(("fut", "near")), 1)]),
+           ("Imperfect", [(X.translate_maker(("imp",)), 1), (X.translate_back(("imp",)), 1)]), ("Mixed review", [(X.translate_maker(("pres", "pc", "fut", "near", "imp")), 1), (X.translate_back(("pres", "pc", "fut", "near", "imp")), 1)])])
 
 VOCAB = [("family", "family-and-descriptions", "Family and Descriptions", "Family", "Ma mère est grande et sympa",
           "Talk about your family and describe people: relatives, physical descriptions and personality."),

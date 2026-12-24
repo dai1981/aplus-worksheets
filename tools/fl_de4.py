@@ -705,6 +705,6 @@ def translate_back(tenses=("pres", "perf", "fut")):
         t2 = {"pres": "perf", "perf": "fut", "fut": "perf", "prat": "fut"}[t]
         p2, _, se2 = R.choice([x for x in X.EN_SUBJ if x[2] != se])
         v2 = R.choice([x for x in verbs if x != v and S.V[x]["en"] != S.V[v]["en"]])
-        return item("What does %s mean?" % b(de), a, [en(v, t2, p, se), en(v, t, p2, se2), en(v2, t, p, se)],
+        return item("What does %s mean?" % b(de.rstrip(".")), a, [en(v, t2, p, se), en(v, t, p2, se2), en(v2, t, p, se)],
                     "%s = %s, and %s is the %s of %s." % (b(s), "“%s”" % se, b(S.joined(v, t, p)), S.TSHORT[t], b(v)), en=True)
     return mk

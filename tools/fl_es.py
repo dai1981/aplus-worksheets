@@ -139,6 +139,8 @@ def conj_maker(verbs, tenses, mode="fill", show_tense=True, spelling_note=None):
         v, t = R.choice(verbs), R.choice(tenses)
         if v not in V or (t not in ("perf", "plup", "prog") and t not in V[v]):
             return None
+        if t == "prog" and v in ("estar", "ser", "tener", "ir", "saber", "conocer", "querer", "poder", "deber", "creer", "necesitar", "preferir"):
+            return None          # these verbs are not natural in the progressive
         p, s_es, s_en = subj(R)
         ans = form(v, t, p)
         if mode == "fill":

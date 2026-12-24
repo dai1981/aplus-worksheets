@@ -309,6 +309,8 @@ def imper_maker(kinds=("tu", "nous", "vous"), neg=False):
             c = c.replace("ton ", "votre " if k == "vous" else "notre ").replace("ta ", "votre " if k == "vous" else "notre ").replace(" tes ", " vos ")
             if v == "être":
                 c = "sages"
+        if neg:          # after a negative, du / de la / des / un become de
+            c = {"de la patience": "de patience", "des légumes": "de légumes", "de l’eau": "d’eau", "un livre": "de livre", "un crayon": "de crayon"}.get(c, c)
         ans = ("Ne " + f + " pas" if not vow(f) else "N’" + f + " pas") if neg else cap(f)
         pres = V[v]["pres"][p]
         if neg:
@@ -380,10 +382,14 @@ def subj_maker(with_ind=True):
         ans = V[v]["pres" if use_ind else "subj"][p]
         head = lead + _que(tr_, pr)
         sent = "%s ____ %s%s" % (head, c, tail)
+        if pr == "je" and S.vow(ans):
+            sent = sent.replace("je ____", "j’____")
         wr = [V[v]["subj" if use_ind else "pres"][p], v, V[v]["subj" if not use_ind else "pres"][(p + 1) % 6]]
         # after an indicative trigger the future and the imperfect are correct too, so they are never wrong options there
         wr += [V[v]["subj"][(p + 1) % 6]] if use_ind else [V[v]["fut"][p], V[v]["imp"][p]]
         wr = [w for w in wr if w != ans]
+        if pr == "je" and any(S.vow(w) != S.vow(ans) for w in wr):
+            return None
         if use_ind:
             ex = "%s expresses %s, so it takes the indicative: %s." % (b(tr), why, b(sent.replace("____", ans)))
         else:
@@ -810,6 +816,34 @@ def translate_maker(tenses=("pres",)):
             wr.append(fr_s(p, "imp" if t not in ("imp",) else "fut"))
         wr = [w for w in wr if w != ans]
         return item("Which sentence means “%s”?" % en, ans, near(ans, wr, R), "“%s” = %s (%s, %s)." % (en, b(ans), TNAME[t], PNAME[p].split(" (")[0]))
+    return mk
+
+
+def translate_back(tenses=("pres",)):
+    """What does the sentence mean? (into English)"""
+    verbs = [v for v in S.FR if v not in NO_TR and v in V]
+    subs = EN_SUBJ
+    MK = {"pres": "", "pc": " hier", "fut": " demain", "near": " demain", "imp": " autrefois"}
+
+    def en(v, t, p, s):
+        c, base, past, ce = S.FR[v]
+        vb = {"pres": en3(base) if p == 2 else base, "pc": past, "fut": "will " + base, "imp": "used to " + base,
+              "near": ("am" if p == 0 else "is" if p == 2 else "are") + " going to " + base}[t]
+        return "%s %s %s%s." % (cap(s), vb, ce, {"pres": "", "imp": "", "pc": " yesterday"}.get(t, " tomorrow"))
+
+    def mk(R):
+        v, t = R.choice(verbs), R.choice(tenses)
+        p, s, s_en, g = R.choice(subs)
+        if t == "pc" and etre(v) and p in (0, 1, 3):
+            return None
+        f = form(v, t, p, g)
+        sent = "%s %s%s." % (S.sv(s, f), S.FR[v][0], MK[t])
+        a = en(v, t, p, s_en)
+        t2 = "fut" if t in ("pc", "imp") else "pc"
+        o = R.choice([x for x in subs if x[2] != s_en])
+        v2 = R.choice([x for x in verbs if x != v and S.FR[x][1] != S.FR[v][1] and S.FR[x][3] != S.FR[v][3]])
+        return item("What does %s mean?" % b(sent.rstrip(".")), a, [en(v, t2, p, s_en), en(v, t, o[0], o[2]), en(v2, t, p, s_en)],
+                    "%s = %s; the verb is the %s of %s." % (b(s), "“%s”" % s_en, TNAME.get(t, "near future (ir a)"), b(v)), en=True)
     return mk
 
 

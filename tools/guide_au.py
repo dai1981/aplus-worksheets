@@ -1,0 +1,213 @@
+# -*- coding: utf-8 -*-
+"""
+Pictures from Australian classrooms for the guides (used by guide.py):
+  !aucoins 5c 20c 50c $1 $2 $10 | c     coins with their real relative sizes; $5 $10 $20 $50 $100 are notes
+  !mab 1406 / 2030 | c                  MAB: big cubes, flats, longs, minis; one row for each number
+  !empty 58 +2 +5 | c                   empty number line: start and jumps (+ or -), the landing places are worked out
+  !gmap 5x4 Gate:A4 Oval:C1-D2 *A4 A4>A2>D2 | c   grid map (letters across, numbers down from the top): places, a dot, a dashed route
+  !spin r r r b / 3r 1b | c             spinners: equal sections, or sections with a size (r b y g w)
+  !bag 5r 1b / 2g 2y | c                bags of counters
+  !scale Snow_in_Darwin:0 Heads:50 | c  chance scale from impossible (0) to certain (100)
+  !tally AFL:8 Netball:7 | c            tally marks with a frequency column
+  !picto 2 AFL:8 Netball:7 | c          pictograph, one circle = 2 (half circles are drawn)
+Numbers in the Australian guides are written 4536 and 45 307 (a space, never a comma): tidy() puts a fixed space in, and changes 45,307 inside pictures."""
+import math
+import re
+
+INK, G, O = "#2b2b2b", "#006633", "#d98a1f"
+COIN = {"5c": (18, 0), "10c": (22, 0), "20c": (27, 0), "50c": (30, 12), "$1": (24, -1), "$2": (19, -1)}
+NOTE = {"$5": "#e6c3dc", "$10": "#bcd3ec", "$20": "#f3bfae", "$50": "#f5e2a4", "$100": "#c5dfc0"}
+
+
+def T(x, y, s, size=16, col=INK, b=True):
+    return "<text x='%.1f' y='%.1f' text-anchor='middle' font-size='%s'%s fill='%s'>%s</text>" % (x, y, size, " font-weight='700'" if b else "", col, s)
+
+
+def aucoins(a, cap, fig):
+    s, x, W, y = "", 6, 0, 36
+    for t in a:
+        w = 92 if t in NOTE else 2 * COIN[t][0]
+        if x > 6 and x + w > 500:
+            W = max(W, x); x = 6; y += 70
+        if t in NOTE:
+            s += "<rect x='%d' y='%d' width='92' height='46' rx='4' fill='%s' stroke='%s' stroke-width='2'/>" % (x, y - 23, NOTE[t], INK) + T(x + 46, y + 7, t, 20)
+        else:
+            r, n = COIN[t]; cx = x + r
+            if n > 0:
+                p = "L".join("%.1f %.1f" % (cx + r * math.sin(2 * math.pi * i / n), y - r * math.cos(2 * math.pi * i / n)) for i in range(n))
+                s += "<path d='M%sZ' fill='#dfe3e6' stroke='%s' stroke-width='2' stroke-linejoin='round'/>" % (p, INK)
+            else:
+                s += "<circle cx='%d' cy='%d' r='%d' fill='%s' stroke='%s' stroke-width='2'/>" % (cx, y, r, "#efd07a" if n else "#dfe3e6", INK)
+            s += T(cx, y + 5, t, 13 if t == "5c" else 15)
+        x += w + 9
+    return fig(s, max(W, x), y + 36, "money: " + ", ".join(a), cap)
+
+
+def empty(a, cap, fig):
+    num = lambda v: "{:,}".format(v)
+    v = int(a[0]); J = [int(t.replace("−", "-")) for t in a[1:]]; P = [v]
+    for j in J:
+        P.append(P[-1] + j)
+    lo, hi = min(P), max(P); n = len(J)
+    # small jumps still need room for their label: mix the true length with equal steps
+    order = sorted(set(P)); w = {}
+    x = 40.0
+    for i, p in enumerate(order):
+        if i:
+            x += 46 + 330 * ((p - order[i - 1]) / (hi - lo)) * (0.75 if n > 1 else 1)
+        w[p] = x
+    W = x + 40
+    s = "<path d='M12 74H%.1f' stroke='%s' stroke-width='2.4'/>" % (W - 12, INK)
+    for p, q, j in zip(P, P[1:], J):
+        a1, a2 = w[p], w[q]; h = 74 - min(46, 24 + abs(a2 - a1) * .16)
+        s += "<path d='M%.1f 72Q%.1f %.1f %.1f 70' fill='none' stroke='%s' stroke-width='2.6'/>" % (a1, (a1 + a2) / 2, 2 * h - 74, a2, O)
+        d = 1 if a2 > a1 else -1
+        s += "<path d='M%.1f 72l%d -9l%d 1Z' fill='%s'/>" % (a2, -9 * d, 6 * d, O)
+        s += T((a1 + a2) / 2, h - 6, ("+" if j > 0 else "−") + num(abs(j)), 15, O)
+    for i, p in enumerate(order):
+        s += "<path d='M%.1f 68V80' stroke='%s' stroke-width='2.4'/>" % (w[p], INK) + T(w[p], 98, num(p), 16, G if p == P[-1] else INK)
+    return fig(s, W, 106, "empty number line starting at %s with jumps of %s, ending at %s" % (num(v), ", ".join(("+" if j > 0 else "minus ") + num(abs(j)) for j in J), num(P[-1])), cap)
+
+
+def mab(a, cap, fig):
+    """!mab 1406 / 2030: big cubes (1000), flats (100), longs (10), minis (1)"""
+    s, y, W = "", 6, 0; st = " stroke='%s' stroke-width='1.4' stroke-linejoin='round'" % G
+    N = [t for t in a if t != "/"]
+    for t in N:
+        d = [int(c) for c in t.zfill(4)]; x = 6; hh = 74 if d[0] else 62; b = y + hh
+        for _ in range(d[0]):
+            s += "<path d='M%d %dh52v52h-52z' fill='#cfe8d8'%s/><path d='M%d %dl14 -14h52l-14 14z' fill='#e6f4ec'%s/><path d='M%d %dl14 -14v52l-14 14z' fill='#9fd0b4'%s/>" % (x, b - 52, st, x, b - 52, st, x + 52, b - 52, st)
+            x += 74
+        x += 8 if d[0] else 0
+        for _ in range(d[1]):
+            s += "<path d='M%d %dh50v50h-50z' fill='#dcefe3'%s/><path d='M%s' stroke='%s' stroke-width='.6' fill='none'/>" % (x, b - 50, st, "M".join("%d %dv50M%d %dh50" % (x + 5 * i, b - 50, x, b - 50 + 5 * i) for i in range(1, 10)), G)
+            x += 56
+        x += 8 if d[1] else 0
+        for _ in range(d[2]):
+            s += "<path d='M%d %dh7v50h-7z' fill='#f3cf97' stroke='%s' stroke-width='1.2'/><path d='M%s' stroke='%s' stroke-width='.6'/>" % (x, b - 50, O, "M".join("%d %dh7" % (x, b - 50 + 5 * i) for i in range(1, 10)), O)
+            x += 12
+        x += 8 if d[2] else 0
+        for i in range(d[3]):
+            s += "<path d='M%d %dh8v8h-8z' fill='#fff'%s/>" % (x + 12 * (i // 5), b - 8 - 10 * (i % 5), st)
+        x += 12 * ((d[3] + 4) // 5)
+        W = max(W, x); y = b + 18
+    return fig(s, W + 6, y - 10, "MAB blocks: " + ", ".join("{:,}".format(int(t)) for t in N), cap)
+
+
+COL = dict(r=("#d9534f", "red"), b=("#4a7fc1", "blue"), y=("#f2cf4a", "yellow"), g=("#4f9d69", "green"), w=("#ffffff", "white"), o=("#e8923a", "orange"), p=("#9a76b8", "purple"))
+
+
+def _t(x, y, s, size=15, col=INK, a="middle", b=True):
+    return "<text x='%.1f' y='%.1f' text-anchor='%s' font-size='%s'%s fill='%s'>%s</text>" % (x, y, a, size, " font-weight='700'" if b else "", col, s.replace("_", " "))
+
+
+def gmap(a, cap, fig):
+    w, h = map(int, a[0].split("x")); S = min(92, 470 // w); H = min(S, 62); X = lambda c: 34 + S * c; Y = lambda r: 30 + H * r
+    cell = lambda k: (ord(k[0]) - 65, int(k[1:]) - 1)
+    s = "".join("<path d='M%d 30V%dM34 %dH%d'/>" % (X(min(i, w)), Y(h), Y(min(i, h)), X(w)) for i in range(max(w, h) + 1))
+    s = "<g stroke='#b9c4bd' stroke-width='1.3'>" + s + "</g>"
+    s += "".join(_t(X(i) + S / 2, 20, chr(65 + i), 16, G) for i in range(w)) + "".join(_t(16, Y(i) + H / 2 + 6, str(i + 1), 16, G) for i in range(h))
+    said, late = [], ""
+    for t in a[1:]:
+        if t[0] == "*":
+            c, r = cell(t[1:]); late += "<circle cx='%.1f' cy='%.1f' r='8' fill='#c93c37'/>" % (X(c) + S / 2, Y(r) + H / 2); said.append("a red dot at " + t[1:])
+        elif ">" in t:
+            P = [(X(c) + S / 2, Y(r) + H / 2) for c, r in map(cell, t.split(">"))]; 
+            cut = lambda p, q, k: (p[0] + (q[0] > p[0]) * k - (q[0] < p[0]) * k, p[1] + (q[1] > p[1]) * k * H / S - (q[1] < p[1]) * k * H / S)
+            P[0], P[-1] = cut(P[0], P[1], S * .4), cut(P[-1], P[-2], S * .42); (x1, y1), (x2, y2) = P[-2:]; d = math.hypot(x2 - x1, y2 - y1); ux, uy = (x2 - x1) / d, (y2 - y1) / d
+            late += "<path d='M%s' fill='none' stroke='%s' stroke-width='3' stroke-dasharray='7 5'/><path d='M%.1f %.1fL%.1f %.1fL%.1f %.1fZ' fill='%s'/>" % ("L".join("%.1f %.1f" % q for q in P), O, x2 + 6 * ux, y2 + 6 * uy, x2 - 9 * ux - 7 * uy, y2 - 9 * uy + 7 * ux, x2 - 9 * ux + 7 * uy, y2 - 9 * uy - 7 * ux, O); said.append("a route " + t.replace(">", " to "))
+        else:
+            n, k = t.split(":"); k = k.split("-"); (c, r), (c2, r2) = cell(k[0]), cell(k[-1])
+            s += "<rect x='%d' y='%d' width='%d' height='%d' rx='6' fill='#dcefe3' stroke='%s' stroke-width='1.6'/>" % (X(c) + 4, Y(r) + 4, S * (c2 - c + 1) - 8, H * (r2 - r + 1) - 8, G)
+            L = n.split("/"); m = len(L); said.append(n.replace("/", " ") + " at " + "-".join(k))
+            s += "".join(_t(X(c) + S * (c2 - c + 1) / 2, Y(r) + H * (r2 - r + 1) / 2 + 5 + 16 * (i - (m - 1) / 2), v, 13) for i, v in enumerate(L))
+    return fig(s + late, X(w) + 6, Y(h) + 6, ("grid map: " + ", ".join(said)).replace("_", " "), cap)
+
+
+def spin(a, cap, fig):
+    M = [m.split() for m in " ".join(a).split("/")]; s, said, x = "", [], 72
+    for m in M:
+        V = [(float(re.sub(r"[a-z]", "", t) or 1), t[-1]) for t in m]; tot = sum(v for v, c in V); z = 0
+        for v, c in V:
+            a1, a2 = 2 * math.pi * z / tot, 2 * math.pi * (z + v) / tot; z += v
+            if len(V) == 1:
+                s += "<circle cx='%d' cy='70' r='60' fill='%s' stroke='%s' stroke-width='2'/>" % (x, COL[c][0], INK); continue
+            s += "<path d='M%d 70L%.1f %.1fA60 60 0 %d 1 %.1f %.1fZ' fill='%s' stroke='%s' stroke-width='2'/>" % (x, x + 60 * math.sin(a1), 70 - 60 * math.cos(a1), a2 - a1 > math.pi, x + 60 * math.sin(a2), 70 - 60 * math.cos(a2), COL[c][0], INK)
+        s += "<path d='M%d 70l22 -30' stroke='%s' stroke-width='4'/><path d='M%d 31l-13 6l9 7z' fill='%s'/><circle cx='%d' cy='70' r='5' fill='%s'/>" % (x, INK, x + 28, INK, x, INK)
+        said.append(", ".join(("%g " % v if v != 1 else "") + COL[c][1] for v, c in V)); x += 150
+    return fig(s, x - 78, 140, "spinner: " + " / spinner: ".join(said), cap)
+
+
+def bag(a, cap, fig):
+    M = [m.split() for m in " ".join(a).split("/")]; s, said, x = "", [], 10
+    for m in M:
+        L = [c for t in m for c in t[-1] * int(t[:-1])]; n = 4 if len(L) > 6 else 3; rows = -(-len(L) // n); W = n * 30 + 26; hh = rows * 30 + 22
+        s += "<path d='M%d 34q-14 %d 6 %dh%dq20 0 6 -%dz' fill='#f7efe0' stroke='%s' stroke-width='2.2'/><path d='M%d 34q%d -14 %d 0' fill='#ead9b8' stroke='%s' stroke-width='2.2'/>" % (x + 6, hh // 2, hh, W - 12, hh, INK, x + 6, W // 2 - 3, W, INK)
+        mix = sorted(range(len(L)), key=lambda i: (i * 7) % (len(L) if len(L) % 7 else len(L) + 1))
+        for i, k in enumerate(mix):
+            s += "<circle cx='%d' cy='%d' r='11' fill='%s' stroke='%s' stroke-width='1.6'/>" % (x + 27 + 30 * (i % n), 58 + 30 * (i // n), COL[L[k]][0], INK)
+        said.append(", ".join("%s %s" % (t[:-1], COL[t[-1]][1]) for t in m)); x += W + 34
+    H = max(-(-sum(int(t[:-1]) for t in m) // (4 if sum(int(t[:-1]) for t in m) > 6 else 3)) for m in M) * 30 + 66
+    return fig(s, x - 16, H, "bag of counters: " + " / bag: ".join(said), cap)
+
+
+def scale(a, cap, fig):
+    W = 500; X = lambda v: 40 + 4.2 * v
+    s = "<defs></defs><rect x='40' y='60' width='420' height='12' rx='6' fill='#dcefe3' stroke='%s' stroke-width='1.6'/>" % G
+    for v, n in ((0, "impossible"), (25, "unlikely"), (50, "equal"), (75, "likely"), (100, "certain")):
+        s += "<path d='M%.1f 56v20' stroke='%s' stroke-width='2'/>" % (X(v), INK) + _t(X(v), 96, n, 14)
+    for t in a:
+        n, v = t.rsplit(":", 1); v = float(v); L = n.split("/")
+        s += "<path d='M%.1f 58l-7 -12h14z' fill='%s'/>" % (X(v), O) + "".join(_t(min(max(X(v), 44), 456), 40 - 15 * (len(L) - 1 - i), q, 13, O) for i, q in enumerate(L))
+    return fig(s.replace("<defs></defs>", ""), W, 104, "chance scale: " + ", ".join(t.rsplit(":", 1)[0].replace("_", " ").replace("/", " ") + " at %s out of 100" % t.rsplit(":", 1)[1] for t in a), cap)
+
+
+def tally(a, cap, fig):
+    s, y = _t(8, 20, "Group", 14, G, "start") + _t(130, 20, "Tally", 14, G, "start") + _t(420, 20, "Frequency", 14, G), 30
+    for t in a:
+        n, v = t.rsplit(":", 1); x = 132
+        s += "<path d='M4 %dH470' stroke='#b9c4bd' stroke-width='1.2'/>" % y + _t(8, y + 25, n, 15, INK, "start") + _t(420, y + 25, v, 16)
+        for i in range(int(v)):
+            if i % 5 == 4:
+                s += "<path d='M%d %dl38 -16' stroke='%s' stroke-width='2.4'/>" % (x - 40, y + 28, O); x += 12
+            else:
+                s += "<path d='M%d %dv22' stroke='%s' stroke-width='2.4'/>" % (x, y + 8, INK); x += 9
+        y += 38
+    return fig(s, 476, y + 2, "tally table: " + ", ".join(t.replace("_", " ").replace(":", " ") for t in a), cap)
+
+
+def picto(a, cap, fig):
+    k = int(a[0]); s, y, W = "", 6, 0
+    for t in a[1:]:
+        n, v = t.rsplit(":", 1); v = float(v) / k; x = 124
+        s += _t(8, y + 23, n, 15, INK, "start")
+        while v > 0.01:
+            s += "<circle cx='%d' cy='%d' r='12' fill='%s'/>" % (x + 12, y + 18, G) if v > 0.99 else "<path d='M%d %da12 12 0 0 0 0 24z' fill='%s'/>" % (x + 12, y + 6, G)
+            x += 30; v -= 1
+        W = max(W, x); y += 36
+        s += "<path d='M4 %dH%d' stroke='#b9c4bd' stroke-width='1'/>" % (y, 440)
+    s += "<circle cx='136' cy='%d' r='10' fill='%s'/>" % (y + 22, G) + _t(154, y + 27, "= %d" % k, 15, INK, "start") + _t(8, y + 27, "Key", 15, G, "start")
+    return fig(s, max(W, 446), y + 40, "pictograph, one circle = %d: " % k + ", ".join(t.replace("_", " ").replace(":", " ") for t in a[1:]), cap)
+
+
+FIG = dict(mab=mab, aucoins=aucoins, empty=empty, gmap=gmap, spin=spin, bag=bag, scale=scale, tally=tally, picto=picto)
+
+_SP = re.compile(r"(?<![\d.,\u00a0])(?<!\d )(\d{1,3})((?: \d{3})+)(?![\d])")
+
+
+def join(src):
+    """45 307 -> 45307, so that the sums can be checked"""
+    return _SP.sub(lambda m: m.group(0).replace(" ", ""), src)
+
+
+def _com(m):
+    n = m.group(0).replace(",", "")
+    return n if len(n) < 5 else "{:,}".format(int(n)).replace(",", "\u00a0")
+
+
+def tidy(h):
+    h = h.replace(">cuboid</text>", ">rectangular prism</text>").replace("solids: cube, cuboid", "solids: cube, rectangular prism")
+    h = re.sub(r"(?<=>)[^<]+", lambda m: _SP.sub(lambda k: k.group(0).replace(" ", "\u00a0"), m.group(0)), h)
+    c = re.compile(r"(?<![\d,])\d{1,3}(?:,\d{3})+(?![\d,])")
+    h = re.sub(r"(?<=aria-label=')[^']*", lambda m: c.sub(_com, m.group(0)), h)
+    return re.sub(r"(<text[^>]*>)([^<]*)", lambda m: m.group(1) + c.sub(_com, m.group(2)), h)

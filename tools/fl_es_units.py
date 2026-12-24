@@ -581,8 +581,8 @@ U("translation-practice", "Translation Practice", "Translation", "Reading and tr
   ["Translating word for word: “I am 12” is <b>Tengo doce años</b>, not <b>Soy doce</b>.", "Choosing the right verb but the wrong person."],
   [("Is word order the same as in English?", "Mostly subject–verb–object, but adjectives usually follow the noun and pronouns go before the verb."),
    ("How do I translate “do” in questions?", "Spanish has no helper verb: Do you speak Spanish? = ¿Hablas español?")],
-  lambda: [("Present", [(X.translate_maker(("pres",)), 1)]), ("Past", [(X.translate_maker(("pret",)), 1)]), ("Future", [(X.translate_maker(("fut", "ira")), 1)]),
-           ("Likes", [(T.gustar_translate_maker(), 1)]), ("Mixed review", [(X.translate_maker(("pres", "pret", "fut", "ira")), 1)])])
+  lambda: [("Present", [(X.translate_maker(("pres",)), 1), (X.translate_back(("pres",)), 1)]), ("Past", [(X.translate_maker(("pret",)), 1), (X.translate_back(("pret",)), 1)]), ("Future", [(X.translate_maker(("fut", "ira")), 1), (X.translate_back(("fut", "ira")), 1)]),
+           ("Likes", [(T.gustar_translate_maker(), 1)]), ("Mixed review", [(X.translate_maker(("pres", "pret", "fut", "ira")), 1), (X.translate_back(("pres", "pret", "fut", "ira")), 1)])])
 
 # ------------------------------------------------------------------ vocabulary topics
 VOCAB = [("family", "family-and-descriptions", "Family and Descriptions", "Family", "Mi madre es alta y simpática",

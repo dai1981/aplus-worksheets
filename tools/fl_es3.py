@@ -452,7 +452,7 @@ def subj_maker(with_ind=True, only_forms=False):
                 return None
         elif tr == "Antes de que":
             sent = "Te lo digo antes de que %s ____ %s." % (low(s_es), S.comp(v))
-            if p == 1:
+            if p == 1 or "usted" in low(s_es):
                 return None
         else:
             sent = "%s %s ____ %s." % (tr, low(s_es), S.comp(v))
@@ -640,6 +640,32 @@ def translate_maker(tenses=("pres",)):
                   "%s %s a %s %s%s." % (s_es, V["ir"]["pret"][p], v, S.comp(v), mark_es)]
         wr = [w for w in wr if w != ans]
         return item("Which sentence means “%s”?" % en, ans, near(ans, wr, R), "“%s” = %s (%s, %s)." % (en, b(ans), TNAME.get(t, "ir a + infinitive"), PNAME[p].split(" (")[0]))
+    return mk
+
+
+def translate_back(tenses=("pres",)):
+    """What does the sentence mean? (into English)"""
+    verbs = [v for v in S.FR if v not in NO_TR and v in V]
+    subs = [(p, s, e, "m") for (p, s), e in EN_SUBJ.items() if p in S.PERS]
+    MK = {"pres": "", "pret": " ayer", "fut": " mañana", "ira": " mañana"}
+
+    def en(v, t, p, s):
+        c, base, past, ce = S.FR[v]
+        vb = {"pres": en3(base) if p == 2 else base, "pret": past, "fut": "will " + base, "imp": "used to " + base,
+              "ira": ("am" if p == 0 else "is" if p == 2 else "are") + " going to " + base}[t]
+        return "%s %s %s%s." % (cap(s), vb, ce, {"pres": "", "imp": "", "pret": " yesterday"}.get(t, " tomorrow"))
+
+    def mk(R):
+        v, t = R.choice(verbs), R.choice(tenses)
+        p, s, s_en, g = R.choice(subs)
+        f = form(v, t, p) if t != "ira" else V["ir"]["pres"][p] + " a " + v
+        sent = re.sub(r"\s+", " ", "%s %s %s%s." % (s, f, S.comp(v), MK[t])).replace(" .", ".")
+        a = en(v, t, p, s_en)
+        t2 = "fut" if t in ("pret", "imp") else "pret"
+        o = R.choice([x for x in subs if x[2] != s_en])
+        v2 = R.choice([x for x in verbs if x != v and S.FR[x][1] != S.FR[v][1] and S.FR[x][3] != S.FR[v][3]])
+        return item("What does %s mean?" % b(sent.rstrip(".")), a, [en(v, t2, p, s_en), en(v, t, o[0], o[2]), en(v2, t, p, s_en)],
+                    "%s = %s; the verb is the %s of %s." % (b(s), "“%s”" % s_en, TNAME.get(t, "near future (ir a)"), b(v)), en=True)
     return mk
 
 
