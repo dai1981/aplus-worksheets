@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Pictures for the science guides (used by guide.py):
-  !pics ball=rolls rock=stays_still | c              small pictures with words below (icons of sci_kids.py), _ = space, more than 4 go on a second row
+  !pics ball=rolls rock=stays_still | c              small pictures with words below (icons of sci_kids.py and au_pics.py), _ = space, more than 4 go on a second row
   !flow sun=Sun ; plant=Grass ; rabbit=Rabbit | c    boxes joined by arrows (2 to 4 in a row, icon optional)
   !cycle Egg ; Caterpillar ; Chrysalis ; Butterfly | c     boxes around a circle, clockwise (icon optional)
   !draw 360 190 sky ground ; ball 80 130 .8 ; > 100,130 180,130 R "push" ; t 180 20 "words" 15 | c     free picture
@@ -11,6 +11,7 @@ Pictures for the science guides (used by guide.py):
 """
 import math, re, shlex
 import sci_kids as K
+import au_pics as AP
 
 COL = {"G": "#006633", "O": "#d98a1f", "K": "#2b2b2b", "R": "#c93c37", "B": "#2f7fc1", "Y": "#f6c431", "W": "#ffffff", "S": "#9aa0a6", "N": "#8a5a2b",
        "L": "#cfe8fb", "P": "#8e6bbf", "H": "#cfe7b8", "T": "#e8cfa0", "I": "#eceff2", "D": "#5f5a52", "M": "#f3b7b0", "V": "#1d3557", "C": "#7fb8e6", "F": "#fbe3b5"}
@@ -26,6 +27,8 @@ def icon(k, x, y, s):   # the worm is drawn to the right of its centre
         import cs_pics
         return "<g transform='translate(%.1f %.1f) scale(%.3f)'>%s</g>" % (x - 43 * s, y - 43 * s, .86 * s, cs_pics.draw("bug" if k == "computerbug" else k))
     k = k2
+    if k in AP.PIC:   # Australian animals and plants
+        return AP.icon(k, x, y, s)
     return K.icon(k, x - 15 * s if k == "worm" else x, y, s)
 
 
