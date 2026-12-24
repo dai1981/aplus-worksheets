@@ -10,7 +10,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function r2(v){return Math.round(v*100)/100}
 /* numbers in the way of the country: W.dec (decimal sign), W.mul (times), W.div (divided by), W.pt (between the two coordinates) */
 function loc(s){s=String(s);if(W.dec===","){s=s.replace(/\(([^(),;]*\d\.\d[^(),;]*), ([^(),;]*)\)|\(([^(),;]*), ([^(),;]*\d\.\d[^(),;]*)\)/g,function(_,a,b,c,d){return"("+(a||c)+(W.pt||"; ")+(b||d)+")"}).replace(/(\d)\.(?=\d)/g,"$1,")}
- if(W.pt)s=s.replace(/\(((?:[xy−\d][^(),;]*)), ([^(),;]*)\)/g,"($1"+W.pt+"$2)");if(W.mul)s=s.replace(/ × /g," "+W.mul+" ");if(W.div)s=s.replace(/ ÷ /g," "+W.div+" ");return s}
+ if(W.pt)s=s.replace(/\(((?:[xy−\d][^(),;]*)), ([^(),;]*)\)/g,"($1"+W.pt+"$2)");if(W.mul)s=s.replace(/ × /g," "+W.mul+" ");if(W.div)s=s.replace(/ ÷ /g," "+W.div+" ");if(W.col)s=s.replace(/([^\s\u00a0;]): /g,"$1\u00a0: ").replace(/ ([:;?!»])/g,"\u00a0$1").replace(/« /g,"«\u00a0");return s}
 function m(k){var a=arguments;return loc(String(W[k]==null?"["+k+"]":W[k]).replace(/\{(\d)\}/g,function(_,i){return a[+i+1]}))}
 function P(c,a,r){return[c[0]+r*Math.cos(a*D),c[1]-r*Math.sin(a*D)]}
 function A(c,p){return(Math.atan2(c[1]-p[1],p[0]-c[0])/D+360)%360}
