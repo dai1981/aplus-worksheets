@@ -42,6 +42,7 @@ Format
   ``` programs with their output, !robot !bits !cells !pixel !chart !tree !net !gate = computer science, see guide_cs.py
   !ukcoins !pw !square !gattegno !beads !turns !balance !jugs !solids !track = British primary classroom, see guide_uk.py
   !aucoins !mab !empty !gmap !spin !bag !scale !tally !picto !trend !prot !cnet !thermo !dial !mgrid = Australian classroom, see guide_au.py; in au/ write 4536 and 45 307, never a comma
+  !cacoins !rack !rods !pan !cal = Ontario classroom, see guide_ca.py; in ca-* also 4536 and 45 307
   !mark !steps, "> text to read" with ==highlight== ~~second highlight~~: for language, see guide_ela.py
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
 """
@@ -728,6 +729,8 @@ import guide_uk
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_uk.FIG.items()})
 import guide_au
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_au.FIG.items()})
+import guide_ca
+FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_ca.FIG.items()})
 import guide_ela   # !mark !steps and "> " text boxes for language
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, inline)) for k, f in guide_ela.FIG.items()})
 
@@ -811,7 +814,7 @@ def apply(u, unit_json):
     p = path_of(unit_json)
     if os.path.exists(p):
         src = open(p, encoding="utf-8").read()
-        h = guide_au.tidy(render(src)) if u.get("country") == "au" else render(src)
+        h = guide_au.tidy(render(src)) if u.get("country", "")[:3] in ("au", "ca-") else render(src)
         u["body_html"] = h if src.startswith("!replace") else u.get("body_html", "") + h
     return u
 
@@ -887,7 +890,7 @@ def check():
         if not os.path.exists(j):
             errs.append("%s: no unit with this name" % rel); continue
         src = open(f, encoding="utf-8").read()
-        if rel.startswith("au/"):
+        if rel.startswith(("au/", "ca-")):
             src = guide_au.join(src)
         try:
             h = render(src)

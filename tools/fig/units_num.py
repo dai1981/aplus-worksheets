@@ -4,7 +4,8 @@ Units in inc/fig/{country}.json (geometry: fig.js) and the 40 units of inc/solve
 import json, os, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", "subject": "maths", "o": {"cur": "gbp"}},
-      "au": {"lang": "en-au", "subject": "maths", "o": {"cur": "aud", "sep": 10000, "th": "\u00a0"}}}
+      "au": {"lang": "en-au", "subject": "maths", "o": {"cur": "aud", "sep": 10000, "th": "\u00a0"}},
+      "ca-on": {"lang": "en-ca", "subject": "math", "o": {"cur": "cad", "sep": 10000, "th": "\u00a0"}}}
 UNITS = {}
 UNITS["us"] = """
 [kindergarten]
@@ -84,6 +85,7 @@ add-subtract-fractions-unlike|shade:addu shade:subu|frac=add
 multiply-fractions|fxf nl:ofn shade:mulw|frac=mul
 divide-fractions|shade:divu shade:share|frac=one
 add-subtract-decimals|nl:dec nl:dec:2|pct=grid
+coordinate-plane|q1:pt q1:slide|q1
 multiply-divide-decimals|shift:mul+div|slide
 numerical-expressions|bal:eq|
 multi-digit-multiplication|shift:mul:w arr:mul|array=big
@@ -219,6 +221,7 @@ money|money:big money:change|
 telling-the-time|clock:one clock:five:w clock:24 clock:el|clock
 bar-charts-and-pictograms|data:bar data:pic|
 [year-4]
+coordinates|q1:pt q1:slide|q1
 times-tables|arr:mul nl:hop|array=mul
 place-value|shift:mul+div:w nl:neg nl:int:1000|slide
 rounding|nl:round:10 nl:round:100 nl:round:1000 nl:roundd:1|line=round
@@ -502,6 +505,166 @@ functions-and-modulus|shiftg:abs|graph=shift
 trigonometric-functions-and-formulae|uc:val sine|uc
 integration-techniques|integ|calc=area
 kinematics|rate:vt|calc=area
+"""
+UNITS["ca-on"] = """
+[grade-1]
+numbers-to-50|ten:2 ten:ex nl:near:20|ten=b10
+counting-and-estimating-to-50|nl:hop:lo nl:more:1 frame:show:20|line=hop
+addition-and-subtraction-facts-to-10|frame:add:10 frame:sub:10 frame:make10|ten=fr10
+adding-and-subtracting-to-20|frame:add:20 nl:add:20 frame:sub:20|ten=fr10
+word-problems-to-50|nl:add:20 frame:add:20|line=add20
+equal-groups-and-fair-shares|arr:add arr:div:lo|array=mul
+patterns|nl:hop:lo|line=hop
+equal-and-not-equal|bal:eq|line=add20
+sorting-and-graphs|data:tally|
+probability|nl:likely:3|
+money|money:small|
+[grade-2]
+numbers-to-200|ten:3 ten:2 nl:near:100|ten=b10
+counting-to-200|nl:hop:10 nl:hop:lo nl:more:10|line=hop
+addition-and-subtraction-facts-to-20|frame:add:20 nl:add:20 frame:sub:20|ten=fr10
+adding-and-subtracting-to-100|nl:add:100 nl:more:10|line=add100
+equal-groups-and-sharing|arr:mul:lo arr:div:lo arr:add|array=mul
+fractions-and-fair-shares|shade:part:mid shade:share|frac=one
+patterns|nl:hop:lo nl:seq|line=hop
+equality-and-missing-numbers|bal:eq nl:add:100|line=add100
+data-and-graphs|data:tally data:bar:1|
+probability|nl:likely:3|
+measuring-length|conv:cm+mm:w|units=cm
+time|clock:h clock:half conv:h|clock
+money|money:mid money:small|
+[grade-3]
+multiplication-facts-for-2-5-and-10|nl:hop:lo arr:mul:lo|array=mul
+numbers-to-1000|ten:3 nl:near:1000 nl:int:1000|ten=b10
+adding-and-subtracting-to-1000|nl:add:1000 nl:more:100|ten=b10
+multiplication-and-division|arr:div arr:mul|array=mul
+fractions-and-fair-shares|shade:share shade:part shade:eq|frac=one,cmp
+rounding-and-estimating|nl:round:10 nl:round:100|line=round
+patterns|nl:seq nl:hop:any|line=hop
+equations-and-equivalence|bal:eq nl:add:100|line=add100
+money-and-making-change|money:change money:big|
+telling-time|clock:one clock:five clock:q|clock=read
+mass-and-capacity|conv:kg+L:r conv:kg+L:e|units=kg,L
+data-and-graphs|data:bar data:pic|
+probability|nl:likely:w|chance
+[grade-4]
+multiplication-facts-to-10-x-10|arr:mul nl:hop|array=mul
+numbers-to-10000|ten:3 shift:mul10:w nl:near:1000|ten=b10
+rounding-and-estimating|nl:round:100 nl:round:1000 nl:round:10|line=round
+adding-and-subtracting-to-10000|nl:add:1000 nl:more:100|ten=b10
+multiplying-by-one-digit-numbers|arr:mul shift:mul10:w|array=big
+dividing-by-one-digit-numbers|arr:div|array=mul
+fractions|nl:frac shade:eq shade:part|frac=one,cmp
+decimal-tenths|nl:dec nl:roundd:1 pct:d|pct=grid
+patterns|nl:seq nl:hop:any|line=hop
+equations-and-inequalities|bal:one bal:eq|bal
+data-and-graphs|data:bar data:mean data:median|data=mean
+probability|nl:likely:w|chance
+coordinates-and-transformations|q1:pt q1:slide|q1
+mass-capacity-and-metric-units|conv:kg+L:r conv:kg+L conv:kg+L:e|units=kg,L
+elapsed-time|clock:el clock:one|clock
+money-and-financial-literacy|money:change money:big|
+[grade-5]
+multiplication-facts-to-12-x-12|arr:mul arr:fac|array=mul
+numbers-to-100000|nl:round:1000 shift:mul10:w nl:near:1000|slide
+adding-and-subtracting-whole-numbers-and-decimals|nl:dec:2 nl:add:1000 nl:dec|pct=grid
+multiplying-two-digit-numbers|shift:mul:w arr:mul|array=big
+dividing-by-two-digit-numbers|arr:div shift:div:w|slide
+equivalent-fractions-and-mixed-numbers|nl:mixed shade:eq|frac=cmp,one
+decimals-to-hundredths|nl:dec:2 pct:d+f nl:roundd:1|pct=grid
+fractions-decimals-and-percents|pct:p+d+f nl:fdp|pct=grid
+multiplying-and-dividing-with-unit-fractions|shade:divu shade:mulw nl:ofn|frac=mul
+ratios-and-rates|ratio:rec ratio:rate|ratio
+patterns|nl:seq nl:nth|line=hop
+expressions-equations-and-inequalities|bal:one ineq|bal
+data-and-graphs|data:mean data:median data:bar|data=mean
+probability|shade:prob nl:likely|chance
+coordinates-and-transformations|q1:slide q1:pt|q1
+metric-conversions|conv:km+cm+mm+kg+L shift:convS conv:cm+mm+kg+L:e|units=km,cm,mm,kg,L
+financial-literacy|ratio:pct money:change|pct=of
+[grade-6]
+fractions-decimals-and-percents|pct:p+d+f nl:fdp ratio:pct|pct=grid,of
+integers|nl:neg nl:temp nl:opp|line=neg
+large-numbers-and-decimals|nl:roundd:01 nl:round:1000 nl:roundd:001|line=round
+adding-and-subtracting-fractions|shade:addu shade:subu|frac=add
+adding-and-subtracting-decimals|nl:dec:2 nl:dec nl:roundd:1|pct=grid
+multiplying-and-dividing-decimals|shift:mul+div|slide
+multiplying-and-dividing-with-fractions|fxf shade:divu nl:ofn|frac=mul
+factors-primes-and-divisibility|arr:fac nl:hop:any|array=mul
+ratios-rates-and-percents|ratio:rec ratio:pct ratio:rate|ratio
+patterns-and-expressions|nl:nth nl:seq|line=hop
+equations-and-inequalities|bal:one bal:two ineq|bal
+metric-units-and-time|conv:km+cm+mm+kg+L shift:convS+convB clock:el|units=km,cm,mm,kg,L,h
+data-and-graphs|data:mean data:median data:bar|data=mean,dots
+probability|shade:prob shade:prob:pct nl:likely|chance
+financial-literacy|ratio:pct money:change|pct=of,chg
+[grade-7]
+powers-and-large-numbers|shift:mul nl:round:1000|slide
+perfect-squares-and-square-roots|nl:root|
+comparing-fractions-and-decimals|nl:nfrac nl:fdp nl:mixed|frac=cmp
+fractions-decimals-and-percents|ratio:pct pct:p+d+f ratio:whole|pct=grid,of
+adding-and-subtracting-integers|nl:add:neg nl:subn nl:temp|line=neg
+adding-and-subtracting-fractions|shade:addu shade:subu|frac=add
+gcf-and-lcm|nl:lcm arr:fac|line=hop
+multiplying-and-dividing-fractions|fxf shade:divu|frac=mul
+multiplying-and-dividing-decimals|shift:mul+div|slide
+proportional-reasoning|ratio:rec ratio:rate rate:prop|ratio
+order-of-operations|bal:eq|
+linear-growing-patterns|nl:nth nl:seq|line=hop
+algebraic-expressions|nl:nth tiles:exp|tiles=exp
+equations-and-inequalities|bal:two ineq:solve ineq|bal
+circle-graphs-and-data|data:pie data:median|data=mean,dots
+probability-of-independent-and-dependent-events|shade:prob shade:prob:pct nl:likely|chance
+exchange-rates-and-interest|ratio:rate ratio:pct|pct=of,chg
+[grade-8]
+scientific-notation|shift:sci|slide
+square-roots-and-real-numbers|nl:root nl:irr|
+percents|ratio:pct ratio:whole|pct=chg,of
+adding-and-subtracting-integers|nl:add:neg nl:subn|line=neg
+multiplying-and-dividing-integers|nl:mulneg|line=neg
+operations-with-fractions|fxf shade:addu shade:divu|frac=add,mul
+linear-relations|rate:prop+water+pay nl:nth|graph=line
+expressions-and-binomials|tiles:exp|tiles=exp
+equations-and-inequalities|bal:both bal:two ineq:solve|bal
+scatter-plots-and-data|data:fit|data=fit
+probability-venn-and-tree-diagrams|venn:lo shade:prob|chance
+scale-drawings|ratio:scale conv:map|ratio=line
+interest-and-credit|ratio:pct ratio:whole|pct=chg,of
+[grade-9]
+exponent-laws|shift:sci|slide
+simplifying-algebraic-expressions|tiles:exp|tiles=exp
+solving-linear-equations|bal:both bal:two|bal
+scatter-plots-and-lines-of-best-fit|data:fit line:si|data=fit
+simple-and-compound-interest|expo ratio:pct|graph=exp
+[grade-10]
+solving-linear-systems|sys:show sys|graph=sys
+equations-of-circles|circ:o|graph=circ
+multiplying-polynomials|tiles:exp|tiles=exp
+factoring-polynomials|tiles:fac|tiles=exp
+solving-quadratic-equations-by-factoring|tiles:fac|tiles=exp
+quadratic-formula-and-completing-the-square|tiles:sq shiftg:sq|tiles=sq
+graphing-quadratic-relations|shiftg:sq|graph=par
+[grade-11]
+functions-and-function-notation|nl:nth line:si|graph=line
+domain-and-range|shiftg:root+abs+sq|graph=shift
+transformations-of-functions|shiftg:abs+sq+root+rec|graph=shift
+exponential-functions|expo shiftg:exp|graph=exp
+sequences-and-series|nl:seq nl:seq:geo nl:nth|line=hop
+[grade-12]
+polynomial-functions|shiftg:cub|graph=shift
+rational-functions|shiftg:rec|graph=shift
+logarithms|nl:log|
+exponential-and-logarithmic-equations|nl:log expo|graph=exp
+radian-measure-and-the-unit-circle|uc:rad uc:deg uc:val|uc
+graphs-of-sinusoidal-functions|sine|graph=sine
+solving-trigonometric-equations|uc:val|uc
+introduction-to-vectors|vec:tip vec:add|vec
+vector-operations|vec:add+sub+scal|vec
+the-normal-distribution|data:norm|data=norm
+rates-of-change-and-limits|tan|calc=tan
+the-derivative-and-the-power-rule|tan|calc=tan
+product-quotient-and-chain-rules|tan|calc=tan
+curve-sketching-and-optimization|tan shiftg:cub|calc=tan
 """
 def for_country(cc):
     sub = CC[cc]["subject"]; out = {}; g = None
