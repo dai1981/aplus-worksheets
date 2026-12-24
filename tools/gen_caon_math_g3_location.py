@@ -1118,7 +1118,7 @@ def gen():
         "domain": "Spatial Sense",
         "standard_code": "Grade 3: E1.4",
         "standard_url": "https://www.dcp.edu.gov.on.ca/en/curriculum/elementary-mathematics",
-        "standard_text": "Create and interpret simple maps of familiar places",
+        "standard_text": "Give and follow multistep instructions involving movement from one location to another, including distances and half- and quarter-turns",
         "meta_desc": "Free Grade 3 math worksheets on location and movement: read grid maps with references like B3, use position words, "
                      "follow moves on a grid and make quarter and half turns, clockwise and counterclockwise. 100 questions with an answer key, "
                      "Ontario curriculum aligned and great EQAO practice.",

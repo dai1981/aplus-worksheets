@@ -711,7 +711,10 @@ def geo(a, cap):
             return min([13] + [gap(a0, b0, g) for g in segs] + [.6 * math.hypot(a0 - u, b0 + 5 - v) for u, v in texts] + [abs(math.hypot(a0 - u, b0 - v) - r) for u, v, r in rings]) + 3 * (math.cos(d) * vx + math.sin(d) * vy) / k
         d = max((math.pi * z / 12 for z in range(24)), key=score); a0, b0 = x + 17 * math.cos(d), y + 17 * math.sin(d); texts.append((a0, b0 + 5))
         top += "<circle cx='%.1f' cy='%.1f' r='4' fill='%s'/>" % (x, y, INK) + lab(a0, b0, n, INK, 17)
-    return fig(back + s + top, 2 * m + U * w, 2 * m - 4 + U * h, "drawing with the points " + ", ".join(show) + (" and the labels " + ", ".join(words_) if words_ else ""), cap)
+    ex = [(float(x), int(z) * .32 * len(html.unescape(q))) for x, z, q in re.findall(r"<text x='([\d.-]+)' [^>]*font-size='(\d+)'[^>]*>([^<]*)", top)]   # no label may be cut off
+    lo, W = min([0] + [x - k - 2 for x, k in ex]), max([2 * m + U * w] + [x + k + 2 for x, k in ex])
+    body = back + s + top if lo == 0 else "<g transform='translate(%.1f 0)'>%s</g>" % (-lo, back + s + top)
+    return fig(body, W - lo, 2 * m - 4 + U * h, "drawing with the points " + ", ".join(show) + (" and the labels " + ", ".join(words_) if words_ else ""), cap)
 
 
 FIG = {"geo": geo, "bell": bell, "fn": fn, "mul": mul, "para": para, "pyth": pyth, "circle": circle, "sectors": sectors, "cross": cross, "box": box, "xy4": xy4, "ineq": ineq, "ten": ten, "blocks": blocks, "pairs": pairs, "coins": coins, "xy": xy, "over": over, "cubes": cubes, "angle": angle, "area": area, "hund": hund, "array": array, "line": line, "bars": bars, "clock": clock, "jumps": jumps, "grid": grid, "ruler": ruler,

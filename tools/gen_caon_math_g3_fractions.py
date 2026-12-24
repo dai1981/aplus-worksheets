@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-CA Grade 3 Math: Fractions and Fair Shares (Ontario Mathematics Curriculum 2020, B1.7, B1.8, B2.8)
+CA Grade 3 Math: Fractions and Fair Shares (Ontario Mathematics Curriculum 2020, B1.6, B1.8, B2.8)
   python3 tools/gen_ca_math_g3_fractions.py
 Halves, thirds, fourths, fifths, sixths, eighths and tenths. Fair-share problems (up to 20 items,
 2, 3, 4, 5, 6, 8 or 10 sharers) with whole-number, mixed-number and fractional results,
@@ -723,7 +723,7 @@ def gen():
         "seo_title": "Grade 3 Fractions and Fair Shares Worksheets: Free Math Practice with Answer Key (Ontario Curriculum)",
         "short_title": "Fractions and Fair Shares",
         "domain": "Number",
-        "standard_code": "Grade 3: B1.7",
+        "standard_code": "Grade 3: B1.6",
         "standard_url": "https://www.dcp.edu.gov.on.ca/en/curriculum/elementary-mathematics",
         "standard_text": "Use drawings to represent, solve, and compare the results of fair-share problems that involve sharing up to 20 items among 2, 3, 4, 5, 6, 8, and 10 sharers, including problems that result in whole numbers, mixed numbers, and fractional amounts",
         "meta_desc": "Free Grade 3 math worksheets on fractions and fair shares for the Ontario curriculum: name halves to tenths, share pizzas fairly, compare unit fractions and count by unit fractions. 100 questions with an answer key, great EQAO practice.",

@@ -82,7 +82,12 @@ def pan(a, cap, fig):
         y = 126 + dy
         s += "<path d='M%d %dL%d %dM%d %dL%d %d' stroke='%s' stroke-width='1.6'/>" % (cx, 34 + dy, cx - 56, y, cx, 34 + dy, cx + 56, y, INK)
         s += "<path d='M%d %dh124q-12 22 -62 22t-62 -22Z' fill='#cfe8d8' stroke='%s' stroke-width='2'/>" % (cx - 62, y, INK)
-        if all(z.isdigit() for z in w.split("+")):
+        V = w.split("+")
+        if all(z.isdigit() for z in V) and sum(map(int, V)) > 12:   # big numbers: one box for each part
+            bw = min(38, 104 // len(V))
+            for i, v in enumerate(V):
+                s += "<rect x='%.1f' y='%d' width='%d' height='34' rx='4' fill='#cfe0f5' stroke='%s' stroke-width='1.6'/>" % (cx - bw * len(V) / 2 + i * bw, y - 35, bw, INK) + T(cx - bw * len(V) / 2 + i * bw + bw / 2, y - 12, v, 16)
+        elif all(z.isdigit() for z in V):
             C = [c for v, c in zip(w.split("+"), ("#e4573d", "#6aa7e0", "#f2d34e")) for _ in range(int(v))]
             assert len(C) <= 12, "pan: at most 12 cubes on one side"
             for i, c in enumerate(C):

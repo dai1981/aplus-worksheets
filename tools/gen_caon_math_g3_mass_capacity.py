@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Canada (Ontario) Grade 3 Math: Mass and Capacity (Grade 3: E2.4)
+Canada (Ontario) Grade 3 Math: Mass and Capacity (Grade 3: E2.5)
   python3 tools/gen_ca_math_g3_mass_capacity.py
 Canadian English, Ontario number style (4 digits plain, 5+ digits grouped with a no-break space).
 HTML attributes use single quotes (no backslashes in the JSON).
@@ -821,7 +821,7 @@ def gen_unit():
         "seo_title": "Grade 3 Mass and Capacity Worksheets: Grams, Kilograms, Millilitres and Litres (Free, with Answer Key)",
         "short_title": "Mass and capacity",
         "domain": "Spatial Sense",
-        "standard_code": "Grade 3: E2.4",
+        "standard_code": "Grade 3: E2.5",
         "standard_url": "https://www.dcp.edu.gov.on.ca/en/curriculum/elementary-mathematics",
         "standard_text": "Use various units of mass and capacity to estimate, measure, and compare the masses and "
                          "capacities of objects, and explain how the size of the unit affects the measurement",

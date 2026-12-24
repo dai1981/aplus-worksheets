@@ -790,7 +790,7 @@ def gen_unit():
         "domain": "Algebra",
         "standard_code": "Grade 3: C2.2",
         "standard_url": "https://www.dcp.edu.gov.on.ca/en/curriculum/elementary-mathematics",
-        "standard_text": "Determine what needs to be added to or subtracted from addition and subtraction expressions to make them equivalent",
+        "standard_text": "Determine whether given sets of addition, subtraction, multiplication, and division expressions are equivalent or not",
         "meta_desc": "Free Grade 3 math worksheets on equations and equivalence for the Ontario curriculum: the equal sign as a balance, missing numbers like □ + 25 = 60, making both sides equal, letters for unknowns and word problems. 100 questions with an answer key, great EQAO practice.",
         "key_big": "The equal sign means “is the same as”. Both sides of an equation must have the same value.",
         "key_sub": "□ + 25 = 60, so □ = 60 − 25 = 35. In 40 + 15 = 50 + □, the left side is 55, so □ = 5, not 55.",
