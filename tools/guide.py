@@ -41,7 +41,7 @@ Format
   !usa !map !time = maps with real coastlines and timelines, see guide_map.py
   ``` programs with their output, !robot !bits !cells !pixel !chart !tree !net !gate = computer science, see guide_cs.py
   !ukcoins !pw !square !gattegno !beads !turns !balance !jugs !solids !track = British primary classroom, see guide_uk.py
-  !aucoins !mab !empty !gmap !spin !bag !scale !tally !picto !trend !prot !cnet = Australian classroom, see guide_au.py; in au/ write 4536 and 45 307, never a comma
+  !aucoins !mab !empty !gmap !spin !bag !scale !tally !picto !trend !prot !cnet !thermo !dial !mgrid = Australian classroom, see guide_au.py; in au/ write 4536 and 45 307, never a comma
   !mark !steps, "> text to read" with ==highlight== ~~second highlight~~: for language, see guide_ela.py
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
 """

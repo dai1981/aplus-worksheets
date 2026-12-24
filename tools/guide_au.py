@@ -13,6 +13,9 @@ Pictures from Australian classrooms for the guides (used by guide.py):
   !trend 0 5 30 6_am:14 8_am:16 / Perth 10 12 | c   line graph: lowest, step, greatest, points; / name and values = second line (then name the first: 6_am:14 … =Hobart)
   !prot 50 | !prot 130 L | c            protractor with an angle (L = the other arm points left); the two readings are coloured
   !cnet .A../BCDE/.F.. ##/## | c        patterns of squares (nets): rows from the top, . = empty, # = no letter
+  !thermo -10 30 10 5 -2 18 | c         thermometers: lowest, greatest, labels go up by, spaces between labels, then one reading for each
+  !dial 1000 200 4 650 g | c            kitchen scales: greatest, labels go up by, spaces between labels, reading, unit
+  !mgrid ##:oo/#.:.o/.#:o. | c          squares with a mirror line (:); # green, o orange, . empty; rows from the top; - as a row = mirror line across
 Numbers in the Australian guides are written 4536 and 45 307 (a space, never a comma): tidy() puts a fixed space in, and changes 45,307 inside pictures."""
 import math
 import re
@@ -255,7 +258,53 @@ def cnet(a, cap, fig):
     return fig(s, x - 22, H * q + 12, "%d pattern%s of squares" % (len(a), "" if len(a) == 1 else "s"), cap)
 
 
-FIG = dict(trend=trend, prot=prot, cnet=cnet, mab=mab, aucoins=aucoins, empty=empty, gmap=gmap, spin=spin, bag=bag, scale=scale, tally=tally, picto=picto)
+def thermo(a, cap, fig):
+    lo, hi, st, n = [int(v) for v in a[:4]]; s = ""; H = 190; Y = lambda v: 18 + H - H * (v - lo) / (hi - lo)
+    for k, r in enumerate(a[4:]):
+        x = 62 + 118 * k; v = float(r.replace("−", "-"))
+        s += "<rect x='%d' y='8' width='16' height='%d' rx='8' fill='#fff' stroke='%s' stroke-width='2'/><circle cx='%d' cy='%d' r='15' fill='#c93c37' stroke='%s' stroke-width='2'/>" % (x - 8, H + 26, INK, x, H + 42, INK)
+        s += "<rect x='%d' y='%.1f' width='8' height='%.1f' fill='#c93c37'/>" % (x - 4, Y(v), H + 36 - Y(v))
+        for i in range((hi - lo) // st * n + 1):
+            u = lo + i * st / n; big = i % n == 0
+            s += "<path d='M%d %.1fh%d' stroke='%s' stroke-width='%s'/>" % (x + 10, Y(u), 12 if big else 7, INK, 2 if big else 1.3)
+            if big:
+                s += _t(x - 14, Y(u) + 5, ("%d" % u).replace("-", "−"), 13, INK, "end")
+    return fig(s, 118 * len(a[4:]) + 6, H + 62, "thermometers from %d to %d degrees showing %s" % (lo, hi, ", ".join(a[4:])), cap)
+
+
+def dial(a, cap, fig):
+    hi, st, n, v = float(a[0]), float(a[1]), int(a[2]), float(a[3]); cx, cy, r = 130, 130, 118
+    P = lambda u, q: (cx + q * math.sin(2 * math.pi * u / hi), cy - q * math.cos(2 * math.pi * u / hi))
+    s = "<circle cx='%d' cy='%d' r='%d' fill='#eef6f1' stroke='%s' stroke-width='3'/>" % (cx, cy, r, INK)
+    for i in range(int(round(hi / st)) * n):
+        u = i * st / n; big = i % n == 0; x, y = P(u, r - 2); z, w = P(u, r - (16 if big else 10))
+        s += "<path d='M%.1f %.1fL%.1f %.1f' stroke='%s' stroke-width='%s'/>" % (x, y, z, w, INK, 2.5 if big else 1.5)
+        if big:
+            z, w = P(u, r - 32); s += T(z, w + 5, "%g" % u, 14)
+    x, y = P(v, r - 20)
+    s += T(cx, cy + 40, a[4], 16) + "<path d='M%d %dL%.1f %.1f' stroke='#c93c37' stroke-width='4' stroke-linecap='round'/><circle cx='%d' cy='%d' r='7' fill='%s'/>" % (cx, cy, x, y, cx, cy, INK)
+    return fig(s, 260, 260, "kitchen scales: the needle shows %s %s" % (a[3], a[4]), cap)
+
+
+def mgrid(a, cap, fig):
+    q = 26; s, x, H, ln = "", 8, 0, ""
+    for g in a:
+        y = 10; w = 0; R = g.split("/"); up = [None, None]
+        for r in R:
+            if r == "-":
+                ln += "<path d='M%d %dh%d' stroke='#c93c37' stroke-width='3' stroke-dasharray='7 5'/>" % (x - 6, y, len(R[0].replace(":", "")) * q + 12); continue
+            c = r.replace(":", ""); w = max(w, len(c))
+            for i, k in enumerate(c):
+                s += "<rect x='%d' y='%d' width='%d' height='%d' fill='%s' stroke='#9fb3a8'/>" % (x + i * q, y, q, q, {"#": G, "o": O}.get(k, "#fff"))
+            y += q
+        if ":" in g:
+            m = x + R[0].index(":") * q
+            ln += "<path d='M%d 4V%d' stroke='#c93c37' stroke-width='3' stroke-dasharray='7 5'/>" % (m, y + 6)
+        H = max(H, y); x += w * q + 34
+    return fig(s + ln.replace("stroke='#c93c37' stroke-width='3' stroke-dasharray='7 5'", "stroke='#fff' stroke-width='5'") + ln, x - 26, H + 8, "squares on a grid with a mirror line", cap)
+
+
+FIG = dict(thermo=thermo, dial=dial, mgrid=mgrid, trend=trend, prot=prot, cnet=cnet, mab=mab, aucoins=aucoins, empty=empty, gmap=gmap, spin=spin, bag=bag, scale=scale, tally=tally, picto=picto)
 
 _SP = re.compile(r"(?<![\d.,\u00a0])(?<!\d )(\d{1,3})((?: \d{3})+)(?![\d])")
 
