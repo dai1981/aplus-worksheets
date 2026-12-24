@@ -41,14 +41,15 @@ def changed_units(since):
         return all_units()
     try:
         names = subprocess.check_output(
-            ["git", "diff", "--name-only", "--diff-filter=AM", since, "HEAD", "--", "content"],
+            ["git", "diff", "--name-only", "--no-renames", "--diff-filter=AMD", since, "HEAD", "--", "content"],
             cwd=ROOT, text=True).split()
     except subprocess.CalledProcessError:
         print("git diff failed, sending all units")
         return all_units()
     names = {n[:-len(guide.EXT)] + ".json" if n.endswith(guide.EXT) else n for n in names}   # a new explanation sends its unit
     return [os.path.join(ROOT, n) for n in sorted(names)
-            if n.endswith(".json") and os.path.basename(n) != "catalog.json"]
+            if n.endswith(".json") and os.path.basename(n) != "catalog.json"
+            and os.path.exists(os.path.join(ROOT, n))]   # a guide taken away sends its unit again; a deleted unit is left alone
 
 
 def ftp_put(local):
