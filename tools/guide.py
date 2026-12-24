@@ -63,7 +63,8 @@ def inline(s):
         return "<span class='mx m%d%s'>%s</span>" % (len(r[0]), " det" if m.group(1) == "|" else "", "".join("<span>%s</span>" % c for z in r for c in z))
     s = re.sub(r"\[\[(\|?)([^\[\]]+?)\|?\]\]", mx, s)
     s = re.sub(r"(?<=\S) ([=<>≤≥≈≠−+×÷·±]|&lt;|&gt;) (?=\S)", " \\1\u00a0", s)   # a line may end before a sign, not after it
-    s = re.sub(r"(\d+) (\{\d+/\d+\})", r"<span style='white-space:nowrap'>\1\2</span>", s)   # a mixed number stays together
+    s = re.sub(r"(?<=\d) : (?=\d)", "\u00a0:\u00a0", s)   # a ratio stays together
+    s = re.sub(r"(?<![\d.^])(\d+) ?(\{\d+/\d+\})", r"<span style='white-space:nowrap'>\1\2</span>", s)   # a mixed number stays together
     s = re.sub(r"(?<![\w>])−(\{[^{}]+\})", r"<span style='white-space:nowrap'>−\1</span>", s)
     s = re.sub(r"\{([\w.^]+)/([\w.^]+)\}", r"<span class='fr'><span class='fn'>\1</span><span class='fd'>\2</span></span>", s)
     s = re.sub(r"\{([^{}]+?)//([^{}]+)\}", r"<span class='fr'><span class='fn' style='align-self:stretch;text-align:center;border-bottom:.09em solid'>\1</span><span class='fd' style='border:0'>\2</span></span>", s)
