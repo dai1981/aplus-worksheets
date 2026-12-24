@@ -26,7 +26,7 @@ def parse(lang):
         b[s].update(d[s])
     return b
 def dump(p, o):
-    s = json.dumps(o, ensure_ascii=False, indent=1) + "\n"
+    s = json.dumps(o, ensure_ascii=False, indent=1, allow_nan=False) + "\n"
     if not os.path.isfile(p) or open(p, encoding="utf-8").read() != s: open(p, "w", encoding="utf-8").write(s)
 if __name__ == "__main__":
     import units_num

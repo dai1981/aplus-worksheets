@@ -1,0 +1,1124 @@
+{
+ "w": "en-cs",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "us"
+ },
+ "u": {
+  "variables-and-primitive-types": {
+   "q": [
+    "s:0",
+    "cd:java:seq:div",
+    "s:1"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "pick",
+     "q": "Which values are {g}?",
+     "g": {
+      "int": [
+       "42",
+       "-7",
+       "0"
+      ],
+      "double": [
+       "3.0",
+       "0.5",
+       "-2.25"
+      ],
+      "boolean": [
+       "true",
+       "false"
+      ],
+      "String": [
+       "\"42\"",
+       "\"true\""
+      ]
+     },
+     "ask": [
+      "int",
+      "double",
+      "boolean"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "What is <b>{a} / {b}</b> in Java? (both are int)",
+     "v": {
+      "a": [
+       17,
+       58,
+       1
+      ],
+      "b": [
+       3,
+       8,
+       1
+      ]
+     },
+     "x": [
+      "Result",
+      0,
+      20,
+      1,
+      ""
+     ],
+     "f": "Math.floor(a/b)",
+     "k2": [
+      "int / int"
+     ],
+     "e": "{b} fits into {a} {x} times. The decimals are cut off."
+    }
+   ]
+  },
+  "casting-and-ranges": {
+   "q": [
+    "s:0",
+    "cd:java:div",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "fm",
+     "q": "What is <b>(int) {d}</b>?",
+     "v": {
+      "d": [
+       2.9,
+       3.7,
+       4.5,
+       6.1,
+       7.99,
+       8.2
+      ]
+     },
+     "x": [
+      "Result",
+      0,
+      10,
+      1,
+      ""
+     ],
+     "f": "Math.floor(d)",
+     "k2": [
+      "double → int"
+     ],
+     "e": "A cast to int cuts off the decimals. It does not round: {x}."
+    },
+    {
+     "k": "fm",
+     "q": "x = {d}. What is <b>(int) (x + 0.5)</b>?",
+     "v": {
+      "d": [
+       2.3,
+       2.5,
+       3.7,
+       4.4,
+       5.5,
+       6.8
+      ]
+     },
+     "x": [
+      "Result",
+      0,
+      10,
+      1,
+      ""
+     ],
+     "f": "Math.floor(d+0.5)",
+     "k2": [
+      "x = {d}"
+     ],
+     "e": "{d} + 0.5, then the decimals are cut off: {x}. This rounds positive numbers."
+    },
+    {
+     "k": "sort",
+     "q": "Integer.MAX_VALUE is 2,147,483,647. Does it fit into an int?",
+     "l": [
+      "It fits",
+      [
+       "2,000,000,000",
+       "-5",
+       "2,147,483,647",
+       "0"
+      ]
+     ],
+     "r": [
+      "Overflow",
+      [
+       "3,000,000,000",
+       "MAX_VALUE + 1",
+       "2,000,000,000 * 2"
+      ]
+     ]
+    }
+   ]
+  },
+  "the-math-class": {
+   "q": [
+    "s:0",
+    "vl:rnd:java",
+    "s:1"
+   ],
+   "lab": "random",
+   "d": [
+    {
+     "k": "fm",
+     "q": "What does <b>Math.pow({a}, {b})</b> give?",
+     "v": {
+      "a": [
+       2,
+       5,
+       1
+      ],
+      "b": [
+       2,
+       3
+      ]
+     },
+     "x": [
+      "Result",
+      0,
+      130,
+      1,
+      ""
+     ],
+     "f": "Math.pow(a,b)",
+     "k2": [
+      "Math.pow(base, exponent)"
+     ],
+     "e": "{a} to the power of {b} is {x}. The type is double."
+    },
+    {
+     "k": "pick",
+     "q": "Which calls return {g}?",
+     "g": {
+      "5 (or 5.0)": [
+       "Math.abs(-5)",
+       "Math.sqrt(25)",
+       "Math.abs(5)"
+      ],
+      "8.0": [
+       "Math.pow(2, 3)",
+       "Math.sqrt(64)"
+      ],
+      "3": [
+       "Math.abs(-3)",
+       "(int) 3.9"
+      ]
+     }
+    }
+   ]
+  },
+  "objects-and-references": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "jclass",
+     "no": [
+      "acc",
+      "mut"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Is this about the class or about one object?",
+     "l": [
+      "The class (the plan)",
+      [
+       "the source code of Dog",
+       "the list of its methods",
+       "the constructor’s name"
+      ]
+     ],
+     "r": [
+      "An object (made from it)",
+      [
+       "new Dog(\"Rex\", 4)",
+       "the variable myDog points to it",
+       "it is 4 years old"
+      ]
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the line where two variables point to the <b>same object</b>.",
+       [
+        "Dog a = new Dog(3);",
+        "Dog b = new Dog(3);",
+        "Dog c = a;",
+        "Dog d = null;"
+       ],
+       2,
+       "No new object is made. c and a hold the same reference."
+      ],
+      [
+       "Tap the line that throws a <b>NullPointerException</b>.",
+       [
+        "Dog a = new Dog(3);",
+        "Dog b = null;",
+        "int x = a.getAge();",
+        "int y = b.getAge();"
+       ],
+       3,
+       "b points to no object, so it has no method to call."
+      ]
+     ]
+    }
+   ]
+  },
+  "string-methods": {
+   "q": [
+    "s:0",
+    "ix:java:sl",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "list:slice",
+   "d": [
+    {
+     "k": "fm",
+     "q": "What does <b>\"{w}\".length()</b> give?",
+     "v": {
+      "w": [
+       "cat",
+       "house",
+       "planet",
+       "computer",
+       "sunflower"
+      ]
+     },
+     "x": [
+      "Length",
+      0,
+      10,
+      1,
+      ""
+     ],
+     "f": "w.length",
+     "k2": [
+      "\"{w}\""
+     ],
+     "e": "It counts the characters: {x}. The last index is one less."
+    },
+    {
+     "k": "fm",
+     "q": "What does <b>\"banana\".indexOf(\"{s}\")</b> give?",
+     "v": {
+      "s": [
+       "b",
+       "a",
+       "n",
+       "nan",
+       "ana"
+      ]
+     },
+     "x": [
+      "Index",
+      0,
+      6,
+      1,
+      ""
+     ],
+     "f": "\"banana\".indexOf(s)",
+     "k2": [
+      "b a n a n a",
+      "0 1 2 3 4 5"
+     ],
+     "e": "It gives the first place where \"{s}\" starts: {x}."
+    },
+    {
+     "k": "sort",
+     "q": "s1 and s2 are Strings. Good or bad habit?",
+     "l": [
+      "Good",
+      [
+       "s1.equals(s2)",
+       "s1.compareTo(s2) < 0",
+       "s1.length() > 0"
+      ]
+     ],
+     "r": [
+      "Bad",
+      [
+       "s1 == s2",
+       "s1 < s2",
+       "s1.length > 0"
+      ]
+     ]
+    }
+   ]
+  },
+  "boolean-expressions-and-if-statements": {
+   "q": [
+    "s:0",
+    "cd:java:if",
+    "fl",
+    "tt:java:1"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "line",
+     "c": [
+      [
+       "n is 12. Tap the line that <b>runs</b>.",
+       [
+        "if (n > 20)",
+        "  a = 1;",
+        "else if (n > 10)",
+        "  a = 2;",
+        "else if (n > 5)",
+        "  a = 3;"
+       ],
+       3,
+       "12 > 10 is true. The next else if is not checked any more."
+      ],
+      [
+       "Tap the line with the <b>bug</b>.",
+       [
+        "int x = 8;",
+        "if (x = 8) {",
+        "  System.out.println(\"eight\");",
+        "}"
+       ],
+       1,
+       "In Java, = assigns. The comparison is ==."
+      ]
+     ]
+    }
+   ]
+  },
+  "equivalent-boolean-expressions-and-comparing-objects": {
+   "q": [
+    "s:0",
+    "tt:java:2",
+    "gt:2",
+    "s:1"
+   ],
+   "lab": "logic:law",
+   "d": [
+    {
+     "k": "pick",
+     "q": "Which mean {g}?",
+     "g": {
+      "not both: !(a && b)": [
+       "!a || !b",
+       "one or both are false"
+      ],
+      "neither: !(a || b)": [
+       "!a && !b",
+       "both are false"
+      ],
+      "not over 5: !(x > 5)": [
+       "x <= 5",
+       "x < 6 (for an int)"
+      ]
+     }
+    },
+    {
+     "k": "sort",
+     "q": "String s = new String(\"hi\"); String t = new String(\"hi\");",
+     "l": [
+      "true",
+      [
+       "s.equals(t)",
+       "s.equals(\"hi\")",
+       "t == t"
+      ]
+     ],
+     "r": [
+      "false",
+      [
+       "s == t",
+       "s.equals(\"Hi\")",
+       "s == null"
+      ]
+     ]
+    }
+   ]
+  },
+  "while-and-for-loops": {
+   "q": [
+    "s:0",
+    "cd:java:for:wh",
+    "vl:rng:java",
+    "s:1"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "fm",
+     "q": "How many times does <b>for (int i = {a}; i < {b}; i++)</b> run?",
+     "v": {
+      "a": [
+       0,
+       4,
+       1
+      ],
+      "b": [
+       6,
+       15,
+       1
+      ]
+     },
+     "x": [
+      "Rounds",
+      0,
+      20,
+      1,
+      ""
+     ],
+     "f": "b-a",
+     "k2": [
+      "first i: {a}",
+      "stops before {b}"
+     ],
+     "e": "{b} − {a} = {x} rounds."
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "The loop never ends. Tap the line that must <b>change</b>.",
+       [
+        "int n = 20;",
+        "while (n > 0) {",
+        "  System.out.println(n);",
+        "  n / 2;",
+        "}"
+       ],
+       3,
+       "The result is not stored (and Java will not compile it). It must be n = n / 2."
+      ]
+     ]
+    }
+   ]
+  },
+  "string-algorithms-and-nested-loops": {
+   "q": [
+    "s:0",
+    "cd:java:nest",
+    "ix:java:sl",
+    "s:1"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "order",
+     "q": "Order the lines: reverse a String s.",
+     "i": [
+      "String r = \"\";",
+      "for (int i = 0; i < s.length(); i++)",
+      "r = s.substring(i, i + 1) + r;",
+      "return r;"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "The outer loop runs {a} times, the inner loop {b} times. How often does the inner <b>body</b> run?",
+     "v": {
+      "a": [
+       3,
+       8,
+       1
+      ],
+      "b": [
+       3,
+       8,
+       1
+      ]
+     },
+     "x": [
+      "Times",
+      0,
+      70,
+      1,
+      ""
+     ],
+     "f": "a*b",
+     "k2": [
+      "outer: {a}",
+      "inner: {b}"
+     ],
+     "e": "{a} × {b} = {x}."
+    }
+   ]
+  },
+  "writing-classes": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "jclass"
+    },
+    {
+     "k": "sort",
+     "q": "public or private?",
+     "l": [
+      "private",
+      [
+       "instance variables",
+       "helper data",
+       "a method only this class uses"
+      ]
+     ],
+     "r": [
+      "public",
+      [
+       "the constructor",
+       "accessor methods",
+       "the class itself"
+      ]
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the line with the <b>mistake</b>.",
+       [
+        "public class Cat {",
+        "  private String name;",
+        "  public void Cat(String n) {",
+        "    name = n;",
+        "  }",
+        "}"
+       ],
+       2,
+       "A constructor has no return type, not even void."
+      ],
+      [
+       "setAge does not change the object. Tap the line that must <b>change</b>.",
+       [
+        "private int age;",
+        "public void setAge(int age) {",
+        "  age = age;",
+        "}"
+       ],
+       2,
+       "Both names mean the parameter. It must be this.age = age."
+      ]
+     ]
+    }
+   ]
+  },
+  "methods-scope-and-static": {
+   "q": [
+    "s:0",
+    "cd:java:fn",
+    "s:1"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "pick",
+     "q": "Which describe {g}?",
+     "g": {
+      "a static method": [
+       "belongs to the class",
+       "Math.sqrt is one",
+       "is called with the class name"
+      ],
+      "an instance method": [
+       "needs an object",
+       "can use this",
+       "getAge() is one"
+      ]
+     }
+    },
+    {
+     "k": "sort",
+     "q": "int x is declared inside a for loop. Where can you use it?",
+     "l": [
+      "You can",
+      [
+       "in the body of this loop",
+       "in the loop condition",
+       "in an if inside the loop"
+      ]
+     ],
+     "r": [
+      "You cannot",
+      [
+       "after the loop",
+       "in another method",
+       "before the loop"
+      ]
+     ]
+    }
+   ]
+  },
+  "arrays": {
+   "q": [
+    "s:0",
+    "ix:java",
+    "ix:java:last",
+    "cd:java:list",
+    "s:1"
+   ],
+   "lab": "list:zero",
+   "d": [
+    {
+     "k": "line",
+     "c": [
+      [
+       "int[] a = new int[4]; Tap the line that throws an <b>exception</b>.",
+       [
+        "a[0] = 5;",
+        "a[3] = 9;",
+        "a[4] = 1;",
+        "a[a.length - 1] = 2;"
+       ],
+       2,
+       "The indexes are 0 to 3. a.length is 4."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Can you use an enhanced for loop?",
+     "l": [
+      "Yes",
+      [
+       "add up all items",
+       "find the largest value",
+       "count the zeros"
+      ]
+     ],
+     "r": [
+      "No",
+      [
+       "set every item to 0",
+       "go from the end to the start",
+       "print the index of an item"
+      ]
+     ]
+    }
+   ]
+  },
+  "arraylist": {
+   "q": [
+    "s:0",
+    "ix:jal",
+    "ix:jal:last",
+    "s:1"
+   ],
+   "lab": "list",
+   "d": [
+    {
+     "k": "line",
+     "c": [
+      [
+       "list is [4, 7, 9]. Tap the line that makes it <b>[4, 9]</b>.",
+       [
+        "list.set(1, 9);",
+        "list.remove(1);",
+        "list.add(1, 9);",
+        "list.get(1);"
+       ],
+       1,
+       "remove(1) takes out the item at index 1. The 9 moves to the left."
+      ],
+      [
+       "list is [4, 7, 9]. Tap the line that makes it <b>[4, 5, 7, 9]</b>.",
+       [
+        "list.add(5);",
+        "list.set(1, 5);",
+        "list.add(1, 5);",
+        "list.remove(1);"
+       ],
+       2,
+       "add with an index pushes the others to the right."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Array or ArrayList?",
+     "l": [
+      "Array",
+      [
+       "has .length",
+       "can hold int directly",
+       "uses a[i]"
+      ]
+     ],
+     "r": [
+      "ArrayList",
+      [
+       "has .size()",
+       "can grow",
+       "holds Integer objects",
+       "uses .get(i)"
+      ]
+     ]
+    }
+   ]
+  },
+  "2d-arrays": {
+   "q": [
+    "s:0",
+    "ix:java:2d",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "list:grid",
+   "d": [
+    {
+     "k": "fm",
+     "q": "int[][] g = new int[{r}][{c}]; How many <b>elements</b> does it have?",
+     "v": {
+      "r": [
+       2,
+       8,
+       1
+      ],
+      "c": [
+       2,
+       8,
+       1
+      ]
+     },
+     "x": [
+      "Elements",
+      0,
+      70,
+      1,
+      ""
+     ],
+     "f": "r*c",
+     "k2": [
+      "{r} rows",
+      "{c} columns"
+     ],
+     "e": "{r} × {c} = {x}."
+    },
+    {
+     "k": "pick",
+     "q": "int[][] g = new int[3][5]; Which give {g}?",
+     "g": {
+      "3 (the rows)": [
+       "g.length",
+       "the number of inner arrays"
+      ],
+      "5 (the columns)": [
+       "g[0].length",
+       "g[2].length"
+      ],
+      "2 (the last row index)": [
+       "g.length - 1",
+       "3 - 1"
+      ]
+     }
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the line that must <b>change</b> to visit every element.",
+       [
+        "for (int r = 0; r < g.length; r++) {",
+        "  for (int c = 0; c < g.length; c++) {",
+        "    sum += g[r][c];",
+        "  }",
+        "}"
+       ],
+       1,
+       "The inner loop needs the number of columns: g[0].length."
+      ]
+     ]
+    }
+   ]
+  },
+  "searching-and-sorting": {
+   "q": [
+    "s:0",
+    "bs:15",
+    "srt:sel:6",
+    "srt:ins:6",
+    "s:1"
+   ],
+   "lab": "sorting",
+   "d": [
+    {
+     "k": "cv",
+     "p_": "sortgrow"
+    },
+    {
+     "k": "fm",
+     "q": "Merge sort cuts {n} items in half until each part has one. How many <b>levels</b> of halving are there?",
+     "v": {
+      "n": [
+       8,
+       16,
+       32,
+       64
+      ]
+     },
+     "x": [
+      "Levels",
+      0,
+      10,
+      1,
+      ""
+     ],
+     "f": "Math.log2(n)",
+     "k2": [
+      "{n} items"
+     ],
+     "e": "2 to the power of {x} is {n}."
+    }
+   ]
+  },
+  "recursion": {
+   "q": [
+    "s:0",
+    "cd:java:rec",
+    "s:1"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the <b>base case</b>.",
+       [
+        "public static int f(int n) {",
+        "  if (n == 0) return 1;",
+        "  int r = f(n - 1);",
+        "  return n * r;",
+        "}"
+       ],
+       1,
+       "Here the method does not call itself, so the chain of calls ends."
+      ],
+      [
+       "This method never ends. Tap the line that must <b>change</b>.",
+       [
+        "public static int sum(int n) {",
+        "  if (n == 0) return 0;",
+        "  return n + sum(n);",
+        "}"
+       ],
+       2,
+       "The argument must get closer to the base case: sum(n - 1)."
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "f(3) calls f(2), and so on down to f(0). In which order do the calls <b>finish</b>?",
+     "i": [
+      "f(0)",
+      "f(1)",
+      "f(2)",
+      "f(3)"
+     ]
+    }
+   ]
+  },
+  "text-files-wrappers-and-data": {
+   "q": [
+    "s:0",
+    "cd:java:list",
+    "s:1"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the line that <b>opens</b> the text file.",
+       [
+        "Scanner in = new Scanner(new File(\"a.txt\"));",
+        "while (in.hasNext()) {",
+        "  String w = in.next();",
+        "}",
+        "in.close();"
+       ],
+       0,
+       "The Scanner reads from the File object."
+      ],
+      [
+       "Tap the line that checks if there is <b>more to read</b>.",
+       [
+        "Scanner in = new Scanner(f);",
+        "while (in.hasNext()) {",
+        "  System.out.println(in.next());",
+        "}"
+       ],
+       1,
+       "Without this check, next() throws an exception at the end of the file."
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "What does <b>Integer.parseInt(\"{s}\") + 1</b> give?",
+     "v": {
+      "s": [
+       7,
+       12,
+       19,
+       30,
+       41
+      ]
+     },
+     "x": [
+      "Result",
+      0,
+      50,
+      1,
+      ""
+     ],
+     "f": "Number(s)+1",
+     "k2": [
+      "\"{s}\" is a String"
+     ],
+     "e": "The String becomes the int {s}, then 1 is added: {x}."
+    }
+   ]
+  }
+ },
+ "p": {
+  "jclass": {
+   "t": "A class in Java",
+   "b": "<rect x='4' y='4' width='352' height='232' rx='8' fill='#f6f8fb' stroke='#2b3a33' stroke-width='2'/><text x='10' y='226' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>}</text>",
+   "p": [
+    [
+     "hed",
+     "class header",
+     "names the class",
+     "<rect x='8' y='8' width='170' height='24' rx='4' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.6'/><text x='13' y='21' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>public class Dog {</text>",
+     262,
+     20
+    ],
+    [
+     "ins",
+     "instance variable",
+     "stores data for each object",
+     "<rect x='28' y='36' width='156' height='24' rx='4' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.6'/><text x='33' y='49' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>private int age;</text>",
+     262,
+     48
+    ],
+    [
+     "con",
+     "constructor",
+     "sets up a new object",
+     "<rect x='28' y='66' width='230' height='50' rx='4' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.6'/><text x='33' y='78' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>public Dog(int a) {</text><text x='33' y='95' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>  age = a; }</text>",
+     304,
+     92
+    ],
+    [
+     "acc",
+     "accessor method",
+     "gives back a value and changes nothing",
+     "<rect x='28' y='122' width='230' height='44' rx='4' fill='#f7b5a6' stroke='#2b3a33' stroke-width='1.6'/><text x='33' y='134' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>public int getAge() {</text><text x='33' y='152' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>  return age; }</text>",
+     306,
+     144
+    ],
+    [
+     "mut",
+     "mutator method",
+     "changes the data of the object",
+     "<rect x='28' y='172' width='230' height='44' rx='4' fill='#d9b8ec' stroke='#2b3a33' stroke-width='1.6'/><text x='33' y='184' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>public void birthday() {</text><text x='33' y='202' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>  age++; }</text>",
+     306,
+     194
+    ]
+   ]
+  },
+  "sortgrow": {
+   "x": "items in the list",
+   "y": "steps",
+   "p": [
+    [
+     0,
+     2
+    ],
+    [
+     20,
+     5
+    ],
+    [
+     40,
+     16
+    ],
+    [
+     60,
+     36
+    ],
+    [
+     80,
+     63
+    ],
+    [
+     100,
+     97
+    ]
+   ],
+   "c": [
+    [
+     "Blue: selection sort. Red: merge sort. Move the ball to where <b>merge sort is much faster</b>.",
+     78,
+     100,
+     "Selection sort compares nearly every pair, so its steps grow with the square of the length."
+    ],
+    [
+     "Blue: selection sort. Red: merge sort. Move the ball to where <b>both take about the same time</b>.",
+     0,
+     24,
+     "For short lists even a simple sort is quick."
+    ]
+   ],
+   "sm": 1,
+   "p2": [
+    [
+     0,
+     2
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     40,
+     11
+    ],
+    [
+     60,
+     17
+    ],
+    [
+     80,
+     23
+    ],
+    [
+     100,
+     30
+    ]
+   ],
+   "h": "Compare the height of the two lines above each other."
+  }
+ }
+}

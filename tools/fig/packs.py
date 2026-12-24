@@ -12,6 +12,9 @@ Run by build_num.py. The text file, one block for each unit (written for the cur
    spot picture (sets/pics_*.py) [- part,part = not asked]     web name (sets/pics_*.py)     cv name (sets/pics_*.py)
   social studies (fig-soc.js, sets/pics_soc*.py):
    map name [- not asked] [+ only these asked]        mapg name | Question with {g}? | Group = key,key | -Group ... | !Group = explanation
+  computing (fig-cs.js, sets/pics_cs.py):
+   tree Question 1 | Question after yes | Question after no | yes-yes; yes-no; no-yes; no-no        (items with @picture)
+   line Question => code ¶ *the line to tap ¶   indented code ! explanation | Question => ...
    tl from,to,step | 1776=Event ! note | -3100=Event         sd Situation => d+ ! why      ll Paris=48.9,2.4      cg Place | t = 12 numbers | r = 12 numbers | !note"""
 import glob, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(H, "..", ".."); OUT = os.path.join(ROOT, "site/worksheets/inc/fig")
@@ -20,7 +23,9 @@ PACK = {("us", "science"): ("en-sci", ["fig-set", "fig-sci"], {"grp": "us"}), ("
         ("au", "science"): ("en-au-sci", ["fig-set", "fig-sci"], {"hemi": "s", "grp": "au", "sep": 10000, "th": "\u00a0"})}
 PACK[("us", "social-studies")] = ("en-soc", ["fig-set", "fig-soc"], {"cur": "$", "grp": "us"})
 for _s in ("history", "geography"): PACK[("uk", _s)] = ("en-gb-soc", ["fig-set", "fig-soc"], {"cur": "£", "grp": "uk"})
-import pics_sci, pics_soc
+PACK[("us", "computer-science")] = ("en-cs", ["fig-set", "fig-cs"], {"grp": "us"})
+import pics_sci, pics_soc, pics_cs
+pics_sci.PIC.update(pics_cs.PIC); pics_sci.CV.update(pics_cs.CV); pics_sci.IC.update(pics_cs.IC)
 pics_sci.PIC.update(pics_soc.PIC); pics_sci.CV.update(pics_soc.CV)
 for _k, (_n, _w) in pics_soc.REWORD.items(): pics_sci.PIC[_k] = pics_sci.PIC[_n][:2] + ([(a[0],) + _w[a[0]] + tuple(a[3:]) for a in pics_sci.PIC[_n][2]],)
 ICON, BAD = {}, []
@@ -40,7 +45,7 @@ def num(x):
     x = x.strip()
     try: return int(x)
     except ValueError:
-        try: return float(x)
+        try: return float(x) if re.match(r'[-+.]?\d', x) else x
         except ValueError: return x
 GB = [("colored", "coloured"), ("color", "colour"), ("vapor", "vapour"), ("fertiliz", "fertilis"), ("esophagus", "oesophagus"), ("behavior", "behaviour"), ("depolariz", "depolaris"), ("repolariz", "repolaris"), ("neutraliz", "neutralis"), ("toward ", "towards ")]
 def loc(cc, s): 
@@ -139,6 +144,17 @@ def parse(ln, cc, w):
             if b.strip() not in ("s+", "s-", "d+", "d-") or not e: bad("sd")
         return d
     if k == "ll": return {"k": k, "v": [[x.split("=")[0]] + [num(y) for y in x.split("=")[1].split(",")] for x in p]}
+    if k == "tree":
+        d = {"k": k, "t": p[:3], "i": items(p[3])}
+        if len(d["i"]) != 4: bad("4 ends")
+        return d
+    if k == "line":
+        d = {"k": k, "c": []}
+        for x in re.split(r" \| (?=[^|]*? => )", r.strip()):
+            a, _, b = x.partition(" => "); b, _, e = b.rpartition(" ! "); L = b.split(" ¶ "); t = [i for i, y in enumerate(L) if y.lstrip().startswith("*")]
+            if len(t) != 1 or not e or not 3 <= len(L) <= 9 or max(map(len, L)) > 46: bad("line %d %d" % (len(t), max(map(len, L)))); continue
+            L[t[0]] = L[t[0]].replace("*", "", 1); d["c"].append([a.strip(), [y.rstrip() for y in L], t[0], e.strip()])
+        return d
     if k == "cg":
         d = {"k": k, "n": p[0]}
         for x in p[1:]:
@@ -158,7 +174,7 @@ def picture(cc, k, n):
     if k == "cv": return json.loads(loc(cc, json.dumps(pics_sci.CV[n], ensure_ascii=False)))
     t, b, p = pics_sci.PIC[n]
     return {"t": loc(cc, t), "b": b, "p": [[x[0], loc(cc, x[1]), loc(cc, x[2])] + list(x[3:]) for x in p]}
-LABW = {"ptable": ["el_", "famC_"], "atom": ["el_"], "motion": ["axD", "axT", "axV"], "light": ["mat_"], "phs": ["phList"], "decay": ["axDay"], "plates": ["plEx_", "plA_"], "sky": ["east"], "states": ["sta_"], "space": ["sea_", "ph_", "phEx_", "home", "other"], "compass": ["c_"]}       # labs that draw with the words of a question type
+LABW = {"ptable": ["el_", "famC_"], "atom": ["el_"], "motion": ["axD", "axT", "axV"], "light": ["mat_"], "phs": ["phList"], "decay": ["axDay"], "plates": ["plEx_", "plA_"], "sky": ["east"], "states": ["sta_"], "space": ["sea_", "ph_", "phEx_", "home", "other"], "compass": ["c_"], "logic": ["gAND", "gOR", "gNOT", "gXOR", "gNAND", "gNOR"], "wheel": ["czK", "czC", "czP"], "list": ["ixW", "ixS"], "tree": ["yes", "no"]}       # labs that draw with the words of a question type
 def words_of(js):
     """type -> the word keys it can use, from the source of the scripts"""
     K = {}; common = set("tipTap tipDrag check hint handle part".split())
@@ -204,6 +220,8 @@ def build(dump, parse_words):
                 if y["lab"] == "globe" or y.get("w"): y["w"] = 1; x["p"]["#world"] = {"d": pics_soc.world_bg()}
                 if not y["lab"] and any(d["k"] in ("map", "tl", "cv") for d in y["d"]): y["lab"] = "parts"      # something to explore: always show it under the quiz
                 if y["lab"].split(":")[0] == "parts" and not any(d["k"] in ("spot", "map", "mapg", "tl", "cv") for d in y["d"]): BAD.append("%s/%s/%s: nothing to explore for parts" % (cc, g, k))
+                if y["lab"].split(":")[0] == "tree" and not any(d["k"] == "tree" for d in y["d"]): BAD.append("%s/%s/%s: no tree for the lab" % (cc, g, k))
+                if y["lab"].split(":")[0] == "trace" and not any(q[:3] == "cd:" for q in y["q"]): BAD.append("%s/%s/%s: no code for the lab" % (cc, g, k))
                 if not y["q"]: BAD.append("%s/%s/%s: no question" % (cc, g, k))
             dump("%s/p/%s-%s-%s.json" % (OUT, cc, subj, g), {"w": lang, "js": js, "o": o, "u": x["u"], "p": x["p"]})
         allu = {os.path.relpath(p, os.path.join(ROOT, "content", cc, subj))[:-5] for p in glob.glob(os.path.join(ROOT, "content", cc, subj, "*/*.json"))}

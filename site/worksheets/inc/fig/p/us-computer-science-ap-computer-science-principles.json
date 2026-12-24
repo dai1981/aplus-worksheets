@@ -1,0 +1,1198 @@
+{
+ "w": "en-cs",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "us"
+ },
+ "u": {
+  "collaboration-and-program-design": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "tree",
+     "t": [
+      "Do you know who will use the program?",
+      "Is there a prototype?",
+      "Can you ask some users?"
+     ],
+     "i": [
+      "test it with users",
+      "build a prototype",
+      "interview them first",
+      "study similar programs"
+     ]
+    },
+    {
+     "k": "order",
+     "q": "One round of an iterative design.",
+     "i": [
+      "investigate what users need",
+      "design",
+      "build a prototype",
+      "test it with users",
+      "use the results for the next round"
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Which are {g}?",
+     "g": {
+      "functional requirements": [
+       "the user can log in",
+       "the map shows the nearest stop",
+       "scores are saved"
+      ],
+      "signs of good documentation": [
+       "a comment says why, not what",
+       "the source of borrowed code is named",
+       "each procedure is described"
+      ]
+     }
+    },
+    {
+     "k": "sort",
+     "q": "What does working in pairs or teams change?",
+     "l": [
+      "More likely",
+      [
+       "different points of view",
+       "errors found early",
+       "ideas nobody had alone"
+      ]
+     ],
+     "r": [
+      "Less likely",
+      [
+       "bias stays hidden",
+       "code only one person understands",
+       "one forgotten user group"
+      ]
+     ]
+    }
+   ]
+  },
+  "identifying-and-correcting-errors": {
+   "q": [
+    "s:0",
+    "cd:csp:if",
+    "s:1"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "pick",
+     "q": "Which are {g}?",
+     "g": {
+      "syntax errors": [
+       "a missing }",
+       "DISPLY(\"hi\")",
+       "IF without a condition"
+      ],
+      "logic errors": [
+       "> in place of <",
+       "the average divides by the wrong number",
+       "the total starts at 1"
+      ],
+      "run-time errors": [
+       "dividing by zero",
+       "reading item 11 of 10"
+      ]
+     }
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "The code should show the larger number. Tap the <b>logic error</b>.",
+       [
+        "IF (a > b) {",
+        "  DISPLAY(b)",
+        "} ELSE {",
+        "  DISPLAY(b)",
+        "}"
+       ],
+       1,
+       "If a is larger, a has to be shown."
+      ],
+      [
+       "count should be the number of passes over 60. Tap the <b>error</b>.",
+       [
+        "count ← 0",
+        "FOR EACH s IN scores {",
+        "  IF (s > 60) {",
+        "    count ← 1",
+        "  }",
+        "}"
+       ],
+       3,
+       "count is set to 1 again and again. It must be count ← count + 1."
+      ]
+     ]
+    }
+   ]
+  },
+  "binary-numbers-and-overflow": {
+   "q": [
+    "s:0",
+    "bin:8",
+    "badd:6:of",
+    "badd:8",
+    "s:1"
+   ],
+   "lab": "bits:add",
+   "d": [
+    {
+     "k": "fm",
+     "q": "What is the largest number that fits into <b>{b} bits</b>?",
+     "v": {
+      "b": [
+       3,
+       8,
+       1
+      ]
+     },
+     "x": [
+      "Number",
+      0,
+      255,
+      1,
+      ""
+     ],
+     "f": "Math.pow(2,b)-1",
+     "k2": [
+      "{b} bits"
+     ],
+     "e": "All {b} bits are 1. That is 2 to the power of {b}, minus 1: {x}."
+    },
+    {
+     "k": "sort",
+     "q": "What kind of error is it?",
+     "l": [
+      "Overflow",
+      [
+       "255 + 1 in 8 bits",
+       "a view counter turns negative",
+       "the year counter runs out of digits"
+      ]
+     ],
+     "r": [
+      "Rounding",
+      [
+       "0.1 + 0.2 is not exactly 0.3",
+       "1/3 has no exact form",
+       "tiny errors in a long sum"
+      ]
+     ]
+    }
+   ]
+  },
+  "data-compression": {
+   "q": [
+    "s:0",
+    "px:7:rle",
+    "s:1"
+   ],
+   "lab": "pixels:paint",
+   "d": [
+    {
+     "k": "sort",
+     "q": "Choose the compression.",
+     "l": [
+      "Lossless",
+      [
+       "you must get the original back",
+       "a text message",
+       "a program file"
+      ]
+     ],
+     "r": [
+      "Lossy",
+      [
+       "the file must be as small as possible",
+       "a photo for a preview",
+       "streaming over a slow line"
+      ]
+     ]
+    },
+    {
+     "k": "ud",
+     "c": [
+      [
+       "A picture has long runs of one color",
+       [
+        [
+         "size after run-length coding",
+         "d"
+        ],
+        [
+         "quality",
+         "s"
+        ]
+       ],
+       "Long runs turn into one short code."
+      ],
+      [
+       "You choose stronger lossy compression",
+       [
+        [
+         "size",
+         "d"
+        ],
+        [
+         "quality",
+         "d"
+        ]
+       ],
+       "What was thrown away cannot be brought back."
+      ],
+      [
+       "A file is packed without loss and unpacked again",
+       [
+        [
+         "difference from the original",
+         "s"
+        ],
+        [
+         "number of pixels",
+         "s"
+        ]
+       ],
+       "Lossless means: every bit comes back."
+      ]
+     ]
+    }
+   ]
+  },
+  "extracting-information-from-data": {
+   "q": [
+    "s:0",
+    "db:w:and",
+    "sh:max",
+    "s:1"
+   ],
+   "lab": "cells",
+   "d": [
+    {
+     "k": "pick",
+     "q": "Which are {g}?",
+     "g": {
+      "metadata of a photo": [
+       "the time it was taken",
+       "the GPS location",
+       "the size of the file",
+       "the camera model"
+      ],
+      "the data itself": [
+       "the colors of the pixels",
+       "the faces in the picture",
+       "the sky"
+      ]
+     },
+     "ask": [
+      "metadata of a photo"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Can this be answered with a list of all orders (item, date, price)?",
+     "l": [
+      "Yes",
+      [
+       "Which month had most sales?",
+       "What is the average price?",
+       "Which item sold best?"
+      ]
+     ],
+     "r": [
+      "No",
+      [
+       "Why did people buy it?",
+       "Were buyers happy?",
+       "How old are the buyers?"
+      ]
+     ]
+    }
+   ]
+  },
+  "variables-and-expressions": {
+   "q": [
+    "s:0",
+    "cd:csp:seq:div",
+    "ix:csp"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "fm",
+     "q": "What does <b>{a} MOD {b}</b> give?",
+     "v": {
+      "a": [
+       11,
+       40,
+       1
+      ],
+      "b": [
+       3,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "Result",
+      0,
+      9,
+      1,
+      ""
+     ],
+     "f": "a%b",
+     "k2": [
+      "{a} MOD {b}"
+     ],
+     "e": "{b} goes into {a} and leaves {x}. MOD gives the remainder."
+    }
+   ]
+  },
+  "boolean-expressions-and-conditionals": {
+   "q": [
+    "s:0",
+    "cd:csp:if",
+    "tt:csp:2",
+    "gt:2"
+   ],
+   "lab": "logic",
+   "d": [
+    {
+     "k": "zone",
+     "z": [
+      [
+       "A",
+       34
+      ],
+      [
+       "B",
+       33
+      ],
+      [
+       "C",
+       33
+      ]
+     ],
+     "c": [
+      [
+       "IF (t > 80) {A} ELSE { IF (t > 60) {B} ELSE {C} }. Which part runs for <b>t = 75</b>?",
+       "B",
+       "75 > 80 is false, so the ELSE block runs. There, 75 > 60 is true."
+      ],
+      [
+       "IF (t > 80) {A} ELSE { IF (t > 60) {B} ELSE {C} }. Which part runs for <b>t = 60</b>?",
+       "C",
+       "60 > 60 is false. The boundary belongs to C."
+      ],
+      [
+       "IF (t > 80) {A} ELSE { IF (t > 60) {B} ELSE {C} }. Which part runs for <b>t = 95</b>?",
+       "A",
+       "The first condition is already true."
+      ]
+     ],
+     "ends": [
+      "first block",
+      "last block"
+     ]
+    }
+   ]
+  },
+  "iteration": {
+   "q": [
+    "s:0",
+    "cd:csp:un",
+    "cd:csp:nest",
+    "s:1"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "sort",
+     "q": "x ← 5, then REPEAT UNTIL (<b>condition</b>). Does the body run at least once?",
+     "l": [
+      "It runs",
+      [
+       "x > 10",
+       "x = 0",
+       "x < 5"
+      ]
+     ],
+     "r": [
+      "It never runs",
+      [
+       "x = 5",
+       "x > 3",
+       "x ≤ 5"
+      ]
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "The loop never stops. Tap the line that must <b>change</b>.",
+       [
+        "n ← 10",
+        "REPEAT UNTIL (n = 0) {",
+        "  DISPLAY(n)",
+        "  n ← n - 3",
+        "}"
+       ],
+       3,
+       "10, 7, 4, 1, −2: n jumps over 0. Subtract 1, or stop at n ≤ 0."
+      ]
+     ]
+    }
+   ]
+  },
+  "developing-algorithms": {
+   "q": [
+    "s:0",
+    "rob:csp:6",
+    "rob:crep",
+    "s:1"
+   ],
+   "lab": "robot:turns",
+   "d": [
+    {
+     "k": "pick",
+     "q": "Which algorithms can be {g}?",
+     "g": {
+      "combined to find an average": [
+       "add up all numbers",
+       "count the numbers",
+       "divide two numbers"
+      ],
+      "not needed": [
+       "find the largest",
+       "sort the list",
+       "reverse the list"
+      ]
+     },
+     "ask": [
+      "combined to find an average"
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Order the lines: find the maximum of a list.",
+     "i": [
+      "max ← list[1]",
+      "FOR EACH item IN list",
+      "IF (max < item)",
+      "max ← item",
+      "DISPLAY(max)"
+     ]
+    }
+   ]
+  },
+  "lists": {
+   "q": [
+    "s:0",
+    "ix:csp",
+    "cd:csp:list",
+    "ix:csp:last"
+   ],
+   "lab": "list:one",
+   "d": [
+    {
+     "k": "line",
+     "c": [
+      [
+       "list is [3, 8, 5]. Tap the line that makes it <b>[3, 9, 8, 5]</b>.",
+       [
+        "list[2] ← 9",
+        "APPEND(list, 9)",
+        "INSERT(list, 2, 9)",
+        "REMOVE(list, 2)"
+       ],
+       2,
+       "INSERT moves the items from position 2 one place to the right."
+      ],
+      [
+       "list is [3, 8, 5]. Tap the line that makes it <b>[3, 5]</b>.",
+       [
+        "REMOVE(list, 1)",
+        "REMOVE(list, 2)",
+        "list[2] ← 5",
+        "INSERT(list, 2, 5)"
+       ],
+       1,
+       "REMOVE takes out the item at index 2, the 8."
+      ]
+     ]
+    }
+   ]
+  },
+  "procedures-and-libraries": {
+   "q": [
+    "s:0",
+    "cd:csp:fn:fl",
+    "s:1"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "pick",
+     "q": "Which are {g}?",
+     "g": {
+      "reasons to write procedures": [
+       "code can be used again",
+       "the program is easier to read",
+       "a change is made in one place"
+      ],
+      "not true": [
+       "the program needs no testing",
+       "the code always runs faster",
+       "variables are not needed"
+      ]
+     },
+     "ask": [
+      "reasons to write procedures"
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the <b>call</b> of the procedure.",
+       [
+        "PROCEDURE double(n) {",
+        "  RETURN(n * 2)",
+        "}",
+        "x ← double(7)",
+        "DISPLAY(x)"
+       ],
+       3,
+       "7 is the argument. The result 14 goes to x."
+      ]
+     ]
+    }
+   ]
+  },
+  "searching-and-algorithmic-efficiency": {
+   "q": [
+    "s:0",
+    "bs:15",
+    "bs:7",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "search",
+   "d": [
+    {
+     "k": "cv",
+     "p_": "searchgrow"
+    },
+    {
+     "k": "fm",
+     "q": "At most how many checks does binary search need for <b>{n} items</b>?",
+     "v": {
+      "n": [
+       7,
+       15,
+       31,
+       63,
+       127
+      ]
+     },
+     "x": [
+      "Checks",
+      0,
+      10,
+      1,
+      ""
+     ],
+     "f": "Math.log2(n+1)",
+     "k2": [
+      "{n} items"
+     ],
+     "e": "Each check halves what is left. After {x} checks nothing is left."
+    },
+    {
+     "k": "sort",
+     "q": "Reasonable time? (n = size of the input)",
+     "l": [
+      "Reasonable",
+      [
+       "n steps",
+       "n² steps",
+       "log n steps",
+       "n³ steps"
+      ]
+     ],
+     "r": [
+      "Unreasonable",
+      [
+       "2ⁿ steps",
+       "n! steps",
+       "3ⁿ steps"
+      ]
+     ]
+    }
+   ]
+  },
+  "simulations-and-random-values": {
+   "q": [
+    "s:0",
+    "vl:rnd:csp",
+    "s:1"
+   ],
+   "lab": "random",
+   "d": [
+    {
+     "k": "pick",
+     "q": "A flight simulator is a simulation. Which are {g}?",
+     "g": {
+      "good reasons to simulate": [
+       "a crash hurts nobody",
+       "it is cheaper",
+       "you can repeat it",
+       "rare weather can be tried"
+      ],
+      "limits": [
+       "it leaves out details",
+       "the programmer’s assumptions may be wrong",
+       "results are only as good as the model"
+      ]
+     },
+     "ask": [
+      "good reasons to simulate"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "RANDOM(1, {n}) runs many times. In about how many <b>percent</b> of the tries does it give 1?",
+     "v": {
+      "n": [
+       2,
+       4,
+       5,
+       10,
+       20
+      ]
+     },
+     "x": [
+      "Percent",
+      0,
+      60,
+      1,
+      "%"
+     ],
+     "f": "100/n",
+     "k2": [
+      "RANDOM(1, {n})"
+     ],
+     "e": "All {n} numbers are equally likely: 100 ÷ {n} = {x} %."
+    }
+   ]
+  },
+  "the-internet": {
+   "q": [
+    "s:0",
+    "pk",
+    "nw:reach",
+    "s:1"
+   ],
+   "lab": "network:send",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "layers"
+    },
+    {
+     "k": "pick",
+     "q": "Which are true about {g}?",
+     "g": {
+      "the internet": [
+       "a network of networks",
+       "open standards",
+       "packets may arrive out of order"
+      ],
+      "the World Wide Web": [
+       "pages and links",
+       "uses HTTP",
+       "is opened with a browser"
+      ]
+     }
+    }
+   ]
+  },
+  "fault-tolerance": {
+   "q": [
+    "s:0",
+    "nw:cut",
+    "nw:reach"
+   ],
+   "lab": "network:cut",
+   "d": [
+    {
+     "k": "ud",
+     "c": [
+      [
+       "You add more connections between the same devices",
+       [
+        [
+         "fault tolerance",
+         "u"
+        ],
+        [
+         "cost",
+         "u"
+        ]
+       ],
+       "Redundancy costs money but keeps the network alive."
+      ],
+      [
+       "One device in a ring with no other connections fails twice",
+       [
+        [
+         "devices that can be reached",
+         "d"
+        ],
+        [
+         "ways to send data",
+         "d"
+        ]
+       ],
+       "Two breaks cut a ring into parts."
+      ]
+     ]
+    }
+   ]
+  },
+  "parallel-and-distributed-computing": {
+   "q": [
+    "s:0",
+    "pa",
+    "s:1"
+   ],
+   "lab": "parallel",
+   "d": [
+    {
+     "k": "fm",
+     "q": "A program needs {a} s one after the other and {b} s in parallel. What is the <b>speedup</b>?",
+     "v": {
+      "a": [
+       60,
+       80,
+       120,
+       200
+      ],
+      "b": [
+       20,
+       40
+      ]
+     },
+     "x": [
+      "Speedup",
+      0,
+      10,
+      1,
+      ""
+     ],
+     "f": "a/b",
+     "no": "a%b",
+     "k2": [
+      "sequential: {a} s",
+      "parallel: {b} s"
+     ],
+     "e": "{a} ÷ {b} = {x}."
+    },
+    {
+     "k": "cv",
+     "p_": "amdahl"
+    }
+   ]
+  },
+  "beneficial-and-harmful-effects": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "tree",
+     "t": [
+      "Was this effect planned?",
+      "Is it good for everyone?",
+      "Is it good for some people?"
+     ],
+     "i": [
+      "keep it and explain it",
+      "ask who is left out",
+      "share the surprise",
+      "change the program"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "A social app shows you posts it thinks you will like.",
+     "l": [
+      "Benefit",
+      [
+       "you find people with your hobby",
+       "small creators are seen",
+       "help spreads fast"
+      ]
+     ],
+     "r": [
+      "Harm",
+      [
+       "you see only one opinion",
+       "false news spreads",
+       "it is hard to stop scrolling"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "What widens or narrows the digital divide? Tap what {g}.",
+     "g": {
+      "narrows it": [
+       "free Wi-Fi in libraries",
+       "laptops lent by schools",
+       "low-cost internet plans",
+       "websites that work with a screen reader"
+      ],
+      "widens it": [
+       "homework only online",
+       "services without a phone number",
+       "high prices in rural areas"
+      ]
+     }
+    }
+   ]
+  },
+  "computing-bias-and-crowdsourcing": {
+   "q": [
+    "s:0",
+    "s:1"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "pick",
+     "q": "Which are {g}?",
+     "g": {
+      "sources of bias": [
+       "training photos of only one skin tone",
+       "survey of one neighborhood",
+       "a rule that favors past customers"
+      ],
+      "examples of crowdsourcing": [
+       "volunteers map a disaster area",
+       "people sort galaxy photos",
+       "a free online encyclopedia",
+       "many small donations for a project"
+      ]
+     }
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Does the training data show all kinds of users?",
+      "Was it tested with real people?",
+      "Can you collect more data?"
+     ],
+     "i": [
+      "release it and keep checking",
+      "test it first",
+      "add the missing groups",
+      "tell users about its limits"
+     ]
+    }
+   ]
+  },
+  "legal-and-ethical-concerns": {
+   "q": [
+    "s:0",
+    "s:1"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "sort",
+     "q": "May you use it in your project?",
+     "l": [
+      "Yes",
+      [
+       "your own drawing",
+       "a Creative Commons photo, with credit",
+       "a very old painting",
+       "an open source library, by its license"
+      ]
+     ],
+     "r": [
+      "Not without permission",
+      [
+       "a singer’s new song",
+       "a movie clip on your sales page",
+       "a photo from a stranger’s profile"
+      ]
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Is the work your own?",
+      "Did you use parts by others?",
+      "Does a license allow it?"
+     ],
+     "i": [
+      "name the parts by others",
+      "share it as you like",
+      "use it and give credit",
+      "ask for permission"
+     ]
+    }
+   ]
+  },
+  "safe-computing": {
+   "q": [
+    "s:0",
+    "cz:crack",
+    "s:1"
+   ],
+   "lab": "wheel",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "phish"
+    },
+    {
+     "k": "pick",
+     "q": "Which are {g}?",
+     "g": {
+      "personally identifiable information (PII)": [
+       "Social Security number",
+       "date of birth",
+       "home address",
+       "fingerprint"
+      ],
+      "factors for multifactor login": [
+       "something you know",
+       "something you have",
+       "something you are"
+      ],
+      "other": [
+       "number of open tabs",
+       "screen size",
+       "battery level"
+      ]
+     },
+     "ask": [
+      "personally identifiable information (PII)",
+      "factors for multifactor login"
+     ]
+    }
+   ]
+  }
+ },
+ "p": {
+  "searchgrow": {
+   "x": "items in the list",
+   "y": "checks (worst case)",
+   "p": [
+    [
+     0,
+     2
+    ],
+    [
+     100,
+     96
+    ]
+   ],
+   "c": [
+    [
+     "Blue: linear search. Red: binary search. Move the ball to where linear search needs <b>about as few checks</b> as binary search.",
+     0,
+     14,
+     "In very short lists the difference is tiny. The gap opens as the list gets longer."
+    ],
+    [
+     "Blue: linear search. Red: binary search. Move the ball to where binary search <b>saves the most checks</b>.",
+     80,
+     100,
+     "The longer the list, the wider the gap: linear search grows with the list, binary search adds one check each time the list doubles."
+    ]
+   ],
+   "p2": [
+    [
+     0,
+     2
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     50,
+     19
+    ],
+    [
+     100,
+     22
+    ]
+   ],
+   "h": "Compare the height of the two lines above each other."
+  },
+  "layers": {
+   "t": "The four layers",
+   "b": "<path d='M44,20V214M36,204L44,216L52,204' fill='none' stroke='#6b7a84' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><text x='24' y='118' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>send</text><path d='M316,218V24M308,34L316,22L324,34' fill='none' stroke='#6b7a84' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><text x='340' y='118' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>get</text>",
+   "p": [
+    [
+     "app",
+     "application layer",
+     "works with the programs you use, such as a browser (HTTP) or mail (SMTP)",
+     "<rect x='70' y='14' width='220' height='44' rx='6' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/><text x='180' y='37' font-size='18' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Application</text>",
+     180,
+     66
+    ],
+    [
+     "tra",
+     "transport layer",
+     "splits the message into packets and numbers them (TCP)",
+     "<rect x='70' y='68' width='220' height='44' rx='6' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.2'/><text x='180' y='91' font-size='18' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Transport</text>",
+     180,
+     120
+    ],
+    [
+     "int",
+     "internet layer",
+     "adds the IP addresses and finds the route (IP)",
+     "<rect x='70' y='122' width='220' height='44' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='180' y='145' font-size='18' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Internet</text>",
+     180,
+     174
+    ],
+    [
+     "lnk",
+     "link layer",
+     "moves the bits over the cable or by radio (Ethernet, Wi-Fi)",
+     "<rect x='70' y='176' width='220' height='44' rx='6' fill='#d9b8ec' stroke='#2b3a33' stroke-width='2.2'/><text x='180' y='199' font-size='18' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Link</text>",
+     180,
+     230
+    ]
+   ]
+  },
+  "amdahl": {
+   "x": "number of processors",
+   "y": "speedup",
+   "p": [
+    [
+     0,
+     6
+    ],
+    [
+     12,
+     44
+    ],
+    [
+     28,
+     70
+    ],
+    [
+     50,
+     82
+    ],
+    [
+     75,
+     87
+    ],
+    [
+     100,
+     89
+    ]
+   ],
+   "c": [
+    [
+     "Move the ball to where <b>one more processor helps a lot</b>.",
+     0,
+     20,
+     "The curve is steep here: the work that can be shared is split into fewer and fewer seconds."
+    ],
+    [
+     "Move the ball to where <b>more processors hardly help</b>.",
+     62,
+     100,
+     "The curve is almost flat: the part that must be done one step after the other now takes nearly all the time."
+    ]
+   ],
+   "sm": 1,
+   "h": "Where is the curve steep? Where is it flat?"
+  },
+  "phish": {
+   "t": "A message that wants to trick you",
+   "b": "<rect x='10' y='8' width='340' height='224' rx='8' fill='#fff' stroke='#2b3a33' stroke-width='2.6'/>",
+   "p": [
+    [
+     "sen",
+     "strange sender",
+     "does not match the company it claims to be",
+     "<rect x='18' y='16' width='324' height='28' rx='5' fill='#eef2f4' stroke='#2b3a33' stroke-width='1.6'/><text x='26' y='31' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>From: MyBank &lt;help@mybnk-333.biz&gt;</text>",
+     310,
+     54
+    ],
+    [
+     "hey",
+     "vague greeting",
+     "shows that the sender does not know your name",
+     "<text x='28' y='70' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='start' dominant-baseline='central'>Dear customer,</text><rect x='20' y='58' width='140' height='24' fill='transparent'/>",
+     200,
+     72
+    ],
+    [
+     "urg",
+     "false hurry",
+     "tries to stop you from thinking",
+     "<rect x='20' y='88' width='320' height='32' rx='5' fill='#fbe0da' stroke='#c94b2f' stroke-width='2'/><text x='180' y='105' font-size='17' font-weight='700' fill='#a3341c' text-anchor='middle' dominant-baseline='central'>Act NOW or lose your account!</text>",
+     304,
+     82
+    ],
+    [
+     "lin",
+     "link to a false site",
+     "leads to a page that steals your password",
+     "<text x='28' y='142' font-size='17' font-weight='700' fill='#1a5ca3' text-anchor='start' dominant-baseline='central'>Click here to log in</text><path d='M28,152H176' fill='none' stroke='#1a5ca3' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><rect x='20' y='128' width='164' height='28' fill='transparent'/>",
+     256,
+     144
+    ],
+    [
+     "ask",
+     "request for secrets",
+     "asks for something a real company never wants in a message",
+     "<rect x='20' y='162' width='206' height='26' rx='5' fill='#fff1d9' stroke='#d1800f' stroke-width='1.8'/><text x='28' y='176' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='start' dominant-baseline='central'>Send us your password</text>",
+     276,
+     176
+    ],
+    [
+     "att",
+     "attachment",
+     "may install malware when you open it",
+     "<rect x='20' y='196' width='150' height='28' rx='5' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2'/><text x='30' y='211' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>bill.pdf.exe</text>",
+     216,
+     212
+    ]
+   ]
+  }
+ }
+}

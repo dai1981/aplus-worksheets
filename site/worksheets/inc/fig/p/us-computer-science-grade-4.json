@@ -1,0 +1,596 @@
+{
+ "w": "en-cs",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "us"
+ },
+ "u": {
+  "variables-in-programs": {
+   "q": [
+    "s:0",
+    "cd:blk:set",
+    "cd:blk:rep",
+    "s:1"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "pick",
+     "q": "In a game, which {g}?",
+     "g": {
+      "should be variables": [
+       "the score",
+       "the lives left",
+       "the time left",
+       "the player’s name"
+      ],
+      "do not change": [
+       "the color of the sky",
+       "the name of the game",
+       "the number of days in a week"
+      ]
+     },
+     "ask": [
+      "should be variables"
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "The game starts with 3 lives. Tap the line with the bug.",
+       [
+        "set score to 0",
+        "change lives by 3",
+        "if touching ghost then",
+        "  change lives by -1"
+       ],
+       1,
+       "“Change” adds to the old value. At the start it must be “set lives to 3”."
+      ],
+      [
+       "A correct answer is worth 10 points. Tap the bug.",
+       [
+        "ask What is 6 × 7?",
+        "if answer = 42 then",
+        "  set score to 10",
+        "  say Correct!"
+       ],
+       2,
+       "“Set” throws away the old points. It must be “change score by 10”."
+      ],
+      [
+       "The timer should count down. Tap the bug.",
+       [
+        "set time to 30",
+        "repeat 30",
+        "  wait 1 second",
+        "  change time by 1"
+       ],
+       3,
+       "Changing by 1 counts up. It must be changed by −1."
+      ]
+     ]
+    }
+   ]
+  },
+  "selection-and-conditions": {
+   "q": [
+    "s:0",
+    "cd:blk:bif:repi",
+    "s:1"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "sort",
+     "q": "Condition: <b>age is at least 8</b>. True or false?",
+     "l": [
+      "True",
+      [
+       "age 8",
+       "age 9",
+       "age 12",
+       "age 40"
+      ]
+     ],
+     "r": [
+      "False",
+      [
+       "age 7",
+       "age 3",
+       "age 5",
+       "age 0"
+      ]
+     ]
+    },
+    {
+     "k": "zone",
+     "z": [
+      [
+       "free",
+       35
+      ],
+      [
+       "half price",
+       30
+      ],
+      [
+       "full price",
+       35
+      ]
+     ],
+     "c": [
+      [
+       "How much does a <b>3-year-old</b> pay? (Under 5 is free, 5 to 12 is half price.)",
+       "free",
+       "3 is less than 5, so the first condition is true."
+      ],
+      [
+       "How much does a <b>9-year-old</b> pay? (Under 5 is free, 5 to 12 is half price.)",
+       "half price",
+       "9 is not under 5, but it is not over 12."
+      ],
+      [
+       "How much does a <b>14-year-old</b> pay? (Under 5 is free, 5 to 12 is half price.)",
+       "full price",
+       "Neither of the first two conditions is true, so the “else” part runs."
+      ]
+     ],
+     "ends": [
+      "age 0",
+      "age 18"
+     ]
+    }
+   ]
+  },
+  "flowcharts": {
+   "q": [
+    "s:0",
+    "fl",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "pick",
+     "q": "Which steps go into {g}?",
+     "g": {
+      "a diamond (a question)": [
+       "Is it raining?",
+       "Is the number over 10?",
+       "Any homework left?",
+       "Is the door open?"
+      ],
+      "a rectangle (an action)": [
+       "add 5",
+       "open the door",
+       "play a sound",
+       "write the answer"
+      ]
+     }
+    },
+    {
+     "k": "order",
+     "q": "Put the shapes of this flowchart in order: a quiz question.",
+     "i": [
+      "Start",
+      "show the question",
+      "read the answer",
+      "Is it right?",
+      "add one point",
+      "Stop"
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Is the plant dry?",
+      "Is the can full?",
+      "Is it in the dark?"
+     ],
+     "i": [
+      "water it",
+      "fill the can",
+      "move it to the window",
+      "leave it alone"
+     ]
+    }
+   ]
+  },
+  "spreadsheets-and-formulas": {
+   "q": [
+    "s:0",
+    "sh:cell",
+    "sh:range",
+    "sh:max",
+    "s:1"
+   ],
+   "lab": "cells",
+   "d": [
+    {
+     "k": "fm",
+     "q": "Cell A1 holds {a} and cell A2 holds {b}. What does <b>=A1*A2</b> show?",
+     "v": {
+      "a": [
+       2,
+       9,
+       1
+      ],
+      "b": [
+       2,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "Result",
+      0,
+      90,
+      1,
+      ""
+     ],
+     "f": "a*b",
+     "k2": [
+      "A1 = {a}",
+      "A2 = {b}"
+     ],
+     "e": "The star means “times”: {a} × {b} = {x}."
+    },
+    {
+     "k": "pick",
+     "q": "Which are {g}?",
+     "g": {
+      "formulas": [
+       "=B2+B3",
+       "=SUM(A1:A5)",
+       "=C4*2",
+       "=D1-D2"
+      ],
+      "not formulas": [
+       "Total",
+       "45",
+       "B2+B3",
+       "Price in dollars"
+      ]
+     },
+     "ask": [
+      "formulas"
+     ]
+    }
+   ]
+  },
+  "how-search-engines-work": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "order",
+     "q": "How does a search engine work?",
+     "i": [
+      "crawlers follow links and read pages",
+      "the words go into an index",
+      "you type a search",
+      "matching pages are ranked",
+      "you see the results"
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Which can {g}?",
+     "g": {
+      "move a page up in the results": [
+       "many good sites link to it",
+       "it fits your words",
+       "it loads quickly",
+       "it is up to date"
+      ],
+      "not help": [
+       "the author likes it",
+       "it has a pink background",
+       "it is on your computer"
+      ]
+     },
+     "ask": [
+      "move a page up in the results"
+     ]
+    },
+    {
+     "k": "ud",
+     "c": [
+      [
+       "You add one more word to your search",
+       [
+        [
+         "number of results",
+         "d"
+        ],
+        [
+         "how well they fit",
+         "u"
+        ]
+       ],
+       "Fewer pages contain all of your words."
+      ],
+      [
+       "A page gets links from many trusted sites",
+       [
+        [
+         "its place in the results",
+         "u"
+        ],
+        [
+         "the length of the page",
+         "s"
+        ]
+       ],
+       "Links from good sites count like votes. The page itself does not change."
+      ],
+      [
+       "You put “quotation marks” around two words",
+       [
+        [
+         "number of results",
+         "d"
+        ],
+        [
+         "pages with both words apart",
+         "d"
+        ]
+       ],
+       "Now the words must stand next to each other."
+      ]
+     ]
+    },
+    {
+     "k": "spot",
+     "p_": "browser"
+    }
+   ]
+  },
+  "networks-and-packets": {
+   "q": [
+    "s:0",
+    "pk",
+    "nw:reach",
+    "s:1"
+   ],
+   "lab": "network:send",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "packet"
+    },
+    {
+     "k": "ud",
+     "c": [
+      [
+       "One cable in the network breaks, but there is another way",
+       [
+        [
+         "packets that arrive",
+         "s"
+        ],
+        [
+         "time they need",
+         "u"
+        ]
+       ],
+       "The packets take the longer way."
+      ],
+      [
+       "A file gets twice as big",
+       [
+        [
+         "number of packets",
+         "u"
+        ],
+        [
+         "size of one packet",
+         "s"
+        ]
+       ],
+       "Big files are cut into more packets, not into bigger ones."
+      ]
+     ]
+    }
+   ]
+  },
+  "digital-footprint-and-wellbeing": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "sort",
+     "q": "Who adds to your footprint?",
+     "l": [
+      "You do it",
+      [
+       "a comment you write",
+       "a photo you post",
+       "a review you leave"
+      ]
+     ],
+     "r": [
+      "It happens by itself",
+      [
+       "the sites you visit",
+       "your location",
+       "the time you log in"
+      ]
+     ]
+    },
+    {
+     "k": "zone",
+     "z": [
+      [
+       "too short",
+       30
+      ],
+      [
+       "about right",
+       45
+      ],
+      [
+       "too long",
+       25
+      ]
+     ],
+     "c": [
+      [
+       "A 9-year-old sleeps <b>10 hours</b>.",
+       "about right",
+       "Children from 6 to 12 need 9 to 12 hours of sleep."
+      ],
+      [
+       "A 9-year-old plays until late and sleeps <b>6 hours</b>.",
+       "too short",
+       "Children from 6 to 12 need 9 to 12 hours. Screens in the evening take away sleep."
+      ]
+     ],
+     "ends": [
+      "4 hours",
+      "14 hours"
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Would you show it to your teacher?",
+      "Is another person in it?",
+      "Is it about someone else?"
+     ],
+     "i": [
+      "ask that person first",
+      "you can post it",
+      "do not post it",
+      "wait and think again"
+     ]
+    }
+   ]
+  }
+ },
+ "p": {
+  "browser": {
+   "t": "A web browser",
+   "b": "<rect x='8' y='10' width='344' height='222' rx='8' fill='#fff' stroke='#2b3a33' stroke-width='2.6'/><path d='M8,40V18Q8,10 16,10H344Q352,10 352,18V40Z' fill='#d5dce0' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "tab",
+     "tab",
+     "keeps one open web page",
+     "<path d='M54,40V24Q54,17 61,17H146Q153,17 153,24V40Z' fill='#fff' stroke='#2b3a33' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><text x='104' y='29' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Zoo</text>",
+     190,
+     28
+    ],
+    [
+     "back",
+     "back button",
+     "goes to the page you saw before",
+     "<ellipse cx='28' cy='58' rx='13' ry='13' fill='#eef2f4' stroke='#2b3a33' stroke-width='2'/><path d='M34,58H22M27,52L21,58L27,64' fill='none' stroke='#2b3a33' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' />",
+     28,
+     82
+    ],
+    [
+     "url",
+     "address bar",
+     "shows the address of the page",
+     "<rect x='50' y='46' width='250' height='25' rx='12' fill='#f3f6f8' stroke='#2b3a33' stroke-width='2'/><text x='76' y='59' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>https://www.zoo.org</text>",
+     190,
+     84
+    ],
+    [
+     "lock",
+     "padlock",
+     "shows that the connection is encrypted",
+     "<rect x='57' y='57' width='11' height='9' rx='2' fill='#4f9a6d' stroke='#2b3a33' stroke-width='1.4'/><path d='M59,57V53A3.500,3.500 0 0 1 66,53V57' fill='none' stroke='#2b3a33' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='62' cy='58' rx='10' ry='12' fill='transparent'/>",
+     94,
+     98
+    ],
+    [
+     "link",
+     "link",
+     "takes you to another page when you click it",
+     "<text x='82' y='128' font-size='17' font-weight='700' fill='#1a5ca3' text-anchor='middle' dominant-baseline='central'>Our tigers</text><path d='M44,138H121' fill='none' stroke='#1a5ca3' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><rect x='38' y='114' width='90' height='28' fill='transparent'/>",
+     82,
+     156
+    ],
+    [
+     "img",
+     "image",
+     "is a picture file placed on the page",
+     "<rect x='206' y='100' width='126' height='84' rx='3' fill='#cfe8bf' stroke='#2b3a33' stroke-width='2'/><ellipse cx='269' cy='146' rx='30' ry='24' fill='#f0a34b' stroke='#2b3a33' stroke-width='2'/><ellipse cx='250' cy='126' rx='7' ry='7' fill='#f0a34b' stroke='#2b3a33' stroke-width='2'/><ellipse cx='288' cy='126' rx='7' ry='7' fill='#f0a34b' stroke='#2b3a33' stroke-width='2'/><path d='M256,152Q269,164 282,152M258,142v2M280,142v2M269,122v10M258,124l4,8M280,124l-4,8' fill='none' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' />",
+     269,
+     196
+    ],
+    [
+     "scr",
+     "scroll bar",
+     "moves a long page up and down",
+     "<rect x='336' y='78' width='11' height='148' rx='5' fill='#e6eaec' stroke='#2b3a33' stroke-width='1'/><rect x='336' y='84' width='11' height='46' rx='5' fill='#8b98a0' stroke='#2b3a33' stroke-width='1'/>",
+     306,
+     220
+    ]
+   ]
+  },
+  "packet": {
+   "t": "Inside a packet",
+   "b": "<path d='M20,44H340' fill='none' stroke='#a5aeb3' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "src",
+     "source address",
+     "says who sent the packet",
+     "<rect x='16' y='70' width='74' height='84' rx='6' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/><text x='53' y='102' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>from</text><text x='53' y='122' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>192.0.2.7</text>",
+     53,
+     168
+    ],
+    [
+     "dst",
+     "destination address",
+     "says where the packet must go",
+     "<rect x='90' y='70' width='78' height='84' rx='6' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.2'/><text x='129' y='102' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>to</text><text x='129' y='122' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>203.0.113.5</text>",
+     129,
+     56
+    ],
+    [
+     "num",
+     "packet number",
+     "helps to put the message back in order",
+     "<rect x='168' y='70' width='50' height='84' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='193' y='112' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>2/5</text>",
+     193,
+     168
+    ],
+    [
+     "dat",
+     "payload",
+     "is the piece of the message itself",
+     "<rect x='218' y='70' width='88' height='84' rx='6' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/><text x='262' y='112' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>see you</text>",
+     262,
+     56
+    ],
+    [
+     "chk",
+     "checksum",
+     "shows whether the packet was damaged on the way",
+     "<rect x='306' y='70' width='40' height='84' rx='6' fill='#f7b5a6' stroke='#2b3a33' stroke-width='2.2'/><text x='326' y='112' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>9F</text>",
+     318,
+     168
+    ]
+   ]
+  }
+ }
+}
