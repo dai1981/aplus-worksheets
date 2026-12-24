@@ -51,9 +51,10 @@ def aucoins(a, cap, fig):
 
 def empty(a, cap, fig):
     num = lambda v: "{:,}".format(v)
-    v = int(a[0]); J = [int(t.replace("−", "-")) for t in a[1:]]; P = [v]
+    nv = lambda t: float(t.replace("−", "-")) if "." in t else int(t.replace("−", "-"))
+    v = nv(a[0]); J = [nv(t) for t in a[1:]]; P = [v]
     for j in J:
-        P.append(P[-1] + j)
+        P.append(P[-1] + j if isinstance(P[-1] + j, int) else (lambda z: int(z) if z == int(z) else z)(round(P[-1] + j, 4)))
     lo, hi = min(P), max(P); n = len(J)
     # small jumps still need room for their label: mix the true length with equal steps
     order = sorted(set(P)); w = {}
