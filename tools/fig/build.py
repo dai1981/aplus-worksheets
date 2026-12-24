@@ -48,7 +48,7 @@ langs = {}
 for cc, lang in units.LANG.items():
     if not os.path.isfile(os.path.join(H, "t", lang + ".txt")): continue
     if lang not in langs:
-        d = parse(lang); check(lang, d); t = d.pop("t"); d["all"].update({k: t[k] for k in ("sq",) if k in t}); langs[lang] = 1
+        d = parse(lang); check(lang, d); t = d.pop("t"); d["all"].update({k: t[k] for k in ("sq",) if k in t}); langs[lang] = 1; t["un"] = d["all"]["un"]
         dump("%s/t/%s.json" % (OUT, lang), {"t": t, "lab": d})
     u, l = units.for_country(cc)
     dump("%s/%s.json" % (OUT, cc), {"lang": lang, "u": u, "labs": l}); print(cc, lang, len(u), end=" | ")

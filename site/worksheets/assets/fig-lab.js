@@ -128,13 +128,13 @@ L.pairs={
 
 /* ---- circles (Grade 7) */
 L.circle={
- size:{s:{r:3},c:[["r","r",.5,5,.5," cm"]],h:function(s){var q=P(CC,20,s.r*21);return[[q[0],q[1],function(p){s.r=clamp(rd(Math.hypot(p[0]-180,p[1]-120)/21,.5),.5,5)}]]},
+ size:{s:{r:3},c:[["r","r",.5,5,.5," "+W.un]],h:function(s){var q=P(CC,20,s.r*21);return[[q[0],q[1],function(p){s.r=clamp(rd(Math.hypot(p[0]-180,p[1]-120)/21,.5),.5,5)}]]},
   d:function(s){var q=s.r*21;return grid(12,15,21,16,10)+'<circle cx="180" cy="120" r="'+q+'" fill="#ffe9b0" fill-opacity=".8" stroke="'+GRN+'" stroke-width="4"/>'+ln([180-q,120],[180+q,120],BLU,3)+ln(CC,P(CC,20,q),RED,3)+dot(CC,4.5)+(s.r>1?tx(P(CC,s.r>2?32:62,q*.62),"r","#b5331b",17)+tx([180-q*.55,134],"d",DL,17):"")},
-  o:function(s){return row(["d = 2 × "+s.r+" = <b>"+2*s.r+" cm</b>",sC+" ≈ 3.14 × "+2*s.r+" = <b>"+f(6.28*s.r)+" cm</b>",sA+" ≈ 3.14 × "+s.r+" × "+s.r+" = <b>"+f(3.14*s.r*s.r,3)+" cm²</b>"])}},
- roll:{s:{d:3,k:0},c:[["d","r",1,4,.5," cm"],["k","r",0,100,1,"%"]],h:function(){return[]},
+  o:function(s){return row(["d = 2 × "+s.r+" = <b>"+2*s.r+" "+W.un+"</b>",sC+" ≈ 3.14 × "+2*s.r+" = <b>"+f(6.28*s.r)+" "+W.un+"</b>",sA+" ≈ 3.14 × "+s.r+" × "+s.r+" = <b>"+f(3.14*s.r*s.r,3)+" "+W.su+"</b>"])}},
+ roll:{s:{d:3,k:0},c:[["d","r",1,4,.5," "+W.un],["k","r",0,100,1,"%"]],h:function(){return[]},
   d:function(s){var U=21,O=[50,185],R0=s.d*U/2,x=O[0]+s.k/100*Math.PI*s.d*U,cy=185-R0,o=ln([8,185],[354,185],INK,3),i;for(i=0;i<=14;i++)o+=ln([50+i*U,185],[50+i*U,185+(i%2?5:8)],INK,1.5)+(i%2?"":tx([50+i*U,203],i,INK,11));for(i=1;i<=3;i++)o+=ln([50+(i-1)*s.d*U+2,222],[50+i*s.d*U-2,222],BLU,4)+tx([50+(i-.5)*s.d*U,222],"d",DL,13);
    if(s.k)o+=ln(O,[x,185],RED,7);var q=P([x,cy],-90-s.k*3.6,R0);return o+'<circle cx="'+h.r2(x)+'" cy="'+cy+'" r="'+R0+'" fill="#bcdcff" fill-opacity=".8" stroke="'+BLU+'" stroke-width="4"/>'+ln([x,cy],q,RED,3)+dot(q,5,RED)+dot([x,cy],4)},
-  o:function(s){return row([m("rolled")+": <b>"+f(3.14*s.d*s.k/100)+" cm</b>",s.k>99?"3.14 × "+s.d+" = <b>"+f(3.14*s.d)+" cm</b>. "+m("threeD"):m("rollIt")])}},
+  o:function(s){return row([m("rolled")+": <b>"+f(3.14*s.d*s.k/100)+" "+W.un+"</b>",s.k>99?"3.14 × "+s.d+" = <b>"+f(3.14*s.d)+" "+W.un+(/\.$/.test(W.un)?"</b> ":"</b>. ")+m("threeD"):m("rollIt")])}},
  cut:{s:{n:8,k:0},c:[["n","o",[4,8,16,32]],["k","r",0,100,1,"%"]],h:function(){return[]},
   d:function(s){var n=s.n,R0=82,k=s.k/100,H=180/n,ch=2*R0*Math.sin(H*D),o="",i;k=k*k*(3-2*k);
    for(i=0;i<n;i++){var t=90+(i+.5)*360/n,up=i%2===0,g=up?90:270,d=((g-t+540)%360)-180,a=t+d*k,X1=180+(i-(n-1)/2)*ch/2,Y1=up?160:160-R0*Math.cos(H*D),c=[180+(X1-180)*k,120+(Y1-120)*k],p=P(c,a-H,R0),q=P(c,a+H,R0);
