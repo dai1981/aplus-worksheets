@@ -24,7 +24,9 @@ PACK = {("us", "science"): ("en-sci", ["fig-set", "fig-sci"], {"grp": "us"}), ("
 PACK[("us", "social-studies")] = ("en-soc", ["fig-set", "fig-soc"], {"cur": "$", "grp": "us"})
 for _s in ("history", "geography"): PACK[("uk", _s)] = ("en-gb-soc", ["fig-set", "fig-soc"], {"cur": "£", "grp": "uk"})
 PACK[("us", "computer-science")] = ("en-cs", ["fig-set", "fig-cs"], {"grp": "us"})
-import pics_sci, pics_soc, pics_cs
+PACK[("uk", "computing")] = ("en-gb-cs", ["fig-set", "fig-cs"], {"grp": "uk", "cur": "£"})
+import pics_sci, pics_soc, pics_cs, pics_cs_gb
+pics_sci.PIC.update(pics_cs_gb.PIC)
 pics_sci.PIC.update(pics_cs.PIC); pics_sci.CV.update(pics_cs.CV); pics_sci.IC.update(pics_cs.IC)
 pics_sci.PIC.update(pics_soc.PIC); pics_sci.CV.update(pics_soc.CV)
 for _k, (_n, _w) in pics_soc.REWORD.items(): pics_sci.PIC[_k] = pics_sci.PIC[_n][:2] + ([(a[0],) + _w[a[0]] + tuple(a[3:]) for a in pics_sci.PIC[_n][2]],)
@@ -43,6 +45,8 @@ def item(s):
 def items(s): return [item(x) for x in s.split(";") if x.strip()]
 def num(x):
     x = x.strip()
+    if re.match(r'0\d', x): return x      # bits such as 0010
+    if x[:1] == "'": return x[1:]          # '0.10 = keep it as text
     try: return int(x)
     except ValueError:
         try: return float(x) if re.match(r'[-+.]?\d', x) else x
@@ -174,7 +178,7 @@ def picture(cc, k, n):
     if k == "cv": return json.loads(loc(cc, json.dumps(pics_sci.CV[n], ensure_ascii=False)))
     t, b, p = pics_sci.PIC[n]
     return {"t": loc(cc, t), "b": b, "p": [[x[0], loc(cc, x[1]), loc(cc, x[2])] + list(x[3:]) for x in p]}
-LABW = {"ptable": ["el_", "famC_"], "atom": ["el_"], "motion": ["axD", "axT", "axV"], "light": ["mat_"], "phs": ["phList"], "decay": ["axDay"], "plates": ["plEx_", "plA_"], "sky": ["east"], "states": ["sta_"], "space": ["sea_", "ph_", "phEx_", "home", "other"], "compass": ["c_"], "logic": ["gAND", "gOR", "gNOT", "gXOR", "gNAND", "gNOR"], "wheel": ["czK", "czC", "czP"], "list": ["ixW", "ixS"], "tree": ["yes", "no"]}       # labs that draw with the words of a question type
+LABW = {"ptable": ["el_", "famC_"], "atom": ["el_"], "motion": ["axD", "axT", "axV"], "light": ["mat_"], "phs": ["phList"], "decay": ["axDay"], "plates": ["plEx_", "plA_"], "sky": ["east"], "states": ["sta_"], "space": ["sea_", "ph_", "phEx_", "home", "other"], "compass": ["c_"], "logic": ["gAND", "gOR", "gNOT", "gXOR", "gNAND", "gNOR"], "wheel": ["czK", "czC", "czP"], "list": ["ixW", "ixS"], "stack": ["stIn", "stPush", "stOut", "stPop", "stFr"], "machine": ["fsYes", "fsNo"], "lmc": ["lmIn"], "tree": ["yes", "no"]}       # labs that draw with the words of a question type
 def words_of(js):
     """type -> the word keys it can use, from the source of the scripts"""
     K = {}; common = set("tipTap tipDrag check hint handle part".split())

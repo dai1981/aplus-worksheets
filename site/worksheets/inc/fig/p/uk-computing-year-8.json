@@ -1,0 +1,823 @@
+{
+ "w": "en-gb-cs",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "uk",
+  "cur": "£"
+ },
+ "u": {
+  "python-iteration": {
+   "q": [
+    "s:0",
+    "cd:py:for",
+    "cd:py:wh",
+    "vl:rng:py",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "line",
+     "c": [
+      [
+       "The program should print 5, 4, 3, 2, 1. Tap the <b>bug</b>.",
+       [
+        "n = 5",
+        "while n > 0:",
+        "  print(n)",
+        "  n = n + 1",
+        "print(\"Lift off!\")"
+       ],
+       3,
+       "n grows, so the loop never ends. It should be n - 1."
+      ],
+      [
+       "The program should print the 7 times table up to 70. Tap the <b>bug</b>.",
+       [
+        "print(\"7 times table\")",
+        "for i in range(1, 10):",
+        "  print(i * 7)"
+       ],
+       1,
+       "range(1, 10) stops at 9. It must be range(1, 11)."
+      ],
+      [
+       "Tap the line that runs <b>exactly once</b>, however long the loop is.",
+       [
+        "total = 0",
+        "for i in range(6):",
+        "  total = total + i",
+        "  if i == 9:",
+        "    print(\"nine\")",
+        "print(total)"
+       ],
+       5,
+       "It is not indented, so it runs once after the loop."
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "How many times does the loop <b>for i in range({a}, {b})</b> run?",
+     "v": {
+      "a": [
+       0,
+       6,
+       1
+      ],
+      "b": [
+       8,
+       20,
+       1
+      ]
+     },
+     "x": [
+      "Times",
+      0,
+      20,
+      1,
+      ""
+     ],
+     "f": "b-a",
+     "k2": [
+      "range({a}, {b})"
+     ],
+     "e": "{b} − {a} = {x} rounds. The last value of i is {b} − 1."
+    },
+    {
+     "k": "sort",
+     "q": "for or while?",
+     "l": [
+      "for: you know how many",
+      [
+       "26 letters of the alphabet",
+       "every item of a list",
+       "10 throws of a dice"
+      ]
+     ],
+     "r": [
+      "while: you do not know",
+      [
+       "until the PIN is right",
+       "until the file ends",
+       "until a six comes up"
+      ]
+     ]
+    }
+   ]
+  },
+  "python-lists": {
+   "q": [
+    "s:0",
+    "ix:py",
+    "ix:py:last",
+    "cd:py:list",
+    "s:1"
+   ],
+   "lab": "list:zero",
+   "d": [
+    {
+     "k": "line",
+     "c": [
+      [
+       "team is [\"Ava\", \"Ben\", \"Cai\"]. Tap the line that makes it <b>shorter</b>.",
+       [
+        "team[1] = \"Bea\"",
+        "team.append(\"Dee\")",
+        "team.remove(\"Ava\")",
+        "print(len(team))"
+       ],
+       2,
+       "remove takes the item out. The others move down one index."
+      ],
+      [
+       "Tap the line that causes an <b>IndexError</b>.",
+       [
+        "marks = [6, 9, 4, 8]",
+        "print(marks[3])",
+        "print(marks[0])",
+        "print(marks[len(marks)])"
+       ],
+       3,
+       "len(marks) is 4, but the last index is 3."
+      ],
+      [
+       "The code should find the smallest mark. Tap the <b>bug</b>.",
+       [
+        "marks = [6, 9, 4, 8]",
+        "low = 0",
+        "for m in marks:",
+        "  if m < low:",
+        "    low = m",
+        "print(low)"
+       ],
+       1,
+       "No mark is less than 0. Start with low = marks[0]."
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "A list has {n} items. What is the index of the <b>last</b> one?",
+     "v": {
+      "n": [
+       3,
+       20,
+       1
+      ]
+     },
+     "x": [
+      "Index",
+      0,
+      20,
+      1,
+      ""
+     ],
+     "f": "n-1",
+     "k2": [
+      "len = {n}"
+     ],
+     "e": "Indexes start at 0, so the last one is {n} − 1 = {x}."
+    }
+   ]
+  },
+  "searching-algorithms": {
+   "q": [
+    "s:0",
+    "bs:15",
+    "bs:7",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "search",
+   "d": [
+    {
+     "k": "fm",
+     "q": "A sorted list has {n} names. How many names can binary search need to check <b>at most</b>?",
+     "v": {
+      "n": [
+       7,
+       15,
+       31,
+       63,
+       127
+      ]
+     },
+     "x": [
+      "Checks",
+      0,
+      10,
+      1,
+      ""
+     ],
+     "f": "Math.log2(n+1)",
+     "k2": [
+      "{n} names"
+     ],
+     "e": "Each check halves the list: after {x} checks nothing is left of {n} names."
+    },
+    {
+     "k": "sort",
+     "q": "Which search would you use?",
+     "l": [
+      "Binary search",
+      [
+       "a register in alphabetical order",
+       "house numbers along a street",
+       "a sorted list of a million IDs"
+      ]
+     ],
+     "r": [
+      "Linear search",
+      [
+       "a shopping list in any order",
+       "books just returned to the library",
+       "five names on a sticky note"
+      ]
+     ]
+    },
+    {
+     "k": "cv",
+     "p_": "searchgrow"
+    }
+   ]
+  },
+  "sorting-algorithms": {
+   "q": [
+    "s:0",
+    "srt:bub:5",
+    "srt:ins:5",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "sorting",
+   "d": [
+    {
+     "k": "sort",
+     "q": "Merge sort: which pairs of lists are ready to be merged?",
+     "l": [
+      "Ready: both sorted",
+      [
+       "[2, 7] and [3, 9]",
+       "[1, 5] and [4, 6]",
+       "[8] and [3]"
+      ]
+     ],
+     "r": [
+      "Not ready",
+      [
+       "[7, 2] and [3, 9]",
+       "[4, 1] and [6, 5]",
+       "[9, 8] and [1, 2]"
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "Bubble sort works on {n} cards. How many pairs does it compare in <b>one pass</b>?",
+     "v": {
+      "n": [
+       5,
+       14,
+       1
+      ]
+     },
+     "x": [
+      "Pairs",
+      0,
+      15,
+      1,
+      ""
+     ],
+     "f": "n-1",
+     "k2": [
+      "{n} cards"
+     ],
+     "e": "Neighbours are compared: {n} − 1 = {x} pairs."
+    },
+    {
+     "k": "pick",
+     "q": "Which facts are about {g}?",
+     "g": {
+      "bubble sort": [
+       "it swaps neighbours",
+       "it stops after a pass without swaps",
+       "big values move to the end quickly"
+      ],
+      "insertion sort": [
+       "the left part is always sorted",
+       "it is how many people sort cards in their hand",
+       "it takes the next item and slots it in"
+      ]
+     }
+    }
+   ]
+  },
+  "binary-addition-and-hexadecimal": {
+   "q": [
+    "s:0",
+    "badd:8",
+    "hx:dec",
+    "hx:bin",
+    "badd:8:of",
+    "s:1"
+   ],
+   "lab": "bits:hex",
+   "d": [
+    {
+     "k": "pick",
+     "q": "Which numbers are {g}?",
+     "g": {
+      "the same as hex 1F": [
+       "31",
+       "11111",
+       "16 + 15"
+      ],
+      "the same as hex 20": [
+       "32",
+       "100000",
+       "2 × 16"
+      ],
+      "neither": [
+       "20",
+       "15",
+       "1111"
+      ]
+     },
+     "ask": [
+      "the same as hex 1F",
+      "the same as hex 20"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Where do people use hex?",
+     "l": [
+      "Hex",
+      [
+       "a web colour such as FF8800",
+       "a MAC address",
+       "an error code"
+      ]
+     ],
+     "r": [
+      "Not hex",
+      [
+       "a phone number",
+       "a postcode",
+       "the date"
+      ]
+     ]
+    }
+   ]
+  },
+  "representing-images-and-sound": {
+   "q": [
+    "s:0",
+    "px:6",
+    "px:5",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "pixels:depth",
+   "d": [
+    {
+     "k": "fm",
+     "q": "A sprite is {w} × {v} pixels with a colour depth of {d} bits. How many bits does it need?",
+     "v": {
+      "w": [
+       8,
+       10
+      ],
+      "v": [
+       4,
+       10,
+       2
+      ],
+      "d": [
+       1,
+       2,
+       3,
+       3
+      ]
+     },
+     "x": [
+      "Bits",
+      0,
+      300,
+      4,
+      ""
+     ],
+     "f": "w*v*d",
+     "k2": [
+      "{w} × {v}",
+      "{d} bits per pixel"
+     ],
+     "e": "{w} × {v} × {d} = {x} bits."
+    },
+    {
+     "k": "ud",
+     "c": [
+      [
+       "You record your band with a lower sample rate",
+       [
+        [
+         "size of the file",
+         "d"
+        ],
+        [
+         "quality",
+         "d"
+        ],
+        [
+         "length of the song",
+         "s"
+        ]
+       ],
+       "Fewer measurements each second follow the wave less closely."
+      ],
+      [
+       "The colour depth goes from 4 bits to 8 bits",
+       [
+        [
+         "colours you can use",
+         "u"
+        ],
+        [
+         "size of the image file",
+         "u"
+        ],
+        [
+         "width in pixels",
+         "s"
+        ]
+       ],
+       "Every extra bit doubles the number of colours."
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "How many colours can you show with a colour depth of <b>{b} bits</b>?",
+     "v": {
+      "b": [
+       2,
+       7,
+       1
+      ]
+     },
+     "x": [
+      "Colours",
+      0,
+      128,
+      1,
+      ""
+     ],
+     "f": "Math.pow(2,b)",
+     "k2": [
+      "{b} bits"
+     ],
+     "e": "2 to the power of {b} is {x}."
+    }
+   ]
+  },
+  "boolean-logic-and-logic-gates": {
+   "q": [
+    "s:0",
+    "gt:1",
+    "gt:2",
+    "tt:g:1",
+    "tt:g:2",
+    "s:1"
+   ],
+   "lab": "logic",
+   "d": [
+    {
+     "k": "pick",
+     "q": "Which are true for {g}?",
+     "g": {
+      "an AND gate": [
+       "a microwave: door shut and start pressed",
+       "both keys turned",
+       "only one of four rows gives 1"
+      ],
+      "an OR gate": [
+       "a bus bell: any button rings it",
+       "a car light: any door open",
+       "three of four rows give 1"
+      ],
+      "a NOT gate": [
+       "a street lamp: on when there is no sun",
+       "it has a single input"
+      ]
+     }
+    },
+    {
+     "k": "sort",
+     "q": "A = 1 and B = 0. What comes out?",
+     "l": [
+      "1",
+      [
+       "A OR B",
+       "NOT B",
+       "A AND NOT B"
+      ]
+     ],
+     "r": [
+      "0",
+      [
+       "A AND B",
+       "NOT A",
+       "NOT (A OR B)"
+      ]
+     ]
+    }
+   ]
+  },
+  "html-and-css": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "webpage_gb"
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "The heading should be green. Tap the <b>mistake</b>.",
+       [
+        "h1 {",
+        "  colour: green;",
+        "  font-family: Arial;",
+        "  text-align: center;",
+        "}"
+       ],
+       1,
+       "CSS uses the American spelling: color."
+      ],
+      [
+       "Tap the line that changes the space <b>inside</b> the box.",
+       [
+        ".card {",
+        "  margin: 20px;",
+        "  padding: 12px;",
+        "  border: 2px solid;",
+        "}"
+       ],
+       2,
+       "Padding is inside the border, margin is outside it."
+      ],
+      [
+       "Tap the line that <b>links</b> the style sheet.",
+       [
+        "<head>",
+        "  <title>Chess Club</title>",
+        "  <link rel=\"stylesheet\" href=\"club.css\">",
+        "</head>"
+       ],
+       2,
+       "One CSS file can style every page of a site."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Which file would you edit?",
+     "l": [
+      "The HTML file",
+      [
+       "add a new paragraph",
+       "fix a spelling mistake",
+       "add a link to the maths club"
+      ]
+     ],
+     "r": [
+      "The CSS file",
+      [
+       "make all headings blue",
+       "change the font",
+       "put more space round pictures"
+      ]
+     ]
+    }
+   ]
+  },
+  "cyber-security": {
+   "q": [
+    "s:0",
+    "cz:crack",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "wheel",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "phish_gb"
+    },
+    {
+     "k": "pick",
+     "q": "Which is an example of {g}?",
+     "g": {
+      "shoulder surfing": [
+       "somebody watches you type a PIN",
+       "reading a screen on the train"
+      ],
+      "blagging": [
+       "a caller pretends to be from the bank",
+       "an invented story to get a password"
+      ],
+      "a brute-force attack": [
+       "a program tries every PIN",
+       "millions of guesses a second"
+      ]
+     }
+    },
+    {
+     "k": "sort",
+     "q": "Does it make an attack harder or easier?",
+     "l": [
+      "Harder",
+      [
+       "automatic updates",
+       "three random words",
+       "a lock after 5 wrong tries",
+       "encryption"
+      ]
+     ],
+     "r": [
+      "Easier",
+      [
+       "the same password everywhere",
+       "admin rights for all",
+       "a password on a sticky note"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "p": {
+  "searchgrow": {
+   "x": "items in the list",
+   "y": "checks (worst case)",
+   "p": [
+    [
+     0,
+     2
+    ],
+    [
+     100,
+     96
+    ]
+   ],
+   "c": [
+    [
+     "Blue: linear search. Red: binary search. Move the ball to where linear search needs <b>about as few checks</b> as binary search.",
+     0,
+     14,
+     "In very short lists the difference is tiny. The gap opens as the list gets longer."
+    ],
+    [
+     "Blue: linear search. Red: binary search. Move the ball to where binary search <b>saves the most checks</b>.",
+     80,
+     100,
+     "The longer the list, the wider the gap: linear search grows with the list, binary search adds one check each time the list doubles."
+    ]
+   ],
+   "p2": [
+    [
+     0,
+     2
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     50,
+     19
+    ],
+    [
+     100,
+     22
+    ]
+   ],
+   "h": "Compare the height of the two lines above each other."
+  },
+  "webpage_gb": {
+   "t": "A web page and its tags",
+   "b": "<rect x='8' y='8' width='344' height='224' rx='6' fill='#fff' stroke='#2b3a33' stroke-width='2.6'/>",
+   "p": [
+    [
+     "h1",
+     "&lt;h1&gt;",
+     "is the largest heading",
+     "<text x='26' y='34' font-size='26' font-weight='700' fill='#2b3a33' text-anchor='start' dominant-baseline='central'>Penguins</text><rect x='18' y='16' width='150' height='36' fill='transparent'/>",
+     200,
+     34
+    ],
+    [
+     "p",
+     "&lt;p&gt;",
+     "starts a paragraph",
+     "<path d='M26,66H178' fill='none' stroke='#a5aeb3' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' /><path d='M26,80H168' fill='none' stroke='#a5aeb3' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' /><path d='M26,94H150' fill='none' stroke='#a5aeb3' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' /><rect x='18' y='56' width='170' height='48' fill='transparent'/>",
+     206,
+     90
+    ],
+    [
+     "img",
+     "&lt;img&gt;",
+     "shows an image and has no closing tag",
+     "<rect x='232' y='58' width='104' height='92' rx='3' fill='#cfe6f8' stroke='#2b3a33' stroke-width='2'/><ellipse cx='284' cy='108' rx='23' ry='34' fill='#2f3b44' stroke='#2b3a33' stroke-width='2'/><ellipse cx='284' cy='116' rx='14' ry='24' fill='#fff' stroke='#2b3a33' stroke-width='0'/><path d='M279,86h10l-5,8z' fill='#f0a020' stroke='#2b3a33' stroke-width='1.2' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='277' cy='80' rx='2' ry='2' fill='#fff' stroke='#2b3a33' stroke-width='0'/><ellipse cx='291' cy='80' rx='2' ry='2' fill='#fff' stroke='#2b3a33' stroke-width='0'/>",
+     284,
+     162
+    ],
+    [
+     "ul",
+     "&lt;ul&gt;",
+     "starts a bulleted list",
+     "<ellipse cx='34' cy='126' rx='4' ry='4' fill='#2b3a33' stroke='#2b3a33' stroke-width='0'/><path d='M46,126H128' fill='none' stroke='#a5aeb3' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='34' cy='144' rx='4' ry='4' fill='#2b3a33' stroke='#2b3a33' stroke-width='0'/><path d='M46,144H128' fill='none' stroke='#a5aeb3' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='34' cy='162' rx='4' ry='4' fill='#2b3a33' stroke='#2b3a33' stroke-width='0'/><path d='M46,162H128' fill='none' stroke='#a5aeb3' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' /><rect x='18' y='114' width='120' height='58' fill='transparent'/>",
+     160,
+     146
+    ],
+    [
+     "a",
+     "&lt;a&gt;",
+     "makes a hyperlink",
+     "<text x='26' y='204' font-size='17' font-weight='700' fill='#1a5ca3' text-anchor='start' dominant-baseline='central'>More about seabirds</text><path d='M26,214H182' fill='none' stroke='#1a5ca3' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><rect x='18' y='190' width='172' height='30' fill='transparent'/>",
+     212,
+     206
+    ]
+   ]
+  },
+  "phish_gb": {
+   "t": "A message that wants to trick you",
+   "b": "<rect x='10' y='8' width='340' height='224' rx='8' fill='#fff' stroke='#2b3a33' stroke-width='2.6'/>",
+   "p": [
+    [
+     "sen",
+     "odd sender address",
+     "is not the bank’s real domain",
+     "<rect x='18' y='16' width='324' height='28' rx='5' fill='#eef2f4' stroke='#2b3a33' stroke-width='1.6'/><text x='26' y='31' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>From: MyBank &lt;help@mybnk-333.biz&gt;</text>",
+     310,
+     54
+    ],
+    [
+     "hey",
+     "impersonal greeting",
+     "is a clue: your bank knows your name",
+     "<text x='28' y='70' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='start' dominant-baseline='central'>Dear customer,</text><rect x='20' y='58' width='140' height='24' fill='transparent'/>",
+     200,
+     72
+    ],
+    [
+     "urg",
+     "pressure to hurry",
+     "is meant to stop you checking",
+     "<rect x='20' y='88' width='320' height='32' rx='5' fill='#fbe0da' stroke='#c94b2f' stroke-width='2'/><text x='180' y='105' font-size='17' font-weight='700' fill='#a3341c' text-anchor='middle' dominant-baseline='central'>Act NOW or lose your account!</text>",
+     304,
+     82
+    ],
+    [
+     "lin",
+     "suspicious link",
+     "goes to a copy of the login page",
+     "<text x='28' y='142' font-size='17' font-weight='700' fill='#1a5ca3' text-anchor='start' dominant-baseline='central'>Click here to log in</text><path d='M28,152H176' fill='none' stroke='#1a5ca3' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><rect x='20' y='128' width='164' height='28' fill='transparent'/>",
+     256,
+     144
+    ],
+    [
+     "ask",
+     "request for a password",
+     "is something no bank or school will ever send",
+     "<rect x='20' y='162' width='206' height='26' rx='5' fill='#fff1d9' stroke='#d1800f' stroke-width='1.8'/><text x='28' y='176' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='start' dominant-baseline='central'>Send us your password</text>",
+     276,
+     176
+    ],
+    [
+     "att",
+     "double file extension",
+     "hides a program behind the name of a document",
+     "<rect x='20' y='196' width='150' height='28' rx='5' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2'/><text x='30' y='211' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>bill.pdf.exe</text>",
+     216,
+     212
+    ]
+   ]
+  }
+ }
+}

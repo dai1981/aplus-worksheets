@@ -1,0 +1,1514 @@
+{
+ "w": "en-gb-cs",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "uk",
+  "cur": "£"
+ },
+ "u": {
+  "processors-and-architecture": {
+   "q": [
+    "s:0",
+    "pa",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "parallel",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "cpureg_gb"
+    },
+    {
+     "k": "fm",
+     "q": "A pipeline has the stages fetch, decode and execute. How many cycles do {n} instructions take if one is finished in every cycle after the first?",
+     "v": {
+      "n": [
+       3,
+       12,
+       1
+      ]
+     },
+     "x": [
+      "Cycles",
+      0,
+      40,
+      1,
+      ""
+     ],
+     "f": "n+2",
+     "k2": [
+      "{n} instructions",
+      "3 stages"
+     ],
+     "e": "The first needs 3 cycles, each of the others 1 more: 3 + ({n} − 1) = {x}. Without a pipeline it would be 3 × {n}."
+    },
+    {
+     "k": "sort",
+     "q": "RISC or CISC?",
+     "l": [
+      "RISC",
+      [
+       "each instruction takes one cycle",
+       "the compiler does more work",
+       "uses little power, as in phones"
+      ]
+     ],
+     "r": [
+      "CISC",
+      [
+       "complex instructions",
+       "fewer lines of assembly",
+       "instructions of different lengths"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Which jobs suit {g}?",
+     "g": {
+      "a GPU": [
+       "the same sum for millions of pixels",
+       "training a neural network",
+       "password cracking"
+      ],
+      "a CPU": [
+       "running the operating system",
+       "code with many branches",
+       "one long chain of steps"
+      ]
+     }
+    },
+    {
+     "k": "ud",
+     "c": [
+      [
+       "A branch instruction jumps to another address",
+       [
+        [
+         "instructions waiting in the pipeline that are wasted",
+         "u"
+        ],
+        [
+         "speed of that moment",
+         "d"
+        ]
+       ],
+       "The pipeline has to be flushed."
+      ]
+     ]
+    }
+   ]
+  },
+  "operating-systems": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "parallel",
+   "d": [
+    {
+     "k": "fm",
+     "q": "Round robin with a time slice of 2 s. Job A needs {a} s and job B needs {b} s. They start with A and take turns. When is <b>A</b> finished?",
+     "v": {
+      "a": [
+       4,
+       6
+      ],
+      "b": [
+       8,
+       10,
+       12,
+       12
+      ]
+     },
+     "x": [
+      "Time",
+      0,
+      24,
+      1,
+      "s"
+     ],
+     "f": "a+(a/2-1)*2",
+     "k2": [
+      "A: {a} s",
+      "B: {b} s",
+      "slice: 2 s"
+     ],
+     "e": "B gets a slice between the slices of A, so A finishes at {x} s."
+    },
+    {
+     "k": "fm",
+     "q": "First come first served: jobs of {a} s, {b} s and {c} s arrive in this order. How long does the <b>third</b> job wait?",
+     "v": {
+      "a": [
+       3,
+       12,
+       1
+      ],
+      "b": [
+       2,
+       9,
+       1
+      ],
+      "c": [
+       1,
+       2
+      ]
+     },
+     "x": [
+      "Waiting time",
+      0,
+      24,
+      1,
+      "s"
+     ],
+     "f": "a+b",
+     "k2": [
+      "{a} s",
+      "{b} s",
+      "{c} s"
+     ],
+     "e": "It waits for both: {a} + {b} = {x} s. Shortest job first would let it go at once."
+    },
+    {
+     "k": "order",
+     "q": "An interrupt arrives. What does the CPU do?",
+     "i": [
+      "finish the current cycle",
+      "compare its priority",
+      "push the registers on the stack",
+      "run the ISR",
+      "pop the registers and carry on"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Paging or segmentation?",
+     "l": [
+      "Paging",
+      [
+       "blocks of the same size",
+       "physical divisions",
+       "can cut a routine in half"
+      ]
+     ],
+     "r": [
+      "Segmentation",
+      [
+       "blocks of different sizes",
+       "logical divisions",
+       "a whole module stays together"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Which operating system fits {g}?",
+     "g": {
+      "an airbag controller": [
+       "real-time",
+       "responds in a guaranteed time"
+      ],
+      "a university mainframe with 200 users": [
+       "multi-user",
+       "shares processor time fairly"
+      ],
+      "a render farm": [
+       "distributed",
+       "many computers act as one"
+      ]
+     }
+    }
+   ]
+  },
+  "translators-and-assembly-language": {
+   "q": [
+    "s:0",
+    "lmc",
+    "lmc",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "lmc",
+   "d": [
+    {
+     "k": "order",
+     "q": "The stages of compilation: put them in order.",
+     "i": [
+      "lexical analysis",
+      "syntax analysis",
+      "code generation",
+      "optimisation"
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "What happens in {g}?",
+     "g": {
+      "lexical analysis": [
+       "comments are removed",
+       "the code is turned into tokens",
+       "the symbol table is started"
+      ],
+      "syntax analysis": [
+       "an abstract syntax tree is built",
+       "a missing bracket is reported"
+      ],
+      "optimisation": [
+       "a line that does nothing is removed",
+       "the program is made faster or smaller"
+      ]
+     }
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the line that <b>jumps only if the accumulator is zero</b>.",
+       [
+        "INP",
+        "LOOP OUT",
+        "SUB ONE",
+        "BRZ QUIT",
+        "BRA LOOP",
+        "QUIT HLT",
+        "ONE DAT 1"
+       ],
+       3,
+       "BRZ is a conditional branch, BRA always jumps."
+      ],
+      [
+       "Tap the line that <b>changes a memory location</b>.",
+       [
+        "LDA X",
+        "ADD Y",
+        "STA X",
+        "OUT",
+        "HLT",
+        "X DAT 4",
+        "Y DAT 3"
+       ],
+       2,
+       "STA copies the accumulator to X. LDA and ADD only read."
+      ],
+      [
+       "Tap the line that <b>reserves memory</b> for the input.",
+       [
+        "INP",
+        "STA NUM",
+        "ADD NUM",
+        "OUT",
+        "HLT",
+        "NUM DAT"
+       ],
+       5,
+       "DAT is not run. It tells the assembler to keep a location free."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Addressing modes: what is 20 in the instruction?",
+     "l": [
+      "It is the data",
+      [
+       "immediate addressing",
+       "ADD #20 adds twenty",
+       "no memory location is read"
+      ]
+     ],
+     "r": [
+      "It is an address",
+      [
+       "direct addressing",
+       "LDA 20 loads what is stored in location 20",
+       "indirect: location 20 holds another address"
+      ]
+     ]
+    }
+   ]
+  },
+  "software-development-and-paradigms": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "pick",
+     "q": "Which project suits {g}?",
+     "g": {
+      "the waterfall model": [
+       "the rules are fixed by law and will not change",
+       "a full plan is needed at the start"
+      ],
+      "agile methods": [
+       "the customer has new ideas every week",
+       "a first version should be out soon"
+      ],
+      "the spiral model": [
+       "a large project where risk must be studied",
+       "failure would be very expensive"
+      ]
+     }
+    },
+    {
+     "k": "sort",
+     "q": "White-box or black-box testing?",
+     "l": [
+      "White-box",
+      [
+       "every path through the code is tried",
+       "the tester reads the code",
+       "each loop is tested 0, 1 and many times"
+      ]
+     ],
+     "r": [
+      "Black-box",
+      [
+       "only inputs and outputs are checked",
+       "the tester works from the specification",
+       "the code stays hidden"
+      ]
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Are the requirements fixed?",
+      "Is the project small and well understood?",
+      "Is there a lot of risk?"
+     ],
+     "i": [
+      "waterfall",
+      "waterfall with extra reviews",
+      "spiral",
+      "agile or extreme programming"
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Order the tests.",
+     "i": [
+      "the developers test at home (alpha)",
+      "chosen users test it (beta)",
+      "the customer checks it against the contract (acceptance)",
+      "the program is released"
+     ]
+    }
+   ]
+  },
+  "object-oriented-programming": {
+   "q": [
+    "s:0",
+    "cd:erl:fn",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "oop"
+    },
+    {
+     "k": "pick",
+     "q": "Which idea is {g}?",
+     "g": {
+      "inheritance": [
+       "Car gets everything Vehicle has",
+       "class Dog inherits Pet"
+      ],
+      "encapsulation": [
+       "private balance",
+       "you must use deposit() to change it"
+      ],
+      "polymorphism": [
+       "each Shape draws itself in its own way",
+       "one method name, many forms"
+      ]
+     }
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the line that <b>creates an object</b>.",
+       [
+        "class Player",
+        "  private score",
+        "endclass",
+        "p1 = new Player(\"Kim\")",
+        "print(p1.getScore())"
+       ],
+       3,
+       "new calls the constructor. p1 is an instance of Player."
+      ],
+      [
+       "Tap the line that causes an <b>error</b>.",
+       [
+        "acc = new Account(50)",
+        "acc.deposit(20)",
+        "acc.balance = 9999",
+        "print(acc.getBalance())"
+       ],
+       2,
+       "balance is private. Only the methods of the class may change it."
+      ],
+      [
+       "Tap the line that calls the constructor of the <b>parent class</b>.",
+       [
+        "class Bus inherits Vehicle",
+        "  public procedure new(wheels, seats)",
+        "    super.new(wheels)",
+        "    self.seats = seats",
+        "  endprocedure",
+        "endclass"
+       ],
+       2,
+       "super means the class it inherits from."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Class or object?",
+     "l": [
+      "Class",
+      [
+       "the blueprint",
+       "Pet",
+       "it is written once"
+      ]
+     ],
+     "r": [
+      "Object",
+      [
+       "Rex, 4 years old",
+       "made with new",
+       "has its own values"
+      ]
+     ]
+    }
+   ]
+  },
+  "networks-and-protocols": {
+   "q": [
+    "s:0",
+    "nw:route",
+    "pk",
+    "nw:cut",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "network",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "layers_gb"
+    },
+    {
+     "k": "spot",
+     "p_": "packet_gb"
+    },
+    {
+     "k": "sort",
+     "q": "Circuit or packet switching?",
+     "l": [
+      "Circuit switching",
+      [
+       "one route is kept for the whole call",
+       "the data arrives in order",
+       "the line is busy even in silence"
+      ]
+     ],
+     "r": [
+      "Packet switching",
+      [
+       "packets take different routes",
+       "they are put in order at the end",
+       "a broken link can be avoided"
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "DNS looks up an address. Who is asked, in this order?",
+     "i": [
+      "the cache of your computer",
+      "the DNS server of your provider",
+      "a root name server",
+      "the server for .uk",
+      "the server for the domain"
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Which is {g}?",
+     "g": {
+      "done by a firewall": [
+       "blocks ports",
+       "filters packets by address",
+       "stops unknown traffic"
+      ],
+      "done by a proxy": [
+       "hides the user’s IP address",
+       "keeps a cache of pages",
+       "checks lists of banned sites"
+      ]
+     }
+    }
+   ]
+  },
+  "web-technologies-and-search-engines": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "url_gb"
+    },
+    {
+     "k": "fm",
+     "q": "A simple PageRank with d = 0.5: PR = 0.5 + 0.5 × (PR of the linking page ÷ its number of links). A page with PR {p} has {c} links, one of them to you. What is <b>your PR × 100</b>?",
+     "v": {
+      "p": [
+       1,
+       2,
+       4,
+       4
+      ],
+      "c": [
+       2,
+       4,
+       5,
+       5
+      ]
+     },
+     "x": [
+      "PR × 100",
+      0,
+      200,
+      5,
+      ""
+     ],
+     "f": "100*(0.5+0.5*p/c)",
+     "k2": [
+      "PR {p}",
+      "{c} links"
+     ],
+     "e": "0.5 + 0.5 × {p} ÷ {c}, times 100, is {x}."
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the line that calls <b>JavaScript</b> on a click.",
+       [
+        "<h1>Ready?</h1>",
+        "<p>Press it.</p>",
+        "<b onclick=\"go()\">Go</b>",
+        "<img src=\"flag.png\">"
+       ],
+       2,
+       "onclick calls the function go()."
+      ],
+      [
+       "Tap the line that styles <b>one element only</b>.",
+       [
+        "p { color: navy; }",
+        ".note { font-size: 12px; }",
+        "#msg { background-color: gold; }",
+        "body { margin: 0; }"
+       ],
+       2,
+       "# is for an id, and an id is used once on a page. A dot is for a class."
+      ],
+      [
+       "Tap the line that <b>changes the page</b>.",
+       [
+        "function go() {",
+        "  var m = document.getElementById(\"msg\");",
+        "  m.innerHTML = \"Go!\";",
+        "}"
+       ],
+       2,
+       "innerHTML replaces what is inside the element."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Client-side or server-side?",
+     "l": [
+      "Client side",
+      [
+       "check that a field is not empty",
+       "a menu that slides open",
+       "change a colour at once"
+      ]
+     ],
+     "r": [
+      "Server side",
+      [
+       "compare a password with the stored hash",
+       "search the database",
+       "work out the final price"
+      ]
+     ]
+    }
+   ]
+  },
+  "databases-and-normalisation": {
+   "q": [
+    "s:0",
+    "db:sql:and",
+    "db:sql:or",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "cells",
+   "d": [
+    {
+     "k": "order",
+     "q": "Normalise a table. What is done first?",
+     "i": [
+      "remove repeating groups (1NF)",
+      "remove partial dependencies (2NF)",
+      "remove dependencies on non-key fields (3NF)"
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Which show that {g} is missing?",
+     "g": {
+      "<b>atomicity</b>": [
+       "money leaves one account but never arrives",
+       "half of a transaction is saved"
+      ],
+      "<b>isolation</b>": [
+       "two people book the same seat",
+       "one reads what the other has not finished"
+      ],
+      "<b>durability</b>": [
+       "a saved order is gone after a crash",
+       "data was only in RAM"
+      ]
+     }
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the line with the <b>join condition</b>.",
+       [
+        "SELECT Pupil.name, Club.day",
+        "FROM Pupil, Club",
+        "WHERE Pupil.clubID = Club.clubID",
+        "AND Club.day = \"Tue\""
+       ],
+       2,
+       "The foreign key in Pupil matches the primary key in Club."
+      ],
+      [
+       "Tap the line that could delete <b>every record</b>.",
+       [
+        "DELETE FROM Pupil WHERE id = 7",
+        "UPDATE Pupil SET form = \"12A\" WHERE id = 8",
+        "DELETE FROM Pupil",
+        "SELECT * FROM Pupil"
+       ],
+       2,
+       "Without WHERE the command applies to all records."
+      ],
+      [
+       "Tap the line that <b>adds</b> a record.",
+       [
+        "SELECT * FROM Club",
+        "INSERT INTO Club VALUES (9, \"Go\", \"Fri\")",
+        "UPDATE Club SET day = \"Mon\" WHERE clubID = 9",
+        "DROP TABLE Club"
+       ],
+       1,
+       "The values follow the order of the fields."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Which relationship?",
+     "l": [
+      "One to many",
+      [
+       "a teacher and their tutor group",
+       "a customer and their orders",
+       "a country and its cities"
+      ]
+     ],
+     "r": [
+      "Many to many",
+      [
+       "pupils and subjects",
+       "actors and films",
+       "books and authors"
+      ]
+     ]
+    }
+   ]
+  },
+  "number-systems-and-twos-complement": {
+   "q": [
+    "s:0",
+    "bin:8:tc",
+    "bin:6:tc",
+    "hx:bin",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "bits:neg",
+   "d": [
+    {
+     "k": "fm",
+     "q": "What is the <b>smallest</b> number in {b}-bit two’s complement? Give it without the minus sign.",
+     "v": {
+      "b": [
+       4,
+       8,
+       1
+      ]
+     },
+     "x": [
+      "Minus …",
+      0,
+      128,
+      1,
+      ""
+     ],
+     "f": "Math.pow(2,b-1)",
+     "k2": [
+      "{b} bits"
+     ],
+     "e": "Only the first bit is set, and it is worth −{x}."
+    },
+    {
+     "k": "sort",
+     "q": "8-bit numbers in sign and magnitude: positive or negative?",
+     "l": [
+      "Negative",
+      [
+       "10000101",
+       "11110000",
+       "10000001"
+      ]
+     ],
+     "r": [
+      "Positive",
+      [
+       "00000101",
+       "01110000",
+       "00000001"
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Turn 6 into −6 in 8-bit two’s complement.",
+     "i": [
+      "write 00000110",
+      "flip every bit: 11111001",
+      "add 1: 11111010",
+      "check: −128 + 64 + 32 + 16 + 8 + 2"
+     ]
+    }
+   ]
+  },
+  "floating-point-and-bitwise-operations": {
+   "q": [
+    "s:0",
+    "mask:AND",
+    "mask:OR",
+    "mask:XOR",
+    "shl:l",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "bits:neg",
+   "d": [
+    {
+     "k": "fm",
+     "q": "The mantissa is <b>{m}</b> and the exponent is <b>{x2}</b> (denary). What is the value?",
+     "v": {
+      "m": [
+       "0.1000",
+       "0.1010",
+       "0.1100",
+       "0.1110"
+      ],
+      "x2": [
+       2,
+       5,
+       1
+      ]
+     },
+     "x": [
+      "Value",
+      0,
+      32,
+      1,
+      ""
+     ],
+     "f": "({\"0.1000\":0.5,\"0.1010\":0.625,\"0.1100\":0.75,\"0.1110\":0.875})[m]*Math.pow(2,x2)",
+     "no": "({\"0.1000\":0.5,\"0.1010\":0.625,\"0.1100\":0.75,\"0.1110\":0.875})[m]*Math.pow(2,x2)%1",
+     "k2": [
+      "mantissa {m}",
+      "exponent {x2}"
+     ],
+     "e": "Move the binary point {x2} places to the right and read the number: {x}."
+    },
+    {
+     "k": "sort",
+     "q": "Is the mantissa normalised?",
+     "l": [
+      "Normalised",
+      [
+       "0.1011000",
+       "0.1000000",
+       "1.0110000",
+       "1.0000100"
+      ]
+     ],
+     "r": [
+      "Not normalised",
+      [
+       "0.0010110",
+       "0.0111000",
+       "1.1100000",
+       "1.1111010"
+      ]
+     ]
+    },
+    {
+     "k": "ud",
+     "c": [
+      [
+       "In a 16-bit floating point number, two bits are moved from the mantissa to the exponent",
+       [
+        [
+         "range",
+         "u"
+        ],
+        [
+         "precision",
+         "d"
+        ],
+        [
+         "number of bits",
+         "s"
+        ]
+       ],
+       "It is always a trade-off between range and precision."
+      ]
+     ]
+    }
+   ]
+  },
+  "boolean-algebra": {
+   "q": [
+    "s:0",
+    "gt:x",
+    "tt:sym:2",
+    "tt:sym:2",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "logic:law",
+   "d": [
+    {
+     "k": "pick",
+     "q": "Which are equal to {g}?",
+     "g": {
+      "A": [
+       "A ∧ 1",
+       "A ∨ 0",
+       "¬¬A",
+       "A ∨ (A ∧ B)"
+      ],
+      "0": [
+       "A ∧ 0",
+       "A ∧ ¬A"
+      ],
+      "1": [
+       "A ∨ 1",
+       "A ∨ ¬A"
+      ]
+     }
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Simplify ¬(¬A ∧ B). Tap the line with the <b>mistake</b>.",
+       [
+        "¬(¬A ∧ B)",
+        "= ¬¬A ∨ ¬B",
+        "= ¬A ∨ ¬B",
+        "= the final answer"
+       ],
+       2,
+       "Double negation gives A, so the answer is A ∨ ¬B."
+      ],
+      [
+       "Simplify A ∧ (¬A ∨ B). Tap the line with the <b>mistake</b>.",
+       [
+        "A ∧ (¬A ∨ B)",
+        "= (A ∧ ¬A) ∨ (A ∧ B)",
+        "= 1 ∨ (A ∧ B)",
+        "= the final answer"
+       ],
+       2,
+       "A ∧ ¬A is always 0. The answer is A ∧ B."
+      ],
+      [
+       "Simplify (A ∨ B) ∧ (A ∨ C). Tap the line where <b>distribution</b> is used.",
+       [
+        "(A ∨ B) ∧ (A ∨ C)",
+        "= A ∨ (B ∧ C)",
+        "= the final answer"
+       ],
+       1,
+       "A is taken out of both brackets, just as in ordinary algebra."
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "How many rows does the truth table for an expression with {n} variables have?",
+     "v": {
+      "n": [
+       2,
+       6,
+       1
+      ]
+     },
+     "x": [
+      "Rows",
+      0,
+      64,
+      1,
+      ""
+     ],
+     "f": "Math.pow(2,n)",
+     "k2": [
+      "{n} variables"
+     ],
+     "e": "2 to the power of {n} is {x}."
+    }
+   ]
+  },
+  "stacks-queues-and-data-structures": {
+   "q": [
+    "s:0",
+    "stk:st",
+    "stk:q",
+    "stk:st",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "stack",
+   "d": [
+    {
+     "k": "fm",
+     "q": "A circular queue has {n} places, numbered from 0. The rear is at {r}. Where does the next item go?",
+     "v": {
+      "n": [
+       5,
+       9,
+       1
+      ],
+      "r": [
+       3,
+       8,
+       1
+      ]
+     },
+     "x": [
+      "Index",
+      0,
+      9,
+      1,
+      ""
+     ],
+     "f": "(r+1)%n",
+     "no": "r>=n",
+     "k2": [
+      "places: {n}",
+      "rear: {r}"
+     ],
+     "e": "({r} + 1) MOD {n} = {x}. After the last place it wraps round to 0."
+    },
+    {
+     "k": "sort",
+     "q": "Stack or queue?",
+     "l": [
+      "Stack",
+      [
+       "the undo button",
+       "return addresses of subroutine calls",
+       "the back button of a browser"
+      ]
+     ],
+     "r": [
+      "Queue",
+      [
+       "documents for a printer",
+       "key presses in a buffer",
+       "jobs in round robin"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Which are true of {g}?",
+     "g": {
+      "a tuple": [
+       "it cannot be changed",
+       "it can hold different data types"
+      ],
+      "an array": [
+       "all elements have the same type",
+       "its size is fixed"
+      ],
+      "a linked list": [
+       "every node has a pointer",
+       "it can grow while the program runs"
+      ]
+     }
+    }
+   ]
+  },
+  "encryption-compression-and-hashing": {
+   "q": [
+    "s:0",
+    "mask:XOR",
+    "cz:s",
+    "mask:XOR",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "bits:byte",
+   "d": [
+    {
+     "k": "sort",
+     "q": "Symmetric or asymmetric encryption?",
+     "l": [
+      "Symmetric",
+      [
+       "one key for both sides",
+       "the key itself must be shared safely",
+       "fast for large files"
+      ]
+     ],
+     "r": [
+      "Asymmetric",
+      [
+       "a public and a private key",
+       "anybody can encrypt a message for you",
+       "used to sign a document"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "What is {g} good for?",
+     "g": {
+      "hashing": [
+       "storing passwords",
+       "checking that a file was not changed",
+       "finding a record quickly"
+      ],
+      "encryption, not hashing": [
+       "sending a message that must be read again",
+       "storing a letter you want to open later",
+       "making a photo file smaller"
+      ]
+     },
+     "ask": [
+      "hashing"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "Dictionary coding: “row, row, row your boat” has {n} words but only {u} different ones. How many <b>words are saved</b> in the text by using numbers?",
+     "v": {
+      "n": [
+       5,
+       12,
+       1
+      ],
+      "u": [
+       3,
+       4
+      ]
+     },
+     "x": [
+      "Words",
+      0,
+      12,
+      1,
+      ""
+     ],
+     "f": "n-u",
+     "k2": [
+      "{n} words",
+      "{u} different"
+     ],
+     "e": "The dictionary keeps {u} words. The other {x} become short numbers."
+    },
+    {
+     "k": "order",
+     "q": "Sign a message digitally.",
+     "i": [
+      "hash the message",
+      "encrypt the hash with the sender’s private key",
+      "send the message and the signature",
+      "decrypt with the sender’s public key",
+      "compare the two hashes"
+     ]
+    }
+   ]
+  },
+  "legal-moral-and-ethical-issues": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "pick",
+     "q": "Which act is about {g}?",
+     "g": {
+      "intercepting messages": [
+       "Regulation of Investigatory Powers Act 2000",
+       "the police ask a provider for data"
+      ],
+      "personal data": [
+       "Data Protection Act 2018",
+       "data must be kept no longer than needed"
+      ],
+      "unauthorised access": [
+       "Computer Misuse Act 1990",
+       "planting ransomware"
+      ],
+      "creative work": [
+       "Copyright, Designs and Patents Act 1988",
+       "a sample in a song"
+      ]
+     }
+    },
+    {
+     "k": "sort",
+     "q": "An AI decides who gets a job interview. Argument for or against?",
+     "l": [
+      "For",
+      [
+       "it reads 5,000 forms in a minute",
+       "it can ignore names and photos",
+       "it is never tired"
+      ]
+     ],
+     "r": [
+      "Against",
+      [
+       "it learned from biased data",
+       "nobody can explain the decision",
+       "a person cannot appeal to a computer"
+      ]
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Is personal data collected?",
+      "Did the person agree?",
+      "Can anyone be identified in it?"
+     ],
+     "i": [
+      "use it only for that purpose",
+      "stop and ask for consent",
+      "treat it as personal data",
+      "it may be used"
+     ]
+    },
+    {
+     "k": "ud",
+     "c": [
+      [
+       "A server farm is moved from London to the north of Sweden",
+       [
+        [
+         "electricity for cooling",
+         "d"
+        ],
+        [
+         "delay for users in London",
+         "u"
+        ]
+       ],
+       "Cold air is free, but the data has further to travel."
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "p": {
+  "cpureg_gb": {
+   "t": "Inside the CPU",
+   "b": "<rect x='8' y='8' width='236' height='224' rx='10' fill='#eef2f6' stroke='#2b3a33' stroke-width='2.6'/><path d='M244,70H282M244,120H282' fill='none' stroke='#6b7a84' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "ram",
+     "main memory",
+     "holds instructions and data side by side (von Neumann)",
+     "<rect x='282' y='30' width='68' height='176' rx='6' fill='#d9ccec' stroke='#2b3a33' stroke-width='2.4'/><path d='M282,52H350' fill='none' stroke='#2b3a33' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M282,74H350' fill='none' stroke='#2b3a33' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M282,96H350' fill='none' stroke='#2b3a33' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M282,118H350' fill='none' stroke='#2b3a33' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M282,140H350' fill='none' stroke='#2b3a33' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M282,162H350' fill='none' stroke='#2b3a33' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M282,184H350' fill='none' stroke='#2b3a33' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' /><text x='316' y='41' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>0101</text><text x='316' y='63' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>1100</text><text x='316' y='85' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>0011</text><text x='316' y='107' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>1010</text><text x='316' y='129' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>0110</text>",
+     316,
+     218
+    ],
+    [
+     "pc",
+     "program counter (PC)",
+     "holds the address of the next instruction and goes up by 1",
+     "<rect x='20' y='22' width='64' height='36' rx='6' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/><text x='52.0' y='41.0' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>PC</text>",
+     52,
+     70
+    ],
+    [
+     "mar",
+     "memory address register (MAR)",
+     "holds the address about to be used",
+     "<rect x='168' y='52' width='68' height='36' rx='6' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.2'/><text x='202.0' y='71.0' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>MAR</text>",
+     202,
+     40
+    ],
+    [
+     "mdr",
+     "memory data register (MDR)",
+     "holds the data or instruction just fetched",
+     "<rect x='168' y='102' width='68' height='36' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='202.0' y='121.0' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>MDR</text>",
+     202,
+     150
+    ],
+    [
+     "cu",
+     "control unit (CU)",
+     "decodes instructions and sends control signals",
+     "<rect x='20' y='92' width='96' height='42' rx='6' fill='#f7b5a6' stroke='#2b3a33' stroke-width='2.2'/><text x='68.0' y='114.0' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>CU</text>",
+     68,
+     146
+    ],
+    [
+     "alu",
+     "arithmetic logic unit (ALU)",
+     "does the calculations and logical comparisons",
+     "<path d='M22,168H60L70,180L80,168H118L100,216H40Z' fill='#ffe07a' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><text x='70' y='198' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>ALU</text>",
+     70,
+     226
+    ],
+    [
+     "acc",
+     "accumulator (ACC)",
+     "stores the results of the ALU",
+     "<rect x='150' y='176' width='86' height='38' rx='6' fill='#d9b8ec' stroke='#2b3a33' stroke-width='2.2'/><text x='193.0' y='196.0' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>ACC</text>",
+     193,
+     222
+    ]
+   ]
+  },
+  "oop": {
+   "t": "A class in OCR pseudocode",
+   "b": "<rect x='4' y='4' width='352' height='232' rx='8' fill='#f6f8fb' stroke='#2b3a33' stroke-width='2'/><text x='12' y='218' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>endclass</text>",
+   "p": [
+    [
+     "cls",
+     "class",
+     "is the template for every Pet object",
+     "<rect x='8' y='12' width='344' height='24' rx='4' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.6'/><text x='12' y='25' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>class Dog inherits Pet</text>",
+     300,
+     25
+    ],
+    [
+     "att",
+     "attribute",
+     "is a variable of the object; private hides it (encapsulation)",
+     "<rect x='24' y='44' width='328' height='24' rx='4' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.6'/><text x='30' y='57' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>private name</text>",
+     236,
+     57
+    ],
+    [
+     "con",
+     "constructor",
+     "runs when an object is made with new",
+     "<rect x='24' y='76' width='328' height='62' rx='4' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.6'/><text x='30' y='90' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>public procedure new(n)</text><text x='44' y='108' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>name = n</text><text x='30' y='126' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>endprocedure</text>",
+     290,
+     108
+    ],
+    [
+     "met",
+     "method",
+     "is a subprogram of the class; this one gets the name",
+     "<rect x='24' y='146' width='328' height='62' rx='4' fill='#e9def4' stroke='#2b3a33' stroke-width='1.6'/><text x='30' y='160' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>public function getName()</text><text x='44' y='178' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>return name</text><text x='30' y='196' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>endfunction</text>",
+     290,
+     178
+    ]
+   ]
+  },
+  "layers_gb": {
+   "t": "The four layers",
+   "b": "<path d='M44,20V214M36,204L44,216L52,204' fill='none' stroke='#6b7a84' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><text x='24' y='118' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>send</text><path d='M316,218V24M308,34L316,22L324,34' fill='none' stroke='#6b7a84' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><text x='340' y='118' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>get</text>",
+   "p": [
+    [
+     "app",
+     "application layer",
+     "is where HTTP, FTP and the e-mail protocols work",
+     "<rect x='70' y='14' width='220' height='44' rx='6' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/><text x='180' y='37' font-size='18' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Application</text>",
+     180,
+     66
+    ],
+    [
+     "tra",
+     "transport layer",
+     "splits data into packets and checks that all arrive (TCP)",
+     "<rect x='70' y='68' width='220' height='44' rx='6' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.2'/><text x='180' y='91' font-size='18' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Transport</text>",
+     180,
+     120
+    ],
+    [
+     "int",
+     "internet layer",
+     "adds IP addresses and routes the packets (IP)",
+     "<rect x='70' y='122' width='220' height='44' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='180' y='145' font-size='18' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Internet</text>",
+     180,
+     174
+    ],
+    [
+     "lnk",
+     "link layer",
+     "sends the bits through the hardware (Ethernet, Wi-Fi)",
+     "<rect x='70' y='176' width='220' height='44' rx='6' fill='#d9b8ec' stroke='#2b3a33' stroke-width='2.2'/><text x='180' y='199' font-size='18' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Link</text>",
+     180,
+     230
+    ]
+   ]
+  },
+  "packet_gb": {
+   "t": "Inside a packet",
+   "b": "<path d='M20,44H340' fill='none' stroke='#a5aeb3' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "src",
+     "sender’s IP address",
+     "is needed for the reply",
+     "<rect x='16' y='70' width='74' height='84' rx='6' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/><text x='53' y='102' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>from</text><text x='53' y='122' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>192.0.2.7</text>",
+     53,
+     168
+    ],
+    [
+     "dst",
+     "receiver’s IP address",
+     "is read by every router",
+     "<rect x='90' y='70' width='78' height='84' rx='6' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.2'/><text x='129' y='102' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>to</text><text x='129' y='122' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>203.0.113.5</text>",
+     129,
+     56
+    ],
+    [
+     "num",
+     "packet number",
+     "puts the data back in order",
+     "<rect x='168' y='70' width='50' height='84' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='193' y='112' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>2/5</text>",
+     193,
+     168
+    ],
+    [
+     "dat",
+     "payload",
+     "is the actual data being carried",
+     "<rect x='218' y='70' width='88' height='84' rx='6' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/><text x='262' y='112' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>see you</text>",
+     262,
+     56
+    ],
+    [
+     "chk",
+     "checksum",
+     "reveals an error in transmission",
+     "<rect x='306' y='70' width='40' height='84' rx='6' fill='#f7b5a6' stroke='#2b3a33' stroke-width='2.2'/><text x='326' y='112' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>9F</text>",
+     318,
+     168
+    ]
+   ]
+  },
+  "url_gb": {
+   "t": "The parts of a URL",
+   "b": "<text x='180' y='46' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#1a3f63' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>https://www.example.org.uk/clubs/chess.html</text>",
+   "p": [
+    [
+     "pro",
+     "protocol",
+     "says how the data travels (HTTPS is encrypted)",
+     "<rect x='6' y='96' width='76' height='44' rx='6' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/><text x='44.0' y='119' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>https://</text>",
+     44,
+     158
+    ],
+    [
+     "dom",
+     "domain name",
+     "is turned into an IP address by DNS",
+     "<rect x='86' y='96' width='134' height='44' rx='6' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.2'/><text x='153.0' y='119' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>example.org.uk</text>",
+     153,
+     158
+    ],
+    [
+     "pat",
+     "path",
+     "is the folder on the web server",
+     "<rect x='224' y='96' width='56' height='44' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='252.0' y='119' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>clubs/</text>",
+     252,
+     158
+    ],
+    [
+     "fil",
+     "file name",
+     "is the page itself",
+     "<rect x='284' y='96' width='72' height='44' rx='6' fill='#e9def4' stroke='#2b3a33' stroke-width='2.2'/><text x='320.0' y='119' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>chess</text>",
+     320,
+     158
+    ]
+   ]
+  }
+ }
+}
