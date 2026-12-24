@@ -41,7 +41,7 @@ when(ever) and **if**. *Wenn es regnet …* can be either; the situation tells y
 
 ## All three kick the verb to the end
 
-*Als ich zehn **war**, **bekam** ich …* verb – comma – verb.
+*Als ich zehn **war**, **bekam** ich …* verb – comma – verb. The exception is a direct question with *wann*, where the verb stays second: *Wann **beginnt** der Film?* but *Weißt du, wann der Film **beginnt**?*
 
 ::: Repair
 ? 1. *Als ich war klein, ich hatte Angst.* 2. *Wann ich nach Hause komme, esse ich.*
