@@ -708,7 +708,7 @@
         return;
       }
       var k = "1234".indexOf(ev.key);
-      if (k >= 0 && self.eFb.hidden) {
+      if (k >= 0 && self.eFb.hidden && !self.fig) {
         var b = self.eC.children[k];
         if (b && !b.disabled) { ev.preventDefault(); b.click(); }
       }
@@ -734,6 +734,11 @@
   };
   Quiz.prototype.fitH = function (it) {
     if (!it) return;
+    if (it.fig) {                                            // a figure question has its own height
+      this.eStage.style.minHeight = this.hG ? this.hG + "px" : "";
+      this.hG = Math.max(this.hG || 0, this.eStage.scrollHeight);
+      return;
+    }
     var g = (this.grp && this.grp[it.q]) || (figOf(it) ? "hF" : "hP"), h0 = this[g] || 0;
     this.eStage.style.minHeight = h0 ? h0 + "px" : "";
     var h = this.eStage.scrollHeight;
@@ -929,6 +934,7 @@
     var pool = {}, items = [];
     (this.lockAll || this.all).concat(this.all).forEach(function (it) { if (it.id) pool[it.id] = it; });
     (this.mix ? [].concat.apply([], this.mix.sets) : MORE.sets[this.setNo()] || []).forEach(function (it) { if (it.id) pool[it.id] = it; });
+    if (window.FIGQ) d.ids.forEach(function (id) { if (/^f\./.test(id) && !pool[id]) pool[id] = FIGQ.item(id) || undefined; });
     for (var k = 0; k < d.ids.length; k++) { if (!pool[d.ids[k]]) return false; items.push(pool[d.ids[k]]); }
     if (d.full) this.all = items;
     restoring = true;
@@ -961,6 +967,15 @@
     this.eQ.className = qCls(it.q);
     this.eC.className = "sn-choices" + cols(it.c);
     this.eC.innerHTML = "";
+    this.fig = null;
+    if (it.fig) {                                            // answered by moving the figure (fig-num.js)
+      this.opts = [];
+      this.eC.className = "sn-choices fig";
+      this.fig = FIGQ.mount(this.eC, it, function (right) { self.figHit(right); });
+      this.fitH(it);
+      this.shown = Date.now();
+      return;
+    }
     var opts = it.c.map(function (s, k) { return { t: s, ok: k === it.a, k: k }; });
     // choices that are picture labels (A-D, Net 1, Mix B) stay in order so they match the picture
     var labels = it.c.every(function (s) { return /^\s*(?:[A-H]|[A-Za-z]+ [A-H1-9])\s*$/.test(String(s).replace(/<[^>]+>/g, "")); });
@@ -1005,6 +1020,35 @@
       return;
     }
     this.show(right, it);
+  };
+
+  // a figure question: the same score, ranking and effects as the others; the figure stays in view with the explanation under it
+  Quiz.prototype.figHit = function (right) {
+    var self = this, it = this.items[this.i], ex = it.ex(right), last = this.i + 1 >= this.items.length, box = this.eC.querySelector(".fq"), r = document.createElement("div");
+    this.ms += Math.min(60000, Date.now() - (this.shown || Date.now()));
+    this.ans.push(right ? "1" : "b");
+    if (!this.started) { this.started = true; gaEv("quiz_start", { quiz_set: this.setName(), quiz_kind: this.full ? "all" : "miss" }); }
+    if (right) { this.ok++; this.streak++; } else { this.streak = 0; this.miss.push(it); }
+    this.seg(this.i, right ? "ok" : "ng");
+    this.tally(right ? "o" : "x");
+    if (this.eRe) this.eRe.hidden = false;
+    this.save();
+    if (this.mix) this.liveRank(right);
+    gaEv("quiz_figure", { fig_type: it.id.split("~")[0].slice(2), fig_ok: right ? 1 : 0 });
+    r.className = "fq-r " + (right ? "ok" : "ng");
+    r.innerHTML = '<p><span class="k">' + t(right ? "ok" : "ng") + "</span> " + (right || it.c[0] === "✓" ? "" : t("ans") + " <b>" + it.c[0] + "</b>") + "</p>" + (ex ? "<p>" + ex + "</p>" : "")
+      + (right && !last ? "" : '<button type="button" class="sn-next">' + t(last ? "result" : "next") + "</button>");
+    var tip = box.querySelector(".fq-t"), go = box.querySelector(".fq-go"), nx = r.querySelector(".sn-next");
+    if (tip) box.removeChild(tip);
+    if (go) box.removeChild(go);
+    box.appendChild(r);
+    FX.answer(box, right, this.root, this.streak, !right, right && this.i === 0 && this.full);
+    if (nx) {
+      nx.addEventListener("click", function (ev) { ev.stopPropagation(); self.next(); });
+      try { nx.focus({ preventScroll: true }); } catch (e) {}
+    }
+    this.hG = Math.max(this.hG || 0, this.eStage.scrollHeight);
+    if (right) this.timer = setTimeout(function () { self.next(); }, 1700);
   };
 
   Quiz.prototype.show = function (right, it) {
@@ -1335,6 +1379,7 @@
   // questions missed in a set of 10 come back first in the next round (and count on the review box of the grade page)
   function keepMiss(k, items, miss) {
     if (!items.length || !items[0].id) return;
+    items = items.filter(noFig); miss = miss.filter(noFig);
     var st = mixGet(k), bad = {}, M;
     miss.forEach(function (it) { bad[it.id] = 1; });
     M = st.m.filter(function (x) { return bad[x] || !items.some(function (it) { return it.id === x; }); });
@@ -1361,6 +1406,16 @@
       a.addEventListener("click", function () { gaEv("review_open", { transport_type: "beacon" }); });
     });
   }
+  // figure questions are made with new numbers every time: they are not kept as "seen" or "missed"
+  function noFig(it) { return !it.fig; }
+  // about 3 of 10 questions are answered by moving a figure (questions to review stay)
+  function withFigs(out, M) {
+    if (!window.FIGQ || !FIGQ.n || !out.length) return out;
+    var N = out.length, k = N <= 3 ? 1 : N <= 5 ? 2 : N <= 10 ? 3 : 6, at = [], i;
+    for (i = 0; i < k; i++) { var j = Math.floor(i * N / k); while (j < N && (M[out[j].id] || at.indexOf(j) >= 0)) j++; if (j < N) at.push(j); }
+    FIGQ.list(at.length).forEach(function (it, n) { out[at[n]] = it; });
+    return out;
+  }
   function mixPick(mix) {
     var st = mixGet(mix.key), S = {}, M = {}, L = {}, out = [], n = mix.sets.length, N = mix.cnt || 10;
     st.s.forEach(function (x) { S[x] = 1; }); st.m.forEach(function (x) { M[x] = 1; }); st.l.forEach(function (x) { L[x] = 1; });
@@ -1377,7 +1432,7 @@
         .sort(function (a, b) { return a.ii - b.ii; })
         .forEach(function (it) { out.push(it); });
     });
-    return out;
+    return withFigs(out, M);
   }
   function bootMix(root) {
     var key = root.getAttribute("data-key"), sets = [];
@@ -1482,7 +1537,7 @@
     var self = this, mix = this.mix, n = this.items.length, ok = this.ok, full = this.full, st = mixGet(mix.key), bad = {};
     this.ended = true;
     clearTimeout(this.timer);
-    this.miss.forEach(function (it) { bad[it.id] = 1; });
+    this.miss.filter(noFig).forEach(function (it) { bad[it.id] = 1; });
     var M = st.m.filter(function (x) { return !self.items.some(function (it) { return it.id === x; }) || bad[x]; });
     this.items.forEach(function (it) { if (bad[it.id] && M.indexOf(it.id) < 0) M.push(it.id); });
     st.m = M;
@@ -1492,8 +1547,8 @@
       if (ten) st.r++;
       if (this.ms >= SOLO_FAST_MS * n) addRound(st, ok, n);   // too fast (guessing): not counted, as on the server
       if (ten && ok > st.b) st.b = ok;
-      this.items.forEach(function (it) { if (st.s.indexOf(it.id) < 0) st.s.push(it.id); });
-      st.l = this.items.map(function (it) { return it.id; });
+      this.items.filter(noFig).forEach(function (it) { if (st.s.indexOf(it.id) < 0) st.s.push(it.id); });
+      st.l = this.items.filter(noFig).map(function (it) { return it.id; });
     }
     mixPut(mix.key, st);
     record(mix.key + "-0", this.grade, ok, n);               // every correct answer counts toward the rank

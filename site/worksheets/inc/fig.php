@@ -3,7 +3,7 @@
    Units: inc/fig/{country}.json ("u": "subject/grade/slug" => question types), words: inc/fig/t/{language}.json. Both are made by
    tools/fig/build.py (edit tools/fig/units.py and tools/fig/t/{language}.txt, not the JSON). Drawing: assets/fig.js + fig.css.
    A country without a file, or a unit that is not in the list, keeps the page as it was. */
-define('FIG_VER', '20261224i');            // ?v= of fig.js / fig.css: change it when they change
+define('FIG_VER', '20261224k');            // ?v= of fig.js / fig.css: change it when they change
 
 function fig_unit($cc, $subject, $grade, $slug) {
     static $C = array();
@@ -45,4 +45,33 @@ function lab_html($f) {
     return '<section class="lb" id="figlab" aria-labelledby="lbt"><h2 class="lb-h" id="lbt">' . h($t['title']) . '</h2><div id="lbx"></div></section>' . "\n"
          . '<script>window.FIGLAB=' . json_encode($f['lab'], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . ";</script>\n"
          . '<script src="' . url('assets/fig-lab.js') . '?v=' . FIG_VER . "\" defer></script>\n";
+}
+
+/* Number figures: questions of the 10-question quiz that are answered by moving a figure (assets/fig-num.js; ws.js puts 3 of them in every round,
+   so they count toward the score and the ranking), and free play under the quiz for the same units.
+   Units: inc/fig/num-{country}.json, words: inc/fig/n/{language}.json, both made by tools/fig/build_num.py (edit tools/fig/units_num.py and tools/fig/n/). */
+function num_unit($cc, $subject, $grade, $slug) {
+    $f = __DIR__ . '/fig/num-' . $cc . '.json';
+    if (!preg_match('/^[a-z-]{2,6}$/', $cc) || !is_file($f)) return null;
+    $c = json_decode((string)file_get_contents($f), true);
+    $k = $subject . '/' . $grade . '/' . $slug;
+    $q = null;
+    if (!isset($c['u'][$k])) {                                       // a geometry unit: its own figures also go into the quiz (not the nets, which are tapped)
+        $g = fig_unit($cc, $subject, $grade, $slug);
+        if (!$g) return null;
+        $q = array_values(array_filter(array_unique($g['list']), function ($x) { return strpos($x, 'net') !== 0; }));
+        if (!$q) return null;
+    }
+    $w = json_decode((string)@file_get_contents(__DIR__ . '/fig/n/' . $c['lang'] . '.json'), true);
+    if (!$w) return null;
+    $u = $q ? array('q' => $q, 'lab' => '') : $c['u'][$k];
+    return array('t' => $w['t'], 'o' => (object)$c['o'], 'q' => $u['q'], 'lab' => lab_text(array('labs' => array($k => $u['lab']), 'lab' => $w['lab'], 't' => array()), $k));
+}
+/* before the quiz: the data and the scripts (fig = the page also has the geometry figures, which load the same files) */
+function num_open($n, $fig) {
+    $v = '?v=' . FIG_VER;
+    return ($fig ? '' : '<link rel="stylesheet" href="' . url('assets/fig.css') . $v . "\">\n")
+         . '<script>window.FIGN=' . json_encode(array('t' => $n['t'], 'o' => $n['o'], 'q' => $n['q']), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . ";</script>\n"
+         . ($fig ? '' : '<script src="' . url('assets/fig.js') . $v . "\" defer></script>\n")
+         . '<script src="' . url('assets/fig-num.js') . $v . "\" defer></script>\n";
 }

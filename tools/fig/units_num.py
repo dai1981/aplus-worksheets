@@ -1,0 +1,365 @@
+"""Which unit gets which number figures (assets/fig-num.js). One line for each unit:  slug | question types | lab
+Question types: fig-num.js T.* with arguments (nl:add:20). Lab: "name", "name:first mode" or "name=only,these,modes". Either part may be empty.
+Units in inc/fig/{country}.json (geometry: fig.js) and the 40 units of inc/solved-trial.json are left out."""
+import json, os, sys
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", "subject": "maths", "o": {"cur": "gbp"}}}
+UNITS = {}
+UNITS["us"] = """
+[kindergarten]
+counting-to-20|frame:show:20|ten=fr10
+counting-to-100|nl:hop:10|line=hop
+writing-numbers-0-to-20|frame:show:20|ten=fr10
+comparing-numbers|nl:cmp:10 frame:show|ten=fr10
+addition-within-10|frame:add:10|ten=fr10
+subtraction-within-10|frame:sub:10|ten=fr10
+make-10|frame:make10|ten=fr10
+decompose-numbers-to-10|frame:make10 frame:add:10|ten=fr10
+add-and-subtract-within-5|frame:add:5 frame:sub:5|ten=fr10
+teen-numbers-tens-and-ones|ten:teen frame:show:20|ten
+sort-and-count|data:tally|
+[grade-1]
+addition-subtraction-within-20|frame:add:20 nl:add:20 frame:sub:20|ten=fr10
+word-problems-within-20|nl:add:20 frame:add:20|line=add20
+add-three-numbers|frame:make10 frame:add:20|ten=fr10
+place-value-tens-ones|ten:2 ten:ex ten:teen|ten=b10
+count-to-120|nl:more:1 nl:hop:10 nl:more:10|line=hop
+compare-two-digit-numbers|nl:cmp:100 nl:near:100 ten:2|ten=b10
+add-within-100|nl:add:100:p ten:2|line=add100
+ten-more-ten-less|nl:more:10 ten:2|ten=b10
+subtract-multiples-of-10|nl:more:10 nl:add:100:m|line=add100
+telling-time-hour-half-hour|clock:h clock:half|clock=read
+measuring-length|conv:mm:w|
+equal-sign-missing-numbers|bal:eq|line=add20
+addition-subtraction-strategies|frame:add:20 frame:make10 nl:add:20|ten=fr10
+organize-data|data:tally|
+halves-and-fourths|shade:part:lo|frac=one
+[grade-2]
+addition-subtraction-facts|nl:add:20 frame:add:20 frame:sub:20|ten=fr10
+add-subtract-within-100|nl:add:100 nl:more:10|line=add100
+word-problems-within-100|nl:add:100|line=add100
+place-value|ten:3 ten:2 nl:int:1000|ten=b10
+counting-money|money:mid money:small|
+telling-time-5-minutes|clock:five clock:q|clock=read
+add-subtract-within-1000|nl:more:100 nl:add:1000|ten=b10
+compare-three-digit-numbers|nl:cmp:1000 nl:near:1000|ten=b10
+skip-counting|nl:hop:lo nl:hop:10|line=hop
+arrays-repeated-addition|arr:add|array=mul
+measuring-length|conv:mm+ft:w|units=ft,yd
+length-word-problems|nl:add:100|line=add100
+graphs-and-line-plots|data:bar:1 data:pic data:bar:2|
+halves-thirds-fourths|shade:part:mid|frac=one
+[grade-3]
+multiplication-facts|arr:mul nl:hop|array=mul
+division-facts|arr:div|array=mul
+rounding|nl:round:10 nl:round:100|line=round
+fractions|nl:frac shade:part shade:eq|frac=one,cmp
+telling-time|clock:one clock:el clock:five|clock
+add-subtract-within-1000|nl:add:1000 nl:more:100|ten=b10
+two-step-word-problems|nl:add:100 arr:mul|line=add100
+picture-and-bar-graphs|data:bar data:pic|
+line-plots-measurement|nl:mixed conv:mm:w|frac=one
+mass-and-volume|conv:kg+L:r|units=kg,L
+multiply-by-multiples-of-10|shift:mul10:w arr:mul|slide
+properties-of-multiplication|arr:mul arr:fac|array=mul
+partition-shapes|shade:part|frac=one
+[grade-4]
+multi-digit-multiplication|shift:mul:w arr:mul|array=big
+long-division|arr:div|array=mul
+equivalent-fractions|shade:eq nl:frac|frac=one,cmp
+compare-fractions|shade:eq nl:frac|frac=cmp
+add-subtract-fractions|shade:add shade:sub nl:mixed|frac=add
+multiply-fractions-by-whole-numbers|shade:mulw nl:ofn|frac=one
+decimals-tenths-hundredths|nl:dec nl:dec:2 pct:d+f|pct=grid
+place-value-rounding|nl:round:1000 shift:mul:w nl:round:100|line=round
+add-subtract-multi-digit|nl:add:1000 nl:more:100|ten=b10
+factors-multiples-prime|arr:fac nl:hop|array=mul
+multiplicative-comparison-word-problems|arr:mul arr:div|array=mul
+measurement-conversions|conv:km+cm+mm+kg+L shift:convS:us conv:ft+lb+yd+gal+h|units=km,cm,mm,kg,L,ft,yd,lb,gal,qt,h
+number-shape-patterns|nl:seq nl:hop:any|line=hop
+line-plots-fractions|nl:mixed shade:add|frac=add
+[grade-5]
+add-subtract-fractions-unlike|shade:addu shade:subu|frac=add
+multiply-fractions|fxf nl:ofn shade:mulw|frac=mul
+divide-fractions|shade:divu shade:share|frac=one
+add-subtract-decimals|nl:dec nl:dec:2|pct=grid
+multiply-divide-decimals|shift:mul+div|slide
+numerical-expressions|bal:eq|
+multi-digit-multiplication|shift:mul:w arr:mul|array=big
+long-division-two-digit-divisors|shift:div:w arr:div|slide
+decimal-place-value-rounding|nl:roundd:1 nl:roundd:01 shift:mul+div nl:roundd:001|slide
+fractions-as-division|shade:share nl:mixed|frac=one
+multiplication-as-scaling|nl:ofn fxf|frac=mul
+measurement-conversions|conv:km+cm+mm+kg+L shift:convS+convB:us conv:ft+lb+yd+gal+qt+h|units=km,cm,mm,kg,L,ft,yd,lb,gal,qt,h
+patterns-and-relationships|nl:seq rate:prop|ratio=line
+line-plots-fractions|nl:mixed shade:add|frac=add
+[grade-6]
+ratios|ratio:rec|ratio
+unit-rates|ratio:rate rate:dt+pay|ratio=line
+ratio-tables|ratio:rec|ratio
+percents|ratio:pct pct:p+d ratio:whole|pct=grid,of
+divide-fractions-by-fractions|shade:divu|frac=mul
+gcf-and-lcm|nl:lcm arr:fac|line=hop
+negative-numbers|nl:neg nl:temp nl:opp|line=neg
+one-step-equations|bal:one|bal
+writing-evaluating-expressions|nl:nth|
+absolute-value-and-ordering|nl:abs nl:neg nl:nfrac|line=neg
+inequalities|ineq|
+mean-median-mode-range|data:mean data:median|data=mean,dots
+decimal-operations|shift:mul+div nl:dec:2|slide
+converting-units-with-ratios|conv:km+cm+kg+L shift:convS+convB:us conv:ft+lb+yd+gal+qt+h+mi|units
+[grade-7]
+adding-and-subtracting-integers|nl:add:neg nl:subn nl:temp|line=neg
+multiplying-and-dividing-integers|nl:mulneg|line=neg
+two-step-equations|bal:two|bal
+proportional-relationships|ratio:rec rate:prop+pay+dt|ratio
+percent-problems|ratio:pct ratio:whole pct:p|pct=of,chg
+simplifying-expressions|tiles:exp|tiles=exp
+probability|nl:likely shade:prob shade:prob:pct|chance
+two-step-inequalities|ineq:solve|
+unit-rates-with-fractions|ratio:rate|ratio=line
+rational-number-word-problems|nl:add:neg nl:nfrac nl:temp|line=neg
+converting-fractions-to-decimals|nl:fdp pct:f+d|pct=grid
+scale-drawings|ratio:scale conv:map|ratio=line
+compound-probability|shade:prob|chance
+random-sampling||chance
+comparing-data-distributions|data:median data:q1 data:q3|data=dots,mean
+[grade-8]
+linear-equations|bal:both bal:two|bal
+systems-of-equations|sys:show sys|graph=sys
+slope|line:si rate:prop|graph=line
+functions|rate:dt+water nl:nth|graph=line
+linear-functions|line:si line:st|graph=line
+scientific-notation|shift:sci|slide
+square-and-cube-roots|nl:root|
+rational-and-irrational-numbers|nl:root nl:irr|
+scatter-plots|data:fit|data=fit
+[algebra-1]
+multi-step-equations|bal:both bal:two|bal
+multi-step-and-compound-inequalities|ineq:solve ineq|
+absolute-value-equations-and-inequalities|nl:abs shiftg:abs|graph=shift
+function-notation|nl:nth line:si|graph=line
+domain-and-range|shiftg:root+abs+sq|graph=shift
+forms-of-linear-equations|line:si line:st line:par|graph=line
+systems-of-linear-equations|sys:show sys|graph=sys
+systems-of-linear-inequalities|line:st line:si|graph=sys
+simplifying-radicals|nl:root nl:irr|
+exponential-growth-and-decay|expo|graph=exp
+arithmetic-and-geometric-sequences|nl:seq nl:seq:geo nl:nth|line=hop
+polynomial-operations|tiles:exp|tiles=exp
+factoring-polynomials|tiles:fac|tiles=exp
+solving-quadratics-by-factoring|tiles:fac|tiles=exp
+quadratic-formula-and-completing-the-square|tiles:sq shiftg:sq|tiles=sq
+graphing-quadratic-functions|shiftg:sq|graph=par
+box-plots-and-standard-deviation|data:median data:q1 data:q3|data=dots
+correlation-and-residuals|data:fit|data=fit
+[geometry]
+equations-of-circles|circ:o circ|graph=circ
+slopes-of-parallel-and-perpendicular-lines|line:par line:si|graph=line
+conditional-probability|venn shade:prob|
+[algebra-2]
+complex-numbers|vec:cpx|
+polynomial-functions-and-zeros|shiftg:cub+sq|graph=shift
+polynomial-identities-and-factoring|tiles:fac|tiles=exp
+transformations-of-functions|shiftg:abs+sq+cub+root|graph=shift
+exponential-functions-and-e|expo shiftg:exp|graph=exp
+logarithms-and-their-properties|nl:log shiftg:log|
+exponential-and-logarithmic-equations|nl:log expo|graph=exp
+sequences-and-series|nl:seq:geo nl:seq nl:nth|line=hop
+unit-circle-and-radians|uc:rad uc:deg uc:val|uc
+graphs-of-sine-and-cosine|sine|graph=sine
+normal-distribution|data:norm|data=norm
+statistical-studies-and-margin-of-error|data:norm|data=norm
+[precalculus]
+rational-functions-and-asymptotes|shiftg:rec|graph=shift
+six-trigonometric-functions|uc:val uc:rad|uc
+inverse-trigonometric-functions|uc:val|uc
+solving-trigonometric-equations|uc:val|uc
+sum-and-difference-formulas|uc:rad|uc
+complex-numbers-in-polar-form|vec:cpx uc:rad|uc
+vectors|vec:tip vec:add+sub|vec
+vector-operations|vec:add+sub+scal+neg|vec
+conic-sections|circ|graph=circ,par
+expected-value|shade:prob|chance
+polar-coordinates|uc:rad uc:deg|uc
+"""
+UNITS["uk"] = """
+[year-1]
+counting-to-100|nl:more:1 ten:2 nl:hop:10|ten=b10
+number-bonds-to-10-and-20|frame:make10 frame:add:10 frame:add:20|ten=fr10
+addition-and-subtraction-within-20|frame:add:20 frame:sub:20 nl:add:20|line=add20
+counting-in-2s-5s-and-10s|nl:hop:lo|line=hop
+halves-and-quarters|shade:part:lo|frac=one
+length-height-mass-and-capacity|conv:mm+kg+L:w|
+money|money:small|
+time|clock:h clock:half|clock=read
+[year-2]
+place-value-to-100|ten:2 ten:ex nl:int:100|ten=b10
+counting-in-2s-3s-5s-and-10s|nl:hop:ks|line=hop
+number-bonds-to-20-and-100|frame:make10 frame:add:20 bal:eq|ten=fr10
+adding-and-subtracting-2-digit-numbers|nl:add:100 nl:more:10|line=add100
+2-5-and-10-times-tables|nl:hop:lo arr:add|array=mul
+multiplication-and-division|arr:mul:lo arr:div:lo|array=mul
+fractions|shade:part:mid|frac=one
+money|money:mid money:small|
+telling-the-time-to-5-minutes|clock:five clock:q|clock=read
+measuring|conv:mm+kg+L:w|units=cm
+pictograms-and-tally-charts|data:pic data:tally|
+[year-3]
+place-value|ten:3 nl:int:1000 nl:more:100|ten=b10
+mental-addition-and-subtraction|nl:more:100 nl:more:10 nl:add:1000|line=add100
+column-addition-and-subtraction|nl:add:1000 ten:3|ten=b10
+3-4-and-8-times-tables|arr:mul nl:hop|array=mul
+multiplication-and-division|arr:mul arr:div|array=mul
+fractions|shade:part shade:eq nl:frac|frac=one,cmp
+tenths-and-adding-fractions|nl:dec shade:add shade:sub|frac=add
+measuring-length-mass-and-capacity|conv:cm+mm+kg+L:r conv:cm+mm+kg+L:e|units=cm,mm,kg,L
+money|money:big money:change|
+telling-the-time|clock:one clock:five:w clock:24 clock:el|clock
+bar-charts-and-pictograms|data:bar data:pic|
+[year-4]
+times-tables|arr:mul nl:hop|array=mul
+place-value|shift:mul+div:w nl:neg nl:int:1000|slide
+rounding|nl:round:10 nl:round:100 nl:round:1000 nl:roundd:1|line=round
+column-addition-and-subtraction|nl:add:1000 nl:more:100|ten=b10
+mental-multiplication-and-division|arr:mul arr:div shift:mul:w|array=mul
+short-multiplication|arr:mul|array=big
+fractions|shade:eq shade:add nl:ofn shade:sub|frac=one,cmp,add
+decimals|nl:dec nl:dec:2 pct:d+f shift:div|pct=grid
+money|money:big money:change|
+converting-units|conv:km+cm+mm+kg+L shift:convS conv:h+km+kg|units=km,cm,mm,kg,L,h
+time-12-and-24-hour-clock|clock:24 clock:el clock:one|clock
+bar-charts-and-time-graphs|data:bar data:pic|
+[year-5]
+place-value-to-a-million|shift:mul+div:w nl:neg nl:temp|slide
+rounding|nl:round:1000 nl:roundd:1 nl:roundd:01|line=round
+column-addition-and-subtraction|nl:add:1000|ten=b10
+factors-multiples-and-primes|arr:fac nl:hop:any|array=mul
+multiplication|arr:mul|array=big
+multiply-and-divide-by-10-100-1000|shift:mul+div|slide
+short-division|arr:div|array=mul
+equivalent-fractions-and-mixed-numbers|shade:eq nl:mixed nl:frac:up|frac=one,cmp
+adding-and-subtracting-fractions|shade:add shade:sub|frac=add
+multiplying-fractions|shade:mulw nl:ofn|frac=one
+decimals-and-percentages|pct:p+d+f nl:fdp:p|pct=grid
+converting-units|conv:km+cm+mm+kg+L shift:convS+convB conv:h+km+kg+mi|units=km,cm,mm,kg,L,h,mi
+[year-6]
+place-value-and-rounding|nl:round:1000 nl:neg nl:roundd:01|line=round,neg
+long-multiplication|shift:mul:w arr:mul|array=big
+long-division|arr:div shift:div:w|slide
+order-of-operations|bal:eq|
+factors-multiples-and-primes|arr:fac nl:lcm|array=mul
+simplifying-and-comparing-fractions|shade:eq nl:mixed nl:frac|frac=cmp,one
+adding-and-subtracting-fractions|shade:addu shade:subu|frac=add
+multiplying-and-dividing-fractions|fxf shade:share nl:ofn|frac=mul
+fractions-decimals-and-percentages|pct:p+d+f nl:fdp|pct=grid
+decimal-calculations|shift:mul+div nl:dec:2|slide
+percentages-of-amounts|ratio:pct pct:p|pct=of
+ratio-and-proportion|ratio:rec ratio:scale|ratio
+algebra|bal:one bal:two nl:nth|bal
+converting-units|conv:km+cm+mm+kg+L shift:convS+convB conv:h+mi|units=km,cm,mm,kg,L,h,mi
+pie-charts-and-line-graphs|data:pie|
+mean|data:mean|data=mean
+[year-7]
+place-value-and-ordering|nl:dec:2 shift:mul+div nl:roundd:01|slide
+negative-numbers|nl:add:neg nl:neg nl:subn nl:temp|line=neg
+order-of-operations|bal:eq|
+factors-multiples-and-primes|nl:lcm arr:fac|line=hop
+powers-and-roots|nl:root|
+rounding-and-estimation|nl:roundd:01 nl:round:100 nl:roundd:1|line=round
+fractions-decimals-and-percentages|pct:p+d+f nl:fdp|pct=grid
+adding-and-subtracting-fractions|shade:addu shade:subu|frac=add
+multiplying-and-dividing-fractions|fxf shade:divu|frac=mul
+percentages-of-amounts|ratio:pct ratio:whole|pct=of,chg
+algebraic-notation-and-substitution|nl:nth|
+simplifying-expressions|tiles:exp|tiles=exp
+solving-equations|bal:one bal:two|bal
+sequences|nl:seq nl:nth|line=hop
+ratio-and-proportion|ratio:rec ratio:scale|ratio
+coordinates-and-straight-line-graphs|line:si|graph=line
+averages-and-range|data:mean data:median|data=mean,dots
+probability|nl:likely shade:prob venn:lo|chance
+[year-8]
+standard-form|shift:sci|slide
+expanding-and-factorising|tiles:exp tiles:fac|tiles=exp
+equations-with-unknowns-on-both-sides|bal:both|bal
+inequalities|ineq ineq:solve|
+linear-graphs|line:si line:par|graph=line
+percentage-change-and-interest|ratio:pct|pct=chg,of
+direct-and-inverse-proportion|ratio:rec rate:prop|ratio
+speed-distance-and-time|rate:dt ratio:rate|ratio=line
+probability-of-combined-events|shade:prob venn|chance
+frequency-tables-and-charts|data:pie data:bar|
+units-and-scale-drawings|conv:km+cm+mm+kg+L ratio:scale shift:convS+convB conv:map|units=km,cm,mm,kg,L,mi
+[year-9]
+arithmetic-and-geometric-sequences|nl:seq nl:seq:geo nl:nth|line=hop
+compound-interest-and-growth|expo|graph=exp
+expanding-and-factorising-quadratics|tiles:fac tiles:exp|tiles=exp
+quadratic-graphs|shiftg:sq|graph=par
+ratio-problems-and-best-buys|ratio:rec ratio:rate|ratio
+real-life-graphs|rate:dt+water+pay|graph=line
+rounding-and-error-intervals|nl:err nl:roundd:01|line=round
+scatter-graphs-and-correlation|data:fit|data=fit
+simultaneous-equations|sys:show sys|graph=sys
+[year-10]
+coordinate-geometry|line:si line:par line:st|graph=line
+cubic-reciprocal-and-exponential-graphs|shiftg:cub+rec+exp|graph=shift
+direct-and-inverse-proportion|rate:prop ratio:rec|ratio
+inequalities|ineq:solve ineq|
+probability-tree-diagrams|shade:prob|chance
+quadratic-graphs-and-turning-points|shiftg:sq|graph=par
+solving-quadratic-equations|tiles:fac tiles:sq|tiles
+standard-form|shift:sci|slide
+surds|nl:root nl:irr|
+[year-11]
+cumulative-frequency-and-box-plots|data:median data:q1 data:q3|data=dots
+equation-of-a-circle|circ:o|graph=circ
+exponential-growth-and-decay|expo|graph=exp
+sequences|nl:nth nl:seq nl:seq:geo|line=hop
+transformations-of-graphs|shiftg:abs+sq+cub|graph=shift
+vectors|vec:add+sub+scal+neg|vec
+vector-proof|vec:add+sub+scal|vec
+velocity-time-graphs|rate:vt|
+venn-diagrams-and-set-notation|venn|
+[year-12]
+differentiation|tan|calc=tan
+equations-and-inequalities|ineq:solve sys|graph=sys
+exponentials-and-logarithms|nl:log expo shiftg:exp|graph=exp
+graphs-and-transformations|shiftg:abs+sq+cub+rec|graph=shift
+indices-and-surds|nl:irr nl:root|
+integration|integ|calc=area
+kinematics|rate:vt|
+polynomials-and-the-factor-theorem|shiftg:cub|graph=shift
+probability|venn|chance
+quadratics|shiftg:sq tiles:sq|graph=par
+statistical-sampling-and-data|data:median data:q1 data:q3|data=dots,fit
+straight-lines-and-circles|circ line:st line:par|graph=circ,line
+trigonometry|sine:lo:deg uc:val|graph=sine
+vectors|vec:add+sub+scal+neg vec:tip|vec
+[year-13]
+conditional-probability|venn|
+differentiation-techniques|tan|calc=tan
+functions-and-modulus|shiftg:abs|graph=shift
+hypothesis-testing-normal-and-correlation|data:norm data:fit|data=norm,fit
+integration-techniques|integ|calc=area
+moments-and-friction|moment|seesaw
+normal-distribution|data:norm|data=norm
+numerical-methods||calc=area
+product-and-quotient-rules|tan|calc=tan
+radians-arcs-and-sectors|uc:rad uc:deg|uc
+sequences-and-series|nl:seq:geo nl:nth|line=hop
+trigonometric-functions-and-formulae|uc:val sine|uc
+"""
+def for_country(cc):
+    sub = CC[cc]["subject"]; out = {}; g = None
+    P = os.path.join(ROOT, "site/worksheets/inc")
+    fig = json.load(open("%s/fig/%s.json" % (P, cc)))["u"]; tr = json.load(open(P + "/solved-trial.json")); tr = set(tr["on"]) | set(tr["off"])
+    for ln in UNITS[cc].strip().split("\n"):
+        if ln[0] == "[": g = ln[1:-1]; continue
+        slug, q, lab = ln.split("|"); k = "%s/%s/%s" % (sub, g, slug)
+        if not os.path.isfile("%s/content/%s/%s.json" % (ROOT, cc, k)): sys.exit("no unit " + cc + "/" + k)
+        if k in out: sys.exit("twice " + k)
+        if k in fig: print("in fig.js already:", cc, k); continue
+        if cc + "/" + k in tr: print("trial unit:", cc, k); continue
+        out[k] = {"q": q.split(), "lab": lab}
+    return out

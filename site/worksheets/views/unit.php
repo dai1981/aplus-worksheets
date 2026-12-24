@@ -61,7 +61,8 @@ site_header($crumbs);
 <?php if (!$MIX) echo $TITLE; ?>
 
 <?php if ($MIX): ?>
-<?php require_once __DIR__ . '/../inc/fig.php'; $FIG = fig_unit($seg[0], $seg[1], $seg[2], $u['slug']); if ($FIG) echo fig_open($FIG, $pkey);   // figure quiz first, the 10-question quiz in the second tab ?>
+<?php require_once __DIR__ . '/../inc/fig.php'; $FIG = fig_unit($seg[0], $seg[1], $seg[2], $u['slug']); if ($FIG) echo fig_open($FIG, $pkey);   // figure quiz first, the 10-question quiz in the second tab
+$NUM = num_unit($seg[0], $seg[1], $seg[2], $u['slug']); if ($NUM) echo num_open($NUM, (bool)$FIG);   // questions with a figure inside the 10-question quiz ?>
   <div class="sn-quiz sn-mix" data-mix="1" data-qz-try="off" data-key="<?= h($pkey) ?>" data-grade="<?= h(prog_key($seg[0], $seg[1], $seg[2])) ?>" data-title="<?= h(T('mix_title')) ?>"<?= has_more($u['sets_json']) ? ' data-more="' . h(url('api/more.php') . '?p=' . $path) . '"' : '' ?>></div>
 <?php if ($FIG) echo "</div>\n"; ?>  <nav class="mx-tabs" aria-label="<?= h(T('quiz100')) ?>">
 <?php if ($BIG): ?>    <details class="mx-big"><summary><?= h(rtrim(T('mix_sets'), ': ')) ?>: 1–<?= count($sets) ?></summary><p class="mx-sets"><?php foreach ($sets as $i => $s): ?><a href="#set<?= $i + 1 ?>" data-set-k="<?= h($pkey . '-' . ($i + 1)) ?>" title="<?= h($s['title']) ?>"><?= $i + 1 ?></a><?php endforeach; ?></p></details>
@@ -73,7 +74,7 @@ site_header($crumbs);
 <?php if ($next): ?>    <a class="nx" href="<?= url($gbase . $next['slug'] . '/') ?>"><?= h(T('mix_next')) ?><small><?= h($next['short_title']) ?></small></a>
 <?php endif; ?>
   </nav>
-<?php if ($FIG) echo lab_html($FIG);   // free play with the figure of this unit ?>
+<?php if ($FIG && ($FIG['lab'] || !$NUM)) echo lab_html($FIG); elseif ($NUM) echo lab_html($NUM);   // free play with the figure of this unit ?>
   <a class="lv-mini" href="<?= url($gbase) ?>"<?= rank_attrs($seg[0], $seg[1], $seg[2], $siblings, gs($grade['name'], $subject['name']), 'mini') ?>></a>
   <div class="mx-title">
 <?= $TITLE ?>  </div>
