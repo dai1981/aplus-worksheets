@@ -974,6 +974,7 @@
       this.fig = FIGQ.mount(this.eC, it, function (right) { self.figHit(right); });
       this.fitH(it);
       this.shown = Date.now();
+      if (this.i && this.eQ.getBoundingClientRect().top < 0) try { this.root.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" }); } catch (e) {}
       return;
     }
     var opts = it.c.map(function (s, k) { return { t: s, ok: k === it.a, k: k }; });

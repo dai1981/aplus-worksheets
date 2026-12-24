@@ -3721,7 +3721,7 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - **10問クイズの中の図の問題（US・UK・AU の算数、2026-12-24。guide を書く国には必ず先にこれを入れる）**：単位の換算・数直線・時計・分数・グラフなどを動かして答える問題が、10問に3つ入る（3問で1、5問で2、20問以上で6）。点数・ランキング・続きからに入り、復習の記録（wsm:）には残さない（毎回ちがう数）。`assets/fig-num.js`（型 T.*、FIGQ、クイズの下の lab は FIGLX で fig-lab.js に足す）、ws.js の withFigs・figHit、`inc/fig.php` の num_unit・num_open。図形の単元は fig.js の型（net のほか）がそのままクイズにも入る
   - 出す数は必要な分だけ（型1つにつき2問まで、10問中 最大6問）。正解なら「Correct!」のあと自動で次へ、まちがいのときだけ説明と Next（ws.js の withFigs・figHit）
   - **理科・社会・情報の図**：`tools/fig/packs.py`（build_num.py が最後に呼ぶ。書き方は先頭の docstring）。内容は `tools/fig/sets/{国}-{教科}.txt` に1単元ずつ書く（pick 選ぶ・sort 分ける・order 順番・ud 増減・spot 図の部分・zone 帯・cv グラフ・fm 計算・web 食物網、＋動かす図 lab）→ `inc/fig/p/`。図は `assets/fig-set.js`（全教科共通）・`fig-sci.js`（理科）、絵は sets/pics_sci.py、ことばは n/{言語}-sci.txt。
-    国ごとに、その国の教育課程の順・用語・地名・生き物で書く（ほかの国のファイルを写さない）。済み：US 理科（192単元）
+    国ごとに、その国の教育課程の順・用語・地名・生き物で書く（ほかの国のファイルを写さない）。済み：US 理科（192単元）・UK 理科（171単元）
   - 単元と型の表は `tools/fig/units_num.py`、ことばは `tools/fig/n/{言語}.txt`（en-gb は1行目 @en でちがう行だけ）→ `python3 tools/fig/build_num.py`（inc/fig/num-{国}.json・n/{言語}.json）。ほかの国は、ことばのファイルと units_num.py の表を足す。国の設定は units_num.CC の o：cur（usd・gbp・aud。硬貨と札は fig-num.js の CUR）・sep（この数から桁を区切る。AU は 10000）・th（区切りの文字）・tsep（時刻）。図には今の値の枠・Hint（hi_型_種類）・矢印ボタン（c.nud）を付ける。JS を変えたら FIG_VER、ws.js は ASSET_VER。GA4 は quiz_figure（fig_type・fig_ok）
 - 効果は GA4 の fig_start・fig_answer・fig_complete・fig_to_quiz・fig_tab（fig_unit つき）と quiz_start・quiz_complete でくらべる。2027年1月上旬に見る
 
