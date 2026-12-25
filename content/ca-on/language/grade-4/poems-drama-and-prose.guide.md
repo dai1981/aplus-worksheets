@@ -7,7 +7,7 @@ The same thing happened: a raccoon got into the green bin. Here it is as a poem,
 > what’s the matter? /
 > Two small hands /
 > on last night’s batter. /
-> /
+>
 > Moon above her, /
 > bin wide open, /
 > not one lock /
