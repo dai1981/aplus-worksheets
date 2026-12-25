@@ -163,7 +163,7 @@ def problems():
         ("S$1 = RM3.50. How many ringgit do you get for S$40?", "RM140", ["RM11.43", "RM43.50", "RM120"], "40 × 3.50 = <b>RM140</b>."),
         ("A recipe for 4 people uses 300 g of pasta. How much pasta is needed for 10 people?", "750 g", ["306 g", "1200 g", "120 g"], "300 ÷ 4 = 75 g each. 75 × 10 = <b>750 g</b>."),
         ("It takes 3 pumps 8 hours to empty a pool. How long would 4 pumps take?", "6 hours", ["10.7 hours", "9 hours", "32 hours"], "3 × 8 = 24 pump-hours. 24 ÷ 4 = <b>6 hours</b>."),
-        ("6 apples cost $1.50. How much would 9 apples cost?", "$2.25", ["$4.50", "$2", "$13.50"], "1 apple = 25p. 9 × 25p = <b>$2.25</b>."),
+        ("6 apples cost $1.50. How much would 9 apples cost?", "$2.25", ["$4.50", "$2", "$13.50"], "1 apple = 25¢. 9 × 25¢ = <b>$2.25</b>."),
         ("A machine fills 240 bottles in 15 minutes. How many does it fill in 1 hour?", "960", ["255", "300", "3600"], "1 hour = 4 × 15 minutes: 240 × 4 = <b>960</b>."),
         ("A map scale is 1 cm to 5 km. Two towns are 7.4 cm apart. How far apart are they?", "37 km", ["12.4 km", "74 km", "1.48 km"], "7.4 × 5 = <b>37 km</b>."),
         ("Food for 12 dogs lasts 10 days. How long would it last 8 dogs?", "15 days", ["6.7 days", "14 days", "12 days"], "12 × 10 = 120 dog-days. 120 ÷ 8 = <b>15 days</b>."),
@@ -171,7 +171,7 @@ def problems():
         ("If <i>y</i> is inversely proportional to <i>x</i> and <i>x</i> is multiplied by 3, what happens to <i>y</i>?", "It is divided by 3", ["It is multiplied by 3", "It goes down by 3", "It stays the same"], "Inverse proportion: <b><i>y</i> is divided by 3</b>."),
         ("Which graph shows direct proportion?", "A straight line through the origin", ["A straight line that does not pass through the origin", "A curve that gets closer to the axes", "A horizontal line"],
          "Direct proportion <i>y</i> = <i>kx</i> is <b>a straight line through (0, 0)</b>."),
-        ("A 5 kg bag of rice costs $6.50. What is the cost per kilogram?", "$1.30", ["$32.50", "77p", "$1.50"], "6.50 ÷ 5 = <b>$1.30</b>."),
+        ("A 5 kg bag of rice costs $6.50. What is the cost per kilogram?", "$1.30", ["$32.50", "77¢", "$1.50"], "6.50 ÷ 5 = <b>$1.30</b>."),
         ("Rachel types 450 words in 9 minutes. At this rate, how long will 1250 words take?", "25 minutes", ["50 minutes", "27.8 minutes", "18 minutes"], "450 ÷ 9 = 50 words per minute. 1250 ÷ 50 = <b>25 minutes</b>."),
         ("8 identical books weigh 3.2 kg. What do 5 of these books weigh?", "2 kg", ["0.4 kg", "1.6 kg", "5.12 kg"], "1 book = 0.4 kg. 5 × 0.4 = <b>2 kg</b>."),
         ("A coach travelling at 50 km/h takes 6 hours. How fast must it go to take 5 hours?", "60 km/h", ["41.7 km/h", "55 km/h", "300 km/h"], "Distance = 300 km. 300 ÷ 5 = <b>60 km/h</b>."),
@@ -187,7 +187,7 @@ def body():
         "<b>unitary method</b>: find the value for 1, then multiply.</p>"
         "<p><b>Inverse proportion</b>: when one quantity doubles, the other halves (<i>y</i> = <i>k</i>/<i>x</i>). "
         "The product stays the same, so find the total first (for example builder-days), then divide.</p>",
-        [("5 pens cost $3.50. Find the cost of 8 pens.", ["1 pen costs $3.50 ÷ 5 = 70p.", "8 pens cost 8 × 70p."], "$5.60"),
+        [("5 pens cost $3.50. Find the cost of 8 pens.", ["1 pen costs $3.50 ÷ 5 = 70¢.", "8 pens cost 8 × 70¢."], "$5.60"),
          ("4 workers take 6 days. How long would 3 workers take?", ["4 × 6 = 24 worker-days.", "24 ÷ 3 = 8."], "8 days")],
         ["Treating inverse proportion as direct: more workers means less time, not more.",
          "Adding instead of multiplying: if 4 cost $6, then 8 cost $12, not $10.",
@@ -213,7 +213,7 @@ def main():
          "For best buys, compare the cost per item, per gram or per litre.",
          body(),
          [("What is the difference between direct and inverse proportion?", "In direct proportion both quantities increase together at the same rate. In inverse proportion, as one increases the other decreases so that their product stays the same."),
-          ("What is the unitary method?", "Find the value of one unit first, then multiply. If 5 pens cost $3.50, one costs 70p, so 8 cost $5.60."),
+          ("What is the unitary method?", "Find the value of one unit first, then multiply. If 5 pens cost $3.50, one costs 70¢, so 8 cost $5.60."),
           ("How do I solve inverse proportion problems?", "Multiply to find the fixed total (such as builder-days), then divide by the new number."),
           ("How do I find the best buy?", "Work out the price of the same amount for each option, such as the cost per 100 g. The lowest is the best value.")],
          sets, R)
