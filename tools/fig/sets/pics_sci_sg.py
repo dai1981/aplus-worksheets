@@ -108,11 +108,11 @@ PIC["sg-jack"] = ("A hydraulic lift in a car workshop", R(0, 0, 360, 240, "#f8f5
  ("car", "load", "is lifted a short way", P("M222,96V78Q224,72 236,70L250,48H284L298,70Q310,72 312,80V96Z", "#4a7fb0") + E(242, 98, 11, 11, "#333b42") + E(292, 98, 11, 11, "#333b42"), 268, 30)])
 PIC["sg-lens"] = ("A converging lens makes a real image", R(0, 0, 360, 240, "#f8f5ee", 0) + P("M10,120H350", "none", 1.6, "#6b757c"), [
  ("ax", "principal axis", "goes through the middle of the lens at right angles to it", HIT(40, 120, 26, 8), 58, 142),
- ("obj", "object", "is further from the lens than the focal point", ar(80, 120, 80, 66, "#2f7fc1", 6) + HIT(80, 92, 10, 28), 80, 50),
+ ("obj", "object", "is further from the lens than the focal point", ar(80, 120, 80, 66, "#2f7fc1", 6) + HIT(80, 92, 10, 28), 66, 50),
  ("lens", "converging lens", "is thicker in the middle and bends rays together", E(180, 120, 13, 82, "#bfe0f5"), 180, 24),
- ("ray", "parallel ray", "leaves the lens through the focal point", P("M80,68H180L300,180", "none", 3, "#d98a1f") + P("M80,68L300,180", "none", 3, "#7dbb62") + HIT(130, 68, 40, 7), 128, 54),
+ ("ray", "parallel ray", "leaves the lens through the focal point", P("M80,68H180L307,186", "none", 3, "#d98a1f") + P("M80,68L307,186", "none", 3, "#7dbb62") + HIT(130, 68, 40, 7), 132, 56),
  ("f", "focal point F", "is where rays parallel to the axis meet", E(236, 120, 6, 6, "#c0392b"), 246, 98),
- ("img", "real image", "is upside down and can be caught on a screen", ar(290, 120, 290, 172, "#c0392b", 6) + HIT(290, 148, 10, 28), 316, 192)])
+ ("img", "real image", "is upside down and can be caught on a screen", ar(307, 120, 307, 186, "#c0392b", 6) + HIT(307, 152, 10, 30), 290, 206)])
 PIC["sg-villus"] = ("One villus in the ileum", R(0, 0, 360, 240, "#fdeee4", 0) + P("M0,214H360V240H0Z", "#e58296"), [
  ("epi", "thin wall", "is one cell thick, so food molecules cross quickly", P("M122,216V84Q122,22 180,22Q238,22 238,84V216", "#f7c7c0", 9, "#e58296") + HIT(122, 130, 10, 60), 58, 120),
  ("mic", "microvilli", "are tiny folds that make the surface even larger", "".join(P("M%d,%dh%d" % (117 if q < 0 else 243, y, 9 * q), "none", 2.2, "#c25a6c") for y in range(76, 210, 9) for q in (-1, 1)) + HIT(248, 180, 10, 26), 300, 180),
