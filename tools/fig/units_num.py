@@ -7,7 +7,8 @@ CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", 
       "au": {"lang": "en-au", "subject": "maths", "o": {"cur": "aud", "sep": 10000, "th": "\u00a0"}},
       "ca-on": {"lang": "en-ca", "subject": "math", "o": {"cur": "cad", "sep": 10000, "th": "\u00a0"}},
       "ie": {"lang": "en-ie", "subject": "maths", "o": {"cur": "eur"}},
-      "nz": {"lang": "en-nz", "subject": "maths", "o": {"cur": "nzd", "sep": 10000, "th": "\u00a0"}}}
+      "nz": {"lang": "en-nz", "subject": "maths", "o": {"cur": "nzd", "sep": 10000, "th": "\u00a0"}},
+      "sg": {"lang": "en-sg", "subject": "maths", "o": {"cur": "sgd", "sep": 10000, "th": "\u00a0", "tsep": ".", "t24": ""}}}
 UNITS = {}
 UNITS["us"] = """
 [kindergarten]
@@ -965,6 +966,118 @@ integration-techniques|integ|calc=area
 kinematics|rate:vt|calc=area
 """
 
+UNITS["sg"] = """
+[primary-1]
+numbers-to-100|ten:2 nl:near:100 nl:more:10|ten=b10
+number-bonds|bond:10 bond:20 frame:make10|bond
+addition-and-subtraction-within-20|frame:add:20 bond:20 frame:sub:20|ten=fr10
+addition-and-subtraction-within-100|nl:add:100 disc:3 bar:rest:100|line=add100
+multiplication-and-division|arr:add arr:div:lo nl:hop:lo|array=mul
+money|money:small money:mid|
+length|conv:mm:w conv:mm:r|units=cm
+time|clock:h clock:half clock:five|clock=read
+picture-graphs|data:tally|
+[primary-2]
+numbers-to-1000|disc:3 disc:3:ren nl:near:1000|disc=three
+addition-and-subtraction|bar:more:1000 bar:fewer:1000 disc:3:ren|bar=cmp
+multiplication-tables-2-3-4-5-and-10|nl:hop:ks arr:mul:lo|array=mul
+multiplication-and-division|arr:div:lo arr:mul:lo bal:eq|array=mul
+fractions|shade:part:mid nl:frac:lo shade:part|frac=one
+adding-and-subtracting-fractions|shade:add shade:sub|frac=add
+money|money:mid money:big|
+length-mass-and-volume|conv:cm+kg+L:r conv:kg+L:w|units=cm,kg,L
+time|clock:one clock:five clock:el|clock
+picture-graphs|data:pic|
+[primary-3]
+numbers-to-10000|disc:4 disc:4:ren nl:near:1000|disc=four
+addition-and-subtraction|bar:rest:1000 bar:more:1000 bar:fewer:1000|bar=cmp
+multiplication-tables-6-7-8-and-9|arr:mul nl:hop|array=mul
+multiplication-and-division|bar:times arr:div|bar=unit
+equivalent-fractions|shade:eq nl:frac|frac=one,cmp
+adding-and-subtracting-fractions|shade:addu shade:subu|frac=add
+money|money:change money:big|
+length-mass-and-volume|conv:km+cm+kg+L conv:km+cm+kg+L:e|units=km,cm,kg,L
+time|clock:el clock:24 clock:one|clock
+bar-graphs|data:bar|
+[primary-4]
+numbers-to-100000|disc:5 disc:5:ren nl:round:1000|disc=four
+rounding-and-estimation|nl:round:10 nl:round:100 nl:round:1000|line=round
+factors-and-multiples|arr:fac nl:hop:any nl:lcm|array=mul
+multiplication|arr:mul bar:times|array=big
+division|bar:times arr:div|bar=unit
+mixed-numbers-and-improper-fractions|nl:mixed nl:frac:up|frac=one
+fraction-of-a-set|bar:frac:whole bar:frac:part nl:ofn|bar=frac
+adding-and-subtracting-fractions|shade:addu nl:mixed shade:subu|frac=add
+decimals|disc:dec nl:dec:2 nl:roundd:1|disc=dec
+adding-and-subtracting-decimals|disc:dec:ren nl:dec|disc=dec
+multiplying-and-dividing-decimals|disc:dec:ren shift:mul+div|disc=dec
+tables-line-graphs-and-pie-charts|data:pie data:bar|
+[primary-5]
+numbers-to-10-million|shift:mul nl:round:1000 disc:5|slide
+multiplying-and-dividing-by-10-100-1000|shift:mul+div|slide
+order-of-operations|bal:eq|
+fractions-and-division|shade:share nl:mixed|frac=one
+adding-and-subtracting-mixed-numbers|shade:addu nl:mixed shade:subu|frac=add
+multiplying-fractions|fxf bar:frac:whole|frac=mul
+decimals-and-measurement|conv:km+cm+kg+L shift:convS shift:convB|units=km,cm,kg,L
+percentage|pct:p+d+f ratio:pct|pct=grid,of
+discount-gst-and-interest|ratio:pct ratio:whole|pct=chg,of
+rate|ratio:rate ratio:rec|ratio
+[primary-6]
+dividing-fractions|shade:divu shade:share|frac=one
+fraction-word-problems|bar:frac:part bar:frac:whole|bar=frac
+percentage|ratio:whole ratio:pct|pct=chg,of
+ratio|bar:ratio ratio:rec|bar=unit
+ratio-word-problems|bar:ratio bar:times|bar=unit
+algebra|bal:one bal:two|bal
+average|data:mean|data=mean
+[secondary-1]
+primes-hcf-and-lcm|arr:fac nl:lcm|array=mul
+integers-and-the-number-line|nl:temp nl:add:neg nl:subn nl:neg|line=neg
+approximation-and-estimation|nl:roundd:1 nl:roundd:01 nl:root|line=round
+ratio|bar:ratio ratio:rec|bar=unit
+percentage|ratio:whole ratio:pct|pct=chg,of
+rate-and-speed|rate:dt ratio:rate|graph=line
+algebraic-expressions-and-substitution|nl:nth bal:eq|
+simplifying-linear-expressions|tiles:exp|tiles=exp
+number-patterns|nl:nth nl:seq|line=hop
+linear-equations|bal:both bal:two bal:one|bal
+[secondary-2]
+expansion-and-factorisation|tiles:exp tiles:fac|tiles=exp
+linear-inequalities|ineq:solve ineq|
+simultaneous-equations|sys sys:show|graph=sys
+quadratic-equations|tiles:fac tiles:sq|tiles
+quadratic-graphs|shiftg:sq|graph=par
+direct-and-inverse-proportion|rate:prop ratio:rec|ratio
+map-scales|ratio:scale conv:map|ratio=line
+mean-median-and-mode|data:mean data:median|data=mean,dots
+probability|shade:prob nl:likely|chance
+[secondary-3]
+standard-form|shift:sci|slide
+quadratic-formula-and-completing-the-square|tiles:sq shiftg:sq|graph=par
+simultaneous-linear-inequalities|ineq:solve ineq|
+sketching-quadratic-graphs|shiftg:sq|graph=par
+power-and-exponential-graphs|shiftg:exp+cub+rec|graph=shift
+coordinate-geometry|line:st line:par|graph=line
+arc-length-sector-area-and-radians|uc:deg|
+[secondary-4]
+sets-and-venn-diagrams|venn|
+vectors|vec:tip vec:add+sub+scal|vec
+cumulative-frequency-and-box-plots|data:q1 data:median data:q3|data=dots
+probability-of-combined-events|venn shade:prob|chance
+[jc-1]
+graphs-and-transformations|shiftg:abs+sq+cub+rec|graph=shift
+equations-and-inequalities|ineq:solve sys|graph=sys
+sequences-and-series|nl:seq nl:nth nl:seq:geo|line=hop
+trigonometric-functions-and-formulae|uc:val sine:lo:deg uc:deg|graph=sine
+differentiation|tan|calc=tan
+probability|venn shade:prob|chance
+[jc-2]
+integration|integ|calc=area
+normal-distribution|data:norm|data=norm
+statistical-sampling-and-data|data:median data:q1 data:q3|data=dots,fit
+complex-numbers|vec:cpx|
+"""
 def for_country(cc):
     sub = CC[cc]["subject"]; out = {}; g = None
     P = os.path.join(ROOT, "site/worksheets/inc")
