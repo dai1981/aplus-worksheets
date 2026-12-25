@@ -47,7 +47,6 @@ Did any sticks run away? No! It's 34 every time. Next year you'll use this trick
 What happens when a grower brings one more bag?
 
 | Start | 10 more | 10 less |
-|---|---|---|
 | 36 | 46 | 26 |
 | 52 | 62 | 42 |
 | 80 | 90 | 70 |

@@ -1,6 +1,6 @@
 ## The bigger number is the smaller piece
 
-Would you like 1/2 of a pavlova or 1/8? Eight is more than two, so 1/8 must be more. Right?
+Would you like {1/2} of a pavlova or {1/8}? Eight is more than two, so {1/8} must be more. Right?
 
 Wrong! Eight people want to eat now. The more people share, the smaller every piece gets.
 
@@ -10,27 +10,27 @@ That's the most important thing on this page. If you ever get muddled, think of 
 
 ## What the two numbers say
 
-In 3/4 the **bottom** number says how many equal parts the whole was cut into. The **top** number says how many of them we've got.
+In {3/4} the **bottom** number says how many equal parts the whole was cut into. The **top** number says how many of them we've got.
 
 !bars 3/4 5/8 | Three of four parts, and five of eight parts
 
-You read 3/4 as *three quarters*. Just like *three apples*: "quarters" is the thing and "three" is how many. So what's 3 quarters and 1 more quarter? 4 quarters. And that's a whole one!
+You read {3/4} as *three quarters*. Just like *three apples*: "quarters" is the thing and "three" is how many. So what's 3 quarters and 1 more quarter? 4 quarters. And that's a whole one!
 
 ## Same size, new name
 
 Look at the wall again. Go down from the half. What's exactly as long?
 
-- 1/2 is as long as 2/4
-- 1/2 is as long as 4/8
-- 1/4 is as long as 2/8
+- {1/2} is as long as {2/4}
+- {1/2} is as long as {4/8}
+- {1/4} is as long as {2/8}
 
 They're *equivalent*. In te reo Māori you might say they're *ōrite*: the same. You've cut the pieces smaller, but you haven't eaten any.
 
-::: Which is more, 3/4 or 5/8?
+::: Which is more, {3/4} or {5/8}?
 ? They have different pieces. Cut the quarters into eighths.
 Each quarter is 2 eighths, so 3 quarters are 6 eighths.
 6 eighths or 5 eighths?
-= 3/4 is more
+= {3/4} is more
 :::
 
 ## Folding tells the truth
@@ -41,16 +41,16 @@ What would a fourth fold give you? Say it before you try it.
 
 ## A quarter of a bag of feijoas
 
-::: 1/4 of 20
+::: {1/4} of 20
 ? There are 20 feijoas. What's a quarter of them?
 Make 4 equal heaps.
 20 ÷ 4 = 5
 = 5 feijoas
 :::
 
-And 3/4 of 20? That's three of those heaps: 5 + 5 + 5 = 15.
+And {3/4} of 20? That's three of those heaps: 5 + 5 + 5 = 15.
 
-Quick way: halve it, and halve it again. Half of 20 is 10, half of 10 is 5. For an eighth halve three times. Try 1/8 of 24: 12, 6, **3**.
+Quick way: halve it, and halve it again. Half of 20 is 10, half of 10 is 5. For an eighth halve three times. Try {1/8} of 24: 12, 6, **3**.
 
 ## Looking backwards
 
@@ -73,12 +73,12 @@ A and B are. The parts in B are triangles, but they've got the same size. C and 
 
 ## Try these
 
-1. Which is smaller, 1/4 or 1/8?
+1. Which is smaller, {1/4} or {1/8}?
 2. How many eighths make a half?
-3. What's 3/4 of 12?
+3. What's {3/4} of 12?
 4. A quarter of my marbles is 6. How many marbles do I have?
 
-*Answers: 1/8. 4. 9. 24.*
+*Answers: {1/8}. 4. 9. 24.*
 
 ## For families
 

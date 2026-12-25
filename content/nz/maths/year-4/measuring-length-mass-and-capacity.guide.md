@@ -3,7 +3,6 @@
 *The whale is 1400 centimetres long.* It's true, but who talks like that? Say **14 metres** and everyone sees it. A good unit gives you a number that isn't silly: not thousands, and not a tiny crumb.
 
 | You measure … | Good unit | Silly unit |
-|---|---|---|
 | a wētā | mm or cm | m |
 | a rugby field | m | cm |
 | Bluff to Invercargill | km | m |
@@ -50,7 +49,6 @@ A litre is 1000 mL. So half a litre is 500 mL, and you can write **0.5 L**. A qu
 The same with mass and length. Half a kilogram is 500 g. Half a metre is 50 cm. Careful there: not 500, because a metre has *100* centimetres.
 
 | Whole | Half | Quarter |
-|---|---|---|
 | 1 L | 500 mL | 250 mL |
 | 1 kg | 500 g | 250 g |
 | 1 m | 50 cm | 25 cm |

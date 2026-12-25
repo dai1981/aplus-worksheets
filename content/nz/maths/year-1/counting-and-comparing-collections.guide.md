@@ -61,7 +61,6 @@ Do it five times. Did you ever get the same? When you do, call out *Ōrite!*
 ## Words that go with this page
 
 | Word | It means |
-|---|---|
 | more | some are left over |
 | fewer | not as many |
 | the same, equal | nothing is left over |

@@ -26,7 +26,6 @@ And if the ruler is broken and starts at 2? No problem. A leaf goes from 2 to 9.
 You haven't always got a ruler. So learn some things by heart. They're called **benchmarks**.
 
 | About … | is as much as |
-|---|---|
 | 1 cm | the width of your little finger |
 | 10 cm | the width of your fist |
 | 1 m | one very big step |

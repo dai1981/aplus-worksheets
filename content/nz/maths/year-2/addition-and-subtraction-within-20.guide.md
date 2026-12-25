@@ -29,7 +29,6 @@ It works for every sum that jumps over ten. 9 + 6? The 9 needs only 1. Then 5 ar
 You know some doubles already. Learn them all up to 10 + 10. In te reo Māori a double is *rearua*.
 
 | Double | Nearly |
-|---|---|
 | 6 + 6 = 12 | 6 + 7 = 13, one more |
 | 7 + 7 = 14 | 7 + 8 = 15, one more |
 | 8 + 8 = 16 | 8 + 7 = 15, one less |

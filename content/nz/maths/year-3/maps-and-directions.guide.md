@@ -39,7 +39,6 @@ And one more thing: count the squares you go **into**, not the one you start on.
 The compass doesn't care where you're looking. North is always north.
 
 | English | te reo Māori |
-|---|---|
 | north | raki |
 | south | tonga |
 | east | rāwhiti |

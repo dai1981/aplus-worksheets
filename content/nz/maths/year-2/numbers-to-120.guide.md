@@ -17,7 +17,6 @@ The zero is a guard. It says, "No tens here, but keep my place!"
 Most numbers are easy to count. The hard spots are the **bridges**, where a new ten starts.
 
 | You are at | One more is |
-|---|---|
 | 29 | 30 |
 | 59 | 60 |
 | 99 | 100 |

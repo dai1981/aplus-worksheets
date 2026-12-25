@@ -7,7 +7,6 @@ In Year 3 you followed paths on a grid. Now the maps get bigger, and you'll lear
 !compass | North at the top, unless the map says something else
 
 | | te reo Māori | From Wellington |
-|---|---|---|
 | north | raki | Kāpiti and the rest of Te Ika-a-Māui |
 | south | tonga | over the sea to Te Waipounamu |
 | east | rāwhiti | Wairarapa |

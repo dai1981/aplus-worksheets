@@ -15,7 +15,6 @@ When people leave shoes in pairs, your maths is easy. When it's a heap, you have
 Look only at the **last digit**.
 
 | Count by | It sounds like | The last digit is always |
-|---|---|---|
 | 2 | 2, 4, 6, 8, 10, 12, 14 | 0, 2, 4, 6 or 8 |
 | 5 | 5, 10, 15, 20, 25, 30 | 5 or 0 |
 | 10 | 10, 20, 30, 40, 50, 60 | 0 |

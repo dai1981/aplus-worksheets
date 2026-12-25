@@ -33,7 +33,6 @@ Here's a real question for that: tickets come in books of ten. The school needs 
 ## Break it up in more than one way
 
 | 346 is … |
-|---|
 | 3 hundreds + 4 tens + 6 ones |
 | 2 hundreds + 14 tens + 6 ones |
 | 3 hundreds + 3 tens + 16 ones |

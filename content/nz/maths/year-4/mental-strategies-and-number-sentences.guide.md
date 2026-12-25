@@ -15,7 +15,6 @@ Draw a line with no marks on it. You only write what you need.
 !empty 58 +2 +5 | 58 + 7: stop at 60
 
 | Move | Good for | Example |
-|---|---|---|
 | stop at a tidy number | small jumps over a ten | 58 + 7 → 60, 65 |
 | tens, then ones | most sums | 45 + 32 → 75, 77 |
 | tidy numbers | 9s and 8s at the end | 39 + 26 → 40 + 25 |

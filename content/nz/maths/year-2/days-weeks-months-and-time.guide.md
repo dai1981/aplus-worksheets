@@ -36,7 +36,6 @@ Matariki is a cluster of stars. In the middle of winter it comes back into the e
 ## How long is it?
 
 | This takes … | about … |
-|---|---|
 | clapping once | a second |
 | washing your hands well | half a minute |
 | morning tea | 15 or 20 minutes |

@@ -36,7 +36,6 @@ Ten is the most important whole of all. A ten-frame shows you every pair:
 !ten 7+3 | 7 full boxes. How many are empty? 3!
 
 | This many | needs this many | to make 10 |
-|---|---|---|
 | 9 | 1 | a nearly full frame |
 | 8 | 2 | two empty boxes |
 | 7 | 3 | |

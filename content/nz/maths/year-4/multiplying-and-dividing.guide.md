@@ -34,7 +34,6 @@ Later you write it underneath. It's the same thing, only shorter.
 You've got 24 square tiles. Which rectangles can you make?
 
 | Rows | In each row |
-|---|---|
 | 1 | 24 |
 | 2 | 12 |
 | 3 | 8 |

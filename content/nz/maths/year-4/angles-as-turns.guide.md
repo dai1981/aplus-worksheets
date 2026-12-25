@@ -13,7 +13,6 @@ Would the angle be bigger if you drew the lines longer? No! The long hand of the
 A quarter, a half, three quarters: that's fine for doors. But how do you say "a little less than a quarter"? People cut the full turn into 360 tiny steps. Each one is a **degree**, and we write it with a little circle: 360°.
 
 | Turn | Right angles | Degrees |
-|---|---|---|
 | quarter | 1 | 90° |
 | half | 2 | 180° |
 | three-quarter | 3 | 270° |

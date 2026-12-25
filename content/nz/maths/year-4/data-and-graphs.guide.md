@@ -32,7 +32,6 @@ The same votes in a bar graph. The numbers go up to 30, so counting in ones need
 What do you do when a bar stops *between* two lines? Between 15 and 20 there are five steps. A bar in the middle is about 17 or 18. With a scale you often can't read the exact number, and then you say "about".
 
 | The biggest number | A good scale |
-|---|---|
 | 10 | ones or twos |
 | 30 | fives |
 | 100 | tens or twenties |

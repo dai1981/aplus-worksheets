@@ -9,7 +9,6 @@ In Year 3 you met the 2s, 3s, 5s and 10s. In Year 4 the **4s and 6s** come, and 
 Because 6 × 4 = 4 × 6, half of the table is a mirror picture of the other half. And if you already know the 2s, 3s, 5s and 10s, these are the only new ones in the 4s and 6s:
 
 | New facts |
-|---|
 | 4 × 4 = 16 |
 | 4 × 6 = 24 |
 | 4 × 7 = 28 |

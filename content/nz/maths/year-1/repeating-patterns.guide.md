@@ -30,7 +30,6 @@ Did you want to say green? Lots of children do, because green comes after red. B
 Teachers write patterns with letters. The same thing gets the same letter.
 
 | Pattern | Letters |
-|---|---|
 | clap, stamp, clap, stamp | AB |
 | clap, clap, stamp | AAB |
 | clap, stamp, stamp | ABB |

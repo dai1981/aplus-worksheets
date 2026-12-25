@@ -41,7 +41,6 @@ Two containers, one tall and thin, one short and wide. Your eyes say "the tall o
 3. Look:
 
 | What happens | What it means |
-|---|---|
 | water runs over the edge | the first one holds more |
 | there's still room | the second one holds more |
 | it fits exactly | they hold the same |
@@ -51,7 +50,6 @@ Do it in the bath or at the paddling pool. How much a thing holds is its **capac
 ## The right word
 
 | If you compare … | you say … |
-|---|---|
 | length | longer, shorter |
 | height | taller, shorter |
 | mass | heavier, lighter |

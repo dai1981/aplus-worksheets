@@ -36,7 +36,6 @@ That's all there is to it. It doesn't matter which words the story uses.
 ## The same story, three different holes
 
 | Story | Number sentence |
-|---|---|
 | 24 on the bus, 9 get on. How many now? | 24 + 9 = □ |
 | 24 on the bus, some get on. Now 33. How many got on? | 24 + □ = 33 |
 | Some on the bus, 9 get on. Now 33. How many were there first? | □ + 9 = 33 |

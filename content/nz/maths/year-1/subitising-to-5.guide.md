@@ -34,7 +34,6 @@ Can somebody see it another way? Maybe 1 and 4. In class your teacher often asks
 Put four pegs in a tight bunch. Put four pegs in a long line. Which one has more?
 
 | It looks like … | But really … |
-|---|---|
 | the long line has more | both have 4 |
 | big things are more | 3 pumpkins are fewer than 4 peas |
 | messy is more | nobody added any |
@@ -46,7 +45,6 @@ Big, long and messy can fool your eyes. The number stays the same.
 Hold up fingers and say the numbers in te reo Māori. Your class may already sing them.
 
 | Fingers | English | te reo Māori |
-|---|---|---|
 | 1 | one | tahi |
 | 2 | two | rua |
 | 3 | three | toru |

@@ -14,7 +14,6 @@ Cut the clock face like a pizza, from 12 to 6 and from 9 to 3. You get four quar
 !clock 2:00 2:15 2:30 2:45 | The long hand goes a quarter of the way each time
 
 | Long hand | We say | Digital |
-|---|---|---|
 | at the 12 | 2 o'clock | 2:00 |
 | at the 3 | quarter past 2 | 2:15 |
 | at the 6 | half past 2 | 2:30 |
@@ -46,7 +45,6 @@ So here's a good test for a clock drawing. If somebody draws half past 5 with th
 ## A Saturday
 
 | Time | What |
-|---|---|
 | quarter past 8 | leave for netball |
 | 9 o'clock | the game starts |
 | quarter to 10 | the game's over |

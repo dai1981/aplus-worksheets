@@ -17,7 +17,6 @@ You can't see which counter you'll get. But if you know what's **in** the bag, y
 !bag 6r / 3r 3b / 6b | Left bag: all red. Middle: half red, half blue. Right: all blue.
 
 | Bag | "I get a red one." |
-|---|---|
 | left | It **will** happen. There's nothing else in there! |
 | middle | It **might** happen. |
 | right | It **won't** happen. |

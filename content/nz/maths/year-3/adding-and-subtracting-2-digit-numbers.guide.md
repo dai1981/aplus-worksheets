@@ -5,7 +5,6 @@ What's 49 + 27? You could split, you could jump, you could write it in columns. 
 Good adders own more than one tool. And they look at the numbers before they reach for one.
 
 | The numbers | A good tool |
-|---|---|
 | one is near a ten: 38 + 25 | give and take: 40 + 23 |
 | no swapping needed: 32 + 45 | split into tens and ones |
 | awkward ones: 57 + 36 | jumps, or columns |

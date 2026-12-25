@@ -27,7 +27,6 @@ The across line counts too! Some children draw five lines and *then* one across.
 Tally marks are for the moment when you count. Afterwards write numbers, so that others can read them quickly. A table like that is called a **frequency table**. *Frequency* means how often.
 
 | Bird | How many |
-|---|---|
 | sparrow | 9 |
 | silvereye | 6 |
 | tūī | 4 |

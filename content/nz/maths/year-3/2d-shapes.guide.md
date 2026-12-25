@@ -17,7 +17,6 @@ Go through these questions one after the other.
 5. Do some sides run side by side and never meet? Those are **parallel**.
 
 | Shape | te reo Māori | Sides | What's special |
-|---|---|---|---|
 | triangle | tapatoru | 3 | the only polygon that can't be squashed |
 | square | tapawhā rite | 4 | 4 equal sides, 4 right angles |
 | rectangle | tapawhā hāngai | 4 | 4 right angles |
@@ -55,7 +54,6 @@ Count the corners of A, B, C and D. What do you notice? A polygon always has the
 A line of symmetry splits a shape so that one half folds exactly onto the other.
 
 | Shape | Lines of symmetry |
-|---|---|
 | rectangle (not square) | 2 |
 | square | 4 |
 | triangle with 3 equal sides | 3 |

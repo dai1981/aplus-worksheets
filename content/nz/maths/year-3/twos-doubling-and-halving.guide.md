@@ -49,7 +49,6 @@ So read carefully. Are they asking for **boots** or for **pairs**? The word at t
 If you can double, you've got more than the 2s.
 
 | To do … | Double … | Example |
-|---|---|---|
 | × 2 | once | 7 × 2 = 14 |
 | × 4 | twice | 7 × 4: 14, 28 |
 | × 8 | three times | 7 × 8: 14, 28, 56 |

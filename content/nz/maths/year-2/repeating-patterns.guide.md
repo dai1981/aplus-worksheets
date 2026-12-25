@@ -22,7 +22,6 @@ Don't only look at the neighbours. The bead before is blue and the bead after is
 ## Numbers can do it too
 
 | Pattern | The unit |
-|---|---|
 | 1, 2, 1, 2, 1, 2 | 1, 2 |
 | 5, 5, 0, 5, 5, 0 | 5, 5, 0 |
 | 3, 6, 9, 3, 6, 9 | 3, 6, 9 |

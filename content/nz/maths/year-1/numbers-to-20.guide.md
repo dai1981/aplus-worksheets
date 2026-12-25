@@ -27,7 +27,6 @@ Every number from 11 to 19 is **one bundle and some more**.
 Say these out loud:
 
 | Number | te reo Māori | What it says |
-|---|---|---|
 | 10 | tekau | ten |
 | 11 | tekau mā tahi | ten and one |
 | 12 | tekau mā rua | ten and two |

@@ -63,7 +63,6 @@ So some shapes fit onto themselves before they've gone all the way round. A koru
 ## Turns all around you
 
 | Thing | How far does it turn? |
-|---|---|
 | a tap, from off to on | often about a quarter or a half |
 | a door that you push wide open | about a quarter |
 | the long hand from 12 to 6 | half |

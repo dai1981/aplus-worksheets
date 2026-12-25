@@ -7,7 +7,6 @@ Can you pick it up? Then it's a **solid object**. A drawing on paper is a **flat
 !solids cube cuboid sphere cylinder cone pyramid | Six solids: cube, cuboid, sphere, cylinder, cone, pyramid
 
 | Solid | Find it at home |
-|---|---|
 | cube | a dice, a stock cube |
 | cuboid | a box of tissues, a block of butter |
 | sphere | a tennis ball, an orange |

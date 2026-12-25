@@ -5,7 +5,6 @@ Put a tissue box, a tin of beans and a tennis ball in a pillowcase. Reach in wit
 You feel **flat parts**, **sharp lines** and **points**. In maths they have names.
 
 | You feel | It's called | Two of them |
-|---|---|---|
 | a flat surface | a face | faces |
 | a line where two faces meet | an edge | edges |
 | a point where edges meet | a vertex | vertices |
@@ -40,7 +39,6 @@ Here's a trap: a triangular prism that's lying on one of its rectangles is still
 !solids cube cuboid prism pyramid | Take them apart in your mind
 
 | Object | Faces |
-|---|---|
 | cube | 6 squares |
 | rectangular prism | 6 rectangles |
 | triangular prism | 2 triangles, 3 rectangles |
@@ -66,7 +64,6 @@ Then push gently on your models. The pyramid stays firm, but the cube wobbles an
 For each object work out *faces + vertices − edges*.
 
 | | F | V | E | F + V − E |
-|---|---|---|---|---|
 | cube | 6 | 8 | 12 | 2 |
 | triangular prism | 5 | 6 | 9 | 2 |
 | square-based pyramid | 5 | 5 | 8 | 2 |

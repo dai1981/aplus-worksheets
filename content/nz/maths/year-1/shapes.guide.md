@@ -31,7 +31,6 @@ If a bit sticks out, it's a rectangle with two long sides and two short ones. A 
 The te reo Māori names tell you what to count! *Tapa* means side.
 
 | Shape | te reo Māori | What it tells you |
-|---|---|---|
 | triangle | tapatoru | sides: three |
 | square | tapawhā rite | sides: four, the same |
 | rectangle | tapawhā hāngai | sides: four |

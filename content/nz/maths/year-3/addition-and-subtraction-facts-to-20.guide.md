@@ -10,7 +10,6 @@ There are 121 adding facts from 0 + 0 to 10 + 10. That sounds like a lot to lear
 What's left? Only a handful of hard ones:
 
 | Hard ones | A way in |
-|---|---|
 | 9 + 4, 9 + 5, 9 + 6, 9 + 7, 9 + 8 | pretend it's 10, then take 1 off |
 | 8 + 4, 8 + 5, 8 + 6 | give the 8 a 2 |
 | 6 + 7, 7 + 8 | a double and one more |

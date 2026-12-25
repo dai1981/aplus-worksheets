@@ -7,7 +7,6 @@ A graph without a question is only a pattern of bars. So before you count anythi
 That's a good question. You don't know the answer yet, everybody can answer it, and somebody might do something with it: maybe the school needs more places for scooters.
 
 | Not so good | Better |
-|---|---|
 | Do you like school? | Which part of the day do you like best? |
 | What about pets? | Which pet do you have at home? |
 

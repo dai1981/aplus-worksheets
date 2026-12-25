@@ -35,10 +35,9 @@ The bottom number says how many things could happen, and the top number says how
 
 ## Words in order
 
-!scale 7_with_one_dice:0 a_six:17 heads:50 not_a_six:83 1_to_6:100 | One dice and one coin, from never to always
+!scale a_7:0 a_six:17 heads:50 not_a_six:83 1_to_6:100 | One dice and one coin, from never to always
 
 | Something you know | Where does it go? |
-|---|---|
 | Tomorrow has 24 hours | certain (nearly: on two days of the year we change the clocks!) |
 | It rains in Milford Sound this month | very likely |
 | A coin shows heads | even chance |

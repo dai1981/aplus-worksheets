@@ -44,7 +44,6 @@ Don't look at the size. A big bag of chips is lighter than a small tin of peache
 ## How much does it hold?
 
 | Container | cups of water |
-|---|---|
 | teapot | 5 |
 | saucepan | 9 |
 | bucket | 34 |

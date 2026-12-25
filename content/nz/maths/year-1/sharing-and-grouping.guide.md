@@ -47,7 +47,6 @@ Count in twos to check: 2, 4, 6, 8, 10.
 Two questions sound nearly the same. But they ask for different things.
 
 | The question | What you know | What you look for |
-|---|---|---|
 | 6 shells, 2 children. How many **each**? | how many children | shells for one child: 3 |
 | 6 shells, 2 in each cup. How many **cups**? | how many in one cup | cups: 3 |
 

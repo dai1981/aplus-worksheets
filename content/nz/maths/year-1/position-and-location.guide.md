@@ -9,7 +9,6 @@
 ## Words that come in twos
 
 | One word | and its partner |
-|---|---|
 | above | below |
 | in front of | behind |
 | inside | outside |

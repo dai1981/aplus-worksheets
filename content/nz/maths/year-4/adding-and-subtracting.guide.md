@@ -45,7 +45,6 @@ Or be smart: take 1 off both numbers *before* you begin. 399 − 162. The differ
 ## Which tool today?
 
 | Numbers | Tool |
-|---|---|
 | 299 + 156 | make it 300 + 155 |
 | 502 − 497 | count up: 5 |
 | 640 + 230 | in your head: hundreds, then tens |

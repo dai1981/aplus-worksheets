@@ -15,7 +15,6 @@ The same 12 fish bites. But this time a box holds 4. How many boxes do you need?
 One box, 4 gone. Two boxes, 8 gone. Three boxes, 12 gone. **3 boxes.**
 
 | | You know | You find out |
-|---|---|---|
 | sharing | how many people | how many **each** gets |
 | grouping | how many go in one group | how many **groups** |
 

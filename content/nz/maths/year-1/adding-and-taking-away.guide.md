@@ -45,7 +45,6 @@ You can hop back, too: 6 … 5, 4. Two hops back.
 Look at your two hands and make the same on both.
 
 | Both hands show | Altogether | Think of |
-|---|---|---|
 | 1 and 1 | 2 | two eyes |
 | 2 and 2 | 4 | wheels on a car |
 | 3 and 3 | 6 | legs on a wētā |

@@ -5,7 +5,6 @@ If I tell you "It goes up by 5", can you write down my pattern? No! You don't kn
 You need two things: **the start** and **the rule**.
 
 | Start | Rule | Pattern |
-|---|---|---|
 | 0 | + 3 | 0, 3, 6, 9, 12 |
 | 4 | + 3 | 4, 7, 10, 13, 16 |
 | 90 | − 10 | 90, 80, 70, 60, 50 |

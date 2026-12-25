@@ -3,7 +3,6 @@
 There's only one row printed on the clock: 1 to 12. That's for the short hand. The long hand uses the same places, but with other numbers that you have to **think**: 5, 10, 15, 20 …
 
 | Long hand at | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | minutes | 5 | 10 | 15 | 20 | 25 | 30 | 35 | 40 | 45 | 50 | 55 | 0 |
 
 It's the five times table in a circle! If you know 7 × 5, you know what the long hand means on the 7.
@@ -52,7 +51,6 @@ What about a night shift from 10 p.m. to 6 a.m.? If you do 10 − 6, you get 4. 
 ## From seconds to years
 
 | | |
-|---|---|
 | 60 seconds | 1 minute |
 | 60 minutes | 1 hour |
 | 24 hours | 1 day |

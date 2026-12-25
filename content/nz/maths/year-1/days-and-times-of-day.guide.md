@@ -7,7 +7,6 @@
 Every day goes in this order. You can't have your bedtime story before breakfast. (Well, you can. But then it's a *morning* story!)
 
 | When | What you see | What you might do |
-|---|---|---|
 | morning | the sun comes up | put on your uniform or your sunhat |
 | afternoon | long after lunch | walk home, swim, go to the park |
 | evening | the sun goes down | have dinner, put on your PJs |
