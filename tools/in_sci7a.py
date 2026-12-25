@@ -86,7 +86,7 @@ SUBST = {"acidic": ["lemon juice", "vinegar", "orange juice", "curd", "tamarind 
          "basic": ["baking soda solution", "soap solution", "lime water", "washing soda solution", "milk of magnesia", "toothpaste in water", "dilute sodium hydroxide"],
          "neutral": ["sugar solution", "common salt solution", "distilled water", "glucose solution"]}
 ACIDS = [("lemon", "citric acid"), ("vinegar", "acetic acid"), ("curd", "lactic acid"), ("tamarind", "tartaric acid"), ("an ant sting", "formic acid"),
-         ("amla", "ascorbic acid (vitamin C)"), ("our stomach", "hydrochloric acid"), ("spinach", "oxalic acid")]
+         ("an unripe apple", "malic acid"), ("our stomach", "hydrochloric acid"), ("spinach", "oxalic acid")]
 IND = {"blue litmus": {"acidic": "turns red", "basic": "no change", "neutral": "no change"},
        "red litmus": {"acidic": "no change", "basic": "turns blue", "neutral": "no change"},
        "turmeric paper": {"acidic": "no change", "basic": "turns red", "neutral": "no change"},
@@ -196,7 +196,7 @@ PROPS = [("malleability", "being beaten into thin sheets"), ("ductility", "being
          ("sonority", "making a ringing sound when struck"), ("conductivity", "letting heat and electricity pass through easily"), ("brittleness", "breaking into pieces when hammered")]
 MUSE = [("aluminium", "making foil for wrapping food and bodies of aircraft"), ("copper", "making electric wires"), ("iron", "making rails, bridges and machines"),
         ("gold", "making jewellery that does not tarnish"), ("mercury", "a liquid metal once used in thermometers"), ("zinc", "coating iron to stop rusting (galvanisation)"),
-        ("tungsten", "the filament of bulbs"), ("silver", "jewellery and the thin foil (varq) on sweets"), ("carbon (graphite)", "the lead of pencils"),
+        ("tungsten", "the filament of bulbs"), ("silver", "the thin foil (varq) on sweets"), ("carbon (graphite)", "the lead of pencils"),
         ("oxygen", "breathing and burning"), ("sulphur", "making matches and medicines for skin"), ("chlorine", "making water safe to drink")]
 MNM = [("Which metal is a liquid at room temperature?", "mercury", ["iron", "copper", "sodium"], "Bromine is a liquid non-metal."),
        ("Which non-metal is a good conductor of electricity?", "graphite (a form of carbon)", ["sulphur", "oxygen", "iodine"], "It is used in pencil leads and electrodes."),
@@ -323,9 +323,9 @@ ADOL = [("What is adolescence?", "the stage of life between childhood and adulth
         ("Which of these is a sign of good emotional health?", "being able to talk about feelings and ask for help", ["hiding all feelings", "never trusting anyone", "staying alone all the time"], "Friends and family can support you."),
         ("Why do adolescents need more energy than younger children?", "they grow fast and are usually more active", ["they grow slower", "they rest all day", "they need no food"], "Choose energy-giving whole grains."),
         ("Why is outdoor play good for adolescents?", "it builds fitness, gives sunlight for vitamin D and reduces stress", ["it stops growth", "it causes acne", "it weakens bones"], "Try to play every day.")]
-FOODS = [("milk, curd and ragi", "calcium for strong bones"), ("green leafy vegetables and jaggery", "iron for healthy blood"), ("pulses, eggs and paneer", "protein for growth of muscles and tissues"),
+FOODS = [("ragi and sesame seeds (til)", "calcium for strong bones"), ("green leafy vegetables and jaggery", "iron for healthy blood"), ("pulses, eggs and paneer", "protein for growth of muscles and tissues"),
          ("amla, guava and oranges", "vitamin C for healthy gums and skin"), ("whole grains and millets", "energy and fibre"), ("iodised salt", "iodine for the thyroid gland"),
-         ("sunlight on the skin", "vitamin D for bones"), ("plenty of water", "keeping the body cool and removing wastes"), ("nuts and seeds such as groundnuts", "healthy fats and protein"), ("carrots and papaya", "vitamin A for good eyesight")]
+         ("sunlight on the skin", "vitamin D for bones"), ("plenty of water", "keeping the body cool and removing wastes"), ("nuts and seeds such as groundnuts", "healthy fats"), ("carrots and papaya", "vitamin A for good eyesight")]
 HYG = [("after playing a sweaty game", "take a bath and change into clean clothes"), ("when pimples appear on the face", "wash the face gently and do not squeeze them"),
        ("when you feel worried or confused", "talk to a parent, teacher or counsellor"), ("before eating food", "wash hands with soap and water"),
        ("at bedtime", "keep phones away and sleep for 8–10 hours"), ("when a friend offers tobacco", "say no and walk away"),

@@ -150,7 +150,8 @@ DIG = [("the mouth", "chewing food and mixing it with saliva"), ("the oesophagus
        ("the large intestine", "absorbing water and some salts from undigested food"), ("the liver", "making bile, which helps digest fats"),
        ("the pancreas", "making pancreatic juice that digests carbohydrates, proteins and fats"), ("the rectum", "storing undigested waste for a short time"),
        ("the anus", "removing undigested waste from the body (egestion)"), ("the salivary glands", "making saliva, which begins to digest starch")]
-TEETH = [("incisors", "cutting and biting food"), ("canines", "tearing food"), ("premolars", "chewing and grinding food"), ("molars", "grinding food with their broad surfaces")]
+TEETH = [("incisors", "flat front teeth with a sharp edge for biting off food"), ("canines", "pointed teeth for tearing food"), ("premolars and molars", "broad back teeth for grinding food"),
+         ("milk teeth", "the first set of 20 teeth, which falls out in childhood"), ("wisdom teeth", "the last back teeth, which may come after the age of 17")]
 BREATH = [("fish", "gills"), ("an earthworm", "its moist skin"), ("a cockroach", "spiracles and air tubes (tracheae)"), ("a human", "lungs"),
           ("a frog", "lungs and its moist skin"), ("a whale", "lungs, through a blowhole"), ("a grasshopper", "spiracles and air tubes (tracheae)"), ("a cow", "lungs"),
           ("a tadpole", "gills"), ("a dolphin", "lungs, through a blowhole")]
@@ -186,8 +187,8 @@ ANQ = [("What is digestion?", "breaking down complex food into simple substances
        ("How many sets of teeth does a human get in a lifetime?", "two: milk teeth and permanent teeth", ["one", "three", "four"], "Milk teeth fall out and permanent teeth replace them.")]
 
 
-JUICE = [("saliva", "starch, changing it into sugar"), ("gastric juice in the stomach", "proteins"), ("bile", "fats, by breaking them into tiny droplets"),
-         ("pancreatic juice", "carbohydrates, proteins and fats"), ("intestinal juice", "the final breakdown of all kinds of food into simple substances")]
+JUICE = [("saliva", "starts to change starch into sugar in the mouth"), ("gastric juice", "starts to break down proteins in the acid of the stomach"), ("bile", "breaks fats into tiny droplets"),
+         ("pancreatic juice", "acts on carbohydrates, proteins and fats in the small intestine"), ("intestinal juice", "finishes the breakdown of all kinds of food")]
 AIR = {"true of the air we breathe in": ["it has about 21% oxygen", "it has very little carbon dioxide", "it does not turn lime water milky quickly", "it is usually cooler than our body", "it has less water vapour than exhaled air"],
        "true of the air we breathe out": ["it has more carbon dioxide", "it turns lime water milky", "it has more water vapour", "it is warm", "it has less oxygen"]}
 
@@ -387,9 +388,9 @@ def UNITS7b():
     clocks = pairs(CLOCKS, "How does %s work?", "Which time-keeping device works by %s?")
     uni = odd_one(UNI, "Which of these is an example of %s?", "Which of these is not an example of %s?")
     dig = pairs(DIG, "What is the job of %s in digestion?", "Which part of the digestive system is responsible for %s?")
-    teeth = pairs(TEETH, "What are %s used for?", "Which teeth are used for %s?")
+    teeth = pairs(TEETH, "Which description fits %s?", "Which teeth are described here: %s?")
     breath = pairs(BREATH, "Which organ does %s breathe with?")
-    juice = pairs(JUICE, "Which kind of food does %s act on?", "Which digestive juice acts on %s?")
+    juice = pairs(JUICE, "What does %s do?", "Which digestive juice does this: it %s?")
     air = odd_one(AIR, "Which of these is %s?", "Which of these is not %s?")
     nmode = odd_one(NUTMODE, "Which of these is %s?", "Which of these is not %s?")
     ppart = pairs(PPART, "What is the role of %s in a plant?", "Which part of a plant is responsible for %s?")
