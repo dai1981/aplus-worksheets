@@ -18,6 +18,12 @@ import sg_sec
 URL = "https://www.moe.gov.sg/-/media/files/post-secondary/syllabuses/maths/2024-pre-university-h2-mathematics.pdf"
 DOM = {"P": "Pure Mathematics", "S": "Probability and Statistics"}
 UPDATED = "2026-12-08"
+# where the unit goes beyond the 9758 syllabus of 2024 (checked in the MOE syllabus): added to standard_text
+NOTE = {
+        "complex-numbers-in-polar-form": " In the syllabus examined from 2025, polar and exponential form are part of H2 Further Mathematics (9649) and not of H2 Mathematics (9758).",
+        "binomial-distribution-and-hypothesis-testing": " H2 Mathematics examines the binomial distribution; its hypothesis tests are about a population mean, so the test for a proportion here is extra practice.",
+        "hypothesis-testing-normal-and-correlation": " H2 Mathematics examines tests for a population mean; the test for a correlation coefficient is extra practice."
+}
 # (JC, sort, slug, UK year, section, topic)
 UNITS = [
     (1, 1, "functions-and-modulus", 13, "P", "1.1 Functions"),
@@ -87,8 +93,8 @@ def build(slug, off=0):
         small = {"and", "of", "in", "the", "a", "to", "or"}
         ts = " ".join(w if (i and w in small) else w[0].upper() + w[1:] for i, w in enumerate(d["short_title"].split()))
         d.update(seo_title="JC%d H2 Maths: %s Worksheets (A-Level 9758 with Answers)" % (jc, ts),
-                 domain=DOM[sec], standard_code="H2 Mathematics (9758): %s" % topic, standard_url=URL,
-                 standard_text=A(u["std"]).rstrip(".") + " (summary; Singapore-Cambridge GCE A-Level H2 Mathematics 9758, %s)." % topic,
+                 domain=DOM[sec], standard_code="H2 Further Mathematics (9649): Complex numbers" if s == "complex-numbers-in-polar-form" else "H2 Mathematics (9758): %s" % topic, standard_url=URL,
+                 standard_text=A(u["std"]).rstrip(".") + " (summary; Singapore-Cambridge GCE A-Level H2 Mathematics 9758, %s)." % topic + NOTE.get(s, ""),
                  sort=sort, updated=UPDATED)
         xport.check(CFG, s, [{"title": st["title"], "items": st["items"]} for st in d["sets"]],
                     [d["meta_desc"], d["key_big"], d["key_sub"], d["body_html"], d["title"], d["standard_text"]] + [x for f in d["faq"] for x in (f["q"], f["a"])])
