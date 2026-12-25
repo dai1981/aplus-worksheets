@@ -46,6 +46,7 @@ Format
   !nzcoins !sticks !slav !houses !tuku = New Zealand classroom, see guide_nz.py; in nz/ also 4536 and 45 307
   !euro !branch !board !sum !iecal = Irish classroom, !pic name = a labelled picture of the figure packs, see guide_ie.py
   !pie !fcirc !long (pie chart, circles in equal parts, long multiplication) !sgd !nb !discs !model = Singapore classroom (coins, number bonds, number discs, bar models), see guide_sg.py; in sg/ also 4536 and 45 307
+  !rupees !mala !tilli !cheez !thali !toran !kolam !lakh !dice !chitra = Indian classroom (money, ganitmala, stick bundles, things, plates, toran, kolam, picture graphs, lakhs and crores), see guide_in.py; in in/ write 1,23,456
   !mark !steps, "> text to read" with ==highlight== ~~second highlight~~: for language, see guide_ela.py
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
 """
@@ -743,6 +744,8 @@ import guide_ie
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_ie.FIG.items()})
 import guide_sg
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_sg.FIG.items()})
+import guide_in
+FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_in.FIG.items()})
 import guide_ela   # !mark !steps and "> " text boxes for language
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, inline)) for k, f in guide_ela.FIG.items()})
 
