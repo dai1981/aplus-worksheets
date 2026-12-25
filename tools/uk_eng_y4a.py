@@ -531,8 +531,8 @@ def u_speech4(U):
         s = "%s %s, “%s___”" % (cap(sp), v, w)
         wr = [".", ",", ":"] if e == "?" else ["?", ",", ":"]
         return item("Which punctuation mark goes in the gap?<br>%s" % q(s), e, wr,
-                    "The speech is %s, so it ends with a %s inside the inverted commas." %
-                    ({"?": "a question", "!": "an exclamation", ".": "a statement or a command"}[e], MARK[e]))
+                    "The speech is %s, so it ends with %s %s inside the inverted commas." %
+                    ({"?": "a question", "!": "an exclamation", ".": "a statement or a command"}[e], "an" if e == "!" else "a", MARK[e]))
 
     def m_gap():
         sp, v, w, e = R.choice([t for t in SP4 if t[3] != "!"])
