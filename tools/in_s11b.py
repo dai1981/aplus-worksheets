@@ -261,7 +261,7 @@ G8 = {"a membrane-bound organelle": ["mitochondrion", "chloroplast", "Golgi appa
       "a structure with no membrane around it": ["ribosome", "centriole", "nucleolus", "microtubule"],
       "found only in prokaryotic cells": ["mesosome", "nucleoid", "pili", "fimbriae"]}
 P8 = [("mitochondria", "the site of aerobic respiration (the powerhouse of the cell)"), ("ribosomes", "the site of protein synthesis"), ("Golgi apparatus", "packaging and secretion of materials, and forming glycoproteins and glycolipids"),
-      ("lysosomes", "digesting materials with hydrolytic enzymes"), ("smooth endoplasmic reticulum", "making lipids and steroid hormones"), ("rough endoplasmic reticulum", "making and secreting proteins"),
+      ("lysosomes", "digesting materials with hydrolytic enzymes"), ("smooth endoplasmic reticulum", "making lipids and steroid hormones"), ("rough endoplasmic reticulum", "carrying proteins for export through a network of channels studded with ribosomes"),
       ("chloroplasts", "photosynthesis"), ("centrioles", "forming the spindle during animal cell division and the bases of cilia"), ("nucleolus", "making ribosomal RNA"),
       ("vacuole", "storing water, sap and waste, and keeping the cell turgid"), ("chromoplasts", "giving colour to fruits and flowers"), ("leucoplasts", "storing starch, oils and proteins")]
 B8 = [("Who first saw and described a living cell?", "Anton von Leeuwenhoek", ["Robert Hooke", "Robert Brown", "Rudolf Virchow"], "Hooke saw dead cork cells."),
@@ -339,7 +339,7 @@ G11 = {"a C₄ plant": ["maize", "sugarcane", "sorghum", "Amaranthus", "pearl mi
        "a product of the light reaction": ["ATP", "NADPH", "oxygen"], "an accessory pigment": ["chlorophyll b", "xanthophylls", "carotenoids"]}
 P11 = [("PS I", "a reaction centre chlorophyll a absorbing best at 700 nm (P700)"), ("PS II", "a reaction centre chlorophyll a absorbing best at 680 nm (P680)"),
        ("RuBisCO", "the enzyme that fixes CO₂ onto RuBP"), ("PEP carboxylase", "the enzyme that fixes CO₂ in mesophyll cells of C₄ plants"), ("Kranz anatomy", "large bundle-sheath cells around the veins of C₄ leaves"),
-       ("photolysis", "the splitting of water that releases oxygen"), ("photorespiration", "RuBisCO binding O₂ instead of CO₂, wasting energy"), ("Calvin cycle", "the cycle in the stroma that fixes CO₂ into sugar")]
+       ("photolysis", "the splitting of water that releases oxygen"), ("photorespiration", "RuBisCO binding O₂ instead of CO₂, wasting energy"), ("Calvin cycle", "the cycle in the stroma that turns CO₂ into sugar in three stages")]
 B11 = [("Where do the light reactions of photosynthesis take place?", "in the thylakoid membranes (grana)", ["in the stroma", "in the cytoplasm", "in the mitochondria"], "The dark reactions are in the stroma."),
        ("Where does the Calvin cycle take place?", "in the stroma of the chloroplast", ["in the thylakoids", "in the mitochondria", "in the nucleus"], "It uses ATP and NADPH."),
        ("What is the first stable product of the Calvin (C₃) cycle?", "3-phosphoglyceric acid (PGA)", ["oxaloacetic acid", "glucose", "pyruvate"], "It has three carbons."),
