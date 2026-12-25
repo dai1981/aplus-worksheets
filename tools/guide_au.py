@@ -354,8 +354,16 @@ def _com(m):
     return n if len(n) < 5 else "{:,}".format(int(n)).replace(",", "\u00a0")
 
 
-def tidy(h):
-    h = h.replace(">cuboid</text>", ">rectangular prism</text>").replace("solids: cube, cuboid", "solids: cube, rectangular prism")
+def tidy(h, cc=""):
+    if cc == "sg":   # Singapore: times with a dot, place value heads T and O, short names on the queue picture
+        import re as _re
+        def _s(m):
+            s = m.group(0)
+            if "clocks showing" in s[:400] or "with jumps" in s[:400]: s = _re.sub(r"(?<!\d)(\d{1,2}):([0-5]\d)(?!\d)", r"\1.\2", s)
+            if "Written method" in s[:400]: s = _re.sub(r">(tth|th|h|t|u)</text>", lambda k: ">%s</text>" % {"u": "O", "t": "T", "h": "H", "th": "Th", "tth": "TTh"}[k.group(1)], s)
+            return _re.sub(r">the (\w+) person in the queue<", r">\1<", s)
+        h = _re.sub(r"<svg.*?</svg>", _s, h, flags=_re.S)
+    if cc != "sg": h = h.replace(">cuboid</text>", ">rectangular prism</text>").replace("solids: cube, cuboid", "solids: cube, rectangular prism")
     h = re.sub(r"(?<=>)[^<]+", lambda m: _SP.sub(lambda k: k.group(0).replace(" ", "\u00a0"), m.group(0)), h)
     c = re.compile(r"(?<![\d,])\d{1,3}(?:,\d{3})+(?![\d,])")
     h = re.sub(r"(?<=aria-label=')[^']*", lambda m: c.sub(_com, m.group(0)), h)

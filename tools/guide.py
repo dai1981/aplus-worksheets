@@ -45,6 +45,7 @@ Format
   !cacoins !rack !rods !pan !cal = Ontario classroom, see guide_ca.py; in ca-* also 4536 and 45 307
   !nzcoins !sticks !slav !houses !tuku = New Zealand classroom, see guide_nz.py; in nz/ also 4536 and 45 307
   !euro !branch !board !sum !iecal = Irish classroom, !pic name = a labelled picture of the figure packs, see guide_ie.py
+  !sgd !nb !discs !model = Singapore classroom (coins, number bonds, number discs, bar models), see guide_sg.py; in sg/ also 4536 and 45 307
   !mark !steps, "> text to read" with ==highlight== ~~second highlight~~: for language, see guide_ela.py
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
 """
@@ -740,6 +741,8 @@ import guide_nz
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_nz.FIG.items()})
 import guide_ie
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_ie.FIG.items()})
+import guide_sg
+FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_sg.FIG.items()})
 import guide_ela   # !mark !steps and "> " text boxes for language
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, inline)) for k, f in guide_ela.FIG.items()})
 
@@ -823,7 +826,7 @@ def apply(u, unit_json):
     p = path_of(unit_json)
     if os.path.exists(p):
         src = open(p, encoding="utf-8").read()
-        h = guide_au.tidy(render(src)) if u.get("country", "")[:3] in ("au", "ca-", "nz") else render(src)
+        h = guide_au.tidy(render(src), u.get("country")) if u.get("country", "")[:3] in ("au", "ca-", "nz", "sg") else render(src)
         u["body_html"] = h if src.startswith("!replace") else u.get("body_html", "") + h
     return u
 
@@ -901,15 +904,15 @@ def check():
         src = open(f, encoding="utf-8").read()
         if re.search(r"(?m)^\|[ :|-]*-{3}[ :|-]*\|\s*$", src):
             errs.append("%s: a |---| line shows as a row (the first line is the heading, no line under it)" % rel)
-        if rel.startswith(("au/", "ca-", "nz/")):
+        if rel.startswith(("au/", "ca-", "nz/", "sg/")):
             src = guide_au.join(src)
         try:
             h = render(src)
         except Exception as e:
             errs.append("%s: %s" % (rel, e)); continue
-        if rel.startswith(("uk/", "ie/", "au/", "nz/")):
+        if rel.startswith(("uk/", "ie/", "au/", "nz/", "sg/")):
             for x in set(re.findall(r"\b(?:colors?|centers?|meters|liters?|math|gray|mom|dimes?|nickels|cookies?|candy|sidewalk|favorite|dollars?|graders?|kindergarten|recess|faucet|eraser)\b", re.sub(r"<svg.*?</svg>|<[^>]*>", " ", h, flags=re.S), re.I)):
-                if x != "Gray" and not (rel[:3] in ("au/", "nz/") and x.lower() in ("dollar", "dollars", "recess")) and not ("/spanish/" in rel and x in ("color", "dime")) and not ("/computing/" in rel and x.lower() in ("cookie", "cookies")) and not (re.search("html|web", rel) and x in ("color", "center")):    # a surname (Stephen Gray); web cookies
+                if x != "Gray" and not (rel[:3] == "sg/" and x.lower() == "eraser") and not (rel[:3] in ("au/", "nz/", "sg/") and x.lower() in ("dollar", "dollars", "recess")) and not ("/spanish/" in rel and x in ("color", "dime")) and not ("/computing/" in rel and x.lower() in ("cookie", "cookies")) and not (re.search("html|web", rel) and x in ("color", "center")):    # a surname (Stephen Gray); web cookies
                     errs.append("%s: American word: %s" % (rel, x))
         w = words(h)
         if len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < 1200:
