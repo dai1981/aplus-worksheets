@@ -3691,6 +3691,7 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - 済み：NZ / Maths 全学年（Year 1〜13。比較用の year-9/properties-of-quadrilaterals は除く）。NZ の教室の図は tools/guide_nz.py（!houses・!nzcoins・!sticks・!slav・!tuku、書き方はファイルの先頭）。2025年10月の NZ カリキュラム（Phase 1〜4）と NCEA Level 1〜3 の achievement standard を確かめて書き、最後に「For families」。NZ の GST は 15%（nz_common の gst_item・gst_text が AU の 10% を直す）、数は 4536・45 307、現金は 10c 単位。次は NZ の English・Digital Technologies → IE → SG → IN → ZA → PH
 - 済み：NZ / Science 全学年（Year 1〜13、113 単元。図と guide）。Year 1〜10 は 2026 年版 NZ カリキュラム、Year 11〜13 は NCEA Level 1〜3 の achievement standard（番号は確かなものだけ書く）。図の pack は sets/nz-science.txt、絵は sets/pics_sci_nz.py（NZ の生き物の絵は tools/nz_pics.py）、ことばは n/en-nz-sci.txt。問題の NZ 化は nz_port のあとに `tools/nz_sci_own.py`（データは nz_sci_data・nz_webs・nz_sci_std）。
 - content の JSON の語を置き換えたら（綴り・地名でも）、push の前に `python3 tools/apply_distractors.py`（約 1 分半）を実行して差分も commit する。やらないと check.py が「without the longer distractors」で止まり、全部の反映が止まる（2026-12-25 に 2 回）
+- 済み：NZ / English 全学年（Year 1〜13、119 単元）。Year 1〜10 は 2026 年版 NZ カリキュラム、Year 11〜13 は NCEA Level 1〜3。問題の NZ 化は nz_port.py build english のあとに `python3 tools/nz_eng_own.py`（英国・米国の学校・お金・動物の語。Year 12〜13 は SENIOR の表）→ apply_distractors.py
 - `tools/nz_catalog.py` は catalog.json 全体の形を変えるので、NZ の学年・教科を足すとき以外は動かさない
 - guide の表は見出し行の下に `|---|` を書かない。`!draw` の `-`・`~` は点を3つ以上並べると折れ線。`!trend` は「最小 目盛り 最大 名前:値 …」で、横は等間隔
 - guide の書き方の追加：式入りの分数は `{a + b//c}`、累乗の式は `x^(2t)`（`^{…}` は不可）、列ベクトル `[[4; −3]]`、集合のかっこは `&#123;`・`&#125;`、`!flow` は 4 箱まで、丸めた値には「=」でなく「about」を使う（計算の検査で止まる）
