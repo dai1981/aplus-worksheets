@@ -168,7 +168,7 @@ def conv_item(it):
     x = dict(it)
     x["q"], x["e"] = N.nz_text(it["q"]), N.nz_text(it["e"])
     x["c"] = [N.nz_text(c) for c in it["c"]]
-    return None if N.item_bad(x) else x
+    return None if N.item_bad(x) else N.gst_item(x)
 
 
 def key_of(x):
@@ -233,7 +233,7 @@ def build_unit(subj, y, slug, check=False):
     sj = CONF[subj]["name"] if not (subj == "science" and n >= 12) else dom
     gname = "Year %d" % n
     gname = "Year %d" % n
-    g = lambda t: N.fix_text(f(t))
+    g = lambda t: N.gst_text(N.fix_text(f(t)))
     faq = [{"q": g(x["q"]), "a": g(x["a"])} for x in base["faq"] if not re.search(r"NAPLAN|Australian Curriculum|AC9", x["q"] + " " + x["a"])]
     faq = [x for x in faq if not N.leak(x["q"] + " " + x["a"])]
     body, removed = N.clean_body(f(base["body_html"]))
@@ -263,6 +263,10 @@ def build_unit(subj, y, slug, check=False):
     for x in u["faq"]:
         if N.leak(x["q"] + " " + x["a"]):
             bad.append(("faq", N.leak(x["q"] + " " + x["a"])))
+    for kk in ("meta_desc", "key_big", "key_sub", "body_html"):
+        u[kk] = N.gst_text(u[kk])
+    for x in u["faq"]:
+        x["a"] = N.gst_text(x["a"])
     if bad:
         ISSUES.append("%s %s/%s text: %s" % (subj, AUG(y), slug, bad))
         return None

@@ -225,3 +225,44 @@ def swap_item(it):
     x = dict(it)
     x["q"], x["e"], x["c"] = f(it["q"]), f(it["e"]), [f(c) for c in it["c"]]
     return x
+
+
+# GST is 15% in New Zealand (10% in Australia): same price before GST, new totals and answers
+def _usd(x):
+    x = round(x + 1e-9, 2)
+    return "$%d" % x if abs(x - round(x)) < .001 else "$%.2f" % x
+
+
+def gst_item(it):
+    q = it["q"]
+    if "GST" not in q or not ("10%" in q or "1.1 " in it["e"]):
+        return it
+    m = re.search(r"\$(\d+(?:\.\d+)?)", q); old = float(m.group(1)); swap = lambda t: q.replace(m.group(0), t, 1).replace("10%", "15%")
+    pick = lambda right, wrong: [right] + [w for i, w in enumerate(wrong) if w != right and w not in wrong[:i]][:3]
+    if "before GST. What does it cost" in q:
+        c = pick(_usd(old * 1.15), [_usd(old * .85), _usd(old * .15), _usd(old + 15)]); q = swap(m.group(0)); e = "1.15 × %g = <b>%s</b>." % (old, c[0])
+    else:
+        b = round(old / 1.1); t = b * 1.15; T = _usd(t); q = swap(T); tn = T[1:]
+        assert abs(b * 1.1 - old) < .01, it["q"]
+        if re.search(r"before GST\?", q):
+            c = pick(_usd(b), [_usd(t * .85), _usd(t - 15) if t > 20 else _usd(t - 1.5), _usd(t / 1.1), _usd(t * 1.15)])
+            e = "%s is 115%% of the price before GST. %s ÷ 1.15 = <b>%s</b>." % (T, tn, c[0])
+        else:
+            c = pick(_usd(t - b), [_usd(t * .15), _usd(b), _usd((t - b) * 2)])
+            e = "Price before GST = %s ÷ 1.15 = %s. GST = %s − %s = <b>%s</b>." % (tn, _usd(b), T, _usd(b), c[0])
+    assert len(c) == 4, (q, c)
+    k = it["a"]; c = c[1:k + 1] + [c[0]] + c[k + 1:]
+    return dict(it, q=q, c=c, a=k, e=e)
+
+
+GST_TXT = [("A price that includes 10% GST is 115% of the price before GST, so divide by 1.1.", "GST is 15%, so a price that includes it is 115% of the price before GST: divide by 1.15."),
+           ("A price including GST is $77. Find the price before GST.", "A price including GST is $80.50. Find the price before GST."), ("$77 is 110%.", "$80.50 is 115%."), ("77 ÷ 1.1 = 70.", "80.50 ÷ 1.15 = 70."),
+           ("Taking 10% off a GST-inclusive price to remove GST: $77 − $7.70 = $69.30 is wrong; 77 ÷ 1.1 = $70.", "Taking 15% off a GST-inclusive price to remove GST: 15% of $80.50 is about $12.08, which leaves $68.42. That is wrong; 80.50 ÷ 1.15 = $70."),
+           ("a price with GST ÷ 1.1 gives", "a price with GST ÷ 1.15 gives"), ("GST of 15%. Add 10% of the price, or multiply the price by 1.1.", "GST is 15%. Add 15% of the price, or multiply the price by 1.15."),
+           ("GST of 15%, so a GST-inclusive price is 115% of the price before GST. Divide by 1.1. For example $66 ÷ 1.1 = $60.", "GST is 15%, so a GST-inclusive price is 115% of the price before GST. Divide by 1.15. For example $69 ÷ 1.15 = $60.")]
+
+
+def gst_text(s):
+    for a, b in GST_TXT:
+        s = s.replace(a, b)
+    return s
