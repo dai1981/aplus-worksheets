@@ -30,11 +30,13 @@ PACK[("au", "digital-technologies")] = ("en-au-cs", ["fig-set", "fig-cs"], {"grp
 PACK[("ca-on", "computer-science")] = ("en-ca-cs", ["fig-set", "fig-cs"], {"grp": "us", "cur": "$", "sep": 10000, "th": "\u00a0"})
 PACK[("nz", "maths")] = ("en-nz-mth", ["fig-set", "fig-cs"], {"grp": "au", "cur": "$", "sep": 10000, "th": "\u00a0"})     # units without a number or geometry figure
 PACK[("ie", "maths")] = ("en-ie-mth", ["fig-set", "fig-cs"], {"grp": "uk", "cur": "€"})
+PACK[("sg", "maths")] = ("en-sg-mth", ["fig-set", "fig-cs"], {"grp": "uk", "cur": "$", "sep": 10000, "th": "\u00a0"})
 PACK[("nz", "digital-technologies")] = ("en-nz-cs", ["fig-set", "fig-cs"], {"grp": "au", "cur": "$", "sep": 10000, "th": "\u00a0"})
 PACK[("ie", "computing")] = ("en-ie-cs", ["fig-set", "fig-cs"], {"grp": "uk", "cur": "€"})
 PACK[("nz", "science")] = ("en-nz-sci", ["fig-set", "fig-sci"], {"hemi": "s", "grp": "au", "sep": 10000, "th": "\u00a0"})
 PACK[("ie", "science")] = ("en-ie-sci", ["fig-set", "fig-sci"], {"grp": "au"})
-import pics_cs_ie, pics_sci_ie, pics_sci, pics_sci_ca, pics_sci_nz, pics_soc, pics_cs, pics_cs_gb, pics_cs_au, pics_cs_ca, pics_cs_nz, pics_mth_nz, pics_mth_ie
+import pics_cs_ie, pics_sci_ie, pics_sci, pics_sci_ca, pics_sci_nz, pics_soc, pics_cs, pics_cs_gb, pics_cs_au, pics_cs_ca, pics_cs_nz, pics_mth_nz, pics_mth_ie, pics_mth_sg
+pics_sci.PIC.update(pics_mth_sg.PIC)
 pics_sci.PIC.update(pics_mth_ie.PIC); pics_sci.CV.update(pics_mth_ie.CV)
 pics_sci.PIC.update(pics_mth_nz.PIC); pics_sci.CV.update(pics_mth_nz.CV)
 pics_sci.PIC.update(pics_sci_nz.PIC); pics_sci.WEB.update(pics_sci_nz.WEB); pics_sci.CV.update(pics_sci_nz.CV); pics_sci.IC.update(pics_sci_nz.IC)

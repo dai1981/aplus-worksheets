@@ -1,0 +1,609 @@
+{
+ "w": "en-sg-mth",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "uk",
+  "cur": "$",
+  "sep": 10000,
+  "th": " "
+ },
+ "u": {
+  "integration-techniques": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "tree",
+     "t": [
+      "Is the top the derivative of the bottom (times a number)?",
+      "Is the bottom positive for every x?",
+      "Is it one function times another, such as x eˣ?"
+     ],
+     "i": [
+      "ln of the bottom",
+      "ln of |the bottom|",
+      "by parts",
+      "a substitution or partial fractions"
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Which method fits? Which are easiest with {g}?",
+     "g": {
+      "integration by parts": [
+       "∫ x eˣ dx",
+       "∫ x cos x dx",
+       "∫ ln x dx"
+      ],
+      "f′(x)/f(x) → ln": [
+       "∫ 2x/(x² + 1) dx",
+       "∫ cos x/sin x dx"
+      ],
+      "something else": [
+       "∫ sin² x dx"
+      ]
+     },
+     "ask": [
+      "integration by parts",
+      "f′(x)/f(x) → ln"
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Which line is the first <b>wrong</b> one?",
+       [
+        "∫ sin² x dx",
+        "= ∫ ½(1 − cos 2x) dx",
+        "= ½(x − 2 sin 2x) + c"
+       ],
+       2,
+       "Divide by 2, do not multiply: ½(x − ½ sin 2x) + c."
+      ],
+      [
+       "Which line is the first <b>wrong</b> one?",
+       [
+        "∫ x eˣ dx, u = x, dv/dx = eˣ",
+        "= x eˣ − ∫ eˣ dx",
+        "= x eˣ + eˣ + c"
+       ],
+       2,
+       "The minus stays: x eˣ − eˣ + c."
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "∫ 1/(x² + {a*a}) dx = (1/k) tan⁻¹(x/k) + c. What is k?",
+     "v": {
+      "a": [
+       2,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "k",
+      0,
+      10,
+      1,
+      ""
+     ],
+     "f": "a",
+     "k2": [
+      "x² + a²",
+      "a² = {a*a}"
+     ],
+     "e": "√{a*a} = {x}."
+    }
+   ]
+  },
+  "partial-fractions": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "tree",
+     "t": [
+      "Is the degree of the top smaller than the degree of the bottom?",
+      "Does the bottom have a repeated factor?",
+      "Is the bottom already factorised?"
+     ],
+     "i": [
+      "A/(x + a) + B/(x + a)² + …",
+      "A/(x + a) + B/(x + b)",
+      "divide first",
+      "factorise, then divide"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "(x + {a})/((x − 1)(x + 1)) = A/(x − 1) + B/(x + 1). What is A?",
+     "v": {
+      "a": [
+       3,
+       15,
+       2
+      ]
+     },
+     "x": [
+      "A",
+      0,
+      10,
+      1,
+      ""
+     ],
+     "f": "(a+1)/2",
+     "k2": [
+      "put x = 1",
+      "then x − 1 = 0"
+     ],
+     "e": "1 + {a} = A(1 + 1), so A = {x}."
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Which line is the first <b>wrong</b> one?",
+       [
+        "5/((x − 2)(x + 3)) = A/(x − 2) + B/(x + 3)",
+        "5 = A(x + 3) + B(x − 2)",
+        "x = 2: 5 = 5A, A = 1",
+        "x = −3: 5 = −5B, B = 1"
+       ],
+       3,
+       "5 = −5B gives B = −1."
+      ],
+      [
+       "Which line is the first <b>wrong</b> one?",
+       [
+        "1/(x(x² + 4))",
+        "= A/x + B/(x² + 4)",
+        "(then compare)"
+       ],
+       1,
+       "A quadratic factor needs Bx + C on top: A/x + (Bx + C)/(x² + 4)."
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Find ∫ 3/((x − 1)(x + 2)) dx.",
+     "i": [
+      "Write it as A/(x − 1) + B/(x + 2)",
+      "Find A = 1 and B = −1",
+      "Integrate each part",
+      "ln|x − 1| − ln|x + 2| + c",
+      "ln|(x − 1)/(x + 2)| + c"
+     ]
+    }
+   ]
+  },
+  "parametric-and-differential-equations": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "",
+   "d": [
+    {
+     "k": "order",
+     "q": "Solve dy/dx = 2xy.",
+     "i": [
+      "Move y to the left: (1/y) dy/dx = 2x",
+      "Integrate both sides with respect to x",
+      "ln|y| = x² + c",
+      "y = Ae^(x²)"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "x = 2t and y = t² + 1. What is dy/dx when t = {a}?",
+     "v": {
+      "a": [
+       1,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "dy/dx",
+      0,
+      20,
+      1,
+      ""
+     ],
+     "f": "a",
+     "k2": [
+      "dy/dt = 2t",
+      "dx/dt = 2"
+     ],
+     "e": "2t ÷ 2 = t, so dy/dx = {x}."
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Which line is the first <b>wrong</b> one?",
+       [
+        "dN/dt = kN, N = 100 at t = 0",
+        "ln N = kt + c",
+        "N = e^(kt) + c",
+        "N = e^(kt) + 99"
+       ],
+       2,
+       "e^(kt + c) = Ae^(kt): N = 100e^(kt)."
+      ],
+      [
+       "Which line is the first <b>wrong</b> one?",
+       [
+        "x = cos t, y = sin t",
+        "dx/dt = −sin t, dy/dt = cos t",
+        "dy/dx = −sin t / cos t"
+       ],
+       2,
+       "It is dy/dt over dx/dt: −cos t / sin t = −cot t."
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "What do the words mean? Which sentences say {g}?",
+     "g": {
+      "dy/dt is ky": [
+       "it grows at a rate proportional to its size",
+       "twice as many bacteria grow twice as fast"
+      ],
+      "dy/dt is −k(y − 28)": [
+       "it cools at a rate proportional to the difference from room temperature, 28 °C",
+       "it cools quickly at first and then more slowly"
+      ],
+      "dy/dt is k": [
+       "it grows by the same amount every minute",
+       "the graph is a straight line"
+      ]
+     }
+    }
+   ]
+  },
+  "binomial-distribution-and-hypothesis-testing": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "",
+   "d": [
+    {
+     "k": "sort",
+     "q": "Is X binomial?",
+     "l": [
+      "Yes",
+      [
+       "heads in 12 tosses",
+       "faulty bulbs in 20 when each has the same chance of 0.03",
+       "sixes in 10 rolls"
+      ]
+     ],
+     "r": [
+      "No",
+      [
+       "rolls until the first six",
+       "red cards when 5 are dealt without putting them back",
+       "the mass of 20 bags of rice"
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "X ~ B({n}, 0.2). What is E(X)?",
+     "v": {
+      "n": [
+       10,
+       50,
+       5
+      ]
+     },
+     "x": [
+      "E(X)",
+      0,
+      11,
+      1,
+      ""
+     ],
+     "f": "n/5",
+     "k2": [
+      "E(X) = np"
+     ],
+     "e": "{n} × 0.2 = {x}."
+    },
+    {
+     "k": "order",
+     "q": "Carry out a z-test for a population mean.",
+     "i": [
+      "Define μ and state H₀ and H₁",
+      "State the level of significance",
+      "Write the distribution of the sample mean under H₀",
+      "Find the p-value",
+      "Compare it with the level",
+      "Write a conclusion in the context"
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Which line is the first <b>wrong</b> one?",
+       [
+        "p-value = 0.031, level of significance 5%",
+        "0.031 < 0.05",
+        "Do not reject H₀."
+       ],
+       2,
+       "The p-value is below the level, so reject H₀."
+      ],
+      [
+       "Which line is the first <b>wrong</b> one?",
+       [
+        "X ~ B(5, 0.3)",
+        "P(X ≥ 1) = 1 − P(X = 0)",
+        "= 1 − 0.3⁵",
+        "≈ 0.998"
+       ],
+       2,
+       "No success five times: 1 − 0.7⁵ ≈ 0.832."
+      ]
+     ]
+    }
+   ]
+  },
+  "hypothesis-testing-normal-and-correlation": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "tree",
+     "t": [
+      "Is the claim “has changed”?",
+      "Is σ² known?",
+      "Is the claim “more than”?"
+     ],
+     "i": [
+      "two-tail test with σ²",
+      "two-tail test with s², large n",
+      "upper-tail test",
+      "lower-tail test"
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Which values of r suggest {g}?",
+     "g": {
+      "a strong negative linear correlation": [
+       "r = −0.96",
+       "r = −0.91"
+      ],
+      "little or no linear correlation": [
+       "r = 0.08",
+       "r = −0.05"
+      ],
+      "a strong positive linear correlation": [
+       "r = 0.97",
+       "r = 0.93"
+      ]
+     }
+    },
+    {
+     "k": "sort",
+     "q": "Is it a safe estimate from a regression line?",
+     "l": [
+      "More reliable",
+      [
+       "x is inside the range of the data",
+       "|r| is near 1",
+       "the points lie close to a line"
+      ]
+     ],
+     "r": [
+      "Not reliable",
+      [
+       "x is far outside the range of the data",
+       "r is close to 0",
+       "the scatter diagram shows a curve"
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "X has variance 400. What is the variance of the mean of a sample of {n}?",
+     "v": {
+      "n": [
+       10,
+       20,
+       40,
+       50,
+       80,
+       100
+      ]
+     },
+     "x": [
+      "Variance",
+      0,
+      50,
+      1,
+      ""
+     ],
+     "f": "400/n",
+     "k2": [
+      "Var of the sample mean = σ² ÷ n"
+     ],
+     "e": "400 ÷ {n} = {x}."
+    }
+   ]
+  },
+  "complex-numbers-in-polar-form": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "argand"
+    },
+    {
+     "k": "fm",
+     "q": "|z| = {a} and |w| = 3. What is |zw|?",
+     "v": {
+      "a": [
+       2,
+       8,
+       1
+      ]
+     },
+     "x": [
+      "|zw|",
+      0,
+      25,
+      1,
+      ""
+     ],
+     "f": "3*a",
+     "k2": [
+      "moduli are multiplied"
+     ],
+     "e": "{a} × 3 = {x}."
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Which line is the first <b>wrong</b> one?",
+       [
+        "z = −1 + i",
+        "|z| = √2",
+        "arg z = tan⁻¹(1/−1) = −π/4"
+       ],
+       2,
+       "z is in the 2nd quadrant: arg z = 3π/4."
+      ],
+      [
+       "Which line is the first <b>wrong</b> one?",
+       [
+        "z = 2e^(iπ/3), w = 5e^(iπ/6)",
+        "zw = 7e^(iπ/2)",
+        "= 7i"
+       ],
+       1,
+       "Multiply the moduli and add the arguments: 10e^(iπ/2) = 10i."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "What happens to the arguments?",
+     "l": [
+      "They are added",
+      [
+       "zw",
+       "the product of two numbers",
+       "z² = z × z"
+      ]
+     ],
+     "r": [
+      "They are subtracted",
+      [
+       "z/w",
+       "the quotient of two numbers",
+       "1/z, starting from argument 0"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Which are equal to {g}?",
+     "g": {
+      "i": [
+       "e^(iπ/2)",
+       "cos 90° + i sin 90°"
+      ],
+      "−1": [
+       "e^(iπ)",
+       "i²"
+      ],
+      "1": [
+       "e^(0)",
+       "i⁴"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "p": {
+  "argand": {
+   "t": "z = 1 + √3 i on an Argand diagram",
+   "b": "<line x1='40' y1='125' x2='340' y2='125' stroke='#2b3a33' stroke-width='2.4' stroke-linecap='round' /><line x1='110' y1='14' x2='110' y2='232' stroke='#2b3a33' stroke-width='2.4' stroke-linecap='round' /><text x='326' y='143' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Re</text><text x='90' y='22' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Im</text>",
+   "p": [
+    [
+     "z",
+     "the point",
+     "z = 1 + √3 i, or 2e^(iπ/3)",
+     "<ellipse cx='162' cy='35' rx='8' ry='8' fill='#c8452f' stroke='#2b3a33' stroke-width='2'/><ellipse cx='162' cy='35' rx='16' ry='16' fill='transparent'/>",
+     226,
+     30
+    ],
+    [
+     "mod",
+     "the length of the line from 0",
+     "the modulus: √(1 + 3) = 2",
+     "<line x1='110' y1='125' x2='158' y2='42' stroke='#2f7fc4' stroke-width='5' stroke-linecap='round' />",
+     256,
+     74
+    ],
+    [
+     "arg",
+     "the angle",
+     "the argument: π/3, measured anticlockwise from the real axis",
+     "<path d='M150 125A40 40 0 0 0 130 90' fill='none' stroke='#d98a1f' stroke-width='6' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='144' cy='106' rx='14' ry='14' fill='transparent'/>",
+     206,
+     104
+    ],
+    [
+     "con",
+     "the mirror point below the axis",
+     "the conjugate z* = 1 − √3 i: same modulus, argument −π/3",
+     "<line x1='162' y1='47' x2='162' y2='206' stroke='#aaa' stroke-width='1.6' stroke-linecap='round' stroke-dasharray='4 5'/><ellipse cx='162' cy='215' rx='8' ry='8' fill='#5b3fa8' stroke='#2b3a33' stroke-width='2'/><ellipse cx='162' cy='215' rx='18' ry='14' fill='transparent'/>",
+     250,
+     190
+    ]
+   ]
+  }
+ }
+}
