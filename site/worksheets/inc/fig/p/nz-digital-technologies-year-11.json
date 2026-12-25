@@ -1,0 +1,938 @@
+{
+ "w": "en-nz-cs",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "au",
+  "cur": "$",
+  "sep": 10000,
+  "th": " "
+ },
+ "u": {
+  "lists-and-file-handling": {
+   "q": [
+    "s:0",
+    "cd:py:list",
+    "ix:py:2d",
+    "ix:py:last",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "list:grid",
+   "d": [
+    {
+     "k": "line",
+     "c": [
+      [
+       "The log of the night’s kiwi calls must not lose the old lines. Tap the <b>bug</b>.",
+       [
+        "f = open(\"calls.txt\", \"w\")",
+        "f.write(\"21:40 male\")",
+        "f.close()"
+       ],
+       0,
+       "\"w\" starts with an empty file. Use \"a\" to add."
+      ],
+      [
+       "Tap the line that prints <b>2.9</b>.",
+       [
+        "tides = [[3.1, 0.6], [2.9, 0.7]]",
+        "print(tides[0][1])",
+        "print(tides[1][0])",
+        "print(tides[1][1])"
+       ],
+       2,
+       "Row 1, column 0."
+      ],
+      [
+       "Tap the line that turns text into a <b>number</b>.",
+       [
+        "for line in f:",
+        "  parts = line.strip().split(\",\")",
+        "  name = parts[0]",
+        "  calls = int(parts[1])",
+        "  print(name, calls)"
+       ],
+       3,
+       "Everything read from a file is text at first."
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "A CSV file from a weather station has a heading line and then one line every {t} minutes for a whole day. How many <b>lines</b> are in the file?",
+     "v": {
+      "t": [
+       10,
+       15,
+       20,
+       30,
+       60
+      ]
+     },
+     "x": [
+      "Lines",
+      0,
+      150,
+      1,
+      ""
+     ],
+     "f": "1440/t+1",
+     "k2": [
+      "1,440 minutes a day",
+      "one line every {t}"
+     ],
+     "e": "1,440 ÷ {t} + 1 heading = {x}."
+    },
+    {
+     "k": "order",
+     "q": "Read a file and keep the numbers.",
+     "i": [
+      "open it",
+      "skip the heading",
+      "read a line",
+      "split it at the commas",
+      "turn the text into a number",
+      "append it to a list"
+     ]
+    }
+   ]
+  },
+  "object-oriented-programming": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "oop_nz"
+    },
+    {
+     "k": "pick",
+     "q": "A tramping app has a class Hut. Which are {g}?",
+     "g": {
+      "attributes": [
+       "name",
+       "bunks",
+       "has_stove"
+      ],
+      "methods": [
+       "book()",
+       "is_full()",
+       "cancel()"
+      ],
+      "objects": [
+       "Rangiwahia Hut",
+       "the hut with 8 bunks at the lake"
+      ]
+     },
+     "ask": [
+      "attributes",
+      "methods"
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the line that makes an <b>object</b>.",
+       [
+        "class Waka:",
+        "  def __init__(self, crew):",
+        "    self.crew = crew",
+        "w = Waka(12)",
+        "print(w.crew)"
+       ],
+       3,
+       "Waka(12) builds one waka from the plan."
+      ],
+      [
+       "Tap the line with <b>inheritance</b>.",
+       [
+        "class Bird:",
+        "  def call(self): print(\"...\")",
+        "class Ruru(Bird):",
+        "  def call(self): print(\"more-pork\")"
+       ],
+       2,
+       "Ruru takes over everything from Bird."
+      ],
+      [
+       "Tap the line that <b>overrides</b>.",
+       [
+        "class Bird:",
+        "  def move(self): print(\"flies\")",
+        "class Takahe(Bird):",
+        "  def move(self): print(\"walks\")"
+       ],
+       3,
+       "The same name, its own version."
+      ]
+     ]
+    }
+   ]
+  },
+  "producing-robust-programs": {
+   "q": [
+    "s:0",
+    "cd:py:if",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "zone",
+     "z": [
+      [
+       "too low",
+       25
+      ],
+      [
+       "accepted",
+       45
+      ],
+      [
+       "too high",
+       30
+      ]
+     ],
+     "c": [
+      [
+       "A hut takes 1 to 6 nights: <b>1 <= nights <= 6</b>. The user types <b>6</b>.",
+       "accepted",
+       "Boundary data: the last value that is allowed."
+      ],
+      [
+       "The rule: <b>1 <= nights <= 6</b>. The user types <b>7</b>.",
+       "too high",
+       "Just outside. Test it as well."
+      ],
+      [
+       "The rule: <b>1 <= nights <= 6</b>. The user types <b>0</b>.",
+       "too low",
+       "Zero nights is not a booking."
+      ]
+     ],
+     "ends": [
+      "small",
+      "big"
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the line that stops a <b>crash</b> when somebody types “two”.",
+       [
+        "t = input(\"Nights: \")",
+        "while not t.isdigit():",
+        "  t = input(\"A number, please: \")",
+        "n = int(t)"
+       ],
+       1,
+       "It asks again until int() is safe."
+      ],
+      [
+       "Tap the line the <b>next person</b> will curse.",
+       [
+        "# price for one night",
+        "PRICE = 10",
+        "q = PRICE * n * 2 - 5",
+        "print(\"Total:\", q)"
+       ],
+       2,
+       "What are 2 and 5? Give the numbers names."
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Which test data is {g} for a month number from 1 to 12?",
+     "g": {
+      "boundary data": [
+       "1",
+       "12"
+      ],
+      "erroneous data": [
+       "\"July\"",
+       "an empty input",
+       "6.5"
+      ],
+      "normal data": [
+       "4",
+       "9"
+      ]
+     },
+     "ask": [
+      "boundary data",
+      "erroneous data"
+     ]
+    }
+   ]
+  },
+  "programming-languages-and-ides": {
+   "q": [
+    "s:0",
+    "cd:py:seq",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "ide_nz"
+    },
+    {
+     "k": "sort",
+     "q": "High level or low level?",
+     "l": [
+      "High level",
+      [
+       "Python",
+       "JavaScript",
+       "C#"
+      ]
+     ],
+     "r": [
+      "Low level",
+      [
+       "assembly",
+       "machine code",
+       "MOV AX, 5"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Two of you build a game together. Which help to {g}?",
+     "g": {
+      "keep the versions apart": [
+       "a commit for each small step",
+       "a branch to try an idea",
+       "file names with the date"
+      ],
+      "keep the work moving": [
+       "a board with three columns",
+       "a short talk every morning",
+       "a list of who does what"
+      ]
+     }
+    },
+    {
+     "k": "ud",
+     "c": [
+      [
+       "You run a program with an <b>interpreter</b> and not with a compiler",
+       [
+        [
+         "time until the first line runs",
+         "d"
+        ],
+        [
+         "speed of a long calculation",
+         "d"
+        ],
+        [
+         "bugs in your logic",
+         "s"
+        ]
+       ],
+       "It starts at once but translates as it goes. Neither of them can find a wrong idea."
+      ]
+     ]
+    }
+   ]
+  },
+  "protocols-and-layers": {
+   "q": [
+    "s:0",
+    "pk",
+    "nw:route",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "layers_nz"
+    },
+    {
+     "k": "spot",
+     "p_": "packet_nz"
+    },
+    {
+     "k": "pick",
+     "q": "Which belong to {g}?",
+     "g": {
+      "finding an address": [
+       "DNS",
+       "a domain name such as example.nz",
+       "an IP address as the answer"
+      ],
+      "sending mail": [
+       "SMTP",
+       "a mail server",
+       "an address with @"
+      ]
+     }
+    },
+    {
+     "k": "order",
+     "q": "You open https://kura.example.school.nz.",
+     "i": [
+      "DNS finds the IP address",
+      "TCP opens a connection",
+      "both ends agree on a key",
+      "the browser asks for the page",
+      "the page comes back encrypted"
+     ]
+    }
+   ]
+  },
+  "searching-and-sorting-algorithms": {
+   "q": [
+    "s:0",
+    "srt:bub:6",
+    "srt:ins:6",
+    "bs:15",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "sorting",
+   "d": [
+    {
+     "k": "cv",
+     "p_": "sortgrow"
+    },
+    {
+     "k": "order",
+     "q": "Merge sort with 8, 3, 5, 1.",
+     "i": [
+      "8, 3, 5, 1",
+      "8, 3 and 5, 1",
+      "8 and 3 and 5 and 1",
+      "3, 8 and 1, 5",
+      "1, 3, 5, 8"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "Selection sort on {n} items compares each remaining item in every round. How many comparisons altogether?",
+     "v": {
+      "n": [
+       3,
+       12,
+       1
+      ]
+     },
+     "x": [
+      "Comparisons",
+      0,
+      70,
+      1,
+      ""
+     ],
+     "f": "n*(n-1)/2",
+     "k2": [
+      "{n} items"
+     ],
+     "e": "{n} × ({n} − 1) ÷ 2 = {x}. Double the list and it takes about four times as long."
+    },
+    {
+     "k": "pick",
+     "q": "You measure how long two programs take. Which make it {g}?",
+     "g": {
+      "a fair test": [
+       "the same lists for both",
+       "several sizes of list",
+       "the average of many runs"
+      ],
+      "an unfair test": [
+       "one on a phone, one on a laptop",
+       "a sorted list for only one of them",
+       "a single run each"
+      ]
+     },
+     "ask": [
+      "a fair test"
+     ]
+    }
+   ]
+  },
+  "sql-and-records": {
+   "q": [
+    "s:0",
+    "db:sql:and",
+    "db:sql:or",
+    "db:sql:1",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "cells",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "table_nz"
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "The noisiest night first. Tap the line that <b>sorts</b>.",
+       [
+        "SELECT place, calls",
+        "FROM kiwi_calls",
+        "WHERE calls > 5",
+        "ORDER BY calls DESC"
+       ],
+       3,
+       "DESC goes down from the largest."
+      ],
+      [
+       "Tap the line that <b>joins</b> two tables.",
+       [
+        "SELECT huts.name, bookings.nights",
+        "FROM huts, bookings",
+        "WHERE huts.id = bookings.hut_id",
+        "AND bookings.nights > 2"
+       ],
+       2,
+       "The foreign key points to the primary key."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "The same place is written as Whanganui, Wanganui and whanganui. What helps?",
+     "l": [
+      "It helps",
+      [
+       "a list to choose from",
+       "a table of places with an id",
+       "one agreed spelling"
+      ]
+     ],
+     "r": [
+      "It does not",
+      [
+       "a longer text field",
+       "more rows",
+       "a faster server"
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "A table has {r} records. A query leaves out {o} of them and asks for 3 columns. How many values come back?",
+     "v": {
+      "r": [
+       8,
+       20,
+       1
+      ],
+      "o": [
+       2,
+       7,
+       1
+      ]
+     },
+     "x": [
+      "Values",
+      0,
+      60,
+      1,
+      ""
+     ],
+     "f": "(r-o)*3",
+     "k2": [
+      "{r} records",
+      "{o} left out",
+      "3 columns"
+     ],
+     "e": "({r} − {o}) × 3 = {x}."
+    }
+   ]
+  },
+  "systems-software": {
+   "q": [
+    "s:0",
+    "pa",
+    "pa",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "parallel",
+   "d": [
+    {
+     "k": "sort",
+     "q": "Whose job is it?",
+     "l": [
+      "Operating system",
+      [
+       "decides which program gets the CPU",
+       "checks your log-in",
+       "talks to the printer through its driver"
+      ]
+     ],
+     "r": [
+      "Utility software",
+      [
+       "squeezes files into a ZIP",
+       "looks for malware",
+       "copies your work to a back-up"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "One core, three programs open. What does multitasking {g}?",
+     "g": {
+      "mean": [
+       "each gets a slice of time",
+       "the OS switches between them",
+       "it only looks as if they all run at once"
+      ],
+      "not mean": [
+       "the core splits in three",
+       "two programs wait until the first is closed",
+       "the RAM grows"
+      ]
+     },
+     "ask": [
+      "mean"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "The scheduler gives each of {p} programs {t} ms in turn. How long until the first one has its next turn?",
+     "v": {
+      "p": [
+       3,
+       9,
+       1
+      ],
+      "t": [
+       5,
+       10,
+       20,
+       20
+      ]
+     },
+     "x": [
+      "Milliseconds",
+      0,
+      160,
+      5,
+      "ms"
+     ],
+     "f": "(p-1)*t",
+     "k2": [
+      "{p} programs",
+      "{t} ms each"
+     ],
+     "e": "The others go first: ({p} − 1) × {t} = {x} ms."
+    }
+   ]
+  }
+ },
+ "p": {
+  "oop_nz": {
+   "t": "A class in Python",
+   "b": "<rect x='4' y='4' width='352' height='232' rx='8' fill='#f6f8fb' stroke='#2b3a33' stroke-width='2'/>",
+   "p": [
+    [
+     "cls",
+     "class",
+     "is the pattern; Bird in brackets is its parent",
+     "<rect x='12' y='12' width='336' height='26' rx='4' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.6'/><text x='16' y='26' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>class Kea(Bird):</text>",
+     300,
+     26
+    ],
+    [
+     "con",
+     "constructor",
+     "runs once for every new object",
+     "<rect x='28' y='46' width='320' height='26' rx='4' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.6'/><text x='34' y='60' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>def __init__(self, band):</text>",
+     306,
+     60
+    ],
+    [
+     "att",
+     "attribute",
+     "is something each kea remembers for itself",
+     "<rect x='48' y='78' width='300' height='26' rx='4' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.6'/><text x='54' y='92' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>self.stolen = 0</text>",
+     284,
+     92
+    ],
+    [
+     "met",
+     "method",
+     "is something a kea can do",
+     "<rect x='28' y='114' width='320' height='48' rx='4' fill='#e9def4' stroke='#2b3a33' stroke-width='1.6'/><text x='34' y='128' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>def steal(self):</text><text x='54' y='148' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>self.stolen += 1</text>",
+     306,
+     138
+    ],
+    [
+     "obj",
+     "object",
+     "is one real bird, made from the pattern",
+     "<rect x='12' y='180' width='336' height='44' rx='4' fill='#f7c9bd' stroke='#2b3a33' stroke-width='1.6'/><text x='16' y='194' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>k = Kea(\"V-1140\")</text><text x='16' y='212' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>k.steal()</text>",
+     306,
+     202
+    ]
+   ]
+  },
+  "ide_nz": {
+   "t": "A place to write programs",
+   "b": "<rect x='6' y='6' width='348' height='228' rx='8' fill='#fff' stroke='#2b3a33' stroke-width='2.6'/>",
+   "p": [
+    [
+     "run",
+     "run button",
+     "starts the program so that you can test it",
+     "<rect x='14' y='12' width='60' height='26' rx='6' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2'/><path d='M28,18L40,25L28,32Z' fill='#2f8f5b' stroke='#2b3a33' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />",
+     104,
+     25
+    ],
+    [
+     "num",
+     "line numbers",
+     "help you find the line in an error message",
+     "<rect x='14' y='46' width='30' height='108' rx='0' fill='#e6eaec' stroke='#2b3a33' stroke-width='1.4'/><text x='29' y='60' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#59656e' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>1</text><text x='29' y='80' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#59656e' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>2</text><text x='29' y='100' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#59656e' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>3</text><text x='29' y='120' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#59656e' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>4</text><text x='29' y='140' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#59656e' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>5</text>",
+     29,
+     166
+    ],
+    [
+     "ed",
+     "editor",
+     "is where the code is written",
+     "<rect x='46' y='46' width='300' height='108' rx='0' fill='#f6f8fb' stroke='#2b3a33' stroke-width='1.4'/><text x='54' y='60' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#1f3b57' text-anchor='start' dominant-baseline='central' xml:space='preserve'>name = input()</text><text x='54' y='80' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#a5480b' text-anchor='start' dominant-baseline='central' xml:space='preserve'>if name == \"Ada\":</text><text x='54' y='100' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#1f3b57' text-anchor='start' dominant-baseline='central' xml:space='preserve'>    print(\"Hello!\")</text><text x='54' y='120' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#a5480b' text-anchor='start' dominant-baseline='central' xml:space='preserve'>else:</text>",
+     270,
+     60
+    ],
+    [
+     "err",
+     "error mark",
+     "points at something Python cannot read",
+     "<text x='54' y='140' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#1f3b57' text-anchor='start' dominant-baseline='central' xml:space='preserve'>    prnt(\"Bye\")</text><path d='M88,150q4,-5 8,0t8,0t8,0t8,0' fill='none' stroke='#c94b2f' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><rect x='80' y='131' width='110' height='22' fill='transparent'/>",
+     226,
+     142
+    ],
+    [
+     "out",
+     "shell",
+     "is where the output appears",
+     "<rect x='14' y='178' width='332' height='48' rx='4' fill='#263238' stroke='#2b3a33' stroke-width='1.6'/><text x='24' y='192' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#fff' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Ada</text><text x='24' y='212' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#b9f6ca' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Hello!</text>",
+     280,
+     202
+    ]
+   ]
+  },
+  "layers_nz": {
+   "t": "The four layers",
+   "b": "<path d='M44,20V214M36,204L44,216L52,204' fill='none' stroke='#6b7a84' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><text x='24' y='118' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>send</text><path d='M316,218V24M308,34L316,22L324,34' fill='none' stroke='#6b7a84' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><text x='340' y='118' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>get</text>",
+   "p": [
+    [
+     "app",
+     "application layer",
+     "is where your browser or mail program speaks: HTTPS, SMTP, DNS",
+     "<rect x='70' y='14' width='220' height='44' rx='6' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/><text x='180' y='37' font-size='18' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Application</text>",
+     180,
+     66
+    ],
+    [
+     "tra",
+     "transport layer",
+     "numbers the packets and asks again for a lost one: TCP",
+     "<rect x='70' y='68' width='220' height='44' rx='6' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.2'/><text x='180' y='91' font-size='18' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Transport</text>",
+     180,
+     120
+    ],
+    [
+     "int",
+     "internet layer",
+     "finds the way from one address to another: IP",
+     "<rect x='70' y='122' width='220' height='44' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='180' y='145' font-size='18' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Internet</text>",
+     180,
+     174
+    ],
+    [
+     "lnk",
+     "link layer",
+     "gets the bits over one piece of fibre, copper or radio",
+     "<rect x='70' y='176' width='220' height='44' rx='6' fill='#d9b8ec' stroke='#2b3a33' stroke-width='2.2'/><text x='180' y='199' font-size='18' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Link</text>",
+     180,
+     230
+    ]
+   ]
+  },
+  "packet_nz": {
+   "t": "Inside a packet",
+   "b": "<path d='M20,44H340' fill='none' stroke='#a5aeb3' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "src",
+     "source address",
+     "says who sent it",
+     "<rect x='16' y='70' width='74' height='84' rx='6' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/><text x='53' y='102' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>from</text><text x='53' y='122' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>192.0.2.7</text>",
+     53,
+     168
+    ],
+    [
+     "dst",
+     "destination address",
+     "is all a router needs in order to pass it on",
+     "<rect x='90' y='70' width='78' height='84' rx='6' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.2'/><text x='129' y='102' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>to</text><text x='129' y='122' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>203.0.113.5</text>",
+     129,
+     56
+    ],
+    [
+     "num",
+     "packet number",
+     "lets the receiver put the pieces back in order",
+     "<rect x='168' y='70' width='50' height='84' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='193' y='112' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>2/5</text>",
+     193,
+     168
+    ],
+    [
+     "dat",
+     "payload",
+     "is the little piece of your photo",
+     "<rect x='218' y='70' width='88' height='84' rx='6' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/><text x='262' y='112' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>see you</text>",
+     262,
+     56
+    ],
+    [
+     "chk",
+     "checksum",
+     "shows whether a bit was damaged on the way",
+     "<rect x='306' y='70' width='40' height='84' rx='6' fill='#f7b5a6' stroke='#2b3a33' stroke-width='2.2'/><text x='326' y='112' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>9F</text>",
+     318,
+     168
+    ]
+   ]
+  },
+  "sortgrow": {
+   "x": "items in the list",
+   "y": "steps",
+   "p": [
+    [
+     0,
+     2
+    ],
+    [
+     20,
+     5
+    ],
+    [
+     40,
+     16
+    ],
+    [
+     60,
+     36
+    ],
+    [
+     80,
+     63
+    ],
+    [
+     100,
+     97
+    ]
+   ],
+   "c": [
+    [
+     "Blue: selection sort. Red: merge sort. Move the ball to where <b>merge sort is much faster</b>.",
+     78,
+     100,
+     "Selection sort compares nearly every pair, so its steps grow with the square of the length."
+    ],
+    [
+     "Blue: selection sort. Red: merge sort. Move the ball to where <b>both take about the same time</b>.",
+     0,
+     24,
+     "For short lists even a simple sort is quick."
+    ]
+   ],
+   "sm": 1,
+   "p2": [
+    [
+     0,
+     2
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     40,
+     11
+    ],
+    [
+     60,
+     17
+    ],
+    [
+     80,
+     23
+    ],
+    [
+     100,
+     30
+    ]
+   ],
+   "h": "Compare the height of the two lines above each other."
+  },
+  "table_nz": {
+   "t": "One table of a database",
+   "b": "<rect x='110' y='72' width='120' height='28' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.6'/><text x='170.0' y='87' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Zealandia</text><rect x='230' y='72' width='80' height='28' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.6'/><text x='270.0' y='87' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>14</text><rect x='110' y='128' width='120' height='28' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.6'/><text x='170.0' y='143' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Tiritiri</text><rect x='230' y='128' width='80' height='28' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.6'/><text x='270.0' y='143' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>26</text><rect x='110' y='156' width='120' height='28' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.6'/><text x='170.0' y='171' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Rakiura</text><rect x='230' y='156' width='80' height='28' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.6'/><text x='270.0' y='171' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>40</text><rect x='60' y='72' width='50' height='28' rx='0' fill='#ffe7bd' stroke='#2b3a33' stroke-width='1.6'/><text x='85.0' y='87' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>7</text><rect x='60' y='156' width='50' height='28' rx='0' fill='#ffe7bd' stroke='#2b3a33' stroke-width='1.6'/><text x='85.0' y='171' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>10</text>",
+   "p": [
+    [
+     "tab",
+     "table name",
+     "follows FROM",
+     "<rect x='60' y='8' width='250' height='28' rx='4' fill='#e9def4' stroke='#2b3a33' stroke-width='2'/><text x='185' y='23' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>kiwi_calls</text>",
+     336,
+     22
+    ],
+    [
+     "fie",
+     "field",
+     "is a column: the same kind of data for every night",
+     "<rect x='110' y='42' width='120' height='28' rx='0' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.6'/><text x='170.0' y='57' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>place</text><rect x='230' y='42' width='80' height='28' rx='0' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.6'/><text x='270.0' y='57' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>calls</text><rect x='60' y='42' width='50' height='28' rx='0' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.6'/><text x='85.0' y='57' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>id</text>",
+     336,
+     56
+    ],
+    [
+     "rec",
+     "record",
+     "is a row: all we know about one night of listening",
+     "<rect x='60' y='100' width='50' height='28' rx='0' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.6'/><text x='85.0' y='115' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>8</text><rect x='110' y='100' width='120' height='28' rx='0' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.6'/><text x='170.0' y='115' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Tiritiri</text><rect x='230' y='100' width='80' height='28' rx='0' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.6'/><text x='270.0' y='115' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>31</text><rect x='58' y='98' width='254' height='32' rx='3' fill='none' stroke='#2b3a33' stroke-width='3.4'/>",
+     336,
+     114
+    ],
+    [
+     "key",
+     "primary key",
+     "tells two nights at the same place apart",
+     "<rect x='60' y='128' width='50' height='28' rx='0' fill='#ffd23f' stroke='#2b3a33' stroke-width='1.6'/><text x='85.0' y='143' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>9</text>",
+     34,
+     142
+    ]
+   ]
+  }
+ }
+}

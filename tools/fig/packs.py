@@ -29,11 +29,12 @@ PACK[("uk", "computing")] = ("en-gb-cs", ["fig-set", "fig-cs"], {"grp": "uk", "c
 PACK[("au", "digital-technologies")] = ("en-au-cs", ["fig-set", "fig-cs"], {"grp": "au", "sep": 10000, "th": "\u00a0"})
 PACK[("ca-on", "computer-science")] = ("en-ca-cs", ["fig-set", "fig-cs"], {"grp": "us", "cur": "$", "sep": 10000, "th": "\u00a0"})
 PACK[("nz", "maths")] = ("en-nz-mth", ["fig-set", "fig-cs"], {"grp": "au", "cur": "$", "sep": 10000, "th": "\u00a0"})     # units without a number or geometry figure
+PACK[("nz", "digital-technologies")] = ("en-nz-cs", ["fig-set", "fig-cs"], {"grp": "au", "cur": "$", "sep": 10000, "th": "\u00a0"})
 PACK[("nz", "science")] = ("en-nz-sci", ["fig-set", "fig-sci"], {"hemi": "s", "grp": "au", "sep": 10000, "th": "\u00a0"})
-import pics_sci, pics_sci_ca, pics_sci_nz, pics_soc, pics_cs, pics_cs_gb, pics_cs_au, pics_cs_ca, pics_mth_nz
+import pics_sci, pics_sci_ca, pics_sci_nz, pics_soc, pics_cs, pics_cs_gb, pics_cs_au, pics_cs_ca, pics_cs_nz, pics_mth_nz
 pics_sci.PIC.update(pics_mth_nz.PIC); pics_sci.CV.update(pics_mth_nz.CV)
 pics_sci.PIC.update(pics_sci_nz.PIC); pics_sci.WEB.update(pics_sci_nz.WEB); pics_sci.CV.update(pics_sci_nz.CV); pics_sci.IC.update(pics_sci_nz.IC)
-pics_sci.PIC.update(pics_cs_ca.PIC)
+pics_sci.PIC.update(pics_cs_ca.PIC); pics_sci.PIC.update(pics_cs_nz.PIC)
 pics_sci.PIC.update(pics_cs_gb.PIC); pics_sci.PIC.update(pics_cs_au.PIC)
 pics_sci.PIC.update(pics_sci_ca.PIC); pics_sci.WEB.update(pics_sci_ca.WEB); pics_sci.PIC.update(pics_cs.PIC); pics_sci.CV.update(pics_cs.CV); pics_sci.IC.update(pics_cs.IC)
 pics_sci.PIC.update(pics_soc.PIC); pics_sci.CV.update(pics_soc.CV)
@@ -44,7 +45,8 @@ def icon(k):
         if k in pics_sci.IC: ICON[k] = pics_sci.IC[k]
         else:
             import guide_sci, sci_kids, k_pics, au_pics
-            f = guide_sci if k in sci_kids.NAMES or k in k_pics.NAMES else au_pics
+            import nz_pics
+            f = guide_sci if k in sci_kids.NAMES or k in k_pics.NAMES or k in nz_pics.PIC and k not in au_pics.PIC else au_pics
             ICON[k] = re.sub(r"(\d+\.\d)\d+", r"\1", f.icon(k, 0, 0, 1.0))
     return ICON[k]
 def item(s):

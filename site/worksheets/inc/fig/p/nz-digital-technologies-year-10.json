@@ -1,0 +1,1147 @@
+{
+ "w": "en-nz-cs",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "au",
+  "cur": "$",
+  "sep": 10000,
+  "th": " "
+ },
+ "u": {
+  "boolean-logic": {
+   "q": [
+    "s:0",
+    "tt:g:2",
+    "gt:2",
+    "tt:g:2",
+    "gt:2",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "logic:two",
+   "d": [
+    {
+     "k": "pick",
+     "q": "The ski field opens if there is enough snow and it is not too windy. When is it {g}?",
+     "g": {
+      "open": [
+       "deep snow, calm",
+       "deep snow, light breeze",
+       "fresh snow overnight, no wind"
+      ],
+      "shut": [
+       "bare rock, calm",
+       "deep snow, gale",
+       "bare rock, gale"
+      ]
+     }
+    },
+    {
+     "k": "fm",
+     "q": "A truth table for {n} inputs: how many rows?",
+     "v": {
+      "n": [
+       1,
+       6,
+       1
+      ]
+     },
+     "x": [
+      "Rows",
+      0,
+      64,
+      1,
+      ""
+     ],
+     "f": "Math.pow(2,n)",
+     "k2": [
+      "{n} inputs"
+     ],
+     "e": "Each input doubles the table: {x} rows."
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the line that means the same as <b>not (a and b)</b>.",
+       [
+        "p = not a and not b",
+        "q = not a or not b",
+        "r = a or b",
+        "s = not a and b"
+       ],
+       1,
+       "If not both are true, then at least one is false."
+      ],
+      [
+       "Tap the line that can <b>never</b> be true.",
+       [
+        "p = a or not a",
+        "q = a and not a",
+        "r = a and b",
+        "s = not b"
+       ],
+       1,
+       "a cannot be both."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "(A OR B) AND NOT C",
+     "l": [
+      "It gives 1",
+      [
+       "A 1, B 0, C 0",
+       "A 0, B 1, C 0",
+       "A 1, B 1, C 0"
+      ]
+     ],
+     "r": [
+      "It gives 0",
+      [
+       "A 1, B 1, C 1",
+       "A 0, B 0, C 0",
+       "A 0, B 0, C 1"
+      ]
+     ]
+    }
+   ]
+  },
+  "compression": {
+   "q": [
+    "s:0",
+    "px:7:rle",
+    "px:6:rle",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "pixels:paint",
+   "d": [
+    {
+     "k": "fm",
+     "q": "A drone film of {a} MB is compressed to {b} MB. The hut has {s} megabits per second. How many <b>seconds</b> shorter is the upload?",
+     "v": {
+      "a": [
+       200,
+       300,
+       400,
+       400
+      ],
+      "b": [
+       40,
+       50
+      ],
+      "s": [
+       10,
+       20,
+       40,
+       40
+      ]
+     },
+     "x": [
+      "Seconds",
+      0,
+      300,
+      2,
+      "s"
+     ],
+     "f": "(a-b)*8/s",
+     "k2": [
+      "{a} MB to {b} MB",
+      "{s} Mbps"
+     ],
+     "e": "{a} − {b} megabytes fewer, times 8 bits, divided by {s}: {x} s."
+    },
+    {
+     "k": "sort",
+     "q": "Can you get every bit back?",
+     "l": [
+      "Yes, lossless",
+      [
+       "a ZIP of your code",
+       "PNG",
+       "FLAC"
+      ]
+     ],
+     "r": [
+      "No, lossy",
+      [
+       "JPEG",
+       "MP3",
+       "streamed video"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Where would lossy compression be {g}?",
+     "g": {
+      "fine": [
+       "a live stream of the netball",
+       "music for a run",
+       "a photo in the class chat"
+      ],
+      "a mistake": [
+       "a scan of a land title",
+       "the code of your project",
+       "readings from a tide gauge"
+      ]
+     },
+     "ask": [
+      "fine"
+     ]
+    }
+   ]
+  },
+  "computational-thinking-and-algorithms": {
+   "q": [
+    "s:0",
+    "fl",
+    "fl",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "flow_nz"
+    },
+    {
+     "k": "pick",
+     "q": "An app for people who gather kai moana. Which are {g}?",
+     "g": {
+      "what it must do": [
+       "show closed beaches",
+       "work with te reo Māori",
+       "warn about toxic shellfish"
+      ],
+      "how well it must do it": [
+       "open in 2 seconds",
+       "be readable in bright sun",
+       "work without a signal"
+      ]
+     }
+    },
+    {
+     "k": "fm",
+     "q": "The algorithm: count = 0. While n > 1: if n is even, halve it, else n = 3n + 1; add 1 to count. Start with n = {n}. What is count?",
+     "v": {
+      "n": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       8,
+       10,
+       12,
+       16
+      ]
+     },
+     "x": [
+      "Count",
+      0,
+      16,
+      1,
+      ""
+     ],
+     "f": "(function(k){var c=0;while(k>1){k=k%2?3*k+1:k/2;c++}return c})(n)",
+     "k2": [
+      "n = {n}"
+     ],
+     "e": "It takes {x} steps to reach 1. Nobody has proved that this works for every number."
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Does the prototype do what it must?",
+      "Do real users manage without help?",
+      "Is only one thing missing?"
+     ],
+     "i": [
+      "polish it and hand it over",
+      "watch where they get stuck and change that",
+      "add it and test again",
+      "go back to the design"
+     ]
+    },
+    {
+     "k": "order",
+     "q": "The way from a need to an outcome.",
+     "i": [
+      "talk to the people it is for",
+      "write a brief with specifications",
+      "try out two ideas",
+      "build in small steps",
+      "test and improve",
+      "ask whether it does the job"
+     ]
+    }
+   ]
+  },
+  "data-types-and-string-handling": {
+   "q": [
+    "s:0",
+    "ix:py:sl",
+    "ix:py:last",
+    "ix:py:neg",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "list:slice",
+   "d": [
+    {
+     "k": "fm",
+     "q": "tag = \"NZ-{n}\". What is <b>int(tag[3:]) * 2</b>?",
+     "v": {
+      "n": [
+       10,
+       48,
+       1
+      ]
+     },
+     "x": [
+      "Number",
+      0,
+      100,
+      1,
+      ""
+     ],
+     "f": "n*2",
+     "k2": [
+      "\"NZ-{n}\"",
+      "from index 3"
+     ],
+     "e": "From index 3 you get \"{n}\". As an integer, times 2, it is {x}."
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the line that takes the <b>spaces</b> off both ends.",
+       [
+        "name = \"  Ngaire \"",
+        "print(len(name))",
+        "name = name.strip()",
+        "print(name.upper())",
+        "print(name[0])"
+       ],
+       2,
+       "Users type spaces without noticing."
+      ],
+      [
+       "Tap the line that gives a <b>list</b>.",
+       [
+        "line = \"Ohakune,1,590\"",
+        "n = len(line)",
+        "parts = line.split(\",\")",
+        "first = parts[0]",
+        "print(first)"
+       ],
+       2,
+       "split cuts at every comma, so careful with 1,590!"
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Does it work?",
+     "l": [
+      "It works",
+      [
+       "int(\"08\")",
+       "float(\"7\")",
+       "str(3 < 5)"
+      ]
+     ],
+     "r": [
+      "It crashes",
+      [
+       "int(\"7.0\")",
+       "\"5\" + 5",
+       "int(\"\")"
+      ]
+     ]
+    }
+   ]
+  },
+  "memory-and-storage": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "storage_nz"
+    },
+    {
+     "k": "fm",
+     "q": "A trail camera near a kiwi burrow takes {n} photos a night, {m} MB each. For how many <b>nights</b> does a {g} GB card last? (1 GB = 1,000 MB)",
+     "v": {
+      "n": [
+       40,
+       80,
+       100,
+       100
+      ],
+      "m": [
+       4,
+       5
+      ],
+      "g": [
+       16,
+       32,
+       64,
+       64
+      ]
+     },
+     "x": [
+      "Nights",
+      0,
+      400,
+      5,
+      ""
+     ],
+     "f": "g*1000/(n*m)",
+     "k2": [
+      "{n} photos of {m} MB",
+      "{g} GB"
+     ],
+     "e": "{g},000 MB ÷ ({n} × {m} MB) = {x} nights."
+    },
+    {
+     "k": "sort",
+     "q": "What would you choose?",
+     "l": [
+      "Solid state",
+      [
+       "a camera on a fishing boat",
+       "a laptop in a school bag",
+       "a phone"
+      ]
+     ],
+     "r": [
+      "Magnetic",
+      [
+       "40 years of weather records on tape",
+       "a cheap 20 TB back-up",
+       "an archive that is hardly ever read"
+      ]
+     ]
+    },
+    {
+     "k": "ud",
+     "c": [
+      [
+       "The computer runs out of RAM and starts to use <b>virtual memory</b>",
+       [
+        [
+         "speed of your programs",
+         "d"
+        ],
+        [
+         "free space on the drive",
+         "d"
+        ],
+        [
+         "amount of real RAM",
+         "s"
+        ]
+       ],
+       "A piece of the drive plays the part of RAM, and it is far slower."
+      ]
+     ]
+    }
+   ]
+  },
+  "network-security": {
+   "q": [
+    "s:0",
+    "cz:crack",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "wheel",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "phish_nz"
+    },
+    {
+     "k": "pick",
+     "q": "Which defence {g}?",
+     "g": {
+      "stops a break-in": [
+       "a firewall",
+       "updates as soon as they come",
+       "two-step sign-in"
+      ],
+      "limits the damage": [
+       "back-ups that are not connected",
+       "each account may do only what it needs",
+       "encrypted files"
+      ]
+     }
+    },
+    {
+     "k": "order",
+     "q": "A school finds ransomware on one laptop.",
+     "i": [
+      "pull it off the network",
+      "tell the person in charge",
+      "find out how far it got",
+      "wipe it and restore the back-up",
+      "report it and learn from it"
+     ]
+    },
+    {
+     "k": "ud",
+     "c": [
+      [
+       "A company makes everyone change a long passphrase every fortnight",
+       [
+        [
+         "passwords on sticky notes",
+         "u"
+        ],
+        [
+         "time wasted on resets",
+         "u"
+        ],
+        [
+         "length of the passphrase",
+         "s"
+        ]
+       ],
+       "A rule that people cannot live with makes them find a way round it."
+      ]
+     ]
+    }
+   ]
+  },
+  "networks-and-topologies": {
+   "q": [
+    "s:0",
+    "nw:cut",
+    "nw:reach",
+    "nw:route",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "network",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "topo_nz"
+    },
+    {
+     "k": "spot",
+     "p_": "schoolnet_nz"
+    },
+    {
+     "k": "pick",
+     "q": "Is it about {g}?",
+     "g": {
+      "bandwidth": [
+       "how many megabits a second",
+       "the whole class can stream at once",
+       "how wide the pipe is"
+      ],
+      "latency": [
+       "the delay before an answer",
+       "why a game with players in Europe lags",
+       "how long one bit is on the way"
+      ]
+     }
+    },
+    {
+     "k": "fm",
+     "q": "Rural broadband with {b} megabits per second is shared by {p} people who all stream. How many megabits for each?",
+     "v": {
+      "b": [
+       40,
+       60,
+       120,
+       120
+      ],
+      "p": [
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     "x": [
+      "Megabits",
+      0,
+      60,
+      1,
+      ""
+     ],
+     "f": "b/p",
+     "k2": [
+      "{b} Mbps",
+      "{p} people"
+     ],
+     "e": "{b} ÷ {p} = {x} Mbps each."
+    }
+   ]
+  },
+  "programming-fundamentals": {
+   "q": [
+    "s:0",
+    "cd:py:seq",
+    "cd:py:div",
+    "cd:py:nest",
+    "vl:rng:py",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "line",
+     "c": [
+      [
+       "A constant is changed. Tap the line that <b>breaks the rule</b>.",
+       [
+        "GST = 0.15",
+        "price = 80",
+        "total = price * (1 + GST)",
+        "GST = 0.1",
+        "print(total)"
+       ],
+       3,
+       "Capital letters tell everyone: do not touch."
+      ],
+      [
+       "Tap the line that runs <b>20 times</b>.",
+       [
+        "for row in range(4):",
+        "  print(\"row\", row)",
+        "  for seat in range(5):",
+        "    print(\"seat\")",
+        "print(\"done\")"
+       ],
+       3,
+       "4 rounds, 5 in each: 4 × 5 = 20."
+      ],
+      [
+       "135 minutes should give 2 h 15 min. Tap the <b>mistake</b>.",
+       [
+        "m = 135",
+        "h = m // 60",
+        "rest = m / 60",
+        "print(h, \"h\", rest, \"min\")"
+       ],
+       2,
+       "It has to be m % 60."
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Which have the value {g}?",
+     "g": {
+      "5": [
+       "17 // 3",
+       "25 % 10",
+       "2 * 3 - 1"
+      ],
+      "9": [
+       "3 ** 2",
+       "29 // 3",
+       "(1 + 2) * 3"
+      ]
+     }
+    },
+    {
+     "k": "sort",
+     "q": "Comments: useful or not?",
+     "l": [
+      "Useful",
+      [
+       "# GST rate from 1 October 2010",
+       "# skip the heading row",
+       "# tide times are in NZST, not NZDT"
+      ]
+     ],
+     "r": [
+      "Not useful",
+      [
+       "# this is code",
+       "# add 1 to x",
+       "# line 7"
+      ]
+     ]
+    }
+   ]
+  },
+  "systems-architecture": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "cpureg_nz"
+    },
+    {
+     "k": "fm",
+     "q": "A CPU has {c} cores at {g} GHz. How many <b>billion</b> cycles do they run through each second, all together?",
+     "v": {
+      "c": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "g": [
+       2,
+       3,
+       4,
+       4
+      ]
+     },
+     "x": [
+      "Billion",
+      0,
+      32,
+      1,
+      ""
+     ],
+     "f": "c*g",
+     "k2": [
+      "{c} cores",
+      "{g} GHz"
+     ],
+     "e": "{c} × {g} = {x} billion, if the work can be shared out."
+    },
+    {
+     "k": "pick",
+     "q": "Which are {g}?",
+     "g": {
+      "embedded systems": [
+       "the collar on a dairy cow",
+       "a heat pump",
+       "an earthquake sensor",
+       "the brakes of a bus"
+      ],
+      "general-purpose computers": [
+       "a school laptop",
+       "a tablet",
+       "a server"
+      ]
+     },
+     "ask": [
+      "embedded systems"
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Where does the CPU look for a value?",
+     "i": [
+      "registers",
+      "cache",
+      "RAM",
+      "the drive"
+     ]
+    }
+   ]
+  },
+  "trace-tables": {
+   "q": [
+    "s:0",
+    "cd:py:wh",
+    "cd:py:for",
+    "cd:py:nest",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "fm",
+     "q": "<b>x = {a}</b>, then three times: <b>x = x + x // 2</b>. What is x now?",
+     "v": {
+      "a": [
+       2,
+       14,
+       1
+      ]
+     },
+     "x": [
+      "Value",
+      0,
+      50,
+      1,
+      ""
+     ],
+     "f": "(function(x){for(var i=0;i<3;i++)x+=Math.floor(x/2);return x})(a)",
+     "k2": [
+      "x = {a}",
+      "3 rounds"
+     ],
+     "e": "One row for each round. After the third, x is {x}."
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "The table should show total 5, 9, 12. Tap the line that makes it <b>wrong</b>.",
+       [
+        "total = 0",
+        "for n in [5, 4, 3]:",
+        "  total = n",
+        "  print(total)"
+       ],
+       2,
+       "The table shows 5, 4, 3. It must be total = total + n."
+      ],
+      [
+       "Tap the line that starts a <b>new row</b> in the table each time.",
+       [
+        "n = 1",
+        "while n < 50:",
+        "  n = n * 3",
+        "print(n)"
+       ],
+       1,
+       "Every test of the condition begins a new round."
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Trace: a = 2, b = 7, then a = a + b, then b = a - b.",
+     "i": [
+      "a = 2, b not set",
+      "a = 2, b = 7",
+      "a = 9, b = 7",
+      "a = 9, b = 2"
+     ]
+    }
+   ]
+  }
+ },
+ "p": {
+  "flow_nz": {
+   "t": "The symbols of a flowchart",
+   "b": "<path d='M180,42V56M174,50L180,56L186,50' fill='none' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><path d='M180,92V106M174,100L180,106L186,100' fill='none' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><path d='M180,142V156M174,150L180,156L186,150' fill='none' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><path d='M126,184H60V52M54,60L60,52L66,60' fill='none' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><text x='104' y='174' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>No</text>",
+   "p": [
+    [
+     "ter",
+     "start or stop",
+     "has round ends",
+     "<rect x='134' y='10' width='92' height='32' rx='16' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.4'/><text x='180' y='27' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Start</text>",
+     262,
+     26
+    ],
+    [
+     "io",
+     "input or output",
+     "leans over: something goes in or comes out",
+     "<path d='M128,58H246L232,92H114Z' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><text x='180' y='76' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>INPUT water</text>",
+     300,
+     76
+    ],
+    [
+     "pro",
+     "process",
+     "is a plain box: something is worked out",
+     "<rect x='116' y='108' width='128' height='34' rx='0' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.4'/><text x='180' y='126' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>need = 40 − water</text>",
+     300,
+     126
+    ],
+    [
+     "dec",
+     "decision",
+     "is a diamond with two ways out",
+     "<path d='M180,158L234,184L180,210L126,184Z' fill='#f7b5a6' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><text x='180' y='185' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>need &gt; 0?</text>",
+     262,
+     198
+    ],
+    [
+     "sub",
+     "arrow",
+     "shows what comes next",
+     "<path d='M234,184H282' fill='none' stroke='#2b3a33' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M274,178L282,184L274,190' fill='none' stroke='#2b3a33' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><text x='256' y='174' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Yes</text><ellipse cx='260' cy='184' rx='26' ry='12' fill='transparent'/>",
+     316,
+     184
+    ]
+   ]
+  },
+  "storage_nz": {
+   "t": "Where data is kept",
+   "b": "",
+   "p": [
+    [
+     "ssd",
+     "SSD",
+     "stores bits as tiny electric charges, with nothing that moves",
+     "<rect x='20' y='28' width='96' height='62' rx='5' fill='#6d7f8c' stroke='#2b3a33' stroke-width='2.4'/><rect x='30' y='40' width='20' height='38' rx='2' fill='#2b2b33' stroke='#2b3a33' stroke-width='1.2'/><rect x='58' y='40' width='20' height='38' rx='2' fill='#2b2b33' stroke='#2b3a33' stroke-width='1.2'/><rect x='86' y='40' width='20' height='38' rx='2' fill='#2b2b33' stroke='#2b3a33' stroke-width='1.2'/>",
+     68,
+     104
+    ],
+    [
+     "hdd",
+     "hard disk",
+     "stores bits as tiny magnets on a spinning plate",
+     "<rect x='136' y='18' width='92' height='84' rx='6' fill='#c4ccd0' stroke='#2b3a33' stroke-width='2.4'/><ellipse cx='178' cy='60' rx='32' ry='32' fill='#eef2f4' stroke='#2b3a33' stroke-width='2'/><ellipse cx='178' cy='60' rx='7' ry='7' fill='#aeb7b3' stroke='#2b3a33' stroke-width='2'/><path d='M218,92L186,64' fill='none' stroke='#59656e' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />",
+     182,
+     116
+    ],
+    [
+     "usb",
+     "USB stick",
+     "hangs on your key ring and holds your project",
+     "<rect x='250' y='44' width='64' height='30' rx='6' fill='#e58a6f' stroke='#2b3a33' stroke-width='2.4'/><rect x='314' y='50' width='24' height='18' rx='0' fill='#dfe4e2' stroke='#2b3a33' stroke-width='2'/><rect x='320' y='54' width='5' height='4' rx='0' fill='#2b3a33' stroke='#2b3a33' stroke-width='0'/><rect x='320' y='61' width='5' height='4' rx='0' fill='#2b3a33' stroke='#2b3a33' stroke-width='0'/>",
+     294,
+     92
+    ],
+    [
+     "dvd",
+     "disc",
+     "stores bits as marks that a laser can see",
+     "<ellipse cx='68' cy='176' rx='40' ry='40' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.4'/><ellipse cx='68' cy='176' rx='11' ry='11' fill='#fff' stroke='#2b3a33' stroke-width='2'/><path d='M92,152A34,34 0 0 1 102,176' fill='none' stroke='#f7b5a6' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />",
+     68,
+     228
+    ],
+    [
+     "clo",
+     "cloud storage",
+     "is somebody else’s computer, reached over the internet",
+     "<path d='M176,200C146,200 146,166 174,164C178,132 226,126 238,154C272,144 288,200 252,202Z' fill='#e9f3fb' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M214,190V166M204,175L214,164L224,175' fill='none' stroke='#5b9bd5' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' />",
+     216,
+     218
+    ]
+   ]
+  },
+  "phish_nz": {
+   "t": "A message that wants to trick you",
+   "b": "<rect x='10' y='8' width='340' height='224' rx='8' fill='#fff' stroke='#2b3a33' stroke-width='2.6'/>",
+   "p": [
+    [
+     "sen",
+     "strange sender",
+     "has an address your bank would never use",
+     "<rect x='18' y='16' width='324' height='28' rx='5' fill='#eef2f4' stroke='#2b3a33' stroke-width='1.6'/><text x='26' y='31' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>From: MyBank &lt;help@mybnk-333.biz&gt;</text>",
+     310,
+     54
+    ],
+    [
+     "hey",
+     "no name",
+     "is written to thousands of people at once",
+     "<text x='28' y='70' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='start' dominant-baseline='central'>Dear customer,</text><rect x='20' y='58' width='140' height='24' fill='transparent'/>",
+     200,
+     72
+    ],
+    [
+     "urg",
+     "false hurry",
+     "wants you to act before you think",
+     "<rect x='20' y='88' width='320' height='32' rx='5' fill='#fbe0da' stroke='#c94b2f' stroke-width='2'/><text x='180' y='105' font-size='17' font-weight='700' fill='#a3341c' text-anchor='middle' dominant-baseline='central'>Act NOW or lose your account!</text>",
+     304,
+     82
+    ],
+    [
+     "lin",
+     "false link",
+     "leads to a copy of the real site",
+     "<text x='28' y='142' font-size='17' font-weight='700' fill='#1a5ca3' text-anchor='start' dominant-baseline='central'>Click here to log in</text><path d='M28,152H176' fill='none' stroke='#1a5ca3' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><rect x='20' y='128' width='164' height='28' fill='transparent'/>",
+     256,
+     144
+    ],
+    [
+     "ask",
+     "request for secrets",
+     "asks for something no bank ever asks for",
+     "<rect x='20' y='162' width='206' height='26' rx='5' fill='#fff1d9' stroke='#d1800f' stroke-width='1.8'/><text x='28' y='176' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='start' dominant-baseline='central'>Send us your password</text>",
+     276,
+     176
+    ],
+    [
+     "att",
+     "attachment",
+     "could put a program on your computer",
+     "<rect x='20' y='196' width='150' height='28' rx='5' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2'/><text x='30' y='211' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>bill.pdf.exe</text>",
+     216,
+     212
+    ]
+   ]
+  },
+  "topo_nz": {
+   "t": "Two network topologies",
+   "b": "<path d='M180,20V214' fill='none' stroke='#c4ccd0' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "star",
+     "star",
+     "has one cable from each device to the middle",
+     "<path d='M92,112L92,46' fill='none' stroke='#6b7a84' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M92,112L149,79' fill='none' stroke='#6b7a84' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M92,112L149,145' fill='none' stroke='#6b7a84' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M92,112L92,178' fill='none' stroke='#6b7a84' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M92,112L35,145' fill='none' stroke='#6b7a84' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M92,112L35,79' fill='none' stroke='#6b7a84' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><rect x='77.0' y='34.0' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='81.0' y='38.0' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='83.0' y='57.0' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/><rect x='134.15767664977295' y='67.0' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='138.15767664977295' y='71.0' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='140.15767664977295' y='90.0' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/><rect x='134.15767664977295' y='133.0' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='138.15767664977295' y='137.0' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='140.15767664977295' y='156.0' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/><rect x='77.0' y='166.0' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='81.0' y='170.0' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='83.0' y='189.0' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/><rect x='19.842323350227062' y='133.00000000000003' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='23.842323350227062' y='137.00000000000003' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='25.842323350227062' y='156.00000000000003' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/><rect x='19.842323350227055' y='67.0' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='23.842323350227055' y='71.0' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='25.842323350227055' y='90.0' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/>",
+     92,
+     218
+    ],
+    [
+     "sw",
+     "switch",
+     "would take the whole star down if it failed",
+     "<rect x='68' y='100' width='48' height='24' rx='4' fill='#4f9a6d' stroke='#2b3a33' stroke-width='2.4'/><rect x='73' y='108' width='7' height='7' rx='1' fill='#fff' stroke='#2b3a33' stroke-width='0.8'/><rect x='83' y='108' width='7' height='7' rx='1' fill='#fff' stroke='#2b3a33' stroke-width='0.8'/><rect x='93' y='108' width='7' height='7' rx='1' fill='#fff' stroke='#2b3a33' stroke-width='0.8'/><rect x='103' y='108' width='7' height='7' rx='1' fill='#fff' stroke='#2b3a33' stroke-width='0.8'/>",
+     92,
+     90
+    ],
+    [
+     "mesh",
+     "mesh",
+     "has more than one way round",
+     "<path d='M327,93L268,50' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M304,162L268,50' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M304,162L327,93' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M232,162L268,50' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M232,162L327,93' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M232,162L304,162' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M209,93L268,50' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M209,93L327,93' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M209,93L304,162' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M209,93L232,162' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><rect x='253.0' y='38.0' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='257.0' y='42.0' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='259.0' y='61.0' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/><rect x='311.9655040102995' y='80.84094634875326' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='315.9655040102995' y='84.84094634875326' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='317.9655040102995' y='103.84094634875326' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/><rect x='289.4426856421333' y='150.15905365124675' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='293.4426856421333' y='154.15905365124675' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='295.4426856421333' y='173.15905365124675' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/><rect x='216.5573143578667' y='150.15905365124675' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='220.5573143578667' y='154.15905365124675' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='222.5573143578667' y='173.15905365124675' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/><rect x='194.03449598970047' y='80.84094634875326' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='198.03449598970047' y='84.84094634875326' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='200.03449598970047' y='103.84094634875326' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/>",
+     268,
+     218
+    ]
+   ]
+  },
+  "schoolnet_nz": {
+   "t": "A school network",
+   "b": "<path d='M84,64H132M196,64H236M164,82V124M164,150V176M164,138H92M190,138H262' fill='none' stroke='#6b7a84' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "wan",
+     "internet connection",
+     "comes to the school as fibre",
+     "<path d='M20,80C6,80 6,56 22,54C26,36 54,34 60,50C80,44 88,78 68,82Z' fill='#e9f3fb' stroke='#5b9bd5' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' />",
+     46,
+     100
+    ],
+    [
+     "rou",
+     "router",
+     "is the door between the school network and the world",
+     "<rect x='130' y='50' width='68' height='30' rx='5' fill='#4a555e' stroke='#2b3a33' stroke-width='2.4'/><ellipse cx='144' cy='65' rx='3' ry='3' fill='#8cd49a' stroke='#2b3a33' stroke-width='0'/><ellipse cx='157' cy='65' rx='3' ry='3' fill='#8cd49a' stroke='#2b3a33' stroke-width='0'/><ellipse cx='170' cy='65' rx='3' ry='3' fill='#8cd49a' stroke='#2b3a33' stroke-width='0'/><ellipse cx='183' cy='65' rx='3' ry='3' fill='#8cd49a' stroke='#2b3a33' stroke-width='0'/><path d='M142,50V34M186,50V34' fill='none' stroke='#2b3a33' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />",
+     164,
+     24
+    ],
+    [
+     "srv",
+     "server",
+     "looks after log-ins and shared folders",
+     "<rect x='236' y='24' width='62' height='22' rx='3' fill='#8b98a0' stroke='#2b3a33' stroke-width='2'/><ellipse cx='286' cy='35' rx='3.5' ry='3.5' fill='#8cd49a' stroke='#2b3a33' stroke-width='1'/><rect x='236' y='48' width='62' height='22' rx='3' fill='#8b98a0' stroke='#2b3a33' stroke-width='2'/><ellipse cx='286' cy='59' rx='3.5' ry='3.5' fill='#8cd49a' stroke='#2b3a33' stroke-width='1'/><rect x='236' y='72' width='62' height='22' rx='3' fill='#8b98a0' stroke='#2b3a33' stroke-width='2'/><ellipse cx='286' cy='83' rx='3.5' ry='3.5' fill='#8cd49a' stroke='#2b3a33' stroke-width='1'/>",
+     326,
+     58
+    ],
+    [
+     "sw",
+     "switch",
+     "sends data only to the device it is meant for",
+     "<rect x='136' y='124' width='56' height='26' rx='4' fill='#4f9a6d' stroke='#2b3a33' stroke-width='2.4'/><rect x='142' y='133' width='8' height='8' rx='1' fill='#fff' stroke='#2b3a33' stroke-width='0.8'/><rect x='154' y='133' width='8' height='8' rx='1' fill='#fff' stroke='#2b3a33' stroke-width='0.8'/><rect x='166' y='133' width='8' height='8' rx='1' fill='#fff' stroke='#2b3a33' stroke-width='0.8'/><rect x='178' y='133' width='8' height='8' rx='1' fill='#fff' stroke='#2b3a33' stroke-width='0.8'/>",
+     220,
+     122
+    ],
+    [
+     "wap",
+     "wireless access point",
+     "gives a classroom Wi-Fi",
+     "<ellipse cx='72' cy='138' rx='22' ry='14' fill='#eef2f4' stroke='#2b3a33' stroke-width='2.4'/><path d='M63,115.0A10.799999999999999,10.799999999999999 0 0 1 81,115.0' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M55,112.33333333333333A20.4,20.4 0 0 1 89,112.33333333333333' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='72' cy='116' rx='24' ry='12' fill='transparent'/>",
+     72,
+     164
+    ],
+    [
+     "nic",
+     "network card",
+     "has its own MAC address",
+     "<rect x='144' y='176' width='40' height='30' rx='3' fill='#6d9f5a' stroke='#2b3a33' stroke-width='2.2'/><rect x='156' y='184' width='16' height='12' rx='1' fill='#d9dde0' stroke='#2b3a33' stroke-width='1.4'/>",
+     164,
+     218
+    ],
+    [
+     "pc",
+     "client",
+     "asks the server for things",
+     "<rect x='262' y='112' width='78' height='58' rx='8' fill='#3b4650' stroke='#2b3a33' stroke-width='2.4'/><rect x='269' y='119' width='64' height='44' rx='3' fill='#cfe6f8' stroke='#2b3a33' stroke-width='1.4'/><rect x='292.0' y='170' width='18' height='14' rx='0' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/><rect x='267.0' y='183' width='68' height='7' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/>",
+     302,
+     206
+    ]
+   ]
+  },
+  "cpureg_nz": {
+   "t": "Inside the CPU",
+   "b": "<rect x='8' y='8' width='236' height='224' rx='10' fill='#eef2f6' stroke='#2b3a33' stroke-width='2.6'/><path d='M244,70H282M244,120H282' fill='none' stroke='#6b7a84' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "ram",
+     "main memory",
+     "has numbered boxes for instructions and data",
+     "<rect x='282' y='30' width='68' height='176' rx='6' fill='#d9ccec' stroke='#2b3a33' stroke-width='2.4'/><path d='M282,52H350' fill='none' stroke='#2b3a33' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M282,74H350' fill='none' stroke='#2b3a33' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M282,96H350' fill='none' stroke='#2b3a33' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M282,118H350' fill='none' stroke='#2b3a33' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M282,140H350' fill='none' stroke='#2b3a33' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M282,162H350' fill='none' stroke='#2b3a33' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M282,184H350' fill='none' stroke='#2b3a33' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' /><text x='316' y='41' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>0101</text><text x='316' y='63' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>1100</text><text x='316' y='85' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>0011</text><text x='316' y='107' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>1010</text><text x='316' y='129' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>0110</text>",
+     316,
+     218
+    ],
+    [
+     "pc",
+     "program counter (PC)",
+     "keeps the place in the program, like a finger on a page",
+     "<rect x='20' y='22' width='64' height='36' rx='6' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/><text x='52.0' y='41.0' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>PC</text>",
+     52,
+     70
+    ],
+    [
+     "mar",
+     "memory address register (MAR)",
+     "says which box to open",
+     "<rect x='168' y='52' width='68' height='36' rx='6' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.2'/><text x='202.0' y='71.0' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>MAR</text>",
+     202,
+     40
+    ],
+    [
+     "mdr",
+     "memory data register (MDR)",
+     "holds what came out of the box",
+     "<rect x='168' y='102' width='68' height='36' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='202.0' y='121.0' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>MDR</text>",
+     202,
+     150
+    ],
+    [
+     "cu",
+     "control unit (CU)",
+     "works out what an instruction wants and gives orders",
+     "<rect x='20' y='92' width='96' height='42' rx='6' fill='#f7b5a6' stroke='#2b3a33' stroke-width='2.2'/><text x='68.0' y='114.0' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>CU</text>",
+     68,
+     146
+    ],
+    [
+     "alu",
+     "arithmetic logic unit (ALU)",
+     "does the sums and the comparing",
+     "<path d='M22,168H60L70,180L80,168H118L100,216H40Z' fill='#ffe07a' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><text x='70' y='198' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>ALU</text>",
+     70,
+     226
+    ],
+    [
+     "acc",
+     "accumulator (ACC)",
+     "holds the running result",
+     "<rect x='150' y='176' width='86' height='38' rx='6' fill='#d9b8ec' stroke='#2b3a33' stroke-width='2.2'/><text x='193.0' y='196.0' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>ACC</text>",
+     193,
+     222
+    ]
+   ]
+  }
+ }
+}
