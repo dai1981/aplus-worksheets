@@ -25,7 +25,7 @@ PLACE = [(r"\bNaas\b(?! station| to | is \d)", "Reading"), (r"\bKinsale (salts|w
 TOWNS = [("Killarney, Yorkshire", "Killarney, County Kerry"), ("Truro, Cornwall", "Westport, County Mayo"), ("Killarney</b>, famous for its walls", "Killarney</b>, famous for its lakes"), ("Killarney, famous for its walls", "Killarney, famous for its lakes"),
  ("Durham", "Cobh"), ("The Eden Project", "Glendalough"), ("the Eden Project", "Glendalough"), ("two giant domes", "two lovely lakes"), ("Stonehenge", "Newgrange"), ("over four thousand years old", "over five thousand years old"), ("Wiltshire", "Meath"),
  ("two <b>giant</b> domes", "two <b>lovely</b> lakes"), ("Devon", "Cork"), ("Aberdeen", "Donegal")]   # English places in the English and maths units
-PLACE += [(r"(€(?:</b>)? and (?:<b>)?)p\b", r"\1c"), (r"\bthe € and p\b", "the € and c")]
+PLACE += [(r"\b([Tt])hen rename 10 for 1 in the next column", r"\1hen carry 1 to the next column"), (r"\brenamed for (?=\d)", "renamed as "), (r"(€(?:</b>)? and (?:<b>)?)p\b", r"\1c"), (r"\bthe € and p\b", "the € and c")]
 SF = [(r"\bStandard form\b", "Scientific notation"), (r"\bstandard form\b", "scientific notation"), (r"\bStandard Form\b", "Scientific Notation")]
 def fix(s, sf):
     if "<circle" in s and "xchange" not in s and "Naas" not in s and "radient" not in s and not sf: return s
