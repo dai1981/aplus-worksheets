@@ -115,4 +115,27 @@ def iecal(a, cap, fig):
     return fig(s, 7 * cw + 8, 54 + len(W) * ch, "Calendar for %s %s, weeks start on Monday" % (name, year), cap)
 
 
-FIG = {"euro": euro, "branch": branch, "board": board, "sum": ssum, "iecal": iecal}
+def _sets():
+    import os, sys
+    h = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fig")
+    for x in (h, os.path.join(h, "sets")):
+        if x not in sys.path: sys.path.append(x)
+    import pics_sci, pics_sci_ie
+    return pics_sci, pics_sci_ie
+
+
+def pic(a, cap, fig):
+    """!pic ie-cow [only,these,ids] | caption : a labelled picture of the figure packs (tools/fig/sets/pics_sci*.py)"""
+    A, B = _sets(); t, base, parts = (B.PIC.get(a[0]) or A.PIC[a[0]]); only = a[1].split(",") if len(a) > 1 else None; s = base + "".join(p[3] for p in parts)
+    for p in parts:
+        if p[1] and (only is None or p[0] in only):
+            s += "<text x='%s' y='%s' text-anchor='middle' font-size='13' font-weight='700' fill='#1d2b25' stroke='#fff' stroke-width='3.4' stroke-linejoin='round' style='paint-order:stroke' dominant-baseline='middle'>%s</text>" % (p[4], p[5], p[1].replace("'", "’"))
+    return fig(s, 360, 240, t + ": " + ", ".join(p[1] for p in parts if p[1]), cap)
+
+
+def icon(k, x, y, s):   # the Irish animals and things, and the icons of the figures
+    A, B = _sets(); d = B.IC.get(k) or getattr(A, "IC", {}).get(k)
+    return d and "<g transform='translate(%.1f %.1f) scale(%.3f)'>%s</g>" % (x, y, s, d)
+
+
+FIG = {"pic": pic, "euro": euro, "branch": branch, "board": board, "sum": ssum, "iecal": iecal}

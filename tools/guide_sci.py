@@ -32,6 +32,10 @@ def icon(k, x, y, s):   # the worm is drawn to the right of its centre
         return NP.icon(k, x, y, s)
     if k in AP.PIC:   # Australian animals and plants
         return AP.icon(k, x, y, s)
+    if k not in K.NAMES:   # Ireland, and the icons of the figures
+        import guide_ie
+        z = guide_ie.icon(k, x, y, s)
+        if z: return z
     return K.icon(k, x - 15 * s if k == "worm" else x, y, s)
 
 

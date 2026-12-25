@@ -44,7 +44,7 @@ Format
   !aucoins !mab !empty !gmap !spin !bag !scale !tally !picto !trend !prot !cnet !thermo !dial !mgrid = Australian classroom, see guide_au.py; in au/ write 4536 and 45 307, never a comma
   !cacoins !rack !rods !pan !cal = Ontario classroom, see guide_ca.py; in ca-* also 4536 and 45 307
   !nzcoins !sticks !slav !houses !tuku = New Zealand classroom, see guide_nz.py; in nz/ also 4536 and 45 307
-  !euro !branch !board !sum !iecal = Irish classroom, see guide_ie.py
+  !euro !branch !board !sum !iecal = Irish classroom, !pic name = a labelled picture of the figure packs, see guide_ie.py
   !mark !steps, "> text to read" with ==highlight== ~~second highlight~~: for language, see guide_ela.py
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
 """
