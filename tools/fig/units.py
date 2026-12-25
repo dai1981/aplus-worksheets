@@ -4,7 +4,7 @@ RULES: "PRESET slug slug@cc slug@cc:grade" (grade = the last part of the grade s
 "-" as the preset = no figure. A slug without @ is used in every country that has it."""
 import json, glob, os, re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-LANG = {"us": "en", "us-tx": "en", "ph": "en", "uk": "en-gb", "ie": "en-gb", "in": "en-gb", "ng": "en-gb", "my": "en-sg", "sg": "en-sg", "au": "en-au", "nz": "en-au", "za": "en-za", "ca-on": "en-ca", "ca-bc": "en-ca", "ca-ab": "en-ca",
+LANG = {"us": "en", "us-tx": "en", "ph": "en", "uk": "en-gb", "ie": "en-ie", "in": "en-gb", "ng": "en-gb", "my": "en-sg", "sg": "en-sg", "au": "en-au", "nz": "en-au", "za": "en-za", "ca-on": "en-ca", "ca-bc": "en-ca", "ca-ab": "en-ca",
         "de": "de", "at": "de", "ch": "de-ch", "fr": "fr", "be-fr": "fr", "it": "it", "es": "es", "mx": "es-mx", "ar": "es-ar", "br": "pt", "nl": "nl", "be-vl": "nl", "pl": "pl", "se": "sv", "no": "nb", "dk": "da",
         "tr": "tr", "id": "id", "vn": "vi", "th": "th", "kr": "ko", "cn": "zh-cn", "tw": "zh-tw"}
 P = {

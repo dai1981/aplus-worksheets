@@ -6,6 +6,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", "subject": "maths", "o": {"cur": "gbp"}},
       "au": {"lang": "en-au", "subject": "maths", "o": {"cur": "aud", "sep": 10000, "th": "\u00a0"}},
       "ca-on": {"lang": "en-ca", "subject": "math", "o": {"cur": "cad", "sep": 10000, "th": "\u00a0"}},
+      "ie": {"lang": "en-ie", "subject": "maths", "o": {"cur": "eur"}},
       "nz": {"lang": "en-nz", "subject": "maths", "o": {"cur": "nzd", "sep": 10000, "th": "\u00a0"}}}
 UNITS = {}
 UNITS["us"] = """
@@ -668,6 +669,155 @@ rates-of-change-and-limits|tan|calc=tan
 the-derivative-and-the-power-rule|tan|calc=tan
 product-quotient-and-chain-rules|tan|calc=tan
 curve-sketching-and-optimization|tan shiftg:cub|calc=tan
+"""
+# Ireland: Primary Mathematics Curriculum 2023 (stages 1-4), Junior Cycle Mathematics 2018, Leaving Certificate Mathematics
+UNITS["ie"] = """
+[senior-infants]
+counting-to-100|frame:show:20 nl:more:1 ten:teen|ten=fr10
+number-bonds-to-10-and-20|frame:make10 frame:add:10|ten=fr10
+addition-and-subtraction-within-20|frame:add:10 frame:sub:10 frame:add:20|ten=fr10
+counting-in-2s-5s-and-10s|nl:hop:lo nl:hop:10|line=hop
+halves-and-quarters|shade:part:lo arr:div:lo|frac=one
+length-height-mass-and-capacity|conv:mm+kg+L:w|
+money|money:small|
+time|clock:h clock:half|clock=read
+[first-class]
+place-value-to-100|ten:2 ten:ex nl:near:100|ten=b10
+counting-in-2s-3s-5s-and-10s|nl:hop:lo nl:hop:ks|line=hop
+number-bonds-to-20-and-100|frame:add:20 bal:eq frame:sub:20|ten=fr10
+adding-and-subtracting-2-digit-numbers|nl:add:100 ten:ex|line=add100
+2-5-and-10-times-tables|arr:add nl:hop:lo|array=mul
+multiplication-and-division|arr:div:lo arr:mul:lo|array=mul
+fractions|shade:part:lo shade:part:mid|frac=one
+money|money:small money:mid|
+telling-the-time-to-5-minutes|clock:q clock:five|clock=read
+measuring|conv:mm+kg+L:w|units=cm
+pictograms-and-tally-charts|data:tally data:pic|
+[second-class]
+place-value|ten:3 ten:ex nl:near:1000|ten=b10
+mental-addition-and-subtraction|nl:add:100 nl:more:10 nl:more:100|line=add100
+column-addition-and-subtraction|ten:3 nl:add:1000|ten=b10
+3-4-and-8-times-tables|nl:hop:ks arr:mul|array=mul
+multiplication-and-division|arr:div arr:mul|array=mul
+fractions|shade:part nl:frac shade:eq|frac=one,cmp
+tenths-and-adding-fractions|shade:add nl:dec shade:sub|frac=add
+measuring-length-mass-and-capacity|conv:cm+kg+L:r conv:cm+mm+kg+L:e|units=cm,mm,kg,L
+money|money:change money:big|
+telling-the-time|clock:five:w clock:one clock:el|clock
+bar-charts-and-pictograms|data:pic data:bar|
+[third-class]
+times-tables|arr:mul nl:hop arr:fac|array=mul
+place-value|shift:mul+div:w nl:near:1000 ten:3|slide
+rounding|nl:round:10 nl:round:100 nl:roundd:1|line=round
+column-addition-and-subtraction|nl:add:1000 nl:more:100|ten=b10
+mental-multiplication-and-division|arr:div arr:mul shift:mul:w|array=mul
+short-multiplication|arr:mul|array=big
+fractions|shade:eq nl:ofn shade:add shade:sub|frac=one,cmp,add
+decimals|nl:dec pct:d+f nl:dec:2 shift:div|pct=grid
+money|money:change money:big|
+converting-units|conv:km+cm+mm+kg+L conv:h+km+kg shift:convS|units=km,cm,mm,kg,L,h
+time-12-and-24-hour-clock|clock:el clock:24 clock:one|clock
+coordinates|q1:slide q1:pt|q1
+bar-charts-and-time-graphs|data:bar data:pic|
+[fourth-class]
+place-value-to-a-million|shift:mul+div:w nl:round:1000 nl:temp|slide
+rounding|nl:round:1000 nl:roundd:01 nl:roundd:1|line=round
+column-addition-and-subtraction|nl:add:1000|ten=b10
+factors-multiples-and-primes|arr:fac nl:hop:any nl:lcm|array=mul
+multiplication|arr:mul|array=big
+multiply-and-divide-by-10-100-1000|shift:mul+div|slide
+short-division|arr:div nl:ofn|array=mul
+equivalent-fractions-and-mixed-numbers|nl:mixed shade:eq nl:frac:up|frac=one,cmp
+adding-and-subtracting-fractions|shade:add shade:sub nl:mixed|frac=add
+multiplying-fractions|nl:ofn shade:mulw|frac=one
+decimals-and-percentages|pct:p+d+f nl:fdp:p|pct=grid
+[fifth-class]
+place-value-and-rounding|nl:roundd:01 nl:round:1000 nl:neg|line=round,neg
+long-multiplication|arr:mul shift:mul:w|array=big
+long-division|arr:div shift:div:w|slide
+order-of-operations|bal:eq|
+factors-multiples-and-primes|nl:lcm arr:fac|array=mul
+simplifying-and-comparing-fractions|nl:frac shade:eq nl:mixed|frac=cmp,one
+adding-and-subtracting-fractions|shade:addu shade:subu|frac=add
+multiplying-and-dividing-fractions|shade:share fxf nl:ofn|frac=mul
+fractions-decimals-and-percentages|nl:fdp pct:p+d+f|pct=grid
+decimal-calculations|shift:mul+div nl:dec:2|slide
+percentages-of-amounts|ratio:pct pct:p|pct=of,chg
+ratio-and-proportion|ratio:rec ratio:scale|ratio
+algebra|bal:one nl:nth bal:two|bal
+mean|data:mean|data=mean
+[sixth-class]
+place-value-and-ordering|nl:roundd:01 nl:dec:2 shift:mul+div|slide
+negative-numbers|nl:temp nl:neg nl:add:neg nl:subn|line=neg
+order-of-operations|bal:eq|
+factors-multiples-and-primes|arr:fac nl:lcm|line=hop
+powers-and-roots|nl:root arr:fac|
+rounding-and-estimation|nl:round:100 nl:roundd:1 nl:roundd:01|line=round
+fractions-decimals-and-percentages|nl:fdp pct:p+d+f|pct=grid
+adding-and-subtracting-fractions|shade:addu shade:subu|frac=add
+multiplying-and-dividing-fractions|shade:divu fxf|frac=mul
+percentages-of-amounts|ratio:pct ratio:whole|pct=chg,of
+algebraic-notation-and-substitution|nl:nth bal:eq|
+simplifying-expressions|tiles:exp|tiles=exp
+solving-equations|bal:one bal:two|bal
+sequences|nl:nth nl:seq|line=hop
+ratio-and-proportion|ratio:scale ratio:rec|ratio
+averages-and-range|data:median data:mean|data=mean,dots
+probability|shade:prob nl:likely venn:lo|chance
+[first-year]
+standard-form|shift:sci|slide
+expanding-and-factorising|tiles:fac tiles:exp|tiles=exp
+equations-with-unknowns-on-both-sides|bal:both bal:two|bal
+inequalities|ineq:solve ineq|
+percentage-change-and-interest|ratio:pct ratio:whole|pct=chg,of
+direct-and-inverse-proportion|rate:prop ratio:rec|ratio
+speed-distance-and-time|rate:dt ratio:rate|ratio=line
+probability-of-combined-events|venn shade:prob|chance
+frequency-tables-and-charts|data:bar data:pie|
+[second-year]
+expanding-and-factorising-quadratics|tiles:exp tiles:fac|tiles=exp
+simultaneous-equations|sys sys:show|graph=sys
+quadratic-graphs|shiftg:sq|graph=par
+arithmetic-and-geometric-sequences|nl:seq nl:nth nl:seq:geo|line=hop
+compound-interest-and-growth|expo ratio:pct|graph=exp
+scatter-graphs-and-correlation|data:fit|data=fit
+real-life-graphs|rate:water+dt+pay|graph=line
+rounding-and-error-intervals|nl:roundd:01 nl:err|line=round
+ratio-problems-and-best-buys|ratio:rate ratio:rec|ratio
+[third-year]
+standard-form|shift:sci|slide
+surds|nl:irr nl:root|
+solving-quadratic-equations|tiles:sq tiles:fac|tiles
+inequalities|ineq ineq:solve|
+coordinate-geometry|line:st line:si line:par|graph=line
+quadratic-graphs-and-turning-points|shiftg:sq|graph=par
+cubic-reciprocal-and-exponential-graphs|shiftg:exp+cub+rec|graph=shift
+direct-and-inverse-proportion|ratio:rec rate:prop|ratio
+probability-tree-diagrams|shade:prob|chance
+[fifth-year]
+sequences|nl:seq nl:nth nl:seq:geo|line=hop
+transformations-of-graphs|shiftg:sq+abs+cub|graph=shift
+exponential-growth-and-decay|expo|graph=exp
+equation-of-a-circle|circ:o circ|graph=circ
+vectors|vec:scal+add+sub+neg|vec
+vector-proof|vec:scal+sub+add|vec
+venn-diagrams-and-set-notation|venn|
+cumulative-frequency-and-box-plots|data:q1 data:median data:q3|data=dots
+velocity-time-graphs|rate:vt|
+[sixth-year]
+indices-and-surds|nl:root nl:irr|
+quadratics|tiles:sq shiftg:sq|graph=par
+equations-and-inequalities|sys ineq:solve|graph=sys
+polynomials-and-the-factor-theorem|shiftg:cub|graph=shift
+graphs-and-transformations|shiftg:abs+sq+cub+rec|graph=shift
+straight-lines-and-circles|line:st circ line:par|graph=line,circ
+trigonometry|uc:val sine:lo:deg uc:deg|graph=sine
+exponentials-and-logarithms|expo nl:log shiftg:exp|graph=exp
+differentiation|tan|calc=tan
+integration|integ|calc=area
+vectors|vec:tip vec:add+sub+scal+neg|vec
+statistical-sampling-and-data|data:norm data:median data:q1 data:q3|data=dots,norm,fit
+probability|venn shade:prob|chance
 """
 UNITS["nz"] = """
 [year-1]
