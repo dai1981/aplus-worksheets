@@ -9,6 +9,7 @@ Pictures from Indian classrooms for the guides (used by guide.py):
   !toran leaf flower leaf flower ? | c    things on a string (patterns)
   !kolam 7 1,4-4,1 4,1-4,4 | c            dot grid 7 x 7 with lines x,y-x,y; first word "4" after the size mirrors every line four ways, "2" left-right
   !lakh 345678 / 12045678 | c             Indian place value chart (crores, lakhs, thousands, ones)
+  !sau 15 25 35 | c  hundred square with marked numbers
   !dice 3 5 | c     !chitra ball:6 top:4 | !chitra 5 mango=Rampur:20 mango=Bela:15 | c    picture graph (first number = what one picture stands for)
   things: ball top doll car mango laddoo diya kite brinjal matka flower leaf bead roti banana cat chilli bangle"""
 import math
@@ -95,11 +96,14 @@ def cheez(a, cap, fig):
     for g in " ".join(a).split(" / "):
         k, z = g.split(); cr = 0; gap = None
         if "-" in z: n, cr = map(int, z.split("-"))
+        elif z.count("+") > 1: gap = [sum(map(int, z.split("+")[:i])) for i in range(1, z.count("+") + 1)]; n = sum(map(int, z.split("+")))
         elif "+" in z: p, q = map(int, z.split("+")); n, gap = p + q, p
         else: n = int(z)
         x = 24; x0 = 24; row = 0
         for i in range(n):
-            if gap is not None and i == gap: x += 26
+            if isinstance(gap, list):
+                if i in gap: x, y = (x0, y + 42) if x > 440 else (x + 26, y)
+            elif gap is not None and i == gap: x += 26
             elif i and i % 10 == 0: y += 42; x = x0
             s += pic(k, x, y, .92)
             if i >= n - cr: s += "<path d='M%.1f %.1fL%.1f %.1f' stroke='%s' stroke-width='4' stroke-linecap='round'/>" % (x - 15, y + 15, x + 15, y - 15, RD)
@@ -180,6 +184,14 @@ def dice(a, cap, fig):
     return fig(s, len(a) * 78, 72, "Dice: " + ", ".join(a), cap)
 
 
+def sau(a, cap, fig):
+    on = {int(v) for v in a}; s = ""
+    for n in range(1, 101):
+        x, y = (n - 1) % 10 * 32 + 2, (n - 1) // 10 * 28 + 2
+        s += "<rect x='%d' y='%d' width='32' height='28' fill='%s' stroke='#9bb0a3'/><text x='%d' y='%d' font-size='14' font-weight='%d' text-anchor='middle' fill='%s'>%d</text>" % (x, y, "#f6c26b" if n in on else "#fff", x + 16, y + 19, 800 if n in on else 500, INK, n)
+    return fig(s, 324, 284, "Hundred square, marked: " + ", ".join(a), cap)
+
+
 def chitra(a, cap, fig):
     key = 1
     if a[0].isdigit(): key = int(a[0]); a = a[1:]
@@ -194,4 +206,4 @@ def chitra(a, cap, fig):
     return fig(s.replace("H470", "H%d" % W), W + 4, y + 4, "Picture graph: " + ", ".join(a), cap)
 
 
-FIG = {"dice": dice, "chitra": chitra, "rupees": rupees, "mala": mala, "tilli": tilli, "cheez": cheez, "thali": thali, "toran": toran, "kolam": kolam, "lakh": lakh}
+FIG = {"dice": dice, "sau": sau, "chitra": chitra, "rupees": rupees, "mala": mala, "tilli": tilli, "cheez": cheez, "thali": thali, "toran": toran, "kolam": kolam, "lakh": lakh}
