@@ -57,7 +57,7 @@ It is a secret voice for spelling only. Do not use it at the hairdresser's.
 
 New Zealand English has hundreds of words with a **Māori** passport. They have clear rules too: **wh** mostly says *f* (*whānau, whare*), **ng** stays soft as in *singer*, even at the front (*ngeru*), and each word ends in a **vowel**. So *kōwhaiwhai, tangata, pounamu* can be spelt just as you hear them.
 
-Other words arrived from further away: *lavalava* from Samoa, *pavlova* from the name of a Russian dancer, *kindergarten* from Germany.
+Other words arrived from further away: *lavalava* from Samoa, *pavlova* from the name of a Russian dancer, *hamster* from Germany.
 
 ## Collect them
 
