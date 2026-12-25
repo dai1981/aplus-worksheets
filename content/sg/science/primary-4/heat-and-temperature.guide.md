@@ -37,7 +37,7 @@ It stops when it is as warm as the room.
 
 At first it cools fast, later more and more slowly. In a graph the line is steep, then flat.
 
-!draw 340 170 ; - 60,10 60,140 330,140 K 2 ; c R 4 "M60 25 C100 95 160 118 325 122" ; ~ 60,124 325,124 GR 1 ; t 32 30 "85 °C" 13 ; t 32 128 "30 °C" 13 ; t 195 162 "time" 13 ; t 180 60 "fast at first" 13 ; t 265 108 "then slowly" 13 | Kopi cools down until it is as warm as the room.
+!draw 340 170 ; - 60,10 60,140 330,140 K 2 ; c R 4 "M60 25 C100 95 160 118 325 122" ; ~ 60,124 325,124 S 1 ; t 32 30 "85 °C" 13 ; t 32 128 "30 °C" 13 ; t 195 162 "time" 13 ; t 180 60 "fast at first" 13 ; t 265 108 "then slowly" 13 | Kopi cools down until it is as warm as the room.
 
 ## What heat can do
 

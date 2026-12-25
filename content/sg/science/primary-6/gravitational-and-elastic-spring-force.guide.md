@@ -50,7 +50,7 @@ Each 100 g adds 3 cm.
 = 27 cm, if the spring is not overstretched. Without load you know where to begin.
 :::
 
-!draw 340 190 ; - 50,12 50,160 320,160 K 2 ; - 50,120 290,32 G 4 ; o 50 120 5 G ; o 110 98 5 G ; o 170 76 5 G ; o 230 54 5 G ; ~ 50,120 300,120 GR 1 ; t 26 124 "12" 13 ; t 26 80 "18" 13 ; t 110 178 "100 g" 13 ; t 170 178 "200 g" 13 ; t 230 178 "300 g" 13 ; t 172 14 "length in cm" 13 | The line does not start at 0, but at the length without a load.
+!draw 340 190 ; - 50,12 50,160 320,160 K 2 ; - 50,120 290,32 G 4 ; o 50 120 5 G ; o 110 98 5 G ; o 170 76 5 G ; o 230 54 5 G ; ~ 50,120 300,120 S 1 ; t 26 124 "12" 13 ; t 26 80 "18" 13 ; t 110 178 "100 g" 13 ; t 170 178 "200 g" 13 ; t 230 178 "300 g" 13 ; t 172 14 "length in cm" 13 | The line does not start at 0, but at the length without a load.
 
 **Length** or **extension**? The *length* with 200 g is 18 cm. The *extension* is how much longer it has become: 6 cm. Underline the word in the question!
 

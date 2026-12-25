@@ -76,7 +76,7 @@ WEB = {
   "seaweed>seaurchin seaweed>parrotfish tinyalgae>tinyshrimps tinyalgae>parrotfish tinyshrimps>smallfish parrotfish>blacktipreefshark smallfish>octopus octopus>blacktipreefshark smallfish>blacktipreefshark"),
 }
 PIC["sg-distil"] = ("Getting pure water from salt water", R(0, 0, 360, 240, "#f8f5ee", 0), [
- ("flask", "distillation flask", "holds the salt water while it boils", P("M54,60V104Q26,118 26,146Q26,178 62,178Q98,178 98,146Q98,118 70,104V60Z", "#fff") + P("M28,140H96Q98,176 62,176Q28,176 28,140Z", "#9fd0f7", 0) + "".join(E(x, y, 3.4, 3.4, "#fff", 1.4) for x, y in ((50, 160), (66, 154), (78, 164))), 60, 218 - 8),
+ ("flask", "distillation flask", "holds the salt water while it boils", P("M54,60V104Q26,118 26,146Q26,178 62,178Q98,178 98,146Q98,118 70,104V60Z", "#fff") + P("M28,140H96Q98,176 62,176Q28,176 28,140Z", "#9fd0f7", 0) + "".join(E(x, y, 3.4, 3.4, "#fff", 1.4) for x, y in ((50, 160), (66, 154), (78, 164))), 176, 172),
  ("ther", "thermometer", "shows the boiling point of the vapour", P("M62,14V84", "none", 7, "#fff") + P("M62,40V84", "none", 3, "#d9402f") + P("M58,14V82M66,14V82", "none", 1.6), 118, 22),
  ("cond", "condenser", "cools the vapour so that it turns to liquid", P("M70,72L300,150", "none", 10, "#dfeaf0") + P("M126,74L262,120L256,146L116,100Z", "#bfe0f5") + P("M70,72L300,150", "none", 3, "#5a88a8"), 206, 72),
  ("rec", "receiver", "collects the pure distillate", P("M280,160V206H330V160", "#fff") + P("M281,184H329V205H281Z", "#9fd0f7", 0), 306, 224),
