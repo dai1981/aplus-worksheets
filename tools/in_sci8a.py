@@ -98,12 +98,12 @@ def c_dis(k=None):
     return tq("How does %s usually spread?" % d, how, R.sample(w, 3), "%s is caused by %s." % (_cap(d), c))
 
 
-USEM = [("Lactobacillus", "turning milk into curd"), ("yeast", "making bread and idli dough rise"), ("Penicillium", "making the antibiotic penicillin"),
+USEM = [("Lactobacillus", "turning milk into curd"), ("yeast", "making bread and bhatura dough rise"), ("Penicillium", "making the antibiotic penicillin"),
         ("Rhizobium", "fixing nitrogen in the root nodules of pulses"), ("decomposer bacteria and fungi", "breaking down dead plants and animals into simple substances"),
-        ("bacteria in a biogas plant", "producing fuel gas from cow dung"), ("yeast in a factory", "producing alcohol from sugar by fermentation"), ("weakened or dead germs", "making vaccines")]
-PRES = [("salting", "pickles, raw mangoes and fish"), ("adding sugar", "jams, jellies and squashes"), ("adding oil and vinegar", "pickles"),
+        ("bacteria in a biogas plant", "producing fuel gas from cow dung"), ("Spirulina, a microalga", "being eaten as a food rich in protein"), ("weakened or dead germs", "making vaccines")]
+PRES = [("salting", "fish, and lemons kept in brine"), ("adding sugar", "jams, jellies and squashes"), ("covering with oil", "mango pickle in a jar"),
         ("pasteurisation", "milk, heated to about 70 °C for a short time and then cooled quickly"), ("refrigeration", "vegetables, fruits and cooked food kept for a few days"),
-        ("drying", "papads, raisins and dried fish"), ("airtight packing", "chips and biscuits")]
+        ("drying", "papads and raisins"), ("airtight packing", "chips and biscuits")]
 MICQ = [("What are microorganisms?", "living things too small to be seen without a microscope", ["very large animals", "plants that live in water only", "non-living particles"], "Bacteria and protozoa are microorganisms."),
         ("Which instrument is needed to see microorganisms?", "a microscope", ["a telescope", "a periscope", "a stethoscope"], "Antonie van Leeuwenhoek first saw them in the 1670s."),
         ("Why are viruses different from other microorganisms?", "they reproduce only inside the cells of a host", ["they can make their own food", "they are large enough to see", "they live only in soil"], "Outside a host they show no signs of life."),
@@ -140,8 +140,8 @@ SPREADBY = {"spread mainly through the air": ["tuberculosis", "the common cold",
             "spread mainly through contaminated food and water": ["cholera", "typhoid", "hepatitis A (jaundice)", "diarrhoea"],
             "spread mainly by mosquitoes": ["malaria", "dengue", "chikungunya", "filariasis"],
             "spread mainly by direct contact": ["ringworm", "scabies", "conjunctivitis (eye flu)"]}
-PREV = [("tuberculosis", "the BCG vaccine and covering coughs"), ("malaria", "using mosquito nets and removing stagnant water"), ("cholera", "drinking boiled or treated water"),
-        ("polio", "the oral polio drops (vaccine)"), ("dengue", "preventing mosquito breeding in coolers, pots and tyres"), ("the common cold", "washing hands and avoiding close contact with sick people"),
+PREV = [("tuberculosis", "the BCG vaccine and covering coughs"), ("malaria", "keeping mosquitoes away with nets, repellents and no standing water"), ("cholera", "drinking boiled or treated water"),
+        ("polio", "the oral polio drops (vaccine)"), ("rabies", "washing a dog bite with soap at once and taking the anti-rabies vaccine"), ("the common cold", "washing hands and avoiding close contact with sick people"),
         ("type 2 diabetes", "eating less sugar, staying active and keeping a healthy weight"), ("tooth decay", "brushing twice a day and eating fewer sweets"),
         ("anaemia", "eating iron-rich foods such as green leafy vegetables and jaggery"), ("goitre", "using iodised salt")]
 HQ = [("What does good health mean?", "physical, mental and social well-being, not just the absence of disease", ["only having no fever", "only being tall", "only having money"], "This is how the World Health Organization describes it."),

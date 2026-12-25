@@ -332,7 +332,7 @@ EARTH = [("What makes the Earth suitable for life?", "liquid water, air with oxy
 GG = {"a greenhouse gas": ["carbon dioxide", "methane", "water vapour", "nitrous oxide", "CFCs"], "not a greenhouse gas": ["nitrogen", "oxygen", "argon", "helium", "neon"]}
 POLL = {"a cause of air pollution": ["smoke from vehicles", "burning of crop stubble", "smoke from factory chimneys", "burning of plastic and garbage", "dust from construction"],
         "a cause of water pollution": ["sewage flowing into rivers", "factory waste dumped in lakes", "oil spills at sea", "washing clothes and cattle in ponds", "fertilisers washed into rivers by rain"],
-        "a cause of soil pollution": ["overuse of pesticides", "throwing plastic bags on land", "dumping old batteries", "leaking garbage dumps", "too much chemical fertiliser"]}
+        "a cause of soil pollution": ["burying plastic in a field", "throwing plastic bags on land", "dumping old batteries on open ground", "leaking garbage dumps", "spilling engine oil on the ground at a garage"]}
 ACT = {"an action that helps the Earth": ["planting trees", "using a cloth bag", "switching off unused lights", "using public transport", "harvesting rainwater", "composting kitchen waste", "using solar panels", "repairing things instead of throwing them away"],
        "an action that harms the Earth": ["burning plastic", "cutting forests", "dumping waste in rivers", "leaving taps running", "using single-use plastic", "burning crop stubble", "wasting food", "keeping the engine running while waiting"]}
 SPHERE = [("the atmosphere", "the layer of air around the Earth"), ("the hydrosphere", "all the water on the Earth: oceans, rivers, lakes, ice and groundwater"),
