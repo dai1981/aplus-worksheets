@@ -7,18 +7,18 @@
 > **LIM:** Did you say something?
 > **MRS LIM:** I said, mind your fingers.
 
-Six lines, and already four terms from your lesson. The words in brackets are **stage directions**. *If he knew* is an **aside**: we hear it, Lim does not. And since we know about the letter and he does not, *No news is good news* makes us squirm. That is **dramatic irony**.
+Five lines, and already three terms from your lesson. The words in brackets are **stage directions**. *If he knew* is an **aside**: we hear it, Lim does not. And since we know about the letter and he does not, *No news is good news* makes us squirm. That is **dramatic irony**.
 
 ## Who hears whom?
 
 The terms for speaking on stage are easily confused. A single question sorts them out.
 
-| | Others on stage? | Do they hear it? | Length |
-| **aside** | yes | no | a line or two |
-| **soliloquy** | no, or he believes so | – | long |
-| **monologue** | yes | yes | long |
-| **dialogue** | yes | yes, and they answer | any |
-| **prologue** | before the play begins | only the audience | a speech |
+| | Others on stage? | Do they hear it? |
+| **aside** | yes | no |
+| **soliloquy** | no, or he believes so | – |
+| **monologue** | yes | yes |
+| **dialogue** | yes | yes, and they answer |
+| **prologue** | before the play begins | only the audience |
 
 ::: Sort by hearing
 ? a) A general addresses his troops for two pages. b) A princess, alone at the window, wonders whether to run away. c) In the middle of a feast a guest mutters to us that the wine tastes odd.
