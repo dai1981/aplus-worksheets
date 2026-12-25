@@ -29,7 +29,7 @@ PLACES = {"London": "Dublin", "Manchester": "Cork", "Birmingham": "Galway", "Lee
           "Sheffield": "Dundalk", "Oxford": "Ennis", "Cambridge": "Tralee", "York": "Killarney", "Brighton": "Bray",
           "Nottingham": "Navan", "Leicester": "Carlow", "Bath": "Kinsale", "Plymouth": "Westport", "Coventry": "Mullingar",
           "Southampton": "Wicklow", "Wales": "Kerry", "Norwich": "Tullamore", "Exeter": "Clonmel", "Reading": "Naas", "Derby": "Letterkenny"}
-_PLACE_RE = re.compile(r"\b(%s)\b" % "|".join(sorted(PLACES, key=len, reverse=True)))
+_PLACE_RE = re.compile(r"\b(%s)\b(?!(?<=Reading)(?! station| to | is \d)|(?<=Bath) (?:salts|water))" % "|".join(sorted(PLACES, key=len, reverse=True)))
 
 LEAKS = ["£", "GCSE", "A level", "A-level", "KS1", "KS2", "KS3", "KS4", "Key Stage", "SATs", "National Curriculum", "Ofsted", "DfE",
          "England", "Scotland", "British", "UK", "NHS", "Royal Mail", "Thames", "Severn", "Ben Nevis", "Snowdon",

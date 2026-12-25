@@ -20,11 +20,21 @@ R = [
  (r"\b([Rr])ename ((?:the )?(?:<[^>]*>)*[\d,]+(?:<[^>]*>)*(?: (?:of|ten|hundred|thousand|one|tenth|hundredth|million|whole)s?)*(?:</?b>)?) for (?=(?:<[^>]*>)*\d)", r"\1ename \2 as "),
  (r"\bGradient(s?)\b", r"Slope\1"), (r"\bgradient(s?)\b", r"slope\1"),
 ]
+PLACE = [(r"\bNaas\b(?! station| to | is \d)", "Reading"), (r"\bKinsale (salts|water)\b", r"Bath \1"), (r"\bKinsale, Somerset\b", "Kinsale, County Cork"),
+ (r"((?:<b>)?)\bp((?:</b>)?) means((?: <b>)?) ?cent\b", r"\1c\2 means\3 cent")]   # "Reading" and "Bath" had been taken for towns
+TOWNS = [("Killarney, Yorkshire", "Killarney, County Kerry"), ("Truro, Cornwall", "Westport, County Mayo"), ("Killarney</b>, famous for its walls", "Killarney</b>, famous for its lakes"), ("Killarney, famous for its walls", "Killarney, famous for its lakes"),
+ ("Durham", "Cobh"), ("The Eden Project", "Glendalough"), ("the Eden Project", "Glendalough"), ("two giant domes", "two lovely lakes"), ("Stonehenge", "Newgrange"), ("over four thousand years old", "over five thousand years old"), ("Wiltshire", "Meath"),
+ ("two <b>giant</b> domes", "two <b>lovely</b> lakes"), ("Devon", "Cork"), ("Aberdeen", "Donegal")]   # English places in the English and maths units
 SF = [(r"\bStandard form\b", "Scientific notation"), (r"\bstandard form\b", "scientific notation"), (r"\bStandard Form\b", "Scientific Notation")]
 def fix(s, sf):
-    if "<circle" in s and "xchange" not in s and "radient" not in s and not sf: return s
-    for a, b in R + (SF if sf else []): s = re.sub(a, b, s)
+    if "<circle" in s and "xchange" not in s and "Naas" not in s and "radient" not in s and not sf: return s
+    for a, b in PLACE + (R if sf is not None else []) + (SF if sf else []): s = re.sub(a, b, s)
+    if sf is not None or ENG:
+        s = re.sub(r"\b(in,?|to|around) Cornwall\b", lambda m: m.group(1) + (" Wicklow" if "Eden" in s or "Glendalough" in s or "extra information" in s else " Kerry"), s)
+        s = re.sub(r"\bHull\b", "Galway", s)
+        for a, b in TOWNS: s = s.replace(a, b)
     return s
+ENG = False
 def walk(o, sf, k=None):
     if isinstance(o, str): return o if k in ("slug", "standard_url", "updated", "pdf_url", "country", "grade", "subject", "more") else fix(o, sf)
     if isinstance(o, list): return [walk(x, sf) for x in o]
@@ -32,9 +42,11 @@ def walk(o, sf, k=None):
     return o
 if __name__ == "__main__":
     n = 0
-    for p in sorted(glob.glob(ROOT + "/content/ie/maths/*/*.json")):
+    for p in sorted(glob.glob(ROOT + "/content/ie/*/*/*.json")):
         raw = open(p, encoding="utf-8").read(); d = json.loads(raw)
         sf = p.endswith("/standard-form.json") or p.endswith("second-year/real-life-graphs.json")
+        ENG = "/english/" in p
+        if "/maths/" not in p: sf = None
         e = walk(d, sf)
         if isinstance(d.get("more"), str):
             m = json.loads(gzip.decompress(base64.b64decode(d["more"]))); w = walk(m, sf)
