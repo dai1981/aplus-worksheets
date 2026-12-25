@@ -129,7 +129,7 @@ def pic(a, cap, fig):
     A, B = _sets(); t, base, parts = (B.PIC.get(a[0]) or A.PIC[a[0]]); only = a[1].split(",") if len(a) > 1 else None; s = base + "".join(p[3] for p in parts)
     for p in parts:
         if p[1] and (only is None or p[0] in only):
-            s += "<text x='%s' y='%s' text-anchor='middle' font-size='13' font-weight='700' fill='#1d2b25' stroke='#fff' stroke-width='3.4' stroke-linejoin='round' style='paint-order:stroke' dominant-baseline='middle'>%s</text>" % (p[4], p[5], p[1].replace("'", "’"))
+            s += "<text x='%s' y='%s' text-anchor='middle' font-size='13' font-weight='700' fill='#1d2b25' stroke='#fff' stroke-width='3.4' stroke-linejoin='round' style='paint-order:stroke' dominant-baseline='middle'>%s</text>" % (p[4], p[5], p[1].replace("'", "’").replace("esophagus", "oesophagus"))
     return fig(s, 360, 240, t + ": " + ", ".join(p[1] for p in parts if p[1]), cap)
 
 
