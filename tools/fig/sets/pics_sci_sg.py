@@ -100,6 +100,65 @@ PIC["sg-vessel"] = ("Blood on its way past the cells", R(0, 0, 360, 240, "#fdeee
  ("vein", "vein", "carries blood back to the heart at low pressure", P("M268,58H360V100H268Z", "#4a6fb5") + P("M282,79H346M334,70l12,9l-12,9", "none", 4, "#fff"), 314, 40),
  ("cell", "body cells", "need oxygen and food, and make carbon dioxide", "".join(R(x, 154, 58, 50, "#f6d9a8", 2.4, 10) + E(x + 29, 180, 9, 9, "#8e6bbf", 1.8) for x in (88, 151, 214)), 180, 222),
  ("dif", "diffusion", "moves oxygen out to the cells and carbon dioxide into the blood", ar(162, 128, 162, 152, "#2f7fc1", 4) + ar(200, 152, 200, 128, "#7a7a7a", 4) + HIT(181, 140, 32, 12), 262, 138)])
+PIC["sg-jack"] = ("A hydraulic lift in a car workshop", R(0, 0, 360, 240, "#f8f5ee", 0), [
+ ("oil", "oil", "passes the pressure on equally in all directions", P("M44,118H84V186H216V126H316V222H44Z", "#e8b84a") + HIT(150, 204, 60, 16), 150, 204),
+ ("sp", "small piston", "turns a small force into a high pressure", R(45, 104, 38, 14, "#8b9194"), 116, 110),
+ ("lp", "large piston", "gets a large force, because its area is large", R(217, 112, 98, 14, "#8b9194"), 156, 140),
+ ("eff", "small force", "is what you push with", ar(64, 46, 64, 100, "#c93c37", 7) + HIT(64, 74, 14, 28), 64, 32),
+ ("car", "load", "is lifted a short way", P("M222,96V78Q224,72 236,70L250,48H284L298,70Q310,72 312,80V96Z", "#4a7fb0") + E(242, 98, 11, 11, "#333b42") + E(292, 98, 11, 11, "#333b42"), 268, 30)])
+PIC["sg-lens"] = ("A converging lens makes a real image", R(0, 0, 360, 240, "#f8f5ee", 0) + P("M10,120H350", "none", 1.6, "#6b757c"), [
+ ("ax", "principal axis", "goes through the middle of the lens at right angles to it", HIT(40, 120, 26, 8), 58, 142),
+ ("obj", "object", "is further from the lens than the focal point", ar(80, 120, 80, 66, "#2f7fc1", 6) + HIT(80, 92, 10, 28), 80, 50),
+ ("lens", "converging lens", "is thicker in the middle and bends rays together", E(180, 120, 13, 82, "#bfe0f5"), 180, 24),
+ ("ray", "parallel ray", "leaves the lens through the focal point", P("M80,68H180L300,180", "none", 3, "#d98a1f") + P("M80,68L300,180", "none", 3, "#7dbb62") + HIT(130, 68, 40, 7), 128, 54),
+ ("f", "focal point F", "is where rays parallel to the axis meet", E(236, 120, 6, 6, "#c0392b"), 246, 98),
+ ("img", "real image", "is upside down and can be caught on a screen", ar(290, 120, 290, 172, "#c0392b", 6) + HIT(290, 148, 10, 28), 316, 192)])
+PIC["sg-villus"] = ("One villus in the ileum", R(0, 0, 360, 240, "#fdeee4", 0) + P("M0,214H360V240H0Z", "#e58296"), [
+ ("epi", "thin wall", "is one cell thick, so food molecules cross quickly", P("M122,216V84Q122,22 180,22Q238,22 238,84V216", "#f7c7c0", 9, "#e58296") + HIT(122, 130, 10, 60), 58, 120),
+ ("mic", "microvilli", "are tiny folds that make the surface even larger", "".join(P("M%d,%dh%d" % (117 if q < 0 else 243, y, 9 * q), "none", 2.2, "#c25a6c") for y in range(76, 210, 9) for q in (-1, 1)) + HIT(248, 180, 10, 26), 300, 180),
+ ("cap", "blood capillaries", "carry away glucose and amino acids", P("M142,214V90Q142,46 180,46Q218,46 218,90V214", "none", 7, "#d9402f") + P("M142,150L164,130M218,150L196,130M142,110L164,92M218,110L196,92", "none", 3, "#d9402f"), 292, 60),
+ ("lac", "lacteal", "carries away the fat", P("M171,214V96Q171,82 180,82Q189,82 189,96V214Z", "#f6e08a"), 180, 170)])
+PIC["sg-motor"] = ("A simple d.c. motor", R(0, 0, 360, 240, "#f8f5ee", 0), [
+ ("n", "north pole", "is one end of the magnetic field, which points towards the south pole", R(14, 46, 62, 92, "#d9402f") + T(45, 98, "N", 24, "#fff"), 60, 30),
+ ("s", "south pole", "is where the field lines go to", R(284, 46, 62, 92, "#2f7fc1") + T(315, 98, "S", 24, "#fff"), 300, 30),
+ ("coil", "coil", "turns, because one side is pushed up and the other side down", P("M166,164V130H104V56H256V130H194V164", "none", 6, "#c9772b") + HIT(180, 56, 74, 10), 180, 40),
+ ("com", "split-ring commutator", "swaps the current in the coil every half turn", P("M160,176A20,20 0 0 1 178,164V190A20,20 0 0 1 160,176Z", "#e8b84a", 2.5) + P("M200,176A20,20 0 0 0 182,164V190A20,20 0 0 0 200,176Z", "#e8b84a", 2.5), 100, 158),
+ ("br", "carbon brushes", "keep touching the turning ring and let the current in", R(136, 168, 22, 16, "#4b5358") + R(202, 168, 22, 16, "#4b5358"), 292, 176),
+ ("bat", "battery", "drives the current", P("M136,176H96V222H160M224,176H264V222H200", "none", 3) + R(160, 208, 40, 26, "#7dbb62") + T(180, 221, "+  −", 14, "#263238"), 180, 200)])
+PIC["sg-trans"] = ("A step-down transformer", R(0, 0, 360, 240, "#f8f5ee", 0), [
+ ("core", "soft iron core", "links the changing magnetic field to the other coil", P("M96,40H264V204H96ZM138,82V162H222V82Z", "#9aa5ab"), 180, 30),
+ ("pri", "primary coil", "has the a.c. supply across it", "".join(P("M90,%dH144" % y, "none", 5, "#c9772b") for y in range(88, 162, 9)) + HIT(117, 122, 28, 42), 62, 176),
+ ("sec", "secondary coil", "has an e.m.f. induced in it", "".join(P("M216,%dH270" % y, "none", 5, "#2f7fc1") for y in (100, 122, 144)) + HIT(243, 122, 28, 34), 296, 170),
+ ("in", "a.c. input", "keeps changing direction, so the field keeps changing", P("M90,88H34V112M90,160H34V136", "none", 3) + E(34, 124, 12, 12, "#fff") + P("M27,124Q30.5,116 34,124T41,124", "none", 2), 40, 66),
+ ("load", "phone charger", "gets the lower voltage", P("M270,100H318V110M270,144H318V134", "none", 3) + R(306, 108, 24, 28, "#7dbb62"), 314, 78)])
+PIC["sg-cellz"] = ("Electroplating a spoon with copper", R(0, 0, 360, 240, "#f8f5ee", 0), [
+ ("sol", "copper(II) sulfate solution", "contains the Cu²⁺ ions that move", P("M84,112H276V222H84Z", "#8cc5ea", 0, "none") + P("M84,86V222H276V86", "none", 4), 180, 206),
+ ("an", "copper anode (+)", "slowly dissolves and gives Cu²⁺ ions", R(112, 74, 20, 104, "#c9772b"), 70, 74),
+ ("cat", "spoon, the cathode (−)", "is slowly covered with copper", P("M238,60V128", "none", 6, "#8b9194") + E(238, 150, 14, 24, "#c7ced2"), 276, 74),
+ ("bat", "battery", "pulls electrons from the anode and pushes them to the cathode", P("M122,74V32H160M238,60V32H200", "none", 3) + R(160, 20, 40, 24, "#7dbb62") + T(180, 32, "+  −", 14), 180, 58),
+ ("ion", "Cu²⁺ ions moving", "carry the current through the liquid", ar(146, 148, 212, 148, "#c0392b", 4) + E(152, 148, 7, 7, "#c9772b") + E(178, 148, 7, 7, "#c9772b") + HIT(180, 148, 34, 10), 180, 128)])
+PIC["sg-frac"] = ("A fractionating column at Jurong Island", R(0, 0, 360, 240, "#f8f5ee", 0) + R(110, 20, 90, 206, "#e6eaec", 0) + "".join(P("M110,%dH200" % y, "none", 2, "#9aa5ab") for y in (56, 92, 128, 164, 198)), [
+ ("gas", "petroleum gas", "is the fuel in cooking cylinders; it has the smallest molecules", P("M200,34H232", "none", 6, "#d98a1f") + HIT(216, 34, 18, 12), 290, 34),
+ ("pet", "petrol", "is the fuel for cars", P("M200,70H232", "none", 6, "#d98a1f") + HIT(216, 70, 18, 12), 290, 70),
+ ("ker", "kerosene", "is the fuel for aircraft at Changi", P("M200,106H232", "none", 6, "#d98a1f") + HIT(216, 106, 18, 12), 290, 106),
+ ("die", "diesel oil", "is the fuel for buses and lorries", P("M200,142H232", "none", 6, "#d98a1f") + HIT(216, 142, 18, 12), 290, 142),
+ ("lub", "lubricating oil", "makes machines and engines run smoothly", P("M200,178H232", "none", 6, "#d98a1f") + HIT(216, 178, 18, 12), 290, 178),
+ ("bit", "bitumen", "is for road surfaces; it has the largest molecules", P("M200,212H232", "none", 6, "#d98a1f") + HIT(216, 212, 18, 12), 290, 212),
+ ("cru", "hot crude oil", "goes in here as vapour", ar(36, 184, 106, 184, "#c0392b", 8) + HIT(70, 184, 40, 14), 56, 160)])
+PIC["sg-urin"] = ("The urinary system", R(0, 0, 360, 240, "#fdeee4", 0), [
+ ("ven", "renal vein", "carries cleaned blood away from the kidney", P("M168,20V150M168,74H118M168,74", "none", 10, "#4a7fb0"), 70, 30),
+ ("art", "renal artery", "brings blood with urea to the kidney", P("M192,20V150M192,86H242", "none", 10, "#d9402f"), 282, 44),
+ ("kid", "kidney", "filters the blood and makes urine", P("M120,50C80,36 66,70 74,100C82,128 116,128 116,104Q104,88 118,76Q128,58 120,50Z", "#a5463e") + P("M240,50C280,36 294,70 286,100C278,128 244,128 244,104Q256,88 242,76Q232,58 240,50Z", "#a5463e"), 44, 118),
+ ("ure", "ureter", "carries urine from the kidney down to the bladder", P("M114,104Q124,150 164,172M246,104Q236,150 196,172", "none", 6, "#e8b84a"), 278, 148),
+ ("bla", "bladder", "stores the urine", P("M150,168Q180,154 210,168Q220,204 188,212H172Q140,204 150,168Z", "#f3c98b"), 110, 196),
+ ("uret", "urethra", "carries urine out of the body", P("M180,212V236", "none", 8, "#e8b84a") + HIT(180, 226, 12, 12), 226, 226)])
+PIC["sg-plac"] = ("A baby in the uterus", R(0, 0, 360, 240, "#fdeee4", 0), [
+ ("ute", "uterus wall", "is thick muscle that contracts at birth", E(180, 118, 150, 110, "#e58296"), 50, 24),
+ ("sac", "amniotic sac", "surrounds the baby and holds the fluid", E(192, 122, 118, 88, "#fbe3dc", 4, "#c25a6c"), 316, 46),
+ ("flu", "amniotic fluid", "cushions the baby against knocks", E(192, 122, 108, 78, "#cfe8f5", 1.5, "#8fb9d2"), 268, 186),
+ ("pla", "placenta", "lets oxygen, food and wastes cross between the two bloods", P("M66,76Q40,120 66,166Q92,164 96,120Q92,80 66,76Z", "#a5463e"), 60, 196),
+ ("cord", "umbilical cord", "joins the baby to the placenta", P("M94,122Q116,166 148,140T182,146", "none", 8, "#c9772b"), 128, 184),
+ ("bab", "fetus", "grows from the embryo", P("M184,150C166,112 200,92 226,112C262,128 244,170 210,168C196,168 190,162 184,150Z", "#f2c09c") + E(214, 86, 27, 24, "#f2c09c") + P("M206,132Q190,128 196,112", "none", 7, "#dba47f"), 214, 60)])
 CV = {
  "sg-cool": cv("time →", "temperature", [[0, 92], [25, 60], [50, 42], [75, 33], [100, 30]], [["A cup of kopi is left on the table. Move the ball to where it <b>loses heat fastest</b>.", 0, 22, "At the start it is much hotter than the air, so heat flows out fast."], ["Move the ball to where the kopi is <b>almost at room temperature</b>.", 78, 100, "Now it is about 30 °C, like the air. No more heat flows out."]], sm=1),
  "sg-ice": cv("time →", "temperature", [[0, 8], [18, 30], [46, 30], [82, 92], [100, 92]], [["Ice is heated. Move the ball to where the ice is <b>melting</b>.", 19, 45, "The line is flat at 0 °C. Ice and water are there together."], ["Move the ball to where the water is <b>boiling</b>.", 83, 100, "The line is flat again, at 100 °C. The water gains heat but does not get hotter."], ["Move the ball to where there is <b>only liquid water</b> getting hotter.", 48, 80, "All the ice has melted, and the water is not boiling yet."]], sm=1),
