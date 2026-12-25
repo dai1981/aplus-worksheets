@@ -166,7 +166,7 @@ REPRO = [("Amoeba", "binary fission (in any plane)"), ("Leishmania", "binary fis
          ("Hydra", "budding"), ("yeast", "budding"), ("Planaria", "regeneration"), ("Spirogyra", "fragmentation"), ("Rhizopus (bread mould)", "spore formation"),
          ("Bryophyllum", "vegetative propagation from buds on the leaf margin"), ("potato", "vegetative propagation from buds (eyes) on the tuber"),
          ("rose", "vegetative propagation by cutting and grafting"), ("seedless banana", "only vegetative propagation, because it makes no seeds")]
-FLOWER = [("the stamen", "the male part, which makes pollen"), ("the anther", "making pollen grains"), ("the stigma", "receiving pollen grains"),
+FLOWER = [("the stamen", "being the whole male part, a stalk with an anther on top"), ("the anther", "making pollen grains"), ("the stigma", "receiving pollen grains"),
           ("the style", "connecting the stigma to the ovary, through which the pollen tube grows"), ("the ovary", "containing ovules; it becomes the fruit"),
           ("the ovule", "containing the egg cell; it becomes the seed"), ("the sepals", "protecting the flower in the bud stage"), ("the petals", "attracting insects for pollination"),
           ("the plumule", "the part of the embryo that becomes the shoot"), ("the radicle", "the part of the embryo that becomes the root"), ("the cotyledons", "storing food for the embryo"),
