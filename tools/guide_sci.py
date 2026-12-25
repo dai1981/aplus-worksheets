@@ -145,8 +145,10 @@ def draw(a, cap, fig):
                 if ny > 0 or (abs(ny) < .01 and nx < 0): nx, ny = -nx, -ny
                 z_ = 9 + len(q[4]) * 3.9 * abs(nx); s += txt((x1 + x2) / 2 + nx * z_, (y1 + y2) / 2 + ny * z_ + 5 * abs(nx), q[4], 14, cc); said.append(q[4])
         elif k in ("-", "~"):
-            (x1, y1), (x2, y2) = pt(q[1]), pt(q[2])
-            s += "<path d='M%g %gL%g %g' stroke='%s' stroke-width='%s' stroke-linecap='round'%s/>" % (x1, y1, x2, y2, col(q[3]) if len(q) > 3 else INK, q[4] if len(q) > 4 else 2, " stroke-dasharray='6 5'" if k == "~" else "")
+            n = 1   # "- x,y x,y [x,y …] colour width": two or more points
+            while n < len(q) and re.match(r"-?[\d.]+,-?[\d.]+$", q[n]): n += 1
+            P, z_ = [pt(v) for v in q[1:n]], q[n:]
+            s += "<path d='M%s' %sstroke='%s' stroke-width='%s' stroke-linecap='round'%s/>" % ("L".join("%g %g" % v for v in P), "fill='none' " if len(P) > 2 else "", col(z_[0]) if z_ else INK, z_[1] if len(z_) > 1 else 2, " stroke-dasharray='6 5'" if k == "~" else "")
         elif k == "t":
             s += txt(float(q[1]), float(q[2]), q[3], float(q[4]) if len(q) > 4 else 14, q[5] if len(q) > 5 else "K"); said.append(q[3])
         elif k == "o":
