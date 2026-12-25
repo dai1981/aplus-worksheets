@@ -49,13 +49,13 @@ PLANI = {"found in plant cells but not in animal cells": ["a cellulose cell wall
 
 
 # =================================================================== Chapter 5: the fundamental unit of life
-ORG = [("the nucleus", "controlling the activities of the cell and carrying the genes on chromosomes"), ("mitochondria", "releasing energy as ATP by cellular respiration"),
-       ("chloroplasts", "photosynthesis, using the green pigment chlorophyll"), ("ribosomes", "making proteins"), ("the rough endoplasmic reticulum", "carrying ribosomes and helping to make proteins"),
+ORG = [("the nucleus", "controlling all the activities of the cell"), ("mitochondria", "releasing energy as ATP by cellular respiration"),
+       ("chloroplasts", "photosynthesis, using the green pigment chlorophyll"), ("ribosomes", "making proteins"), ("the rough endoplasmic reticulum", "being a folded network that looks grainy because ribosomes sit on it"),
        ("the smooth endoplasmic reticulum", "making fats (lipids) and helping to detoxify poisons and drugs"), ("the Golgi apparatus", "storing, modifying and packaging products into vesicles"),
        ("lysosomes", "digesting worn-out parts and foreign material; they are called the 'suicide bags' of the cell"), ("vacuoles", "storing water, food, waste and keeping the plant cell turgid"),
        ("the plasma membrane", "letting only some substances in and out (selectively permeable)"), ("the cell wall", "giving the plant cell strength and a fixed shape"),
-       ("plastids", "storing starch, oils or pigments, or carrying out photosynthesis"), ("leucoplasts", "storing starch, oils and proteins (they are colourless)"),
-       ("chromosomes", "carrying genetic information as DNA"), ("cytoplasm", "holding the organelles in a jelly-like fluid where many reactions take place"), ("the nucleolus", "helping to make ribosomes inside the nucleus"),
+       ("plastids", "being the family that includes chloroplasts, chromoplasts and leucoplasts"), ("leucoplasts", "storing starch, oils and proteins (they are colourless)"),
+       ("chromosomes", "being the rod-shaped bodies of DNA and protein that are seen when a cell divides"), ("cytoplasm", "holding the organelles in a jelly-like fluid where many reactions take place"), ("the nucleolus", "helping to make ribosomes inside the nucleus"),
        ("the nuclear membrane", "separating the nucleus from the cytoplasm, with pores to let materials through"), ("centrosome", "helping in cell division in animal cells")]
 OSM = [("a red blood cell placed in pure water (a hypotonic solution)", "it swells and may burst"), ("a red blood cell placed in a strong salt solution (a hypertonic solution)", "it shrinks"),
        ("a red blood cell placed in a solution of the same concentration (isotonic)", "it stays the same size"), ("a raisin placed in plain water", "it swells as water enters"),
@@ -103,8 +103,8 @@ PTIS = [("apical meristem", "increasing the length of the stem and the root"), (
         ("collenchyma", "flexibility in leaves and stems, with cells thickened at the corners"), ("sclerenchyma", "hardness and strength, with dead cells and lignin in their walls"),
         ("epidermis", "protecting the plant as the outer layer of cells, often with a waxy cuticle"), ("cork", "protecting older stems; its dead cells have suberin, which keeps out water and gases"),
         ("xylem", "carrying water and minerals up from the roots"), ("phloem", "carrying food from the leaves to other parts of the plant"),
-        ("tracheids and vessels", "carrying water as the tube-like cells of xylem"), ("sieve tubes", "carrying food as the tube cells of phloem with perforated walls"),
-        ("companion cells", "living cells next to sieve tubes that help them work"), ("guard cells", "opening and closing the stomata"), ("xylem fibres", "giving support (they are dead cells in the xylem)")]
+        ("tracheids and vessels", "forming hollow, dead tubes with lignin inside the xylem"), ("sieve tubes", "forming living tubes with perforated end walls inside the phloem"),
+        ("companion cells", "living cells next to sieve tubes that help them work"), ("guard cells", "opening and closing the stomata"), ("xylem fibres", "being thin dead cells that support the xylem only")]
 ATIS = [("squamous epithelium", "lining the mouth, blood vessels and lung alveoli as a thin, flat layer"), ("stratified squamous epithelium", "preventing wear and tear in the skin with several layers of cells"),
         ("columnar epithelium", "helping absorption as tall cells lining the inner wall of the intestine"), ("ciliated columnar epithelium", "pushing mucus forward in the respiratory tract with hair-like cilia"),
         ("cuboidal epithelium", "lining kidney tubules and salivary gland ducts with cube-shaped cells"), ("glandular epithelium", "secreting substances such as sweat and saliva"),
@@ -164,11 +164,11 @@ PRACT = [("mixed cropping", "growing two or more crops together on the same piec
          ("pisciculture (fish farming)", "rearing fish in ponds or tanks"), ("mariculture", "culturing marine fish such as mullets and pearl spots in sea water"),
          ("composite fish culture", "growing five or six fish species that feed at different levels in one pond"), ("broiler rearing", "raising poultry birds for meat"),
          ("layer rearing", "raising hens for eggs"), ("poultry farming", "raising domestic fowl for eggs and meat"), ("pasturage", "the flowers available to bees for collecting nectar and pollen")]
-ANIM = [("Jersey", "an exotic (foreign) cattle breed chosen for long lactation"), ("Brown Swiss", "an exotic cattle breed chosen for high milk yield"),
+ANIM = [("Jersey", "an exotic (foreign) cattle breed from an island near France, chosen for long lactation"), ("Brown Swiss", "an exotic cattle breed from the Alps"),
         ("Red Sindhi", "a local (Indian) cattle breed with good disease resistance"), ("Sahiwal", "a local (Indian) cattle breed with good disease resistance"),
         ("Aseel", "an indigenous (Indian) breed of poultry"), ("Leghorn", "an exotic breed of poultry used for eggs"),
-        ("catla", "a fish that feeds at the surface in composite fish culture"), ("rohu", "a fish that feeds in the middle zone of the pond"),
-        ("mrigal", "a fish that feeds at the bottom of the pond"), ("grass carp", "a fish that feeds on weeds"), ("silver carp", "a fish that feeds at the surface"),
+        ("catla", "a fish with a large head that feeds at the surface of the pond"), ("rohu", "a fish that feeds in the middle zone of the pond"),
+        ("mrigal", "a fish that feeds at the bottom of the pond"), ("grass carp", "a fish that feeds on weeds"), ("silver carp", "a fish from China that filters tiny plants out of the water"),
         ("Apis cerana indica", "the common Indian bee"), ("Apis mellifera", "the Italian bee, which gives more honey and stings less"), ("Apis dorsata", "the rock bee")]
 FOOD = [("What was the green revolution?", "a large increase in food-grain production", ["an increase in milk production", "planting more forests", "growing more flowers"], "It came from better seeds, fertilisers and irrigation."),
         ("What was the white revolution?", "a large increase in milk production", ["an increase in food-grain production", "an increase in fish production", "a rise in cotton production"], "It is linked to Operation Flood."),
