@@ -303,7 +303,7 @@ T.fsm=function(a){var M=fsm0(),w=seq(rnd(3,+a[0]||5),function(){return rnd(0,1)}
 
 /* ---- hash table with linear probing */
 T.hash=function(a){var N0=+a[0]||7,t=seq(N0,function(){return null}),i,k,x,st,g=0,w=344/N0;function put(k){var j=k%N0,c=0;while(t[j]!==null&&c<N0){j=(j+1)%N0;c++}return[j,c]}for(i=0;i<3;i++){do{k=rnd(10,99)}while(t.indexOf(k)>=0);t[put(k)[0]]=k}do{x=rnd(10,99);st=put(x)}while((t.indexOf(x)>=0||(g<60&&!st[1]&&Math.random()<.7))&&g++<200);
- return{q:m("haQ",x,code("key MOD "+N0)),a:st[0]+"",s:{i:-1},ans:{i:st[0]},ok:function(s){return s.i===st[0]},ex:m("haEx",x,N0,x%N0)+" "+(st[1]?m("haCol",st[0]):m("haFree")),h:no,tap:function(s,c){s.i=+c.slice(1)},sol:["n"+st[0]],
+ return{q:m("haQ",x,code(m("haF",N0))),a:st[0]+"",s:{i:-1},ans:{i:st[0]},ok:function(s){return s.i===st[0]},ex:m("haEx",x,N0,x%N0)+" "+(st[1]?m("haCol",st[0]):m("haFree")),h:no,tap:function(s,c){s.i=+c.slice(1)},sol:["n"+st[0]],
   draw:function(s,e){var o=tag(180,34,x,BLU);t.forEach(function(v,i){var X=8+i*w,c=hot(s.i===i,e),b=rc(X+2,96,w-4,58,v!==null?"#e3e6e2":c[0],v!==null?"#9aa39c":c[1],s.i===i?4:2,6)+tx([X+w/2,126],v!==null?v:s.i===i?x:"",INK,18);o+=(v!==null?b:tap("n"+i,b,i,s.i===i))+tx([X+w/2,170],i,GRY,15)});if(e)for(i=0;i<=st[1];i++){var q=(x%N0+i)%N0;o+=tx([8+q*w+w/2,82],i===st[1]?"✓":"✗",i===st[1]?GRN:RED,18)}return o}}};
 
 /* ---- Little Man Computer */

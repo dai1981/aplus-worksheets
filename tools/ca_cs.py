@@ -59,6 +59,7 @@ ROWS = {
          ("A13", "computational-methods", "D", "Use problem-solving techniques such as decomposition, abstraction, heuristics and backtracking.")],
 }
 OVR_A = {"object-oriented-programming": dict(
+              ex=[("A class starts with class Dog(Pet). Which attributes does a Dog object have?", ["It gets everything defined in Pet.", "Plus anything defined in Dog."], "Pet’s attributes and Dog’s own")],
               what="classes, objects, attributes, methods, constructors, encapsulation, inheritance and polymorphism in Python",
               think="<p>A <b>class</b> defines <b>attributes</b> and <b>methods</b>; calling the class runs the <b>constructor</b> __init__ and creates an <b>object</b>. <b>Encapsulation</b> keeps attributes private and uses methods to read and change them. A subclass <b>inherits</b> from its parent and can <b>override</b> methods (<b>polymorphism</b>).</p>"),
           "boolean-algebra": dict(

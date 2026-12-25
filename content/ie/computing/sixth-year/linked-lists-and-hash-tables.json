@@ -7,10 +7,10 @@
  "standard_code": "Leaving Certificate Computer Science · Algorithms and programming",
  "standard_url": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/computer-science/",
  "standard_text": "linked lists and hash tables: how to create, traverse, add data to and remove data from them (summary; Leaving Certificate Computer Science specification, Algorithms and programming).",
- "meta_desc": "Free 6th Year Leaving Certificate Higher Level Computer Science worksheets on linked lists and hashing: following pointers in a linked list, hash functions, collisions and linear probing. 100 practice questions with answers and a printable A4 worksheet.",
+ "meta_desc": "Free 6th Year Leaving Certificate Computer Science worksheets on linked lists and hashing: following pointers in a linked list, hash functions, collisions and linear probing. 100 practice questions with answers and a printable A4 worksheet.",
  "key_big": "Follow the pointers until null",
  "key_sub": "A hash function turns a key into an index; on a collision linear probing tries the next slot.",
- "body_html": "<h2>How to think about it</h2><p>A <b>linked list</b> stores each item with a <b>pointer</b> to the next; a start pointer gives the first item and null marks the end. Items are added or removed by changing pointers. A <b>hash table</b> uses a <b>hash function</b> such as key MOD size; when two keys clash (a <b>collision</b>) <b>linear probing</b> uses the next free slot.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Key 47, 10 slots, hash = key MOD 10. Slot 7 is taken. Where does 47 go?</p><p class='sn-ex-s'>47 MOD 10 = 7.</p><p class='sn-ex-s'>Slot 7 is full, try 8.</p><p class='sn-ex-a'>Answer: Slot 8</p></div><h2>Common mistakes</h2><ul><li>Reading a linked list in array order.</li><li>Forgetting to wrap round to slot 0 at the end of the table.</li></ul>",
+ "body_html": "<h2>How to think about it</h2><p>A <b>linked list</b> stores each item with a <b>pointer</b> to the next; a start pointer gives the first item and null marks the end. Items are added or removed by changing pointers. A <b>hash table</b> uses a <b>hash function</b> such as key % size; when two keys clash (a <b>collision</b>) <b>linear probing</b> uses the next free slot.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>Key 47, 10 slots, hash = key % 10. Slot 7 is taken. Where does 47 go?</p><p class='sn-ex-s'>47 % 10 = 7.</p><p class='sn-ex-s'>Slot 7 is full, try 8.</p><p class='sn-ex-a'>Answer: Slot 8</p></div><h2>Common mistakes</h2><ul><li>Reading a linked list in array order.</li><li>Forgetting to wrap round to slot 0 at the end of the table.</li></ul>",
  "faq": [
   {
    "q": "Why use a hash table?",
@@ -26,224 +26,224 @@
    "title": "Linked lists",
    "items": [
     {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Ivy</td><td>1</td></tr><tr><td>1</td><td>Cal</td><td>4</td></tr><tr><td>2</td><td>Bea</td><td>3</td></tr><tr><td>3</td><td>Hal</td><td>0</td></tr><tr><td>4</td><td>Fay</td><td>null</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Gus</td><td>1</td></tr><tr><td>1</td><td>Ali</td><td>4</td></tr><tr><td>2</td><td>Jo</td><td>null</td></tr><tr><td>3</td><td>Hal</td><td>2</td></tr><tr><td>4</td><td>Dee</td><td>3</td></tr></tbody></table></div>This linked list has a start pointer of <b>0</b>. In what order are the items read?",
      "c": [
-      "Fay, Cal, Ivy, Hal, Bea",
-      "Ivy, Cal, Bea, Hal, Fay",
-      "Bea, Hal, Ivy, Cal, Fay",
-      "Bea, Cal, Fay, Hal, Ivy"
-     ],
-     "a": 2,
-     "e": "Start at index 2 and follow each pointer until it is null: Bea, Hal, Ivy, Cal, Fay."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Jo</td><td>1</td></tr><tr><td>1</td><td>Eve</td><td>4</td></tr><tr><td>2</td><td>Hal</td><td>null</td></tr><tr><td>3</td><td>Bea</td><td>2</td></tr><tr><td>4</td><td>Ivy</td><td>3</td></tr></tbody></table></div>This linked list has a start pointer of <b>0</b>. In what order are the items read?",
-     "c": [
-      "Bea, Eve, Hal, Ivy, Jo",
-      "Jo, Eve, Ivy, Bea, Hal",
-      "Jo, Eve, Hal, Bea, Ivy",
-      "Hal, Bea, Ivy, Eve, Jo"
-     ],
-     "a": 1,
-     "e": "Start at index 0 and follow each pointer until it is null: Jo, Eve, Ivy, Bea, Hal."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Cal</td><td>2</td></tr><tr><td>1</td><td>Gus</td><td>4</td></tr><tr><td>2</td><td>Dee</td><td>3</td></tr><tr><td>3</td><td>Eve</td><td>1</td></tr><tr><td>4</td><td>Fay</td><td>null</td></tr></tbody></table></div>This linked list has a start pointer of <b>0</b>. In what order are the items read?",
-     "c": [
-      "Fay, Gus, Eve, Dee, Cal",
-      "Cal, Gus, Dee, Eve, Fay",
-      "Cal, Dee, Eve, Fay, Gus",
-      "Cal, Dee, Eve, Gus, Fay"
+      "Ali, Dee, Gus, Hal, Jo",
+      "Jo, Hal, Dee, Ali, Gus",
+      "Gus, Ali, Jo, Hal, Dee",
+      "Gus, Ali, Dee, Hal, Jo"
      ],
      "a": 3,
-     "e": "Start at index 0 and follow each pointer until it is null: Cal, Dee, Eve, Gus, Fay."
+     "e": "Start at index 0 and follow each pointer until it is null: Gus, Ali, Dee, Hal, Jo."
     },
     {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Ali</td><td>2</td></tr><tr><td>1</td><td>Jo</td><td>null</td></tr><tr><td>2</td><td>Ivy</td><td>1</td></tr><tr><td>3</td><td>Gus</td><td>0</td></tr><tr><td>4</td><td>Hal</td><td>3</td></tr></tbody></table></div>This linked list has a start pointer of <b>4</b>. In what order are the items read?",
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Hal</td><td>null</td></tr><tr><td>1</td><td>Bea</td><td>0</td></tr><tr><td>2</td><td>Ivy</td><td>3</td></tr><tr><td>3</td><td>Ali</td><td>1</td></tr><tr><td>4</td><td>Dee</td><td>2</td></tr></tbody></table></div>This linked list has a start pointer of <b>4</b>. In what order are the items read?",
      "c": [
-      "Ali, Gus, Hal, Ivy, Jo",
-      "Hal, Gus, Ali, Ivy, Jo",
-      "Jo, Ivy, Ali, Gus, Hal",
-      "Ali, Jo, Ivy, Gus, Hal"
-     ],
-     "a": 1,
-     "e": "Start at index 4 and follow each pointer until it is null: Hal, Gus, Ali, Ivy, Jo."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Gus</td><td>3</td></tr><tr><td>1</td><td>Bea</td><td>0</td></tr><tr><td>2</td><td>Fay</td><td>null</td></tr><tr><td>3</td><td>Eve</td><td>2</td></tr></tbody></table></div>This linked list has a start pointer of <b>1</b>. In what order are the items read?",
-     "c": [
-      "Fay, Eve, Gus, Bea",
-      "Gus, Bea, Fay, Eve",
-      "Bea, Gus, Eve, Fay",
-      "Bea, Eve, Fay, Gus"
+      "Hal, Bea, Ivy, Ali, Dee",
+      "Ali, Bea, Dee, Hal, Ivy",
+      "Dee, Ivy, Ali, Bea, Hal",
+      "Hal, Bea, Ali, Ivy, Dee"
      ],
      "a": 2,
-     "e": "Start at index 1 and follow each pointer until it is null: Bea, Gus, Eve, Fay."
+     "e": "Start at index 4 and follow each pointer until it is null: Dee, Ivy, Ali, Bea, Hal."
     },
     {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Jo</td><td>3</td></tr><tr><td>1</td><td>Bea</td><td>4</td></tr><tr><td>2</td><td>Fay</td><td>1</td></tr><tr><td>3</td><td>Gus</td><td>2</td></tr><tr><td>4</td><td>Cal</td><td>null</td></tr></tbody></table></div>This linked list has a start pointer of <b>0</b>. In what order are the items read?",
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Eve</td><td>4</td></tr><tr><td>1</td><td>Dee</td><td>3</td></tr><tr><td>2</td><td>Fay</td><td>1</td></tr><tr><td>3</td><td>Ivy</td><td>null</td></tr><tr><td>4</td><td>Jo</td><td>2</td></tr></tbody></table></div>This linked list has a start pointer of <b>0</b>. In what order are the items read?",
      "c": [
-      "Bea, Cal, Fay, Gus, Jo",
-      "Cal, Bea, Fay, Gus, Jo",
-      "Jo, Bea, Fay, Gus, Cal",
-      "Jo, Gus, Fay, Bea, Cal"
-     ],
-     "a": 3,
-     "e": "Start at index 0 and follow each pointer until it is null: Jo, Gus, Fay, Bea, Cal."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Cal</td><td>1</td></tr><tr><td>1</td><td>Gus</td><td>null</td></tr><tr><td>2</td><td>Eve</td><td>3</td></tr><tr><td>3</td><td>Ivy</td><td>0</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
-     "c": [
-      "Cal, Eve, Gus, Ivy",
-      "Gus, Cal, Ivy, Eve",
-      "Eve, Ivy, Cal, Gus",
-      "Cal, Gus, Eve, Ivy"
-     ],
-     "a": 2,
-     "e": "Start at index 2 and follow each pointer until it is null: Eve, Ivy, Cal, Gus."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Ali</td><td>1</td></tr><tr><td>1</td><td>Dee</td><td>3</td></tr><tr><td>2</td><td>Gus</td><td>null</td></tr><tr><td>3</td><td>Bea</td><td>2</td></tr></tbody></table></div>This linked list has a start pointer of <b>0</b>. In what order are the items read?",
-     "c": [
-      "Ali, Dee, Bea, Gus",
-      "Ali, Bea, Dee, Gus",
-      "Ali, Dee, Gus, Bea",
-      "Gus, Bea, Dee, Ali"
-     ],
-     "a": 0,
-     "e": "Start at index 0 and follow each pointer until it is null: Ali, Dee, Bea, Gus."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Ivy</td><td>null</td></tr><tr><td>1</td><td>Fay</td><td>0</td></tr><tr><td>2</td><td>Ali</td><td>3</td></tr><tr><td>3</td><td>Jo</td><td>1</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
-     "c": [
-      "Ali, Fay, Ivy, Jo",
-      "Ivy, Fay, Jo, Ali",
-      "Ivy, Fay, Ali, Jo",
-      "Ali, Jo, Fay, Ivy"
-     ],
-     "a": 3,
-     "e": "Start at index 2 and follow each pointer until it is null: Ali, Jo, Fay, Ivy."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Gus</td><td>null</td></tr><tr><td>1</td><td>Fay</td><td>3</td></tr><tr><td>2</td><td>Ali</td><td>1</td></tr><tr><td>3</td><td>Ivy</td><td>0</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
-     "c": [
-      "Gus, Fay, Ali, Ivy",
-      "Ali, Fay, Gus, Ivy",
-      "Ali, Fay, Ivy, Gus",
-      "Gus, Ivy, Fay, Ali"
-     ],
-     "a": 2,
-     "e": "Start at index 2 and follow each pointer until it is null: Ali, Fay, Ivy, Gus."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Cal</td><td>2</td></tr><tr><td>1</td><td>Bea</td><td>3</td></tr><tr><td>2</td><td>Eve</td><td>1</td></tr><tr><td>3</td><td>Fay</td><td>null</td></tr><tr><td>4</td><td>Dee</td><td>0</td></tr></tbody></table></div>This linked list has a start pointer of <b>4</b>. In what order are the items read?",
-     "c": [
-      "Dee, Cal, Eve, Bea, Fay",
-      "Cal, Bea, Eve, Fay, Dee",
-      "Fay, Bea, Eve, Cal, Dee",
-      "Bea, Cal, Dee, Eve, Fay"
-     ],
-     "a": 0,
-     "e": "Start at index 4 and follow each pointer until it is null: Dee, Cal, Eve, Bea, Fay."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Ivy</td><td>2</td></tr><tr><td>1</td><td>Jo</td><td>3</td></tr><tr><td>2</td><td>Cal</td><td>null</td></tr><tr><td>3</td><td>Eve</td><td>0</td></tr></tbody></table></div>This linked list has a start pointer of <b>1</b>. In what order are the items read?",
-     "c": [
-      "Cal, Eve, Ivy, Jo",
-      "Jo, Eve, Ivy, Cal",
-      "Ivy, Jo, Cal, Eve",
-      "Cal, Ivy, Eve, Jo"
+      "Eve, Dee, Fay, Ivy, Jo",
+      "Eve, Jo, Fay, Dee, Ivy",
+      "Ivy, Dee, Fay, Jo, Eve",
+      "Dee, Eve, Fay, Ivy, Jo"
      ],
      "a": 1,
-     "e": "Start at index 1 and follow each pointer until it is null: Jo, Eve, Ivy, Cal."
+     "e": "Start at index 0 and follow each pointer until it is null: Eve, Jo, Fay, Dee, Ivy."
     },
     {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Ivy</td><td>1</td></tr><tr><td>1</td><td>Bea</td><td>null</td></tr><tr><td>2</td><td>Fay</td><td>0</td></tr><tr><td>3</td><td>Cal</td><td>2</td></tr></tbody></table></div>This linked list has a start pointer of <b>3</b>. In what order are the items read?",
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Jo</td><td>3</td></tr><tr><td>1</td><td>Bea</td><td>0</td></tr><tr><td>2</td><td>Hal</td><td>1</td></tr><tr><td>3</td><td>Fay</td><td>null</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
      "c": [
-      "Cal, Fay, Ivy, Bea",
-      "Bea, Ivy, Fay, Cal",
-      "Bea, Cal, Fay, Ivy",
-      "Ivy, Bea, Fay, Cal"
+      "Hal, Bea, Jo, Fay",
+      "Fay, Jo, Bea, Hal",
+      "Bea, Fay, Hal, Jo",
+      "Jo, Bea, Hal, Fay"
      ],
      "a": 0,
-     "e": "Start at index 3 and follow each pointer until it is null: Cal, Fay, Ivy, Bea."
+     "e": "Start at index 2 and follow each pointer until it is null: Hal, Bea, Jo, Fay."
     },
     {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Bea</td><td>3</td></tr><tr><td>1</td><td>Hal</td><td>0</td></tr><tr><td>2</td><td>Eve</td><td>1</td></tr><tr><td>3</td><td>Fay</td><td>null</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Eve</td><td>null</td></tr><tr><td>1</td><td>Bea</td><td>0</td></tr><tr><td>2</td><td>Ali</td><td>3</td></tr><tr><td>3</td><td>Gus</td><td>1</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
      "c": [
-      "Fay, Bea, Hal, Eve",
-      "Bea, Eve, Fay, Hal",
-      "Bea, Hal, Eve, Fay",
-      "Eve, Hal, Bea, Fay"
+      "Ali, Gus, Bea, Eve",
+      "Eve, Bea, Ali, Gus",
+      "Eve, Bea, Gus, Ali",
+      "Ali, Bea, Eve, Gus"
+     ],
+     "a": 0,
+     "e": "Start at index 2 and follow each pointer until it is null: Ali, Gus, Bea, Eve."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Dee</td><td>null</td></tr><tr><td>1</td><td>Gus</td><td>2</td></tr><tr><td>2</td><td>Eve</td><td>0</td></tr><tr><td>3</td><td>Cal</td><td>1</td></tr><tr><td>4</td><td>Bea</td><td>3</td></tr></tbody></table></div>This linked list has a start pointer of <b>4</b>. In what order are the items read?",
+     "c": [
+      "Dee, Gus, Eve, Cal, Bea",
+      "Bea, Cal, Dee, Eve, Gus",
+      "Dee, Eve, Gus, Cal, Bea",
+      "Bea, Cal, Gus, Eve, Dee"
      ],
      "a": 3,
-     "e": "Start at index 2 and follow each pointer until it is null: Eve, Hal, Bea, Fay."
+     "e": "Start at index 4 and follow each pointer until it is null: Bea, Cal, Gus, Eve, Dee."
     },
     {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Eve</td><td>2</td></tr><tr><td>1</td><td>Fay</td><td>4</td></tr><tr><td>2</td><td>Jo</td><td>null</td></tr><tr><td>3</td><td>Ivy</td><td>0</td></tr><tr><td>4</td><td>Gus</td><td>3</td></tr></tbody></table></div>This linked list has a start pointer of <b>1</b>. In what order are the items read?",
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Hal</td><td>3</td></tr><tr><td>1</td><td>Ali</td><td>2</td></tr><tr><td>2</td><td>Fay</td><td>null</td></tr><tr><td>3</td><td>Cal</td><td>1</td></tr></tbody></table></div>This linked list has a start pointer of <b>0</b>. In what order are the items read?",
      "c": [
-      "Fay, Gus, Ivy, Eve, Jo",
-      "Eve, Fay, Gus, Ivy, Jo",
-      "Jo, Eve, Ivy, Gus, Fay",
-      "Eve, Fay, Jo, Ivy, Gus"
-     ],
-     "a": 0,
-     "e": "Start at index 1 and follow each pointer until it is null: Fay, Gus, Ivy, Eve, Jo."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Hal</td><td>null</td></tr><tr><td>1</td><td>Ali</td><td>0</td></tr><tr><td>2</td><td>Jo</td><td>1</td></tr><tr><td>3</td><td>Dee</td><td>4</td></tr><tr><td>4</td><td>Fay</td><td>2</td></tr></tbody></table></div>This linked list has a start pointer of <b>3</b>. In what order are the items read?",
-     "c": [
-      "Hal, Ali, Jo, Fay, Dee",
-      "Dee, Fay, Jo, Ali, Hal",
-      "Hal, Ali, Jo, Dee, Fay",
-      "Ali, Dee, Fay, Hal, Jo"
-     ],
-     "a": 1,
-     "e": "Start at index 3 and follow each pointer until it is null: Dee, Fay, Jo, Ali, Hal."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Ali</td><td>3</td></tr><tr><td>1</td><td>Ivy</td><td>0</td></tr><tr><td>2</td><td>Fay</td><td>1</td></tr><tr><td>3</td><td>Dee</td><td>null</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
-     "c": [
-      "Fay, Ivy, Ali, Dee",
-      "Ali, Dee, Fay, Ivy",
-      "Ali, Ivy, Fay, Dee",
-      "Dee, Ali, Ivy, Fay"
-     ],
-     "a": 0,
-     "e": "Start at index 2 and follow each pointer until it is null: Fay, Ivy, Ali, Dee."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Eve</td><td>null</td></tr><tr><td>1</td><td>Dee</td><td>2</td></tr><tr><td>2</td><td>Cal</td><td>0</td></tr><tr><td>3</td><td>Hal</td><td>1</td></tr></tbody></table></div>This linked list has a start pointer of <b>3</b>. In what order are the items read?",
-     "c": [
-      "Eve, Cal, Dee, Hal",
-      "Cal, Dee, Eve, Hal",
-      "Eve, Dee, Cal, Hal",
-      "Hal, Dee, Cal, Eve"
-     ],
-     "a": 3,
-     "e": "Start at index 3 and follow each pointer until it is null: Hal, Dee, Cal, Eve."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Hal</td><td>null</td></tr><tr><td>1</td><td>Dee</td><td>0</td></tr><tr><td>2</td><td>Jo</td><td>4</td></tr><tr><td>3</td><td>Bea</td><td>1</td></tr><tr><td>4</td><td>Gus</td><td>3</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
-     "c": [
-      "Bea, Dee, Gus, Hal, Jo",
-      "Jo, Gus, Bea, Dee, Hal",
-      "Hal, Dee, Bea, Gus, Jo",
-      "Hal, Dee, Jo, Bea, Gus"
-     ],
-     "a": 1,
-     "e": "Start at index 2 and follow each pointer until it is null: Jo, Gus, Bea, Dee, Hal."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Bea</td><td>null</td></tr><tr><td>1</td><td>Cal</td><td>4</td></tr><tr><td>2</td><td>Ali</td><td>0</td></tr><tr><td>3</td><td>Fay</td><td>1</td></tr><tr><td>4</td><td>Gus</td><td>2</td></tr></tbody></table></div>This linked list has a start pointer of <b>3</b>. In what order are the items read?",
-     "c": [
-      "Ali, Bea, Cal, Fay, Gus",
-      "Bea, Ali, Gus, Cal, Fay",
-      "Fay, Cal, Gus, Ali, Bea",
-      "Bea, Cal, Ali, Fay, Gus"
+      "Fay, Ali, Cal, Hal",
+      "Hal, Ali, Fay, Cal",
+      "Hal, Cal, Ali, Fay",
+      "Ali, Cal, Fay, Hal"
      ],
      "a": 2,
-     "e": "Start at index 3 and follow each pointer until it is null: Fay, Cal, Gus, Ali, Bea."
+     "e": "Start at index 0 and follow each pointer until it is null: Hal, Cal, Ali, Fay."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Jo</td><td>3</td></tr><tr><td>1</td><td>Dee</td><td>null</td></tr><tr><td>2</td><td>Ivy</td><td>1</td></tr><tr><td>3</td><td>Ali</td><td>2</td></tr></tbody></table></div>This linked list has a start pointer of <b>0</b>. In what order are the items read?",
+     "c": [
+      "Dee, Ivy, Ali, Jo",
+      "Jo, Ali, Ivy, Dee",
+      "Jo, Dee, Ivy, Ali",
+      "Ali, Dee, Ivy, Jo"
+     ],
+     "a": 1,
+     "e": "Start at index 0 and follow each pointer until it is null: Jo, Ali, Ivy, Dee."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Ivy</td><td>2</td></tr><tr><td>1</td><td>Fay</td><td>null</td></tr><tr><td>2</td><td>Eve</td><td>3</td></tr><tr><td>3</td><td>Ali</td><td>1</td></tr></tbody></table></div>This linked list has a start pointer of <b>0</b>. In what order are the items read?",
+     "c": [
+      "Ali, Eve, Fay, Ivy",
+      "Fay, Ali, Eve, Ivy",
+      "Ivy, Eve, Ali, Fay",
+      "Ivy, Fay, Eve, Ali"
+     ],
+     "a": 2,
+     "e": "Start at index 0 and follow each pointer until it is null: Ivy, Eve, Ali, Fay."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Fay</td><td>2</td></tr><tr><td>1</td><td>Gus</td><td>null</td></tr><tr><td>2</td><td>Ivy</td><td>1</td></tr><tr><td>3</td><td>Bea</td><td>0</td></tr></tbody></table></div>This linked list has a start pointer of <b>3</b>. In what order are the items read?",
+     "c": [
+      "Bea, Fay, Ivy, Gus",
+      "Fay, Gus, Ivy, Bea",
+      "Bea, Fay, Gus, Ivy",
+      "Gus, Ivy, Fay, Bea"
+     ],
+     "a": 0,
+     "e": "Start at index 3 and follow each pointer until it is null: Bea, Fay, Ivy, Gus."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Fay</td><td>2</td></tr><tr><td>1</td><td>Dee</td><td>4</td></tr><tr><td>2</td><td>Ivy</td><td>1</td></tr><tr><td>3</td><td>Bea</td><td>0</td></tr><tr><td>4</td><td>Ali</td><td>null</td></tr></tbody></table></div>This linked list has a start pointer of <b>3</b>. In what order are the items read?",
+     "c": [
+      "Fay, Dee, Ivy, Bea, Ali",
+      "Ali, Dee, Ivy, Fay, Bea",
+      "Bea, Fay, Ivy, Dee, Ali",
+      "Ali, Bea, Dee, Fay, Ivy"
+     ],
+     "a": 2,
+     "e": "Start at index 3 and follow each pointer until it is null: Bea, Fay, Ivy, Dee, Ali."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Jo</td><td>1</td></tr><tr><td>1</td><td>Dee</td><td>null</td></tr><tr><td>2</td><td>Ali</td><td>4</td></tr><tr><td>3</td><td>Bea</td><td>0</td></tr><tr><td>4</td><td>Cal</td><td>3</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
+     "c": [
+      "Jo, Dee, Ali, Bea, Cal",
+      "Ali, Cal, Bea, Jo, Dee",
+      "Ali, Bea, Cal, Dee, Jo",
+      "Dee, Jo, Bea, Cal, Ali"
+     ],
+     "a": 1,
+     "e": "Start at index 2 and follow each pointer until it is null: Ali, Cal, Bea, Jo, Dee."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Dee</td><td>1</td></tr><tr><td>1</td><td>Cal</td><td>null</td></tr><tr><td>2</td><td>Gus</td><td>3</td></tr><tr><td>3</td><td>Jo</td><td>0</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
+     "c": [
+      "Cal, Dee, Jo, Gus",
+      "Dee, Cal, Gus, Jo",
+      "Cal, Dee, Gus, Jo",
+      "Gus, Jo, Dee, Cal"
+     ],
+     "a": 3,
+     "e": "Start at index 2 and follow each pointer until it is null: Gus, Jo, Dee, Cal."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Cal</td><td>null</td></tr><tr><td>1</td><td>Dee</td><td>3</td></tr><tr><td>2</td><td>Ali</td><td>1</td></tr><tr><td>3</td><td>Hal</td><td>0</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
+     "c": [
+      "Cal, Hal, Dee, Ali",
+      "Ali, Dee, Hal, Cal",
+      "Cal, Dee, Ali, Hal",
+      "Ali, Cal, Dee, Hal"
+     ],
+     "a": 1,
+     "e": "Start at index 2 and follow each pointer until it is null: Ali, Dee, Hal, Cal."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Gus</td><td>1</td></tr><tr><td>1</td><td>Cal</td><td>3</td></tr><tr><td>2</td><td>Bea</td><td>null</td></tr><tr><td>3</td><td>Fay</td><td>2</td></tr></tbody></table></div>This linked list has a start pointer of <b>0</b>. In what order are the items read?",
+     "c": [
+      "Gus, Cal, Bea, Fay",
+      "Bea, Fay, Cal, Gus",
+      "Bea, Cal, Fay, Gus",
+      "Gus, Cal, Fay, Bea"
+     ],
+     "a": 3,
+     "e": "Start at index 0 and follow each pointer until it is null: Gus, Cal, Fay, Bea."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Eve</td><td>null</td></tr><tr><td>1</td><td>Cal</td><td>4</td></tr><tr><td>2</td><td>Fay</td><td>1</td></tr><tr><td>3</td><td>Dee</td><td>2</td></tr><tr><td>4</td><td>Ali</td><td>0</td></tr></tbody></table></div>This linked list has a start pointer of <b>3</b>. In what order are the items read?",
+     "c": [
+      "Eve, Cal, Fay, Dee, Ali",
+      "Ali, Cal, Dee, Eve, Fay",
+      "Dee, Fay, Cal, Ali, Eve",
+      "Eve, Ali, Cal, Fay, Dee"
+     ],
+     "a": 2,
+     "e": "Start at index 3 and follow each pointer until it is null: Dee, Fay, Cal, Ali, Eve."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Gus</td><td>null</td></tr><tr><td>1</td><td>Cal</td><td>3</td></tr><tr><td>2</td><td>Dee</td><td>0</td></tr><tr><td>3</td><td>Eve</td><td>4</td></tr><tr><td>4</td><td>Ali</td><td>2</td></tr></tbody></table></div>This linked list has a start pointer of <b>1</b>. In what order are the items read?",
+     "c": [
+      "Ali, Cal, Dee, Eve, Gus",
+      "Cal, Eve, Ali, Dee, Gus",
+      "Gus, Cal, Dee, Eve, Ali",
+      "Gus, Dee, Ali, Eve, Cal"
+     ],
+     "a": 1,
+     "e": "Start at index 1 and follow each pointer until it is null: Cal, Eve, Ali, Dee, Gus."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Cal</td><td>2</td></tr><tr><td>1</td><td>Hal</td><td>null</td></tr><tr><td>2</td><td>Eve</td><td>1</td></tr><tr><td>3</td><td>Ivy</td><td>4</td></tr><tr><td>4</td><td>Dee</td><td>0</td></tr></tbody></table></div>This linked list has a start pointer of <b>3</b>. In what order are the items read?",
+     "c": [
+      "Ivy, Dee, Cal, Eve, Hal",
+      "Cal, Hal, Eve, Ivy, Dee",
+      "Cal, Dee, Eve, Hal, Ivy",
+      "Hal, Eve, Cal, Dee, Ivy"
+     ],
+     "a": 0,
+     "e": "Start at index 3 and follow each pointer until it is null: Ivy, Dee, Cal, Eve, Hal."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Eve</td><td>1</td></tr><tr><td>1</td><td>Gus</td><td>2</td></tr><tr><td>2</td><td>Cal</td><td>null</td></tr><tr><td>3</td><td>Hal</td><td>0</td></tr></tbody></table></div>This linked list has a start pointer of <b>3</b>. In what order are the items read?",
+     "c": [
+      "Cal, Eve, Gus, Hal",
+      "Eve, Gus, Cal, Hal",
+      "Cal, Gus, Eve, Hal",
+      "Hal, Eve, Gus, Cal"
+     ],
+     "a": 3,
+     "e": "Start at index 3 and follow each pointer until it is null: Hal, Eve, Gus, Cal."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Eve</td><td>null</td></tr><tr><td>1</td><td>Gus</td><td>4</td></tr><tr><td>2</td><td>Jo</td><td>3</td></tr><tr><td>3</td><td>Bea</td><td>0</td></tr><tr><td>4</td><td>Ali</td><td>2</td></tr></tbody></table></div>This linked list has a start pointer of <b>1</b>. In what order are the items read?",
+     "c": [
+      "Gus, Ali, Jo, Bea, Eve",
+      "Eve, Gus, Jo, Bea, Ali",
+      "Ali, Bea, Eve, Gus, Jo",
+      "Eve, Bea, Jo, Ali, Gus"
+     ],
+     "a": 0,
+     "e": "Start at index 1 and follow each pointer until it is null: Gus, Ali, Jo, Bea, Eve."
     }
    ]
   },
@@ -251,224 +251,224 @@
    "title": "Hash functions",
    "items": [
     {
-     "q": "A hash table has 13 slots (0 to 12). The hash function is key MOD 13. In which slot is key 79 stored?",
+     "q": "A hash table has 10 slots (0 to 9) and uses key % 10 with linear probing. Keys 145, 38, 22 are already stored in slots 2, 5, 8. Key 165 is added. Which slot does it go in?",
      "c": [
-      "6",
-      "12",
-      "1",
-      "2"
-     ],
-     "a": 2,
-     "e": "79 MOD 13 = 1 (the remainder after dividing)."
-    },
-    {
-     "q": "A hash table has 10 slots (0 to 9). The hash function is key MOD 10. In which slot is key 16 stored?",
-     "c": [
-      "7",
-      "4",
-      "1",
-      "6"
-     ],
-     "a": 3,
-     "e": "16 MOD 10 = 6 (the remainder after dividing)."
-    },
-    {
-     "q": "A hash table has 11 slots (0 to 10) and uses key MOD 11 with linear probing. Keys 123, 126, 133 are already stored in slots 1, 2, 5. Key 156 is added. Which slot does it go in?",
-     "c": [
-      "4",
-      "2",
-      "3",
-      "0"
-     ],
-     "a": 2,
-     "e": "156 MOD 11 = 2, which is taken, so try the next slots in turn until a free one is found: slot 3."
-    },
-    {
-     "q": "A hash table has 13 slots (0 to 12) and uses key MOD 13 with linear probing. Keys 154, 114, 75 are already stored in slots 10, 11, 12. Key 167 is added. Which slot does it go in?",
-     "c": [
-      "12",
-      "11",
-      "1",
-      "0"
-     ],
-     "a": 3,
-     "e": "167 MOD 13 = 11, which is taken, so try the next slots in turn until a free one is found: slot 0."
-    },
-    {
-     "q": "A hash table has 13 slots (0 to 12) and uses key MOD 13 with linear probing. Keys 29, 139, 10 are already stored in slots 3, 9, 10. Key 42 is added. Which slot does it go in?",
-     "c": [
-      "4",
       "5",
-      "0",
-      "3"
+      "6",
+      "7",
+      "0"
      ],
-     "a": 0,
-     "e": "42 MOD 13 = 3, which is taken, so try the next slots in turn until a free one is found: slot 4."
+     "a": 1,
+     "e": "165 % 10 = 5, which is taken, so try the next slots in turn until a free one is found: slot 6."
     },
     {
-     "q": "A hash table has 13 slots (0 to 12) and uses key MOD 13 with linear probing. Keys 85, 132, 188 are already stored in slots 2, 6, 7. Key 98 is added. Which slot does it go in?",
+     "q": "A hash table has 13 slots (0 to 12). The hash function is key % 13. In which slot is key 174 stored?",
      "c": [
+      "5",
       "8",
-      "0",
-      "9",
-      "7"
+      "13",
+      "6"
      ],
      "a": 0,
-     "e": "98 MOD 13 = 7, which is taken, so try the next slots in turn until a free one is found: slot 8."
+     "e": "174 % 13 = 5 (the remainder after dividing)."
     },
     {
-     "q": "A hash table has 7 slots (0 to 6) and uses key MOD 7 with linear probing. Keys 172, 97, 111 are already stored in slots 0, 4, 6. Key 179 is added. Which slot does it go in?",
+     "q": "A hash table has 7 slots (0 to 6) and uses key % 7 with linear probing. Keys 138, 54, 30 are already stored in slots 2, 5, 6. Key 145 is added. Which slot does it go in?",
      "c": [
-      "6",
-      "4",
+      "0",
       "5",
+      "1",
+      "6"
+     ],
+     "a": 0,
+     "e": "145 % 7 = 5, which is taken, so try the next slots in turn until a free one is found: slot 0."
+    },
+    {
+     "q": "A hash table has 10 slots (0 to 9) and uses key % 10 with linear probing. Keys 169, 188, 189 are already stored in slots 0, 8, 9. Key 189 is added. Which slot does it go in?",
+     "c": [
+      "9",
+      "2",
+      "1",
       "0"
      ],
      "a": 2,
-     "e": "179 MOD 7 = 4, which is taken, so try the next slots in turn until a free one is found: slot 5."
+     "e": "189 % 10 = 9, which is taken, so try the next slots in turn until a free one is found: slot 1."
     },
     {
-     "q": "A hash table has 11 slots (0 to 10) and uses key MOD 11 with linear probing. Keys 24, 146, 195 are already stored in slots 2, 3, 8. Key 14 is added. Which slot does it go in?",
+     "q": "A hash table has 10 slots (0 to 9) and uses key % 10 with linear probing. Keys 57, 185, 157 are already stored in slots 5, 7, 8. Key 67 is added. Which slot does it go in?",
      "c": [
-      "4",
-      "5",
-      "0",
-      "3"
-     ],
-     "a": 0,
-     "e": "14 MOD 11 = 3, which is taken, so try the next slots in turn until a free one is found: slot 4."
-    },
-    {
-     "q": "A hash table has 13 slots (0 to 12). The hash function is key MOD 13. In which slot is key 162 stored?",
-     "c": [
-      "12",
       "7",
-      "2",
-      "6"
-     ],
-     "a": 3,
-     "e": "162 MOD 13 = 6 (the remainder after dividing)."
-    },
-    {
-     "q": "A hash table has 13 slots (0 to 12). The hash function is key MOD 13. In which slot is key 173 stored?",
-     "c": [
-      "5",
-      "13",
-      "9",
-      "4"
-     ],
-     "a": 3,
-     "e": "173 MOD 13 = 4 (the remainder after dividing)."
-    },
-    {
-     "q": "A hash table has 10 slots (0 to 9). The hash function is key MOD 10. In which slot is key 91 stored?",
-     "c": [
-      "3",
-      "2",
-      "1",
+      "0",
+      "8",
       "9"
      ],
-     "a": 2,
-     "e": "91 MOD 10 = 1 (the remainder after dividing)."
+     "a": 3,
+     "e": "67 % 10 = 7, which is taken, so try the next slots in turn until a free one is found: slot 9."
     },
     {
-     "q": "A hash table has 7 slots (0 to 6). The hash function is key MOD 7. In which slot is key 49 stored?",
+     "q": "A hash table has 7 slots (0 to 6). The hash function is key % 7. In which slot is key 46 stored?",
      "c": [
-      "7",
-      "9",
+      "4",
+      "5",
+      "3",
+      "6"
+     ],
+     "a": 0,
+     "e": "46 % 7 = 4 (the remainder after dividing)."
+    },
+    {
+     "q": "A hash table has 11 slots (0 to 10). The hash function is key % 11. In which slot is key 176 stored?",
+     "c": [
+      "11",
+      "16",
       "0",
       "1"
      ],
      "a": 2,
-     "e": "49 MOD 7 = 0 (the remainder after dividing)."
+     "e": "176 % 11 = 0 (the remainder after dividing)."
     },
     {
-     "q": "A hash table has 11 slots (0 to 10). The hash function is key MOD 11. In which slot is key 87 stored?",
+     "q": "A hash table has 13 slots (0 to 12). The hash function is key % 13. In which slot is key 163 stored?",
      "c": [
-      "0",
-      "10",
-      "1",
-      "7"
-     ],
-     "a": 1,
-     "e": "87 MOD 11 = 10 (the remainder after dividing)."
-    },
-    {
-     "q": "A hash table has 11 slots (0 to 10). The hash function is key MOD 11. In which slot is key 132 stored?",
-     "c": [
-      "1",
-      "0",
-      "11",
-      "12"
-     ],
-     "a": 1,
-     "e": "132 MOD 11 = 0 (the remainder after dividing)."
-    },
-    {
-     "q": "A hash table has 13 slots (0 to 12). The hash function is key MOD 13. In which slot is key 46 stored?",
-     "c": [
-      "7",
-      "3",
-      "6",
-      "8"
-     ],
-     "a": 0,
-     "e": "46 MOD 13 = 7 (the remainder after dividing)."
-    },
-    {
-     "q": "A hash table has 11 slots (0 to 10). The hash function is key MOD 11. In which slot is key 183 stored?",
-     "c": [
-      "16",
-      "7",
       "8",
-      "4"
-     ],
-     "a": 1,
-     "e": "183 MOD 11 = 7 (the remainder after dividing)."
-    },
-    {
-     "q": "A hash table has 13 slots (0 to 12) and uses key MOD 13 with linear probing. Keys 102, 167, 125 are already stored in slots 8, 11, 12. Key 128 is added. Which slot does it go in?",
-     "c": [
       "12",
-      "11",
-      "1",
-      "0"
+      "6",
+      "7"
      ],
      "a": 3,
-     "e": "128 MOD 13 = 11, which is taken, so try the next slots in turn until a free one is found: slot 0."
+     "e": "163 % 13 = 7 (the remainder after dividing)."
     },
     {
-     "q": "A hash table has 7 slots (0 to 6). The hash function is key MOD 7. In which slot is key 127 stored?",
+     "q": "A hash table has 10 slots (0 to 9). The hash function is key % 10. In which slot is key 194 stored?",
      "c": [
-      "18",
-      "1",
-      "2",
+      "19",
+      "5",
+      "4",
       "6"
      ],
-     "a": 1,
-     "e": "127 MOD 7 = 1 (the remainder after dividing)."
+     "a": 2,
+     "e": "194 % 10 = 4 (the remainder after dividing)."
     },
     {
-     "q": "A hash table has 10 slots (0 to 9). The hash function is key MOD 10. In which slot is key 78 stored?",
+     "q": "A hash table has 13 slots (0 to 12) and uses key % 13 with linear probing. Keys 108, 190, 174 are already stored in slots 4, 5, 8. Key 135 is added. Which slot does it go in?",
      "c": [
-      "9",
-      "8",
-      "2",
-      "7"
+      "0",
+      "7",
+      "6",
+      "5"
      ],
-     "a": 1,
-     "e": "78 MOD 10 = 8 (the remainder after dividing)."
+     "a": 2,
+     "e": "135 % 13 = 5, which is taken, so try the next slots in turn until a free one is found: slot 6."
     },
     {
-     "q": "A hash table has 13 slots (0 to 12). The hash function is key MOD 13. In which slot is key 62 stored?",
+     "q": "A hash table has 13 slots (0 to 12). The hash function is key % 13. In which slot is key 40 stored?",
      "c": [
-      "10",
-      "4",
-      "3",
-      "11"
+      "1",
+      "2",
+      "12",
+      "3"
      ],
      "a": 0,
-     "e": "62 MOD 13 = 10 (the remainder after dividing)."
+     "e": "40 % 13 = 1 (the remainder after dividing)."
+    },
+    {
+     "q": "A hash table has 10 slots (0 to 9). The hash function is key % 10. In which slot is key 127 stored?",
+     "c": [
+      "12",
+      "7",
+      "8",
+      "3"
+     ],
+     "a": 1,
+     "e": "127 % 10 = 7 (the remainder after dividing)."
+    },
+    {
+     "q": "A hash table has 11 slots (0 to 10) and uses key % 11 with linear probing. Keys 178, 188, 136 are already stored in slots 1, 2, 4. Key 81 is added. Which slot does it go in?",
+     "c": [
+      "4",
+      "6",
+      "5",
+      "0"
+     ],
+     "a": 2,
+     "e": "81 % 11 = 4, which is taken, so try the next slots in turn until a free one is found: slot 5."
+    },
+    {
+     "q": "A hash table has 13 slots (0 to 12). The hash function is key % 13. In which slot is key 142 stored?",
+     "c": [
+      "1",
+      "10",
+      "0",
+      "12"
+     ],
+     "a": 3,
+     "e": "142 % 13 = 12 (the remainder after dividing)."
+    },
+    {
+     "q": "A hash table has 10 slots (0 to 9). The hash function is key % 10. In which slot is key 100 stored?",
+     "c": [
+      "2",
+      "0",
+      "10",
+      "1"
+     ],
+     "a": 1,
+     "e": "100 % 10 = 0 (the remainder after dividing)."
+    },
+    {
+     "q": "A hash table has 7 slots (0 to 6). The hash function is key % 7. In which slot is key 142 stored?",
+     "c": [
+      "5",
+      "3",
+      "20",
+      "2"
+     ],
+     "a": 3,
+     "e": "142 % 7 = 2 (the remainder after dividing)."
+    },
+    {
+     "q": "A hash table has 13 slots (0 to 12) and uses key % 13 with linear probing. Keys 174, 156, 34 are already stored in slots 0, 5, 8. Key 187 is added. Which slot does it go in?",
+     "c": [
+      "5",
+      "6",
+      "7",
+      "0"
+     ],
+     "a": 1,
+     "e": "187 % 13 = 5, which is taken, so try the next slots in turn until a free one is found: slot 6."
+    },
+    {
+     "q": "A hash table has 11 slots (0 to 10). The hash function is key % 11. In which slot is key 199 stored?",
+     "c": [
+      "10",
+      "1",
+      "18",
+      "2"
+     ],
+     "a": 1,
+     "e": "199 % 11 = 1 (the remainder after dividing)."
+    },
+    {
+     "q": "A hash table has 11 slots (0 to 10) and uses key % 11 with linear probing. Keys 145, 77, 178 are already stored in slots 0, 2, 3. Key 156 is added. Which slot does it go in?",
+     "c": [
+      "4",
+      "3",
+      "5",
+      "2"
+     ],
+     "a": 0,
+     "e": "156 % 11 = 2, which is taken, so try the next slots in turn until a free one is found: slot 4."
+    },
+    {
+     "q": "A hash table has 7 slots (0 to 6) and uses key % 7 with linear probing. Keys 154, 78, 170 are already stored in slots 0, 1, 2. Key 175 is added. Which slot does it go in?",
+     "c": [
+      "0",
+      "1",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "175 % 7 = 0, which is taken, so try the next slots in turn until a free one is found: slot 3."
     }
    ]
   },
@@ -478,6 +478,28 @@
     {
      "q": "Which statement about data structures is false?",
      "c": [
+      "A collision happens when two keys hash to the same position.",
+      "A static data structure has a fixed size.",
+      "A tree can contain cycles.",
+      "A queue is used to hold print jobs."
+     ],
+     "a": 2,
+     "e": "That statement is false. A tree has no cycles."
+    },
+    {
+     "q": "Which is the best description of a binary search tree?",
+     "c": [
+      "a tree where each left child is smaller and each right child is larger",
+      "a first in, first out (FIFO) structure where items join at the back",
+      "a fixed-size, ordered set of items of the same type",
+      "items that each hold a pointer to the next item"
+     ],
+     "a": 0,
+     "e": "A binary search tree: a tree where each left child is smaller and each right child is larger."
+    },
+    {
+     "q": "Which sentence about data structures is NOT correct?",
+     "c": [
       "A tree can contain cycles.",
       "A collision happens when two keys hash to the same position.",
       "A static data structure has a fixed size.",
@@ -487,213 +509,191 @@
      "e": "That statement is false. A tree has no cycles."
     },
     {
-     "q": "Which pair is matched correctly?",
+     "q": "Which is the best description of a hash table?",
      "c": [
-      "an array – a first in, first out (FIFO) structure",
-      "a queue – a tree where each left child is smaller and each right child is larger",
-      "a hash table – a set of nodes connected by edges",
+      "stores items at positions worked out by a hash function",
+      "a set of nodes connected by edges",
+      "items that each hold a pointer to the next item",
+      "a last in, first out (LIFO) structure"
+     ],
+     "a": 0,
+     "e": "A hash table: stores items at positions worked out by a hash function."
+    },
+    {
+     "q": "Which is described here: stores items at positions worked out by a hash function?",
+     "c": [
+      "a hash table",
+      "a binary search tree",
+      "a linked list",
+      "a stack"
+     ],
+     "a": 0,
+     "e": "A hash table: stores items at positions worked out by a hash function."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a linked list – items that each hold a pointer to the next item",
+      "a tree – a fixed-size, ordered set of items of the same type",
+      "a graph – a set of nodes connected by edges",
       "a tuple – an ordered set of items that cannot be changed once created"
      ],
-     "a": 3,
+     "a": 1,
+     "e": "A tree: a connected graph with a root and no cycles."
+    },
+    {
+     "q": "Which is described here: an ordered set of items that cannot be changed once created?",
+     "c": [
+      "a stack",
+      "a tuple",
+      "a list",
+      "a binary search tree"
+     ],
+     "a": 1,
      "e": "A tuple: an ordered set of items that cannot be changed once created."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a queue – a first in, first out (FIFO) structure",
+      "a linked list – items that each hold a pointer to the next item",
+      "a tuple – a tree where each left child is smaller and each right child is larger",
+      "a stack – a last in, first out (LIFO) structure"
+     ],
+     "a": 2,
+     "e": "A tuple: an ordered set of items that cannot be changed once created."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "a graph – a last in, first out (LIFO) structure",
+      "a linked list – items that each hold a pointer to the next item",
+      "an array – a fixed-size, ordered set of items of the same type",
+      "a list – an ordered set of items that can change size"
+     ],
+     "a": 0,
+     "e": "A graph: a set of nodes connected by edges."
     },
     {
      "q": "Which sentence about data structures is NOT correct?",
      "c": [
+      "A collision happens when two keys hash to the same position.",
       "A static data structure has a fixed size.",
-      "A queue is last in, first out.",
       "A stack is used to store return addresses when subroutines are called.",
-      "A collision happens when two keys hash to the same position."
+      "Adding to a full static array always works."
      ],
-     "a": 1,
+     "a": 3,
+     "e": "That statement is false. A static structure cannot grow."
+    },
+    {
+     "q": "Which sentence about data structures is NOT correct?",
+     "c": [
+      "A queue is used to hold print jobs.",
+      "A stack is used to store return addresses when subroutines are called.",
+      "A static data structure has a fixed size.",
+      "A queue is last in, first out."
+     ],
+     "a": 3,
      "e": "That statement is false. A queue is first in, first out; a stack is last in, first out."
     },
     {
-     "q": "Which statement about data structures is true?",
+     "q": "Which sentence about data structures is correct?",
      "c": [
-      "A linked list stores its items next to each other in memory.",
       "A queue is last in, first out.",
-      "Adding to a full static array always works.",
+      "A tree can contain cycles.",
+      "A linked list stores its items next to each other in memory.",
       "A static data structure has a fixed size."
      ],
      "a": 3,
      "e": "A static data structure has a fixed size."
     },
     {
-     "q": "Which is described here: a last in, first out (LIFO) structure?",
-     "c": [
-      "a list",
-      "a tree",
-      "a stack",
-      "a queue"
-     ],
-     "a": 2,
-     "e": "A stack: a last in, first out (LIFO) structure."
-    },
-    {
-     "q": "Which pair is NOT matched correctly?",
-     "c": [
-      "a stack – a last in, first out (LIFO) structure",
-      "a queue – a set of nodes connected by edges",
-      "a graph – a set of nodes connected by edges",
-      "a list – an ordered set of items that can change size"
-     ],
-     "a": 1,
-     "e": "A queue: a first in, first out (FIFO) structure."
-    },
-    {
-     "q": "Which pair is matched correctly?",
-     "c": [
-      "a graph – a fixed-size, ordered set of items of the same type",
-      "a tree – a connected graph with a root and no cycles",
-      "a list – a last in, first out (LIFO) structure",
-      "a tuple – a connected graph with a root and no cycles"
-     ],
-     "a": 1,
-     "e": "A tree: a connected graph with a root and no cycles."
-    },
-    {
-     "q": "Which is the best description of an array?",
-     "c": [
-      "a first in, first out (FIFO) structure",
-      "a fixed-size, ordered set of items of the same type",
-      "an ordered set of items that cannot be changed once created",
-      "an ordered set of items that can change size"
-     ],
-     "a": 1,
-     "e": "An array: a fixed-size, ordered set of items of the same type."
-    },
-    {
-     "q": "Which sentence about data structures is NOT correct?",
-     "c": [
-      "A collision happens when two keys hash to the same position.",
-      "A static data structure has a fixed size.",
-      "A tree can contain cycles.",
-      "A stack is used to store return addresses when subroutines are called."
-     ],
-     "a": 2,
-     "e": "That statement is false. A tree has no cycles."
-    },
-    {
-     "q": "Which pair is NOT matched correctly?",
-     "c": [
-      "a linked list – an ordered set of items that can change size",
-      "a tuple – an ordered set of items that cannot be changed once created",
-      "a stack – a last in, first out (LIFO) structure",
-      "a hash table – stores items at positions worked out by a hash function"
-     ],
-     "a": 0,
-     "e": "A linked list: items that each hold a pointer to the next item."
-    },
-    {
-     "q": "Which sentence about data structures is correct?",
-     "c": [
-      "A linked list stores its items next to each other in memory.",
-      "A tree can contain cycles.",
-      "A queue is used to hold print jobs.",
-      "A queue is last in, first out."
-     ],
-     "a": 2,
-     "e": "A queue is used to hold print jobs."
-    },
-    {
-     "q": "Which is described here: items that each hold a pointer to the next item?",
-     "c": [
-      "a queue",
-      "a tuple",
-      "a linked list",
-      "a tree"
-     ],
-     "a": 2,
-     "e": "A linked list: items that each hold a pointer to the next item."
-    },
-    {
-     "q": "Which statement about data structures is false?",
-     "c": [
-      "A static data structure has a fixed size.",
-      "A collision happens when two keys hash to the same position.",
-      "A stack is used to store return addresses when subroutines are called.",
-      "A queue is last in, first out."
-     ],
-     "a": 3,
-     "e": "That statement is false. A queue is first in, first out; a stack is last in, first out."
-    },
-    {
      "q": "Which statement about data structures is true?",
      "c": [
-      "A tree can contain cycles.",
-      "A queue is last in, first out.",
       "A linked list stores its items next to each other in memory.",
+      "Adding to a full static array always works.",
+      "A tree can contain cycles.",
       "A queue is used to hold print jobs."
      ],
      "a": 3,
      "e": "A queue is used to hold print jobs."
     },
     {
-     "q": "Which is the best description of a tree?",
+     "q": "Which pair is NOT matched correctly?",
      "c": [
-      "a tree where each left child is smaller and each right child is larger",
-      "a connected graph with a root and no cycles",
-      "stores items at positions worked out by a hash function",
-      "a fixed-size, ordered set of items of the same type"
+      "a hash table – stores items at positions worked out by a hash function",
+      "a tuple – an ordered set of items that cannot be changed once created",
+      "a tree – an ordered set of items that can change size",
+      "a list – an ordered set of items that can change size"
      ],
-     "a": 1,
+     "a": 2,
      "e": "A tree: a connected graph with a root and no cycles."
-    },
-    {
-     "q": "Which is the best description of a graph?",
-     "c": [
-      "a set of nodes connected by edges",
-      "a tree where each left child is smaller and each right child is larger",
-      "items that each hold a pointer to the next item",
-      "a first in, first out (FIFO) structure"
-     ],
-     "a": 0,
-     "e": "A graph: a set of nodes connected by edges."
     },
     {
      "q": "Which pair is NOT matched correctly?",
      "c": [
+      "a tree – a connected graph with a root and no cycles",
+      "a tuple – a fixed-size, ordered set of items of the same type",
       "a stack – a last in, first out (LIFO) structure",
-      "a linked list – items that each hold a pointer to the next item",
-      "a graph – a set of nodes connected by edges",
-      "a list – a connected graph with a root and no cycles"
+      "a linked list – items that each hold a pointer to the next item"
      ],
-     "a": 3,
-     "e": "A list: an ordered set of items that can change size."
+     "a": 1,
+     "e": "A tuple: an ordered set of items that cannot be changed once created."
     },
     {
-     "q": "Which pair is matched correctly?",
+     "q": "Which sentence about data structures is NOT correct?",
      "c": [
-      "a tree – a tree where each left child is smaller and each right child is larger",
-      "a graph – items that each hold a pointer to the next item",
-      "a queue – a first in, first out (FIFO) structure",
-      "a hash table – items that each hold a pointer to the next item"
+      "A collision happens when two keys hash to the same position.",
+      "A stack is used to store return addresses when subroutines are called.",
+      "A linked list stores its items next to each other in memory.",
+      "A queue is used to hold print jobs."
      ],
      "a": 2,
+     "e": "That statement is false. Items can be anywhere; pointers link them."
+    },
+    {
+     "q": "Which is described here: a first in, first out (FIFO) structure?",
+     "c": [
+      "a stack",
+      "a graph",
+      "an array",
+      "a queue"
+     ],
+     "a": 3,
      "e": "A queue: a first in, first out (FIFO) structure."
     },
     {
-     "q": "Which statement about data structures is false?",
+     "q": "Which statement about data structures is true?",
      "c": [
+      "A queue is last in, first out.",
+      "A collision happens when two keys hash to the same position.",
       "Adding to a full static array always works.",
-      "A stack is used to store return addresses when subroutines are called.",
-      "A static data structure has a fixed size.",
-      "A collision happens when two keys hash to the same position."
+      "A tree can contain cycles."
      ],
-     "a": 0,
-     "e": "That statement is false. A static structure cannot grow."
+     "a": 1,
+     "e": "A collision happens when two keys hash to the same position."
     },
     {
-     "q": "Which is the best description of a linked list?",
+     "q": "Which is described here: a fixed-size, ordered set of items of the same type?",
      "c": [
-      "items that each hold a pointer to the next item",
-      "an ordered set of items that cannot be changed once created",
-      "an ordered set of items that can change size",
-      "a last in, first out (LIFO) structure"
+      "a graph",
+      "an array",
+      "a queue",
+      "a list"
      ],
-     "a": 0,
-     "e": "A linked list: items that each hold a pointer to the next item."
+     "a": 1,
+     "e": "An array: a fixed-size, ordered set of items of the same type."
+    },
+    {
+     "q": "Which sentence about data structures is correct?",
+     "c": [
+      "A linked list stores its items next to each other in memory.",
+      "Adding to a full static array always works.",
+      "A stack is used to store return addresses when subroutines are called.",
+      "A queue is last in, first out, like a stack of plates on a table."
+     ],
+     "a": 2,
+     "e": "A stack is used to store return addresses when subroutines are called."
     }
    ]
   },
@@ -701,224 +701,224 @@
    "title": "More practice",
    "items": [
     {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Hal</td><td>3</td></tr><tr><td>1</td><td>Cal</td><td>null</td></tr><tr><td>2</td><td>Gus</td><td>1</td></tr><tr><td>3</td><td>Jo</td><td>2</td></tr></tbody></table></div>This linked list has a start pointer of <b>0</b>. In what order are the items read?",
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Cal</td><td>1</td></tr><tr><td>1</td><td>Jo</td><td>3</td></tr><tr><td>2</td><td>Fay</td><td>null</td></tr><tr><td>3</td><td>Eve</td><td>4</td></tr><tr><td>4</td><td>Gus</td><td>2</td></tr></tbody></table></div>This linked list has a start pointer of <b>0</b>. In what order are the items read?",
      "c": [
-      "Cal, Gus, Jo, Hal",
-      "Hal, Jo, Gus, Cal",
-      "Hal, Cal, Gus, Jo",
-      "Cal, Gus, Hal, Jo"
-     ],
-     "a": 1,
-     "e": "Start at index 0 and follow each pointer until it is null: Hal, Jo, Gus, Cal."
-    },
-    {
-     "q": "A hash table has 7 slots (0 to 6). The hash function is key MOD 7. In which slot is key 111 stored?",
-     "c": [
-      "15",
-      "1",
-      "6",
-      "0"
+      "Cal, Jo, Fay, Eve, Gus",
+      "Cal, Eve, Fay, Gus, Jo",
+      "Cal, Jo, Eve, Gus, Fay",
+      "Fay, Gus, Eve, Jo, Cal"
      ],
      "a": 2,
-     "e": "111 MOD 7 = 6 (the remainder after dividing)."
+     "e": "Start at index 0 and follow each pointer until it is null: Cal, Jo, Eve, Gus, Fay."
     },
     {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Gus</td><td>3</td></tr><tr><td>1</td><td>Dee</td><td>0</td></tr><tr><td>2</td><td>Ivy</td><td>1</td></tr><tr><td>3</td><td>Cal</td><td>null</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
+     "q": "A hash table has 10 slots (0 to 9) and uses key % 10 with linear probing. Keys 153, 55, 38 are already stored in slots 3, 5, 8. Key 173 is added. Which slot does it go in?",
      "c": [
-      "Cal, Dee, Gus, Ivy",
-      "Ivy, Dee, Gus, Cal",
-      "Gus, Dee, Ivy, Cal",
-      "Cal, Gus, Dee, Ivy"
-     ],
-     "a": 1,
-     "e": "Start at index 2 and follow each pointer until it is null: Ivy, Dee, Gus, Cal."
-    },
-    {
-     "q": "A hash table has 13 slots (0 to 12). The hash function is key MOD 13. In which slot is key 190 stored?",
-     "c": [
+      "4",
       "5",
-      "9",
-      "14",
-      "8"
-     ],
-     "a": 3,
-     "e": "190 MOD 13 = 8 (the remainder after dividing)."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Bea</td><td>3</td></tr><tr><td>1</td><td>Fay</td><td>null</td></tr><tr><td>2</td><td>Hal</td><td>1</td></tr><tr><td>3</td><td>Cal</td><td>2</td></tr></tbody></table></div>This linked list has a start pointer of <b>0</b>. In what order are the items read?",
-     "c": [
-      "Fay, Hal, Cal, Bea",
-      "Bea, Cal, Hal, Fay",
-      "Bea, Cal, Fay, Hal",
-      "Bea, Fay, Hal, Cal"
-     ],
-     "a": 1,
-     "e": "Start at index 0 and follow each pointer until it is null: Bea, Cal, Hal, Fay."
-    },
-    {
-     "q": "A hash table has 13 slots (0 to 12) and uses key MOD 13 with linear probing. Keys 136, 21, 35 are already stored in slots 6, 8, 9. Key 175 is added. Which slot does it go in?",
-     "c": [
-      "7",
-      "8",
-      "0",
-      "6"
+      "3",
+      "0"
      ],
      "a": 0,
-     "e": "175 MOD 13 = 6, which is taken, so try the next slots in turn until a free one is found: slot 7."
+     "e": "173 % 10 = 3, which is taken, so try the next slots in turn until a free one is found: slot 4."
     },
     {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Bea</td><td>null</td></tr><tr><td>1</td><td>Ali</td><td>2</td></tr><tr><td>2</td><td>Cal</td><td>3</td></tr><tr><td>3</td><td>Eve</td><td>0</td></tr><tr><td>4</td><td>Jo</td><td>1</td></tr></tbody></table></div>This linked list has a start pointer of <b>4</b>. In what order are the items read?",
+     "q": "A hash table has 13 slots (0 to 12) and uses key % 13 with linear probing. Keys 35, 89, 23 are already stored in slots 9, 10, 11. Key 139 is added. Which slot does it go in?",
      "c": [
-      "Bea, Ali, Cal, Eve, Jo",
-      "Ali, Bea, Cal, Eve, Jo",
-      "Bea, Eve, Cal, Ali, Jo",
-      "Jo, Ali, Cal, Eve, Bea"
+      "9",
+      "10",
+      "0",
+      "12"
      ],
      "a": 3,
-     "e": "Start at index 4 and follow each pointer until it is null: Jo, Ali, Cal, Eve, Bea."
+     "e": "139 % 13 = 9, which is taken, so try the next slots in turn until a free one is found: slot 12."
     },
     {
-     "q": "A hash table has 10 slots (0 to 9) and uses key MOD 10 with linear probing. Keys 150, 196, 81 are already stored in slots 0, 1, 6. Key 170 is added. Which slot does it go in?",
+     "q": "A hash table has 7 slots (0 to 6). The hash function is key % 7. In which slot is key 50 stored?",
      "c": [
+      "6",
       "2",
       "1",
-      "0",
-      "3"
+      "7"
+     ],
+     "a": 2,
+     "e": "50 % 7 = 1 (the remainder after dividing)."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Ali</td><td>1</td></tr><tr><td>1</td><td>Ivy</td><td>null</td></tr><tr><td>2</td><td>Jo</td><td>3</td></tr><tr><td>3</td><td>Bea</td><td>0</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
+     "c": [
+      "Jo, Bea, Ali, Ivy",
+      "Ivy, Ali, Bea, Jo",
+      "Ali, Ivy, Jo, Bea",
+      "Ali, Bea, Ivy, Jo"
      ],
      "a": 0,
-     "e": "170 MOD 10 = 0, which is taken, so try the next slots in turn until a free one is found: slot 2."
+     "e": "Start at index 2 and follow each pointer until it is null: Jo, Bea, Ali, Ivy."
     },
     {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Eve</td><td>1</td></tr><tr><td>1</td><td>Bea</td><td>null</td></tr><tr><td>2</td><td>Gus</td><td>3</td></tr><tr><td>3</td><td>Ivy</td><td>0</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
+     "q": "A hash table has 10 slots (0 to 9). The hash function is key % 10. In which slot is key 56 stored?",
      "c": [
-      "Eve, Bea, Gus, Ivy",
-      "Bea, Eve, Ivy, Gus",
-      "Bea, Eve, Gus, Ivy",
-      "Gus, Ivy, Eve, Bea"
+      "6",
+      "7",
+      "4",
+      "5"
+     ],
+     "a": 0,
+     "e": "56 % 10 = 6 (the remainder after dividing)."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Gus</td><td>3</td></tr><tr><td>1</td><td>Hal</td><td>0</td></tr><tr><td>2</td><td>Cal</td><td>1</td></tr><tr><td>3</td><td>Eve</td><td>null</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
+     "c": [
+      "Cal, Eve, Gus, Hal",
+      "Cal, Hal, Gus, Eve",
+      "Gus, Hal, Cal, Eve",
+      "Eve, Gus, Hal, Cal"
+     ],
+     "a": 1,
+     "e": "Start at index 2 and follow each pointer until it is null: Cal, Hal, Gus, Eve."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Ivy</td><td>1</td></tr><tr><td>1</td><td>Cal</td><td>null</td></tr><tr><td>2</td><td>Jo</td><td>3</td></tr><tr><td>3</td><td>Dee</td><td>0</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
+     "c": [
+      "Cal, Ivy, Dee, Jo",
+      "Ivy, Cal, Jo, Dee",
+      "Cal, Dee, Ivy, Jo",
+      "Jo, Dee, Ivy, Cal"
      ],
      "a": 3,
-     "e": "Start at index 2 and follow each pointer until it is null: Gus, Ivy, Eve, Bea."
+     "e": "Start at index 2 and follow each pointer until it is null: Jo, Dee, Ivy, Cal."
     },
     {
-     "q": "A hash table has 7 slots (0 to 6). The hash function is key MOD 7. In which slot is key 58 stored?",
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Fay</td><td>2</td></tr><tr><td>1</td><td>Cal</td><td>4</td></tr><tr><td>2</td><td>Bea</td><td>1</td></tr><tr><td>3</td><td>Hal</td><td>0</td></tr><tr><td>4</td><td>Jo</td><td>null</td></tr></tbody></table></div>This linked list has a start pointer of <b>3</b>. In what order are the items read?",
      "c": [
-      "8",
+      "Bea, Cal, Fay, Hal, Jo",
+      "Fay, Cal, Bea, Hal, Jo",
+      "Hal, Fay, Bea, Cal, Jo",
+      "Jo, Cal, Bea, Fay, Hal"
+     ],
+     "a": 2,
+     "e": "Start at index 3 and follow each pointer until it is null: Hal, Fay, Bea, Cal, Jo."
+    },
+    {
+     "q": "A hash table has 13 slots (0 to 12). The hash function is key % 13. In which slot is key 197 stored?",
+     "c": [
       "3",
-      "5",
+      "15",
+      "11",
       "2"
      ],
      "a": 3,
-     "e": "58 MOD 7 = 2 (the remainder after dividing)."
+     "e": "197 % 13 = 2 (the remainder after dividing)."
     },
     {
-     "q": "A hash table has 7 slots (0 to 6). The hash function is key MOD 7. In which slot is key 161 stored?",
+     "q": "A hash table has 10 slots (0 to 9). The hash function is key % 10. In which slot is key 129 stored?",
      "c": [
-      "0",
-      "7",
       "1",
-      "23"
-     ],
-     "a": 0,
-     "e": "161 MOD 7 = 0 (the remainder after dividing)."
-    },
-    {
-     "q": "A hash table has 11 slots (0 to 10) and uses key MOD 11 with linear probing. Keys 189, 66, 31 are already stored in slots 0, 2, 9. Key 211 is added. Which slot does it go in?",
-     "c": [
-      "2",
-      "4",
-      "3",
+      "12",
+      "9",
       "0"
      ],
      "a": 2,
-     "e": "211 MOD 11 = 2, which is taken, so try the next slots in turn until a free one is found: slot 3."
+     "e": "129 % 10 = 9 (the remainder after dividing)."
     },
     {
-     "q": "A hash table has 7 slots (0 to 6). The hash function is key MOD 7. In which slot is key 113 stored?",
+     "q": "A hash table has 13 slots (0 to 12) and uses key % 13 with linear probing. Keys 44, 105, 83 are already stored in slots 1, 5, 6. Key 83 is added. Which slot does it go in?",
      "c": [
-      "1",
-      "16",
-      "2",
+      "7",
+      "5",
+      "8",
       "6"
      ],
      "a": 0,
-     "e": "113 MOD 7 = 1 (the remainder after dividing)."
+     "e": "83 % 13 = 5, which is taken, so try the next slots in turn until a free one is found: slot 7."
     },
     {
-     "q": "A hash table has 13 slots (0 to 12) and uses key MOD 13 with linear probing. Keys 43, 49, 176 are already stored in slots 4, 7, 10. Key 140 is added. Which slot does it go in?",
+     "q": "A hash table has 7 slots (0 to 6). The hash function is key % 7. In which slot is key 79 stored?",
      "c": [
+      "3",
       "11",
-      "12",
-      "10",
-      "0"
+      "2",
+      "5"
+     ],
+     "a": 2,
+     "e": "79 % 7 = 2 (the remainder after dividing)."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Dee</td><td>2</td></tr><tr><td>1</td><td>Gus</td><td>0</td></tr><tr><td>2</td><td>Cal</td><td>4</td></tr><tr><td>3</td><td>Fay</td><td>1</td></tr><tr><td>4</td><td>Ivy</td><td>null</td></tr></tbody></table></div>This linked list has a start pointer of <b>3</b>. In what order are the items read?",
+     "c": [
+      "Fay, Gus, Dee, Cal, Ivy",
+      "Ivy, Cal, Dee, Gus, Fay",
+      "Dee, Gus, Cal, Fay, Ivy",
+      "Cal, Dee, Fay, Gus, Ivy"
      ],
      "a": 0,
-     "e": "140 MOD 13 = 10, which is taken, so try the next slots in turn until a free one is found: slot 11."
+     "e": "Start at index 3 and follow each pointer until it is null: Fay, Gus, Dee, Cal, Ivy."
     },
     {
-     "q": "A hash table has 13 slots (0 to 12). The hash function is key MOD 13. In which slot is key 196 stored?",
+     "q": "A hash table has 10 slots (0 to 9) and uses key % 10 with linear probing. Keys 55, 71, 147 are already stored in slots 1, 5, 7. Key 191 is added. Which slot does it go in?",
      "c": [
+      "0",
       "2",
-      "15",
-      "12",
+      "3",
       "1"
      ],
+     "a": 1,
+     "e": "191 % 10 = 1, which is taken, so try the next slots in turn until a free one is found: slot 2."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Hal</td><td>null</td></tr><tr><td>1</td><td>Dee</td><td>4</td></tr><tr><td>2</td><td>Ivy</td><td>0</td></tr><tr><td>3</td><td>Fay</td><td>1</td></tr><tr><td>4</td><td>Jo</td><td>2</td></tr></tbody></table></div>This linked list has a start pointer of <b>3</b>. In what order are the items read?",
+     "c": [
+      "Dee, Fay, Hal, Ivy, Jo",
+      "Fay, Dee, Jo, Ivy, Hal",
+      "Hal, Ivy, Jo, Dee, Fay",
+      "Hal, Dee, Ivy, Fay, Jo"
+     ],
+     "a": 1,
+     "e": "Start at index 3 and follow each pointer until it is null: Fay, Dee, Jo, Ivy, Hal."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Cal</td><td>null</td></tr><tr><td>1</td><td>Dee</td><td>2</td></tr><tr><td>2</td><td>Ali</td><td>4</td></tr><tr><td>3</td><td>Hal</td><td>1</td></tr><tr><td>4</td><td>Ivy</td><td>0</td></tr></tbody></table></div>This linked list has a start pointer of <b>3</b>. In what order are the items read?",
+     "c": [
+      "Cal, Dee, Ali, Hal, Ivy",
+      "Cal, Ivy, Ali, Dee, Hal",
+      "Ali, Cal, Dee, Hal, Ivy",
+      "Hal, Dee, Ali, Ivy, Cal"
+     ],
      "a": 3,
-     "e": "196 MOD 13 = 1 (the remainder after dividing)."
+     "e": "Start at index 3 and follow each pointer until it is null: Hal, Dee, Ali, Ivy, Cal."
     },
     {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Gus</td><td>null</td></tr><tr><td>1</td><td>Ivy</td><td>0</td></tr><tr><td>2</td><td>Jo</td><td>3</td></tr><tr><td>3</td><td>Eve</td><td>1</td></tr><tr><td>4</td><td>Hal</td><td>2</td></tr></tbody></table></div>This linked list has a start pointer of <b>4</b>. In what order are the items read?",
+     "q": "A hash table has 13 slots (0 to 12). The hash function is key % 13. In which slot is key 138 stored?",
      "c": [
-      "Eve, Gus, Hal, Ivy, Jo",
-      "Gus, Ivy, Jo, Eve, Hal",
-      "Hal, Jo, Eve, Ivy, Gus",
-      "Gus, Ivy, Eve, Jo, Hal"
+      "5",
+      "10",
+      "9",
+      "8"
      ],
-     "a": 2,
-     "e": "Start at index 4 and follow each pointer until it is null: Hal, Jo, Eve, Ivy, Gus."
+     "a": 3,
+     "e": "138 % 13 = 8 (the remainder after dividing)."
     },
     {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Ivy</td><td>3</td></tr><tr><td>1</td><td>Hal</td><td>0</td></tr><tr><td>2</td><td>Gus</td><td>1</td></tr><tr><td>3</td><td>Dee</td><td>null</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Gus</td><td>2</td></tr><tr><td>1</td><td>Eve</td><td>null</td></tr><tr><td>2</td><td>Dee</td><td>3</td></tr><tr><td>3</td><td>Bea</td><td>4</td></tr><tr><td>4</td><td>Jo</td><td>1</td></tr></tbody></table></div>This linked list has a start pointer of <b>0</b>. In what order are the items read?",
      "c": [
-      "Dee, Ivy, Hal, Gus",
-      "Dee, Gus, Hal, Ivy",
-      "Gus, Hal, Ivy, Dee",
-      "Ivy, Hal, Gus, Dee"
-     ],
-     "a": 2,
-     "e": "Start at index 2 and follow each pointer until it is null: Gus, Hal, Ivy, Dee."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Dee</td><td>2</td></tr><tr><td>1</td><td>Cal</td><td>3</td></tr><tr><td>2</td><td>Gus</td><td>1</td></tr><tr><td>3</td><td>Bea</td><td>4</td></tr><tr><td>4</td><td>Hal</td><td>null</td></tr></tbody></table></div>This linked list has a start pointer of <b>0</b>. In what order are the items read?",
-     "c": [
-      "Hal, Bea, Cal, Gus, Dee",
-      "Bea, Cal, Dee, Gus, Hal",
-      "Dee, Gus, Cal, Bea, Hal",
-      "Dee, Cal, Gus, Bea, Hal"
-     ],
-     "a": 2,
-     "e": "Start at index 0 and follow each pointer until it is null: Dee, Gus, Cal, Bea, Hal."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Gus</td><td>1</td></tr><tr><td>1</td><td>Eve</td><td>2</td></tr><tr><td>2</td><td>Ivy</td><td>null</td></tr><tr><td>3</td><td>Jo</td><td>0</td></tr></tbody></table></div>This linked list has a start pointer of <b>3</b>. In what order are the items read?",
-     "c": [
-      "Ivy, Eve, Gus, Jo",
-      "Jo, Gus, Eve, Ivy",
-      "Gus, Eve, Ivy, Jo",
-      "Eve, Gus, Ivy, Jo"
+      "Gus, Eve, Dee, Bea, Jo",
+      "Gus, Dee, Bea, Jo, Eve",
+      "Eve, Jo, Bea, Dee, Gus",
+      "Bea, Dee, Eve, Gus, Jo"
      ],
      "a": 1,
-     "e": "Start at index 3 and follow each pointer until it is null: Jo, Gus, Eve, Ivy."
+     "e": "Start at index 0 and follow each pointer until it is null: Gus, Dee, Bea, Jo, Eve."
     },
     {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Ali</td><td>4</td></tr><tr><td>1</td><td>Hal</td><td>0</td></tr><tr><td>2</td><td>Jo</td><td>1</td></tr><tr><td>3</td><td>Gus</td><td>null</td></tr><tr><td>4</td><td>Eve</td><td>3</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Gus</td><td>4</td></tr><tr><td>1</td><td>Cal</td><td>3</td></tr><tr><td>2</td><td>Fay</td><td>null</td></tr><tr><td>3</td><td>Bea</td><td>2</td></tr><tr><td>4</td><td>Dee</td><td>1</td></tr></tbody></table></div>This linked list has a start pointer of <b>0</b>. In what order are the items read?",
      "c": [
-      "Ali, Hal, Jo, Gus, Eve",
-      "Jo, Hal, Ali, Eve, Gus",
-      "Ali, Eve, Gus, Hal, Jo",
-      "Gus, Eve, Ali, Hal, Jo"
+      "Gus, Cal, Fay, Bea, Dee",
+      "Gus, Dee, Cal, Bea, Fay",
+      "Fay, Bea, Cal, Dee, Gus",
+      "Bea, Cal, Dee, Fay, Gus"
      ],
      "a": 1,
-     "e": "Start at index 2 and follow each pointer until it is null: Jo, Hal, Ali, Eve, Gus."
+     "e": "Start at index 0 and follow each pointer until it is null: Gus, Dee, Cal, Bea, Fay."
     }
    ]
   },
@@ -926,231 +926,231 @@
    "title": "Mixed practice",
    "items": [
     {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Ali</td><td>1</td></tr><tr><td>1</td><td>Bea</td><td>null</td></tr><tr><td>2</td><td>Hal</td><td>0</td></tr><tr><td>3</td><td>Gus</td><td>2</td></tr></tbody></table></div>This linked list has a start pointer of <b>3</b>. In what order are the items read?",
+     "q": "A hash table has 7 slots (0 to 6) and uses key % 7 with linear probing. Keys 109, 68, 25 are already stored in slots 4, 5, 6. Key 95 is added. Which slot does it go in?",
      "c": [
-      "Bea, Ali, Hal, Gus",
-      "Gus, Hal, Ali, Bea",
-      "Ali, Bea, Gus, Hal",
-      "Ali, Bea, Hal, Gus"
+      "4",
+      "0",
+      "5",
+      "1"
      ],
      "a": 1,
-     "e": "Start at index 3 and follow each pointer until it is null: Gus, Hal, Ali, Bea."
+     "e": "95 % 7 = 4, which is taken, so try the next slots in turn until a free one is found: slot 0."
     },
     {
-     "q": "Which is the best description of a tuple?",
+     "q": "A hash table has 10 slots (0 to 9). The hash function is key % 10. In which slot is key 172 stored?",
      "c": [
-      "an ordered set of items that cannot be changed once created",
-      "a last in, first out (LIFO) structure",
-      "a first in, first out (FIFO) structure",
-      "a fixed-size, ordered set of items of the same type"
-     ],
-     "a": 0,
-     "e": "A tuple: an ordered set of items that cannot be changed once created."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Jo</td><td>4</td></tr><tr><td>1</td><td>Fay</td><td>3</td></tr><tr><td>2</td><td>Cal</td><td>0</td></tr><tr><td>3</td><td>Ivy</td><td>null</td></tr><tr><td>4</td><td>Eve</td><td>1</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
-     "c": [
-      "Cal, Jo, Eve, Fay, Ivy",
-      "Ivy, Fay, Eve, Jo, Cal",
-      "Jo, Fay, Cal, Ivy, Eve",
-      "Cal, Eve, Fay, Ivy, Jo"
-     ],
-     "a": 0,
-     "e": "Start at index 2 and follow each pointer until it is null: Cal, Jo, Eve, Fay, Ivy."
-    },
-    {
-     "q": "A hash table has 7 slots (0 to 6) and uses key MOD 7 with linear probing. Keys 143, 85, 61 are already stored in slots 1, 3, 5. Key 164 is added. Which slot does it go in?",
-     "c": [
+      "2",
+      "8",
       "3",
+      "17"
+     ],
+     "a": 0,
+     "e": "172 % 10 = 2 (the remainder after dividing)."
+    },
+    {
+     "q": "Which is described here: a set of nodes connected by edges?",
+     "c": [
+      "a queue",
+      "a graph",
+      "a hash table",
+      "a linked list"
+     ],
+     "a": 1,
+     "e": "A graph: a set of nodes connected by edges."
+    },
+    {
+     "q": "A hash table has 11 slots (0 to 10) and uses key % 11 with linear probing. Keys 177, 160, 184 are already stored in slots 1, 6, 8. Key 129 is added. Which slot does it go in?",
+     "c": [
       "0",
-      "4",
-      "5"
-     ],
-     "a": 2,
-     "e": "164 MOD 7 = 3, which is taken, so try the next slots in turn until a free one is found: slot 4."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Jo</td><td>null</td></tr><tr><td>1</td><td>Ali</td><td>3</td></tr><tr><td>2</td><td>Fay</td><td>1</td></tr><tr><td>3</td><td>Eve</td><td>0</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
-     "c": [
-      "Ali, Eve, Fay, Jo",
-      "Jo, Ali, Fay, Eve",
-      "Fay, Ali, Eve, Jo",
-      "Jo, Eve, Ali, Fay"
-     ],
-     "a": 2,
-     "e": "Start at index 2 and follow each pointer until it is null: Fay, Ali, Eve, Jo."
-    },
-    {
-     "q": "A hash table has 10 slots (0 to 9). The hash function is key MOD 10. In which slot is key 70 stored?",
-     "c": [
       "10",
-      "7",
-      "1",
-      "0"
+      "8",
+      "9"
      ],
      "a": 3,
-     "e": "70 MOD 10 = 0 (the remainder after dividing)."
-    },
-    {
-     "q": "A hash table has 11 slots (0 to 10) and uses key MOD 11 with linear probing. Keys 171, 159, 33 are already stored in slots 0, 5, 6. Key 204 is added. Which slot does it go in?",
-     "c": [
-      "6",
-      "7",
-      "0",
-      "8"
-     ],
-     "a": 1,
-     "e": "204 MOD 11 = 6, which is taken, so try the next slots in turn until a free one is found: slot 7."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Cal</td><td>2</td></tr><tr><td>1</td><td>Eve</td><td>3</td></tr><tr><td>2</td><td>Bea</td><td>1</td></tr><tr><td>3</td><td>Dee</td><td>null</td></tr></tbody></table></div>This linked list has a start pointer of <b>0</b>. In what order are the items read?",
-     "c": [
-      "Dee, Eve, Bea, Cal",
-      "Cal, Eve, Bea, Dee",
-      "Bea, Cal, Dee, Eve",
-      "Cal, Bea, Eve, Dee"
-     ],
-     "a": 3,
-     "e": "Start at index 0 and follow each pointer until it is null: Cal, Bea, Eve, Dee."
-    },
-    {
-     "q": "A hash table has 7 slots (0 to 6). The hash function is key MOD 7. In which slot is key 151 stored?",
-     "c": [
-      "3",
-      "21",
-      "4",
-      "5"
-     ],
-     "a": 2,
-     "e": "151 MOD 7 = 4 (the remainder after dividing)."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Ivy</td><td>1</td></tr><tr><td>1</td><td>Jo</td><td>3</td></tr><tr><td>2</td><td>Hal</td><td>0</td></tr><tr><td>3</td><td>Bea</td><td>null</td></tr></tbody></table></div>This linked list has a start pointer of <b>2</b>. In what order are the items read?",
-     "c": [
-      "Bea, Jo, Ivy, Hal",
-      "Hal, Ivy, Jo, Bea",
-      "Bea, Hal, Ivy, Jo",
-      "Ivy, Jo, Hal, Bea"
-     ],
-     "a": 1,
-     "e": "Start at index 2 and follow each pointer until it is null: Hal, Ivy, Jo, Bea."
-    },
-    {
-     "q": "Which pair is NOT matched correctly?",
-     "c": [
-      "a stack – a last in, first out (LIFO) structure",
-      "a queue – a tree where each left child is smaller and each right child is larger",
-      "a linked list – items that each hold a pointer to the next item",
-      "a hash table – stores items at positions worked out by a hash function"
-     ],
-     "a": 1,
-     "e": "A queue: a first in, first out (FIFO) structure."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Cal</td><td>2</td></tr><tr><td>1</td><td>Gus</td><td>null</td></tr><tr><td>2</td><td>Hal</td><td>1</td></tr><tr><td>3</td><td>Dee</td><td>0</td></tr></tbody></table></div>This linked list has a start pointer of <b>3</b>. In what order are the items read?",
-     "c": [
-      "Dee, Cal, Hal, Gus",
-      "Cal, Dee, Gus, Hal",
-      "Gus, Hal, Cal, Dee",
-      "Cal, Gus, Hal, Dee"
-     ],
-     "a": 0,
-     "e": "Start at index 3 and follow each pointer until it is null: Dee, Cal, Hal, Gus."
+     "e": "129 % 11 = 8, which is taken, so try the next slots in turn until a free one is found: slot 9."
     },
     {
      "q": "Which is described here: a connected graph with a root and no cycles?",
      "c": [
-      "a tree",
       "a graph",
-      "a binary search tree",
-      "a linked list"
+      "a stack",
+      "a tree",
+      "a tuple"
      ],
-     "a": 0,
+     "a": 2,
      "e": "A tree: a connected graph with a root and no cycles."
     },
     {
-     "q": "A hash table has 7 slots (0 to 6) and uses key MOD 7 with linear probing. Keys 15, 33, 96 are already stored in slots 1, 5, 6. Key 159 is added. Which slot does it go in?",
+     "q": "A hash table has 7 slots (0 to 6). The hash function is key % 7. In which slot is key 72 stored?",
      "c": [
-      "5",
-      "6",
-      "1",
-      "0"
-     ],
-     "a": 3,
-     "e": "159 MOD 7 = 5, which is taken, so try the next slots in turn until a free one is found: slot 0."
-    },
-    {
-     "q": "Which is described here: an ordered set of items that cannot be changed once created?",
-     "c": [
-      "a linked list",
-      "an array",
-      "a tuple",
-      "a list"
-     ],
-     "a": 2,
-     "e": "A tuple: an ordered set of items that cannot be changed once created."
-    },
-    {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Jo</td><td>3</td></tr><tr><td>1</td><td>Hal</td><td>2</td></tr><tr><td>2</td><td>Ivy</td><td>0</td></tr><tr><td>3</td><td>Fay</td><td>null</td></tr></tbody></table></div>This linked list has a start pointer of <b>1</b>. In what order are the items read?",
-     "c": [
-      "Fay, Jo, Ivy, Hal",
-      "Jo, Hal, Ivy, Fay",
-      "Fay, Hal, Ivy, Jo",
-      "Hal, Ivy, Jo, Fay"
-     ],
-     "a": 3,
-     "e": "Start at index 1 and follow each pointer until it is null: Hal, Ivy, Jo, Fay."
-    },
-    {
-     "q": "A hash table has 7 slots (0 to 6) and uses key MOD 7 with linear probing. Keys 152, 117, 49 are already stored in slots 0, 5, 6. Key 173 is added. Which slot does it go in?",
-     "c": [
-      "5",
-      "1",
       "2",
-      "6"
-     ],
-     "a": 1,
-     "e": "173 MOD 7 = 5, which is taken, so try the next slots in turn until a free one is found: slot 1."
-    },
-    {
-     "q": "A hash table has 10 slots (0 to 9). The hash function is key MOD 10. In which slot is key 157 stored?",
-     "c": [
-      "7",
       "3",
-      "8",
-      "15"
+      "10",
+      "5"
      ],
      "a": 0,
-     "e": "157 MOD 10 = 7 (the remainder after dividing)."
+     "e": "72 % 7 = 2 (the remainder after dividing)."
     },
     {
-     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Eve</td><td>2</td></tr><tr><td>1</td><td>Hal</td><td>4</td></tr><tr><td>2</td><td>Fay</td><td>null</td></tr><tr><td>3</td><td>Dee</td><td>1</td></tr><tr><td>4</td><td>Gus</td><td>0</td></tr></tbody></table></div>This linked list has a start pointer of <b>3</b>. In what order are the items read?",
+     "q": "Which is the best description of an array?",
      "c": [
-      "Dee, Eve, Fay, Gus, Hal",
-      "Eve, Hal, Fay, Dee, Gus",
-      "Dee, Hal, Gus, Eve, Fay",
-      "Fay, Eve, Gus, Hal, Dee"
+      "a set of nodes connected by edges",
+      "a tree where each left child is smaller and each right child is larger",
+      "a fixed-size, ordered set of items of the same type",
+      "items that each hold a pointer to the next item"
      ],
      "a": 2,
-     "e": "Start at index 3 and follow each pointer until it is null: Dee, Hal, Gus, Eve, Fay."
+     "e": "An array: a fixed-size, ordered set of items of the same type."
     },
     {
-     "q": "A hash table has 11 slots (0 to 10) and uses key MOD 11 with linear probing. Keys 31, 79, 20 are already stored in slots 2, 9, 10. Key 152 is added. Which slot does it go in?",
+     "q": "A hash table has 7 slots (0 to 6). The hash function is key % 7. In which slot is key 87 stored?",
      "c": [
-      "1",
-      "9",
-      "10",
-      "0"
+      "4",
+      "12",
+      "7",
+      "3"
      ],
      "a": 3,
-     "e": "152 MOD 11 = 9, which is taken, so try the next slots in turn until a free one is found: slot 0."
+     "e": "87 % 7 = 3 (the remainder after dividing)."
+    },
+    {
+     "q": "Which is the best description of a list?",
+     "c": [
+      "a last in, first out (LIFO) structure",
+      "a fixed-size, ordered set of items of the same type",
+      "an ordered set of items that cannot be changed once created",
+      "an ordered set of items that can change size"
+     ],
+     "a": 3,
+     "e": "A list: an ordered set of items that can change size."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Cal</td><td>4</td></tr><tr><td>1</td><td>Dee</td><td>2</td></tr><tr><td>2</td><td>Ali</td><td>0</td></tr><tr><td>3</td><td>Eve</td><td>1</td></tr><tr><td>4</td><td>Jo</td><td>null</td></tr></tbody></table></div>This linked list has a start pointer of <b>3</b>. In what order are the items read?",
+     "c": [
+      "Jo, Cal, Ali, Dee, Eve",
+      "Ali, Cal, Dee, Eve, Jo",
+      "Cal, Dee, Ali, Eve, Jo",
+      "Eve, Dee, Ali, Cal, Jo"
+     ],
+     "a": 3,
+     "e": "Start at index 3 and follow each pointer until it is null: Eve, Dee, Ali, Cal, Jo."
+    },
+    {
+     "q": "A hash table has 13 slots (0 to 12). The hash function is key % 13. In which slot is key 95 stored?",
+     "c": [
+      "7",
+      "5",
+      "9",
+      "4"
+     ],
+     "a": 3,
+     "e": "95 % 13 = 4 (the remainder after dividing)."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Ali</td><td>2</td></tr><tr><td>1</td><td>Dee</td><td>null</td></tr><tr><td>2</td><td>Fay</td><td>1</td></tr><tr><td>3</td><td>Cal</td><td>0</td></tr></tbody></table></div>This linked list has a start pointer of <b>3</b>. In what order are the items read?",
+     "c": [
+      "Ali, Dee, Fay, Cal",
+      "Ali, Cal, Dee, Fay",
+      "Cal, Ali, Fay, Dee",
+      "Dee, Fay, Ali, Cal"
+     ],
+     "a": 2,
+     "e": "Start at index 3 and follow each pointer until it is null: Cal, Ali, Fay, Dee."
+    },
+    {
+     "q": "Which is the best description of a stack?",
+     "c": [
+      "a last in, first out (LIFO) structure",
+      "a connected graph with a root and no cycles",
+      "a set of nodes connected by edges",
+      "a tree where each left child is smaller and each right child is larger"
+     ],
+     "a": 0,
+     "e": "A stack: a last in, first out (LIFO) structure."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Gus</td><td>null</td></tr><tr><td>1</td><td>Cal</td><td>2</td></tr><tr><td>2</td><td>Bea</td><td>3</td></tr><tr><td>3</td><td>Hal</td><td>4</td></tr><tr><td>4</td><td>Dee</td><td>0</td></tr></tbody></table></div>This linked list has a start pointer of <b>1</b>. In what order are the items read?",
+     "c": [
+      "Gus, Dee, Hal, Bea, Cal",
+      "Cal, Bea, Hal, Dee, Gus",
+      "Bea, Cal, Dee, Gus, Hal",
+      "Gus, Cal, Bea, Hal, Dee"
+     ],
+     "a": 1,
+     "e": "Start at index 1 and follow each pointer until it is null: Cal, Bea, Hal, Dee, Gus."
+    },
+    {
+     "q": "A hash table has 7 slots (0 to 6) and uses key % 7 with linear probing. Keys 17, 14, 162 are already stored in slots 0, 1, 3. Key 24 is added. Which slot does it go in?",
+     "c": [
+      "4",
+      "0",
+      "3",
+      "5"
+     ],
+     "a": 0,
+     "e": "24 % 7 = 3, which is taken, so try the next slots in turn until a free one is found: slot 4."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Gus</td><td>2</td></tr><tr><td>1</td><td>Eve</td><td>3</td></tr><tr><td>2</td><td>Bea</td><td>1</td></tr><tr><td>3</td><td>Hal</td><td>null</td></tr></tbody></table></div>This linked list has a start pointer of <b>0</b>. In what order are the items read?",
+     "c": [
+      "Hal, Eve, Bea, Gus",
+      "Gus, Bea, Eve, Hal",
+      "Gus, Eve, Bea, Hal",
+      "Bea, Eve, Gus, Hal"
+     ],
+     "a": 1,
+     "e": "Start at index 0 and follow each pointer until it is null: Gus, Bea, Eve, Hal."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Ali</td><td>3</td></tr><tr><td>1</td><td>Hal</td><td>2</td></tr><tr><td>2</td><td>Cal</td><td>0</td></tr><tr><td>3</td><td>Bea</td><td>4</td></tr><tr><td>4</td><td>Fay</td><td>null</td></tr></tbody></table></div>This linked list has a start pointer of <b>1</b>. In what order are the items read?",
+     "c": [
+      "Ali, Bea, Cal, Fay, Hal",
+      "Ali, Hal, Cal, Bea, Fay",
+      "Hal, Cal, Ali, Bea, Fay",
+      "Fay, Bea, Ali, Cal, Hal"
+     ],
+     "a": 2,
+     "e": "Start at index 1 and follow each pointer until it is null: Hal, Cal, Ali, Bea, Fay."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Gus</td><td>3</td></tr><tr><td>1</td><td>Fay</td><td>null</td></tr><tr><td>2</td><td>Dee</td><td>1</td></tr><tr><td>3</td><td>Cal</td><td>2</td></tr></tbody></table></div>This linked list has a start pointer of <b>0</b>. In what order are the items read?",
+     "c": [
+      "Gus, Fay, Dee, Cal",
+      "Cal, Dee, Fay, Gus",
+      "Gus, Cal, Dee, Fay",
+      "Fay, Dee, Cal, Gus"
+     ],
+     "a": 2,
+     "e": "Start at index 0 and follow each pointer until it is null: Gus, Cal, Dee, Fay."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Ivy</td><td>null</td></tr><tr><td>1</td><td>Cal</td><td>2</td></tr><tr><td>2</td><td>Fay</td><td>4</td></tr><tr><td>3</td><td>Gus</td><td>0</td></tr><tr><td>4</td><td>Jo</td><td>3</td></tr></tbody></table></div>This linked list has a start pointer of <b>1</b>. In what order are the items read?",
+     "c": [
+      "Ivy, Gus, Jo, Fay, Cal",
+      "Cal, Fay, Jo, Gus, Ivy",
+      "Ivy, Cal, Fay, Gus, Jo",
+      "Cal, Fay, Gus, Ivy, Jo"
+     ],
+     "a": 1,
+     "e": "Start at index 1 and follow each pointer until it is null: Cal, Fay, Jo, Gus, Ivy."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Index</th><th>Data</th><th>Pointer</th></tr></thead><tbody><tr><td>0</td><td>Bea</td><td>3</td></tr><tr><td>1</td><td>Cal</td><td>0</td></tr><tr><td>2</td><td>Ali</td><td>4</td></tr><tr><td>3</td><td>Gus</td><td>2</td></tr><tr><td>4</td><td>Hal</td><td>null</td></tr></tbody></table></div>This linked list has a start pointer of <b>1</b>. In what order are the items read?",
+     "c": [
+      "Cal, Bea, Gus, Ali, Hal",
+      "Hal, Ali, Gus, Bea, Cal",
+      "Bea, Cal, Ali, Gus, Hal",
+      "Ali, Bea, Cal, Gus, Hal"
+     ],
+     "a": 0,
+     "e": "Start at index 1 and follow each pointer until it is null: Cal, Bea, Gus, Ali, Hal."
     }
    ]
   }
  ],
  "pdf_url": "",
  "sort": 6,
- "updated": "2026-12-08",
+ "updated": "2026-12-07",
  "country": "ie",
  "subject": "computing",
  "grade": "sixth-year"

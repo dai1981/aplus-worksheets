@@ -1,0 +1,251 @@
+# Junior Cycle Coding (short course) and Leaving Certificate Computer Science, Ireland. Written for the Irish units, with Irish places, laws and numbers.
+[first-year]
+python-iteration | cd:py:wh cd:py:for vl:rng:py | trace
+ line The match clock should count down from 3 to 1. Tap the <b>bug</b>. => mins = 3 ¶ while mins > 0: ¶   print(mins) ¶   *mins = mins + 1 ¶ print("Full time") ! mins never gets to 0, so full time never comes. Take 1 away. | You want the 24 counties of the first round, numbered 1 to 24. Tap the <b>bug</b>. => print("Draw") ¶ *for n in range(1, 24): ¶   print("County", n) ! range stops before its second number: write range(1, 25). | Tap the line that runs <b>only once</b>. => for lap in range(4): ¶   print("Run") ¶   print("Drink") ¶ *print("Home") ! It is not indented, so it waits until the loop has ended.
+ sort Which loop would you pick? | for: the number is known = 15 players on a team; every day in December; each letter of your name | while: wait until something happens = until the bus comes; until the kettle boils; until the password is right
+ fm The loop is <b>for i in range({a}, {b}, 2)</b>. How many rounds are there? | a = 0..4/2 | b = 8..20/2 | x = Rounds; 0; 12; 1; | f = (b-a)/2 | k = from {a}; steps of 2; stop before {b} | e = From {a} to {b} is {b} − {a}, and steps of 2 make that {x} rounds.
+python-lists | ix:py:last ix:py cd:py:list | list:zero
+ line stops is ["Heuston", "Kildare", "Athlone"]. Tap the line that makes it <b>longer</b>. => print(stops[2]) ¶ stops[0] = "Newbridge" ¶ *stops.append("Galway") ¶ print(len(stops)) ! append puts one more item at the end. The others only read or replace. | Tap the line that <b>crashes</b>. => goals = [2, 0, 3, 1, 1] ¶ print(goals[0]) ¶ print(goals[4]) ¶ *print(goals[5]) ! Five items have the indexes 0 to 4. | Tap the line that finds the <b>total</b>. => goals = [2, 0, 3] ¶ print(max(goals)) ¶ print(len(goals)) ¶ *print(sum(goals)) ! sum adds up the items, len only counts them.
+ fm A list holds the {n} counties of a province. What is the index of the <b>second last</b> one? | n = 5,6,9,12 | x = Index; 0; 12; 1; | f = n-2 | k = {n} items | e = The last index is {n} − 1, so the one before it is {x}.
+ pick names = ["Aoife", "Cian", "Saoirse", "Fionn"]. Which give {g}? | Saoirse = names[2]; names[-2] | Fionn = names[3]; names[-1]; names[len(names) - 1] | -an error = names[4]; names[10]
+searching-algorithms | bs:15 bs:7 | search
+ sort Is binary search allowed here? | Yes: it is in order = the index of a book; raffle numbers sorted by size; the Irish dictionary | No: it is in any order = coats on a pile; the queue at the chipper; cards after shuffling
+ fm Linear search looks for a name in a list of {n}. How many checks does it make if the name is <b>not there</b>? | n = 8,12,20,30 | x = Checks; 0; 40; 1; | f = n | k = {n} names | e = It can only be sure after it has looked at all {x}.
+ cv searchgrow
+ order Binary search, one round. Put the steps in order. | find the middle of what is left > compare it with the target > throw away the half that cannot contain it > start again with the other half
+sorting-algorithms | srt:ins:5 srt:bub:5 | sorting
+ pick You sort hurleys by length on the grass. Which moves belong to {g}? | bubble sort = compare two neighbours; swap them if the left one is longer; walk the whole row again | insertion sort = pick up the next hurley; slide it left into its place; the left part is always finished
+ fm Bubble sort: after <b>{p} passes</b> over {n} numbers, how many are sure to be in their final place? | n = 6..12/1 | p = 1..4/1 | x = Numbers; 0; 12; 1; | f = p | k = {n} numbers; {p} passes | e = Each pass carries one more large number to the end, so {x}.
+ sort Has the list been merged correctly? | Correct = [1, 4] + [2, 3] = 1, 2, 3, 4; [5] + [9] = 5, 9; [2, 8] + [3] = 2, 3, 8 | Wrong = [1, 4] + [2, 3] = 1, 4, 2, 3; [7] + [6] = 7, 6; [1, 9] + [4] = 4, 1, 9
+binary-addition-and-hexadecimal | badd:8 hx:dec hx:bin badd:8:of | bits:hex
+ pick Which are the same number as {g}? | hex 2A = 42; 2 × 16 + 10; 101010 | hex FF = 255; 15 × 16 + 15; 11111111 | -neither = 210; 1515; 2 + 10
+ fm The green of a web page is written with the hex digits <b>{a}0</b>. What is that in decimal? | a = 2..9/1 | x = Decimal; 0; 160; 16; | f = a*16 | k = {a}0 in hex | e = The left digit counts sixteens: {a} × 16 = {x}.
+ sort Adding one more: does this byte overflow? | No, there is room = 11111110; 01111111; 10000000 | Yes, it falls back to 0 = 11111111; the byte for 255; hex FF
+representing-images-and-sound | px:5 px:6 | pixels:depth
+ fm A crest is drawn on a grid of {w} × {w} pixels with {d} bits for each pixel. How many <b>bytes</b> is that? (8 bits = 1 byte) | w = 16,32 | d = 1,2,4 | x = Bytes; 0; 520; 8; | f = w*w*d/8 | k = {w} × {w}; {d} bits | e = {w} × {w} × {d} ÷ 8 = {x} bytes.
+ fm Your crest needs {c} different colours. What is the smallest colour depth? | c = 2,3,4,6,8,12,16 | x = Bits per pixel; 0; 6; 1; | f = Math.ceil(Math.log2(c)) | k = {c} colours | e = {x} bits give 2 to the power of {x} colours, which is enough for {c}.
+ ud You record a tin whistle at 44,100 samples a second instead of 22,050 => size of the file u; high notes that are kept u; length of the tune s ! Twice as many samples follow the fast waves of the high notes.
+boolean-logic-and-logic-gates | gt:1 gt:2 tt:g:1 tt:g:2 | logic
+ pick Which behave like {g}? | an AND gate = the ferry sails: calm sea and crew on board; a lift: doors shut and button pressed | an OR gate = school closes: red wind warning or no heating; an alarm: smoke or heat; a doorbell with two buttons | a NOT gate = the light comes on when it is not bright; the fridge light: on when the door is not shut
+ sort Rain = 1, Match = 0. What is the result? | 1 = Rain OR Match; NOT Match; Rain AND NOT Match | 0 = Rain AND Match; NOT Rain; NOT (Rain OR Match)
+html-and-css | | parts
+ spot webpage_ie
+ spot url_ie
+ line The club wants its heading in the middle. Tap the line that <b>does nothing useful</b> for that. => h1 { ¶   text-align: center; ¶   *color: maroon; ¶ } ! color changes the colour of the text. text-align puts it in the middle. | The picture does not show. Tap the <b>mistake</b>. => <h1>Our team</h1> ¶ <p>Under 14s</p> ¶ *<img scr="team.jpg" alt="The team"> ! It should be src, short for source. | Tap the line that a <b>screen reader</b> reads aloud for a blind visitor in place of the picture. => <img src="pitch.jpg" ¶ *alt="The new pitch in June" ¶ width="400"> ! alt is short for alternative text. Every picture needs it.
+ sort HTML or CSS? | HTML = it says what is a heading; it holds the words; it links to another page | CSS = it says how big a heading is; it holds the club colours; it moves the menu to the side
+cyber-security | cz:crack | wheel
+ spot phish_ie
+ pick A text says your parcel is stuck and €1.99 is due. Which are {g}? | warning signs = you are not waiting for a parcel; the link is not anpost.com; it says you have one hour | good reactions = ask a parent; open the real app yourself; report it and delete it
+ fm A password uses only small letters and has {n} of them. Each letter can be one of 26. By how many times do the possibilities grow if you add <b>one</b> more letter? | n = 6,8,10 | x = Times; 0; 40; 1; | f = 26 | k = {n} letters | e = Every old password can now end in any of 26 letters: {x} times as many.
+[second-year]
+python-functions | cd:py:fn cd:py:fn:fl | trace
+ spot func_ie
+ line The bill should use the answer. Tap the line that must be <b>changed</b>. => def toll(cars): ¶   cost = cars * 2 ¶   *print(cost) ¶ day = toll(9) + 5 ! toll gives nothing back, so + 5 fails. Use return cost. | Tap the line where the function is <b>called</b>. => def greet(name): ¶   return "Dia duit, " + name ¶ *msg = greet("Niamh") ¶ print(msg) ! The def lines only teach Python the function. It runs here. | Tap the line that <b>never</b> runs. => def points(goals, pts): ¶   return goals * 3 + pts ¶   *print("Done") ¶ print(points(2, 11)) ! return leaves the function at once.
+ fm <b>def points(g, p): return g * 3 + p</b>. What is points({g}, {p})? | g = 0..4/1 | p = 5..18/1 | x = Points; 0; 32; 1; | f = g*3+p | k = goals {g}; points {p} | e = {g} × 3 + {p} = {x}. In hurling and football a goal is worth 3 points.
+python-strings-and-data-types | ix:py ix:py:sl ix:py:neg | list:slice
+ pick Which should be stored as {g}? | a string = an Eircode; a phone number that starts with 087; the name of a townland | an int = the number of goals; the number of pupils on a bus | a float = the height of a wave in metres; a price in euro | a bool = is the shop open?; has she paid?
+ line Tap the line with the <b>TypeError</b>. => year = 2026 ¶ *print("All-Ireland " + year) ¶ print(year + 1) ! Text and a number cannot be joined with +. Write str(year). | Tap the line that prints <b>Kil</b>. => town = "Kilkenny" ¶ print(town[3]) ¶ *print(town[0:3]) ¶ print(town[3:]) ! From index 0 up to, but not including, 3. | input() gives text. Tap the line that turns it into a <b>number</b>. => text = input("Age? ") ¶ *age = int(text) ¶ print(age + 1) ! int is the cast. Without it, age + 1 would fail.
+ fm How many characters has the string <b>"{w}"</b>? | w = Cork,Tralee,Dún Laoghaire,Birr,Ennis,Letterkenny | x = len; 0; 16; 1; | f = w.length | e = Count everything between the quotes, the space too: {x}.
+text-units-and-compression | px:7:rle px:6:rle | pixels:paint
+ fm In Unicode <b>A</b> has the code 65. Which code has <b>{l}</b>? | l = D,G,K,N,S,W,Z | x = Code; 60; 95; 1; | f = l.charCodeAt(0) | k = A = 65 | e = Count on from A: {l} has the code {x}.
+ sort ASCII has 128 characters, enough for English. Which need Unicode? | ASCII is enough = Galway; 1916; # | Unicode is needed = Gaillimh agus fáilte; Seán; ☘
+ order Put them in order, smallest first. | one character > a page of text > a small photo in a chat > a song > a film
+ ud You save a photo as a JPEG with lower quality => size of the file d; detail you can get back later d; width in pixels s ! Lossy: what is thrown away is gone for good.
+the-cpu-and-memory | | parts
+ spot cpureg_ie - mar,mdr,acc
+ sort What happens in a power cut? | It is lost = the essay you have not saved; the tabs in RAM; what is in cache | It is kept = the photos on the SSD; the start-up program in ROM; the file you saved
+ order One turn of the cycle. Put it in order. | fetch the instruction from RAM > decode what it means > execute it > go on to the next one
+ fm A processor does {g} billion cycles a second. How many <b>billion</b> does it do in {s} seconds? | g = 2,3,4,5 | s = 3..8/1 | x = Billion cycles; 0; 40; 1; | f = g*s | k = {g} GHz; {s} s | e = {g} × {s} = {x} billion.
+networks-and-protocols | nw:route nw:cut pk | network
+ spot cable_ie
+ pick Which protocols are used {g}? | to load a page = HTTP; HTTPS | to send or collect mail = SMTP; IMAP; POP | to split, number and address packets = TCP; IP
+ sort Star or mesh? | Star = every cable goes to one switch; if the middle fails, all is quiet; common in a school | Mesh = there is a way round a cut; many links between the devices; the internet is built like this
+databases-and-sql | db:sql:1 db:sql:or db:sql:and | cells
+ spot table_ie
+ line Tap the line that chooses the <b>columns</b>. => *SELECT name, light_m ¶ FROM lighthouses ¶ WHERE light_m > 45 ! WHERE chooses the rows, SELECT the columns. | The query should show every lighthouse in Donegal <b>and</b> Clare. Tap the mistake. => SELECT name ¶ FROM lighthouses ¶ *WHERE county = "Donegal" AND county = "Clare" ! No lighthouse is in two counties. It must be OR. | Tap the line that says <b>where the data is</b>. => SELECT * ¶ *FROM lighthouses ¶ WHERE county = "Cork" ! FROM is followed by the name of the table.
+encryption | cz:s cz:crack cz:crack | wheel
+ fm A Caesar cipher has the key {n}. How many places do you turn <b>back</b> to read the message? | n = 1..25/1 | x = Places; 0; 26; 1; | f = n | k = key {n} | e = Going back {x} places undoes going forward {n}.
+ pick Which are {g}? | plaintext = meet me at the pier; the message before encryption | ciphertext = phhw ph dw wkh slhu; what a thief on the line would see | -the key = 3; the secret both people share
+ sort Encrypted on the way? | Yes = a page with https; a chat with end-to-end encryption; your bank’s app | No = a postcard; a page with http; a shout across the yard
+[third-year]
+systems-architecture | | parts
+ spot cpureg_ie
+ order From memory to the CPU: put the steps in order. | copy the PC into the MAR > look up that address in memory > the instruction lands in the MDR > the PC moves on by 1 > the control unit decodes it
+ pick Which are an embedded system {g}? | on a farm = the computer in a milking robot; a collar that counts how much a cow chews | at home = the program in a washing machine; the controller of the heating | -not embedded = a laptop; a school server
+ ud A new CPU has more cache and the same clock speed => trips to slow RAM d; cycles per second s; speed of most programs u ! What was used a moment ago is often needed again, and cache has it at hand.
+memory-and-storage | | parts
+ spot storage_ie
+ fm How many photos of {m} MB fit on a card of {g} GB? (1 GB = 1,000 MB) | m = 2,4,5,8 | g = 4,8,16 | x = Photos; 0; 8000; 100; | f = g*1000/m | k = {g} GB; {m} MB each | e = {g} × 1,000 ÷ {m} = {x}.
+ sort Volatile or not? | Volatile: empty without power = RAM; cache; the registers | Non-volatile: it stays = ROM; an SSD; a hard disk
+ pick What would you choose for {g}? | a camera on a drone = an SD card; flash memory; something light with no moving parts | the backup of a hospital = magnetic tape; a hard disk in another building; a lot of space for little money
+units-binary-and-hexadecimal | bin:8 hx:bin hx:dec | bits:hex
+ order Smallest first. | bit > nibble > byte > kilobyte > megabyte > gigabyte > terabyte
+ fm A message has {n} bytes. How many <b>nibbles</b> is that? | n = 5..24/1 | x = Nibbles; 0; 50; 1; | f = n*2 | k = {n} bytes; a nibble is 4 bits | e = A byte is two nibbles: {n} × 2 = {x}.
+ pick Which are worth {g}? | decimal 160 = A0 in hex; 10100000; 10 × 16 | decimal 90 = 5A in hex; 1011010; 5 × 16 + 10 | -neither = 160 in hex; 90 in hex
+binary-addition-and-shifts | badd:8 shl:l shl:r badd:8:of | bits:shift
+ fm {v} is shifted <b>{n} places to the left</b>. What is the new value? | v = 3,5,6,7 | n = 1..4/1 | x = Value; 0; 120; 1; | f = v*Math.pow(2,n) | k = value {v}; left {n} | e = Doubling {n} times: {v} becomes {x}.
+ sort Does this sum still fit into 8 bits (0 to 255)? | It fits = 100 + 150; 200 + 55; 127 + 127 | Overflow = 200 + 60; 128 + 128; 255 + 1
+characters-images-and-sound | px:7 px:6 | pixels:depth
+ fm A sean-nós song lasts {s} seconds. It is recorded with {r} thousand samples a second and 2 bytes for each. How many <b>kilobytes</b>? | s = 10,20,30 | r = 8,16,44 | x = Kilobytes; 0; 2700; 20; | f = r*2*s | k = {r} kHz; 2 bytes; {s} s | e = {r} × 2 × {s} = {x} kB, because the thousands are already in the kilo.
+ pick Which are {g}? | metadata of a photo = where it was taken; the date; its width and height | -the picture itself = the colour of each pixel; the blue of the sky; the bits of row 1
+ ud You draw the same logo with 8 bits a pixel instead of 1 => colours to choose from u; size of the file u; number of pixels s ! 256 colours instead of 2, but eight times the bits.
+ fm A code has {b} bits for each character. How many characters can it tell apart? | b = 5,6,7,8 | x = Characters; 0; 256; 4; | f = Math.pow(2,b) | k = {b} bits | e = 2 to the power of {b} = {x}.
+compression | px:6:rle px:7:rle | pixels:paint
+ sort Lossy or lossless? | Lossy will do = music for the bus; a holiday video; a photo for a chat | It must be lossless = your Python project; an X-ray in a hospital; the text of a will
+ fm A file of {a} MB is squeezed to {p} % of its size. How many MB is it now? | a = 20,40,60,80 | p = 10,25,50 | x = MB; 0; 40; 1; | f = Math.round(a*p/100) | k = {a} MB; {p} % | e = {p} % of {a} is {x} MB.  | no = a*p%100!=0
+ pick Run-length encoding. Which rows get {g}? | shorter = WWWWWW; BBBWWW; WWBBBB | longer = WBWBWB; BWBBWB; BWWBWB
+networks-and-topologies | nw:cut nw:route nw:reach | network
+ spot topo_ie
+ spot schoolnet_ie
+ fm A film has {m} megabits. The line carries {b} megabits a second. How many <b>seconds</b> does the download take? | m = 600,1200,2400 | b = 30,60,100 | x = Seconds; 0; 80; 1; | f = m/b | k = {m} Mb; {b} Mb/s | e = {m} ÷ {b} = {x} s.
+ ud The house at the end of the road changes from the old copper line to fibre => bandwidth u; effect of the distance d ! Light in glass loses very little on the way. That is the idea of the National Broadband Plan.
+protocols-and-layers | pk nw:route | parts
+ spot layers_ie
+ spot packet_ie
+ sort Which address is it? | IP address: changes with the network = 192.168.1.14; you get one from the router; a router reads it to choose the way | MAC address: stays with the card = A4:5E:60:C2:19:7F; six pairs of hex digits; given in the factory
+ order You open a page. Put it in order. | DNS finds the IP address > the browser asks for the page with HTTPS > the page comes back in packets > TCP puts them in order > the browser draws the page
+network-security | cz:crack | wheel
+ spot phish_ie
+ pick In 2021 ransomware stopped the computers of the health service. Which measures help {g}? | to keep it out = updates; training against phishing; two-factor log-in | to get going again = a backup that is not on the network; a plan on paper; staff who practised for it
+ sort Who or what is attacked? | The person = a phone call from “the bank”; a mail with a false invoice; a USB key left in the car park | The system = trying every password; flooding a server with requests; SQL typed into a form
+ fm A lock-out allows {n} tries every {m} minutes. How many tries does a thief get in <b>an hour</b>? | n = 3,5,10 | m = 10,15,30 | x = Tries; 0; 60; 1; | f = n*60/m | k = {n} tries; every {m} min | e = 60 ÷ {m} × {n} = {x}. Without the lock-out it could be millions.
+systems-software | pa pa | parallel
+ pick Which are jobs of {g}? | the operating system = sharing out memory; starting and stopping programs; talking to the printer through a driver; folders and files | utility software = checking for malware; squeezing files into a zip; making a backup
+ order You press print. Put it in order. | the program hands the page to the operating system > the page waits in a queue > the driver translates it for the printer > the printer prints it
+ sort Full or incremental backup? | Full = everything is copied each time; it is simple to restore; it takes long | Incremental = only what is new is copied; it is quick; to restore you need several copies
+ethical-legal-and-environmental-impacts | | tree
+ spot dc_ie
+ pick Which belong to {g}? | your rights under the GDPR = see what is stored about you; have mistakes put right; ask for data to be deleted | offences under the 2017 Act = get into a system without permission; put malware on it; block it with false traffic
+ sort Open source or proprietary? | Open source = Python; anyone may read the code; you may change it and pass it on | Proprietary = the code is a secret; you pay for a licence; only the owner may change it
+ tree Is it personal data? | Is there a legal reason to use it? | Is it somebody’s creative work? | use it, but only for that purpose; stop: the GDPR does not allow it; check the licence first; go ahead
+[fifth-year]
+computational-thinking-and-algorithms | fl fl | tree
+ spot flow_ie
+ pick An app sells seats on the ferry to Inis Oírr. Which are {g}? | inputs = the day; how many people; the card number | processes = check that seats are left; add up the price | outputs = the ticket; a message that the boat is full
+ sort Abstraction for the ferry app: keep it or leave it out? | Keep = departure time; free seats; price for a child | Leave out = the colour of the boat; the captain’s name; the depth of the sea
+ tree Is the wind warning red? | Is the crew complete? | Are any seats sold? | cancel and pay back; cancel and pay back; sail; stay in the harbour
+searching-and-sorting-algorithms | srt:sel:6 srt:ins:6 srt:bub:6 bs:15 | sorting
+ pick The specification names four sorts. Which facts fit {g}? | quicksort = it picks a pivot; smaller items go to one side, larger to the other; it calls itself on both parts | simple (selection) sort = it looks for the smallest item left; it swaps it to the front; it makes few swaps
+ cv searchgrow
+ fm Binary search on {n} sorted items: how many checks are needed at most? | n = 100,500,1000,1000000 | x = Checks; 0; 24; 1; | f = Math.floor(Math.log2(n))+1 | k = {n} items | e = Keep halving {n}: after {x} checks nothing is left.
+trace-tables-and-pseudocode | cd:py:wh cd:py:for cd:py:nest | trace
+ line Tap the line where total becomes <b>12</b>. => total = 3 ¶ n = 4 ¶ n = n + 1 ¶ *total = total * n - 3 ¶ n = total ! n is 5 by then: 3 × 5 − 3 = 12. | The average of the list comes out wrong. Tap the <b>logic error</b>. => total = 0 ¶ for v in [4, 6, 8]: ¶   total = total + v ¶ *mean = total / 2 ¶ print(mean) ! There are three values. Use len of the list, not 2. | Tap the line that decides <b>how many</b> rounds there are. => k = 1 ¶ *while k < 100: ¶   k = k * 3 ¶   print(k) ! k is 1, 3, 9, 27, 81: five rounds.
+ order Turn an idea into a working program. | say the problem in your own words > write pseudocode > trace it by hand with small numbers > write it in Python > test it
+programming-fundamentals | cd:py:div cd:py:if cd:py:wh vl:rng:py | trace
+ fm What is <b>{a} % {b}</b>? | a = 15..70/1 | b = 4..9/1 | x = Remainder; 0; 9; 1; | f = a%b | k = {a} % {b} | e = Take {b} out of {a} as often as you can: {x} is left.
+ fm {a} pupils go by minibus, {b} in each. How many are <b>full</b>: {a} // {b}? | a = 20..75/1 | b = 8,12,16 | x = Full buses; 0; 10; 1; | f = Math.floor(a/b) | k = {a} // {b} | e = {a} // {b} = {x}. The rest need one more bus, but // does not count it.
+ sort Which construct is it? | Selection = if … elif … else; a choice; it runs one branch | Iteration = for …; while …; it can run the same lines again
+ line The shop gives 10 % off from €50 upwards. Tap the <b>mistake</b>. => price = 50 ¶ *if price > 50: ¶   price = price * 0.9 ¶ print(price) ! €50 itself should count. Use >= 50.
+data-types-and-string-handling | ix:py:sl ix:py:last ix:py:neg | list:slice
+ pick The specification lists the data types. Which are {g}? | an integer = 32; -7 | a real number (float) = 3.5; -0.25; 7.0 | a string = "32"; "D02 X285" | a Boolean = True; 5 > 3
+ line code = "A65 F4E2". Tap the line that gives the <b>routing key</b> A65. => print(code[4:]) ¶ *print(code[:3]) ¶ print(code[3]) ¶ print(code[0]) ! The first three characters say which post town it is. | Tap the line that prints <b>7</b>. => print("3" + "4") ¶ *print(int("3") + int("4")) ¶ print("3" * 4) ! "3" + "4" is the string 34. | Tap the line that gives a <b>Boolean</b>. => len("Sligo") ¶ "Sligo".upper() ¶ *"go" in "Sligo" ! The answer to a question with in is True or False.
+ fm s has {n} characters. How many characters does <b>s[2:{b}]</b> give? | n = 9,10,12 | b = 4..8/1 | x = Characters; 0; 10; 1; | f = b-2 | k = s[2:{b}] | e = {b} − 2 = {x}. The end is not included.
+arrays-and-file-handling | ix:py:2d cd:py:list ix:py:last | list:grid
+ line The rainfall file should be read line by line. Tap the <b>mistake</b>. => *f = open("rain.txt", "w") ¶ for line in f: ¶   print(line.strip()) ¶ f.close() ! "w" empties the file. To read, use "r". | seats has 4 rows and 10 columns. Tap the line that <b>crashes</b>. => seats[0][0] = "A" ¶ seats[3][9] = "B" ¶ *seats[4][1] = "C" ! The rows are 0 to 3. | Tap the line that <b>adds</b> to the end of the file and keeps the old data. => f = open("log.txt", "r") ¶ f = open("log.txt", "w") ¶ *f = open("log.txt", "a") ! "a" is for append.
+ fm A list of lists has {r} rows with {c} items in each. How many items are there? | r = 3..9/1 | c = 4..12/1 | x = Items; 0; 108; 1; | f = r*c | k = {r} rows; {c} columns | e = {r} × {c} = {x}.
+sql-and-records | db:sql:and db:sql:or db:sql:1 | cells
+ spot table_ie
+ line Tap the line that should be <b>OR</b>: you want stations with rain over 30 mm or wind over 90 km/h. => SELECT station ¶ FROM weather ¶ WHERE rain > 30 ¶ *AND wind > 90 ! With AND a station needs both at once. | Tap the line that sorts by <b>rain, wettest first</b>. => SELECT station, rain ¶ FROM weather ¶ *ORDER BY rain DESC ! DESC is short for descending. | Tap the line that leaves out <b>half the table</b>. => SELECT * ¶ FROM weather ¶ *WHERE rain > 10 ! WHERE keeps only the rows that pass the test.
+ pick Records of a weather station. Which type fits {g}? | a string = the name of the station; the Eircode | a real number = the rainfall in mm; the temperature | a Boolean = is the sensor working?; has the battery been changed?
+subprograms-and-random-numbers | cd:py:fn vl:rnd:py cd:py:fl | random
+ spot func_ie
+ fm <b>random.randint(1, {n})</b>: how many different results are possible? | n = 6,10,20,47 | x = Results; 0; 50; 1; | f = n | k = 1 to {n} | e = Both ends count: {x}. With 47 it could be a ball in the Lotto.
+ sort Is the variable local or global? | Local = made inside a def; gone when the function ends; the parameter | Global = made at the left margin; every function can read it; stays until the program ends
+ line Tap the line that causes the <b>NameError</b>. => def area(w, h): ¶   size = w * h ¶   return size ¶ a = area(3, 5) ¶ *print(size) ! size lives only inside the function. Print a. | Tap the line that <b>starts</b> a simulation of 100 throws. => import random ¶ sixes = 0 ¶ *for t in range(100): ¶   if random.randint(1, 6) == 6: ¶     sixes += 1 ! Everything inside the loop is done 100 times.
+producing-robust-programs | cd:py:if | trace
+ zone too small:25; accepted (12 to 18):50; too big:25 | A form for a youth club takes ages 12 to 18. Where does <b>12</b> belong? => accepted (12 to 18) ! 12 is a boundary value and still allowed. | A form for a youth club takes ages 12 to 18. Where does <b>19</b> belong? => too big ! 19 is the first value above the boundary. | A form for a youth club takes ages 12 to 18. Where does <b>11</b> belong? => too small ! 11 is one below the boundary: the most useful test of all. | ends = low; high
+ pick The specification names three levels of test. Which are {g}? | a unit test = check one function alone; vat(100) gives 23 | a function test = does the search screen do what the plan says?; go through one feature with a checklist | a system test = try the finished program from start to end; let real users work with all of it
+ sort What kind of error is it? | Syntax error: Python will not start = a missing colon; an opening bracket and no closing one; whlie x > 0: | Logic error: it runs, but wrongly = < instead of <=; adding where you should subtract; an average that is too big | !A run-time error is a third kind: it stops half way, for example 10 / 0.
+boolean-logic | gt:2 tt:py:2 gt:2 tt:g:2 | logic:two
+ fm A circuit has {n} inputs. How many rows has its truth table? | n = 1..5/1 | x = Rows; 0; 32; 1; | f = Math.pow(2,n) | k = {n} inputs | e = Every new input doubles the rows: {x}.
+ sort age = 17, member = True. What is it? | True = age >= 16 and member; age < 12 or member; not (age > 18) | False = age > 17; member and age < 16; not member
+programming-languages-and-ides | cd:py:seq | parts
+ spot ide_ie
+ sort Compiler or interpreter? | Compiler = translates the whole program first; makes a file you can run without it; lists all the errors it finds | Interpreter = works line by line; stops at the first error; must be there each time the program runs
+ order From people to machine: put the languages in order. | a sentence in English > Python > assembly language > machine code
+processors-and-architecture | pa pa | parallel
+ spot cpureg_ie
+ pick Which jobs suit {g}? | many cores at once = each frame of a film; the same sum for a million pixels; training an AI model | one core after the other = each step needs the answer before it; adding up a running total; a story you can only read in order
+ fm A job takes {t} s on one core. All of it can be shared. How many seconds with <b>{c} cores</b>? | t = 24,48,96 | c = 2,4,8 | x = Seconds; 0; 50; 1; | f = t/c | k = {t} s; {c} cores | e = {t} ÷ {c} = {x} s. In real life some part always has to wait.
+operating-systems | pa | parallel
+ fm Round robin gives each job {q} ms in turn. {n} jobs are waiting. After how many ms is the <b>first one</b> on again? | q = 5,10,20 | n = 3..8/1 | x = Milliseconds; 0; 160; 5; | f = q*n | k = {q} ms each; {n} jobs | e = Everyone has one go: {q} × {n} = {x} ms.
+ pick Which happen {g}? | because of an interrupt = you press a key; the printer says it has no paper; the timer runs out | -without an interrupt = the CPU adds two numbers; the PC goes up by 1; the next line of a loop is run
+ sort Paging or segmentation? | Paging = all the blocks are the same size; the cut can fall in the middle of a function; a table says which frame holds which page | Segmentation = the blocks have different sizes; each block is a part that makes sense; gaps of odd sizes can be left in memory
+translators-and-assembly-language | lmc lmc | lmc
+ order What does a compiler do? Put it in order. | cut the text into tokens > check the grammar > write machine code > make the code faster
+ sort Who does it? | Linker = joins your code to a library; before the program runs; puts several files into one | Loader = copies the program into memory; at the moment you start it; part of the operating system
+software-development-and-paradigms | | tree
+ order The design process of the specification goes round and round. Start here: | find out what is needed > plan and design > create it > test it with users > write it up
+ pick Your coursework project. Which are good practice {g}? | in a team = agree who does what; one shared copy of the code with a history; meet the end user early | in the code = names that explain themselves; comments that say why; small functions
+ tree Do you know exactly what the client wants? | Will it stay the same for a year? | Can you show a prototype every two weeks? | waterfall: one stage after another; agile: plan for change; agile: learn from each prototype; talk to the client again first
+object-oriented-programming | | parts
+ spot oop_ie
+ sort Class or object? | Class = the plan; Ferry; written once | Object = the ferry to Inis Oírr; has its own number of free seats; you can make many
+ line Tap the line that runs the <b>constructor</b>. => class Ferry: ¶   def __init__(self, seats): ¶     self.seats = seats ¶ *boat = Ferry(120) ¶ print(boat.seats) ! Calling the class makes the object and runs __init__. | Tap the line that <b>uses a method</b>. => boat = Ferry(120) ¶ *boat.board(30) ¶ left = boat.seats ! The brackets show that something is done. seats is an attribute.
+networks-and-protocols | nw:route pk nw:cut | network
+ spot cable_ie
+ spot packet_ie
+ pick Which protocol is meant: it is used {g}? | for pages = HTTP; HTTPS | for the way of the packets = IP; TCP | -something else = SMTP; DNS; VoIP
+ sort Packets or a line of your own? | Packet switching = each piece can take its own way; the internet; the line is shared | Circuit switching = one way is reserved for the whole call; the old telephone network; quiet moments are wasted
+web-technologies-and-search-engines | | parts
+ spot browser_ie
+ spot url_ie
+ sort Where does the work happen? | On the client = checking that a box is not empty; opening a menu; drawing the page | On the server = checking the password; looking up a price in the database; keeping the score table
+ order How does a new page get into the results? | a crawler follows a link to it > the words of the page go into the index > the page gets a rank > somebody searches for one of its words
+databases-and-normalisation | db:sql:and db:sql:1 | cells
+ spot table_ie
+ pick A club database. Which are {g}? | primary keys = member_no in Members; team_id in Teams | foreign keys = team_id in Members; member_no in Payments | -no key at all = first_name in Members; amount in Payments
+ sort One big table or linked tables? | One big table = the coach’s phone number stands in 30 rows; change it once and forget 29; delete a player and the team may vanish | Linked tables = each fact is stored once; the rows point to each other with keys; one change is enough
+number-systems-and-twos-complement | bin:8:tc bin:6:tc hx:bin | bits:neg
+ fm What is the <b>smallest</b> number you can write in {n}-bit two’s complement? | n = 4,5,6,8 | x = Number; -130; 0; 1; | f = 0-Math.pow(2,n-1) | k = {n} bits | e = Only the first bit is on: {x}.
+ order Find −20 in 8 bits. Put it in order. | write 20: 00010100 > flip every bit: 11101011 > add 1: 11101100 > check: −128 + 64 + 32 + 8 + 4 = −20
+floating-point-and-bitwise-operations | mask:AND mask:OR mask:XOR | bits:byte
+ pick In Python, which are True when you compare {g}? | with == = 0.5 + 0.25 and 0.75; 2 ** 3 and 8; 0.125 * 8 and 1 | -false = 0.1 + 0.2 and 0.3; 0.1 * 3 and 0.3; 0.1 + 0.7 and 0.8
+ sort Which mask do you need? | AND: switch bits off = keep only the last four bits; test whether a number is odd; find the network part of an address | OR: switch bits on = turn on the light in bit 3, whatever the rest; add one more permission; join two half bytes  
+boolean-algebra | gt:x tt:sym:2 tt:g:x gt:x | logic:law
+ sort Is it always the same as A? | Always A = A ∨ (A ∧ B); A ∧ 1; A ∨ 0; ¬(¬A) | Not always = A ∧ B; A ∨ 1; A ⊻ B
+ pick Which are the same as {g}? | ¬(A ∧ B) = ¬A ∨ ¬B; A NAND B; false only when both are 1 | ¬(A ∨ B) = ¬A ∧ ¬B; A NOR B; true only when both are 0
+stacks-queues-and-data-structures | stk:st stk:q stk:st | stack
+ sort Stack or queue? | Stack: last in, first out = the undo button; plates in the canteen; the back button | Queue: first in, first out = cars at a toll booth; pages for the printer; people at the chipper
+ fm A circular queue has {n} places, numbered from 0. The rear is at {r}. Where does it go after <b>3</b> more items? | n = 6,8,10 | r = 3..5/1 | x = Place; 0; 10; 1; | f = (r+3)%n | k = {n} places; rear {r} | e = ({r} + 3) % {n} = {x}. After the last place it goes on at 0.
+encryption-compression-and-hashing | cz:crack mask:XOR | wheel
+ pick Which describe {g}? | symmetric encryption = both sides have the same key; fast; the key has to be handed over safely | asymmetric encryption = a public key and a private key; anyone may lock, only one can open | hashing = there is no way back; used to store passwords
+ fm {n} people want to write to each other in secret, each pair with a key of its own. How many keys are needed? | n = 3..10/1 | x = Keys; 0; 45; 1; | f = n*(n-1)/2 | k = {n} people | e = {n} × ({n} − 1) ÷ 2 = {x}. With public keys each person needs only one pair.
+[sixth-year]
+computational-methods | rob:go:3 pa | tree
+ pick Which method is it when {g}? | you use a heuristic = always drive towards the sea and hope for a harbour; the sat nav looks at main roads first | you backtrack = go back to the last junction of the maze; rub out the last number of the sudoku | -you divide and conquer = halve the list; sort both halves
+ sort Can a computer do it? | Yes, and fast = sort a million names; find a route from Bantry to Derry; count the vowels in Ulysses | No, or not in our lifetime = try every order of 60 towns; try every key with 128 bits; tell for every program whether it stops
+ tree Can you check every possibility in time? | Is there a pattern that saves work? | Is a good answer enough? | use the pattern; just try them all; use a heuristic; look for a new idea
+algorithm-complexity-and-big-o | cd:py:nest cd:py:wh | sorting
+ cv sortgrow
+ cv searchgrow
+ fm The list gets <b>{k} times</b> as long. How many times longer does an algorithm with n² steps take? | k = 2..10/1 | x = Times; 0; 100; 1; | f = k*k | k = n becomes {k} n | e = {k} × {k} = {x} times.
+ order Fastest growth last. | O(1) > O(log n) > O(n) > O(n log n) > O(n²) > O(2ⁿ)
+sorting-algorithms | srt:ins:6 srt:sel:6 srt:bub:6 | sorting
+ sort Quicksort with the pivot 20. Where do they go? | Left: smaller = 7; 12; 19 | Right: larger = 23; 41; 88
+ pick Which facts belong to {g}? | quicksort = a pivot; it is very fast on average; a bad pivot makes it O(n²) | merge sort = it always takes n log n steps; it needs extra memory; it joins two sorted halves
+ cv sortgrow
+graphs-and-shortest-paths | gr:bfs gr:dfs nw:route nw:route | graph
+ pick Which are {g}? | nodes on the rail map = Athlone; Limerick Junction; Heuston | edges on the rail map = the line from Athlone to Galway; the track to Tralee | -weights = 79 km; 65 minutes
+ sort Breadth first or depth first? | Breadth first = uses a queue; friends, then friends of friends; finds the fewest stops | Depth first = uses a stack; follows one road to its end; good for a maze
+trees-and-binary-search-trees | bt:add bt:in bt:pre bt:post | bst
+ fm A full binary tree has <b>{l} levels</b>. How many nodes has it? | l = 2..6/1 | x = Nodes; 0; 63; 1; | f = Math.pow(2,l)-1 | k = {l} levels | e = 1 + 2 + 4 … gives {x}.
+ pick Which orders of adding give {g}? | a tidy tree = 40, 20, 60, 10, 30; 50, 25, 75; 5, 2, 8, 1, 9 | a long chain = 10, 20, 30, 40, 50; 9, 8, 7, 6; 3, 6, 9, 12
+linked-lists-and-hash-tables | hash hash | parts
+ spot llist_ie
+ order Put Mallow between Cork and Tralee. | make the new node > let Mallow point to Tralee > let Cork point to Mallow
+ sort Array or linked list? | Array = item 500 can be read at once; the places are side by side; the address is worked out with a sum | Linked list = a new item at the front is quick; you must walk from the head to find an item; each item knows where the next one is
+ fm A hash table has {m} places and uses <b>key % {m}</b>. Where does the key {k} go? | m = 7,10,11 | k = 23..99/1 | x = Place; 0; 11; 1; | f = k%m | k = {k} % {m} | e = {k} divided by {m} leaves {x}.
+recursion | cd:py:rec cd:py:rec cd:py:rec | trace
+ line Tap the <b>base case</b>. => def fact(n): ¶   if n == 0: ¶     *return 1 ¶   return n * fact(n - 1) ! No new call is made here, so the calls can end. | This function never stops. Tap the <b>mistake</b>. => def down(n): ¶   if n == 0: ¶     return ¶   print(n) ¶   *down(n) ! It calls itself with the same number. It should be down(n - 1).
+ fm How many times in all is <b>fact</b> called for fact({n}), if fact(0) is the base case? | n = 2..9/1 | x = Calls; 0; 12; 1; | f = n+1 | k = fact({n}) … fact(0) | e = From {n} down to 0 there are {x} calls.
+reverse-polish-notation | stk:st bt:post | stack
+ fm What is <b>{a} {b} + {c} ×</b>? | a = 2..6/1 | b = 1..5/1 | c = 2..5/1 | x = Value; 0; 55; 1; | f = (a+b)*c | k = {a} {b} + {c} × | e = First {a} + {b}, then times {c}: {x}.
+ sort Do they mean the same as (3 + 4) × 2? | The same = 3 4 + 2 ×; 2 3 4 + ×; 4 3 + 2 × | Something else = 3 4 2 × +; 3 4 2 + ×; 3 4 × 2 +
+regular-expressions-and-finite-state-machines | fsm:4 fsm:5 fsm:4 | machine
+ pick Which strings fit {g}? | [ACDEFHKNPRTVWXY][0-9][0-9W] = A65; D02; D6W | (ha)+ = ha; hahaha | -neither = Z12; hah
+ sort Does the pattern <b>ab*c</b> match? | Yes = ac; abc; abbbc | No = ab; bc; abab
+functional-programming | cd:py:list | trace
+ pick Which belong to {g}? | map = one new value for each item; the list keeps its length | filter = it keeps the items that pass a test; the list may get shorter | reduce = the whole list becomes one value; adding up all the prices
+ fm The list is 1, 2, 3 … {n}. A filter keeps the <b>even</b> numbers. How many are left? | n = 6..21/1 | x = Items; 0; 12; 1; | f = Math.floor(n/2) | k = 1 to {n} | e = Every second number is even: {x}.
+ line Tap the line that breaks the rule “<b>no side effects</b>”. => def double(x): ¶   return 2 * x ¶ def add(x): ¶   *total.append(x) ! It changes a list outside the function. A pure function only returns a value.

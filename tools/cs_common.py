@@ -257,6 +257,7 @@ def build(cfg, grade, u, sort, code, std, seed, L):
         s["title"] = conv(s["title"])
         for x in s["items"]:
             x["q"], x["e"] = conv(esc(x["q"])), conv(esc(x["e"]))
+            x["q"] = re.sub(r"Which law or licen[cs]e software whose", "What is the name for software whose", x["q"])
             x["c"] = [conv(esc(c)) for c in x["c"]]
             for t in [x["q"], x["e"]] + x["c"]:
                 ok_text(t, u["slug"], bad)
