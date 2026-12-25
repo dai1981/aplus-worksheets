@@ -3,7 +3,7 @@
    Units: inc/fig/{country}.json ("u": "subject/grade/slug" => question types), words: inc/fig/t/{language}.json. Both are made by
    tools/fig/build.py (edit tools/fig/units.py and tools/fig/t/{language}.txt, not the JSON). Drawing: assets/fig.js + fig.css.
    A country without a file, or a unit that is not in the list, keeps the page as it was. */
-define('FIG_VER', '20261225b');            // ?v= of fig.js / fig.css: change it when they change
+define('FIG_VER', '20261225c');            // ?v= of fig.js / fig.css: change it when they change
 
 function fig_unit($cc, $subject, $grade, $slug) {
     static $C = array();
@@ -52,7 +52,7 @@ function lab_html($f) {
    Units: inc/fig/num-{country}.json, words: inc/fig/n/{language}.json, both made by tools/fig/build_num.py (edit tools/fig/units_num.py and tools/fig/n/). */
 function num_unit($cc, $subject, $grade, $slug) {
     $f = __DIR__ . '/fig/p/' . $cc . '-' . $subject . '-' . $grade . '.json';       // science, social studies, computing: tools/fig/packs.py
-    if (preg_match('/^[a-z0-9-]+$/', $cc . $subject . $grade) && is_file($f)) return pack_unit(json_decode((string)file_get_contents($f), true), $slug);
+    if (preg_match('/^[a-z0-9-]+$/', $cc . $subject . $grade) && is_file($f)) { $p = pack_unit(json_decode((string)file_get_contents($f), true), $slug); if ($p || strpos($subject, 'math') !== 0) return $p; }   // maths: a pack for some units, number figures for the others
     $f = __DIR__ . '/fig/num-' . $cc . '.json';
     if (!preg_match('/^[a-z-]{2,6}$/', $cc) || !is_file($f)) return null;
     $c = json_decode((string)file_get_contents($f), true);

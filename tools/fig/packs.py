@@ -28,7 +28,9 @@ PACK[("us", "computer-science")] = ("en-cs", ["fig-set", "fig-cs"], {"grp": "us"
 PACK[("uk", "computing")] = ("en-gb-cs", ["fig-set", "fig-cs"], {"grp": "uk", "cur": "£"})
 PACK[("au", "digital-technologies")] = ("en-au-cs", ["fig-set", "fig-cs"], {"grp": "au", "sep": 10000, "th": "\u00a0"})
 PACK[("ca-on", "computer-science")] = ("en-ca-cs", ["fig-set", "fig-cs"], {"grp": "us", "cur": "$", "sep": 10000, "th": "\u00a0"})
-import pics_sci, pics_sci_ca, pics_soc, pics_cs, pics_cs_gb, pics_cs_au, pics_cs_ca
+PACK[("nz", "maths")] = ("en-nz-mth", ["fig-set", "fig-cs"], {"grp": "au", "cur": "$", "sep": 10000, "th": "\u00a0"})     # units without a number or geometry figure
+import pics_sci, pics_sci_ca, pics_soc, pics_cs, pics_cs_gb, pics_cs_au, pics_cs_ca, pics_mth_nz
+pics_sci.PIC.update(pics_mth_nz.PIC); pics_sci.CV.update(pics_mth_nz.CV)
 pics_sci.PIC.update(pics_cs_ca.PIC)
 pics_sci.PIC.update(pics_cs_gb.PIC); pics_sci.PIC.update(pics_cs_au.PIC)
 pics_sci.PIC.update(pics_sci_ca.PIC); pics_sci.WEB.update(pics_sci_ca.WEB); pics_sci.PIC.update(pics_cs.PIC); pics_sci.CV.update(pics_cs.CV); pics_sci.IC.update(pics_cs.IC)
@@ -237,7 +239,7 @@ def build(dump, parse_words):
         print(cc, subj, n, "units,", len(rest), "without a figure", " ".join(rest[:12]))
     for lang, js in langs.items():
         d = parse_words(lang); t = d.pop("t"); c, K = words_of(js)
-        for k, v in parse_words(re.sub(r"-(sci|soc|cs)$", "", lang))["t"].items():      # buttons and tips: the same words as the number figures
+        for k, v in parse_words(re.sub(r"-(sci|soc|cs|mth)$", "", lang))["t"].items():      # buttons and tips: the same words as the number figures
             if k in ("tipTap", "tipDrag", "check", "hint", "handle"): t.setdefault(k, v)
         ex = lambda a, pre: sorted(k for k in t if k in a or any(k.startswith(p) for p in pre))
         dump("%s/n/%s.json" % (OUT, lang), {"t": t, "lab": d, "c": ex(c, ()), "k": dict({n: ex(*v) for n, v in K.items()}, **{"l:" + n: ex((), v) for n, v in LABW.items() if n in d})})
