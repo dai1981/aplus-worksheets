@@ -62,11 +62,14 @@ The *for* with the *if* is WHERE, and the *print* is SELECT. In SQL you say **wh
 ```py
 import sqlite3
 db = sqlite3.connect(":memory:")
-db.execute("CREATE TABLE Items (id INTEGER PRIMARY KEY, name TEXT, year INTEGER)")
-db.executemany("INSERT INTO Items (name, year) VALUES (?, ?)",
-               [("gold pan", 1866), ("piano", 1874), ("tram ticket", 1938)])
+db.execute("CREATE TABLE Items (name TEXT, year INTEGER)")
+things = [("gold pan", 1866), ("piano", 1874),
+          ("tram ticket", 1938)]
+db.executemany("INSERT INTO Items VALUES (?, ?)", things)
 wanted = 1870
-for row in db.execute("SELECT name FROM Items WHERE year > ? ORDER BY year DESC", (wanted,)):
+question = """SELECT name FROM Items
+WHERE year > ? ORDER BY year DESC"""
+for row in db.execute(question, (wanted,)):
     print(row[0])
 ---
 tram ticket

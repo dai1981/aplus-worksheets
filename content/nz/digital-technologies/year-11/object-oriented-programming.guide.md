@@ -31,7 +31,7 @@ print(blue.position, blue.energy)
 | object (instance) | red, blue |
 | attribute | name, position, energy |
 | method | paddle |
-| constructor | \_\_init\_\_, runs when you write Waka("Red") |
+| constructor | `__init__`, runs when you write Waka("Red") |
 
 ::: Trace red
 ? Write down position and energy after each call.
