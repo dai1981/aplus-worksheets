@@ -48,7 +48,10 @@ def cls_sets(U, EX, DEFS, Q, quote=True):
 
     def m_def():
         l = R.choice(labels)
-        return item(Q["def"].replace("{D}", "<i>%s</i>" % DEFS[l]), l, R.sample([x for x in labels if x != l], 3), expl(l))
+        dq = Q["def"].replace("{D}", "<i>%s</i>" % DEFS[l])
+        if dq.endswith(".</i>"):
+            dq = dq[:-5] + "?</i>"
+        return item(dq, l, R.sample([x for x in labels if x != l], 3), expl(l))
 
     def m_mean():
         l = R.choice(labels)
