@@ -75,6 +75,31 @@ WEB = {
  "sg-reef": (["seaweed@kelp; tiny algae@plankton", "sea urchin; parrotfish@fish; tiny shrimps@shrimp", "octopus; small fish@fish", "blacktip reef shark@shark"],
   "seaweed>seaurchin seaweed>parrotfish tinyalgae>tinyshrimps tinyalgae>parrotfish tinyshrimps>smallfish parrotfish>blacktipreefshark smallfish>octopus octopus>blacktipreefshark smallfish>blacktipreefshark"),
 }
+PIC["sg-distil"] = ("Getting pure water from salt water", R(0, 0, 360, 240, "#f8f5ee", 0), [
+ ("flask", "distillation flask", "holds the salt water while it boils", P("M54,60V104Q26,118 26,146Q26,178 62,178Q98,178 98,146Q98,118 70,104V60Z", "#fff") + P("M28,140H96Q98,176 62,176Q28,176 28,140Z", "#9fd0f7", 0) + "".join(E(x, y, 3.4, 3.4, "#fff", 1.4) for x, y in ((50, 160), (66, 154), (78, 164))), 60, 218 - 8),
+ ("ther", "thermometer", "shows the boiling point of the vapour", P("M62,14V84", "none", 7, "#fff") + P("M62,40V84", "none", 3, "#d9402f") + P("M58,14V82M66,14V82", "none", 1.6), 118, 22),
+ ("cond", "condenser", "cools the vapour so that it turns to liquid", P("M70,72L300,150", "none", 10, "#dfeaf0") + P("M126,74L262,120L256,146L116,100Z", "#bfe0f5") + P("M70,72L300,150", "none", 3, "#5a88a8"), 206, 72),
+ ("rec", "receiver", "collects the pure distillate", P("M280,160V206H330V160", "#fff") + P("M281,184H329V205H281Z", "#9fd0f7", 0), 306, 224),
+ ("heat", "Bunsen burner", "heats the salt water", P("M62,184Q50,198 56,206H68Q74,198 62,184Z", "#f0894a") + R(55, 206, 14, 26, "#6b757c"), 124, 226)])
+PIC["sg-chroma"] = ("Paper chromatography of three inks", R(0, 0, 360, 240, "#f8f5ee", 0) + P("M90,20V226H270V20", "#fff"), [
+ ("paper", "chromatography paper", "soaks up the solvent and lets it climb", R(118, 18, 124, 196, "#fffdf6", 2) , 40, 40),
+ ("solv", "solvent", "carries the dyes up the paper", P("M91,206H269V225H91Z", "#bfe0f5", 1.6), 306, 216),
+ ("start", "start line in pencil", "marks where the inks began; pencil does not dissolve", P("M120,190H240", "none", 2.6, "#6b757c") + HIT(180, 190, 62, 7), 56, 190),
+ ("front", "solvent front", "is how far the solvent has climbed", P("M120,40H240", "none", 2, "#5a88a8", "stroke-dasharray='5 4'") + HIT(180, 40, 62, 8), 306, 40),
+ ("one", "ink with one dye", "gives only one spot", E(142, 110, 8, 7, "#3b7fd1"), 62, 110),
+ ("mix", "ink with three dyes", "gives three separate spots", E(214, 66, 8, 7, "#f2b632") + E(214, 110, 8, 7, "#3b7fd1") + E(214, 158, 8, 7, "#d9402f"), 310, 110)])
+PIC["sg-female"] = ("The female reproductive system, from the front", R(0, 0, 360, 240, "#fdeee4", 0), [
+ ("duct", "oviduct", "is the tube where fertilisation takes place", P("M158,74Q104,40 74,76Q62,92 74,104M202,74Q256,40 286,76Q298,92 286,104", "none", 13, "#e79a8b"), 88, 40),
+ ("ov", "ovary", "makes and releases eggs", E(92, 122, 20, 14, "#f6d9a8") + E(268, 122, 20, 14, "#f6d9a8") + "".join(E(x, y, 3.4, 3.4, "#fff", 1.4) for x, y in ((86, 120), (98, 124), (262, 120), (274, 124))), 52, 150),
+ ("ut", "uterus (womb)", "is where the foetus develops", P("M150,62H210Q236,70 226,110Q214,146 194,160H166Q146,146 134,110Q124,70 150,62Z", "#d9707f") + P("M160,80H200Q204,112 184,146H176Q156,112 160,80Z", "#f7c7c0", 1.8), 180, 30),
+ ("cer", "cervix", "is the narrow opening of the uterus", R(166, 160, 28, 16, "#c25a6c", 2.4, 4), 244, 168),
+ ("vag", "vagina", "receives the sperm; it is also the birth canal", P("M168,176H192L198,238H162Z", "#e79a8b"), 118, 210)])
+PIC["sg-vessel"] = ("Blood on its way past the cells", R(0, 0, 360, 240, "#fdeee4", 0), [
+ ("art", "artery", "carries blood away from the heart at high pressure", P("M0,58H92V100H0Z", "#d9402f") + P("M8,79H70M58,70l12,9l-12,9", "none", 4, "#fff"), 46, 40),
+ ("cap", "capillaries", "have walls one cell thick, so substances pass through easily", "".join(P("M90,%dC130,%d 150,%d 180,%dS230,%d 270,%d" % (a, a, b, b, b, a), "none", 9, "#b0557a") for a, b in ((70, 34), (79, 79), (88, 124))) + HIT(180, 79, 80, 12), 180, 18),
+ ("vein", "vein", "carries blood back to the heart at low pressure", P("M268,58H360V100H268Z", "#4a6fb5") + P("M282,79H346M334,70l12,9l-12,9", "none", 4, "#fff"), 314, 40),
+ ("cell", "body cells", "need oxygen and food, and make carbon dioxide", "".join(R(x, 154, 58, 50, "#f6d9a8", 2.4, 10) + E(x + 29, 180, 9, 9, "#8e6bbf", 1.8) for x in (88, 151, 214)), 180, 222),
+ ("dif", "diffusion", "moves oxygen out to the cells and carbon dioxide into the blood", ar(162, 128, 162, 152, "#2f7fc1", 4) + ar(200, 152, 200, 128, "#7a7a7a", 4) + HIT(181, 140, 32, 12), 262, 138)])
 CV = {
  "sg-cool": cv("time →", "temperature", [[0, 92], [25, 60], [50, 42], [75, 33], [100, 30]], [["A cup of kopi is left on the table. Move the ball to where it <b>loses heat fastest</b>.", 0, 22, "At the start it is much hotter than the air, so heat flows out fast."], ["Move the ball to where the kopi is <b>almost at room temperature</b>.", 78, 100, "Now it is about 30 °C, like the air. No more heat flows out."]], sm=1),
  "sg-ice": cv("time →", "temperature", [[0, 8], [18, 30], [46, 30], [82, 92], [100, 92]], [["Ice is heated. Move the ball to where the ice is <b>melting</b>.", 19, 45, "The line is flat at 0 °C. Ice and water are there together."], ["Move the ball to where the water is <b>boiling</b>.", 83, 100, "The line is flat again, at 100 °C. The water gains heat but does not get hotter."], ["Move the ball to where there is <b>only liquid water</b> getting hotter.", 48, 80, "All the ice has melted, and the water is not boiling yet."]], sm=1),
