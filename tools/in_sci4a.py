@@ -213,15 +213,28 @@ GQ = [("What does a seed need to sprout?", "water, air and warmth", ["darkness o
       ("What is a sapling?", "a young tree", ["a seed", "a flower", "a fruit"], "Saplings grow into trees.")]
 
 # =================================================================== Chapter 5: food for health
-NUTR4 = [("carbohydrates", "giving us energy to work and play"), ("proteins", "helping the body grow and repair itself"), ("fats", "giving a lot of energy and keeping us warm"),
+NUTR4 = [("carbohydrates", "giving us energy to work and play"), ("proteins", "helping the body grow and repair itself"), ("fats", "storing energy for later and keeping us warm"),
          ("vitamins and minerals", "protecting us from diseases"), ("dietary fibre", "helping food move through the stomach and intestines"), ("water", "carrying nutrients and keeping the body cool")]
 GROUP = {"an energy-giving food": ["rice", "wheat roti", "potato", "jaggery", "ragi", "ghee", "bajra roti"],
          "a body-building food": ["dal", "milk", "egg", "paneer", "soybean", "fish", "rajma"],
          "a protective food (rich in vitamins and minerals)": ["spinach", "orange", "carrot", "guava", "amla", "papaya", "tomato"]}
-PRES4 = [("pickles", "salt, oil and spices"), ("jam", "lots of sugar"), ("papad", "drying in the sun"), ("raisins", "drying grapes"),
-         ("milk", "boiling it and keeping it in a refrigerator"), ("dried fish", "salting and drying in the sun"), ("murabba", "cooking fruit in sugar syrup"), ("frozen peas", "freezing")]
-FNUT = [("rice", "carbohydrates"), ("dal", "proteins"), ("ghee", "fats"), ("an orange", "vitamin C"), ("milk", "calcium"), ("spinach", "iron"), ("a carrot", "vitamin A"),
-        ("an egg", "proteins"), ("ragi", "calcium"), ("jaggery", "iron"), ("amla", "vitamin C"), ("butter", "fats"), ("a guava", "vitamin C"), ("paneer", "proteins"), ("bajra", "iron"), ("papaya", "vitamin A"), ("groundnuts", "proteins")]
+PRES4 = [("pickles", "keeping them in salt, oil and spices"), ("jam and murabba", "cooking the fruit with lots of sugar"), ("papad and raisins", "drying them in the sun"),
+         ("milk", "boiling it and keeping it in a refrigerator"), ("fish on the coast", "rubbing it with salt before it dries"), ("green peas for many months", "freezing them in a packet"),
+         ("dal and wheat", "storing them dry with neem leaves in a closed tin"), ("biscuits", "putting them in an airtight box")]
+FNUT = [("Which of these foods gives us the most protein?", "dal", ["an orange", "ghee", "a cucumber"], "Pulses such as dal build the body."),
+        ("Which of these foods gives us the most vitamin C?", "amla", ["rice", "ghee", "paneer"], "Amla, guava and oranges are full of vitamin C."),
+        ("Which of these foods gives us the most calcium?", "milk", ["rice", "jaggery", "a potato"], "Curd, paneer and ragi have calcium too."),
+        ("Which of these foods is almost all fat?", "ghee", ["spinach", "dal", "a guava"], "A little ghee is enough."),
+        ("Which of these foods gives us mostly carbohydrates?", "rice", ["ghee", "spinach", "fish"], "Rice and roti give energy."),
+        ("Which millet is known for having a lot of calcium?", "ragi", ["wheat flour", "white rice", "sago"], "Ragi has far more calcium than rice or wheat."),
+        ("Which vegetable is known for vitamin A, which is good for our eyes?", "carrot", ["radish", "cucumber", "potato"], "Papaya and pumpkin have it too."),
+        ("Which of these foods helps us get more iron?", "bajra", ["sugar", "butter", "white rice"], "Bajra, leafy greens and dates have iron."),
+        ("Which food gives a child both protein and calcium?", "paneer", ["ghee", "sugar", "an orange"], "Paneer is made from milk."),
+        ("Which fruit gives us more vitamin C than an orange?", "guava", ["a banana", "an apple", "a grape"], "A guava has several times as much."),
+        ("Which of these snacks builds the body best?", "roasted groundnuts", ["potato chips", "a boiled sweet", "an ice lolly"], "Groundnuts have a lot of protein."),
+        ("Which of these foods has no fibre at all?", "milk", ["a guava", "spinach", "whole wheat roti"], "Fibre comes only from plants."),
+        ("Which thali has all three food groups?", "roti, dal and palak", ["rice, potato and sugar", "roti, rice and ghee", "puri, papad and jalebi"], "Roti gives energy, dal builds, palak protects."),
+        ("What could you add to rice and dal to get a protective food?", "a tomato salad", ["more rice", "some papad", "a spoon of ghee"], "Vegetables and fruit protect us.")]
 FHQ = [("What is a balanced diet?", "food that has all the nutrients the body needs in the right amounts", ["food with only sweets", "only one kind of food", "a lot of oily food"], "Include grains, pulses, vegetables, fruits and milk."),
        ("Why should we eat green leafy vegetables?", "they are rich in vitamins, minerals and fibre", ["they have no nutrients", "they are full of fat", "they are sweets"], "Spinach and methi are examples."),
        ("Why are millets good for health?", "they are rich in fibre and minerals like calcium and iron", ["they have no nutrients", "they are made in factories", "they are full of sugar"], "Ragi, jowar and bajra are millets."),
@@ -269,10 +282,10 @@ def UNITS4a():
     young = pairs(YOUNG, "What is the young one of %s called?", "Whose young one is %s?")
     egg = odd_one(EGG, "Which of these is %s?", "Which of these is not %s?")
     disp = odd_one(DISP, "Which of these seeds are %s?", "Which of these seeds are not %s?")
-    nutr = pairs(NUTR4, "What do %s mainly do for our body?", "Which nutrient is mainly needed for %s?")
+    nutr = pairs(NUTR4, "What is the main work of %s in our body?", "Which nutrient is mainly needed for %s?")
     grp = odd_one(GROUP, "Which of these is %s?", "Which of these is not %s?")
-    pres = pairs(PRES4, "How are %s usually preserved?", "Which food is preserved using %s?")
-    fnut = pairs(FNUT, "Which nutrient is %s especially rich in?")
+    pres = pairs(PRES4, "How do people at home keep %s from spoiling?", "Which food is kept from spoiling by %s?")
+    fnut = once_maker(FNUT)
     return [
         U(1, "living-together", 1, CO,
           "Living together in a community: community helpers and the work they do; public places and services; the panchayat and cooperatives; sharing, rules and caring for public property; getting help in an emergency (summary of NCERT Our Wondrous World Chapter 1).",

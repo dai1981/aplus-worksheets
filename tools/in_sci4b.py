@@ -13,7 +13,7 @@ HAB = {"a healthy habit": ["brushing teeth twice a day", "washing hands with soa
                               "biting nails", "eating junk food every day", "sitting in one place all day", "sharing a towel with someone who has a skin infection", "playing in dirty, stagnant water", "staying up very late every night"]}
 DIS = [("cholera", "drinking dirty water or eating contaminated food"), ("the common cold", "the coughs and sneezes of an infected person"),
        ("malaria", "the bite of an infected mosquito"), ("ringworm", "touching infected skin or sharing towels"), ("tooth decay", "eating sweets and not brushing"),
-       ("typhoid", "drinking dirty water or eating contaminated food"), ("diarrhoea", "eating uncovered food that flies have sat on"), ("head lice", "sharing combs and caps")]
+       ("typhoid", "drinking dirty water or eating contaminated food"), ("hookworm", "walking barefoot where the soil is dirty"), ("head lice", "sharing combs and caps")]
 AID4 = [("a small cut", "wash it with clean water and cover it with a clean bandage"), ("a minor burn", "hold it under cool running water"), ("a nosebleed", "sit up, lean forward and pinch the soft part of the nose"),
         ("a bee sting", "remove the sting gently and put a cold cloth on it"), ("a twisted ankle", "rest it, put ice wrapped in cloth on it and keep the foot raised"),
         ("feeling dizzy in the hot sun", "sit in the shade and drink water slowly"),
@@ -220,7 +220,7 @@ DLQ = [("Why do people in the desert wear loose, light-coloured clothes?", "they
        ("Why do people in Ladakh wear thick woollen clothes?", "Ladakh is very cold", ["Ladakh is very hot", "wool is cheap", "it is the fashion"], "Wool comes from sheep and yaks."),
        ("Why do people living by the sea often eat fish?", "fish are easily found in the sea nearby", ["fish grow on trees", "they cannot grow anything", "fish are imported only"], "Food depends on surroundings."),
        ("What is a houseboat?", "a boat in which people live", ["a house made of boats", "a bus", "a tent"], "Houseboats are found on Dal Lake and in Kerala's backwaters."),
-       ("Where are the famous houseboats called shikaras and kettuvallams found?", "Kashmir and Kerala", ["Rajasthan and Gujarat", "Punjab and Haryana", "Ladakh and Sikkim"], "Shikaras are on Dal Lake."),
+       ("Where can you travel in a long houseboat called a kettuvallam?", "on the backwaters of Kerala", ["on the sand of the Thar Desert", "on the canals of Punjab", "on the snow of Ladakh"], "Kettuvallams once carried rice. On Dal Lake a shikara is a small boat that takes you to a houseboat."),
        ("Why do people in the desert have very few trees around them?", "there is very little rain", ["they cut all trees", "trees do not like sand", "it is too cold"], "Khejri and cactus can survive."),
        ("Why are many Indian festivals linked to harvests?", "people celebrate when crops are ready", ["harvests are sad times", "festivals stop farming", "there is no link"], "Pongal, Bihu, Baisakhi and Onam are harvest festivals."),
        ("Which harvest festival is celebrated in Assam?", "Bihu", ["Pongal", "Onam", "Baisakhi"], "Pongal is in Tamil Nadu."),
