@@ -898,7 +898,7 @@ def check():
         src = open(f, encoding="utf-8").read()
         if re.search(r"(?m)^\|[ :|-]*-{3}[ :|-]*\|\s*$", src):
             errs.append("%s: a |---| line shows as a row (the first line is the heading, no line under it)" % rel)
-        if rel.startswith(("au/", "ca-")):
+        if rel.startswith(("au/", "ca-", "nz/")):
             src = guide_au.join(src)
         try:
             h = render(src)
