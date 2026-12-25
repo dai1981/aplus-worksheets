@@ -1,0 +1,118 @@
+# -*- coding: utf-8 -*-
+"""
+Pictures from Irish classrooms for the guides (used by guide.py):
+  !euro 1c 5c 50c €1 €2 €10 | c           coins with their real relative sizes; €5 €10 €20 €50 €100 are notes
+  !branch 8 + 5 > 2 3 / 13 - 5 > 3 2 | c  branching bonds: the last number of a sum is split into parts; / = next one
+  !board 4,3 2,12 | c                     notation board, one row of counters for each number: t,u  h,t,u or th,h,t,u (more than 9 in a column is fine)
+  !sum 367 + 258 / 563 - 128 / 47 x 6 | c written methods in the Irish layout: h t u on top, renamed digits small above the column
+  !iecal March_2027 17=St_Patrick 1 | c   a calendar page (Monday first), marked days, with a name if there is one"""
+import calendar
+import math
+from guide_ca import T
+INK, G, O, R, GR = "#2b2b2b", "#006633", "#d98a1f", "#c93c37", "#8a938f"
+COIN = {"1c": (16.25, "#d79a6c"), "2c": (18.75, "#d79a6c"), "5c": (21.25, "#d79a6c"), "10c": (19.75, "#ead08a"), "20c": (22.25, "#ead08a"), "50c": (24.25, "#ead08a"), "€1": (23.25, "#ead08a"), "€2": (25.75, "#e3e7ea")}
+NOTE = {"€5": "#d3d8da", "€10": "#f1b9b0", "€20": "#b7d0ee", "€50": "#f4c993", "€100": "#bfe0b8"}
+
+
+def euro(a, cap, fig):
+    s, x, W, y = "", 8, 0, 34
+    for t in a:
+        r = 0 if t in NOTE else COIN[t][0] * 1.1
+        w = 96 if t in NOTE else 2 * r
+        if x > 8 and x + w > 520: W = max(W, x); x = 8; y += 66
+        if t in NOTE: s += "<rect x='%.1f' y='%d' width='96' height='48' rx='4' fill='%s' stroke='%s' stroke-width='2'/>" % (x, y - 24, NOTE[t], INK) + T(x + 48, y + 7, t, 20)
+        else:
+            s += "<circle cx='%.1f' cy='%d' r='%.1f' fill='%s' stroke='%s' stroke-width='2'/>" % (x + r, y, r, COIN[t][1], INK)
+            if t[0] == "€": s += "<circle cx='%.1f' cy='%d' r='%.1f' fill='%s' stroke='%s' stroke-width='1'/>" % (x + r, y, r * .7, "#e3e7ea" if t == "€1" else "#ead08a", INK)
+            if t == "20c": s += "".join("<circle cx='%.1f' cy='%.1f' r='2.4' fill='#fff' stroke='%s' stroke-width='1.6'/>" % (x + r + r * math.sin(2 * math.pi * i / 7), y - r * math.cos(2 * math.pi * i / 7), INK) for i in range(7))
+            s += T(x + r, y + 5, t, 15 if r > 19 else 13)
+        x += w + 10
+    return fig(s, int(max(W, x)), y + 34, "Euro money: " + ", ".join(a), cap)
+
+
+def branch(a, cap, fig):
+    s, x, names = "", 10, []
+    for g in " ".join(a).split(" / "):
+        L, P = g.split(" > "); L = L.replace("-", "−").replace("x", "×").split(); P = P.split(); X = []
+        for t in L:
+            w = 13 * len(t) + 8; X.append(x + w / 2); s += T(x + w / 2, 34, t, 25, INK); x += w + 8
+        cx = X[-1]; d = 46
+        xs = [cx + (i - (len(P) - 1) / 2) * d for i in range(len(P))]
+        for px, t in zip(xs, P):
+            s += "<path d='M%.1f 44L%.1f 74' stroke='%s' stroke-width='2.5'/><circle cx='%.1f' cy='90' r='17' fill='%s' stroke='%s' stroke-width='2'/>" % (cx, px, G, px, "#fdeccb" if px == xs[0] else "#dceee3", INK) + T(px, 97, t, 19)
+        x = max(x, xs[-1] + 20) + 44; names.append("%s, where %s is %s" % (" ".join(L), L[-1], " and ".join(P)))
+    return fig(s, int(x - 34), 112, "Branching bonds: " + "; ".join(names), cap)
+
+
+HEAD = {2: "tu", 3: "htu", 4: ["th", "h", "t", "u"]}
+COLR = {"u": "#f1c453", "t": "#6aa7e0", "h": "#e07a5f", "th": "#8fbf6b"}
+
+
+def board(a, cap, fig):
+    rows = [[int(v) for v in r.split(",")] for r in a]; n = len(rows[0]); H = HEAD[n]; cw, s, y = 112, "", 34
+    for i, h in enumerate(H): s += "<rect x='%d' y='4' width='%d' height='28' fill='#e7f1ec' stroke='%s' stroke-width='1.5'/>" % (4 + i * cw, cw, INK) + T(4 + i * cw + cw / 2, 25, h, 18, G)
+    y = 32
+    for r in rows:
+        k = max(1, max((v + 4) // 5 for v in r)); h = 18 * k + 14
+        for i, v in enumerate(r):
+            s += "<rect x='%d' y='%d' width='%d' height='%d' fill='#fff' stroke='%s' stroke-width='1.5'/>" % (4 + i * cw, y, cw, h, INK)
+            for j in range(v): s += "<circle cx='%d' cy='%d' r='7' fill='%s' stroke='%s' stroke-width='1.4'/>" % (4 + i * cw + 20 + (j % 5) * 18, y + 16 + 18 * (j // 5), COLR[H[i]], INK)
+        y += h
+    return fig(s, n * cw + 8, y + 4, "Notation board with counters: " + "; ".join(", ".join("%d %s" % (v, H[i]) for i, v in enumerate(r)) for r in rows), cap)
+
+
+def _sum(p, o, q):
+    A, B = int(p), int(q); D = {"+": A + B, "-": A - B, "x": A * B}[o]; n = max(len(str(D)), len(p), len(q)); w = 32; x0 = 40
+    X = lambda i: x0 + (n - 1 - i) * w + 16
+    s = "".join(T(X(i), 16, h, 14, G) for i, h in enumerate(["u", "t", "h", "th", "tth"][:n]))
+    top, small = {}, {}
+    if o == "+":
+        c = 0
+        for i in range(n):
+            v = A // 10 ** i % 10 + B // 10 ** i % 10 + c; c = v // 10
+            if c: small[i + 1] = c
+    elif o == "x":
+        c = 0
+        for i in range(len(p)):
+            v = A // 10 ** i % 10 * B + c; c = v // 10
+            if c and i + 1 < len(p): small[i + 1] = c
+    else:
+        d = [int(z) for z in p[::-1]]; e = [B // 10 ** i % 10 for i in range(len(d))]
+        for i in range(len(d)):
+            if d[i] < e[i]:
+                j = i + 1
+                while d[j] == 0: d[j] = 9; top[j] = 9; j += 1
+                d[j] -= 1; top[j] = d[j]; d[i] += 10; top[i] = d[i]
+    for i, v in (top or small).items(): s += T(X(i), 38, v, 15, R)
+    for i, z in enumerate(p[::-1]):
+        s += T(X(i), 66, z, 24, INK, False)
+        if i in top: s += "<path d='M%.1f 68L%.1f 48' stroke='%s' stroke-width='2'/>" % (X(i) - 9, X(i) + 9, R)
+    for i, z in enumerate(q[::-1]): s += T(X(i), 96, z, 24, INK, False)
+    s += T(18, 96, {"+": "+", "-": "−", "x": "×"}[o], 24, INK, False) + "<path d='M6 106H%d' stroke='%s' stroke-width='2.2'/>" % (x0 + n * w, INK)
+    for i, z in enumerate(str(D)[::-1]): s += T(X(i), 132, z, 24, G)
+    return s, x0 + n * w
+
+
+def ssum(a, cap, fig):
+    s, x, M = "", 6, [m.split() for m in " ".join(a).replace("−", "-").replace("×", "x").split("/")]
+    for p, o, q in M:
+        g, w = _sum(p, o, q); s += "<g transform='translate(%d 0)'>%s</g>" % (x, g); x += w + 38
+    return fig(s, x - 30, 142, "Written method: " + ", ".join(" ".join(m).replace("-", "−").replace("x", "×") for m in M), cap)
+
+
+def iecal(a, cap, fig):
+    name, year = a[0].split("_"); m = list(calendar.month_name).index(name); marks = {}
+    for z in a[1:]:
+        k, _, v = z.partition("="); marks[int(k)] = v.replace("_", " ")
+    cw, ch = 62, 40; W = calendar.Calendar(0).monthdayscalendar(int(year), m)
+    s = T(4 + 3.5 * cw, 20, "%s %s" % (name, year), 18, G)
+    for i, d in enumerate("Mon Tue Wed Thu Fri Sat Sun".split()): s += T(4 + i * cw + cw / 2, 42, d, 14, O if i > 4 else INK)
+    for r, w in enumerate(W):
+        for i, d in enumerate(w):
+            x, y = 4 + i * cw, 50 + r * ch
+            s += "<rect x='%d' y='%d' width='%d' height='%d' fill='%s' stroke='%s' stroke-width='1'/>" % (x, y, cw, ch, "#fdeccb" if d in marks else "#fff", GR)
+            if d: s += T(x + cw / 2, y + (17 if marks.get(d) else 26), d, 16) + (T(x + cw / 2, y + 33, marks[d], 11, INK, False) if marks.get(d) else "")
+    return fig(s, 7 * cw + 8, 54 + len(W) * ch, "Calendar for %s %s, weeks start on Monday" % (name, year), cap)
+
+
+FIG = {"euro": euro, "branch": branch, "board": board, "sum": ssum, "iecal": iecal}

@@ -44,6 +44,7 @@ Format
   !aucoins !mab !empty !gmap !spin !bag !scale !tally !picto !trend !prot !cnet !thermo !dial !mgrid = Australian classroom, see guide_au.py; in au/ write 4536 and 45 307, never a comma
   !cacoins !rack !rods !pan !cal = Ontario classroom, see guide_ca.py; in ca-* also 4536 and 45 307
   !nzcoins !sticks !slav !houses !tuku = New Zealand classroom, see guide_nz.py; in nz/ also 4536 and 45 307
+  !euro !branch !board !sum !iecal = Irish classroom, see guide_ie.py
   !mark !steps, "> text to read" with ==highlight== ~~second highlight~~: for language, see guide_ela.py
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
 """
@@ -737,6 +738,8 @@ import guide_ca
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_ca.FIG.items()})
 import guide_nz
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_nz.FIG.items()})
+import guide_ie
+FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_ie.FIG.items()})
 import guide_ela   # !mark !steps and "> " text boxes for language
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, inline)) for k, f in guide_ela.FIG.items()})
 
