@@ -97,4 +97,41 @@ def model(a, cap, fig):
     return fig(s, int(L + BW + R), int(y + 8), "Bar model. " + "; ".join(desc) + ("; total " + allb if allb else ""), cap)
 
 
-FIG = {"sgd": sgd, "nb": nb, "discs": discs, "model": model}
+def _sec(cx, cy, r, a0, a1, f):   # a sector, clockwise from the top, angles in turns
+    if a1 - a0 > .9999: return "<circle cx='%.1f' cy='%.1f' r='%.1f' fill='%s' stroke='%s' stroke-width='2'/>" % (cx, cy, r, f, INK)
+    q = lambda a: "%.1f %.1f" % (cx + r * math.sin(2 * math.pi * a), cy - r * math.cos(2 * math.pi * a))
+    return "<path d='M%.1f %.1fL%sA%.1f %.1f 0 %d 1 %sZ' fill='%s' stroke='%s' stroke-width='2' stroke-linejoin='round'/>" % (cx, cy, q(a0), r, r, a1 - a0 > .5, q(a1), f, INK)
+
+
+def pie(a, cap, fig):
+    """!pie Bus:4 Walk:2 Car:1:12% | caption : a pie chart (name:size[:label written in the sector])"""
+    it = [x.split(":") for x in a]; tot = sum(float(x[1]) for x in it); s = ""; at = 0.0; d = []
+    for i, x in enumerate(it):
+        w = float(x[1]) / tot; m = 2 * math.pi * (at + w / 2); s += _sec(180, 110, 86, at, at + w, FILL[i % 6]); nm = x[0].replace("_", " ")
+        if len(x) > 2: s += T(180 + 54 * math.sin(m), 115 - 54 * math.cos(m), x[2].replace("_", " "), 14, RD if "?" in x[2] else INK)
+        h = "start" if math.sin(m) > .12 else "end" if math.sin(m) < -.12 else "middle"
+        s += T(180 + 98 * math.sin(m), 115 - 100 * math.cos(m), nm, 14, INK, True, h); at += w; d.append(nm + (" " + x[2] if len(x) > 2 else ""))
+    return fig(s, 360, 222, "Pie chart: " + ", ".join(d), cap)
+
+
+def fcirc(a, cap, fig):
+    """!fcirc 4/4 3/4 | caption : circles cut into equal parts, some shaded"""
+    s = ""
+    for i, x in enumerate(a):
+        n, d = map(int, x.split("/")); cx = 48 + 100 * i
+        s += "".join(_sec(cx, 48, 42, k / d, (k + 1) / d, FILL[1] if k < n else "#fff") for k in range(d))
+    return fig(s, 100 * len(a) - 4, 96, "Circles in equal parts, shaded: " + ", ".join(a), cap)
+
+
+def long(a, cap, fig):
+    """!long 34 x 26 | caption : long multiplication with its two rows"""
+    p, q = int(a[0]), int(a[2]); r1, r2 = p * (q % 10), p * (q // 10 * 10); n = len(str(p * q)); X = lambda k: 40 + (n - k) * 30; s = ""
+    def row(v, y, f): return "".join(T(X(k), y, c, 24, f) for k, c in enumerate(reversed(str(v))))
+    s += row(p, 30, INK) + T(18, 62, "×", 24, INK) + row(q, 62, INK) + "<path d='M6 72H%dM6 142H%d' stroke='%s' stroke-width='2.4'/>" % (X(0) + 16, X(0) + 16, INK)
+    s += row(r1, 100, BL) + row(r2, 132, RD) + row(p * q, 170, GN)
+    x = X(0) + 34
+    for y, l, f in ((100, "%d × %d" % (p, q % 10), BL), (132, "%d × %d" % (p, q // 10 * 10), RD)): s += T(x, y - 2, l, 15, f, True, "start")
+    return fig(s, x + 100, 182, "Long multiplication: %d × %d = %d + %d = %d" % (p, q, r1, r2, p * q), cap)
+
+
+FIG = {"long": long, "pie": pie, "fcirc": fcirc, "sgd": sgd, "nb": nb, "discs": discs, "model": model}

@@ -45,7 +45,7 @@ Format
   !cacoins !rack !rods !pan !cal = Ontario classroom, see guide_ca.py; in ca-* also 4536 and 45 307
   !nzcoins !sticks !slav !houses !tuku = New Zealand classroom, see guide_nz.py; in nz/ also 4536 and 45 307
   !euro !branch !board !sum !iecal = Irish classroom, !pic name = a labelled picture of the figure packs, see guide_ie.py
-  !sgd !nb !discs !model = Singapore classroom (coins, number bonds, number discs, bar models), see guide_sg.py; in sg/ also 4536 and 45 307
+  !pie !fcirc !long (pie chart, circles in equal parts, long multiplication) !sgd !nb !discs !model = Singapore classroom (coins, number bonds, number discs, bar models), see guide_sg.py; in sg/ also 4536 and 45 307
   !mark !steps, "> text to read" with ==highlight== ~~second highlight~~: for language, see guide_ela.py
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
 """
