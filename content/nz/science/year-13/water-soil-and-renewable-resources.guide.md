@@ -22,7 +22,7 @@ A good **aquifer** needs both. Clay is full of water and gives none: an *aquiclu
 = 28 %
 :::
 
-!draw 460 230 sky ; p T 0,70 150,90 460,110 460,230 0,230 ; p L 0,120 150,134 460,140 460,176 0,170 ; p S 0,170 460,176 460,200 0,196 ; p C 0,196 460,200 460,230 0,230 ; - 0,120 460,140 B 4 ; r 206 70 12 90 D ; p W 180,136 244,138 212,158 ; cloud 60 34 .7 ; > 60,56 60,76 B "" ; t 340 128 "water table" 14 B ; t 340 164 "aquifer" 14 ; t 230 193 "clay: lets hardly anything through" 13 ; t 230 220 "deeper, artesian aquifer" 13 W ; t 252 62 "bore" 14 | Around a pumping bore the water table sinks: a cone. If a neighbour's bore is shallower, it runs dry.
+!draw 460 230 sky ; p T 0,70 150,90 460,110 460,230 0,230 ; f L "M0 120 L150 128 Q202 132 211 162 Q222 134 290 134 L460 140 L460 176 L0 170 Z" ; p S 0,170 460,176 460,200 0,196 ; p C 0,196 460,200 460,230 0,230 ; r 206 70 12 90 D ; c B 4 "M0 120 L150 128 Q202 132 211 162 Q222 134 290 134 L460 140" ; cloud 60 34 .7 ; > 60,56 60,76 B "" ; t 350 126 "water table" 14 B ; t 340 164 "aquifer" 14 ; t 230 193 "clay: lets hardly anything through" 13 ; t 230 220 "deeper, artesian aquifer" 13 W ; t 252 62 "bore" 14 | Around a pumping bore the water table sinks: a cone. If a neighbour's bore is shallower, it runs dry.
 
 ### The budget
 
