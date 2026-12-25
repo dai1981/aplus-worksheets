@@ -87,14 +87,14 @@ PIC["in-pinhole"] = ("A pinhole camera", R(0, 0, 360, 240, "#f7f1e4", 0) + P("M0
     ("box", "closed box", "keeps other light out", P("M180 50H330V206H180Z", "none", 5, "#5a4632") + HIT(250, 52, 60, 8), 250, 34),
     ("hole", "pinhole", "is so small that each point makes one tiny spot", E(180, 142, 6, 6, "#fff", 2.2), 166, 176),
     ("img", "image", "is upside down on the tracing paper", P("M312 72V152H326V72Z", "#f3ead9", 1.8) + P("M319 152Q309 170 319 190Q329 170 319 152Z", "#f0a93c", 1.8), 290, 118)])
-PIC["in-eclipse"] = ("Two kinds of eclipse", R(0, 0, 360, 240, "#16233f", 0) + T(292, 22, "solar eclipse", 13, "#fff") + T(292, 138, "lunar eclipse", 13, "#fff"), [
+PIC["in-eclipse"] = ("Two kinds of eclipse", R(0, 0, 360, 240, "#16233f", 0) + P("M218 158L360 166V198L218 206Z", "#05080f", 1.2) + T(292, 22, "solar eclipse", 13, "#fff") + T(292, 138, "lunar eclipse", 13, "#fff"), [
     ("sun", "Sun", "is the only one that gives out light", E(40, 66, 32, 32, "#f7c948", 2) + E(40, 182, 32, 32, "#f7c948", 2), 40, 122),
     ("m1", "new moon", "stands between the Sun and the Earth", E(200, 66, 10, 10, "#c9c9c4", 2), 200, 38),
     ("um", "shadow of the Moon", "falls on a small part of the Earth", P("M200 56L288 63V69L200 76Z", "#05080f", 1.2) + HIT(246, 66, 28, 8), 238, 94),
     ("e", "Earth", "carries us through the shadow", E(312, 66, 24, 24, "#4a86b8", 2) + E(218, 182, 24, 24, "#4a86b8", 2), 218, 224),
-    ("m2", "full moon", "turns dim and coppery in the Earth’s shadow", P("M218 158L360 166V198L218 206Z", "#05080f", 1.2) + E(218, 182, 24, 24, "#4a86b8", 2) + E(316, 182, 10, 10, "#b5613a", 2) + HIT(316, 182, 16, 14), 316, 216)])
-WEB["in-sal"] = (["sal and bamboo leaves@leaf; grass@grass", "chital@deer; langur; termites@ant", "sloth bear@bear; dhole (wild dog)@dog", "tiger"],
-    "salandbambooleaves>chital grass>chital salandbambooleaves>langur grass>termites termites>slothbear chital>dhole(wilddog) langur>tiger chital>tiger")
+    ("m2", "full moon", "turns dim and coppery in the Earth’s shadow", E(316, 182, 10, 10, "#b5613a", 2) + HIT(316, 182, 16, 14), 316, 216)])
+WEB["in-sal"] = (["sal leaves@leaf; grass@grass", "chital@deer; langur; termites@ant", "sloth bear@bear; dhole@dog", "tiger"],
+    "salleaves>chital grass>chital salleaves>langur grass>termites termites>slothbear chital>dhole langur>tiger chital>tiger")
 WEB["in-paddy"] = (["paddy@grass; algae@plankton", "grasshopper; small fish@fish; rat@mouse", "frog@frog; rat snake@snake", "pond heron@bird; shikra@hawk"],
     "paddy>grasshopper paddy>rat algae>smallfish grasshopper>frog rat>ratsnake frog>ratsnake smallfish>pondheron frog>pondheron ratsnake>shikra rat>shikra")
 CV["in-sol"] = cv("temperature →", "grams that dissolve in 100 mL", [[0, 10], [30, 24], [60, 52], [85, 82], [100, 100]], [["Alum (phitkari) dissolves in water. Move the ball to where <b>the most</b> can dissolve.", 90, 100, "The hotter the water, the more alum it can hold."], ["Hot alum solution cools and crystals grow. Move the ball to where the water holds <b>the least</b> alum.", 0, 10, "In cold water little stays dissolved. The rest comes out as crystals."]], sm=1)
