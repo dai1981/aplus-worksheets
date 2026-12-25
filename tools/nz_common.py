@@ -111,6 +111,7 @@ def item_bad(x):
 
 # ---- texts outside the questions (body, FAQ, meta): curated fixes, then remove what is still Australian ----
 TXT_FIX = [
+    (r"What is paid\?</p><p class='sn-ex-a'>Answer: \$12\.35", "What is paid?</p><p class='sn-ex-s'>The smallest coin is 10c. 7c is closer to 10c than to 0.</p><p class='sn-ex-a'>Answer: $12.40"),
     (r",?\s*(?:and )?(?:great|good|useful|ideal)? ?for national tests(?: practice)?", ""), (r",?\s*(?:and )?(?:great|good|useful|ideal) (?:for )?national tests practice", ""), (r"\s*(?:Great|Good|Useful|Ideal) (?:for )?national tests practice\.", ""),
     (r"\bplaces \(Sydney\)", "places (Auckland)"), (r"\bSydney, Tasmania\b", "Auckland, Otago"), (r"\bnames of places: Sydney\b", "names of places: Auckland"),
     (r" \(Prep, Kindergarten\)", ""), (r"\bMathematical Methods\b|\bSpecialist Mathematics\b", "maths"),
@@ -207,7 +208,7 @@ def fix_std(t):
 
 
 # maths only: Australian cities and animals in made-up data and stories can become New Zealand ones
-SWAP = {"Sydney": "Auckland", "Melbourne": "Wellington", "Brisbane": "Christchurch", "Perth": "Hamilton", "Adelaide": "Tauranga",
+SWAP = {"Thredbo": "Twizel", "Perisher": "Tekapo", "2228 m": "3724 m", "a Darwin school": "a Whangārei school", "Sydney": "Auckland", "Melbourne": "Wellington", "Brisbane": "Christchurch", "Perth": "Hamilton", "Adelaide": "Tauranga",
         "Hobart": "Dunedin", "Darwin": "Napier", "Canberra": "Nelson", "Cairns": "Whangārei", "Gold Coast": "Rotorua",
         "Newcastle": "Palmerston North", "Geelong": "Invercargill", "Townsville": "New Plymouth", "Alice Springs": "Queenstown",
         "Wollongong": "Gisborne", "Ballarat": "Timaru", "Bendigo": "Whanganui", "Fremantle": "Lyttelton", "Broome": "Kaikōura",
