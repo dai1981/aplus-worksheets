@@ -9,7 +9,7 @@ TRIM = True
 
 def UNITS(level):
     out = in_sci9a.UNITS9a()
-    for m in ("in_sci9b", "in_sci9c"):
+    for m in ("in_sci9b", "in_sci9c", "in_sci9d"):
         try:
             out += __import__(m).__dict__["UNITS" + m[-2:]]()
         except ImportError:

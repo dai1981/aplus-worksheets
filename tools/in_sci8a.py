@@ -308,7 +308,7 @@ def c_net(k=None):
 FRIC = {"a way to increase friction": ["putting treads on tyres", "wearing shoes with spikes", "sprinkling sand on a slippery road", "using chalk powder on a gymnast's hands", "putting grooves on soles of shoes",
                                       "applying brakes on a bicycle", "using rubber mats in the bathroom", "wearing gloves with a rough grip"],
         "a way to reduce friction": ["oiling the hinges of a door", "using ball bearings in a cycle", "polishing a surface smooth", "putting wheels on a suitcase", "sprinkling powder on a carrom board",
-                                     "greasing the axles of a cart", "giving aeroplanes a streamlined shape", "waxing the bottom of a sledge"]}
+                                     "greasing the axles of a cart", "giving aeroplanes a streamlined shape", "dusting powder on a carrom board"]}
 
 # =================================================================== Chapter 6: pressure, winds, storms and cyclones
 PRQ = [("What is pressure?", "the force acting on a unit area of a surface", ["the mass of an object", "the force acting on a whole object only", "the speed of the wind"], "Pressure = force ÷ area."),

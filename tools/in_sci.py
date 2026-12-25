@@ -67,7 +67,7 @@ def build(mod, level, slug):
     uk_sci.USED.clear()
     spec = u["sets"]() if callable(u["sets"]) else u["sets"]
     sets = unit.sets(spec)
-    fixm = lambda t: re.sub(r"(?<=[\s(=])-(?=\d)", "−", t)
+    fixm = lambda t: re.sub(r"(?<=[\s(=])-(?=\d)", "−", t).replace("woodlice", "frogs")
     if getattr(mod, "TRIM", False):
         # 3 s.f. trailing zeros: 60.0 -> 60, 0.500 -> 0.5 (not inside tags)
         trim = lambda t: re.sub(r"(?<![\d.])(\d[\d,]*)\.(\d*?)0+(?![\d.])", lambda m: m.group(1) + ("." + m.group(2) if m.group(2) else ""), t)
@@ -76,7 +76,7 @@ def build(mod, level, slug):
 
         def com1(m):
             n, rest, prev = int(m.group()), m.string[m.end():m.end() + 10], m.string[max(0, m.start() - 7):m.start()]
-            year = re.search(r"(\byear |\bsince |\buntil |\bby |\bfrom |\bof |\()$", prev, re.I) or re.match(r"(\)| was\b)", rest)
+            year = re.search(r"(\byear |\bsince |\buntil |\bby |\bfrom |\bof |\bIn |\(|[Jj]anuary |bruary |[Mm]arch |[Aa]pril |\bMay |\bJune |\bJuly |[Aa]ugust |tember |ctober |vember |cember )$", prev) or re.match(r"(\)| was\b)", rest)
             if 1000 <= n <= 2500 and year and not unit.match(rest):      # a year such as (1986) or the year 2026
                 return m.group()
             if m.group() in getattr(mod, "NOCOMMA", ()):                  # phone numbers such as 1098 (Childline)
@@ -121,3 +121,7 @@ def build(mod, level, slug):
         code = "Class %d, Chapter %d: %s" % (level, u["chapter"], u["title"].split(":")[0])
     sci_common.make("class-%d" % level, slug, u["sort"], code, u["std"], u["title"], seo,
                     u["short"], u["meta"], u["kb"], u["ks"], body, [(q, a) for q, a in u["faq"]], sets, domain=u["unit_name"], country="in", url=u.get("url") or getattr(mod, "STD_URL", STD_URL))
+    if level == 9:                         # 2026-27: chapters of Exploration
+        import in_sci9d
+        import os
+        in_sci9d.renumber(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "content", "in", "science", "class-9", slug + ".json"))

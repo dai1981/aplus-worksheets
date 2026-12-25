@@ -235,7 +235,7 @@ PAQ = [("How do plants help animals?", "they give them food, shelter and oxygen"
        ("Why do frogs live near ponds?", "they lay eggs in water and need moist skin", ["they hate water", "they live in deserts", "they cannot swim"], "Tadpoles live in water."),
        ("Why should we not cut down trees where birds live?", "the birds will lose their homes", ["birds like it", "birds live in the sky", "trees grow back at once"], "Plant more trees."),
        ("How does a camel survive in the desert?", "it can go many days without water and has long legs", ["it swims", "it lives in trees", "it eats only fish"], "It is called the ship of the desert."),
-       ("Which animal makes its home by building a dam of sticks?", "a beaver", ["a cow", "a hen", "a dog"], "Beavers live in some cold countries."),
+       ("Which animals make their home by building a tall mound of mud?", "termites", ["cows", "hens", "dogs"], "A termite mound in a field can be taller than you."),
        ("Which insect lives in a big group and collects honey?", "the honeybee", ["the mosquito", "the housefly", "the cockroach"], "Many bees live in one hive."),
        ("What do animals that live in cold places have?", "thick fur or fat to keep warm", ["thin skin only", "no hair", "big ears to lose heat"], "Yaks have thick hair."),
        ("Why do some animals sleep in the day and move at night?", "they find food more safely in the dark", ["they are lazy", "they cannot see in the dark", "they do not eat"], "Owls and bats are active at night."),
