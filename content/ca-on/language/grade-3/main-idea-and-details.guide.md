@@ -2,7 +2,7 @@
 
 Hold up an umbrella. Everything under it stays dry. A **main idea** is an umbrella for a paragraph: it must cover **every** sentence.
 
-!draw 540 230 ; f #f6c453 "M70 110 Q270 -50 470 110 Z" ; - 270,110 270,205 N 5 ; t 270 75 "Loons are built for the water." 18 K ; r 60 140 130 44 #ffffff+B 6 ; t 125 158 "heavy bones" 14 K ; t 125 175 "for diving" 14 K ; r 292 140 115 44 #ffffff+B 6 ; t 349 158 "feet far back" 14 K ; t 349 175 "for paddling" 14 K ; r 415 140 115 44 #ffffff+B 6 ; t 472 158 "red eyes see" 14 K ; t 472 175 "under water" 14 K | One main idea covers all three details.
+!draw 540 200 ; f #f6c453 "M70 110 Q270 -50 470 110 Z" ; - 270,110 270,140 N 5 ; t 270 75 "Loons are built for the water." 18 K ; r 80 140 120 46 #ffffff+B 6 ; t 140 159 "heavy bones" 14 K ; t 140 177 "for diving" 14 K ; r 210 140 120 46 #ffffff+B 6 ; t 270 159 "feet far back" 14 K ; t 270 177 "for paddling" 14 K ; r 340 140 120 46 #ffffff+B 6 ; t 400 159 "red eyes see" 14 K ; t 400 177 "under water" 14 K | One main idea covers all three details.
 
 *Topic* and *main idea* aren’t quite the same.
 
