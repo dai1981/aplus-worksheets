@@ -31,6 +31,7 @@ You do not need the names to write well, but the test helps with the next one, w
 
 ## Time words with small words: in, on, at
 
+| Word | Use it for | Example |
 | **at** | clock times, *night* | at 7.30, at night |
 | **on** | days and dates | on Monday, on 9 August |
 | **in** | months, years, parts of the day | in June, in 2027, in the morning |

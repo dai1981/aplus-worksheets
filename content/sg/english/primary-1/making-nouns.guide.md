@@ -28,6 +28,7 @@ Careful! A *cooker* is not a person. It is the thing you cook on. The person is 
 
 *Kind* tells us about a person: *a kind girl.* **Kindness** is the idea itself: *Her kindness made me smile.*
 
+| What is it like? | The naming word |
 | kind | kindness |
 | dark | darkness |
 | sick | sickness |

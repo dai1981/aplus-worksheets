@@ -26,6 +26,7 @@ The *i* was a *y* in disguise. Families keep their secrets in the spelling.
 
 ## Some members changed their clothes
 
+| Root | Family |
 | sing | song, singer |
 | child | children, childish |
 | long | length |

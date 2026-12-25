@@ -356,7 +356,7 @@ FA = [("Yesterday", "time", "we visited the castle"), ("Early in the morning", "
       ("Soon", "time", "the guests will arrive"), ("During the storm", "time", "the lights flickered"), ("Later that day", "time", "we found the missing cat"),
       ("In the garden", "place", "a robin was singing"), ("Under the bridge", "place", "a troll was waiting"), ("Behind the door", "place", "the children were hiding"),
       ("Across the road", "place", "there is a bakery"), ("Deep in the forest", "place", "an owl hooted"), ("At the bottom of the sea", "place", "the wreck lay hidden"),
-      ("Inside the box", "place", "there was a tiny key"), ("On top of the hill", "place", "stood an old windmill"), ("Near the river", "place", "we spotted a kingfisher"),
+      ("Inside the box", "place", "there was a tiny key"), ("On top of the hill", "place", "we saw an old windmill"), ("Near the river", "place", "we spotted a kingfisher"),
       ("Slowly", "manner", "the tortoise crossed the path"), ("Without a sound", "manner", "the cat crept closer"), ("With great care", "manner", "Isla carried the eggs"),
       ("Carefully", "manner", "the vet bandaged the paw"), ("As fast as he could", "manner", "Jack ran to the gate"), ("Quietly", "manner", "we tiptoed past the baby"),
       ("Bravely", "manner", "the firefighter climbed the ladder"), ("In a loud voice", "manner", "the teacher called the register"), ("Nervously", "manner", "Amelia stepped onto the stage"),

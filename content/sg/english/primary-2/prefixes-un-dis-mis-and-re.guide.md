@@ -52,6 +52,7 @@ Take it off and look at the rest. *Re-play*: play is a word. *Re-d*? *Un-cle*? *
 
 ## One root, many meanings
 
+| Sentence | What it means |
 | *Lee **covered** the hole.* | He closed it. |
 | *He **uncovered** it.* | He opened it. |
 | *He **recovered** it.* | He covered it again, or he got it back. |

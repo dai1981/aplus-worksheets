@@ -8,6 +8,7 @@ You cannot hear every letter in these words. But words live in *families*. Learn
 
 No English word ends in the letter j. So who helps?
 
+| When | Write | Words |
 | After a short vowel | **-dge** | ba**dge**, e**dge**, bri**dge**, do**dge**, ju**dge** |
 | After all other sounds | **-ge** | ca**ge**, hu**ge**, oran**ge**, lar**ge** |
 
@@ -26,6 +27,7 @@ Before **e**, **i** and **y** the letter c sounds like s: *city, ice, race, penc
 
 Long ago people really said them. Today they only sit there.
 
+| Letters | Words |
 | **kn** | knee, knife, knock, know |
 | **gn** | gnaw, gnat |
 | **wr** | write, wrong, wrap, wrist |
