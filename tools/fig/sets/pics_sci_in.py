@@ -101,3 +101,72 @@ CV["in-sol"] = cv("temperature →", "grams that dissolve in 100 mL", [[0, 10], 
 CV["in-day"] = cv("6 a.m. → 6 p.m.", "length of the shadow", [[0, 100], [22, 44], [50, 12], [78, 44], [100, 100]], [["A stick stands in the sun. Move the ball to <b>noon</b>.", 44, 56, "The shadow is shortest when the Sun is highest. Old Indian astronomers used such a stick, the shanku."], ["Move the ball to a time in the <b>afternoon</b> when the shadow is long.", 80, 100, "The Sun is low again, now in the west."]], sm=1)
 for _k, (_t, _b, _p) in PIC.items():
     PIC[_k] = (_t, _b, [q[:4] + (max(len(q[1]) * 3.8 + 4, min(356 - len(q[1]) * 3.8, q[4])), q[5]) for q in _p])
+CV["in-stress"] = cv("strain →", "stress", [[0, 0], [30, 60], [40, 70], [55, 76], [80, 92], [100, 80]], [["A metal wire is pulled. Move the ball to where <b>Hooke’s law</b> holds.", 0, 30, "The first part is a straight line: stress is proportional to strain."], ["Move the ball to the <b>ultimate tensile strength</b>.", 75, 85, "This is the highest stress that the wire can bear."], ["Move the ball to where the wire <b>breaks</b> (fracture point).", 95, 100, "After the highest point the wire gets a neck and breaks at the end of the curve."]], sm=1)
+CV["in-shm"] = cv("one full oscillation →", "displacement", [[0, 50], [12.5, 81], [25, 94], [37.5, 81], [50, 50], [62.5, 19], [75, 6], [87.5, 19], [100, 50]], [["Move the ball to where the <b>kinetic energy is highest</b> on the way back.", 46, 54, "The mass is fastest when it goes through the mean position."], ["Move the ball to where the <b>speed is zero</b> and x is most negative.", 71, 79, "At the end of the swing it stops for a moment. The acceleration is largest there."], ["Move the ball to where x is <b>most positive</b>.", 21, 29, "x = +A, the amplitude."]], sm=1)
+CV["in-hb"] = cv("partial pressure of O₂ (mm Hg)", "% of haemoglobin with O₂", [[0, 0], [15, 14], [27, 50], [40, 75], [60, 89], [80, 95], [100, 97]], [["Move the ball to the blood in the <b>alveoli</b> (about 100 mm Hg).", 94, 100, "In the lungs almost all the haemoglobin is loaded."], ["Move the ball to the blood in <b>resting tissue</b> (about 40 mm Hg).", 36, 44, "About a quarter of the oxygen is unloaded there, about 5 mL from every 100 mL of blood."]], sm=1, xt=[[0, "0"], [40, "40"], [100, "100"]])
+import math as _m
+_ring = [(180 + 78 * _m.cos(_a * _m.pi / 5), 120 + 78 * _m.sin(_a * _m.pi / 5)) for _a in range(10)]
+N2 = {}
+N2["in-dicot"] = ("Cross-section of a young dicot stem (sunflower)", R(0, 0, 360, 240, "#f8f5ee", 0), [
+    ("epi", "epidermis", "protects the stem and is covered by a cuticle", E(180, 120, 112, 112, "#7dbb62", 4, "#2f6d33"), 40, 30),
+    ("cor", "cortex", "stores food and gives some support", E(180, 120, 104, 104, "#cfe3a8", 1.5), 306, 214),
+    ("pith", "pith", "is parenchyma in the middle of the stem", E(180, 120, 58, 58, "#f3ead0", 1.4), 180, 120),
+    ("phl", "phloem", "carries sucrose; it lies on the outside", "".join(E(180 + 90 * _m.cos(a * _m.pi / 5), 120 + 90 * _m.sin(a * _m.pi / 5), 12, 9, "#e8a13a", 1.6) for a in range(10)), 40, 120),
+    ("cam", "cambium", "divides, so the stem can grow thicker", E(180, 120, 78, 78, "none", 5, "#5a8f3d") + HIT(180, 42, 12, 7), 322, 60),
+    ("xyl", "xylem", "carries water; it lies on the inside", "".join(E(180 + 64 * _m.cos(a * _m.pi / 5), 120 + 64 * _m.sin(a * _m.pi / 5), 11, 9, "#c9543c", 1.6) for a in range(10)), 324, 130)])
+N2["in-chloro"] = ("Inside a chloroplast", R(0, 0, 360, 240, "#f0f6e8", 0), [
+    ("env", "double membrane", "separates the chloroplast from the cytoplasm", E(180, 122, 162, 100, "#5a9b4a", 3) + E(180, 122, 152, 90, "#9ccf7c", 2), 62, 26),
+    ("str", "stroma", "is where the Calvin cycle fixes CO₂", E(180, 122, 146, 84, "#b9dd9b", 0) + HIT(180, 188, 60, 14), 180, 194),
+    ("lam", "stroma lamella", "joins one granum to the next", R(118, 106, 40, 7, "#3f7d3a", 1.4) + R(202, 130, 40, 7, "#3f7d3a", 1.4), 180, 160),
+    ("gra", "granum", "is a stack of thylakoids where light splits water", "".join(R(x, y, 46, 9, "#3f7d3a", 1.6, 4) for x, y0 in ((74, 90), (157, 76), (240, 90)) for y in range(y0, y0 + 60, 11)), 180, 58),
+    ("sta", "starch grain", "stores the food that was made", E(270, 172, 18, 11, "#fff", 2), 322, 208),
+    ("dna", "circular DNA", "carries the chloroplast’s own genes", P("M88 172Q104 158 118 172Q106 188 88 172Z", "none", 3, "#8e4ba8") + HIT(103, 172, 18, 12), 72, 208)])
+N2["in-ovule"] = ("The embryo sac of an angiosperm: 7 cells, 8 nuclei", R(0, 0, 360, 240, "#f7f3e4", 0) + E(180, 122, 92, 108, "#e6efc4", 2.4), [
+    ("anti", "antipodals", "are three cells at the chalazal end", "".join(E(x, y, 13, 11, "#c9b6e4", 2) + E(x, y, 4, 4, "#6b4d9a", 0) for x, y in ((160, 44), (186, 36), (208, 50))), 290, 40),
+    ("cen", "polar nuclei", "fuse with one male gamete and make the triploid endosperm", E(170, 118, 10, 10, "#f2a65a", 2) + E(192, 118, 10, 10, "#f2a65a", 2), 58, 110),
+    ("egg", "egg cell", "fuses with one male gamete and becomes the zygote", E(180, 176, 17, 22, "#f9d2c2", 2.2) + E(180, 184, 6, 6, "#c0392b", 0), 58, 164),
+    ("syn", "synergids", "guide the pollen tube with their filiform apparatus", E(148, 190, 13, 19, "#bfe0f5", 2) + E(212, 190, 13, 19, "#bfe0f5", 2), 306, 172),
+    ("tube", "pollen tube", "brings two male gametes through the micropyle", P("M180 238V214Q180 206 194 204", "none", 9, "#e8c84a") + HIT(180, 226, 12, 14), 250, 226)])
+N2["in-lacop"] = ("The lac operon of E. coli", R(0, 0, 360, 240, "#f8f5ee", 0) + P("M8 120H352", "none", 5, "#8a9aa5"), [
+    ("i", "i gene", "codes for the repressor", R(16, 104, 44, 32, "#c9b6e4", 2, 4) + T(38, 120, "i", 16), 38, 156),
+    ("p", "promoter", "is where RNA polymerase binds", R(92, 104, 40, 32, "#bfe0f5", 2, 4) + T(112, 120, "p", 16), 112, 156),
+    ("o", "operator", "is the switch; the repressor sits here when there is no lactose", R(132, 104, 36, 32, "#f6c1b5", 2, 4) + T(150, 120, "o", 16), 158, 178),
+    ("rep", "repressor", "changes shape when allolactose binds and lets go", P("M36 96Q60 50 118 58", "none", 2, "#6b4d9a", "stroke-dasharray='5 4'") + P("M130 98V74Q130 52 150 52Q170 52 170 74V98H160V82H140V98Z", "#8e6bbf", 2.2), 212, 60),
+    ("z", "z gene", "codes for β-galactosidase", R(182, 104, 58, 32, "#7dbb62", 2, 4) + T(211, 120, "z", 16), 212, 90),
+    ("y", "y gene", "codes for permease, which lets lactose in", R(242, 104, 50, 32, "#a8d08d", 2, 4) + T(267, 120, "y", 16), 264, 156),
+    ("a", "a gene", "codes for transacetylase", R(294, 104, 50, 32, "#cfe3a8", 2, 4) + T(319, 120, "a", 16), 322, 90)])
+N2["in-pbr"] = ("The cloning vector pBR322", R(0, 0, 360, 240, "#f8f5ee", 0) + E(180, 122, 84, 84, "none", 10, "#9aa5ab"), [
+    ("ori", "ori", "is where copying starts; it sets the copy number", P("M224 194A84 84 0 0 1 180 206", "none", 16, "#8e4ba8"), 238, 222),
+    ("amp", "amp R gene", "gives resistance to ampicillin", P("M106 82A84 84 0 0 0 128 188", "none", 16, "#3f7dbf"), 46, 130),
+    ("tet", "tet R gene", "gives resistance to tetracycline; BamHI and SalI cut here", P("M196 40A84 84 0 0 1 263 136", "none", 16, "#d9743a"), 312, 80),
+    ("eco", "EcoRI site", "is cut by EcoRI at G↓AATTC", P("M168 22V56", "none", 4, "#263238") + HIT(168, 40, 10, 18), 120, 24),
+    ("rop", "rop", "codes for proteins that help to copy the plasmid", P("M262 146A84 84 0 0 1 234 186", "none", 16, "#7dbb62"), 312, 176)])
+N2["in-antib"] = ("An antibody (H₂L₂)", R(0, 0, 360, 240, "#f0f4f8", 0), [
+    ("hvy", "heavy chain", "is one of the two long chains", P("M174 216V116L116 44M186 216V116L244 44", "none", 13, "#3f7dbf"), 246, 200),
+    ("lgt", "light chain", "is one of the two short chains", P("M144 116L98 60M216 116L262 60", "none", 11, "#7dbb62"), 306, 116),
+    ("bind", "antigen-binding site", "fits only one kind of antigen", E(106, 48, 20, 15, "none", 3, "#d9402f") + E(254, 48, 20, 15, "none", 3, "#d9402f") + HIT(106, 48, 20, 15) + HIT(254, 48, 20, 15), 180, 26),
+    ("ss", "disulphide bond", "holds two chains together", P("M172 140H188M172 152H188", "none", 4, "#e8b84a") + HIT(180, 146, 14, 12), 82, 150),
+    ("ag", "antigen", "is a molecule from the germ", P("M60 20L84 14L94 32L72 42Z", "#f2a65a", 2.2), 38, 56)])
+N2["in-pn"] = ("A p-n junction diode in forward bias", R(0, 0, 360, 240, "#f8f5ee", 0), [
+    ("p", "p-side", "has many holes; boron or indium was added", R(56, 60, 104, 76, "#f9d2c2", 2.2) + "".join(E(x, y, 5, 5, "#fff", 2, "#c0392b") for x in (74, 98, 122) for y in (78, 98, 118)), 100, 42),
+    ("n", "n-side", "has many free electrons; arsenic or phosphorus was added", R(200, 60, 104, 76, "#cfe3f7", 2.2) + "".join(E(x, y, 5, 5, "#2f7fc1", 0) for x in (238, 262, 286) for y in (78, 98, 118)), 258, 42),
+    ("dep", "depletion region", "has no free charges; it gets thinner in forward bias", R(160, 60, 40, 76, "#eceff1", 2.2) + T(170, 98, "−", 20) + T(190, 98, "+", 20), 180, 152),
+    ("bat", "battery", "has its + pole joined to the p-side", P("M56 98H26V206H156M304 98H334V206H204", "none", 3) + R(156, 190, 48, 32, G, 2.4, 4) + T(166, 206, "+", 18, "#fff") + T(194, 206, "−", 18, "#fff"), 180, 178),
+    ("res", "resistor", "keeps the current from getting too large", R(250, 196, 46, 20, "#fff", 2.4), 274, 226)])
+N2["in-biogas"] = ("A gobar gas plant (KVIC / IARI type)", R(0, 0, 360, 120, SKY, 0) + R(0, 100, 360, 140, "#c9a878", 0), [
+    ("mix", "slurry inlet", "takes the mixture of dung and water", P("M22 66H84V100H70L122 200H106L52 100H22Z", "#9aa5ab", 2.2) + R(28, 72, 50, 22, "#7a5a3a", 1), 54, 50),
+    ("tank", "digester", "is a closed pit where methanogens work without air", P("M118 104V226H250V104Z", "#6b4a2f", 3) + HIT(184, 200, 50, 20), 184, 206),
+    ("dome", "floating gas holder", "rises when gas collects", P("M128 156V84Q184 60 240 84V156Z", "#c0563c", 2.4), 292, 60),
+    ("gas", "gas pipe", "takes methane to the kitchen stove", P("M184 72V28H300", "none", 5, "#4a5a66") + HIT(240, 28, 60, 8), 250, 14),
+    ("out", "spent slurry", "comes out and is a good manure", P("M250 116H330V146H266L250 190Z", "#7a5a3a", 2.2), 310, 166)])
+N2["in-ydse"] = ("Young’s double-slit experiment", R(0, 0, 360, 240, "#1d2530", 0), [
+    ("src", "single slit S", "makes the two slits coherent", P("M34 20V112M34 128V220", "none", 7, "#c9d2d8") + HIT(34, 120, 14, 24), 46, 234),
+    ("two", "double slit S₁ and S₂", "is only a small distance d apart", P("M130 20V92M130 104V136M130 148V220", "none", 7, "#c9d2d8") + HIT(130, 120, 14, 34), 130, 234),
+    ("wav", "overlapping waves", "add up or cancel", "".join(P("M%d %dA%d %d 0 0 1 %d %d" % (136, y - q, q, q, 136, y + q), "none", 1.8, "#7fb8e8") for y in (98, 142) for q in (20, 40, 60, 80)) + HIT(190, 120, 46, 50), 210, 26),
+    ("scr", "screen", "is far away, at the distance D", R(318, 18, 14, 204, "#0b0f14", 2, 0, "#c9d2d8"), 330, 234),
+    ("br", "bright fringe", "is where the path difference is nλ", "".join(R(318, y - 6, 14, 12, "#f7c948", 0) for y in (40, 80, 120, 160, 200)), 272, 120),
+    ("dk", "dark fringe", "is where the path difference is (n + ½)λ", "".join(HIT(325, y, 9, 8) for y in (60, 100, 140, 180)), 272, 60)])
+for _k, (_t, _b, _p) in N2.items():
+    PIC[_k] = (_t, _b, [q[:4] + (max(len(q[1]) * 3.8 + 4, min(356 - len(q[1]) * 3.8, q[4])), q[5]) for q in _p])
+CV["in-grow"] = cv("time (days) →", "size of the plant organ", [[0, 4], [20, 9], [40, 30], [55, 55], [70, 78], [85, 88], [100, 90]], [["A root grows in a dish. Move the ball to the <b>lag phase</b>.", 0, 18, "At first growth is slow: few cells divide."], ["Move the ball to the <b>log (exponential) phase</b>.", 30, 72, "Cells divide and get longer fast. The curve is steepest here."], ["Move the ball to the <b>stationary phase</b>.", 84, 100, "Food runs short or the organ is mature. The size hardly changes."]], sm=1)
+CV["in-glyc"] = cv("time →", "speed", [[0, 0], [12, 38], [25, 58], [40, 69], [55, 73], [75, 74], [100, 74]], [["A steel ball is dropped into a tall jar of glycerine. Move the ball to where its <b>speed is constant</b>.", 58, 100, "Terminal velocity: weight = buoyant force + viscous drag. Then η can be found with Stokes’ law."], ["Move the ball to where its <b>acceleration is largest</b>.", 0, 8, "At the start there is almost no drag yet. The curve is steepest."]], sm=1)
