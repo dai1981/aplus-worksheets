@@ -8,6 +8,7 @@ Wrong answers come from real mistakes: the angle sum taken as n × 180°, the ex
 angle, and pentagons thought to tile.
 """
 import random
+import in_c7_own as O
 from in_common import unit, T, QN, adopt, gb
 import gen_sg_maths_s1_parallel_lines_and_polygons as pg
 
@@ -53,23 +54,23 @@ def one_tile(r):
 
 
 def main():
-    unit(7, 2, 6, "constructions-and-tilings", 14, "G", "Constructions and Tilings: Polygon Angles and Tessellations", "constructions and tilings",
-         "Constructing regular polygons, the angle sum of polygons, interior and exterior angles of regular polygons, and tilings (tessellations) of the plane (summary of NCERT Ganita Prakash Class 7)",
-         "Class 7 Constructions and Tilings worksheet (Ganita Prakash Part 2, Chapter 6): angle sum of polygons, regular polygon angles, which shapes tile and angles at a point. 100 questions with answers.",
-         "Angles meeting at a point in a tiling add up to 360°", "Angle sum of an n-sided polygon = (n − 2) × 180°.",
-         "<p>A polygon with n sides splits into n − 2 triangles, so its angles add up to <b>(n − 2) × 180°</b>. In a regular polygon each interior angle is this ÷ n, and each exterior angle is 360° ÷ n.</p>"
+    unit(7, 2, 6, "constructions-and-tilings", 14, "G", "Constructions and Tilings: Bisectors, Angles and Tiles", "constructions and tilings",
+         "Perpendicular bisectors, bisecting and copying angles, constructing 60°, 90° and 120° with ruler and compass, regular hexagons, and tilings of regions and of the plane (summary of NCERT Ganita Prakash Class 7)",
+         "Class 7 Constructions and Tilings worksheet (Ganita Prakash Part 2, Chapter 6): perpendicular bisectors, angle bisectors, 60° and 90° angles, domino tilings and shapes that tile. 100 questions with answers.",
+         "Equal distances build bisectors", "Angles that meet at a point of a tiling add up to 360°.",
+         "<p>Every point of the <b>perpendicular bisector</b> of AB is equally far from A and B. Two pairs of crossing arcs give two such points, and the line through them is the bisector.</p><p>An equilateral triangle gives an angle of <b>60°</b>. By bisecting and adding angles you get 30°, 90°, 120°, 45° and many more.</p>"
          "<p>In a <b>tiling</b>, the angles that meet at a point add up to 360°. Only equilateral triangles (60°), squares (90°) and regular hexagons (120°) tile on their own.</p>",
-         [("Find each interior angle of a regular octagon.", ["(8 − 2) × 180° = 1,080°", "1,080° ÷ 8"], "135°"),
+         [("How do you construct 30° without a protractor?", ["Construct 60° with two arcs of the same radius", "Bisect this angle"], "30°"),
           ("Two regular octagons meet at a point. What else fits?", ["360° − 270° = 90°"], "A square")],
-         ["Using n × 180° for the angle sum.", "Mixing up interior and exterior angles.", "Thinking regular pentagons can tile a floor."],
-         [("What is the angle sum of a polygon?", "(n − 2) × 180° for an n-sided polygon."),
+         ["Choosing a radius shorter than half the segment, so that the arcs never cross.", "Changing the opening of the compass between two arcs that must be equal.", "Thinking regular pentagons can tile a floor."],
+         [("Why does the perpendicular bisector work?", "Its points are equally far from both ends of the segment. Two such points fix the line."),
           ("Which regular polygons tile the plane?", "Only equilateral triangles, squares and regular hexagons, because 60°, 90° and 120° divide 360° exactly."),
-          ("What is the exterior angle of a regular polygon?", "360° ÷ number of sides.")],
-         [("Angle sum of polygons", [(gb(pg.one_sum), 20)]),
-          ("Angles of regular polygons", [(gb(pg.one_regular), 20)]),
-          ("Finding the number of sides", [(gb(pg.one_sides), 20)]),
-          ("Tilings", [(one_tile, 20)]),
-          ("Mixed problems", [(one_tile, 8), (gb(pg.one_regular), 6), (gb(pg.one_sum), 6)])], R)
+          ("When can a grid be covered with 2 × 1 tiles?", "A rectangular grid can be covered if at least one of its sides is an even number of squares.")],
+         [("Perpendicular bisectors", [(O.perp, 20)]),
+          ("Bisecting, copying and constructing angles", [(O.angc, 20)]),
+          ("Tiling a grid", [(O.domino, 20)]),
+          ("Shapes that tile the plane", [(one_tile, 20)]),
+          ("Mixed problems", [(O.perp, 5), (O.angc, 5), (O.domino, 5), (one_tile, 5)])], R)
 
 
 if __name__ == "__main__":

@@ -9,6 +9,7 @@ reverse all the digits, and halving an odd number in the Collatz rule.
 """
 import random
 from in_common import num, unit, T, QN
+import in_c6_own as O
 
 R = random.Random(906003)
 
@@ -117,9 +118,9 @@ def main():
           ("What is the Collatz conjecture?", "The guess that the rule 'halve if even, 3n + 1 if odd' always reaches 1, whatever number you start with.")],
          [("Supercells and digit sums", [(one_super, 10), (one_digits, 10)]),
           ("Palindromes", [(one_pal, 20)]),
-          ("The Kaprekar routine", [(one_kap, 20)]),
+          ("The Kaprekar routine", [(one_kap, 12), (O.kap3, 8)]),
           ("Collatz sequences", [(one_collatz, 20)]),
-          ("Counting and estimating", [(one_digits, 12), (one_pal, 4), (one_super, 4)])], R)
+          ("Clocks, calendars and games", [(O.clock6, 11), (O.game, 9)])], R)
 
 
 if __name__ == "__main__":

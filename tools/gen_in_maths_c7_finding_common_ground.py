@@ -8,6 +8,7 @@ Wrong answers come from real mistakes: the product taken as the LCM, the smaller
 LCM swapped in a problem.
 """
 import random
+import in_c7_own as O
 from math import gcd
 from in_common import unit, QN, adopt, gb
 import gen_uk_maths_y7_factors_multiples_and_primes as fm
@@ -56,9 +57,9 @@ def main():
          "Class 7 Finding Common Ground worksheet (Ganita Prakash Part 2, Chapter 3): HCF, LCM, prime factorisation, HCF × LCM and word problems. 100 questions with answers.",
          "HCF × LCM = the product of the two numbers", "HCF: the largest number dividing both. LCM: the smallest number both divide.",
          "<p>The <b>HCF</b> (highest common factor) is the largest number that divides all the given numbers. The <b>LCM</b> (lowest common multiple) is the smallest number that is a multiple of all of them.</p>"
-         "<p>With prime factors: 24 = 2³ × 3 and 36 = 2² × 3². HCF takes the lower powers: 2² × 3 = 12. LCM takes the higher powers: 2³ × 3² = 72.</p>"
+         "<p>With prime factors: 24 = 2 × 2 × 2 × 3 and 36 = 2 × 2 × 3 × 3. The HCF takes what both have: 2 × 2 × 3 = 12. The LCM takes each prime as often as the number that has it more often: 2 × 2 × 2 × 3 × 3 = 72.</p>"
          "<p>For two numbers, HCF × LCM = product: 12 × 72 = 24 × 36.</p>",
-         [("Find the HCF and LCM of 18 and 24.", ["18 = 2 × 3²", "24 = 2³ × 3"], "HCF 6, LCM 72"),
+         [("Find the HCF and LCM of 18 and 24.", ["18 = 2 × 3 × 3", "24 = 2 × 2 × 2 × 3"], "HCF 6, LCM 72"),
           ("Two bells ring every 6 and 8 minutes. When do they ring together again?", ["LCM of 6 and 8"], "After 24 minutes")],
          ["Taking the product of the two numbers as the LCM.", "Taking the smaller number as the HCF.", "Using HCF where the problem needs LCM (things happening together again)."],
          [("What is the difference between HCF and LCM?", "The HCF is the largest common factor; the LCM is the smallest common multiple."),
@@ -66,8 +67,8 @@ def main():
           ("When do we use the HCF in a problem?", "When we cut or share into the largest equal groups or pieces.")],
          [("Highest common factor", [(gb(fm.one_hcf), 20)]),
           ("Lowest common multiple", [(gb(fm.one_lcm), 20)]),
-          ("Using prime factors", [(gb(fm.one_pf), 10), (gb(fm.one_pf_use), 10)]),
-          ("HCF × LCM", [(one_rel, 14), (c6.one_common, 6)]),
+          ("Using prime factors", [(O.noexp(gb(fm.one_pf)), 8), (O.noexp(gb(fm.one_pf_use)), 12)]),
+          ("HCF × LCM and other patterns", [(one_rel, 9), (O.common, 11)]),
           ("Problems", [(one_word, 14), (c6.one_prob, 6)])], R)
 
 

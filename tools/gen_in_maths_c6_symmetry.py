@@ -10,6 +10,9 @@ shape with no rotational symmetry (it has order 1), and the angle of symmetry ta
 import random
 from in_common import unit, T, QN
 
+import in_c5_own as O5
+import in_c6_own as O
+
 R = random.Random(906009)
 SHAPES = [("square", 4, 4), ("rectangle", 2, 2), ("equilateral triangle", 3, 3), ("isosceles triangle (not equilateral)", 1, 1), ("scalene triangle", 0, 1),
           ("rhombus (not a square)", 2, 2), ("parallelogram (not a rectangle or rhombus)", 0, 2), ("kite", 1, 1), ("circle", None, None),
@@ -91,11 +94,11 @@ def main():
          [("What is a line of symmetry?", "A line that divides a figure into two parts that are mirror images of each other."),
           ("What is the order of rotational symmetry?", "The number of times a figure looks the same during one full turn."),
           ("How many lines of symmetry does a circle have?", "Infinitely many — every diameter is a line of symmetry.")],
-         [("Lines of symmetry of shapes", [(one_lines, 14), (one_both, 6)]),
+         [("Lines of symmetry of shapes", [(one_lines, 10), (O.use(O5.which_sym), 6), (one_both, 4)]),
           ("Symmetry of letters", [(one_letter, 20)]),
-          ("Order of rotational symmetry", [(one_rot, 20)]),
+          ("Order of rotational symmetry", [(one_rot, 10), (O.use(O5.rot_n), 10)]),
           ("Angle of symmetry", [(one_rot, 18), (one_both, 2)]),
-          ("Both kinds of symmetry", [(one_letter, 8), (one_rot, 10), (one_lines, 2)])], R)
+          ("Both kinds of symmetry", [(one_letter, 5), (one_rot, 7), (O.use(O5.turn_grid), 8)])], R)
 
 
 if __name__ == "__main__":

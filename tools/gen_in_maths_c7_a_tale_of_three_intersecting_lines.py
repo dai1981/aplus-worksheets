@@ -8,6 +8,7 @@ Wrong answers come from real mistakes: allowing a + b = c, the angle sum taken a
 the sum of all three angles, and the base angles of an isosceles triangle found as 180° − apex.
 """
 import random
+import in_c7_own as O
 from in_common import unit, T, QN, adopt, gb
 import gen_au_maths_y7_angle_sum_of_triangles_and_polygons as au
 
@@ -64,11 +65,11 @@ def main():
          [("What is the triangle inequality?", "In any triangle the sum of two sides is greater than the third side."),
           ("What is the angle sum property?", "The three interior angles of a triangle add up to 180°."),
           ("What is the exterior angle property?", "An exterior angle of a triangle equals the sum of the two interior opposite angles.")],
-         [("Can it make a triangle?", [(one_ineq, 20)]),
+         [("Can it make a triangle?", [(one_ineq, 13), (O.cons, 7)]),
           ("Angle sum of a triangle", [(gb(au.one_tri), 20)]),
           ("Exterior angles", [(gb(au.one_ext), 20)]),
           ("Isosceles and equilateral triangles", [(one_iso, 20)]),
-          ("Mixed triangle problems", [(one_ineq, 7), (one_iso, 7), (gb(au.one_tri), 6)])], R)
+          ("Mixed triangle problems", [(one_ineq, 4), (one_iso, 4), (gb(au.one_tri), 4), (O.cons, 8)])], R)
 
 
 if __name__ == "__main__":

@@ -8,6 +8,8 @@ Wrong answers come from real mistakes: confusing a ray with a segment, calling 9
 """
 import random
 from in_common import num, unit, T, QN, adopt, gb
+import in_c5_own as O5
+import in_c6_own as O
 import gen_us_math_ge_points_lines_and_planes as pl
 import gen_uk_maths_y7_angles as an
 
@@ -56,7 +58,7 @@ def main():
          [("What is the difference between a line, a ray and a segment?", "A segment has two endpoints, a ray has one, and a line has none — it goes on in both directions."),
           ("What are the types of angles?", "Acute (less than 90°), right (90°), obtuse (90° to 180°), straight (180°) and reflex (180° to 360°)."),
           ("How many degrees are in a full turn?", "360°.")],
-         [("Points, lines, rays and segments", [(gb(pl.one_name), 12), (gb(pl.one_count), 8)]),
+         [("Points, lines, rays and segments", [(gb(pl.one_name), 12), (O.only(gb(pl.one_count), "plane", True), 8)]),
           ("Types of angles", [(one_type, 20)]),
           ("Angles as turns", [(one_turn, 20)]),
           ("Angles on a straight line", [(gb(an.one_line), 20)]),

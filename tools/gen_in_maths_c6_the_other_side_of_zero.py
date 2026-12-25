@@ -9,6 +9,7 @@ the wrong way on the number line.
 """
 import random
 from in_common import num, unit, T, QN, adopt, gb, MINUS
+import in_c6_own as O
 import gen_uk_maths_y7_negative_numbers as ng
 import gen_uk_maths_y7_place_value_and_ordering as po
 
@@ -72,11 +73,11 @@ def main():
          [("What are integers?", "The whole numbers 0, 1, 2, 3, … together with the negative numbers −1, −2, −3, …."),
           ("Which is greater, −2 or −9?", "−2, because it is to the right of −9 on the number line."),
           ("What happens when you subtract a negative number?", "It is the same as adding the positive number: a − (−b) = a + b.")],
-         [("Comparing integers", [(one_cmp, 16), (gb(po.one_neg_order), 4)]),
-          ("Adding integers", [(gb(ng.one_add), 20)]),
+         [("Comparing integers", [(one_cmp, 14), (O.order, 6)]),
+          ("Adding integers", [(gb(ng.one_add), 10), (O.token, 10)]),
           ("Subtracting integers", [(gb(ng.one_sub_pos), 10), (gb(ng.one_sub_neg), 10)]),
-          ("Mixed calculations", [(gb(ng.one_add), 7), (gb(ng.one_sub_neg), 7), (gb(ng.one_sub_pos), 6)]),
-          ("Integers in daily life", [(one_life, 20)])], R)
+          ("Mixed calculations", [(O.lift, 10), (gb(ng.one_sub_neg), 5), (gb(ng.one_sub_pos), 5)]),
+          ("Integers in daily life", [(O.only(one_life, "overdraft", True), 10), (O.credit, 10)])], R)
 
 
 if __name__ == "__main__":

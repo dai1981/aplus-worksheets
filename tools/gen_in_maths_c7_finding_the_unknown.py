@@ -8,6 +8,7 @@ Wrong answers come from real mistakes: doing the inverse operation to one side o
 and solving 3x + 5 = 20 as x = 25 ÷ 3.
 """
 import random
+import in_c7_own as O
 from in_common import unit, T, QN, adopt, gb, inr
 import gen_uk_maths_y7_solving_equations as uk
 import gen_au_maths_y7_solving_linear_equations as au
@@ -68,10 +69,10 @@ def main():
           ("How do you keep an equation balanced?", "Whatever you do to one side — add, subtract, multiply or divide — do the same to the other side."),
           ("How can you check your answer?", "Put the value back into the equation; both sides should be equal.")],
          [("One-step equations", [(gb(uk.one_step), 20)]),
-          ("Two-step equations", [(gb(au.one_step), 20)]),
-          ("Checking solutions", [(one_check, 20)]),
+          ("Two steps, and unknowns on both sides", [(gb(au.one_step), 11), (O.both, 9)]),
+          ("Check it, mend the mistake", [(one_check, 8), (O.mend, 12)]),
           ("Writing equations", [(one_write, 20)]),
-          ("Word problems", [(one_word, 20)])], R)
+          ("Word problems", [(one_word, 15), (O.sticks, 5)])], R)
 
 
 if __name__ == "__main__":

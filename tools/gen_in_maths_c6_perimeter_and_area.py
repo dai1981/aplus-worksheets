@@ -31,7 +31,7 @@ def one_per(r):
                   "%d + %d + %d = <b>%d cm</b>." % (a, b, c, a + b + c), unit=" cm")
     n, name = r.choice([(5, "pentagon"), (6, "hexagon"), (8, "octagon"), (3, "equilateral triangle"), (10, "decagon")])
     s = r.randint(3, 25)
-    return QN("Find the perimeter of a regular %s with sides of %d cm." % (name, s), n * s, [s * (n - 1), s + n, s * s], "%d × %d = <b>%d cm</b>." % (n, s, n * s), unit=" cm")
+    return QN("Find the perimeter of %s with sides of %d cm." % ("an equilateral triangle" if "equilateral" in name else "a regular " + name, s), n * s, [s * (n - 1), s + n, s * s], "%d × %d = <b>%d cm</b>." % (n, s, n * s), unit=" cm")
 
 
 def one_area(r):

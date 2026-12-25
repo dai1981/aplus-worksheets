@@ -9,6 +9,7 @@ Wrong answers come from real mistakes: 1 lakh taken as 1 million, commas placed 
 digit's place value read from the wrong end.
 """
 import random
+import in_c7_own as O
 from in_common import num, unit, T, QN, comma
 
 R = random.Random(907001)
@@ -116,7 +117,7 @@ def main():
           ("Reading and writing large numbers", [(one_read, 20)]),
           ("Place value", [(one_place, 20)]),
           ("Comparing and rounding", [(one_est, 20)]),
-          ("Large numbers in real life", [(one_est, 10), (one_read, 5), (one_place, 5)])], R)
+          ("Quick products and real-life lakhs", [(O.quick, 15), (one_est, 5)])], R)
 
 
 if __name__ == "__main__":

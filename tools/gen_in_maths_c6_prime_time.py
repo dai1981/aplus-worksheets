@@ -7,7 +7,7 @@ factorisation, and divisibility tests for 2, 3, 4, 5, 8, 9 and 10, with problems
 Wrong answers come from real mistakes: 1 taken as prime, 9 or 15 taken as prime, a multiple confused with a factor, and
 the test for 4 applied to the last digit only.
 """
-import random
+import random, re
 from math import gcd
 from in_common import num, unit, T, QN, adopt, gb
 import gen_uk_maths_y7_factors_multiples_and_primes as fm
@@ -39,6 +39,22 @@ def one_common(r):
     n = r.choice([12, 18, 20, 24, 28, 30, 36, 40, 45, 48, 60, 72, 100])
     f = [d for d in range(1, n + 1) if n % d == 0]
     return QN("How many factors does %d have?" % n, len(f), [len(f) - 2, len(f) // 2, len(f) + 1], "%s: <b>%d factors</b>." % (", ".join(map(str, f)), len(f)))
+
+
+def plain(f):   # Ganita Prakash 6 writes 2 × 2 × 3 (no powers) and says greatest common factor
+    g = gb(f)
+    def h(r):
+        it = g(r)
+        if not it: return None
+        ex = lambda t: re.sub(r"(\d+)<sup>(\d+)</sup>", lambda m: " × ".join([m[1]] * int(m[2])), t)
+        z = [(" in index form", ""), ("highest common factor (HCF)", "greatest common factor"), ("lowest common multiple (LCM)", "smallest common multiple"), ("Highest common factor", "Greatest common factor"), ("highest common factor", "greatest common factor"), ("lowest common multiple", "smallest common multiple"), ("Lowest common multiple", "Smallest common multiple"), ("The HCF", "The greatest common factor"), ("The LCM", "The smallest common multiple"), ("HCF", "greatest common factor"), ("LCM", "smallest common multiple")]
+        def w(t):
+            t = ex(t)
+            for a, b in z: t = t.replace(a, b)
+            return t
+        it = dict(it, q=w(it["q"]), e=w(it["e"]), c=[w(c) for c in it["c"]])
+        return it if len(set(it["c"])) == 4 else None
+    h.__name__ = f.__name__; return h
 
 
 def one_divt(r):
@@ -74,7 +90,7 @@ def one_prob(r):
         a, b = r.choice([(6, 8), (10, 15), (4, 6), (9, 12), (12, 18), (8, 20)])
         l = a * b // gcd(a, b)
         return QN("Two bells ring together. One rings every %d minutes and the other every %d minutes. After how many minutes do they ring together again?" % (a, b), l,
-                  [a * b if a * b != l else l + a, a + b, gcd(a, b)], "Lowest common multiple of %d and %d = <b>%d minutes</b>." % (a, b, l), unit=" minutes")
+                  [a * b if a * b != l else l + a, a + b, gcd(a, b)], "Smallest common multiple of %d and %d = <b>%d minutes</b>." % (a, b, l), unit=" minutes")
     lo = r.choice([1, 20, 40, 60, 80])
     ps = [p for p in range(lo, lo + 20) if p > 1 and all(p % k for k in range(2, int(p ** 0.5) + 1))]
     return QN("How many prime numbers are there from %d to %d?" % (lo, lo + 19), len(ps), [len(ps) + 1, len(ps) - 1, 10],
@@ -97,7 +113,7 @@ def main():
           ("How do you test divisibility by 4?", "Check whether the number made by the last two digits is divisible by 4.")],
          [("Factors, multiples and primes", [(gb(fm.one_fmp), 20)]),
           ("Common factors, common multiples and co-primes", [(one_common, 20)]),
-          ("Prime factorisation", [(gb(fm.one_pf), 12), (gb(fm.one_hcf), 4), (gb(fm.one_lcm), 4)]),
+          ("Prime factorisation", [(plain(fm.one_pf), 12), (plain(fm.one_hcf), 4), (plain(fm.one_lcm), 4)]),
           ("Divisibility tests", [(one_divt, 20)]),
           ("Problems", [(one_prob, 20)])], R)
 

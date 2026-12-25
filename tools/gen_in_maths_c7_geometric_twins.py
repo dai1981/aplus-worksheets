@@ -9,6 +9,7 @@ Wrong answers come from real mistakes: AAA or SSA taken as a congruence conditio
 wrong order.
 """
 import random
+import in_c7_own as O
 from in_common import unit, T, adopt
 import gen_in_maths_c9_triangles as c9
 
@@ -36,8 +37,8 @@ def one_fact(r):
 
 def main():
     unit(7, 2, 1, "geometric-twins", 9, "G", "Geometric Twins: Congruent Figures and Triangles", "geometric twins",
-         "Congruent figures; congruence of triangles by SSS, SAS, ASA and RHS; corresponding parts of congruent triangles (summary of NCERT Ganita Prakash Class 7)",
-         "Class 7 Geometric Twins worksheet (Ganita Prakash Part 2, Chapter 1): congruent figures, SSS, SAS, ASA and RHS congruence and corresponding parts. 100 questions with answers.",
+         "Congruent figures; congruence of triangles by SSS, SAS, ASA and RHS; corresponding parts; angles of isosceles and equilateral triangles (summary of NCERT Ganita Prakash Class 7)",
+         "Class 7 Geometric Twins worksheet (Ganita Prakash Part 2, Chapter 1): congruent figures, SSS, SAS, ASA and RHS congruence, corresponding parts and isosceles triangles. 100 questions with answers.",
          "SSS, SAS, ASA and RHS prove two triangles congruent", "AAA and SSA do not.",
          "<p>Congruent figures — ‘geometric twins’ — have the same <b>shape and size</b>; one fits exactly on the other.</p>"
          "<p>Two triangles are congruent if they match by <b>SSS</b> (three sides), <b>SAS</b> (two sides and the angle between them), <b>ASA</b> (two angles and the side between) or <b>RHS</b> (right angle, hypotenuse, side).</p>"
@@ -52,7 +53,7 @@ def main():
           ("Which condition?", [(c9.ind(c9.us.one_crit), 20)]),
           ("Corresponding parts", [(c9.ind(c9.us.one_corr), 20)]),
           ("What else is needed?", [(c9.ind(c9.us.one_need), 20)]),
-          ("Using congruence", [(c9.ind(c9.us.one_cpctc), 20)])], R)
+          ("Isosceles and equilateral triangles", [(O.iso, 20)])], R)
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ Wrong answers come from real mistakes: (−) × (−) taken as negative, −3² 
 multiplying the signs.
 """
 import random
+import in_c7_own as O
 from in_common import unit, QN, adopt, gb, MINUS
 import gen_uk_maths_y7_negative_numbers as ng
 import gen_au_maths_y8_integers_and_rational_numbers as ai
@@ -47,18 +48,18 @@ def main():
          "Same signs → positive; different signs → negative", "(−3) × (−4) = 12; (−12) ÷ 4 = −3.",
          "<p>Adding a negative moves left on the number line; subtracting a negative moves right: 5 − (−3) = 8.</p>"
          "<p><b>Multiplying or dividing</b>: if the signs are the same the answer is positive, if they are different it is negative. (−6) × (−7) = 42, (−6) × 7 = −42, 42 ÷ (−6) = −7.</p>"
-         "<p>(−3)² = 9, but −3² = −9 (the square comes before the minus).</p>",
+         "<p>A product with an <b>even</b> number of negative factors is positive, with an <b>odd</b> number it is negative: (−1) × (−2) × (−3) = −6.</p>",
          [("Work out (−8) × (−5).", ["Same signs: positive"], "40"),
           ("Work out −36 ÷ 4.", ["Different signs: negative"], "−9")],
-         ["Thinking a negative times a negative is negative.", "Reading −3² as 9 (it is −9; (−3)² is 9).", "Adding the numbers instead of multiplying them."],
+         ["Thinking a negative times a negative is negative.", "Using the sign rule for products when adding: (−3) + (−4) is −7, not 7.", "Adding the numbers instead of multiplying them."],
          [("Why is a negative times a negative positive?", "Multiplying by −1 reverses direction on the number line; reversing twice brings you back to the positive side."),
           ("What are the sign rules for division?", "The same as for multiplication: same signs give a positive answer, different signs a negative one."),
-          ("Is (−5)² the same as −5²?", "No. (−5)² = 25 but −5² = −25.")],
+          ("Is the product of three negative numbers negative?", "Yes. Two of them give a positive number, and the third one turns it round again.")],
          [("Adding and subtracting integers", [(gb(ng.one_add), 7), (gb(ng.one_sub_pos), 6), (gb(ng.one_sub_neg), 7)]),
           ("Multiplying integers", [(gb(ng.one_mul), 10), (gb(ai.one_mul), 10)]),
           ("Dividing integers", [(gb(ng.one_div), 10), (gb(ai.one_div), 10)]),
-          ("Squares and order of operations", [(gb(ng.one_sq), 8), (gb(ng.one_mixed), 6), (gb(ai.one_mixed), 6)]),
-          ("Integers in daily life", [(one_story, 20)])], R)
+          ("Missing numbers and longer expressions", [(O.missp, 8), (gb(ng.one_mixed), 6), (gb(ai.one_mixed), 6)]),
+          ("Integers in daily life", [(one_story, 12), (O.rakesh, 8)])], R)
 
 
 if __name__ == "__main__":

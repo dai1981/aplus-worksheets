@@ -9,6 +9,7 @@ taken as inside, and the diagonals of a rectangle taken as perpendicular.
 """
 import random
 from in_common import num, unit, T, QN
+import in_c6_own as O
 
 R = random.Random(906008)
 
@@ -86,8 +87,8 @@ def main():
          [("Radius and diameter", [(one_circle, 20)]),
           ("Construction facts", [(one_fact, 11), (one_circle, 9)]),
           ("Rectangles and squares", [(one_rect, 20)]),
-          ("Points and circles", [(one_circle, 12), (one_rect, 8)]),
-          ("Mixed problems", [(one_rect, 10), (one_circle, 10)])], R)
+          ("Points and circles", [(one_circle, 8), (O.equi, 12)]),
+          ("Mixed problems", [(one_rect, 7), (one_circle, 7), (O.equi, 6)])], R)
 
 
 if __name__ == "__main__":

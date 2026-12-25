@@ -11,6 +11,8 @@ import random
 from math import gcd
 from fractions import Fraction as F
 from in_common import num, unit, T, QN, adopt, gb, fr
+import in_c5_own as O5
+import in_c6_own as O
 import gen_uk_maths_y7_adding_and_subtracting_fractions as af
 
 R = random.Random(906007)
@@ -125,8 +127,8 @@ def main():
          [("What are equivalent fractions?", "Fractions that name the same amount, such as 1/2, 2/4 and 3/6."),
           ("How do you compare two fractions?", "Write them with the same denominator and compare the numerators."),
           ("How do you add fractions with different denominators?", "Rewrite them with a common denominator, then add the numerators.")],
-         [("Equal shares and fractions of a quantity", [(one_share, 20)]),
-          ("Mixed numbers and improper fractions", [(one_mixed, 20)]),
+         [("Equal shares and fractions of a quantity", [(one_share, 12), (O.unitf, 8)]),
+          ("Mixed numbers and improper fractions", [(one_mixed, 13), (O.use(O5.frac_line), 7)]),
           ("Equivalent fractions", [(one_equiv, 20)]),
           ("Comparing fractions", [(one_cmp, 20)]),
           ("Adding and subtracting fractions", [(noimp(af.one_same), 8), (gb(af.one_related), 8), (gb(af.one_mixed), 4)])], R)
