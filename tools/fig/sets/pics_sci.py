@@ -80,7 +80,7 @@ PIC["lungs"] = ("The breathing system", P("M180,4C150,4 142,28 150,46C152,58 158
 # ---- eye
 PIC["eye"] = ("Inside the eye", E(186, 120, 104, 98, "#fff", 3), [
  ("vit", "vitreous (jelly)", "fills the eye and keeps it round", E(196, 120, 84, 84, "#eef7fb", 0), 200, 60),
- ("ret", "retina", "turns light into nerve signals", P("M214,34A90,88 0 1,1 214,206", "none", 9, "#e98a7a"), 240, 26),
+ ("ret", "retina", "turns light into nerve signals", P("M214,35.5A98,92 0 0,1 214,204.5", "none", 9, "#e98a7a"), 312, 60),
  ("nerve", "optic nerve", "carries the signals to the brain", P("M272,136L346,170L338,196L262,160Z", "#f7cf6d"), 322, 218),
  ("cor", "cornea", "is the clear front layer that light enters first", P("M100,78C68,96 68,144 100,162C90,140 90,100 100,78Z", "#cfe5f7"), 44, 180),
  ("iris", "iris", "is the colored ring that changes the size of the pupil", R(108, 66, 12, 32, "#7a9ed0", 2.2, 3) + R(108, 142, 12, 32, "#7a9ed0", 2.2, 3), 50, 52),
