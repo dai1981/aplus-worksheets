@@ -5,7 +5,7 @@ Hold up your hand and give each finger a number: thumb **1**, pointing finger **
 | Fingers up | Sum |
 | thumb | 1 |
 | thumb and pointing finger | 1 + 2 = 3 |
-| middle finger alone | 4 (do not show this one to the teacher) |
+| thumb and middle finger | 1 + 4 = 5 |
 | all five | 1 + 2 + 4 + 8 + 16 = 31 |
 
 ::: A new way to say your age
