@@ -10,7 +10,9 @@ def show(t, quote=True):
 
 
 def _an(t):
-    return re.sub(r"\b([Aa]) (<b>[-aeiouAEIOU])", lambda m: m.group(1) + "n " + m.group(2), t)
+    t = re.sub(r"\b(uses?|example of) (<b>(?:rhetorical question|aside|soliloquy|prologue|monologue|stage direction|simile|cliffhanger|flashback|dual narrative|cyclical structure)</b>)", r"\1 a \2", t)
+    t = re.sub(r"\b([Aa]) (<b>[-aeiouAEIOU])", lambda m: m.group(1) + "n " + m.group(2), t)
+    return re.sub(r"\b[Aa]n (<b>evidence)", r"\1", t)
 
 
 def cls_sets(U, EX, DEFS, Q, quote=True):

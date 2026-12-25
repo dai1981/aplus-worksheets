@@ -19,7 +19,7 @@ The two love to work together: a long action, and a short one that breaks in.
 
 The **past perfect** (*had* + participle) is for going back before the time you are already talking about.
 
-!draw 340 110 ; > 20,60 325,60 #8a94a6 2 ; o 90 60 7 #006633 ; o 200 60 7 #c0392b ; t 90 38 "had reached" 13 #006633 ; t 200 38 "got there" 13 #c0392b ; t 310 92 "now" 13 #555555 | The water came first, although the caretaker tells us about it second.
+!draw 340 110 ; > 20,60 325,60 #8a94a6 ; o 90 60 7 #006633 ; o 200 60 7 #c0392b ; t 90 38 "had reached" 13 #006633 ; t 200 38 "got there" 13 #c0392b ; t 310 92 "now" 13 #555555 | The water came first, although the caretaker tells us about it second.
 
 ::: Which came first?
 ? What is the difference? (a) *When we arrived, the match started.* (b) *When we arrived, the match had started.*
