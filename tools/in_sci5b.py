@@ -178,9 +178,14 @@ CLQ = [("What is a fibre?", "a thin, thread-like strand from which yarn and clot
 WCYC = [("evaporation", "water changing into water vapour because of the Sun's heat"), ("condensation", "water vapour cooling into tiny drops that form clouds"),
         ("precipitation", "water falling from clouds as rain, snow or hail"), ("collection", "water gathering in rivers, lakes and seas"),
         ("transpiration", "plants giving out water vapour through their leaves"), ("seepage", "water soaking down into the soil")]
-RHY = [("day and night", "every 24 hours"), ("the full Moon", "about once every 29 to 30 days"), ("the seasons", "once every year"),
-       ("high tide at the seaside", "about twice a day"), ("the monsoon rains in India", "once a year, mostly from June to September"), ("the new Moon (Amavasya)", "about once a month"),
-       ("the arrival of migratory birds in India", "every winter"), ("mango trees flowering", "every spring")]
+RHY = [("How often do day and night come back?", "every 24 hours", ["every 12 days", "every month", "every season"], "Earth spins once in about 24 hours."),
+       ("How often can we see a full Moon?", "about once a month", ["every night", "once a week", "once a year"], "The Moon's shapes repeat after 29 to 30 days."),
+       ("How often does each season come back?", "once a year", ["once a month", "twice a week", "every ten years"], "Earth goes round the Sun in one year."),
+       ("How often is there high tide on the beach at Puri?", "about twice a day", ["once a month", "once a year", "every hour"], "High tides are about 12 hours and 25 minutes apart."),
+       ("How often does the south-west monsoon reach Kerala?", "once a year, around 1 June", ["every month", "twice a day", "once in five years"], "From Kerala it moves north over the country."),
+       ("When do bar-headed geese come from beyond the Himalayas to India?", "every winter", ["every summer", "every full Moon", "every day"], "They leave again in spring."),
+       ("When do mango trees in north India carry flowers (baur)?", "around February and March", ["in July and August", "in October", "all through the year"], "The fruit ripens in the hot months."),
+       ("How often does a flower called parijat (harsingar) open and drop?", "it opens in the evening and drops by morning", ["it opens once in a year at noon", "it stays open for a month", "it opens only in snow"], "Many plants have a daily rhythm.")]
 CROP = {"a kharif crop (sown with the monsoon rains)": ["rice", "maize", "cotton", "soybean", "groundnut", "bajra", "jute", "arhar (tur dal)"],
         "a rabi crop (sown in winter)": ["wheat", "mustard", "gram (chana)", "barley", "peas", "linseed", "masoor (lentil)", "potato in the northern plains"]}
 SEAS = [("summer", "April to June, when it is hottest in most of India"), ("the monsoon", "June to September, when most rain falls"),
@@ -283,7 +288,7 @@ HERO = [("the Chipko movement", "villagers hugging trees to stop them being cut"
         ("Project Tiger", "protecting tigers in reserves since 1973"), ("Jadav Payeng", "planting a whole forest on a sandbar of the Brahmaputra"),
         ("Saalumarada Thimmakka", "planting hundreds of banyan trees along a road in Karnataka"), ("the Swachh Bharat Mission", "keeping India clean and building toilets")]
 DEP = [("bees", "flowers for nectar"), ("flowers", "bees and butterflies to carry pollen"), ("plants", "the soil, water and sunlight to make food"),
-       ("tigers", "deer and other animals for food"), ("people", "plants and animals for food, clothes and medicines"), ("earthworms", "dead leaves for food"), ("birds", "trees for nests and fruits")]
+       ("tigers", "deer and other animals for food"), ("people", "cotton plants, sheep and silkworms for their clothes"), ("earthworms", "dead leaves for food"), ("birds", "trees for nests and fruits")]
 EAQ = [("Why is Earth called our shared home?", "all plants, animals and people live on it and depend on each other", ["only people live on it", "it belongs to one country", "nothing lives on it"], "We must care for it together."),
        ("What does 'interdependence' mean?", "living things depend on each other to survive", ["living things never need each other", "only animals need plants", "only people matter"], "Bees need flowers and flowers need bees."),
        ("What is a food chain?", "a series showing who eats whom", ["a chain made of food", "a shop", "a kind of necklace"], "Every chain begins with a plant."),
@@ -325,7 +330,7 @@ def UNITS5b():
     saree = pairs(SAREE, "Which state or union territory is famous for %s?", "Which handloom cloth is famous in %s?")
     wear = pairs(WEAR, "What is best to wear for %s?", "When is it best to wear %s?")
     wcyc = pairs(WCYC, "What is %s in the water cycle?", "What do we call %s?")
-    rhy = pairs(RHY, "How often does %s happen?")
+    rhy = once_maker(RHY)
     crop = odd_one(CROP, "Which of these is %s?", "Which of these is not %s?")
     seas = pairs(SEAS, "When is %s in most of India?", "Which season is from %s?")
     role = odd_one(ROLE, "Which of these is %s?", "Which of these is not %s?")

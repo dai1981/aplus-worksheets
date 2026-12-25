@@ -146,13 +146,28 @@ RVQ = [("Where do many big rivers of north India begin?", "in glaciers of the Hi
 # =================================================================== Chapter 3: the mystery of food
 DEFIC = [("night blindness", "too little vitamin A"), ("scurvy (bleeding gums)", "too little vitamin C"), ("rickets (weak, bent bones)", "too little vitamin D"),
          ("anaemia (tiredness and pale skin)", "too little iron"), ("goitre (swelling in the neck)", "too little iodine"), ("beriberi (weak muscles)", "too little vitamin B1")]
-RICH5 = [("carrots and papaya", "vitamin A"), ("amla, oranges and lemons", "vitamin C"), ("fish and egg yolk", "vitamin D"), ("spinach, jaggery and dates", "iron"),
-         ("iodised salt and seafood", "iodine"), ("milk, curd and ragi", "calcium"), ("dal, eggs and soybean", "proteins"), ("rice, wheat and potatoes", "carbohydrates"),
-         ("ghee, butter and oil", "fats"), ("whole grains, fruits and vegetables", "dietary fibre")]
+RICH5 = [("Which nutrient do carrots and papaya give us plenty of, for good eyesight?", "vitamin A", ["vitamin D", "iodine", "protein"], "Orange fruits and vegetables help the eyes."),
+         ("Which nutrient makes amla special?", "vitamin C", ["iodine", "fat", "vitamin D"], "One amla has far more vitamin C than an orange."),
+         ("Which nutrient do we get from fish oil, egg yolk and sunlight on the skin?", "vitamin D", ["vitamin C", "iodine", "fibre"], "Vitamin D helps the body use calcium."),
+         ("Which mineral do doctors want us to get from palak, dates and bajra to make blood?", "iron", ["iodine", "calcium", "salt"], "Lemon juice helps the body take up iron."),
+         ("Which mineral is added to common salt in India?", "iodine", ["iron", "calcium", "zinc"], "That is why the packet says iodised salt."),
+         ("Which mineral do curd and ragi give us for bones and teeth?", "calcium", ["iodine", "iron", "sodium"], "Growing children need a lot of calcium."),
+         ("Which nutrient do people without meat mainly get from dal and soybean?", "protein", ["vitamin C", "iodine", "vitamin D"], "Protein builds and repairs the body."),
+         ("Which nutrient makes up most of rice and potatoes?", "carbohydrates", ["protein", "fat", "vitamin C"], "Starch is a carbohydrate."),
+         ("Which nutrient is ghee almost completely made of?", "fat", ["protein", "carbohydrates", "fibre"], "Fat gives much energy, so a little is enough."),
+         ("What do we lose when we peel an apple or sieve the bran out of atta?", "dietary fibre", ["water", "sugar", "fat"], "Eat the peel after washing it well."),
+         ("Which plate has the most vitamin C?", "guava with lemon", ["plain rice", "roti with ghee", "boiled potato without peel"], "Vitamin C is found in fresh fruit and vegetables."),
+         ("Which meal gives the most protein?", "rajma and paneer", ["rice and pickle", "puri and potato", "poha and tea"], "Pulses and milk foods have protein."),
+         ("Which drink gives calcium?", "a glass of chaas", ["a cola drink", "lemon water", "black tea"], "Chaas is made from curd."),
+         ("Which of these foods has iron and is grown in dry Rajasthan?", "bajra", ["white rice", "coconut", "sugarcane"], "Bajra needs little water."),
+         ("Which nutrient is missing if a child eats only rice, ghee and sugar?", "protein", ["carbohydrates", "fat", "energy"], "Rice, ghee and sugar give energy, but do little to build the body."),
+         ("Which salad would you give a friend who often has bleeding gums?", "tomato, capsicum and lemon", ["boiled potato and salt", "fried papad", "dry coconut"], "Bleeding gums can be a sign of too little vitamin C."),
+         ("Why does Dadi squeeze lemon over palak?", "vitamin C helps the body take up iron", ["lemon adds iron", "lemon removes the calcium", "lemon makes protein"], "Two foods can work as a team."),
+         ("Which of these keeps the bowels moving well?", "whole atta roti with vegetables", ["white bread with jam", "paneer cubes", "a sweet lassi"], "Fibre is found only in plant foods.")]
 STORE = [("onions and potatoes", "a cool, dry and airy place"), ("milk", "boiling it and keeping it in a refrigerator"), ("rice and wheat grains", "airtight bins with dried neem leaves"),
          ("leafy vegetables", "wrapped in a damp cloth in a cool place"), ("cooked food", "covered, and eaten soon or kept cold"), ("pickles", "dry glass jars with tight lids"),
-         ("flour (atta)", "a dry, closed container away from moisture"), ("fresh fish", "on ice or in a freezer"),
-         ("bananas", "a cool place away from the refrigerator"), ("honey", "a dry, clean, tightly closed jar")]
+         ("fresh fish", "on ice or in a freezer"),
+         ("paneer", "in a bowl of water in the refrigerator, with the water changed daily"), ("green chillies", "with the stalks taken off, in a dry paper bag")]
 SNACK = {"a healthy snack": ["roasted chana", "a fresh fruit", "a sprouts salad", "a glass of buttermilk", "roasted makhana", "a handful of peanuts", "a bowl of curd", "boiled sweet corn", "a slice of watermelon", "poha with vegetables"],
          "junk food that is unhealthy if eaten often": ["potato chips", "a cola drink", "instant noodles", "cream biscuits", "a fried samosa every day", "a chocolate bar every day", "a packet of salty namkeen every day", "sugary packaged juice"]}
 FDQ = [("Why does milk turn into curd when a little curd is added to warm milk?", "tiny helpful bacteria in the curd change the milk", ["the milk freezes", "the milk boils away", "sugar turns it into curd"], "This is a kind of fermentation."),
@@ -300,7 +315,7 @@ def UNITS5a():
     rpart = pairs(RPART, "What is %s of a river?", "What do we call %s?")
     rharm = odd_one(RHARM, "Which of these is %s?", "Which of these is not %s?")
     defic = pairs(DEFIC, "What causes %s?", "Which problem can be caused by %s in the diet?")
-    rich = pairs(RICH5, "Which nutrient are %s good sources of?", "Which of these are good sources of %s?")
+    rich = once_maker(RICH5)
     store = pairs(STORE, "What is the best way to store %s?", "Which food is best stored this way: %s?")
     snack = odd_one(SNACK, "Which of these is %s?", "Which of these is not %s?")
     safe = pairs(SAFE5, "What should you do if there is %s?", "When should you do this: %s?")
