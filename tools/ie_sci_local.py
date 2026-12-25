@@ -53,6 +53,20 @@ S = {"fifth-year": ["Biology|1.2 Biomolecules|carbohydrates, lipids, proteins, n
  "sixth-year": ["Biology|2.2 Photosynthesis and respiration and 3.1 Ecology|the stages of photosynthesis and respiration and the flow of energy", "Biology|2.4 Response and 2.6 Transport and transfer|nerves, hormones, muscles and excretion", "Biology|1.4 Genetic inheritance, 1.5 Evolution and 3.1 Ecology|Mendel’s laws, linkage, sex linkage, natural selection and populations", "Biology|2.3 Protein synthesis and 3.3 Genetic engineering|how genes are switched on and off, PCR, gel electrophoresis, DNA profiling and the ethics of using them",
   "Chemistry|3.1 Thermochemistry and 3.2 Rates of reaction|Hess’s law and rates from graphs, with entropy and rate equations as an extension", "Chemistry|3.4 Acid–base systems and 3.5 Electrochemistry|pH, Kw, Ka, titration curves and electrochemical cells", "Chemistry|1.3 The periodic table|the d-block metals: ions, colours, oxidation states and catalysts", "Chemistry|4.2 Reactivity of organic compounds|aldehydes, ketones, acids, esters and aromatics, their mechanisms and how they are identified",
   "Physics|1.6 Uniform circular motion and 1.5 Forces in a gravitational field|centripetal force, simple harmonic motion and the pendulum", "Physics|2.1 Transfer of heat energy and temperature change|specific heat capacity and latent heat, with ideal gases as an extension", "Physics|1.5 Forces in a gravitational field and 3.2 Modelling electric fields|the two inverse square laws, field strength and potential", "Physics|3.4 to 3.6 Magnetic fields, forces on currents and induction|the force on a current, flux, Faraday’s law and transformers", "Physics|4.4 Radioactivity to 4.6 Harnessing nuclear energy|half-life, binding energy, fission and fusion"]}
+PYRS = [(r"\boils and spreads, dairy and other fatty foods\b", "fats, spreads and oils, such as butter and rapeseed oil"), (r"\boils and spreads\b", "fats, spreads and oils"), (r"\bbeans, pulses, fish, eggs, meat and other proteins\b", "meat, poultry, fish, eggs, beans and nuts"),
+ (r"\bpotatoes, bread, rice, pasta and other starchy foods\b", "wholemeal cereals and breads, potatoes, pasta and rice"), (r"\bdairy and alternatives\b", "milk, yogurt and cheese"), (r"\bfruit and vegetables, such as carrots, peas and apples\b", "vegetables, salad and fruit, such as carrots and apples")]
+def PYR(s):            # the Irish Food Pyramid (Healthy Ireland, HSE) in place of the English Eatwell Guide
+    s = re.sub(r"In the Eatwell Guide, which food group does (.+?) belong to\?", r"On which shelf of the Irish Food Pyramid do we find \1?", s)
+    if "Eatwell" in s:
+        s = s.replace("The Eatwell Guide shows five main food groups.", "The Food Pyramid has five shelves we need every day, and a top shelf that we do not.")
+        s = re.sub(r"The Eatwell Guide has fruit and vegetables;.*", "The Irish Food Pyramid has shelves for vegetables, salad and fruit; wholemeal cereals and breads, potatoes, pasta and rice; milk, yogurt and cheese; meat, fish, eggs, beans and nuts; and fats, spreads and oils. Sweets, crisps and fizzy drinks are on the top shelf: not needed every day.", s)
+        s = re.sub(r"\bEatwell Guide\b", "Food Pyramid", s)
+    s = re.sub(r"^([A-Z][\w ]+?) are rich in (fat|protein|carbohydrates|vitamins and minerals)\.$", r"\1: a food rich in \2.", s)
+    for a, b in PYRS: s = re.sub(a, b, s)
+    for a, b in (("Which is the smallest part of the Food Pyramid?", "On the Food Pyramid, which of these do we need the fewest servings of?"), ("According to the Food Pyramid, about how much of what we eat should be fruit and vegetables?", "According to the Irish Food Pyramid, how many servings of vegetables, salad and fruit should we eat a day?"),
+                 ("At least 5 portions a day.", "They are on the biggest shelf, at the bottom of the pyramid."), ("about a third fruit and vegetables, about a third starchy foods, smaller amounts of protein, dairy, and oils", "most of all vegetables, salad and fruit (5 to 7 servings a day), then wholemeal cereals and potatoes, then milk foods, then meat, fish and beans, and very little fat and oil")): s = s.replace(a, b)
+    s = s.replace("potatoes, bread, rice, pasta</p>", "wholemeal cereals, breads, potatoes and pasta</p>").replace("potatoes, bread, rice, pasta<", "wholemeal cereals, breads, potatoes and pasta<")
+    return "vegetables, salad and fruit" if s == "fruit and vegetables" else s
 def words(s, key):
     if key == "senior-infants/four-seasons":       # two calendars are used in Ireland: Met Éireann's and the old one (spring starts on St Brigid's Day)
         s = s.replace("In Ireland, which season is", "Met Éireann keeps the weather records. In its calendar, which season is")
@@ -61,11 +75,14 @@ def words(s, key):
     if "ortugal" in s or "ombined" in s or "tier" in s or "New Killarney" in s or "Dublin" in s or "Cork" in s or "c" in s:
         for a, b in R: s = s.replace(a, b)
         for a, b in RX: s = re.sub(a, b, s)
+    s = PYR(s)
     for a, b in ONE.get(key, []):
         if b == "wood mouse": s = s.replace("chipmunks", "wood mice")
         s = re.sub(r"(?<![\w])%s" % re.escape(a), b, s); s = re.sub(r"(?<![\w])%s" % re.escape(a.capitalize()), b.capitalize(), s)
     return s
 def walk(o, key, k=None):
+    if isinstance(o, dict) and "how many servings of vegetables, salad and fruit" in PYR(str(o.get("q", ""))) and "about a third" in o.get("c", []):
+        o = dict(o, c=[{"about a third": "5 to 7", "about a tenth": "1", "all of it": "20 or more", "almost none": "none, if we drink milk"}[x] for x in o["c"]])
     if isinstance(o, str): return o if k in ("slug", "standard_url", "updated", "pdf_url", "country", "grade", "subject", "more", "seo_title") else words(o, key)
     if isinstance(o, list): return [walk(x, key) for x in o]
     if isinstance(o, dict): return {a: walk(b, key, a) for a, b in o.items()}

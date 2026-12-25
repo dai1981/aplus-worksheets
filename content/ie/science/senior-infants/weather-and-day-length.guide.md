@@ -47,7 +47,7 @@ Count on from 3 to 4.
 
 More than 5,000 years ago, people in Co. Meath built a great mound at **Newgrange**. On the shortest days of the year, the morning Sun shines in through a small box over the door. It lights up the room inside. The people knew that the days would now get longer!
 
-!pic ie-newgrange sun,beam,mound,cham | The Sun shines right to the back, for a few minutes, on mornings around 21 December.
+!pic ie-newgrange sun,ray,mound,box,cham | The Sun shines right to the back, for a few minutes, on mornings around 21 December.
 
 ## Make a wind sock
 
