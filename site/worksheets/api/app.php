@@ -6,7 +6,7 @@
    Each unit is downloaded only when it is opened, and kept in the app's QuizDB
    under bunpoCategory{id} (id = fixed number from 500001, inc/app-ids.json, tools/build_app_ids.py).
 
-   GET ?a=countries&lang=xx     countries and subjects (small)
+   GET ?a=countries&lang=xx     countries and subjects (small): s, name, n = units, q = questions in one unit, st / stc = US state
    GET ?a=list&c=us&s=math      grades and units of one subject
    GET ?a=unit&p=us/math/grade-3/area   one unit in the bunpo format:
          items: [{no, question, answer:[{dat: correct}, {dat}, {dat}, {dat}], description, blocks?}]
@@ -292,10 +292,14 @@ $lang = isset($_GET['lang']) && preg_match('/^[a-zA-Z-]{2,8}$/', $_GET['lang']) 
 
 try {
     if ($a === 'countries') {
-        $subs = array();
+        $subs = array(); $st = array();
+        foreach ((array)json_decode((string)@file_get_contents(__DIR__ . '/../inc/us_states.json'), true) as $x) if (isset($x['slug'], $x['state'], $x['st'])) $st[$x['slug']] = $x;
         foreach (qa('SELECT s.country, s.slug, s.name, (SELECT COUNT(*) FROM ws_unit u WHERE u.country=s.country AND u.subject=s.slug) AS n
                      FROM ws_subject s ORDER BY s.sort') as $s) {
-            if ((int)$s['n'] > 0) $subs[$s['country']][] = array('s' => $s['slug'], 'name' => $s['name'], 'n' => (int)$s['n']);
+            if ((int)$s['n'] <= 0) continue;
+            $row = array('s' => $s['slug'], 'name' => $s['name'], 'n' => (int)$s['n'], 'q' => is_exam_subject($s['slug']) ? 1000 : 100);   // q: questions in one unit
+            if (isset($st[$s['slug']])) { $row['st'] = $st[$s['slug']]['state']; $row['stc'] = $st[$s['slug']]['st']; }                      // US state tests: the state
+            $subs[$s['country']][] = $row;
         }
         // one line for the app's top screen: the official name of the country's curriculum, in its language
         $cur = array(
@@ -394,7 +398,7 @@ try {
 
     if ($a === 'list') {
         $c = isset($_GET['c']) ? (string)$_GET['c'] : ''; $s = isset($_GET['s']) ? (string)$_GET['s'] : '';
-        if (!preg_match('/^[a-z-]{2,8}$/', $c) || !preg_match('/^[a-z-]{2,40}$/', $s)) app_fail('c/s');
+        if (!preg_match('/^[a-z-]{2,8}$/', $c) || !preg_match('/^[a-z0-9-]{2,40}$/', $s)) app_fail('c/s');
         $ids = app_ids();
         $units = array();
         foreach (qa('SELECT grade, slug, short_title, title, domain, updated FROM ws_unit WHERE country=? AND subject=? ORDER BY sort', array($c, $s)) as $u) {
@@ -418,7 +422,7 @@ try {
 
     if ($a === 'unit') {
         $p = isset($_GET['p']) ? trim((string)$_GET['p'], '/') : '';
-        if (!preg_match('#^([a-z-]{2,8})/([a-z-]{2,40})/([a-z0-9-]{1,40})/([a-z0-9-]{1,80})$#', $p, $m)) app_fail('p');
+        if (!preg_match('#^([a-z-]{2,8})/([a-z0-9-]{2,40})/([a-z0-9-]{1,40})/([a-z0-9-]{1,80})$#', $p, $m)) app_fail('p');
         $ids = app_ids();
         if (!isset($ids[$p])) app_fail('not found', 404);
         $u = q1('SELECT title, short_title, key_big, key_sub, sets_json, updated FROM ws_unit WHERE country=? AND subject=? AND grade=? AND slug=?',
