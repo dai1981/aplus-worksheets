@@ -24,7 +24,7 @@ From 28 up to 63: 2, then 33.
 = 35 sheep
 :::
 
-!draw 460 80 ; r 20 8 420 28 #9fd0ae+K ; t 230 28 63 sheep 16 ; r 20 42 187 28 #f6c431+K ; t 113 62 28 left 16 ; r 207 42 233 28 W+K ; t 323 62 ? 18 | The long bar is the whole. The parts fit under it.
+!draw 460 80 ; r 20 8 420 28 #9fd0ae+K ; t 230 28 sheep: 63 16 ; r 20 42 187 28 #f6c431+K ; t 113 62 left: 28 16 ; r 207 42 233 28 W+K ; t 323 62 ? 18 | The long bar is the whole. The parts fit under it.
 
 With a bar there are only two cases:
 
