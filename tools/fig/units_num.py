@@ -1106,11 +1106,10 @@ house-of-hundreds-1|ten:3 nl:near:1000 nl:more:100|ten=b10
 raksha-bandhan|arr:mul:lo nl:hop:ks arr:add|array=mul
 fair-share|shade:part:mid nl:frac:lo shade:part|frac=one
 house-of-hundreds-2|nl:add:1000 ten:3 nl:more:100|ten=b10
-fun-at-class-party|arr:div:lo arr:div|array=mul
+fun-at-class-party|conv:mm:w nl:add:100|units=cm
 filling-and-lifting|conv:kg+L:r conv:kg+L:w|units=kg,L
 give-and-take|bar:more:1000 nl:add:1000 bar:fewer:1000|bar=cmp
 time-goes-on|clock:five clock:one clock:el|clock
-the-surajkund-fair|money:big money:change|
 [class-4]
 pattern-around-us|pat:4 nl:seq pat:3|line=hop
 thousands-around-us|disc:4 nl:near:1000 disc:4:ren|disc=four
@@ -1125,16 +1124,14 @@ the-transport-museum|arr:div bar:times arr:mul|array=big
 data-handling|data:bar data:pic data:tally|
 [class-5]
 we-the-travellers-1|disc:5 disc:5:ren nl:near:1000|disc=four
-fractions|shade:eq shade:addu nl:mixed|frac=cmp,add
+fractions|shade:eq nl:frac nl:mixed|frac=one,cmp
 we-the-travellers-2|nl:round:1000 bar:more:1000 bar:rest:1000|bar=cmp
-far-and-near|conv:km+cm conv:km+cm:e|units=km,cm
+far-and-near|conv:km+cm+mm conv:km+cm:e|units=km,cm,mm
 the-dairy-farm|arr:mul bar:times shift:mul:w|array=big
 weight-and-capacity|conv:kg+L conv:kg+L:e|units=kg,L
 coconut-farm|arr:div bar:times|bar=unit
-racing-seconds|clock:24 clock:el clock:one|clock
 animal-jumps|nl:hop:any nl:lcm arr:fac|line=hop
-maps-and-locations|q1:pt q1:slide|q1
-data-through-pictures|data:bar:2 data:pic data:bar|
+data-through-pictures|data:pic data:bar data:bar:2|
 [class-6]
 patterns-in-mathematics|nl:seq nl:nth pat:4|line=hop
 data-handling-and-presentation|data:bar data:tally data:pic|

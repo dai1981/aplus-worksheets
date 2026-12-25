@@ -1,20 +1,18 @@
 # -*- coding: utf-8 -*-
-"""India Class 5 Maths, Maths Mela Chapter 12: Racing Seconds (Time: Seconds, Minutes and Hours)
-Seconds, minutes and hours, 12- and 24-hour clocks, durations and race problems (AU Year 5 and BC Grade 5 set makers)."""
+"""India Class 5 Maths, Maths Mela Chapter 12: Racing Seconds. Seconds, minutes and hours, races, short durations (own makers in in_c5_own.py)."""
 from in_prim import unit, mod, rn, co, le
+import in_c5_own as O
 
-au = mod("gen_au_maths_y5_time", 605120)
-bc = mod("gen_cabc_math_g5_time", 605121)
 unit(5, "racing-seconds", 12, "M", 12, "Racing Seconds", "Time: Seconds, Minutes and Hours", "time",
-     "Time: measuring short durations in seconds, converting between seconds, minutes and hours, 24-hour time, and solving problems (summary of NCERT Maths Mela Class 5)",
-     "Class 5 Racing Seconds worksheet (Maths Mela Chapter 12): seconds, minutes, 24-hour time, durations and race problems. 100 questions with answers.",
-     "60 seconds = 1 minute; 60 minutes = 1 hour.", "24-hour time: 3:45 p.m. is 15:45.",
-     "<ul><li>1 minute = 60 seconds; 1 hour = 60 minutes.</li><li>Add 12 to p.m. hours for the 24-hour clock: 7:20 p.m. → 19:20.</li><li>Find a duration by counting on to the next hour, then on.</li></ul>",
-     [('Ravi ran 100 m in 1 minute 5 seconds. How many seconds?', ['60 + 5'], '65 seconds')],
-     [['Using 100 seconds in a minute', 'There are 60 seconds in a minute.'], ['Writing 2 p.m. as 2:00 in 24-hour time', 'It is 14:00.']],
-     [('What is the 24-hour clock?', 'A way to show time from 00:00 to 23:59 without a.m. or p.m.'), ('How many seconds are in an hour?', '3,600.')],
-     [('Clocks', [rn(au, "set_clocks", 20)]),
-      ('To 24-hour time', [rn(au, "set_to24", 10), rn(bc, "set_24", 10)]),
-      ('To 12-hour time', [rn(au, "set_to12", 20)]),
-      ('Units of time', [rn(bc, "set_units", 14), rn(bc, "set_start_end", 6)]),
-      ('Durations and races', [rn(au, "set_durations", 10), rn(bc, "set_elapsed", 10)])], 60512)
+     "Time: feeling and measuring seconds, converting between seconds, minutes and hours, finding how long something takes, and comparing times in races (summary of NCERT Maths Mela Class 5)",
+     "Class 5 Racing Seconds worksheet (Maths Mela Chapter 12): seconds, minutes and hours, race times and how long things take. 100 questions with answers.",
+     "60 seconds = 1 minute, 60 minutes = 1 hour.", "In a race, less time means faster.",
+     "<ul><li>1 minute = 60 seconds, 1 hour = 60 minutes. Time does not go in tens or hundreds.</li><li>135 seconds: take out 60 as often as you can. That is 2 minutes 15 seconds.</li><li>Adding times: when the seconds reach 60, they make a new minute.</li></ul>",
+     [('Write 3 minutes 20 seconds in seconds.', ['3 × 60 = 180', '180 + 20'], '200 seconds'), ('Asha needs 95 seconds, Omar 1 minute 28 seconds. Who is faster?', ['1 minute 28 seconds = 88 seconds', '88 is less than 95'], 'Omar, by 7 seconds')],
+     [['Writing 3 minutes 20 seconds as 320 seconds', 'A minute has 60 seconds, so it is 200.'], ['Thinking the greater time wins', 'The fastest runner has the smallest time.'], ['Writing 50 s + 30 s as 80 seconds and stopping there', '80 seconds is 1 minute 20 seconds.']],
+     [('How can a child count seconds without a watch?', 'Say “one thousand one, one thousand two …” calmly. Each one takes about a second.'), ('How long is the national anthem?', 'The full version of Jana Gana Mana takes about 52 seconds.'), ('How many seconds are in an hour?', '60 × 60 = 3,600.')],
+     [('How long is a second?', [co(O.feel, 20)]),
+      ('Seconds, minutes, hours', [co(O.conv_s, 20)]),
+      ('At the races', [co(O.race, 20)]),
+      ('Start, end, how long', [co(O.clk, 20)]),
+      ('Mixed bag', [co(O.conv_s, 6), co(O.race, 7), co(O.clk, 7)])], 60512)

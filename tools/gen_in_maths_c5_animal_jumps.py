@@ -1,20 +1,18 @@
 # -*- coding: utf-8 -*-
-"""India Class 5 Maths, Maths Mela Chapter 13: Animal Jumps (Multiples and Factors)
-Multiples, common multiples, factors, prime numbers, square numbers and divisibility (UK Year 5 and AU Year 5 set makers)."""
+"""India Class 5 Maths, Maths Mela Chapter 13: Animal Jumps. Multiples, factors, common multiples and common factors as jumps (own makers in in_c5_own.py)."""
 from in_prim import unit, mod, rn, co, le
+import in_c5_own as O
 
-uk = mod("gen_uk_maths_y5_factors_primes", 605130)
-au = mod("gen_au_maths_y5_factors", 605131)
-unit(5, "animal-jumps", 13, "N", 13, "Animal Jumps", "Multiples and Factors", "multiples and factors",
-     "Multiples and factors: skip counting as jumps, common multiples, factors, prime and composite numbers, and tests of divisibility (summary of NCERT Maths Mela Class 5)",
-     "Class 5 Animal Jumps worksheet (Maths Mela Chapter 13): multiples, common multiples, factors, primes, squares and divisibility. 100 questions with answers.",
-     "Multiples are the jumps; factors divide exactly.", "A prime number has exactly two factors.",
-     "<ul><li>A frog jumping 4 at a time lands on multiples of 4: 4, 8, 12 ….</li><li>Two animals land on the same stone at common multiples: 3 and 4 → 12, 24 ….</li><li>Factors of 12: 1, 2, 3, 4, 6, 12.</li></ul>",
-     [('A rabbit jumps 3 and a frog jumps 5. Where do they first land together?', ['Lowest common multiple of 3 and 5'], '15')],
-     [['Mixing up factors and multiples', 'Factors divide the number; multiples are in its times table.'], ['Calling 1 a prime', '1 has only one factor.']],
-     [('What is a common multiple?', 'A number that is a multiple of two or more numbers, like 12 for 3 and 4.'), ('What is a prime number?', 'A number with exactly two factors: 1 and itself.')],
-     [('Multiples', [rn(uk, "set_multiples", 10), rn(au, "set_multiples", 10)]),
-      ('Factors', [rn(uk, "set_factors", 10), rn(au, "set_factors", 10)]),
-      ('Prime numbers', [rn(uk, "set_primes", 20)]),
-      ('Square numbers and divisibility', [rn(uk, "set_squares", 10), rn(au, "set_divisibility", 10)]),
-      ('Jump stories', [rn(uk, "set_words", 10), rn(au, "set_words", 10)])], 60513)
+unit(5, "animal-jumps", 13, "N", 13, "Animal Jumps", "Factors, Multiples and Common Multiples", "factors and multiples",
+     "Multiples and factors as equal jumps on the number line, common multiples and common factors, and using them in daily life (summary of NCERT Maths Mela Class 5)",
+     "Class 5 Animal Jumps worksheet (Maths Mela Chapter 13): jumps on the number line, multiples, factors, common multiples and common factors. 100 questions with answers.",
+     "Equal jumps from 0 land on the multiples.", "A jump that lands exactly is a factor.",
+     "<ul><li>A frog that jumps 4 steps lands on 4, 8, 12, 16 …: the <b>multiples</b> of 4.</li><li>Jumps of 1, 2, 3, 4, 6 or 12 land exactly on 12: these are the <b>factors</b> of 12.</li><li>Where two animals both land, there is a <b>common multiple</b>.</li></ul>",
+     [('A frog jumps 4 steps and a rabbit 6. Where do they first meet after 0?', ['Frog: 4, 8, 12, 16 …', 'Rabbit: 6, 12, 18 …'], 'at 12'), ('Find all factors of 20.', ['1 × 20, 2 × 10, 4 × 5'], '1, 2, 4, 5, 10, 20')],
+     [['Mixing up factors and multiples', 'Factors of 12 are 12 or less. Multiples of 12 are 12 or more.'], ['Forgetting 1 and the number itself', 'Both are always factors.'], ['Always multiplying to find where they meet', '4 and 6 meet at 12, long before 24.']],
+     [('How many multiples does a number have?', 'As many as you like. You can always jump once more. But a number has only a few factors.'), ('How do I find all factors?', 'Look for pairs: 1 × 24, 2 × 12, 3 × 8, 4 × 6. Stop when the pairs repeat.'), ('Where do common multiples help?', 'Whenever two things repeat: two buses, two bells, or packets of different sizes.')],
+     [('Jump along the line', [co(O.jump, 20)]),
+      ('Multiples', [co(O.mult_fact, 20)]),
+      ('Factors', [co(O.only(O.factors5, "both|garlands", True), 20)]),
+      ('Where do they meet?', [co(O.meet, 20)]),
+      ('Garlands, jumps and boxes', [co(O.only(O.factors5, "both|garlands"), 10), co(O.meet, 5), co(O.jump, 5)])], 60513)

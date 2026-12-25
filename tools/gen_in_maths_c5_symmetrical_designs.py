@@ -1,22 +1,18 @@
 # -*- coding: utf-8 -*-
-"""India Class 5 Maths, Maths Mela Chapter 10: Symmetrical Designs (Reflection, Rotation and Symmetry)
-Reflections and rotations, which picture shows a flip or a turn, and symmetric designs (Ontario Grade 5, AU Year 5, BC Grade 5 and UK Year 5 set makers)."""
+"""India Class 5 Maths, Maths Mela Chapter 10: Symmetrical Designs. Turning symmetry of firki and rangoli, fold lines, block printing, letters and digits (own makers in in_c5_own.py)."""
 from in_prim import unit, mod, rn, co, le
+import in_c5_own as O
 
-ca = mod("gen_caon_math_g5_transformations", 605100)
-au = mod("gen_au_maths_y5_transformations", 605101)
-bc = mod("gen_cabc_math_g5_transformations", 605102)
-uk = mod("gen_uk_maths_y5_reflection_translation", 605103)
-unit(5, "symmetrical-designs", 10, "G", 10, "Symmetrical Designs", "Reflection, Rotation and Symmetry", "symmetrical designs",
-     "Symmetry: reflection (line) symmetry and rotational symmetry in designs, and making symmetric patterns by flipping and turning (summary of NCERT Maths Mela Class 5)",
-     "Class 5 Symmetrical Designs worksheet (Maths Mela Chapter 10): reflections, rotations, flips and turns and symmetric designs. 100 questions with answers.",
-     "A reflection flips a shape over a mirror line.", "A rotation turns it about a point.",
-     "<ul><li>A <b>reflection</b> (flip) makes a mirror image across a line.</li><li>A <b>rotation</b> (turn) turns a shape about a point: quarter, half or full turn.</li><li>Many rangoli designs have both kinds of symmetry.</li></ul>",
-     [('A shape looks the same after a half turn.', ['It fits twice in a full turn'], 'It has rotational symmetry of order 2')],
-     [['Shifting instead of flipping', 'Each point moves to the same distance on the other side of the mirror.'], ['Turning the wrong way', 'Clockwise is the way clock hands move.']],
-     [('What is rotational symmetry?', 'A shape has it if it looks the same after a turn of less than a full turn.'), ('What is a reflection?', 'A flip over a mirror line.')],
-     [('Reflections', [rn(ca, "set_reflect", 10), rn(au, "set_reflect", 10)]),
-      ('Rotations', [rn(ca, "set_rotate", 10), rn(au, "set_rotate", 10)]),
-      ('Flip or turn?', [rn(bc, "set_flip", 10), rn(bc, "set_turn", 10)]),
-      ('Which transformation?', [rn(ca, "set_which", 10), rn(bc, "set_which", 10)]),
-      ('Reflect on a grid', [rn(uk, "set_reflect", 20)])], 60510)
+unit(5, "symmetrical-designs", 10, "G", 10, "Symmetrical Designs", "Fold Lines and Turning Symmetry", "symmetry",
+     "Symmetry in designs: lines of symmetry and rotational symmetry in rangoli, firki, tiles and block prints, and making symmetrical designs (summary of NCERT Maths Mela Class 5)",
+     "Class 5 Symmetrical Designs worksheet (Maths Mela Chapter 10): fold lines and turning symmetry in firki, rangoli, tiles and block prints. 100 questions with answers.",
+     "Some designs fold, some turn, some do both.", "A firki turns onto itself, but it does not fold.",
+     "<ul><li>A design has a <b>fold line</b> if one half lands exactly on the other half.</li><li>It has <b>turning symmetry</b> if it looks the same before a full turn is over.</li><li>With 6 equal parts round the centre it looks the same after every sixth of a turn, 60°.</li></ul>",
+     [('A firki has 4 blades. After which turn does it first look the same?', ['4 equal parts in a full turn', '360° ÷ 4'], 'a quarter turn, 90°'), ('Does the letter S have a fold line?', ['Fold it: the halves do not meet', 'Turn it half a turn: it is S again'], 'no fold line, but turning symmetry')],
+     [['Thinking every flower-like design can be folded', 'If the blades lean to one side, the halves do not match.'], ['Counting the parts and forgetting the full turn', 'A design with 4 equal parts fits 4 times, the full turn included.'], ['Mixing up a turn and a flip', 'After a turn the blades still lean the same way. In a mirror they lean the other way.']],
+     [('What is a firki?', 'A paper windmill on a stick. It is made from a square of paper with four cuts, and it has turning symmetry but no fold line.'), ('Can a design have both kinds of symmetry?', 'Yes. A rangoli flower with 6 petals has 6 fold lines and also looks the same after every sixth of a turn.'), ('How do block printers use symmetry?', 'The printer turns or flips one small wooden block again and again, so a big pattern grows from one piece.')],
+     [('Fold it, turn it', [co(O.rot_n, 20)]),
+      ('Which design is it?', [co(O.which_sym, 20)]),
+      ('The printing block', [co(O.turn_grid, 20)]),
+      ('Letters and numbers', [co(O.letters, 20)]),
+      ('Designs to think about', [co(O.rot_n, 8), co(O.which_sym, 6), co(O.turn_grid, 6)])], 60510)

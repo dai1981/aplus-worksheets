@@ -55,7 +55,7 @@ RULES = """
 SI triangles@in:10
 AP grandmothers-quilt@in:5
 CI area-and-perimeter@in:9
-TS a-tale-of-three-intersecting-lines@in:7 shapes-and-patterns@in:5
+TS a-tale-of-three-intersecting-lines@in:7
 TH quadrilaterals@in:9
 PD coordinate-geometry@in:10
 NB toy-joy@in:3 exploring-some-geometric-themes@in:8
@@ -77,7 +77,7 @@ PT parallel-lines-and-polygons angles-in-parallel-lines-and-polygons angle-prope
 TS triangle-angle-theorems triangle-properties angle-sum-of-triangles-and-polygons angles-in-triangles-and-polygons angles-triangles-and-quadrilaterals triangles-and-congruence triangles-and-polygons interior-and-exterior-angles-of-polygons angle-sums-of-triangles-and-quadrilaterals triangle-and-quadrilateral-properties polygon-angle-sums polygons@kr:7 winkelsummen-in-dreiecken-und-vielecken dreiecke-und-vierecke triangles-et-quadrilateres triangulos@br triangulos-y-cuadrilateros@es:4,ar:4-grado,mx poligonos-e-angulos-internos triangoli trojkaty-i-czworokaty ucgen-ve-dortgende-acilar vinklar-och-polygoner vinkler-og-polygoner sudut-dan-segitiga quan-he-giua-cac-yeu-to-trong-tam-giac tam-giac-bang-nhau triangles-and-quadrilaterals
 TI isosceles-triangles triangles tam-giac-can-duong-trung-truc
 # symmetry
-SY 2d-shapes-and-symmetry@ca-on:2 line-symmetry@us:4,ca-ab,ca-bc,my,ph,sg,tw:5 lines-of-symmetry symmetry axial-symmetry@cn:4 shapes-and-symmetry@th:3,ng:3 symmetrical-designs fun-with-symmetry achsensymmetrie achsen-und-punktsymmetrie symetrie-axiale@fr:ce2,fr:cm1,fr:cm2,be-fr:p3,be-fr:p4,be-fr:p5 simetria-y-coordenadas orientacion-y-simetria simmetria-e-percorsi@it:classe-terza simetria-de-reflexao symmetri@se:3,se:4,se:5,no:4,no:5,no:6,dk:3,dk:4,dk:5 symetrie simetri@tr:3,tr:4 hinh-co-truc-doi-xung-tam-doi-xung line-and-point-symmetry reflectional-and-rotational-symmetry line-symmetry axial-symmetry
+SY 2d-shapes-and-symmetry@ca-on:2 line-symmetry@us:4,ca-ab,ca-bc,my,ph,sg,tw:5 lines-of-symmetry symmetry axial-symmetry@cn:4 shapes-and-symmetry@th:3,ng:3 symmetrical-designs fun-with-symmetry the-surajkund-fair achsensymmetrie achsen-und-punktsymmetrie symetrie-axiale@fr:ce2,fr:cm1,fr:cm2,be-fr:p3,be-fr:p4,be-fr:p5 simetria-y-coordenadas orientacion-y-simetria simmetria-e-percorsi@it:classe-terza simetria-de-reflexao symmetri@se:3,se:4,se:5,no:4,no:5,no:6,dk:3,dk:4,dk:5 symetrie simetri@tr:3,tr:4 hinh-co-truc-doi-xung-tam-doi-xung line-and-point-symmetry reflectional-and-rotational-symmetry line-symmetry axial-symmetry
 SM coordenadas-y-movimientos@es:5,ar:5-grado trasformazioni-e-piano-cartesiano transformations@za:5 reflection-and-translation reflection-and-glide-reflection single-transformations combinations-of-transformations@ca-ab:6,ca-bc:6 isometrie yansima-donusumu
 # moving figures
 MV transformations transformation-geometry transformations-on-the-cartesian-plane congruence-and-similarity@us:8 rigid-transformations combinations-of-transformations@ca-ab:7,ca-bc:7 coordinates-and-transformations@uk:6,ie:fifth-class cartesian-plane-and-transformations transformations-and-dilations transformations-and-tessellations tessellations-and-transformations geometric-transformations transformacoes-no-plano-cartesiano transformacoes-geometricas transformacoes-isometricas-e-homotetias movimientos-en-el-plano coordenadas-y-movimientos trasformazioni-isometriche trasformazioni-geometriche geometrik-donusumler transformasi-geometri transformasi-geometri-dan-komposisinya

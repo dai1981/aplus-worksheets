@@ -1,21 +1,18 @@
 # -*- coding: utf-8 -*-
-"""India Class 5 Maths, Maths Mela Chapter 7: Shapes and Patterns (Triangles, Quadrilaterals and Patterns)
-Classifying triangles and quadrilaterals, their angles and sides, and growing and number patterns (SG Primary 5, Ontario Grade 5 set makers)."""
+"""India Class 5 Maths, Maths Mela Chapter 7: Shapes and Patterns. Tiles that fit round a point, tangram, weaving patterns, growing patterns (own makers in in_c5_own.py)."""
 from in_prim import unit, mod, rn, co, le
+import in_c5_own as O
 
-tr = mod("gen_sg_maths_p5_triangles", 605070)
-qu = mod("gen_sg_maths_p5_quadrilaterals", 605071)
-pa = mod("gen_caon_math_g5_patterns", 605072)
-unit(5, "shapes-and-patterns", 7, "G", 7, "Shapes and Patterns", "Triangles, Quadrilaterals and Patterns", "shapes and patterns",
-     "Shapes and patterns: properties of triangles and quadrilaterals, tiling patterns, and number and shape patterns with rules (summary of NCERT Maths Mela Class 5)",
-     "Class 5 Shapes and Patterns worksheet (Maths Mela Chapter 7): triangles, quadrilaterals, angle sums, growing patterns and rules. 100 questions with answers.",
-     "Angles in a triangle add up to 180°.", "Find the rule to continue a pattern.",
-     "<ul><li>Triangles: equilateral (3 equal sides), isosceles (2 equal), scalene (none). Angles add up to 180°.</li><li>Quadrilaterals: square, rectangle, parallelogram, rhombus, trapezium.</li><li>A growing pattern follows a rule: +3 each step.</li></ul>",
-     [('Two angles of a triangle are 50° and 60°.', ['180° − 110°'], '70°')],
-     [['Using 360° for a triangle', "A triangle's angles add up to 180°."], ['Thinking a rhombus has right angles', 'Only a square rhombus does.']],
-     [('What is an isosceles triangle?', 'A triangle with two equal sides (and two equal angles).'), ('What is a growing pattern?', 'A pattern that changes by the same rule each step.')],
-     [('Kinds of triangles', [rn(tr, "set_classify", 20, spots=tr.Spots(__import__("random").Random(605071)))]),
-      ('Angles of a triangle', [rn(tr, "set_sum", 20)]),
-      ('Quadrilaterals', [rn(qu, "set_name", 10, spots=qu.Spots(__import__("random").Random(605072))), rn(qu, "set_properties", 10)]),
-      ('Growing patterns', [rn(pa, "set_grow", 20)]),
-      ('Pattern rules', [rn(pa, "set_rules", 10), rn(pa, "set_tables", 10)])], 60507)
+unit(5, "shapes-and-patterns", 7, "G", 7, "Shapes and Patterns", "Tiling, Tangram and Weaving", "shapes and patterns",
+     "Shapes and patterns: shapes that cover a surface without gaps, making shapes from tangram pieces, and patterns in woven mats and baskets (summary of NCERT Maths Mela Class 5)",
+     "Class 5 Shapes and Patterns worksheet (Maths Mela Chapter 7): tiles that fit, tangram pieces, mat weaving and growing patterns. 100 questions with answers.",
+     "Tiles must fill the full turn at every corner.", "Look for the part that repeats.",
+     "<ul><li>Tiles fit when their corners fill a full turn (360°) at every meeting point: 6 triangles, 4 squares or 3 hexagons.</li><li>The 7 tangram pieces make one square. Every shape made from all 7 has the <b>same area</b>.</li><li>In a woven mat each row repeats the row before, moved on by a step or two.</li></ul>",
+     [('How many regular hexagons meet at a point?', ['Each corner is 120°', '3 × 120° = 360°'], '3'), ('The big tangram triangle covers 4 small ones. The square covers 2. How many small ones do both cover?', ['4 + 2'], '6')],
+     [['Thinking all regular shapes tile', 'Regular pentagons and octagons leave gaps.'], ['Thinking the tangram cat is larger than the square', 'It uses the same 7 pieces, so the area is the same.'], ['Starting every row of a mat with the same colour', 'The pattern moves on from row to row.']],
+     [('What is a tiling?', 'A pattern of shapes that covers a surface without gaps and without overlaps, like a floor or a brick wall.'), ('What is a tangram?', 'An old puzzle: a square cut into 5 triangles, 1 square and 1 parallelogram.'), ('What does weaving have to do with maths?', 'Every mat pattern is a rule for “over” and “under” that repeats. To design a mat you must count.')],
+     [('Tiles round a point', [co(O.fit, 14), co(O.fit_fact, 6)]),
+      ('Tangram pieces', [co(O.tangram, 20)]),
+      ('Woven mats', [co(O.weave, 20)]),
+      ('Growing patterns', [co(O.tile_grow, 20)]),
+      ('Find the rule', [co(O.weave, 8), co(O.tangram, 6), co(O.fit, 6)])], 60507)

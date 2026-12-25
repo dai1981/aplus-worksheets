@@ -62,3 +62,18 @@ PIC["sapling"] = ("Heights of 40 saplings", L(46, 200, 344, 200, K, 2.4) + L(46,
     ("oth", "the class 20 to 30 cm", "8 saplings", R(66, 140, 60, 60, "#8ab6e0", 2.4), 94, 130),
     ("fou", "the class 40 to 50 cm", "12 saplings", R(186, 110, 60, 90, "#e58a70", 2.4), 224, 102),
     ("yax", "the axis for the frequency", "it tells how many saplings are in each class", HIT(40, 60, 16, 50) + L(46, 24, 46, 110, PU, 6), 88, 34)])
+
+# Class 5: a tangram (Chapter 7) and the plan of a garden fort (Chapter 14)
+_tg = lambda t, f: P("M" + "L".join("%d %d" % (62 + x * .95, 6 + y * .95) for x, y in t) + "Z", f, 2.6)
+PIC["tangram5"] = ("The seven tangram pieces in their square", R(62, 6, 228, 228, "#fff", 2.6), [
+    ("big", "the two big triangles", "each of them is a quarter of the whole square", _tg(((0, 0), (240, 0), (120, 120)), "#f3ce8a") + _tg(((0, 0), (0, 240), (120, 120)), "#f3ce8a"), 176, 46),
+    ("sq", "the small square", "it covers as much as two small triangles", _tg(((120, 120), (180, 60), (240, 120), (180, 180)), "#fff2b3"), 233, 124),
+    ("par", "the parallelogram", "its opposite sides are parallel, but it has no right angle", _tg(((0, 240), (60, 180), (180, 180), (120, 240)), "#d9c5ea"), 146, 210),
+    ("mid", "the middle triangle", "half as large as a big triangle", _tg(((240, 120), (240, 240), (120, 240)), "#bcd3f0"), 250, 212),
+    ("sml", "the two small triangles", "four of them cover one big triangle", _tg(((240, 0), (240, 120), (180, 60)), "#f0a8a0") + _tg(((120, 120), (180, 180), (60, 180)), "#f0a8a0"), 176, 160)])
+PIC["qila"] = ("The plan of an old fort, seen from above", R(0, 0, 360, 240, "#eef3df", 0) + R(40, 24, 250, 190, "#f7e7cf", 6) + P("M330 30L322 46H338Z", K, 1) + L(330, 44, 330, 72, K, 2.4) + T(330, 90, "N", 15), [
+    ("gate", "the main gate", "in the middle of the west wall", R(30, 98, 22, 44, "#c2543f", 2.6), 78, 124),
+    ("river", "the river", "it flows along the outside of the east wall", R(298, 104, 22, 136, "#8ab6e0", 2) + P("M304 130q5 6 10 0M304 160q5 6 10 0M304 190q5 6 10 0", "none", 1.8, "#fff"), 340, 170),
+    ("garden", "the garden", "in the north-east corner of the fort", R(212, 34, 68, 56, "#8fc98a", 2.4) + L(246, 34, 246, 90, "#fff", 4) + L(212, 62, 280, 62, "#fff", 4), 246, 106),
+    ("hall", "the hall of pillars", "in the centre of the fort", R(136, 98, 66, 44, "#e9b98a", 2.4) + "".join(E(148 + 14 * i, y, 3.4, 3.4, K, 0) for i in range(4) for y in (108, 132)), 169, 160),
+    ("well", "the stepwell", "in the south-west corner of the fort", "".join(R(56 + 6 * i, 162 + 6 * i, 44 - 12 * i, 44 - 12 * i, c, 1.8) for i, c in enumerate(("#d9c9a4", "#c9b48a", "#8ab6e0"))), 78, 154)])

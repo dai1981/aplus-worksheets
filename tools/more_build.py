@@ -53,6 +53,10 @@ def sandbox():
     if not os.path.isdir(os.path.join(SB, "tools")):
         os.makedirs(SB, exist_ok=True)
         subprocess.check_call(["cp", "-rs", HERE, os.path.join(SB, "tools")])
+    for f in glob.glob(os.path.join(HERE, "*.py")):     # new files since the sandbox was made
+        t = os.path.join(SB, "tools", os.path.basename(f))
+        if not os.path.lexists(t):
+            os.symlink(f, t)
     c = os.path.join(SB, "content")
     if not os.path.isdir(c):              # generators read other units from content/ (read only)
         os.symlink(os.path.join(ROOT, "content"), c)

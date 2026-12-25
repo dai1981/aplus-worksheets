@@ -1,31 +1,18 @@
 # -*- coding: utf-8 -*-
-"""India Class 5 Maths, Maths Mela Chapter 14: Maps and Locations (Maps, Coordinates and Directions)
-Reading and plotting points on a grid, coordinates in real maps, directions and map scales (US Grade 5, UK Year 4, AU Year 5 set makers and own scale maker)."""
+"""India Class 5 Maths, Maths Mela Chapter 14: Maps and Locations. Directions, reading a map of squares, finding the way, map symbols (own makers in in_c5_own.py)."""
 from in_prim import unit, mod, rn, co, le
-from in_prim import mcq, Kid
+import in_c5_own as O
 
-
-def one_scale(r):
-    s = r.choice([2, 3, 5, 10, 20, 25, 50])
-    d = r.randint(2, 12)
-    places = r.sample(["Jaipur", "Ajmer", "Pushkar", "Kota", "Udaipur", "Bikaner", "Jodhpur", "Alwar"], 2)
-    if r.random() < 0.6:
-        return mcq("On a map, 1 cm stands for %d km. %s and %s are %d cm apart on the map. How far apart are they really?" % (s, places[0], places[1], d), "%d km" % (s * d),
-                   ["%d km" % (s + d), "%d km" % d, "%d km" % (s * d * 10)], "%d × %d = <b>%d km</b>." % (d, s, s * d))
-    return mcq("On a map, 1 cm stands for %d km. Two villages are %d km apart. How far apart are they on the map?" % (s, s * d), "%d cm" % d,
-               ["%d cm" % (s * d), "%d cm" % (s * d + s), "%d cm" % (d + s)], "%d ÷ %d = <b>%d cm</b>." % (s * d, s, d))
-us = mod("gen_us_math_g5_coordinate_plane", 605140)
-uk = mod("gen_uk_maths_y4_coordinates", 605141)
-unit(5, "maps-and-locations", 14, "G", 14, "Maps and Locations", "Maps, Coordinates and Directions", "maps and locations",
-     "Maps and locations: reading maps, using directions and grids to locate places, and understanding a simple map scale (summary of NCERT Maths Mela Class 5)",
-     "Class 5 Maps and Locations worksheet (Maths Mela Chapter 14): grids, coordinates, directions and map scales. 100 questions with answers.",
-     "Across first, then up: (3, 5).", "Scale: 1 cm on the map = 2 km.",
-     "<ul><li>A point on a grid is written (across, up).</li><li>A map <b>scale</b> tells the real distance: if 1 cm = 5 km, then 4 cm = 20 km.</li></ul>",
-     [('On a map 1 cm = 3 km. Two towns are 6 cm apart.', ['6 × 3'], '18 km')],
-     [['Reading up before across', 'Across first, then up.'], ['Forgetting to use the scale', 'Multiply the map distance by the scale.']],
-     [('What is a coordinate?', 'A pair of numbers that gives the position of a point on a grid.'), ('What is a map scale?', 'It shows how map distances match real distances.')],
-     [('Read a point', [rn(us, "set_read", 10), rn(uk, "set_read", 10)]),
-      ('Plot a point', [rn(us, "set_plot", 10), rn(uk, "set_plot", 10)]),
-      ('Move on a grid', [rn(uk, "set_translate", 20)]),
-      ('Map scales', [co(one_scale, 20)]),
-      ('Maps in real life', [rn(us, "set_real", 10), rn(uk, "set_real", 10)])], 60514)
+unit(5, "maps-and-locations", 14, "G", 14, "Maps and Locations", "Directions, Map Symbols and Finding the Way", "maps",
+     "Maps and locations: the view from above, the four main and four in-between directions, map symbols, describing a way and finding distances on a map (summary of NCERT Maths Mela Class 5)",
+     "Class 5 Maps and Locations worksheet (Maths Mela Chapter 14): eight directions, reading a map, finding the way and map symbols. 100 questions with answers.",
+     "Find north first, then read the map.", "North is up, south is down, east is right, west is left.",
+     "<ul><li>Between the four main directions lie <b>north-east, south-east, south-west</b> and <b>north-west</b>.</li><li>A map shows a place <b>from above</b>. The key explains the symbols.</li><li>“East <b>of</b> the well” means: stand at the well and look east.</li></ul>",
+     [('The school is 3 squares east and 2 squares north of the well. Each square is 100 m. How long is the way along the squares?', ['3 + 2 = 5 squares', '5 × 100 m'], '500 m'), ('You face north and turn right. Where do you look?', ['Clockwise: north, east'], 'east')],
+     [['Mixing up “from” and “to”', 'Stand at the place that comes after “from” or “of”.'], ['Thinking north is where you are looking', 'North stays where it is when you turn.'], ['Writing east-north', 'North or south comes first: north-east.']],
+     [('How can I find north without a compass?', 'In the morning stretch your right arm towards the rising sun, the east. Then you look north.'), ('Why is a map not the same as a picture?', 'A map shows only what is useful, seen from above and made smaller, with symbols.'), ('Which map can a family draw at home?', 'The way from home to school with a north arrow, a few symbols and a key.')],
+     [('Which direction?', [co(O.direction, 20)]),
+      ('Read the map', [co(O.only(O.map_way, "In which direction|Which place"), 20)]),
+      ('Describe the way', [co(O.only(O.map_way, "Which way"), 20)]),
+      ('How far is it?', [co(O.only(O.map_way, "shortest way"), 20)]),
+      ('Out with the map', [co(O.map_way, 13), co(O.direction, 7)])], 60514)

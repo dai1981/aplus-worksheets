@@ -120,8 +120,9 @@ def _sets():
     h = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fig")
     for x in (h, os.path.join(h, "sets")):
         if x not in sys.path: sys.path.append(x)
-    import pics_sci, pics_sci_ie, pics_mth_sg, pics_sci_sg, pics_sci_ca
+    import pics_sci, pics_sci_ie, pics_mth_sg, pics_sci_sg, pics_sci_ca, pics_mth_in
     pics_sci.PIC.update(pics_sci_ca.PIC); pics_sci.PIC.update(pics_mth_sg.PIC); pics_sci.PIC.update(pics_sci_sg.PIC)
+    for k, v in pics_mth_in.PIC.items(): pics_sci.PIC.setdefault(k, v)
     return pics_sci, pics_sci_ie
 
 
