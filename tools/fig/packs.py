@@ -35,12 +35,14 @@ PACK[("nz", "digital-technologies")] = ("en-nz-cs", ["fig-set", "fig-cs"], {"grp
 PACK[("ie", "computing")] = ("en-ie-cs", ["fig-set", "fig-cs"], {"grp": "uk", "cur": "€"})
 PACK[("nz", "science")] = ("en-nz-sci", ["fig-set", "fig-sci"], {"hemi": "s", "grp": "au", "sep": 10000, "th": "\u00a0"})
 PACK[("ie", "science")] = ("en-ie-sci", ["fig-set", "fig-sci"], {"grp": "au"})
-import pics_cs_ie, pics_sci_ie, pics_sci, pics_sci_ca, pics_sci_nz, pics_soc, pics_cs, pics_cs_gb, pics_cs_au, pics_cs_ca, pics_cs_nz, pics_mth_nz, pics_mth_ie, pics_mth_sg
+PACK[("sg", "science")] = ("en-sg-sci", ["fig-set", "fig-sci"], {"grp": "au", "sep": 10000, "th": "\u00a0"})
+import pics_cs_ie, pics_sci_ie, pics_sci_sg, pics_sci, pics_sci_ca, pics_sci_nz, pics_soc, pics_cs, pics_cs_gb, pics_cs_au, pics_cs_ca, pics_cs_nz, pics_mth_nz, pics_mth_ie, pics_mth_sg
 pics_sci.PIC.update(pics_mth_sg.PIC)
 pics_sci.PIC.update(pics_mth_ie.PIC); pics_sci.CV.update(pics_mth_ie.CV)
 pics_sci.PIC.update(pics_mth_nz.PIC); pics_sci.CV.update(pics_mth_nz.CV)
 pics_sci.PIC.update(pics_sci_nz.PIC); pics_sci.WEB.update(pics_sci_nz.WEB); pics_sci.CV.update(pics_sci_nz.CV); pics_sci.IC.update(pics_sci_nz.IC)
 pics_sci.PIC.update(pics_sci_ie.PIC); pics_sci.WEB.update(pics_sci_ie.WEB); pics_sci.CV.update(pics_sci_ie.CV); pics_sci.IC.update(pics_sci_ie.IC)
+pics_sci.PIC.update(pics_sci_sg.PIC); pics_sci.WEB.update(pics_sci_sg.WEB); pics_sci.CV.update(pics_sci_sg.CV); pics_sci.IC.update(pics_sci_sg.IC)
 pics_sci.PIC.update(pics_cs_ie.PIC); pics_sci.PIC.update(pics_cs_ca.PIC); pics_sci.PIC.update(pics_cs_nz.PIC)
 pics_sci.PIC.update(pics_cs_gb.PIC); pics_sci.PIC.update(pics_cs_au.PIC)
 pics_sci.PIC.update(pics_sci_ca.PIC); pics_sci.WEB.update(pics_sci_ca.WEB); pics_sci.PIC.update(pics_cs.PIC); pics_sci.CV.update(pics_cs.CV); pics_sci.IC.update(pics_cs.IC)
