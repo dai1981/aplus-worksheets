@@ -105,7 +105,7 @@ Height, skin colour, weight: many genes and a lot of environment. Identical twin
 
 ## Genes and whakapapa
 
-Your DNA is not only yours. It says something about your parents, cousins and grandchildren. In te ao Māori it is part of **whakapapa**, the line that links you to your ancestors, and is treated as a taonga. So researchers here ask not only one person but also whānau and iwi. That can pay back. The **McLeod** family (Ngāti Rangi) of the Bay of Plenty had lost many young members to stomach cancer. In the 1990s they went to scientists at the University of Otago, and together they found the gene *(CDH1)*. Since then relatives, and families all over the world, can be tested in time.
+Your DNA is not only yours. It says something about your parents, cousins and grandchildren. In te ao Māori it is part of **whakapapa**, the line that links you to your ancestors, and is treated as a taonga. So researchers here ask not only one person but also whānau and iwi. That can pay back. A large Māori whānau in the Bay of Plenty had lost many young members to stomach cancer. In the 1990s the whānau went to scientists at the University of Otago, and together they found the gene *(CDH1)*. Since then relatives, and families all over the world, can be tested in time.
 
 ## Mix-ups
 

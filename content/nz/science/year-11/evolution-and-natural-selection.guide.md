@@ -68,7 +68,7 @@ New Zealand is a workshop for this. It broke away from Gondwana about 80 million
 
 ## Artificial selection
 
-Here people are the filter. From one wild sheep came the Merino (fine wool), the Texel (meat) and the **Drysdale**, bred in New Zealand from a single ram with hairy fleece for carpets. The four steps are the same. Only step 2 is a farmer.
+Here people are the filter. From one wild sheep came the Merino (fine wool), the Texel (meat) and the **Drysdale**, bred at Massey by Francis Dry from Romneys with a gene for hairy fleece, just right for carpets. The four steps are the same. Only step 2 is a farmer.
 
 ## Language that loses marks
 
