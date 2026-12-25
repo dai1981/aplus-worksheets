@@ -579,7 +579,7 @@ def u_clauses(U):
 
 
 # ------------------------------------------------------------ perfect and progressive tenses
-VERBS = [("finish", "finished", "finished", "finishing", "her homework"), ("eat", "ate", "eaten", "eating", "lunch"), ("write", "wrote", "written", "writing", "a story"),
+VERBS = [("finish", "finished", "finished", "finishing", "the homework"), ("eat", "ate", "eaten", "eating", "lunch"), ("write", "wrote", "written", "writing", "a story"),
          ("see", "saw", "seen", "seeing", "the film"), ("build", "built", "built", "building", "a den"), ("read", "read", "read", "reading", "the book"),
          ("visit", "visited", "visited", "visiting", "the museum"), ("break", "broke", "broken", "breaking", "the record"), ("clean", "cleaned", "cleaned", "cleaning", "the kitchen"),
          ("draw", "drew", "drawn", "drawing", "a map"), ("take", "took", "taken", "taking", "photos"), ("make", "made", "made", "making", "a model"),

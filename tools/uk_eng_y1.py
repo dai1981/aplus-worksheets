@@ -495,16 +495,16 @@ def u_days_abc(U):
 
 # ------------------------------------------------------------ common exception words
 CEW1 = [("said", ["sed", "sayd", "saide"], "Mum ___ it was time for bed."), ("says", ["sez", "sayz", "sais"], "Dad ___ we can go out."),
-        ("are", ["ar", "aer", "arr"], "We ___ going to the zoo."), ("were", ["wer", "wur", "whir"], "They ___ very happy."), ("was", ["woz", "wos", "waz"], "It ___ a sunny day."),
-        ("his", ["hiz", "hys", "hiss"], "Tom lost ___ hat."), ("has", ["haz", "hass", "hes"], "She ___ a red bike."), ("you", ["yoo", "yu", "yoe"], "Can ___ help me?"),
-        ("your", ["yor", "yore", "yur"], "Is this ___ coat?"), ("they", ["thay", "thei", "thae"], "Where are ___ going?"), ("here", ["heer", "hear", "heare"], "Come ___ please."),
+        ("are", ["ar", "aer", "arr"], "We ___ going to the zoo."), ("were", ["wer", "wur", "werr"], "They ___ very happy."), ("was", ["woz", "wos", "waz"], "It ___ a sunny day."),
+        ("his", ["hiz", "hys", "hisz"], "Tom lost ___ hat."), ("has", ["haz", "hass", "hes"], "She ___ a red bike."), ("you", ["yoo", "yu", "yoe"], "Can ___ help me?"),
+        ("your", ["yor", "yoor", "yur"], "Is this ___ coat?"), ("they", ["thay", "thei", "thae"], "Where are ___ going?"), ("here", ["heer", "hear", "heare"], "Come ___ please."),
         ("there", ["thair", "ther", "thare"], "Put the box over ___."), ("where", ["wair", "were", "whare"], "___ is my shoe?"), ("love", ["luv", "lov", "loove"], "I ___ my cat."),
-        ("come", ["cum", "com", "comme"], "Can you ___ to my party?"), ("some", ["sum", "som", "somme"], "Can I have ___ milk?"), ("one", ["wun", "won", "wonn"], "I have ___ brother."),
+        ("come", ["kum", "com", "comme"], "Can you ___ to my party?"), ("some", ["sume", "som", "somm"], "Can I have ___ milk?"), ("one", ["wun", "won", "wonn"], "I have ___ brother."),
         ("once", ["wunce", "wons", "wonce"], "___ upon a time, there was a king."), ("friend", ["frend", "freind", "frende"], "Ella is my best ___."),
-        ("school", ["skool", "scool", "shool"], "I walk to ___."), ("put", ["poot", "putt", "pute"], "___ your bag on the peg."), ("push", ["poosh", "puch", "pusch"], "___ the door."),
-        ("pull", ["pul", "poll", "pool"], "___ the rope."), ("full", ["ful", "fool", "fulle"], "My cup is ___."), ("house", ["hows", "howse", "hous"], "We live in a big ___."),
+        ("school", ["skool", "scool", "shool"], "I walk to ___."), ("put", ["poot", "puit", "pute"], "___ your bag on the peg."), ("push", ["poosh", "puch", "pusch"], "___ the door."),
+        ("pull", ["pul", "pule", "pool"], "___ the rope."), ("full", ["ful", "fool", "fulle"], "My cup is ___."), ("house", ["houze", "howse", "hous"], "We live in a big ___."),
         ("our", ["owr", "are", "howr"], "This is ___ classroom."), ("today", ["tooday", "todday", "tuday"], "It is cold ___."), ("of", ["ov", "off", "uv"], "A cup ___ tea."),
-        ("the", ["teh", "thu", "th"], "Look at ___ moon."), ("do", ["doo", "du", "dew"], "What ___ you want?"), ("to", ["tu", "tow", "tooh"], "We went ___ the park."),
+        ("the", ["teh", "thu", "th"], "Look at ___ moon."), ("do", ["doo", "du", "dooh"], "What ___ you want?"), ("to", ["tu", "toh", "tooh"], "We went ___ the park."),
         ("ask", ["arsk", "aks", "aske"], "You can ___ the teacher."), ("by", ["bye", "bi", "buy"], "Sit ___ me.")]
 REAL1 = {"hear", "were", "won", "are", "off", "pool", "bye", "buy", "fool"}
 

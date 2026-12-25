@@ -857,7 +857,7 @@ def u_letters(U, P):
 
 
 # ------------------------------------------------------------ contractions and possessives (L.2.2c)
-CONTR = [("do not", "don’t"), ("can not", "can’t"), ("is not", "isn’t"), ("it is", "it’s"), ("I am", "I’m"), ("you are", "you’re"),
+CONTR = [("do not", "don’t"), ("cannot", "can’t"), ("is not", "isn’t"), ("it is", "it’s"), ("I am", "I’m"), ("you are", "you’re"),
          ("we are", "we’re"), ("they are", "they’re"), ("he is", "he’s"), ("she is", "she’s"), ("I will", "I’ll"), ("we will", "we’ll"),
          ("did not", "didn’t"), ("was not", "wasn’t"), ("are not", "aren’t"), ("have not", "haven’t"), ("let us", "let’s"),
          ("that is", "that’s"), ("I have", "I’ve"), ("you will", "you’ll"), ("could not", "couldn’t"), ("does not", "doesn’t"),
@@ -971,7 +971,7 @@ def u_apostrophes(U, P):
         "<p><b>1. Contractions.</b> Two words become one. The apostrophe takes the place of the missing letters: "
         "<i>do not → don’t</i>, <i>I am → I’m</i>, <i>it is → it’s</i>.</p>"
         "<p><b>2. Possessives.</b> Add <b>’s</b> to show who owns something: <i>Mia’s kite</i>, <i>the dog’s bone</i>.</p>",
-        [("can not", ["Take out no.", "Put ’ where the letters were."], "can’t"),
+        [("cannot", ["Take out no.", "Put ’ where the letters were."], "can’t"),
          ("the bone that belongs to the dog", ["Add ’s to dog."], "the dog’s bone")],
         ["Putting the apostrophe in the wrong place: do’nt.", "Forgetting the apostrophe: dont, Mias kite.",
          "Using ’s to make a plural: three cat’s. Plurals do not need an apostrophe."])

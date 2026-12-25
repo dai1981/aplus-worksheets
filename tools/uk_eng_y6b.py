@@ -231,7 +231,7 @@ OWN_PL = [(o, t) for o in ["girls", "boys", "teachers", "farmers", "doctors", "p
           for t in ["coats", "bags", "books", "hats", "bikes", "umbrellas", "lunchboxes", "shoes"]]
 OWN_IRR = [(o, t) for o in ["children", "women", "men", "people"] for t in ["coats", "bags", "books", "hats", "bikes", "umbrellas"]]
 OWN_NAME = [("James", "bike"), ("Chris", "jacket"), ("Tess", "violin"), ("Amelia", "drawing"), ("Mr Jones", "car"), ("Theo", "shoes")]
-CONTR = [("do not", "don’t"), ("can not", "can’t"), ("will not", "won’t"), ("they are", "they’re"), ("it is", "it’s"), ("I would", "I’d"),
+CONTR = [("do not", "don’t"), ("cannot", "can’t"), ("will not", "won’t"), ("they are", "they’re"), ("it is", "it’s"), ("I would", "I’d"),
          ("we have", "we’ve"), ("should not", "shouldn’t"), ("she will", "she’ll"), ("you are", "you’re"), ("who is", "who’s"), ("could have", "could’ve"),
          ("I am", "I’m"), ("they have", "they’ve"), ("he would", "he’d"), ("we are", "we’re"), ("does not", "doesn’t"), ("would not", "wouldn’t"),
          ("there is", "there’s"), ("let us", "let’s"), ("must not", "mustn’t"), ("I will", "I’ll"), ("have not", "haven’t"), ("is not", "isn’t")]

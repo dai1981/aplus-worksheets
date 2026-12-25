@@ -219,7 +219,7 @@ ABO = [("I like apples", "and", "I like pears"), ("I want to play out", "but", "
        ("I looked everywhere", "but", "I could not find my shoe"), ("The baby laughed", "and", "she clapped her hands"), ("Is it Tuesday", "or", "is it Wednesday"),
        ("The dog is small", "but", "it barks loudly"), ("Leo read a book", "and", "Mia drew a picture"), ("We could have pizza", "or", "we could have pasta"),
        ("I wanted to win", "but", "I came second"), ("The wind blew", "and", "the rain fell"), ("Is your coat red", "or", "is it blue"),
-       ("I can hop", "but", "I can not skip"), ("We had soup", "and", "then we had pie"), ("Shall I sit here", "or", "shall I sit there"),
+       ("I can hop", "but", "I cannot skip"), ("We had soup", "and", "then we had pie"), ("Shall I sit here", "or", "shall I sit there"),
        ("The water was cold", "but", "we swam anyway"), ("Kai likes maths", "and", "he likes art"), ("Do you want a pen", "or", "do you want a pencil"),
        ("The door was locked", "but", "the window was open"), ("Ava found a shell", "and", "she kept it"), ("We can walk home", "or", "we can get the bus"),
        ("The film was long", "but", "it was funny"), ("Dad cooked", "and", "Mum washed up"), ("Is the baby awake", "or", "is she asleep")]
@@ -404,11 +404,11 @@ def u_noun_phrases2(U):
 # ------------------------------------------------------------ past and present tense
 TV = [("walk", "walks", "walked", "walking"), ("jump", "jumps", "jumped", "jumping"), ("play", "plays", "played", "playing"), ("run", "runs", "ran", "running"),
       ("eat", "eats", "ate", "eating"), ("swim", "swims", "swam", "swimming"), ("sing", "sings", "sang", "singing"), ("go", "goes", "went", "going"),
-      ("write", "writes", "wrote", "writing"), ("look", "looks", "looked", "looking"), ("climb", "climbs", "climbed", "climbing"), ("read", "reads", "read", "reading"),
+      ("write", "writes", "wrote", "writing"), ("laugh", "laughs", "laughed", "laughing"), ("climb", "climbs", "climbed", "climbing"), ("read", "reads", "read", "reading"),
       ("ride", "rides", "rode", "riding"), ("draw", "draws", "drew", "drawing"), ("bake", "bakes", "baked", "baking"), ("help", "helps", "helped", "helping"),
-      ("dance", "dances", "danced", "dancing"), ("sit", "sits", "sat", "sitting"), ("make", "makes", "made", "making"), ("paint", "paints", "painted", "painting")]
+      ("dance", "dances", "danced", "dancing"), ("sit", "sits", "sat", "sitting"), ("cook", "cooks", "cooked", "cooking"), ("paint", "paints", "painted", "painting")]
 SUBJ2 = [("I", "am", "was", False), ("she", "is", "was", True), ("he", "is", "was", True), ("we", "are", "were", False), ("they", "are", "were", False),
-         ("Ella", "is", "was", True), ("the children", "are", "were", False), ("my dog", "is", "was", True)]
+         ("Ella", "is", "was", True), ("the children", "are", "were", False), ("my cousin", "is", "was", True)]
 T2 = ["present", "past", "present progressive", "past progressive"]
 T2_E = {"present": "Present tense: it happens now or every day (walks).", "past": "Past tense: it has already happened (walked).",
         "present progressive": "Present progressive: is/are + -ing (is walking).", "past progressive": "Past progressive: was/were + -ing (was walking)."}
@@ -538,7 +538,7 @@ def u_commas2(U):
 
 
 # ------------------------------------------------------------ apostrophes
-CON2 = [("do not", "don’t"), ("can not", "can’t"), ("did not", "didn’t"), ("is not", "isn’t"), ("I am", "I’m"), ("it is", "it’s"), ("we are", "we’re"), ("they are", "they’re"),
+CON2 = [("do not", "don’t"), ("cannot", "can’t"), ("did not", "didn’t"), ("is not", "isn’t"), ("I am", "I’m"), ("it is", "it’s"), ("we are", "we’re"), ("they are", "they’re"),
         ("you are", "you’re"), ("I will", "I’ll"), ("she is", "she’s"), ("he is", "he’s"), ("was not", "wasn’t"), ("could not", "couldn’t"), ("I have", "I’ve"),
         ("we will", "we’ll"), ("does not", "doesn’t"), ("are not", "aren’t"), ("has not", "hasn’t"), ("would not", "wouldn’t"),
         ("should not", "shouldn’t"), ("we have", "we’ve"), ("you will", "you’ll"), ("it will", "it’ll"), ("that is", "that’s"), ("he will", "he’ll"),
@@ -599,7 +599,7 @@ def u_apostrophes2(U):
     ])
     body = lesson("<p>An <b>apostrophe</b> ( ’ ) has two jobs.</p><ul><li>It shows <b>missing letters</b>: do not → <b>don’t</b>, I am → <b>I’m</b></li>"
                   "<li>It shows <b>belonging</b>: the bike belongs to Sam → <b>Sam’s bike</b></li></ul>",
-                  [("can not", ["Take out the n and the o.", "Put an apostrophe there."], "can’t")], ["Putting the apostrophe in the wrong place: do’nt.", "Writing Sams bike with no apostrophe."])
+                  [("cannot", ["Take out the n and the o.", "Put an apostrophe there."], "can’t")], ["Putting the apostrophe in the wrong place: do’nt.", "Writing Sams bike with no apostrophe."])
     faq = [("Where does the apostrophe go in don’t?", "Where the o of not is missing: don’t."), ("Do plurals need an apostrophe?", "No. Two dogs has no apostrophe.")]
     return dict(area="P", std="Use apostrophes to mark where letters are missing and to mark singular possession (English Appendix 2, Year 2).",
                 title="Apostrophes: Can’t and Sam’s", short="Apostrophes",
