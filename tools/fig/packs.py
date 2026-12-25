@@ -27,7 +27,9 @@ for _s in ("history", "geography"): PACK[("uk", _s)] = ("en-gb-soc", ["fig-set",
 PACK[("us", "computer-science")] = ("en-cs", ["fig-set", "fig-cs"], {"grp": "us"})
 PACK[("uk", "computing")] = ("en-gb-cs", ["fig-set", "fig-cs"], {"grp": "uk", "cur": "£"})
 PACK[("au", "digital-technologies")] = ("en-au-cs", ["fig-set", "fig-cs"], {"grp": "au", "sep": 10000, "th": "\u00a0"})
-import pics_sci, pics_sci_ca, pics_soc, pics_cs, pics_cs_gb, pics_cs_au
+PACK[("ca-on", "computer-science")] = ("en-ca-cs", ["fig-set", "fig-cs"], {"grp": "us", "cur": "$", "sep": 10000, "th": "\u00a0"})
+import pics_sci, pics_sci_ca, pics_soc, pics_cs, pics_cs_gb, pics_cs_au, pics_cs_ca
+pics_sci.PIC.update(pics_cs_ca.PIC)
 pics_sci.PIC.update(pics_cs_gb.PIC); pics_sci.PIC.update(pics_cs_au.PIC)
 pics_sci.PIC.update(pics_sci_ca.PIC); pics_sci.WEB.update(pics_sci_ca.WEB); pics_sci.PIC.update(pics_cs.PIC); pics_sci.CV.update(pics_cs.CV); pics_sci.IC.update(pics_cs.IC)
 pics_sci.PIC.update(pics_soc.PIC); pics_sci.CV.update(pics_soc.CV)
