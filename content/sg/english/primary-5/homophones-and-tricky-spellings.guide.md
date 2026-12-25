@@ -1,8 +1,8 @@
 ## Two kinds of trouble
 
-> The **stationary** shop **past** the **principle’s** office has **definately** closed. I **recieved** the news with **grate** regret.
+> On the way home I **past** the **stationary** shop beside the **principle’s** office. It has **definately** closed. I **recieved** the news with **grate** regret.
 
-Six mistakes, but of two different sorts. *Stationary, past, principle, great* are all real words. They only stand in the wrong place, and you catch them through the **meaning**. *Definately* and *recieved* do not exist. You catch those through the **look** of the word.
+Six mistakes, but of two different sorts. *Past, stationary, principle* and *grate* are all real words. They only stand in the wrong place, and you catch them through the **meaning**. *Definately* and *recieved* do not exist. You catch those through the **look** of the word.
 
 ## Pairs with a hook
 
