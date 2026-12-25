@@ -10,9 +10,10 @@ A good comparison has these three floors: **what** they think – **why** – **
 
 ## Bridge words
 
-| | Between two sentences | Inside one sentence | In front of a noun |
-| alike | *Similarly, Likewise,* | *just as; both … and* | *Like A, B …* |
-| different | *However, By contrast,* | *whereas, while* | *Unlike A, B …* |
+| Place | Alike | Different |
+| between two sentences | *Similarly, Likewise,* | *However, By contrast,* |
+| inside one sentence | *just as; both … and* | *whereas, while* |
+| in front of a noun | *Like A, B …* | *Unlike A, B …* |
 
 Each has its own place, and this is where grammar mistakes occur.
 

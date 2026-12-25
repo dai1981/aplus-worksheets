@@ -12,13 +12,13 @@ The idea is the same. What changes is the *form*, and each form is a promise to 
 
 ## The anatomy
 
-| Form | Begins with | In the middle | Ends with |
-| formal letter / email | *Dear Mr Seah,* + the reason for writing | one matter per paragraph | what you would like him to do; *Yours sincerely,* |
-| speech | a greeting that includes everybody | signposts, repetition, *you* and *we* | a call or a picture |
-| report | title, *To, From, Date, Subject* | headings, facts, findings | recommendations, name |
-| article | headline, byline, a hook | quotes, examples | a thought to take home |
-| leaflet | a question or promise in big letters | headings, bullet points | contact details |
-| review | what is reviewed, one-line verdict | strengths and weaknesses with proof | recommendation, for whom? |
+| Form | Begins with | Middle and end |
+| formal letter / email | *Dear Mr Seah,* + the reason for writing | one matter per paragraph → what you would like him to do; *Yours sincerely,* |
+| speech | a greeting that includes everybody | signposts, repetition, *you* and *we* → a call or a picture |
+| report | title, *To, From, Date, Subject* | headings, facts, findings → recommendations, name |
+| article | headline, byline, a hook | quotes, examples → a thought to take home |
+| leaflet | a question or promise in big letters | headings, bullet points → contact details |
+| review | what is reviewed, one-line verdict | strengths and weaknesses with proof → recommendation, for whom? |
 
 ::: Which form?
 ? a) *It is recommended that two hooks be fixed to the wall.* b) *Good morning, Mrs Teo, teachers and friends.* c) *By Hana Yusof* d) *Three stars: go for the music, not for the plot.*

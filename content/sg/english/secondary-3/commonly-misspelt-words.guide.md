@@ -1,6 +1,6 @@
 ## Why clever people cannot spell *definitely*
 
-Because they listen. English vowels that are not stressed all sound like the same little grunt: sep*a*rate, defin*i*tely, gramm*a*r, independ*e*nt. The ear hears nothing, and so the hand guesses. If you know **where** the grunt sits, you know where you have to look.
+Because they listen. English vowels that are not stressed all sound like the same little grunt: sep**a**rate, defin**i**tely, gramm**a**r, independ**e**nt. The ear hears nothing, and so the hand guesses. If you know **where** the grunt sits, you know where you have to look.
 
 Every hard word has just **one** hot spot. Find it, and the rest takes care of itself.
 
@@ -8,8 +8,8 @@ Every hard word has just **one** hot spot. Find it, and the rest takes care of i
 | sep**a**rate | a | there is **a rat** in it |
 | def**i**n**i**tely | i – i | **finite** in the middle |
 | gramm**a**r | a | bad gramm**a**r will m**a**r your work |
-| envir**on**ment | n | **iron** in the env**iron**ment |
-| govern**m**ent | n | they **govern** |
+| enviro**n**ment | n | **iron** in the env**iron**ment |
+| gover**n**ment | n | they **govern** |
 | rh**y**thm | no vowel | **R**hythm **H**elps **Y**our **T**wo **H**ips **M**ove |
 
 ::: Spot the hot spot

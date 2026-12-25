@@ -8,10 +8,10 @@ The facts are the same, but nobody would mix up the readers. The kind of languag
 
 ## Three knobs
 
-| Knob | Ask yourself | Turned down | Turned up |
-| **Audience** | Do I know the reader well? | friend | stranger, principal |
-| **Purpose** | What do I want? | to chat | to apply, to complain |
-| **Context** | Where will it be read? | in a chat | in an office, on a wall |
+| Knob | Turned down | Turned up |
+| **Audience**: Do I know the reader well? | friend | stranger, principal |
+| **Purpose**: What do I want? | to chat | to apply, to complain |
+| **Context**: Where will it be read? | in a chat | in an office, on a wall |
 
 In **Situational Writing** at the PSLE these three are printed for you: *You are writing to … You want to … You may use the points …* Underline them first.
 

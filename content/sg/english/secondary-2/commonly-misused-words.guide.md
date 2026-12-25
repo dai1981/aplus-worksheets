@@ -42,10 +42,10 @@ The speaker **implies** (throws a hint). The listener **infers** (catches it). I
 
 ## Lie and lay, the worst of all
 
-| Meaning | Today | Yesterday | Have … |
-| rest, no object | lie | **lay** | lain |
-| put *something* down | lay | laid | laid |
-| not tell the truth | lie | lied | lied |
+| Meaning | Today / yesterday | Have … |
+| rest, no object | lie / **lay** | lain |
+| put *something* down | lay / laid | laid |
+| not tell the truth | lie / lied | lied |
 
 The trap is in the middle: *lay* is also the past of *lie*. So ask first: **is there an object?**
 

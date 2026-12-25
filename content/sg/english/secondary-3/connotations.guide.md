@@ -4,12 +4,12 @@
 
 Translation for beginners: tiny, noisy, old, and the door sticks. Nothing in it is a lie. The estate agent has only chosen words that *smell* nice. A word has a **denotation**, which is in the dictionary, and a **connotation**: the feelings and pictures that come along with it.
 
-| Denotation | Warm | Neutral | Cold |
-| not much money spent | thrifty | economical | stingy |
-| will not give up | determined | persistent | stubborn |
-| wants to know | curious | interested | nosy |
-| old | antique, vintage | old | shabby, outdated |
-| a group of young people | team | group | gang |
+| Warm | Neutral | Cold |
+| thrifty | economical | stingy |
+| determined | persistent | stubborn |
+| curious | interested | nosy |
+| antique, vintage | old | shabby, outdated |
+| team | group | gang |
 
 ::: What would he say himself?
 ? A boy calls himself *confident*. How would a) a friend, b) a rival put it?
