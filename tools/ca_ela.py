@@ -11,6 +11,7 @@ import re
 import sys
 import ela_common as C
 import ela_run
+import ela_local
 from ws_common import write_unit
 
 UPDATED = "2026-12-08"
@@ -55,7 +56,9 @@ SP = [(r"\b([Cc])olor(s|ful|less|ing|ed|ation)?\b", r"\1olour\2"), (r"\b([Ff])av
       (r"\b([Ff])ulfill\b", r"\1ulfil"), (r"\b([Ee])nroll\b", r"\1nrol"), (r"\b([Cc])hecks? (from|for \$)", r"\1heque \2"), (r"\b([Pp])low(s|ed)?\b", r"\1lough\2"),
       (r"\b([Mm])ustache", r"\1oustache"), (r"\b([Ss])keptic", r"\1ceptic")]
 _SP = [(re.compile(a), b) for a, b in SP]
-PH = [("Presidents’ Day", "Family Day"), ("Presidents' Day", "Family Day"), ("run five miles", "run eight kilometres"), ("We stood at the edge, and I held Dad's hand tightly. The canyon was so deep that the river looked like a thin ribbon.",
+EXACT = {"a state": "a province", "states": "provinces", "state": "province", "ohio": "manitoba"}
+PH = [("Lake Tahoe", "Lake Nipissing"), ("12 Oak Street, Denver, Colorado", "12 Oak Street, Ottawa, Ontario"), ("names a state", "names a province"), ("a <b>state</b>", "a <b>province</b>"), (">state</b>", ">province</b>"), ("we drove to lake tahoe", "we drove to lake nipissing"), ("Red Cross, Spanish, the Civil War", "Red Cross, French, the First World War"), ("President Lincoln, Aunt Rosa", "Mayor Lopez, Aunt Rosa"), ("our doctor, the president, my aunt", "our doctor, the mayor, my aunt"), ("the President of our club", "the Mayor of our town"), ("canyon, doctor", "waterfall, doctor"), ("Grand canyon", "Niagara falls"), ("my cousin lives in ohio.", "my cousin lives in manitoba."), ("Ohio is a state.", "Manitoba is a province."), (" is a state.", " is a province."), ("the city and state", "the city and province"),
+      ("the city and the state", "the city and the province"), ("Cities, states and dates", "Cities, provinces and dates"), ("between a city and a state", "between a city and a province"), ("Presidents’ Day", "Family Day"), ("Presidents' Day", "Family Day"), ("run five miles", "run eight kilometres"), ("We stood at the edge, and I held Dad's hand tightly. The canyon was so deep that the river looked like a thin ribbon.",
        "We stood at the railing, and I held Dad's hand tightly. The falls roared so loudly that I could not hear my own voice."),
       ("The trail to the waterfall is two miles long. It climbs about five hundred feet", "The trail to the waterfall is three kilometres long. It climbs about one hundred and fifty metres"),
       ("Data from the U.S. Geological Survey", "Data from Natural Resources Canada"), ("The Grand Canyon is about one mile deep. Millions of people visit it each year to see the layers of colorful rock.",
@@ -111,6 +114,8 @@ BADS = []
 def ca(s, g):
     if not isinstance(s, str):
         return s
+    if s in EXACT:
+        return EXACT[s]
     parts = re.split(r"(<[^>]+>)", s)
     out = []
     for p in parts:
@@ -178,6 +183,7 @@ def standard(prov, g, k, lit):
 
 def build(prov, g, subj, slug, sort, fn):
     P_ = PROV[prov]
+    ela_local.use("ca")
     n = GN[g]
     for k_ in range(6):
         try:

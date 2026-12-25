@@ -24,6 +24,9 @@ def title_case(t):
     return " ".join(w if (0 < i < len(ws) - 1 and w in SMALL) else cap(w) for i, w in enumerate(ws))
 
 
+KIND3 = [("Wednesday", "a day of the week"), ("Thursday", "a day of the week"), ("August", "a month"), ("October", "a month"),
+         ("Labor Day", "a holiday"), ("New Year's Day", "a holiday"), ("Denver", "a city"), ("Atlanta", "a city"),
+         ("Oregon", "a state"), ("Maine", "a state"), ("Pacific Ocean", "a body of water"), ("Mississippi River", "a body of water")]
 PROPER = [("my birthday is in july.", "july", "July"), ("we went to chicago last summer.", "chicago", "Chicago"),
           ("our class visited the museum on friday.", "friday", "Friday"), ("we eat turkey on thanksgiving.", "thanksgiving", "Thanksgiving"),
           ("my cousin lives in texas.", "texas", "Texas"), ("we swam in lake michigan.", "michigan", "Michigan"),
@@ -98,10 +101,7 @@ def u_capitalization(U, P):
                     "<b>%s</b> is a proper noun, so it is written <b>%s</b>." % (w, W2))
 
     def m_kind():
-        rows = [("Wednesday", "a day of the week"), ("Thursday", "a day of the week"), ("August", "a month"), ("October", "a month"),
-                ("Labor Day", "a holiday"), ("New Year's Day", "a holiday"), ("Denver", "a city"), ("Atlanta", "a city"),
-                ("Oregon", "a state"), ("Maine", "a state"), ("Pacific Ocean", "a body of water"), ("Mississippi River", "a body of water")]
-        w, k = R.choice(rows)
+        w, k = R.choice(KIND3)
         opts = ["a day of the week", "a month", "a holiday", "a city", "a state", "a body of water"]
         return item("Why does <b>%s</b> begin with a capital letter? It is the name of…" % w, k, R.sample([o for o in opts if o != k], 3),
                     "Names of days, months, holidays, places and bodies of water are proper nouns. <b>%s</b> is %s." % (w, k))

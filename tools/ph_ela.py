@@ -11,6 +11,7 @@ import sys
 import ela_common as C
 import ela_run
 import ca_ela
+import ela_local
 from ws_common import write_unit
 
 UPDATED = "2026-12-08"
@@ -20,7 +21,7 @@ GRADES = {**{"grade-%d" % i: ca_ela.whole("grade-%d" % i) for i in range(2, 9)},
           "grade-11": ca_ela.whole("grades-11-12")}
 URL11 = "https://www.deped.gov.ph/wp-content/uploads/EFFECTIVE-COMMUNICATION.pdf"
 
-PH2 = [("the winter they lived in Winnipeg, the winter the pipes froze and the whole family slept by the oven",
+PH2 = [("12 Oak Street, Ottawa, Ontario", "12 Mabini Street, Vigan, Ilocos Sur"), ("Lake Nipissing", "Lake Lanao"), ("we drove to lake nipissing", "we drove to lake lanao"), ("Pagsanjan Falls, Red Cross, French, the First World War", "Pagsanjan Falls, Red Cross, Cebuano, the Philippine Revolution"), ("we went to lake erie", "we went to taal lake"), ("my cousin lives in manitoba.", "my cousin lives in bohol."), ("the winter they lived in Winnipeg, the winter the pipes froze and the whole family slept by the oven",
         "the year they lived in Baguio, the year the typhoon knocked out the power and the whole family slept by candlelight"),
        ("In January, a storm dropped sixty centimetres of snow on the city.", "In August, a typhoon dropped heavy rain on the city."),
        ("The storm dropped sixty centimetres of snow", "The typhoon dropped heavy rain"), ("ten-dollar bill", "hundred-peso bill"), ("fifty dollars", "five hundred pesos"),
@@ -69,6 +70,8 @@ BADS = []
 def ph(s, g):
     if not isinstance(s, str):
         return s
+    if s in ca_ela.EXACT:
+        return "bohol" if s == "ohio" else ca_ela.EXACT[s]
     parts = re.split(r"(<[^>]+>)", s)
     out = []
     for p in parts:
@@ -135,6 +138,7 @@ def standard(n, k, lit):
 
 def build(g, slug, sort, fn):
     n = int(g.split("-")[1])
+    ela_local.use("ph")
     for k_ in range(6):
         try:
             U = C.Unit(690000 + 1000 * n + sort + 7 * k_)
