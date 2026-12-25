@@ -11,6 +11,7 @@ import random
 from in_common import num, unit, T, QN, adopt, gb
 import gen_uk_maths_y8_expanding_and_factorising as uk
 import gen_sg_maths_s2_expansion_and_factorisation as sg
+import in_c8_own as own
 
 R = random.Random(908006)
 adopt(uk, R)
@@ -76,11 +77,11 @@ def main():
          [("What is the distributive property?", "a(b + c) = ab + ac: multiplying a sum is the same as multiplying each part and adding."),
           ("What are the standard identities?", "(a + b)² = a² + 2ab + b², (a − b)² = a² − 2ab + b² and (a + b)(a − b) = a² − b²."),
           ("How do identities help with mental maths?", "For example 51² = (50 + 1)² = 2,500 + 100 + 1 = 2,601, and 47 × 53 = 50² − 3² = 2,491.")],
-         [("The distributive property with numbers", [(one_dist, 14), (one_area, 6)]),
+         [("The distributive property with numbers", [(own.slipx, 10), (one_dist, 6), (one_area, 4)]),
           ("Multiplying a bracket by a term", [(gb(uk.one_single), 12), (gb(uk.one_simplify), 8)]),
           ("Multiplying two brackets", [(gb(uk.one_double), 10), (gb(sg.one_expand), 10)]),
           ("Identities", [(gb(sg.one_square), 20)]),
-          ("Mental maths with identities", [(one_ident, 20)])], R)
+          ("Mental maths with identities", [(one_ident, 13), (own.slipx, 7)])], R)
 
 
 if __name__ == "__main__":

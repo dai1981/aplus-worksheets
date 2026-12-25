@@ -9,6 +9,7 @@ digits as base-10, and forgetting that a place is worth base × the place to its
 """
 import random
 from in_common import num, unit, T, QN
+import in_c8_own as own
 
 R = random.Random(908003)
 RM = [(1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"), (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")]
@@ -72,7 +73,7 @@ def one_places(r):
     if kind == "egypt":
         th, h, t, o = r.randint(1, 4), r.randint(2, 9), r.randint(2, 9), r.randint(2, 9)
         n = 1000 * th + 100 * h + 10 * t + o
-        return QN("An Egyptian number uses %d lotus flowers (1,000 each), %d coils of rope (100 each), %d heel bones (10 each) and %d strokes (1 each). What number is it?" % (th, h, t, o),
+        return QN("An Egyptian number uses these signs: lotus flower (1,000) × %d, coil of rope (100) × %d, heel bone (10) × %d, stroke (1) × %d. What number is it?" % (th, h, t, o),
                   n, [th + h + t + o, n + 100, int("%d%d%d%d" % (o, t, h, th))], "%d × 1,000 + %d × 100 + %d × 10 + %d = <b>%s</b>." % (th, h, t, o, num(n)))
     if kind == "place":
         b = r.choice([2, 5, 10, 60])
@@ -84,7 +85,7 @@ def one_places(r):
                       ("Why is a symbol for zero needed in a place-value system?", "To show that a place is empty, as in 305", ["To show a negative number", "To mark the end of a number", "To separate thousands"]),
                       ("Which system has no symbol for zero?", "Roman numerals", ["The Indian (Hindu–Arabic) system", "Base 2", "Base 5"])])
         return T(t[0], t[1], t[2], "<b>%s</b>." % t[1])
-    n = r.choice([x for x in range(12, 49) if x % 5])
+    n = r.choice([x for x in range(16, 65) if x % 5])
     return T("How is %d shown with tally marks grouped in fives?" % n, "%d groups of five and %d more" % (n // 5, n % 5),
              ["%d groups of five and %d more" % (n // 5 - 1, n % 5 + 5), "%d groups of five and %d more" % (n // 5 + 1, n % 5), "%d single marks in one row" % (n + 5)],
              "%d = 5 × %d + %d: <b>%d groups of five and %d more</b>." % (n, n // 5, n % 5, n // 5, n % 5))
@@ -105,9 +106,9 @@ def main():
           ("What is base 2?", "A place-value system with only the digits 0 and 1; the places are worth 1, 2, 4, 8, 16 …"),
           ("Why was zero important?", "It lets a place be empty, so the same ten digits can write every number in a place-value system.")],
          [("Roman numerals", [(one_roman, 20)]),
-          ("Ancient systems and tally marks", [(one_places, 20)]),
+          ("Ancient systems and tally marks", [(own.landmark, 9), (one_places, 11)]),
           ("Base 2 and base 5", [(one_base, 20)]),
-          ("Place value in any base", [(one_places, 10), (one_base, 10)]),
+          ("Place value in any base", [(own.landmark, 9), (one_places, 4), (one_base, 7)]),
           ("Mixed problems", [(one_roman, 8), (one_base, 6), (one_places, 6)])], R)
 
 

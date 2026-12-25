@@ -14,6 +14,7 @@ from in_common import num, unit, T, QN, adopt, gb, inr, fr, rs
 import gen_uk_maths_y7_fractions_decimals_and_percentages as fdp
 import gen_uk_maths_y7_percentages_of_amounts as pa
 import gen_au_maths_y8_percentages_profit_and_loss as pl
+import in_c8_own as own
 
 R = random.Random(908008)
 for m in (fdp, pa, pl):
@@ -69,11 +70,11 @@ def main():
          [("Why are percentages called fractions in disguise?", "Because p% means p/100, a fraction with denominator 100."),
           ("How is profit percentage found?", "Profit ÷ cost price × 100."),
           ("What is the difference between simple and compound interest?", "Simple interest is on the original sum only; compound interest is also earned on the interest already added.")],
-         [("Fractions, decimals and percentages", [(one_frac, 10), (gb(fdp.one_2p), 10)]),
+         [("Fractions, decimals and percentages", [(one_frac, 14), (gb(fdp.one_2p), 6)]),
           ("Percentage of a quantity", [(rs(pa.one_mental), 10), (rs(pa.one_mult), 5), (rs(pa.one_as_pct), 5)]),
-          ("Percentage increase and decrease", [(rs(pa.one_change), 12), (gb(pl.one_reverse), 8)]),
-          ("Profit, loss and discount", [(gb(pl.one_profit), 12), (one_disc, 8)]),
-          ("Simple and compound interest", [(one_interest, 20)])], R)
+          ("Percentage increase and decrease", [(rs(pa.one_change), 12), (own.swap(gb(pl.one_reverse), own.SHOP), 8)]),
+          ("Profit, loss, discount and GST", [(own.swap(gb(pl.one_profit), own.SHOP), 6), (one_disc, 5), (own.gst, 9)]),
+          ("Simple and compound interest", [(one_interest, 14), (own.gst, 6)])], R)
 
 
 if __name__ == "__main__":

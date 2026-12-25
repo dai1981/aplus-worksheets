@@ -11,6 +11,7 @@ import random, re
 from fractions import Fraction as F
 from in_common import num, unit, T, QN, gb, fr
 import gen_uk_maths_y9_plans_and_elevations as pe
+import in_c8_own as own
 
 R = random.Random(908011)
 
@@ -79,37 +80,37 @@ def one_fve(r):
 def one_prism(r):
     n = r.randint(5, 12)
     kind = r.choice(["prism", "pyr"])
-    poly = "%d-sided" % n
+    poly = "%s %d-sided" % ("an" if n in (8, 11) else "a", n)
     if kind == "prism":
         k = r.choice(["faces", "vertices", "edges"])
         val = {"faces": n + 2, "vertices": 2 * n, "edges": 3 * n}[k]
-        return QN("A prism has a %s polygon as its base. How many %s does it have?" % (poly, k), val, [n, {"faces": n + 1, "vertices": n + 2, "edges": 2 * n}[k], val + 2],
+        return QN("A prism has %s polygon as its base. How many %s does it have?" % (poly, k), val, [n, {"faces": n + 1, "vertices": n + 2, "edges": 2 * n}[k], val + 2],
                   "A prism with an n-sided base has n + 2 faces, 2n vertices and 3n edges: <b>%d</b>." % val)
     k = r.choice(["faces", "vertices", "edges"])
     val = {"faces": n + 1, "vertices": n + 1, "edges": 2 * n}[k]
-    return QN("A pyramid has a %s polygon as its base. How many %s does it have?" % (poly, k), val, [n, 3 * n if k == "edges" else n + 2, val + 2],
+    return QN("A pyramid has %s polygon as its base. How many %s does it have?" % (poly, k), val, [n, 3 * n if k == "edges" else n + 2, val + 2],
               "A pyramid with an n-sided base has n + 1 faces, n + 1 vertices and 2n edges: <b>%d</b>." % val)
 
 
 def main():
-    unit(8, 2, 4, "exploring-some-geometric-themes", 11, "G", "Exploring Some Geometric Themes: Fractals, Views and Solids", "exploring some geometric themes",
-         "Fractals such as the Sierpinski triangle and carpet, visualising 3-D shapes from different views, and faces, edges and vertices of polyhedra with Euler's formula (summary of NCERT Ganita Prakash Class 8)",
-         "Class 8 Exploring Some Geometric Themes worksheet (Ganita Prakash Part 2, Chapter 4): Sierpinski fractals, top, front and side views, faces, edges and vertices, Euler's formula. 100 questions with answers.",
-         "F + V − E = 2", "Euler's formula holds for every polyhedron, such as a cube: 6 + 8 − 12 = 2.",
+    unit(8, 2, 4, "exploring-some-geometric-themes", 11, "G", "Exploring Some Geometric Themes: Fractals, Views and Shortest Paths", "exploring some geometric themes",
+         "Fractals such as the Sierpinski triangle and carpet and the Koch snowflake, solids seen from the top, the front and the side, buildings of cubes, and shortest paths over the faces of a box found by unfolding it (summary of NCERT Ganita Prakash Class 8)",
+         "Class 8 Exploring Some Geometric Themes worksheet (Ganita Prakash Part 2, Chapter 4): Sierpinski and Koch fractals, top, front and side views, buildings of cubes, shortest paths on a box. 100 questions with answers.",
+         "Unfold the box, and the shortest path is a straight line", "A fractal repeats one rule at every size.",
          "<p>A <b>fractal</b> repeats the same rule at smaller and smaller sizes. In the Sierpinski triangle each step keeps 3 of 4 smaller triangles, so the count is 3<sup>n</sup> and the area left is (3/4)<sup>n</sup>.</p>"
          "<p>A solid can be drawn from the <b>top</b>, <b>front</b> and <b>side</b>.</p>"
-         "<p>For a polyhedron, faces F, vertices V and edges E satisfy <b>F + V − E = 2</b>. A prism on an n-sided base has n + 2 faces, 2n vertices and 3n edges.</p>",
+         "<p>For the <b>shortest path</b> over two faces of a box, lay both faces flat and draw a straight line. Its length is the hypotenuse of a right triangle.</p>",
          [("How many edges does a hexagonal prism have?", ["n = 6", "3n = 18"], "18"),
-          ("A solid has 8 faces and 12 vertices. How many edges?", ["E = F + V − 2"], "18")],
+          ("An ant crosses two faces of a box that together make a rectangle of 8 cm by 15 cm. How long is the shortest path from corner to corner?", ["Unfold: 8² + 15² = 64 + 225 = 289", "√289"], "17 cm")],
          ["Adding 3 each step in the Sierpinski triangle instead of multiplying by 3.", "Mixing up vertices (corners) and edges (lines).", "Drawing the front view when the top view is asked."],
          [("What is a fractal?", "A shape made by repeating the same rule at smaller and smaller scales, such as the Sierpinski triangle."),
-          ("What is Euler's formula?", "For any polyhedron, faces + vertices − edges = 2."),
+          ("How do you find the shortest path on the surface of a box?", "Unfold the faces that the path crosses into one flat rectangle and draw the straight line between the two points."),
           ("How many faces, vertices and edges does a prism have?", "A prism with an n-sided base has n + 2 faces, 2n vertices and 3n edges.")],
-         [("Fractals and solids", [(one_fractal, 16), (one_prism, 4)]),
+         [("Fractals", [(one_fractal, 11), (own.koch, 9)]),
           ("Views of solids", [(views(pe.one_plan), 7), (views(pe.one_front), 7), (views(pe.one_numbered), 6)]),
-          ("Faces, vertices and edges", [(one_fve, 20)]),
-          ("Prisms and pyramids", [(one_prism, 20)]),
-          ("Euler's formula and mixed problems", [(one_fve, 12), (one_prism, 8)])], R)
+          ("Shortest paths on a box", [(own.path, 20)]),
+          ("Buildings of cubes", [(own.blockplan, 20)]),
+          ("Mixed: solids, views and fractals", [(one_fve, 5), (one_prism, 5), (own.blockplan, 5), (own.koch, 5)])], R)
 
 
 if __name__ == "__main__":

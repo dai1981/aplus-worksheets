@@ -1153,8 +1153,8 @@ power-play|expo shift:sci|slide
 we-distribute-yet-things-multiply|tiles:exp|tiles=exp
 proportional-reasoning-1|ratio:rec bar:ratio ratio:scale|bar=unit
 fractions-in-disguise|pct:p+d+f ratio:whole ratio:pct|pct=grid,chg
-proportional-reasoning-2|rate:prop ratio:rate|ratio
-tales-by-dots-and-lines|data:mean data:median data:pie|data=mean,dots
+proportional-reasoning-2|rate:prop data:pie ratio:scale|ratio
+tales-by-dots-and-lines|data:mean data:median data:bar|data=mean,dots
 algebra-play|bal:both bal:two|bal
 [class-9]
 introduction-to-linear-polynomials|line:st nl:nth rate:dt|graph=line

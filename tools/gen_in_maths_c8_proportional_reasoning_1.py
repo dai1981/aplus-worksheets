@@ -10,6 +10,7 @@ of a ratio, and dividing by one part instead of the total number of parts.
 import random
 from in_common import num, unit, T, QN, adopt, gb, inr
 import gen_uk_maths_y7_ratio_and_proportion as uk
+import in_c8_own as own
 
 R = random.Random(908007)
 adopt(uk, R)
@@ -84,11 +85,11 @@ def main():
          [("What is a ratio?", "A comparison of two quantities by division, written a : b."),
           ("How do you check whether four numbers are in proportion?", "a : b = c : d if a × d = b × c."),
           ("What is the unitary method?", "Find the value for one unit, then multiply to find the value for any number of units.")],
-         [("Simplifying ratios", [(gb(uk.one_simplify), 20)]),
+         [("Similar shapes and simplest form", [(own.simrect, 10), (gb(uk.one_simplify), 10)]),
           ("Equivalent ratios and proportion", [(one_prop, 16), (one_additive, 4)]),
           ("The unitary method", [(one_unitary, 14), (gb(uk.one_recipe), 6)]),
           ("Sharing in a ratio", [(one_share, 12), (gb(uk.one_frac), 8)]),
-          ("Ratio problems", [(gb(uk.one_part), 10), (one_unitary, 5), (one_additive, 5)])], R)
+          ("Ratio problems", [(gb(uk.one_part), 8), (own.simrect, 7), (one_additive, 5)])], R)
 
 
 if __name__ == "__main__":

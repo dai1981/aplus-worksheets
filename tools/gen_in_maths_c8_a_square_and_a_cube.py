@@ -11,6 +11,7 @@ import random
 from in_common import num, unit, T, QN, adopt, gb
 import gen_au_maths_y7_square_numbers_and_square_roots as au
 import gen_uk_maths_y7_powers_and_roots as uk
+import in_c8_own as own
 
 R = random.Random(908001)
 adopt(au, R)
@@ -141,10 +142,10 @@ def main():
           ("Which digits can a perfect square end in?", "0, 1, 4, 5, 6 or 9. A number ending in 2, 3, 7 or 8 is never a perfect square."),
           ("How do you find a cube root by prime factorisation?", "Write the number as a product of primes, group equal primes in threes and multiply one prime from each group.")],
          [("Squares and square roots", [(gb(au.one_square), 10), (gb(au.one_root), 10)]),
-          ("Properties of square numbers", [(one_units, 12), (one_between, 4), (gb(au.one_est), 4)]),
+          ("Properties of square numbers", [(own.oddsum, 9), (one_units, 7), (one_between, 4)]),
           ("Cubes, cube roots and powers", [(one_cube, 16), (gb(uk.one_mix), 4)]),
           ("Roots by prime factorisation", [(one_pfroot, 10), (one_mult, 10)]),
-          ("Problems with squares and cubes", [(one_word, 12), (gb(au.one_calc), 8)])], R)
+          ("Problems with squares and cubes", [(one_word, 13), (own.oddsum, 7)])], R)
 
 
 if __name__ == "__main__":

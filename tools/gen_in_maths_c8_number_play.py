@@ -9,6 +9,7 @@ taken as divisible by 6 only, and the digit sum used for 11 instead of the alter
 """
 import random
 from in_common import num, unit, T, QN
+import in_c8_own as own
 
 R = random.Random(908005)
 
@@ -128,9 +129,9 @@ def main():
           ("When is a sum of whole numbers odd?", "When it contains an odd number of odd numbers.")],
          [("Divisibility tests", [(one_div, 20)]),
           ("Missing digits", [(one_missing, 14), (one_crypt, 6)]),
-          ("Remainders and parity", [(one_rem, 20)]),
-          ("Number puzzles", [(one_puzzle, 20)]),
-          ("Mixed number play", [(one_div, 5), (one_missing, 5), (one_rem, 5), (one_puzzle, 5)])], R)
+          ("Remainders and parity", [(one_rem, 12), (own.sometimes, 8)]),
+          ("Digital roots and puzzles", [(own.digroot, 12), (one_puzzle, 8)]),
+          ("Mixed number play", [(one_div, 4), (one_missing, 4), (one_rem, 4), (own.digroot, 4), (own.sometimes, 4)])], R)
 
 
 if __name__ == "__main__":

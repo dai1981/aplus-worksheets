@@ -10,6 +10,7 @@ side, forgetting the square root, and testing the converse with the wrong side a
 import random
 from in_common import num, unit, T, QN, adopt, gb
 import gen_uk_maths_y9_pythagoras_theorem as py
+import in_c8_own as own
 
 R = random.Random(908009)
 adopt(py, R)
@@ -39,7 +40,7 @@ def one_word(r):
     a, b, c = a * k, b * k, c * k
     kind = r.choice(["ladder", "rect", "walk", "pole"])
     if kind == "ladder":
-        return QN("A %d m ladder leans against a wall. Its foot is %d m from the wall. How high up the wall does it reach?" % (c, a), b, [c - a, c + a, b + 1],
+        return QN("%s %d m ladder leans against a wall. Its foot is %d m from the wall. How high up the wall does it reach?" % (AN(c), c, a), b, [c - a, c + a, b + 1],
                   "√(%d² − %d²) = √%d = <b>%d m</b>." % (c, a, c * c - a * a, b), unit=" m")
     if kind == "rect":
         return QN("A rectangular field is %d m by %d m. How long is its diagonal?" % (a, b), c, [a + b, c * c, c + 1],
@@ -47,13 +48,17 @@ def one_word(r):
     if kind == "walk":
         return QN("Anil walks %d km east and then %d km north. How far is he from his starting point?" % (a, b), c, [a + b, abs(b - a), c + 1],
                   "√(%d² + %d²) = <b>%d km</b>." % (a, b, c), unit=" km")
-    return QN("A %d m rope is tied to the top of a %d m pole and pegged to the ground. How far from the foot of the pole is the peg?" % (c, b), a, [c - b, c + b, a + 1],
+    return QN("%s %d m rope is tied to the top of %s %d m pole and pegged to the ground. How far from the foot of the pole is the peg?" % (AN(c), c, AN(b).lower(), b), a, [c - b, c + b, a + 1],
               "√(%d² − %d²) = <b>%d m</b>." % (c, b, a), unit=" m")
+
+
+AN = lambda n: 'An' if n in (8, 11, 18) or 80 <= n < 90 else 'A'
+NC = own.swap(gb(py.one_test), drop=(r'points \(',))
 
 
 def main():
     unit(8, 2, 2, "the-baudhayana-pythagoras-theorem", 9, "G", "The Baudhayana–Pythagoras Theorem: Right-Angled Triangles", "baudhayana–pythagoras theorem",
-         "The Baudhayana–Pythagoras theorem for right-angled triangles, its converse, Baudhayana–Pythagoras triples and applications (summary of NCERT Ganita Prakash Class 8)",
+         "Doubling and halving a square, the hypotenuse of an isosceles right triangle, the Baudhayana–Pythagoras theorem, combining two squares, Baudhayana triples and applications (summary of NCERT Ganita Prakash Class 8)",
          "Class 8 Baudhayana–Pythagoras Theorem worksheet (Ganita Prakash Part 2, Chapter 2): hypotenuse, shorter sides, right-angle test, triples and word problems. 100 questions with answers.",
          "a² + b² = c²", "c is the hypotenuse, the side opposite the right angle.",
          "<p>In a right-angled triangle, the square on the <b>hypotenuse</b> equals the sum of the squares on the other two sides: a² + b² = c². Baudhayana stated this in the Shulba Sutras.</p>"
@@ -65,9 +70,9 @@ def main():
          [("What is the Baudhayana–Pythagoras theorem?", "In a right-angled triangle, the square of the hypotenuse equals the sum of the squares of the other two sides."),
           ("Why is it named after Baudhayana?", "Baudhayana's Shulba Sutra (about 800 BCE) states the result for the diagonal of a rectangle."),
           ("What is a Baudhayana–Pythagoras triple?", "Three whole numbers a, b, c with a² + b² = c², such as 3, 4, 5.")],
-         [("Finding the hypotenuse", [(gb(py.one_hyp), 20)]),
-          ("Finding a shorter side", [(gb(py.one_short), 20)]),
-          ("Is it a right angle?", [(gb(py.one_test), 20)]),
+         [("Doubling and combining squares", [(own.dsq, 20)]),
+          ("Finding a side", [(gb(py.one_hyp), 10), (gb(py.one_short), 10)]),
+          ("Is it a right angle?", [(NC, 14), (own.dsq, 6)]),
           ("Baudhayana–Pythagoras triples", [(one_triple, 20)]),
           ("Problems", [(one_word, 20)])], R)
 

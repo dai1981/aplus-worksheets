@@ -11,6 +11,7 @@ import random
 from in_common import unit, QN, adopt, gb
 import gen_au_maths_y7_area_of_triangles_and_parallelograms as a7
 import gen_au_maths_y8_area_and_perimeter_of_composite_shapes as a8
+import in_c8_own as own
 
 R = random.Random(908014)
 adopt(a7, R)
@@ -42,11 +43,11 @@ def main():
          [("How do you find the area of a trapezium?", "Half the sum of the parallel sides times the perpendicular distance between them."),
           ("How do you find the area of a rhombus?", "Half the product of its diagonals, because the diagonals cut it into four right triangles."),
           ("Why is the area of a triangle half of base × height?", "Two copies of the triangle make a parallelogram with the same base and height.")],
-         [("Area of triangles", [(gb(a7.one_tri), 20)]),
+         [("Area of triangles", [(gb(a7.one_tri), 11), (own.parallels, 9)]),
           ("Area of parallelograms", [(gb(a7.one_para), 12), (gb(a7.one_missing), 8)]),
           ("Trapeziums", [(gb(a8.one_trap), 20)]),
           ("Rhombuses and kites", [(one_rhombus, 12), (gb(a8.one_kite), 8)]),
-          ("Composite shapes", [(gb(a8.one_comp), 12), (gb(a7.one_house), 8)])], R)
+          ("Composite shapes", [(gb(a8.one_comp), 8), (gb(a7.one_house), 6), (own.parallels, 6)])], R)
 
 
 if __name__ == "__main__":

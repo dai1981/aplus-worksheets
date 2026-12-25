@@ -11,6 +11,7 @@ import random
 from in_common import num, unit, T, QN, adopt, gb
 import gen_uk_maths_y8_equations_with_unknowns_on_both_sides as eq
 import gen_uk_maths_y7_sequences as sq
+import in_c8_own as own
 
 R = random.Random(908013)
 adopt(eq, R)
@@ -54,24 +55,24 @@ def one_expr(r):
 
 
 def main():
-    unit(8, 2, 6, "algebra-play", 13, "A", "Algebra Play: Number Tricks, Sequences and Equations", "algebra play",
-         "Using algebra to explain number tricks and patterns, the general term of a sequence, and solving linear equations in one variable (summary of NCERT Ganita Prakash Class 8)",
-         "Class 8 Algebra Play worksheet (Ganita Prakash Part 2, Chapter 6): number tricks, nth term of a sequence, linear equations and puzzles. 100 questions with answers.",
-         "Use a letter for the unknown and keep both sides balanced", "Do the same to both sides of an equation.",
+    unit(8, 2, 6, "algebra-play", 13, "A", "Algebra Play: Number Tricks, Pyramids and Puzzles", "algebra play",
+         "Using algebra to explain think-of-a-number tricks, number pyramids and calendar grids, to find the largest product of given digits, and to see why digit tricks with 11, 9 and 1,001 always work (summary of NCERT Ganita Prakash Class 8)",
+         "Class 8 Algebra Play worksheet (Ganita Prakash Part 2, Chapter 6): number tricks, number pyramids, calendar grids, digit tricks and puzzles. 100 questions with answers.",
+         "Write the trick with a letter, and you see through it", "A letter stands for every number at once.",
          "<p>Number tricks work because the unknown <b>cancels out</b>: think of x, double it, add 10, halve it, take away x → always 5.</p>"
-         "<p>A sequence that goes up by d each time has nth term <b>dn + c</b>, such as 5, 8, 11, … = 3n + 2.</p>"
-         "<p>To solve an equation, collect the letter terms on one side and the numbers on the other, doing the same to both sides.</p>",
-         [("Solve 5x − 7 = 2x + 8.", ["3x − 7 = 8", "3x = 15"], "x = 5"),
-          ("Find the nth term of 4, 9, 14, 19, …", ["Goes up by 5: 5n", "5n − 1 gives 4"], "5n − 1")],
-         ["Moving a term across the equals sign without changing its sign.", "Multiplying only the first term of a bracket.", "Writing the nth term of 4, 9, 14 as n + 5."],
+         "<p>A two-digit number with the digits a and b is <b>10a + b</b>. Turned round it is 10b + a. Their sum is 11(a + b), so it is always a multiple of 11.</p>"
+         "<p>In a number pyramid over a, b, c the top is <b>a + 2b + c</b>. In a 2 by 2 block of a calendar that starts with d, the dates add up to <b>4d + 16</b>.</p>",
+         [("A 2 by 2 block of a calendar adds up to 64. Which dates are in it?", ["d + (d + 1) + (d + 7) + (d + 8) = 4d + 16", "4d + 16 = 64, so 4d = 48"], "12, 13, 19 and 20"),
+          ("Why is 73 − 37 a multiple of 9?", ["(10a + b) − (10b + a) = 9a − 9b", "= 9(a − b)"], "9 × 4 = 36")],
+         ["Writing the number with the digits a and b as ab. That means a × b; the number is 10a + b.", "Counting the middle brick of a pyramid only once.", "Trying three examples and calling it a proof."],
          [("Why do 'think of a number' tricks work?", "Writing the number as x shows that the steps cancel x, so the answer does not depend on the starting number."),
-          ("How do you find the nth term of a sequence?", "If it goes up by d each time, the nth term is dn + c, where c makes the first term right."),
-          ("How do you solve an equation with the unknown on both sides?", "Subtract the smaller letter term from both sides, then solve the simpler equation.")],
-         [("Number tricks and general terms", [(one_trick, 12), (gb(sq.one_use), 8)]),
-          ("Sequences and the nth term", [(gb(sq.one_find_nth), 10), (gb(sq.one_next), 10)]),
-          ("Unknowns on both sides", [(gb(eq.one_basic), 10), (gb(eq.one_neg), 10)]),
-          ("Equations with brackets", [(gb(eq.one_br), 20)]),
-          ("Puzzles with equations", [(one_expr, 20)])], R)
+          ("How do you make the largest product □□ × □ from three digits?", "Put the largest digit alone, because it multiplies both of the others. With 2, 3 and 5 that is 32 × 5 = 160."),
+          ("Why does writing a three-digit number twice give a multiple of 7, 11 and 13?", "Because it multiplies the number by 1,001, and 1,001 = 7 × 11 × 13.")],
+         [("Think-of-a-number tricks", [(one_trick, 8), (own.trickback, 12)]),
+          ("Number pyramids and calendar grids", [(own.pyramid, 11), (own.calgrid, 9)]),
+          ("Digit tricks: 9, 11 and 1,001", [(own.digits, 20)]),
+          ("Largest products and equations", [(own.bigprod, 10), (gb(eq.one_basic), 5), (gb(eq.one_br), 5)]),
+          ("Puzzles", [(one_expr, 12), (own.calgrid, 4), (own.trickback, 4)])], R)
 
 
 if __name__ == "__main__":
