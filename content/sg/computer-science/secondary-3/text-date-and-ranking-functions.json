@@ -1,0 +1,1157 @@
+{
+ "slug": "text-date-and-ranking-functions",
+ "title": "Text, date and ranking functions",
+ "seo_title": "Secondary 3 Computing: Text, date and ranking functions Worksheets (SEC G3 K349)",
+ "short_title": "Text, date and ranking",
+ "domain": "Spreadsheets",
+ "standard_code": "G3 Computing (K349): 3.2 Functions",
+ "standard_url": "https://isomer-user-content.by.gov.sg/334/4320fbe7-b9d7-4024-ab0b-b2d42a9cd8c9/K349_y27_sy.pdf",
+ "standard_text": "Use text, date, lookup, mathematical and statistical functions such as LEFT, MID, FIND, DAYS, INDEX, MATCH, CEILING.MATH, LARGE, SMALL, RANK.EQ and SUMIF. (summary of the Singapore-Cambridge SEC G3 Computing syllabus K349)",
+ "meta_desc": "Free Singapore Secondary 3 computing worksheets (SEC G3 K349, formerly O-Level 7155) on text, date and ranking: LEFT, RIGHT, MID, LEN, FIND, DAYS, LARGE, SMALL, RANK.EQ, MEDIAN, SUMIF, CEILING.MATH, INDEX and MATCH. 100 practice questions with answers and a printable worksheet.",
+ "key_big": "Text positions in a spreadsheet start at 1",
+ "key_sub": "LEFT, RIGHT and MID cut text; LARGE, SMALL and RANK.EQ put numbers in order; INDEX with MATCH finds a value in any column.",
+ "body_html": "<h2>How to think about it</h2><p><b>LEFT</b>, <b>RIGHT</b> and <b>MID</b> take characters from a text, <b>LEN</b> counts them and <b>FIND</b> gives the position of a character, starting at 1. <b>&amp;</b> or CONCAT joins texts. <b>LARGE</b>(range, 2) is the second largest value and <b>RANK.EQ</b> the place of a value. <b>DAYS</b>(end, start) counts days. <b>CEILING.MATH</b> rounds up and <b>FLOOR.MATH</b> down to a multiple. <b>MATCH</b> finds the position of a value, and <b>INDEX</b> gives the value at a position.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>A2 contains LIM-23-CCA. What does =MID(A2, 5, 2) show?</p><p class='sn-ex-s'>Character 5 is the 2.</p><p class='sn-ex-s'>Take 2 characters.</p><p class='sn-ex-a'>Answer: 23</p></div><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>What does =CEILING.MATH(83, 20) show?</p><p class='sn-ex-s'>Multiples of 20: 60, 80, 100.</p><p class='sn-ex-s'>Round up.</p><p class='sn-ex-a'>Answer: 100</p></div><h2>Common mistakes</h2><ul><li>Counting text positions from 0, as in Python.</li><li>Writing the start date first in DAYS.</li><li>Thinking MATCH gives the row number of the sheet.</li></ul>",
+ "faq": [
+  {
+   "q": "What is the difference between FIND and SEARCH?",
+   "a": "FIND treats capital and small letters as different, SEARCH does not."
+  },
+  {
+   "q": "Why use INDEX and MATCH instead of VLOOKUP?",
+   "a": "VLOOKUP can only return a value to the right of the search column; INDEX with MATCH can return one from any column."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Cutting and joining text",
+   "items": [
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>FOO-16-CCA</td></tr><tr><th>3</th><td>KOH-35-SCI</td></tr><tr><th>4</th><td>ZUL-33-LAB</td></tr></tbody></table></div>What does <b>=MID(A2, 2, 2)</b> show?",
+     "c": [
+      "FO",
+      "OO",
+      "OO-",
+      "O-"
+     ],
+     "a": 1,
+     "e": "MID starts at character 2 (the first character is number 1) and takes 2: OO."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>SIT-42-MUS</td></tr><tr><th>3</th><td>TAN-19-LIB</td></tr><tr><th>4</th><td>FOO-16-CCA</td></tr></tbody></table></div>What does <b>=\"Gate \" &amp; MID(A2, 5, 2)</b> show?",
+     "c": [
+      "Gate & 42",
+      "Gate42",
+      "42 Gate",
+      "Gate 42"
+     ],
+     "a": 3,
+     "e": "MID gives 42, and &amp; joins the texts. The space is inside the quotation marks, so the result is Gate 42."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>ZUL-33-LAB</td></tr><tr><th>3</th><td>NUR-27-ART</td></tr><tr><th>4</th><td>ONG-14-GYM</td></tr></tbody></table></div>What does <b>=\"Hall \" &amp; MID(A2, 5, 2)</b> show?",
+     "c": [
+      "Hall & 33",
+      "33 Hall",
+      "Hall 33",
+      "Hall33"
+     ],
+     "a": 2,
+     "e": "MID gives 33, and &amp; joins the texts. The space is inside the quotation marks, so the result is Hall 33."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>SIT-42-MUS</td></tr><tr><th>3</th><td>TAN-19-LIB</td></tr><tr><th>4</th><td>KOH-35-SCI</td></tr></tbody></table></div>What does <b>=RIGHT(A2, 2)</b> show?",
+     "c": [
+      "MU",
+      "US",
+      "MUS",
+      "SI"
+     ],
+     "a": 1,
+     "e": "RIGHT takes the last 2 characters of SIT-42-MUS: US."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>NUR-27-ART</td></tr><tr><th>3</th><td>ONG-14-GYM</td></tr><tr><th>4</th><td>RAJ-31-LAB</td></tr></tbody></table></div>What does <b>=FIND(\"A\", A2)</b> show?",
+     "c": [
+      "7",
+      "9",
+      "10",
+      "8"
+     ],
+     "a": 3,
+     "e": "FIND gives the position of the first “A”, counting from 1: 8."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>LIM-23-CCA</td></tr><tr><th>3</th><td>FOO-16-CCA</td></tr><tr><th>4</th><td>SIT-42-MUS</td></tr></tbody></table></div>What does <b>=MID(A2, 5, 1)</b> show?",
+     "c": [
+      "3",
+      "23",
+      "-",
+      "2"
+     ],
+     "a": 3,
+     "e": "MID starts at character 5 (the first character is number 1) and takes 1: 2."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>FOO-16-CCA</td></tr><tr><th>3</th><td>RAJ-31-LAB</td></tr><tr><th>4</th><td>SIT-42-MUS</td></tr></tbody></table></div>What does <b>=RIGHT(A2, 2)</b> show?",
+     "c": [
+      "CA",
+      "FO",
+      "CC",
+      "CCA"
+     ],
+     "a": 0,
+     "e": "RIGHT takes the last 2 characters of FOO-16-CCA: CA."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>KOH-35-SCI</td></tr><tr><th>3</th><td>DEV-28-MAT</td></tr><tr><th>4</th><td>RAJ-31-LAB</td></tr></tbody></table></div>What does <b>=\"Gate \" &amp; MID(A2, 5, 2)</b> show?",
+     "c": [
+      "35 Gate",
+      "Gate 35",
+      "Gate & 35",
+      "Gate35"
+     ],
+     "a": 1,
+     "e": "MID gives 35, and &amp; joins the texts. The space is inside the quotation marks, so the result is Gate 35."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>KOH-35-SCI</td></tr><tr><th>3</th><td>SIT-42-MUS</td></tr><tr><th>4</th><td>NUR-27-ART</td></tr></tbody></table></div>What does <b>=RIGHT(A2, 2)</b> show?",
+     "c": [
+      "SC",
+      "KO",
+      "CI",
+      "SCI"
+     ],
+     "a": 2,
+     "e": "RIGHT takes the last 2 characters of KOH-35-SCI: CI."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>LIM-23-CCA</td></tr><tr><th>3</th><td>ONG-14-GYM</td></tr><tr><th>4</th><td>ZUL-33-LAB</td></tr></tbody></table></div>What does <b>=\"Team \" &amp; MID(A2, 5, 2)</b> show?",
+     "c": [
+      "Team & 23",
+      "Team23",
+      "Team 23",
+      "23 Team"
+     ],
+     "a": 2,
+     "e": "MID gives 23, and &amp; joins the texts. The space is inside the quotation marks, so the result is Team 23."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>ZUL-33-LAB</td></tr><tr><th>3</th><td>RAJ-31-LAB</td></tr><tr><th>4</th><td>TAN-19-LIB</td></tr></tbody></table></div>What does <b>=LEFT(A2, 2)</b> show?",
+     "c": [
+      "UL",
+      "ZU",
+      "ZUL",
+      "AB"
+     ],
+     "a": 1,
+     "e": "LEFT takes the first 2 characters of ZUL-33-LAB: ZU."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>RAJ-31-LAB</td></tr><tr><th>3</th><td>TAN-19-LIB</td></tr><tr><th>4</th><td>FOO-16-CCA</td></tr></tbody></table></div>What does <b>=LEFT(A2, 4)</b> show?",
+     "c": [
+      "RAJ-",
+      "-LAB",
+      "RAJ-3",
+      "AJ-3"
+     ],
+     "a": 0,
+     "e": "LEFT takes the first 4 characters of RAJ-31-LAB: RAJ-."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>NUR-27-ART</td></tr><tr><th>3</th><td>LIM-23-CCA</td></tr><tr><th>4</th><td>ZUL-33-LAB</td></tr></tbody></table></div>What does <b>=LEFT(A2, 2)</b> show?",
+     "c": [
+      "NU",
+      "UR",
+      "NUR",
+      "RT"
+     ],
+     "a": 0,
+     "e": "LEFT takes the first 2 characters of NUR-27-ART: NU."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>TAN-19-LIB</td></tr><tr><th>3</th><td>ONG-14-GYM</td></tr><tr><th>4</th><td>DEV-28-MAT</td></tr></tbody></table></div>What does <b>=LEFT(A2, 3)</b> show?",
+     "c": [
+      "AN-",
+      "TAN-",
+      "LIB",
+      "TAN"
+     ],
+     "a": 3,
+     "e": "LEFT takes the first 3 characters of TAN-19-LIB: TAN."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>SIT-42-MUS</td></tr><tr><th>3</th><td>RAJ-31-LAB</td></tr><tr><th>4</th><td>ONG-14-GYM</td></tr></tbody></table></div>What does <b>=\"Bus \" &amp; MID(A2, 5, 2)</b> show?",
+     "c": [
+      "Bus42",
+      "42 Bus",
+      "Bus 42",
+      "Bus & 42"
+     ],
+     "a": 2,
+     "e": "MID gives 42, and &amp; joins the texts. The space is inside the quotation marks, so the result is Bus 42."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>SIT-42-MUS</td></tr><tr><th>3</th><td>TAN-19-LIB</td></tr><tr><th>4</th><td>DEV-28-MAT</td></tr></tbody></table></div>What does <b>=LEN(A2) + 6</b> show?",
+     "c": [
+      "14",
+      "16",
+      "13",
+      "15"
+     ],
+     "a": 1,
+     "e": "SIT-42-MUS has 10 characters, because the hyphens count too. 10 + 6 = 16."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>KOH-35-SCI</td></tr><tr><th>3</th><td>ONG-14-GYM</td></tr><tr><th>4</th><td>RAJ-31-LAB</td></tr></tbody></table></div>What does <b>=FIND(\"3\", A2)</b> show?",
+     "c": [
+      "6",
+      "10",
+      "5",
+      "4"
+     ],
+     "a": 2,
+     "e": "FIND gives the position of the first “3”, counting from 1: 5."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>SIT-42-MUS</td></tr><tr><th>3</th><td>ONG-14-GYM</td></tr><tr><th>4</th><td>DEV-28-MAT</td></tr></tbody></table></div>What does <b>=MID(A2, 5, 1)</b> show?",
+     "c": [
+      "4",
+      "2",
+      "42",
+      "-"
+     ],
+     "a": 0,
+     "e": "MID starts at character 5 (the first character is number 1) and takes 1: 4."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>NUR-27-ART</td></tr><tr><th>3</th><td>LIM-23-CCA</td></tr><tr><th>4</th><td>ONG-14-GYM</td></tr></tbody></table></div>What does <b>=LEN(A2) + 1</b> show?",
+     "c": [
+      "9",
+      "8",
+      "10",
+      "11"
+     ],
+     "a": 3,
+     "e": "NUR-27-ART has 10 characters, because the hyphens count too. 10 + 1 = 11."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>DEV-28-MAT</td></tr><tr><th>3</th><td>SIT-42-MUS</td></tr><tr><th>4</th><td>RAJ-31-LAB</td></tr></tbody></table></div>What does <b>=FIND(\"2\", A2)</b> show?",
+     "c": [
+      "5",
+      "10",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "FIND gives the position of the first “2”, counting from 1: 5."
+    }
+   ]
+  },
+  {
+   "title": "Largest, smallest and rank",
+   "items": [
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Xin Yi</td><td>86</td></tr><tr><th>3</th><td>Nurul</td><td>83</td></tr><tr><th>4</th><td>Daniel</td><td>66</td></tr><tr><th>5</th><td>Priya</td><td>51</td></tr><tr><th>6</th><td>Jun Hao</td><td>97</td></tr><tr><th>7</th><td>Wei Ling</td><td>72</td></tr></tbody></table></div>What does <b>=MEDIAN(B2:B7)</b> show?",
+     "c": [
+      "58.5",
+      "83",
+      "72",
+      "77.5"
+     ],
+     "a": 3,
+     "e": "There are 6 values, so take the mean of the middle two in order, 72 and 83: 77.5."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Siti</td><td>64</td></tr><tr><th>3</th><td>Nurul</td><td>44</td></tr><tr><th>4</th><td>Daniel</td><td>79</td></tr><tr><th>5</th><td>Ravi</td><td>66</td></tr><tr><th>6</th><td>Mei</td><td>91</td></tr><tr><th>7</th><td>Priya</td><td>55</td></tr></tbody></table></div>What does <b>=MEDIAN(B2:B7)</b> show?",
+     "c": [
+      "72.5",
+      "64",
+      "65",
+      "66"
+     ],
+     "a": 2,
+     "e": "There are 6 values, so take the mean of the middle two in order, 64 and 66: 65."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Daniel</td><td>86</td></tr><tr><th>3</th><td>Wei Ling</td><td>37</td></tr><tr><th>4</th><td>Ravi</td><td>41</td></tr><tr><th>5</th><td>Siti</td><td>54</td></tr><tr><th>6</th><td>Nurul</td><td>50</td></tr><tr><th>7</th><td>Jun Hao</td><td>85</td></tr></tbody></table></div>What does <b>=RANK.EQ(B3, B2:B7)</b> show?",
+     "c": [
+      "6",
+      "4",
+      "2",
+      "1"
+     ],
+     "a": 0,
+     "e": "Without a third argument RANK.EQ ranks from the largest. 37 is number 6 in 86, 85, 54, 50, 41, 37."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Jun Hao</td><td>91</td></tr><tr><th>3</th><td>Nurul</td><td>59</td></tr><tr><th>4</th><td>Ravi</td><td>76</td></tr><tr><th>5</th><td>Kumar</td><td>97</td></tr><tr><th>6</th><td>Xin Yi</td><td>87</td></tr><tr><th>7</th><td>Hafiz</td><td>88</td></tr></tbody></table></div>What does <b>=RANK.EQ(B7, B2:B7)</b> show?",
+     "c": [
+      "3",
+      "5",
+      "6",
+      "4"
+     ],
+     "a": 0,
+     "e": "Without a third argument RANK.EQ ranks from the largest. 88 is number 3 in 97, 91, 88, 87, 76, 59."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Wei Ling</td><td>70</td></tr><tr><th>3</th><td>Ahmad</td><td>31</td></tr><tr><th>4</th><td>Siti</td><td>65</td></tr><tr><th>5</th><td>Nurul</td><td>74</td></tr><tr><th>6</th><td>Hafiz</td><td>66</td></tr><tr><th>7</th><td>Daniel</td><td>43</td></tr></tbody></table></div>What does <b>=SMALL(B2:B7, 2)</b> show?",
+     "c": [
+      "31",
+      "43",
+      "70",
+      "65"
+     ],
+     "a": 1,
+     "e": "In order from the smallest: 31, 43, 65, 66, 70, 74. Number 2 is 43."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Kumar</td><td>53</td></tr><tr><th>3</th><td>Xin Yi</td><td>43</td></tr><tr><th>4</th><td>Nurul</td><td>93</td></tr><tr><th>5</th><td>Ahmad</td><td>38</td></tr><tr><th>6</th><td>Jun Hao</td><td>51</td></tr><tr><th>7</th><td>Hafiz</td><td>76</td></tr></tbody></table></div>What does <b>=MEDIAN(B2:B7)</b> show?",
+     "c": [
+      "53",
+      "52",
+      "51",
+      "65.5"
+     ],
+     "a": 1,
+     "e": "There are 6 values, so take the mean of the middle two in order, 51 and 53: 52."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Daniel</td><td>42</td></tr><tr><th>3</th><td>Kumar</td><td>65</td></tr><tr><th>4</th><td>Hafiz</td><td>84</td></tr><tr><th>5</th><td>Mei</td><td>45</td></tr><tr><th>6</th><td>Jun Hao</td><td>88</td></tr><tr><th>7</th><td>Xin Yi</td><td>36</td></tr></tbody></table></div>What does <b>=RANK.EQ(B6, B2:B7)</b> show?",
+     "c": [
+      "3",
+      "5",
+      "6",
+      "1"
+     ],
+     "a": 3,
+     "e": "Without a third argument RANK.EQ ranks from the largest. 88 is number 1 in 88, 84, 65, 45, 42, 36."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Mei</td><td>94</td></tr><tr><th>3</th><td>Ahmad</td><td>96</td></tr><tr><th>4</th><td>Daniel</td><td>91</td></tr><tr><th>5</th><td>Kumar</td><td>42</td></tr><tr><th>6</th><td>Wei Ling</td><td>72</td></tr><tr><th>7</th><td>Priya</td><td>54</td></tr></tbody></table></div>What does <b>=SMALL(B2:B7, 2)</b> show?",
+     "c": [
+      "72",
+      "42",
+      "54",
+      "94"
+     ],
+     "a": 2,
+     "e": "In order from the smallest: 42, 54, 72, 91, 94, 96. Number 2 is 54."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Siti</td><td>89</td></tr><tr><th>3</th><td>Mei</td><td>43</td></tr><tr><th>4</th><td>Ahmad</td><td>82</td></tr><tr><th>5</th><td>Daniel</td><td>77</td></tr><tr><th>6</th><td>Kumar</td><td>40</td></tr><tr><th>7</th><td>Priya</td><td>64</td></tr></tbody></table></div>What does <b>=SMALL(B2:B7, 2)</b> show?",
+     "c": [
+      "64",
+      "43",
+      "82",
+      "40"
+     ],
+     "a": 1,
+     "e": "In order from the smallest: 40, 43, 64, 77, 82, 89. Number 2 is 43."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Mei</td><td>49</td></tr><tr><th>3</th><td>Daniel</td><td>85</td></tr><tr><th>4</th><td>Wei Ling</td><td>36</td></tr><tr><th>5</th><td>Siti</td><td>71</td></tr><tr><th>6</th><td>Jun Hao</td><td>74</td></tr><tr><th>7</th><td>Nurul</td><td>69</td></tr></tbody></table></div>What does <b>=SUMIF(B2:B7, \"&gt;=50\")</b> show?",
+     "c": [
+      "384",
+      "4",
+      "299",
+      "85"
+     ],
+     "a": 2,
+     "e": "SUMIF adds only the values that are 50 or more: 85 + 71 + 74 + 69 = 299."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Wei Ling</td><td>81</td></tr><tr><th>3</th><td>Kumar</td><td>50</td></tr><tr><th>4</th><td>Priya</td><td>46</td></tr><tr><th>5</th><td>Ravi</td><td>61</td></tr><tr><th>6</th><td>Xin Yi</td><td>85</td></tr><tr><th>7</th><td>Daniel</td><td>95</td></tr></tbody></table></div>What does <b>=SMALL(B2:B7, 2)</b> show?",
+     "c": [
+      "85",
+      "50",
+      "46",
+      "61"
+     ],
+     "a": 1,
+     "e": "In order from the smallest: 46, 50, 61, 81, 85, 95. Number 2 is 50."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Hafiz</td><td>35</td></tr><tr><th>3</th><td>Xin Yi</td><td>70</td></tr><tr><th>4</th><td>Mei</td><td>40</td></tr><tr><th>5</th><td>Nurul</td><td>65</td></tr><tr><th>6</th><td>Wei Ling</td><td>49</td></tr><tr><th>7</th><td>Ahmad</td><td>59</td></tr></tbody></table></div>What does <b>=SUMIF(B2:B7, \"&gt;=50\")</b> show?",
+     "c": [
+      "3",
+      "124",
+      "318",
+      "194"
+     ],
+     "a": 3,
+     "e": "SUMIF adds only the values that are 50 or more: 70 + 65 + 59 = 194."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Jun Hao</td><td>86</td></tr><tr><th>3</th><td>Hafiz</td><td>56</td></tr><tr><th>4</th><td>Daniel</td><td>89</td></tr><tr><th>5</th><td>Wei Ling</td><td>84</td></tr><tr><th>6</th><td>Ravi</td><td>53</td></tr><tr><th>7</th><td>Mei</td><td>59</td></tr></tbody></table></div>What does <b>=MEDIAN(B2:B7)</b> show?",
+     "c": [
+      "71.5",
+      "84",
+      "86.5",
+      "59"
+     ],
+     "a": 0,
+     "e": "There are 6 values, so take the mean of the middle two in order, 59 and 84: 71.5."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Ravi</td><td>49</td></tr><tr><th>3</th><td>Nurul</td><td>38</td></tr><tr><th>4</th><td>Jun Hao</td><td>81</td></tr><tr><th>5</th><td>Xin Yi</td><td>89</td></tr><tr><th>6</th><td>Mei</td><td>48</td></tr><tr><th>7</th><td>Siti</td><td>79</td></tr></tbody></table></div>What does <b>=RANK.EQ(B5, B2:B7)</b> show?",
+     "c": [
+      "1",
+      "4",
+      "3",
+      "6"
+     ],
+     "a": 0,
+     "e": "Without a third argument RANK.EQ ranks from the largest. 89 is number 1 in 89, 81, 79, 49, 48, 38."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Wei Ling</td><td>51</td></tr><tr><th>3</th><td>Xin Yi</td><td>92</td></tr><tr><th>4</th><td>Mei</td><td>85</td></tr><tr><th>5</th><td>Priya</td><td>64</td></tr><tr><th>6</th><td>Daniel</td><td>57</td></tr><tr><th>7</th><td>Kumar</td><td>41</td></tr></tbody></table></div>What does <b>=SUMIF(B2:B7, \"&gt;=70\")</b> show?",
+     "c": [
+      "177",
+      "213",
+      "2",
+      "390"
+     ],
+     "a": 0,
+     "e": "SUMIF adds only the values that are 70 or more: 92 + 85 = 177."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Jun Hao</td><td>93</td></tr><tr><th>3</th><td>Ravi</td><td>41</td></tr><tr><th>4</th><td>Wei Ling</td><td>71</td></tr><tr><th>5</th><td>Kumar</td><td>49</td></tr><tr><th>6</th><td>Priya</td><td>35</td></tr><tr><th>7</th><td>Ahmad</td><td>75</td></tr></tbody></table></div>What does <b>=LARGE(B2:B7, 2)</b> show?",
+     "c": [
+      "41",
+      "93",
+      "75",
+      "71"
+     ],
+     "a": 2,
+     "e": "In order from the largest: 93, 75, 71, 49, 41, 35. Number 2 is 75."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Daniel</td><td>52</td></tr><tr><th>3</th><td>Priya</td><td>58</td></tr><tr><th>4</th><td>Wei Ling</td><td>31</td></tr><tr><th>5</th><td>Hafiz</td><td>80</td></tr><tr><th>6</th><td>Siti</td><td>61</td></tr><tr><th>7</th><td>Xin Yi</td><td>34</td></tr></tbody></table></div>What does <b>=SUMIF(B2:B7, \"&gt;=60\")</b> show?",
+     "c": [
+      "316",
+      "141",
+      "2",
+      "175"
+     ],
+     "a": 1,
+     "e": "SUMIF adds only the values that are 60 or more: 80 + 61 = 141."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Hafiz</td><td>48</td></tr><tr><th>3</th><td>Kumar</td><td>42</td></tr><tr><th>4</th><td>Siti</td><td>84</td></tr><tr><th>5</th><td>Ahmad</td><td>34</td></tr><tr><th>6</th><td>Wei Ling</td><td>40</td></tr><tr><th>7</th><td>Daniel</td><td>98</td></tr></tbody></table></div>What does <b>=SUMIF(B2:B7, \"&gt;=60\")</b> show?",
+     "c": [
+      "2",
+      "346",
+      "164",
+      "182"
+     ],
+     "a": 3,
+     "e": "SUMIF adds only the values that are 60 or more: 84 + 98 = 182."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Wei Ling</td><td>45</td></tr><tr><th>3</th><td>Jun Hao</td><td>66</td></tr><tr><th>4</th><td>Daniel</td><td>91</td></tr><tr><th>5</th><td>Nurul</td><td>55</td></tr><tr><th>6</th><td>Kumar</td><td>42</td></tr><tr><th>7</th><td>Mei</td><td>57</td></tr></tbody></table></div>What does <b>=SUMIF(B2:B7, \"&gt;=50\")</b> show?",
+     "c": [
+      "87",
+      "356",
+      "4",
+      "269"
+     ],
+     "a": 3,
+     "e": "SUMIF adds only the values that are 50 or more: 66 + 91 + 55 + 57 = 269."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Wei Ling</td><td>91</td></tr><tr><th>3</th><td>Nurul</td><td>60</td></tr><tr><th>4</th><td>Ravi</td><td>63</td></tr><tr><th>5</th><td>Siti</td><td>50</td></tr><tr><th>6</th><td>Daniel</td><td>37</td></tr><tr><th>7</th><td>Ahmad</td><td>42</td></tr></tbody></table></div>What does <b>=LARGE(B2:B7, 2)</b> show?",
+     "c": [
+      "91",
+      "60",
+      "63",
+      "42"
+     ],
+     "a": 2,
+     "e": "In order from the largest: 91, 63, 60, 50, 42, 37. Number 2 is 63."
+    }
+   ]
+  },
+  {
+   "title": "Rounding, dates and INDEX with MATCH",
+   "items": [
+    {
+     "q": "What does <b>=POWER(4, 3)</b> show?",
+     "c": [
+      "64",
+      "7",
+      "81",
+      "12"
+     ],
+     "a": 0,
+     "e": "POWER(4, 3) is 4 to the power of 3: 64."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Stock</b></td></tr><tr><th>2</th><td>F18</td><td>24</td></tr><tr><th>3</th><td>E05</td><td>17</td></tr><tr><th>4</th><td>C31</td><td>7</td></tr><tr><th>5</th><td>A12</td><td>12</td></tr><tr><th>6</th><td>B07</td><td>27</td></tr></tbody></table></div>What does <b>=MATCH(\"A12\", A2:A6, 0)</b> show?",
+     "c": [
+      "12",
+      "3",
+      "4",
+      "5"
+     ],
+     "a": 2,
+     "e": "MATCH gives the position inside the range A2:A6, not the row number of the sheet: 4."
+    },
+    {
+     "q": "What does <b>=POWER(2, 8)</b> show?",
+     "c": [
+      "256",
+      "64",
+      "16",
+      "10"
+     ],
+     "a": 0,
+     "e": "POWER(2, 8) is 2 to the power of 8: 256."
+    },
+    {
+     "q": "147 students are put into full buses of 26. Which value does <b>=MOD(147, 26)</b> show?",
+     "c": [
+      "5",
+      "9",
+      "6",
+      "17"
+     ],
+     "a": 3,
+     "e": "147 ÷ 26 = 5 remainder 17. QUOTIENT gives the whole number part, MOD the remainder."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Stock</b></td></tr><tr><th>2</th><td>E05</td><td>22</td></tr><tr><th>3</th><td>B07</td><td>28</td></tr><tr><th>4</th><td>D22</td><td>16</td></tr><tr><th>5</th><td>F18</td><td>27</td></tr><tr><th>6</th><td>A12</td><td>30</td></tr></tbody></table></div>What does <b>=INDEX(B2:B6, MATCH(\"F18\", A2:A6, 0))</b> show?",
+     "c": [
+      "4",
+      "16",
+      "27",
+      "30"
+     ],
+     "a": 2,
+     "e": "MATCH finds F18 at position 4, and INDEX takes the value at that position in B2:B6: 27."
+    },
+    {
+     "q": "What does <b>=POWER(5, 3)</b> show?",
+     "c": [
+      "243",
+      "125",
+      "8",
+      "15"
+     ],
+     "a": 1,
+     "e": "POWER(5, 3) is 5 to the power of 3: 125."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Stock</b></td></tr><tr><th>2</th><td>E05</td><td>11</td></tr><tr><th>3</th><td>D22</td><td>4</td></tr><tr><th>4</th><td>C31</td><td>28</td></tr><tr><th>5</th><td>A12</td><td>26</td></tr><tr><th>6</th><td>G40</td><td>23</td></tr></tbody></table></div>What does <b>=MATCH(\"G40\", A2:A6, 0)</b> show?",
+     "c": [
+      "23",
+      "5",
+      "6",
+      "4"
+     ],
+     "a": 1,
+     "e": "MATCH gives the position inside the range A2:A6, not the row number of the sheet: 5."
+    },
+    {
+     "q": "What does <b>=CEILING.MATH(106, 25)</b> show?",
+     "c": [
+      "125",
+      "106",
+      "100",
+      "5"
+     ],
+     "a": 0,
+     "e": "CEILING.MATH rounds up to a multiple of 25: 125."
+    },
+    {
+     "q": "What does <b>=CEILING.MATH(85, 25)</b> show?",
+     "c": [
+      "75",
+      "100",
+      "4",
+      "85"
+     ],
+     "a": 1,
+     "e": "CEILING.MATH rounds up to a multiple of 25: 100."
+    },
+    {
+     "q": "147 books are put into full boxes of 37. Which value does <b>=MOD(147, 37)</b> show?",
+     "c": [
+      "4",
+      "36",
+      "1",
+      "3"
+     ],
+     "a": 1,
+     "e": "147 ÷ 37 = 3 remainder 36. QUOTIENT gives the whole number part, MOD the remainder."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Code</b></td><td><b>Stock</b></td></tr><tr><th>2</th><td>C31</td><td>13</td></tr><tr><th>3</th><td>A12</td><td>15</td></tr><tr><th>4</th><td>D22</td><td>30</td></tr><tr><th>5</th><td>F18</td><td>7</td></tr><tr><th>6</th><td>B07</td><td>39</td></tr></tbody></table></div>What does <b>=INDEX(B2:B6, MATCH(\"F18\", A2:A6, 0))</b> show?",
+     "c": [
+      "39",
+      "30",
+      "4",
+      "7"
+     ],
+     "a": 3,
+     "e": "MATCH finds F18 at position 4, and INDEX takes the value at that position in B2:B6: 7."
+    },
+    {
+     "q": "What does <b>=POWER(6, 3)</b> show?",
+     "c": [
+      "9",
+      "216",
+      "729",
+      "18"
+     ],
+     "a": 1,
+     "e": "POWER(6, 3) is 6 to the power of 3: 216."
+    },
+    {
+     "q": "B1 contains the date 8 October 2027 and B2 contains 10 November 2027. What does <b>=DAYS(B2, B1)</b> show?",
+     "c": [
+      "32",
+      "34",
+      "33",
+      "18"
+     ],
+     "a": 2,
+     "e": "From 8 October to the end of the month is 23 days, and then 10 more: 33. The end date is written first."
+    },
+    {
+     "q": "268 eggs are put into full trays of 30. Which value does <b>=QUOTIENT(268, 30)</b> show?",
+     "c": [
+      "8",
+      "28",
+      "9",
+      "2"
+     ],
+     "a": 0,
+     "e": "268 ÷ 30 = 8 remainder 28. QUOTIENT gives the whole number part, MOD the remainder."
+    },
+    {
+     "q": "B1 contains the date 17 August 2027 and B2 contains 10 September 2027. What does <b>=DAYS(B2, B1)</b> show?",
+     "c": [
+      "27",
+      "25",
+      "24",
+      "23"
+     ],
+     "a": 2,
+     "e": "From 17 August to the end of the month is 14 days, and then 10 more: 24. The end date is written first."
+    },
+    {
+     "q": "What does <b>=FLOOR.MATH(143, 25)</b> show?",
+     "c": [
+      "150",
+      "143",
+      "5",
+      "125"
+     ],
+     "a": 3,
+     "e": "FLOOR.MATH rounds down to a multiple of 25: 125."
+    },
+    {
+     "q": "What does <b>=POWER(8, 2)</b> show?",
+     "c": [
+      "10",
+      "256",
+      "16",
+      "64"
+     ],
+     "a": 3,
+     "e": "POWER(8, 2) is 8 to the power of 2: 64."
+    },
+    {
+     "q": "What does <b>=POWER(10, 3)</b> show?",
+     "c": [
+      "1,000",
+      "59,049",
+      "30",
+      "13"
+     ],
+     "a": 0,
+     "e": "POWER(10, 3) is 10 to the power of 3: 1000."
+    },
+    {
+     "q": "What does <b>=POWER(7, 2)</b> show?",
+     "c": [
+      "9",
+      "128",
+      "14",
+      "49"
+     ],
+     "a": 3,
+     "e": "POWER(7, 2) is 7 to the power of 2: 49."
+    },
+    {
+     "q": "What does <b>=FLOOR.MATH(108, 25)</b> show?",
+     "c": [
+      "125",
+      "108",
+      "100",
+      "4"
+     ],
+     "a": 2,
+     "e": "FLOOR.MATH rounds down to a multiple of 25: 100."
+    }
+   ]
+  },
+  {
+   "title": "Which function?",
+   "items": [
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "AVERAGEIF – gives the mean of only the cells that meet a condition",
+      "INDEX – gives the value at a certain position in a range",
+      "SUMIF – adds only the cells that meet a condition",
+      "RANDBETWEEN – finds the position of a text without caring about capital letters"
+     ],
+     "a": 3,
+     "e": "RANDBETWEEN: gives a random whole number between two limits, both included."
+    },
+    {
+     "q": "Which function adds only the cells that meet a condition?",
+     "c": [
+      "RANK.EQ",
+      "SUMIF",
+      "COUNTBLANK",
+      "TODAY"
+     ],
+     "a": 1,
+     "e": "SUMIF: adds only the cells that meet a condition."
+    },
+    {
+     "q": "What does the function SUMIF do?",
+     "c": [
+      "gives the date and the time at this moment",
+      "gives the place of a value in a list",
+      "counts the cells in a range that contain numbers",
+      "adds only the cells that meet a condition"
+     ],
+     "a": 3,
+     "e": "SUMIF: adds only the cells that meet a condition."
+    },
+    {
+     "q": "Which function gives today’s date?",
+     "c": [
+      "TODAY",
+      "AVERAGEIF",
+      "COUNT",
+      "MATCH"
+     ],
+     "a": 0,
+     "e": "TODAY: gives today’s date."
+    },
+    {
+     "q": "Which function gives the number of characters in a text?",
+     "c": [
+      "DAYS",
+      "CONCAT",
+      "LEN",
+      "AVERAGEIF"
+     ],
+     "a": 2,
+     "e": "LEN: gives the number of characters in a text."
+    },
+    {
+     "q": "What does the function MATCH do?",
+     "c": [
+      "gives the position at which a value is found in a range",
+      "gives the value at a certain position in a range",
+      "counts the empty cells in a range",
+      "gives the number of characters in a text"
+     ],
+     "a": 0,
+     "e": "MATCH: gives the position at which a value is found in a range."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "DAYS – gives the number of days between two dates",
+      "FIND – gives a random whole number between two limits, both included",
+      "INDEX – gives the value at a certain position in a range",
+      "RAND – gives a random decimal from 0 up to, but not including, 1"
+     ],
+     "a": 1,
+     "e": "FIND: finds the position of a text and treats capital and small letters as different."
+    },
+    {
+     "q": "Which function gives a random decimal from 0 up to, but not including, 1?",
+     "c": [
+      "DAYS",
+      "LEN",
+      "MATCH",
+      "RAND"
+     ],
+     "a": 3,
+     "e": "RAND: gives a random decimal from 0 up to, but not including, 1."
+    },
+    {
+     "q": "Which function counts the cells in a range that are not empty?",
+     "c": [
+      "COUNTA",
+      "FIND",
+      "NOW",
+      "SUMIF"
+     ],
+     "a": 0,
+     "e": "COUNTA: counts the cells in a range that are not empty."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "AVERAGEIF – finds the position of a text without caring about capital letters",
+      "MATCH – gives today’s date",
+      "DAYS – gives the number of days between two dates",
+      "RANK.EQ – gives the mean of only the cells that meet a condition"
+     ],
+     "a": 2,
+     "e": "DAYS: gives the number of days between two dates."
+    },
+    {
+     "q": "Which function joins several pieces of text into one?",
+     "c": [
+      "INDEX",
+      "CONCAT",
+      "SEARCH",
+      "SUMIF"
+     ],
+     "a": 1,
+     "e": "CONCAT: joins several pieces of text into one."
+    },
+    {
+     "q": "What does the function CONCAT do?",
+     "c": [
+      "gives a random whole number between two limits, both included",
+      "gives the number of days between two dates",
+      "joins several pieces of text into one",
+      "counts the cells in a range that are not empty"
+     ],
+     "a": 2,
+     "e": "CONCAT: joins several pieces of text into one."
+    },
+    {
+     "q": "Which pair is matched correctly?",
+     "c": [
+      "SUMIF – counts the cells in a range that contain numbers",
+      "MODE.SNGL – finds the position of a text without caring about capital letters",
+      "NOW – gives the place of a value in a list",
+      "AVERAGEIF – gives the mean of only the cells that meet a condition"
+     ],
+     "a": 3,
+     "e": "AVERAGEIF: gives the mean of only the cells that meet a condition."
+    },
+    {
+     "q": "What does the function COUNTA do?",
+     "c": [
+      "finds the position of a text without caring about capital letters",
+      "adds only the cells that meet a condition",
+      "counts the cells in a range that are not empty",
+      "counts the empty cells in a range"
+     ],
+     "a": 2,
+     "e": "COUNTA: counts the cells in a range that are not empty."
+    },
+    {
+     "q": "Which function gives a random whole number between two limits, both included?",
+     "c": [
+      "TODAY",
+      "RANDBETWEEN",
+      "MODE.SNGL",
+      "CONCAT"
+     ],
+     "a": 1,
+     "e": "RANDBETWEEN: gives a random whole number between two limits, both included."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "RAND – gives a random decimal from 0 up to, but not including, 1",
+      "TODAY – gives today’s date",
+      "RANK.EQ – finds the position of a text and treats capital and small letters as different",
+      "CONCAT – joins several pieces of text into one"
+     ],
+     "a": 2,
+     "e": "RANK.EQ: gives the place of a value in a list."
+    },
+    {
+     "q": "What does the function COUNT do?",
+     "c": [
+      "counts the cells in a range that contain numbers",
+      "gives the value that appears most often",
+      "counts the empty cells in a range",
+      "gives the number of characters in a text"
+     ],
+     "a": 0,
+     "e": "COUNT: counts the cells in a range that contain numbers."
+    },
+    {
+     "q": "Which pair is NOT matched correctly?",
+     "c": [
+      "RANK.EQ – gives the place of a value in a list",
+      "RANDBETWEEN – gives a random whole number between two limits, both included",
+      "SEARCH – finds the position of a text without caring about capital letters",
+      "MATCH – joins several pieces of text into one"
+     ],
+     "a": 3,
+     "e": "MATCH: gives the position at which a value is found in a range."
+    },
+    {
+     "q": "Which function gives the value that appears most often?",
+     "c": [
+      "MODE.SNGL",
+      "COUNT",
+      "SEARCH",
+      "TODAY"
+     ],
+     "a": 0,
+     "e": "MODE.SNGL: gives the value that appears most often."
+    },
+    {
+     "q": "What does the function INDEX do?",
+     "c": [
+      "joins several pieces of text into one",
+      "gives the value at a certain position in a range",
+      "adds only the cells that meet a condition",
+      "gives the place of a value in a list"
+     ],
+     "a": 1,
+     "e": "INDEX: gives the value at a certain position in a range."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>FOO-16-CCA</td></tr><tr><th>3</th><td>KOH-35-SCI</td></tr><tr><th>4</th><td>LIM-23-CCA</td></tr></tbody></table></div>What does <b>=LEFT(A2, 2)</b> show?",
+     "c": [
+      "CA",
+      "FOO",
+      "OO",
+      "FO"
+     ],
+     "a": 3,
+     "e": "LEFT takes the first 2 characters of FOO-16-CCA: FO."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Kumar</td><td>64</td></tr><tr><th>3</th><td>Nurul</td><td>86</td></tr><tr><th>4</th><td>Mei</td><td>96</td></tr><tr><th>5</th><td>Ravi</td><td>70</td></tr><tr><th>6</th><td>Daniel</td><td>52</td></tr><tr><th>7</th><td>Wei Ling</td><td>39</td></tr></tbody></table></div>What does <b>=MEDIAN(B2:B7)</b> show?",
+     "c": [
+      "67",
+      "70",
+      "83",
+      "64"
+     ],
+     "a": 0,
+     "e": "There are 6 values, so take the mean of the middle two in order, 64 and 70: 67."
+    },
+    {
+     "q": "B1 contains the date 17 April 2027 and B2 contains 11 May 2027. What does <b>=DAYS(B2, B1)</b> show?",
+     "c": [
+      "25",
+      "24",
+      "28",
+      "23"
+     ],
+     "a": 1,
+     "e": "From 17 April to the end of the month is 13 days, and then 11 more: 24. The end date is written first."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>KOH-35-SCI</td></tr><tr><th>3</th><td>ONG-14-GYM</td></tr><tr><th>4</th><td>NUR-27-ART</td></tr></tbody></table></div>What does <b>=\"Gate \" &amp; MID(A2, 5, 2)</b> show?",
+     "c": [
+      "Gate 35",
+      "Gate & 35",
+      "Gate35",
+      "35 Gate"
+     ],
+     "a": 0,
+     "e": "MID gives 35, and &amp; joins the texts. The space is inside the quotation marks, so the result is Gate 35."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Priya</td><td>88</td></tr><tr><th>3</th><td>Ahmad</td><td>64</td></tr><tr><th>4</th><td>Jun Hao</td><td>44</td></tr><tr><th>5</th><td>Wei Ling</td><td>58</td></tr><tr><th>6</th><td>Kumar</td><td>65</td></tr><tr><th>7</th><td>Xin Yi</td><td>43</td></tr></tbody></table></div>What does <b>=RANK.EQ(B2, B2:B7)</b> show?",
+     "c": [
+      "3",
+      "2",
+      "1",
+      "6"
+     ],
+     "a": 2,
+     "e": "Without a third argument RANK.EQ ranks from the largest. 88 is number 1 in 88, 65, 64, 58, 44, 43."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>TAN-19-LIB</td></tr><tr><th>3</th><td>FOO-16-CCA</td></tr><tr><th>4</th><td>ONG-14-GYM</td></tr></tbody></table></div>What does <b>=\"Hall \" &amp; MID(A2, 5, 2)</b> show?",
+     "c": [
+      "Hall & 19",
+      "Hall19",
+      "19 Hall",
+      "Hall 19"
+     ],
+     "a": 3,
+     "e": "MID gives 19, and &amp; joins the texts. The space is inside the quotation marks, so the result is Hall 19."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Daniel</td><td>64</td></tr><tr><th>3</th><td>Siti</td><td>67</td></tr><tr><th>4</th><td>Jun Hao</td><td>55</td></tr><tr><th>5</th><td>Ravi</td><td>50</td></tr><tr><th>6</th><td>Kumar</td><td>54</td></tr><tr><th>7</th><td>Mei</td><td>86</td></tr></tbody></table></div>What does <b>=LARGE(B2:B7, 2)</b> show?",
+     "c": [
+      "67",
+      "86",
+      "54",
+      "64"
+     ],
+     "a": 0,
+     "e": "In order from the largest: 86, 67, 64, 55, 54, 50. Number 2 is 67."
+    },
+    {
+     "q": "What does <b>=POWER(12, 2)</b> show?",
+     "c": [
+      "14",
+      "24",
+      "4,096",
+      "144"
+     ],
+     "a": 3,
+     "e": "POWER(12, 2) is 12 to the power of 2: 144."
+    },
+    {
+     "q": "What does <b>=CEILING.MATH(123, 5)</b> show?",
+     "c": [
+      "120",
+      "123",
+      "125",
+      "25"
+     ],
+     "a": 2,
+     "e": "CEILING.MATH rounds up to a multiple of 5: 125."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>SIT-42-MUS</td></tr><tr><th>3</th><td>FOO-16-CCA</td></tr><tr><th>4</th><td>ZUL-33-LAB</td></tr></tbody></table></div>What does <b>=FIND(\"-\", A2)</b> show?",
+     "c": [
+      "5",
+      "4",
+      "10",
+      "3"
+     ],
+     "a": 1,
+     "e": "FIND gives the position of the first “-”, counting from 1: 4."
+    },
+    {
+     "q": "What does <b>=POWER(3, 3)</b> show?",
+     "c": [
+      "9",
+      "27",
+      "6",
+      "28"
+     ],
+     "a": 1,
+     "e": "POWER(3, 3) is 3 to the power of 3: 27."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Xin Yi</td><td>66</td></tr><tr><th>3</th><td>Siti</td><td>92</td></tr><tr><th>4</th><td>Daniel</td><td>87</td></tr><tr><th>5</th><td>Hafiz</td><td>60</td></tr><tr><th>6</th><td>Wei Ling</td><td>71</td></tr><tr><th>7</th><td>Ahmad</td><td>78</td></tr></tbody></table></div>What does <b>=MEDIAN(B2:B7)</b> show?",
+     "c": [
+      "74.5",
+      "73.5",
+      "71",
+      "78"
+     ],
+     "a": 0,
+     "e": "There are 6 values, so take the mean of the middle two in order, 71 and 78: 74.5."
+    },
+    {
+     "q": "95 chairs are put into full rows of 13. Which value does <b>=MOD(95, 13)</b> show?",
+     "c": [
+      "8",
+      "9",
+      "4",
+      "7"
+     ],
+     "a": 2,
+     "e": "95 ÷ 13 = 7 remainder 4. QUOTIENT gives the whole number part, MOD the remainder."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>KOH-35-SCI</td></tr><tr><th>3</th><td>RAJ-31-LAB</td></tr><tr><th>4</th><td>ONG-14-GYM</td></tr></tbody></table></div>What does <b>=FIND(\"3\", A2)</b> show?",
+     "c": [
+      "6",
+      "10",
+      "4",
+      "5"
+     ],
+     "a": 3,
+     "e": "FIND gives the position of the first “3”, counting from 1: 5."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>LIM-23-CCA</td></tr><tr><th>3</th><td>DEV-28-MAT</td></tr><tr><th>4</th><td>FOO-16-CCA</td></tr></tbody></table></div>What does <b>=LEN(A2) + 8</b> show?",
+     "c": [
+      "15",
+      "16",
+      "18",
+      "17"
+     ],
+     "a": 2,
+     "e": "LIM-23-CCA has 10 characters, because the hyphens count too. 10 + 8 = 18."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Siti</td><td>76</td></tr><tr><th>3</th><td>Daniel</td><td>93</td></tr><tr><th>4</th><td>Priya</td><td>51</td></tr><tr><th>5</th><td>Xin Yi</td><td>65</td></tr><tr><th>6</th><td>Wei Ling</td><td>81</td></tr><tr><th>7</th><td>Kumar</td><td>96</td></tr></tbody></table></div>What does <b>=MEDIAN(B2:B7)</b> show?",
+     "c": [
+      "58",
+      "81",
+      "78.5",
+      "76"
+     ],
+     "a": 2,
+     "e": "There are 6 values, so take the mean of the middle two in order, 76 and 81: 78.5."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th></tr></thead><tbody><tr><th>1</th><td><b>Staff code</b></td></tr><tr><th>2</th><td>NUR-27-ART</td></tr><tr><th>3</th><td>RAJ-31-LAB</td></tr><tr><th>4</th><td>SIT-42-MUS</td></tr></tbody></table></div>What does <b>=FIND(\"A\", A2)</b> show?",
+     "c": [
+      "9",
+      "8",
+      "7",
+      "10"
+     ],
+     "a": 1,
+     "e": "FIND gives the position of the first “A”, counting from 1: 8."
+    },
+    {
+     "q": "What does <b>=POWER(2, 6)</b> show?",
+     "c": [
+      "36",
+      "8",
+      "12",
+      "64"
+     ],
+     "a": 3,
+     "e": "POWER(2, 6) is 2 to the power of 6: 64."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Mei</td><td>61</td></tr><tr><th>3</th><td>Siti</td><td>53</td></tr><tr><th>4</th><td>Kumar</td><td>33</td></tr><tr><th>5</th><td>Jun Hao</td><td>55</td></tr><tr><th>6</th><td>Ravi</td><td>45</td></tr><tr><th>7</th><td>Hafiz</td><td>68</td></tr></tbody></table></div>What does <b>=SUMIF(B2:B7, \"&gt;=60\")</b> show?",
+     "c": [
+      "186",
+      "129",
+      "2",
+      "315"
+     ],
+     "a": 1,
+     "e": "SUMIF adds only the values that are 60 or more: 61 + 68 = 129."
+    },
+    {
+     "q": "<div class='sn-tw'><table class='sn-table'><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th>1</th><td><b>Name</b></td><td><b>Points</b></td></tr><tr><th>2</th><td>Ravi</td><td>90</td></tr><tr><th>3</th><td>Nurul</td><td>98</td></tr><tr><th>4</th><td>Daniel</td><td>55</td></tr><tr><th>5</th><td>Ahmad</td><td>40</td></tr><tr><th>6</th><td>Xin Yi</td><td>82</td></tr><tr><th>7</th><td>Jun Hao</td><td>41</td></tr></tbody></table></div>What does <b>=SMALL(B2:B7, 2)</b> show?",
+     "c": [
+      "41",
+      "90",
+      "55",
+      "40"
+     ],
+     "a": 0,
+     "e": "In order from the smallest: 40, 41, 55, 82, 90, 98. Number 2 is 41."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 14,
+ "updated": "2026-12-07",
+ "country": "sg",
+ "subject": "computer-science",
+ "grade": "secondary-3"
+}

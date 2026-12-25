@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Singapore / Computing. country sg, subject computer-science (name «Computing»), grade secondary-3 · secondary-4.
-  SEAB GCE O-Level Computing (Syllabus 7155): Module 1 Data and Information, 2 Systems and Communications, 3 Abstraction and Algorithms, 4 Programming (Python).
+  Singapore-Cambridge SEC G3 Computing (Syllabus K349, first examined 2027, formerly O-Level 7155): Module 1 Computing Fundamentals, 2 Algorithms and Programming (Python), 3 Spreadsheets, 4 Networking, 5 Impact of Computing.
   The GCSE units (uk_cs_gcse) with Python code; spreadsheets, computer architecture, parity / checksums / check digits and Singapore law are our own (sg_cs_gen).
   python3 sg_cs.py secondary-3 [slug|n ...]      seed: 350000 + 1000 * level + sort
 """
@@ -14,11 +14,13 @@ import uk_cs_gcse as GC
 import us_cs_hs as HS
 import ca_cs as CA
 import sg_cs_gen as S
+import sg_cs_gen2 as S2
 
-URL = "https://seab.gov.sg/docs/default-source/national-examinations/syllabus/olevel/2023syllabus/7155_y23_sy.pdf"
-MOD = {"1": "Data and Information", "2": "Systems and Communications", "3": "Abstraction and Algorithms", "4": "Programming"}
-SUB = {"1.1": "Data Management", "1.2": "Data Representation", "1.3": "Ethical, Social and Economic Issues", "2.1": "Computer Architecture",
-       "2.2": "Data Communications", "3.1": "Problem Analysis", "3.2": "Algorithm Design", "4.1": "Program Development", "4.2": "Program Testing"}
+URL = "https://isomer-user-content.by.gov.sg/334/4320fbe7-b9d7-4024-ab0b-b2d42a9cd8c9/K349_y27_sy.pdf"
+MOD = {"1": "Computing Fundamentals", "2": "Algorithms and Programming", "3": "Spreadsheets", "4": "Networking", "5": "Impact of Computing"}
+SUB = {"1.1": "Computer Architecture", "1.2": "Data Representation", "1.3": "Logic Gates", "2.1": "Problem Analysis", "2.2": "Constructs", "2.3": "Python Code", "2.4": "Testing and Debugging",
+       "2.5": "Algorithm Design", "2.6": "Software Engineering", "3.1": "Program Features", "3.2": "Functions", "4.1": "Concepts", "4.2": "Home Networks and the Internet", "4.3": "Security and Privacy",
+       "5.1": "General", "5.2": "Intellectual Property", "5.3": "Communication", "5.4": "Emerging Technologies"}
 
 
 def u_sheet1():
@@ -121,29 +123,35 @@ OWN = {"spreadsheets-and-functions": u_sheet1, "spreadsheet-lookups-and-what-if-
        "error-detection-and-check-digits": u_err, "ethics-law-and-society": u_law}
 
 ROWS = {
-    3: [("G10", "units-binary-and-hexadecimal", "1.2", "Represent positive whole numbers in binary and convert between binary, denary and hexadecimal; use units of data size."),
-        ("G10", "characters-images-and-sound", "1.2", "Identify where number systems are used, such as ASCII codes and RGB colour codes, and how images and sound are stored in binary."),
-        ("SG", "spreadsheets-and-functions", "1.1", "Tabulate data with field names and data types, and use mathematical, statistical and logical spreadsheet functions such as SUM, AVERAGE, ROUND, INT, MOD, SQRT, IF, AND, OR and COUNTIF."),
-        ("SG", "spreadsheet-lookups-and-what-if-analysis", "1.1", "Use HLOOKUP and VLOOKUP, relative and absolute cell references, conditional formatting and goal seek for what-if analysis."),
-        ("SG", "computer-architecture", "2.1", "Describe the processor, memory, data and address buses, input and output devices and storage media."),
-        ("G11", "boolean-logic", "2.1", "Recognise logic gates from truth tables, evaluate Boolean statements and construct truth tables for logic circuits with up to 3 inputs."),
-        ("G11", "computational-thinking-and-algorithms", "3.1", "Specify inputs and outputs, decompose problems into smaller parts, generalise from similar problems and write algorithms as flowcharts or pseudo-code."),
-        ("G11", "trace-tables-and-pseudocode", "3.2", "Perform dry runs and produce trace tables to find the purpose or output of an algorithm, and locate and correct logic errors."),
-        ("G11", "programming-fundamentals", "4.1", "Use sequence, selection and iteration, variables and constants in Python."),
-        ("G11", "data-types-and-string-handling", "4.1", "Use integers, floats, strings and Booleans, built-in functions, string length and extracting characters from strings."),
-        ("SG", "ethics-law-and-society", "1.3", "Protect data from accidental damage and malicious acts, explain threats to privacy, and discuss ethical issues, software licences, plagiarism, piracy and the social and economic impact of computing.")],
-    4: [("G10", "memory-and-storage", "2.1", "Describe main memory and storage media and compare their capacity, speed, cost and durability."),
-        ("G10", "networks-and-topologies", "2.2", "Describe modems, network interface controllers, hubs, switches and routers, wired and wireless networks, LAN, MAN and WAN, client-server and peer-to-peer networks and bus, ring and star topologies."),
-        ("SG", "error-detection-and-check-digits", "2.2", "Explain how parity and checksums support accuracy in data transmission, and calculate check digits."),
-        ("G10", "network-security", "1.3", "Explain threats to privacy and security such as spam, spyware, phishing, pharming and unauthorised access, and the hardware and software that defend against them."),
-        ("G11", "subprograms-and-random-numbers", "4.1", "Write and use user-defined functions, and use built-in functions."),
-        ("G11", "arrays-and-file-handling", "4.1", "Use simple lists, find the minimum, maximum and average of a list and search a list."),
-        ("G11", "searching-and-sorting-algorithms", "3.2", "Design and trace algorithms that search and sort lists."),
-        ("G11", "producing-robust-programs", "4.2", "Apply length, range, presence and format checks, and design test cases with normal, error and boundary data."),
-        ("G11", "programming-languages-and-ides", "4.2", "Describe syntax, logic and run-time errors, explain how translators detect syntax errors and compare interpreters and compilers.")],
+    3: [("G10", "units-binary-and-hexadecimal", "1.2", "Represent positive whole numbers in binary, convert between binary, denary and hexadecimal, and calculate with bits, bytes and their decimal and binary multiples."),
+        ("G10", "characters-images-and-sound", "1.2", "Represent characters in 8-bit extended ASCII. How images and sound are stored in bits goes beyond the syllabus."),
+        ("SG", "spreadsheets-and-functions", "3.2", "Use logical, mathematical and statistical functions such as IF, AND, OR, NOT, SUM, ROUND, MOD, SQRT, AVERAGE, MAX, MIN and COUNTIF."),
+        ("SG", "spreadsheet-lookups-and-what-if-analysis", "3.1", "Use relative, absolute and mixed cell references, Goal Seek and conditional formatting, and the lookup functions VLOOKUP and HLOOKUP."),
+        ("SG", "computer-architecture", "1.1", "Describe the processor, main memory and secondary storage, and explain what the data bus and the address bus do."),
+        ("G11", "boolean-logic", "1.3", "Construct truth tables for logic circuits and Boolean statements with up to 3 inputs, using the gates AND, OR and NOT."),
+        ("G11", "computational-thinking-and-algorithms", "2.1", "Identify the inputs, outputs and requirements of a problem, break it into smaller parts and describe a solution with a flowchart."),
+        ("G11", "trace-tables-and-pseudocode", "2.4", "Use a trace table to follow the values of variables, find the output of an algorithm, and locate and correct logic errors."),
+        ("G11", "programming-fundamentals", "2.3", "Write Python code with variables, input and output, arithmetic and Boolean operators, if, elif and else, and for and while loops."),
+        ("G11", "data-types-and-string-handling", "2.3", "Use integers, floats, strings and Booleans, convert between them, and use string length, indexes and slices."),
+        ("SG", "ethics-law-and-society", "5.2", "Explain intellectual property, copyright and licences, tell proprietary software, freeware, shareware and open-source software apart, and recognise software piracy and the impact of computing."),
+        ("S2", "twos-complement-and-extended-ascii", "1.2", "Represent negative whole numbers in two’s complement and characters in 8-bit extended ASCII."),
+        ("S2", "nand-nor-xor-and-boolean-laws", "1.3", "Use the gates NAND, NOR and XOR, construct truth tables with up to 3 inputs and simplify Boolean statements with the Boolean laws, including De Morgan’s theorem."),
+        ("S2", "text-date-and-ranking-functions", "3.2", "Use text, date, lookup, mathematical and statistical functions such as LEFT, MID, FIND, DAYS, INDEX, MATCH, CEILING.MATH, LARGE, SMALL, RANK.EQ and SUMIF.")],
+    4: [("G10", "memory-and-storage", "1.1", "Compare main memory with secondary storage, and magnetic, optical and solid-state storage by capacity, speed, cost and durability."),
+        ("G10", "networks-and-topologies", "4.1", "Compare wired and wireless media, LANs and WANs, client-server and peer-to-peer networks, and star and mesh topologies."),
+        ("SG", "error-detection-and-check-digits", "4.1", "Explain how parity checks, checksums, echo checks and automatic repeat requests detect errors in packets, and use check digits to validate data."),
+        ("G10", "network-security", "4.3", "Tell security from privacy, explain threats such as malware, phishing and pharming, and describe how anti-malware, firewalls and encryption protect data."),
+        ("G11", "subprograms-and-random-numbers", "2.3", "Write and call user-defined functions with parameters and return values, and import modules such as random."),
+        ("G11", "arrays-and-file-handling", "2.3", "Use lists and indexes, loop through a list, and read from and write to text files."),
+        ("G11", "searching-and-sorting-algorithms", "2.5", "Use and modify algorithms that find the minimum or maximum and search a list. Binary search and sorting go beyond the syllabus."),
+        ("G11", "producing-robust-programs", "2.4", "Apply length, range, presence, format, existence and check digit checks, and design test cases with normal, error and boundary data."),
+        ("G11", "programming-languages-and-ides", "2.4", "Tell syntax, logic and run-time errors apart and use the tools of a programming environment to find them. Translators go beyond the syllabus."),
+        ("S2", "dictionaries-and-text-algorithms", "2.5", "Use dictionaries, local and global variables, and design algorithms that search, filter and split text without built-in methods."),
+        ("S2", "home-networks-packets-and-addresses", "4.2", "Describe the modem, router, switch, wireless access point and network interface controller in a home network, packets and protocols, and MAC, IPv4 and IPv6 addresses."),
+        ("S2", "artificial-intelligence-and-online-falsehoods", "5.4", "Explain artificial intelligence and machine learning, classify with the nearest neighbour method, describe the risks of biased AI, and explain how engagement-based feeds spread falsehoods and what POFMA does.")],
 }
 
-FIX = [(r"GCSE specifications use 1,000 for a kilobyte; 1,024 is usually also accepted\.", "Many courses use 1,000 for a kilobyte (the SI prefix); 1,024 bytes is called a kibibyte and is also used."),
+FIX = [(r"TAX_RATE = 0\.08", "GST_RATE = 0.09"), (r"GCSE specifications use 1,000 for a kilobyte; 1,024 is usually also accepted\.", "The syllabus has a name for each: 1 kB (kilobyte) is 1,000 bytes and 1 KiB (kibibyte) is 1,024 bytes."),
        (r"the postcode matches a pattern such as AA9 9AA", "the postal code has exactly 6 digits, such as 520123"), (r"\bpostcode", "postal code"),
        (r"\bpupils\b", "students"), (r"\bpupil\b", "student"), (r"\bMum\b", "Mother"), (r"\bmum\b", "mother"), (r"£(\d+)", r"$\1"), (r"(\d+)p\b", r"\1 cents"),
        (r"\bmaths\b", "mathematics"), (r"\bmobile phone", "handphone")]
@@ -162,17 +170,17 @@ def lv(g):
 
 
 def seo(g, title, short):
-    s = "Secondary %d Computing: %s Worksheets (O-Level 7155)" % (lv(g), title)
+    s = "Secondary %d Computing: %s Worksheets (SEC G3 K349)" % (lv(g), title)
     return s if len(s) <= 95 else s.replace(title, short)
 
 
 def meta(g, short, what, code):
     sh = short[:1].lower() + short[1:] if short[1:2].islower() else short
-    return "Free Singapore Secondary %d computing worksheets (O-Level 7155) on %s: %s. 100 practice questions with answers and a printable worksheet." % (lv(g), sh, what)
+    return "Free Singapore Secondary %d computing worksheets (SEC G3 K349, formerly O-Level 7155) on %s: %s. 100 practice questions with answers and a printable worksheet." % (lv(g), sh, what)
 
 
 CFG = dict(country="sg", subject="computer-science", kids=(), us=False, fix=fix, url=lambda g: URL, label=lambda g: "Secondary %d" % lv(g), seo=seo, meta=meta,
-           std_tail=lambda g: " (summary of the SEAB GCE O-Level Computing syllabus 7155)",
+           std_tail=lambda g: " (summary of the Singapore-Cambridge SEC G3 Computing syllabus K349)",
            domain=lambda d, g: MOD[d[0]],
            leak=r"\bGCSE|\bOCR\b|\bA level|AS level|Data Protection Act 2018|Computer Misuse Act 1990|Copyright, Designs|\bUK\b|Britain|British|England|£|\bpence\b|\bCEOP\b|National Curriculum|Key Stage|Year \d|\bpupils?\b|\bAQA\b|\bEdexcel\b|Ofcom|\bNHS\b")
 
@@ -182,11 +190,11 @@ def units(g):
     src = {"G10": {u["slug"]: u for u, _, _ in GC._y10("py")}, "G11": {u["slug"]: u for u, _, _ in GC._y11("py")}}
     out = []
     for s, slug, d, std in ROWS[n]:
-        u = OWN[slug]() if s == "SG" else copy.copy(src[s][slug])
+        u = OWN[slug]() if s == "SG" else S2.UNITS[slug]() if s == "S2" else copy.copy(src[s][slug])
         u["dom"] = d
-        if s != "SG":
+        if s[0] == "G":
             u.update(HS.OVR.get(slug, {}))
-        out.append((u, "O-Level Computing (7155): %s %s" % (d, SUB[d]), std))
+        out.append((u, "G3 Computing (K349): %s %s" % (d, SUB[d]), std))
     return out
 
 

@@ -1,0 +1,1157 @@
+{
+ "slug": "dictionaries-and-text-algorithms",
+ "title": "Dictionaries, scope and text algorithms",
+ "seo_title": "Secondary 4 Computing: Dictionaries, scope and text algorithms Worksheets (SEC G3 K349)",
+ "short_title": "Dictionaries and text",
+ "domain": "Algorithms and Programming",
+ "standard_code": "G3 Computing (K349): 2.5 Algorithm Design",
+ "standard_url": "https://isomer-user-content.by.gov.sg/334/4320fbe7-b9d7-4024-ab0b-b2d42a9cd8c9/K349_y27_sy.pdf",
+ "standard_text": "Use dictionaries, local and global variables, and design algorithms that search, filter and split text without built-in methods. (summary of the Singapore-Cambridge SEC G3 Computing syllabus K349)",
+ "meta_desc": "Free Singapore Secondary 4 computing worksheets (SEC G3 K349, formerly O-Level 7155) on dictionaries and text: Python dictionaries, local and global variables, and algorithms that search, filter and split text without built-in methods. 100 practice questions with answers and a printable worksheet.",
+ "key_big": "A dictionary finds a value by its key",
+ "key_sub": "stock[\"pens\"] reads a value and stock[\"pens\"] = 5 stores one. A loop with a result variable can count, find, filter and split text.",
+ "body_html": "<h2>How to think about it</h2><p>A <b>dictionary</b> stores pairs of a <b>key</b> and a <b>value</b>: {\"pens\": 12, \"files\": 4}. Each key appears only once. A for loop goes through the keys. Variables made inside a function are <b>local</b>; with the keyword <b>global</b> a function can change a variable outside. Many text algorithms have the same shape: start with an empty result, look at each character, decide, and add to the result.</p><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>d = {\"a\": 3, \"b\": 5}; d[\"a\"] = d[\"a\"] + d[\"b\"]. What is d[\"a\"]?</p><p class='sn-ex-s'>The old value is 3 and d[\"b\"] is 5.</p><p class='sn-ex-s'>3 + 5.</p><p class='sn-ex-a'>Answer: 8</p></div><div class='sn-ex'><span class='sn-ex-t'>Example</span><p class='sn-ex-q'>What does the loop “out = ch + out” do with “cat”?</p><p class='sn-ex-s'>c, then ac, then tac.</p><p class='sn-ex-s'>Each new letter goes in front.</p><p class='sn-ex-a'>Answer: It reverses it: “tac”</p></div><h2>Common mistakes</h2><ul><li>Looking for a value by position, as in a list.</li><li>Forgetting the last part when splitting text, because no separator follows it.</li></ul>",
+ "faq": [
+  {
+   "q": "When is a dictionary better than a list?",
+   "a": "When you look things up by name, such as a price by product. In a list you would have to search from the start."
+  },
+  {
+   "q": "Why write a search loop if Python has methods for it?",
+   "a": "The syllabus asks you to design such algorithms yourself, and the same pattern works for conditions that no method covers."
+  }
+ ],
+ "sets": [
+  {
+   "title": "Reading and changing a dictionary",
+   "items": [
+    {
+     "q": "<span class='code'>seats = {\"red\": 35, \"green\": 14, \"gold\": 5}<br>print(\"red\" in seats)</span>What is printed?",
+     "c": [
+      "red",
+      "True",
+      "False",
+      "Error"
+     ],
+     "a": 1,
+     "e": "in looks at the keys of the dictionary: True."
+    },
+    {
+     "q": "<span class='code'>score = {\"Siti\": 15, \"Mei\": 6, \"Jun\": 32}<br>score[\"Mei\"] = score[\"Mei\"] + 4<br>print(score[\"Mei\"])</span>What is printed?",
+     "c": [
+      "4",
+      "10",
+      "6",
+      "2"
+     ],
+     "a": 1,
+     "e": "The old value 6 is read, 4 is added and the result 10 is stored under the same key."
+    },
+    {
+     "q": "<span class='code'>price = {\"eggs\": 29, \"kopi\": 15, \"toast\": 23}<br>price[\"eggs\"] = price[\"eggs\"] + 8<br>print(price[\"eggs\"])</span>What is printed?",
+     "c": [
+      "37",
+      "8",
+      "21",
+      "29"
+     ],
+     "a": 0,
+     "e": "The old value 29 is read, 8 is added and the result 37 is stored under the same key."
+    },
+    {
+     "q": "<span class='code'>seats = {\"blue\": 7, \"green\": 25, \"pink\": 8}<br>print(seats[\"blue\"])</span>What is printed?",
+     "c": [
+      "blue",
+      "8",
+      "25",
+      "7"
+     ],
+     "a": 3,
+     "e": "The key \"blue\" leads to its value, 7."
+    },
+    {
+     "q": "<span class='code'>stock = {\"files\": 24, \"pens\": 28, \"clips\": 30}<br>stock[\"clips\"] = 58<br>print(len(stock))</span>What is printed?",
+     "c": [
+      "2",
+      "6",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "“clips” is already a key and only its value changes, so there are 3 pairs."
+    },
+    {
+     "q": "<span class='code'>stock = {\"files\": 32, \"rulers\": 13, \"glue\": 7}<br>stock[\"rulers\"] = stock[\"rulers\"] + 3<br>print(stock[\"rulers\"])</span>What is printed?",
+     "c": [
+      "3",
+      "13",
+      "16",
+      "10"
+     ],
+     "a": 2,
+     "e": "The old value 13 is read, 3 is added and the result 16 is stored under the same key."
+    },
+    {
+     "q": "<span class='code'>score = {\"Jun\": 24, \"Siti\": 32, \"Ravi\": 5}<br>score[\"Ravi\"] = 48<br>print(len(score))</span>What is printed?",
+     "c": [
+      "4",
+      "3",
+      "6",
+      "2"
+     ],
+     "a": 1,
+     "e": "“Ravi” is already a key and only its value changes, so there are 3 pairs."
+    },
+    {
+     "q": "<span class='code'>price = {\"kopi\": 31, \"teh\": 25, \"eggs\": 13}<br>best = \"kopi\"<br>for k in price:<br>    if price[k] &gt; price[best]:<br>        best = k<br>print(best)</span>What is printed?",
+     "c": [
+      "eggs",
+      "teh",
+      "kopi",
+      "best"
+     ],
+     "a": 2,
+     "e": "best always holds the key with the largest value so far, so kopi is printed."
+    },
+    {
+     "q": "<span class='code'>seats = {\"pink\": 29, \"red\": 17, \"gold\": 10}<br>seats[\"red\"] = 56<br>print(len(seats))</span>What is printed?",
+     "c": [
+      "6",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 3,
+     "e": "“red” is already a key and only its value changes, so there are 3 pairs."
+    },
+    {
+     "q": "<span class='code'>price = {\"eggs\": 3, \"teh\": 5, \"kopi\": 2}<br>best = \"eggs\"<br>for k in price:<br>    if price[k] &lt; price[best]:<br>        best = k<br>print(best)</span>What is printed?",
+     "c": [
+      "teh",
+      "kopi",
+      "best",
+      "eggs"
+     ],
+     "a": 1,
+     "e": "best always holds the key with the smallest value so far, so kopi is printed."
+    },
+    {
+     "q": "<span class='code'>score = {\"Jun\": 27, \"Ravi\": 26, \"Mei\": 8}<br>print(score[\"Ravi\"])</span>What is printed?",
+     "c": [
+      "26",
+      "27",
+      "Ravi",
+      "8"
+     ],
+     "a": 0,
+     "e": "The key \"Ravi\" leads to its value, 26."
+    },
+    {
+     "q": "<span class='code'>seats = {\"gold\": 37, \"pink\": 9, \"blue\": 21}<br>t = 0<br>for k in seats:<br>    if seats[k] &gt; 9:<br>        t = t + seats[k]<br>print(t)</span>What is printed?",
+     "c": [
+      "67",
+      "58",
+      "9",
+      "2"
+     ],
+     "a": 1,
+     "e": "The loop goes through the keys and adds only values greater than 9: 58."
+    },
+    {
+     "q": "<span class='code'>stock = {\"rulers\": 9, \"glue\": 15, \"files\": 39}<br>stock[\"glue\"] = 53<br>print(len(stock))</span>What is printed?",
+     "c": [
+      "6",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "“glue” is already a key and only its value changes, so there are 3 pairs."
+    },
+    {
+     "q": "<span class='code'>stock = {\"pens\": 14, \"rulers\": 6, \"clips\": 22}<br>best = \"pens\"<br>for k in stock:<br>    if stock[k] &lt; stock[best]:<br>        best = k<br>print(best)</span>What is printed?",
+     "c": [
+      "best",
+      "pens",
+      "clips",
+      "rulers"
+     ],
+     "a": 3,
+     "e": "best always holds the key with the smallest value so far, so rulers is printed."
+    },
+    {
+     "q": "<span class='code'>stock = {\"clips\": 23, \"pens\": 31, \"rulers\": 38}<br>stock[\"clips\"] = stock[\"clips\"] + 7<br>print(stock[\"clips\"])</span>What is printed?",
+     "c": [
+      "23",
+      "16",
+      "30",
+      "7"
+     ],
+     "a": 2,
+     "e": "The old value 23 is read, 7 is added and the result 30 is stored under the same key."
+    },
+    {
+     "q": "<span class='code'>price = {\"eggs\": 35, \"milo\": 18, \"teh\": 15}<br>print(\"milo\" in price)</span>What is printed?",
+     "c": [
+      "False",
+      "Error",
+      "milo",
+      "True"
+     ],
+     "a": 3,
+     "e": "in looks at the keys of the dictionary: True."
+    },
+    {
+     "q": "<span class='code'>score = {\"Mei\": 37, \"Ravi\": 38, \"Siti\": 33}<br>score[\"Siti\"] = 52<br>print(len(score))</span>What is printed?",
+     "c": [
+      "3",
+      "2",
+      "4",
+      "6"
+     ],
+     "a": 0,
+     "e": "“Siti” is already a key and only its value changes, so there are 3 pairs."
+    },
+    {
+     "q": "<span class='code'>price = {\"toast\": 2, \"teh\": 11, \"kopi\": 15}<br>price[\"new\"] = 49<br>print(len(price))</span>What is printed?",
+     "c": [
+      "4",
+      "2",
+      "6",
+      "3"
+     ],
+     "a": 0,
+     "e": "“new” is a new key, so there are 4 pairs."
+    },
+    {
+     "q": "<span class='code'>stock = {\"files\": 25, \"rulers\": 30, \"glue\": 15}<br>best = \"files\"<br>for k in stock:<br>    if stock[k] &lt; stock[best]:<br>        best = k<br>print(best)</span>What is printed?",
+     "c": [
+      "best",
+      "files",
+      "glue",
+      "rulers"
+     ],
+     "a": 2,
+     "e": "best always holds the key with the smallest value so far, so glue is printed."
+    },
+    {
+     "q": "<span class='code'>price = {\"teh\": 18, \"eggs\": 37, \"toast\": 26}<br>print(\"paper\" in price)</span>What is printed?",
+     "c": [
+      "False",
+      "Error",
+      "paper",
+      "True"
+     ],
+     "a": 0,
+     "e": "in looks at the keys of the dictionary: False."
+    }
+   ]
+  },
+  {
+   "title": "Text algorithms",
+   "items": [
+    {
+     "q": "<span class='code'>word = \"keyboard\"<br>n = 0<br>for ch in word:<br>    if ch == \"b\":<br>        n = n + 1<br>print(n)</span>What is printed?",
+     "c": [
+      "1",
+      "2",
+      "8",
+      "3"
+     ],
+     "a": 0,
+     "e": "The loop counts how often “b” appears in keyboard: 1."
+    },
+    {
+     "q": "<span class='code'>word = \"algorithm\"<br>out = \"\"<br>for ch in word:<br>    if ch != \"m\":<br>        out = out + ch<br>print(out)</span>What is printed?",
+     "c": [
+      "algorith",
+      "mhtirogla",
+      "algorithm",
+      "m"
+     ],
+     "a": 0,
+     "e": "Every character except “m” is added to out: algorith."
+    },
+    {
+     "q": "<span class='code'>text = \"20/11/2027\"<br>part = \"\"<br>parts = []<br>for ch in text + \"/\":<br>    if ch == \"/\":<br>        parts.append(part)<br>        part = \"\"<br>    else:<br>        part = part + ch<br>print(parts[2])</span>What is printed?",
+     "c": [
+      "11",
+      "2027",
+      "20/11/2027",
+      "20"
+     ],
+     "a": 1,
+     "e": "The text is cut at every “/”, giving the parts 20, 11 and 2027. Index 2 is 2027."
+    },
+    {
+     "q": "<span class='code'>word = \"singapore\"<br>n = 0<br>for ch in word:<br>    if ch == \"p\":<br>        n = n + 1<br>print(n)</span>What is printed?",
+     "c": [
+      "5",
+      "2",
+      "1",
+      "9"
+     ],
+     "a": 2,
+     "e": "The loop counts how often “p” appears in singapore: 1."
+    },
+    {
+     "q": "<span class='code'>text = \"22/05/2026\"<br>part = \"\"<br>parts = []<br>for ch in text + \"/\":<br>    if ch == \"/\":<br>        parts.append(part)<br>        part = \"\"<br>    else:<br>        part = part + ch<br>print(parts[1])</span>What is printed?",
+     "c": [
+      "22",
+      "2026",
+      "05",
+      "22/05/2026"
+     ],
+     "a": 2,
+     "e": "The text is cut at every “/”, giving the parts 22, 05 and 2026. Index 1 is 05."
+    },
+    {
+     "q": "<span class='code'>text = \"12/08/2026\"<br>part = \"\"<br>parts = []<br>for ch in text + \"/\":<br>    if ch == \"/\":<br>        parts.append(part)<br>        part = \"\"<br>    else:<br>        part = part + ch<br>print(parts[0])</span>What is printed?",
+     "c": [
+      "08",
+      "12/08/2026",
+      "2026",
+      "12"
+     ],
+     "a": 3,
+     "e": "The text is cut at every “/”, giving the parts 12, 08 and 2026. Index 0 is 12."
+    },
+    {
+     "q": "<span class='code'>word = \"noodles\"<br>out = \"\"<br>for ch in word:<br>    if ch != \"o\":<br>        out = out + ch<br>print(out)</span>What is printed?",
+     "c": [
+      "ndles",
+      "nodles",
+      "seldoon",
+      "oo"
+     ],
+     "a": 0,
+     "e": "Every character except “o” is added to out: ndles."
+    },
+    {
+     "q": "<span class='code'>word = \"hawker\"<br>pos = -1<br>for i in range(len(word)):<br>    if word[i] == \"e\" and pos == -1:<br>        pos = i<br>print(pos)</span>What is printed?",
+     "c": [
+      "5",
+      "1",
+      "-1",
+      "4"
+     ],
+     "a": 3,
+     "e": "pos is set only once, at the first “e”. Counting from 0 that is index 4."
+    },
+    {
+     "q": "<span class='code'>text = \"26/05/2025\"<br>part = \"\"<br>parts = []<br>for ch in text + \"/\":<br>    if ch == \"/\":<br>        parts.append(part)<br>        part = \"\"<br>    else:<br>        part = part + ch<br>print(parts[2])</span>What is printed?",
+     "c": [
+      "26/05/2025",
+      "26",
+      "05",
+      "2025"
+     ],
+     "a": 3,
+     "e": "The text is cut at every “/”, giving the parts 26, 05 and 2025. Index 2 is 2025."
+    },
+    {
+     "q": "<span class='code'>word = \"parallel\"<br>n = 0<br>for ch in word:<br>    if ch == \"l\":<br>        n = n + 1<br>print(n)</span>What is printed?",
+     "c": [
+      "0",
+      "8",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "e": "The loop counts how often “l” appears in parallel: 3."
+    },
+    {
+     "q": "<span class='code'>word = \"noodles\"<br>n = 0<br>for ch in word:<br>    if ch == \"s\":<br>        n = n + 1<br>print(n)</span>What is printed?",
+     "c": [
+      "7",
+      "1",
+      "2",
+      "6"
+     ],
+     "a": 1,
+     "e": "The loop counts how often “s” appears in noodles: 1."
+    },
+    {
+     "q": "<span class='code'>word = \"satellite\"<br>pos = -1<br>for i in range(len(word)):<br>    if word[i] == \"e\" and pos == -1:<br>        pos = i<br>print(pos)</span>What is printed?",
+     "c": [
+      "3",
+      "-1",
+      "4",
+      "8"
+     ],
+     "a": 0,
+     "e": "pos is set only once, at the first “e”. Counting from 0 that is index 3."
+    },
+    {
+     "q": "<span class='code'>text = \"15/03/2027\"<br>part = \"\"<br>parts = []<br>for ch in text + \"/\":<br>    if ch == \"/\":<br>        parts.append(part)<br>        part = \"\"<br>    else:<br>        part = part + ch<br>print(parts[0])</span>What is printed?",
+     "c": [
+      "15/03/2027",
+      "03",
+      "15",
+      "2027"
+     ],
+     "a": 2,
+     "e": "The text is cut at every “/”, giving the parts 15, 03 and 2027. Index 0 is 15."
+    },
+    {
+     "q": "<span class='code'>text = \"26/08/2026\"<br>part = \"\"<br>parts = []<br>for ch in text + \"/\":<br>    if ch == \"/\":<br>        parts.append(part)<br>        part = \"\"<br>    else:<br>        part = part + ch<br>print(parts[2])</span>What is printed?",
+     "c": [
+      "08",
+      "26",
+      "2026",
+      "26/08/2026"
+     ],
+     "a": 2,
+     "e": "The text is cut at every “/”, giving the parts 26, 08 and 2026. Index 2 is 2026."
+    },
+    {
+     "q": "<span class='code'>word = \"singapore\"<br>out = \"\"<br>for ch in word:<br>    if ch != \"o\":<br>        out = out + ch<br>print(out)</span>What is printed?",
+     "c": [
+      "eropagnis",
+      "singapre",
+      "singapore",
+      "o"
+     ],
+     "a": 1,
+     "e": "Every character except “o” is added to out: singapre."
+    },
+    {
+     "q": "<span class='code'>word = \"parallel\"<br>pos = -1<br>for i in range(len(word)):<br>    if word[i] == \"r\" and pos == -1:<br>        pos = i<br>print(pos)</span>What is printed?",
+     "c": [
+      "2",
+      "3",
+      "7",
+      "-1"
+     ],
+     "a": 0,
+     "e": "pos is set only once, at the first “r”. Counting from 0 that is index 2."
+    },
+    {
+     "q": "<span class='code'>word = \"rambutan\"<br>pos = -1<br>for i in range(len(word)):<br>    if word[i] == \"u\" and pos == -1:<br>        pos = i<br>print(pos)</span>What is printed?",
+     "c": [
+      "7",
+      "4",
+      "-1",
+      "5"
+     ],
+     "a": 1,
+     "e": "pos is set only once, at the first “u”. Counting from 0 that is index 4."
+    },
+    {
+     "q": "<span class='code'>word = \"merlio\"<br>out = \"\"<br>for ch in word:<br>    out = ch + out<br>print(out)</span>What is printed?",
+     "c": [
+      "merlio",
+      "oilrem",
+      "erliom",
+      "omerli"
+     ],
+     "a": 1,
+     "e": "Each new character is put in front, so the word comes out reversed: oilrem."
+    },
+    {
+     "q": "<span class='code'>word = \"noodles\"<br>out = \"\"<br>for ch in word:<br>    if ch != \"l\":<br>        out = out + ch<br>print(out)</span>What is printed?",
+     "c": [
+      "noodles",
+      "l",
+      "seldoon",
+      "noodes"
+     ],
+     "a": 3,
+     "e": "Every character except “l” is added to out: noodes."
+    },
+    {
+     "q": "<span class='code'>word = \"keyboard\"<br>n = 0<br>for ch in word:<br>    if ch == \"o\":<br>        n = n + 1<br>print(n)</span>What is printed?",
+     "c": [
+      "8",
+      "4",
+      "2",
+      "1"
+     ],
+     "a": 3,
+     "e": "The loop counts how often “o” appears in keyboard: 1."
+    }
+   ]
+  },
+  {
+   "title": "Local and global variables",
+   "items": [
+    {
+     "q": "<span class='code'>x = 4<br>def f(n):<br>    return n + x<br>x = 7<br>print(f(11))</span>What is printed?",
+     "c": [
+      "15",
+      "18",
+      "11",
+      "7"
+     ],
+     "a": 1,
+     "e": "f reads the global x at the moment it is called, and by then x is 7: 18."
+    },
+    {
+     "q": "<span class='code'>x = 10<br>def f():<br>    global x<br>    x = x + 9<br>f()<br>f()<br>print(x)</span>What is printed?",
+     "c": [
+      "28",
+      "19",
+      "10",
+      "9"
+     ],
+     "a": 0,
+     "e": "global x means that f changes the variable outside, twice: 28."
+    },
+    {
+     "q": "<span class='code'>x = 16<br>def f():<br>    x = 8<br>f()<br>print(x)</span>What is printed?",
+     "c": [
+      "16",
+      "8",
+      "Error",
+      "24"
+     ],
+     "a": 0,
+     "e": "The x inside f is a local variable. The global x is still 16."
+    },
+    {
+     "q": "<span class='code'>x = 13<br>def f(x):<br>    x = x * 2<br>    return x<br>y = f(2)<br>print(x + y)</span>What is printed?",
+     "c": [
+      "4",
+      "30",
+      "17",
+      "15"
+     ],
+     "a": 2,
+     "e": "The parameter x is local, so the outer x stays 13. f returns 4, and the sum is 17."
+    },
+    {
+     "q": "<span class='code'>x = 19<br>def f(x):<br>    x = x * 2<br>    return x<br>y = f(6)<br>print(x + y)</span>What is printed?",
+     "c": [
+      "50",
+      "12",
+      "25",
+      "31"
+     ],
+     "a": 3,
+     "e": "The parameter x is local, so the outer x stays 19. f returns 12, and the sum is 31."
+    },
+    {
+     "q": "<span class='code'>x = 19<br>def f(x):<br>    x = x * 2<br>    return x<br>y = f(11)<br>print(x + y)</span>What is printed?",
+     "c": [
+      "41",
+      "60",
+      "22",
+      "30"
+     ],
+     "a": 0,
+     "e": "The parameter x is local, so the outer x stays 19. f returns 22, and the sum is 41."
+    },
+    {
+     "q": "<span class='code'>x = 7<br>def f(x):<br>    x = x * 2<br>    return x<br>y = f(14)<br>print(x + y)</span>What is printed?",
+     "c": [
+      "42",
+      "35",
+      "21",
+      "28"
+     ],
+     "a": 1,
+     "e": "The parameter x is local, so the outer x stays 7. f returns 28, and the sum is 35."
+    },
+    {
+     "q": "<span class='code'>x = 13<br>def f():<br>    x = 4<br>f()<br>print(x)</span>What is printed?",
+     "c": [
+      "17",
+      "13",
+      "Error",
+      "4"
+     ],
+     "a": 1,
+     "e": "The x inside f is a local variable. The global x is still 13."
+    },
+    {
+     "q": "<span class='code'>x = 16<br>def f():<br>    global x<br>    x = x + 7<br>f()<br>f()<br>print(x)</span>What is printed?",
+     "c": [
+      "23",
+      "16",
+      "30",
+      "7"
+     ],
+     "a": 2,
+     "e": "global x means that f changes the variable outside, twice: 30."
+    },
+    {
+     "q": "<span class='code'>x = 8<br>def f():<br>    global x<br>    x = x + 11<br>f()<br>f()<br>print(x)</span>What is printed?",
+     "c": [
+      "11",
+      "30",
+      "19",
+      "8"
+     ],
+     "a": 1,
+     "e": "global x means that f changes the variable outside, twice: 30."
+    },
+    {
+     "q": "<span class='code'>x = 5<br>def f():<br>    global x<br>    x = x + 6<br>f()<br>f()<br>print(x)</span>What is printed?",
+     "c": [
+      "11",
+      "5",
+      "6",
+      "17"
+     ],
+     "a": 3,
+     "e": "global x means that f changes the variable outside, twice: 17."
+    },
+    {
+     "q": "<span class='code'>x = 7<br>def f(n):<br>    return n + x<br>x = 3<br>print(f(15))</span>What is printed?",
+     "c": [
+      "15",
+      "22",
+      "18",
+      "3"
+     ],
+     "a": 2,
+     "e": "f reads the global x at the moment it is called, and by then x is 3: 18."
+    },
+    {
+     "q": "<span class='code'>x = 17<br>def f():<br>    x = 4<br>f()<br>print(x)</span>What is printed?",
+     "c": [
+      "Error",
+      "17",
+      "4",
+      "21"
+     ],
+     "a": 1,
+     "e": "The x inside f is a local variable. The global x is still 17."
+    },
+    {
+     "q": "<span class='code'>x = 4<br>def f(n):<br>    return n + x<br>x = 19<br>print(f(5))</span>What is printed?",
+     "c": [
+      "24",
+      "19",
+      "9",
+      "5"
+     ],
+     "a": 0,
+     "e": "f reads the global x at the moment it is called, and by then x is 19: 24."
+    },
+    {
+     "q": "<span class='code'>x = 16<br>def f():<br>    global x<br>    x = x + 6<br>f()<br>f()<br>print(x)</span>What is printed?",
+     "c": [
+      "22",
+      "6",
+      "16",
+      "28"
+     ],
+     "a": 3,
+     "e": "global x means that f changes the variable outside, twice: 28."
+    },
+    {
+     "q": "<span class='code'>x = 4<br>def f():<br>    x = 14<br>f()<br>print(x)</span>What is printed?",
+     "c": [
+      "4",
+      "Error",
+      "14",
+      "18"
+     ],
+     "a": 0,
+     "e": "The x inside f is a local variable. The global x is still 4."
+    },
+    {
+     "q": "<span class='code'>x = 6<br>def f(n):<br>    return n + x<br>x = 3<br>print(f(18))</span>What is printed?",
+     "c": [
+      "3",
+      "24",
+      "18",
+      "21"
+     ],
+     "a": 3,
+     "e": "f reads the global x at the moment it is called, and by then x is 3: 21."
+    },
+    {
+     "q": "<span class='code'>x = 15<br>def f(x):<br>    x = x * 2<br>    return x<br>y = f(11)<br>print(x + y)</span>What is printed?",
+     "c": [
+      "26",
+      "52",
+      "37",
+      "22"
+     ],
+     "a": 2,
+     "e": "The parameter x is local, so the outer x stays 15. f returns 22, and the sum is 37."
+    },
+    {
+     "q": "<span class='code'>x = 17<br>def f(x):<br>    x = x * 2<br>    return x<br>y = f(7)<br>print(x + y)</span>What is printed?",
+     "c": [
+      "48",
+      "14",
+      "24",
+      "31"
+     ],
+     "a": 3,
+     "e": "The parameter x is local, so the outer x stays 17. f returns 14, and the sum is 31."
+    },
+    {
+     "q": "<span class='code'>x = 10<br>def f(n):<br>    return n + x<br>x = 11<br>print(f(3))</span>What is printed?",
+     "c": [
+      "11",
+      "3",
+      "14",
+      "13"
+     ],
+     "a": 2,
+     "e": "f reads the global x at the moment it is called, and by then x is 11: 14."
+    }
+   ]
+  },
+  {
+   "title": "True or false?",
+   "items": [
+    {
+     "q": "Which sentence about dictionaries and variables is correct?",
+     "c": [
+      "“x in d” searches the values of the dictionary d.",
+      "A variable made inside a function can be used anywhere in the program.",
+      "Two keys may not have the same value.",
+      "A for loop over a dictionary goes through its keys."
+     ],
+     "a": 3,
+     "e": "A for loop over a dictionary goes through its keys."
+    },
+    {
+     "q": "<span class='code'>stock = {\"glue\": 34, \"pens\": 33, \"files\": 8}<br>best = \"glue\"<br>for k in stock:<br>    if stock[k] &gt; stock[best]:<br>        best = k<br>print(best)</span>What is printed?",
+     "c": [
+      "glue",
+      "files",
+      "pens",
+      "best"
+     ],
+     "a": 0,
+     "e": "best always holds the key with the largest value so far, so glue is printed."
+    },
+    {
+     "q": "Which statement about dictionaries and variables is true?",
+     "c": [
+      "Two pairs in a dictionary can have the same key.",
+      "Each key in a dictionary can appear only once.",
+      "Two keys may not have the same value.",
+      "d[0] always gives the first pair of a dictionary d."
+     ],
+     "a": 1,
+     "e": "Each key in a dictionary can appear only once."
+    },
+    {
+     "q": "<span class='code'>score = {\"Ravi\": 2, \"Mei\": 25, \"Siti\": 20}<br>t = 0<br>for k in score:<br>    if score[k] &gt; 11:<br>        t = t + score[k]<br>print(t)</span>What is printed?",
+     "c": [
+      "25",
+      "45",
+      "47",
+      "2"
+     ],
+     "a": 1,
+     "e": "The loop goes through the keys and adds only values greater than 11: 45."
+    },
+    {
+     "q": "Which statement about dictionaries and variables is true?",
+     "c": [
+      "Reading a key that is not in the dictionary gives 0.",
+      "Values in a dictionary are found by key, not by position.",
+      "“x in d” searches the values of the dictionary d.",
+      "Two pairs in a dictionary can have the same key."
+     ],
+     "a": 1,
+     "e": "Values in a dictionary are found by key, not by position."
+    },
+    {
+     "q": "Which sentence about dictionaries and variables is NOT correct?",
+     "c": [
+      "Reading a key that is not in the dictionary gives 0.",
+      "Values in a dictionary are found by key, not by position.",
+      "A local variable disappears when its function ends.",
+      "A key can be a string or an integer."
+     ],
+     "a": 0,
+     "e": "That statement is false. It causes a KeyError."
+    },
+    {
+     "q": "Which statement about dictionaries and variables is true?",
+     "c": [
+      "Two pairs in a dictionary can have the same key.",
+      "d[0] always gives the first pair of a dictionary d.",
+      "A local variable disappears when its function ends.",
+      "A variable made inside a function can be used anywhere in the program."
+     ],
+     "a": 2,
+     "e": "A local variable disappears when its function ends."
+    },
+    {
+     "q": "<span class='code'>seats = {\"pink\": 27, \"gold\": 28, \"red\": 30}<br>seats[\"red\"] = seats[\"red\"] + 4<br>print(seats[\"red\"])</span>What is printed?",
+     "c": [
+      "4",
+      "30",
+      "26",
+      "34"
+     ],
+     "a": 3,
+     "e": "The old value 30 is read, 4 is added and the result 34 is stored under the same key."
+    },
+    {
+     "q": "Which statement about dictionaries and variables is false?",
+     "c": [
+      "A key can be a string or an integer.",
+      "A for loop over a dictionary goes through its keys.",
+      "Each key in a dictionary can appear only once.",
+      "A variable made inside a function can be used anywhere in the program."
+     ],
+     "a": 3,
+     "e": "That statement is false. It is local to the function unless it is declared global."
+    },
+    {
+     "q": "Which statement about dictionaries and variables is true?",
+     "c": [
+      "“x in d” searches the values of the dictionary d.",
+      "Assigning to a new key adds a pair to the dictionary.",
+      "Two keys may not have the same value.",
+      "A variable made inside a function can be used anywhere in the program."
+     ],
+     "a": 1,
+     "e": "Assigning to a new key adds a pair to the dictionary."
+    },
+    {
+     "q": "<span class='code'>stock = {\"pens\": 16, \"files\": 31, \"clips\": 24}<br>stock[\"new\"] = 53<br>print(len(stock))</span>What is printed?",
+     "c": [
+      "2",
+      "6",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "“new” is a new key, so there are 4 pairs."
+    },
+    {
+     "q": "<span class='code'>score = {\"Siti\": 25, \"Mei\": 5, \"Jun\": 2}<br>print(\"Siti\" in score)</span>What is printed?",
+     "c": [
+      "False",
+      "Error",
+      "True",
+      "Siti"
+     ],
+     "a": 2,
+     "e": "in looks at the keys of the dictionary: True."
+    },
+    {
+     "q": "<span class='code'>price = {\"milo\": 38, \"eggs\": 5, \"toast\": 3}<br>best = \"milo\"<br>for k in price:<br>    if price[k] &lt; price[best]:<br>        best = k<br>print(best)</span>What is printed?",
+     "c": [
+      "best",
+      "eggs",
+      "toast",
+      "milo"
+     ],
+     "a": 2,
+     "e": "best always holds the key with the smallest value so far, so toast is printed."
+    },
+    {
+     "q": "<span class='code'>seats = {\"blue\": 25, \"pink\": 5, \"gold\": 4}<br>print(seats[\"pink\"])</span>What is printed?",
+     "c": [
+      "5",
+      "25",
+      "pink",
+      "4"
+     ],
+     "a": 0,
+     "e": "The key \"pink\" leads to its value, 5."
+    },
+    {
+     "q": "Which sentence about dictionaries and variables is correct?",
+     "c": [
+      "“x in d” searches the values of the dictionary d.",
+      "Each key in a dictionary can appear only once.",
+      "Two pairs in a dictionary can have the same key.",
+      "Reading a key that is not in the dictionary gives 0."
+     ],
+     "a": 1,
+     "e": "Each key in a dictionary can appear only once."
+    },
+    {
+     "q": "Which sentence about dictionaries and variables is correct?",
+     "c": [
+      "“x in d” searches the values of the dictionary d.",
+      "d[0] always gives the first pair of a dictionary d.",
+      "Reading a key that is not in the dictionary gives 0.",
+      "Values in a dictionary are found by key, not by position."
+     ],
+     "a": 3,
+     "e": "Values in a dictionary are found by key, not by position."
+    },
+    {
+     "q": "Which sentence about dictionaries and variables is correct?",
+     "c": [
+      "A key can be a string or an integer.",
+      "d[0] always gives the first pair of a dictionary d.",
+      "Reading a key that is not in the dictionary gives 0.",
+      "“x in d” searches the values of the dictionary d."
+     ],
+     "a": 0,
+     "e": "A key can be a string or an integer."
+    },
+    {
+     "q": "Which sentence about dictionaries and variables is NOT correct?",
+     "c": [
+      "A local variable disappears when its function ends.",
+      "Values in a dictionary are found by key, not by position.",
+      "A for loop over a dictionary goes through its keys.",
+      "“x in d” searches the values of the dictionary d."
+     ],
+     "a": 3,
+     "e": "That statement is false. It searches the keys."
+    },
+    {
+     "q": "<span class='code'>price = {\"kopi\": 18, \"teh\": 9, \"milo\": 34}<br>t = 0<br>for k in price:<br>    if price[k] &gt; 25:<br>        t = t + price[k]<br>print(t)</span>What is printed?",
+     "c": [
+      "34",
+      "27",
+      "61",
+      "1"
+     ],
+     "a": 0,
+     "e": "The loop goes through the keys and adds only values greater than 25: 34."
+    },
+    {
+     "q": "<span class='code'>price = {\"milo\": 38, \"eggs\": 15, \"kopi\": 29}<br>price[\"eggs\"] = 56<br>print(len(price))</span>What is printed?",
+     "c": [
+      "6",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "e": "“eggs” is already a key and only its value changes, so there are 3 pairs."
+    }
+   ]
+  },
+  {
+   "title": "Mixed practice",
+   "items": [
+    {
+     "q": "<span class='code'>seats = {\"blue\": 37, \"green\": 4, \"pink\": 7}<br>print(seats[\"blue\"])</span>What is printed?",
+     "c": [
+      "4",
+      "37",
+      "blue",
+      "7"
+     ],
+     "a": 1,
+     "e": "The key \"blue\" leads to its value, 37."
+    },
+    {
+     "q": "<span class='code'>word = \"algorithm\"<br>out = \"\"<br>for ch in word:<br>    if ch != \"l\":<br>        out = out + ch<br>print(out)</span>What is printed?",
+     "c": [
+      "algorithm",
+      "l",
+      "mhtirogla",
+      "agorithm"
+     ],
+     "a": 3,
+     "e": "Every character except “l” is added to out: agorithm."
+    },
+    {
+     "q": "<span class='code'>stock = {\"glue\": 35, \"rulers\": 25, \"clips\": 22}<br>print(\"glue\" in stock)</span>What is printed?",
+     "c": [
+      "False",
+      "True",
+      "Error",
+      "glue"
+     ],
+     "a": 1,
+     "e": "in looks at the keys of the dictionary: True."
+    },
+    {
+     "q": "<span class='code'>word = \"noodles\"<br>n = 0<br>for ch in word:<br>    if ch == \"e\":<br>        n = n + 1<br>print(n)</span>What is printed?",
+     "c": [
+      "1",
+      "5",
+      "7",
+      "2"
+     ],
+     "a": 0,
+     "e": "The loop counts how often “e” appears in noodles: 1."
+    },
+    {
+     "q": "<span class='code'>word = \"progra\"<br>out = \"\"<br>for ch in word:<br>    out = ch + out<br>print(out)</span>What is printed?",
+     "c": [
+      "argorp",
+      "rograp",
+      "aprogr",
+      "progra"
+     ],
+     "a": 0,
+     "e": "Each new character is put in front, so the word comes out reversed: argorp."
+    },
+    {
+     "q": "<span class='code'>x = 18<br>def f(x):<br>    x = x * 2<br>    return x<br>y = f(15)<br>print(x + y)</span>What is printed?",
+     "c": [
+      "66",
+      "30",
+      "33",
+      "48"
+     ],
+     "a": 3,
+     "e": "The parameter x is local, so the outer x stays 18. f returns 30, and the sum is 48."
+    },
+    {
+     "q": "<span class='code'>word = \"parallel\"<br>out = \"\"<br>for ch in word:<br>    if ch != \"e\":<br>        out = out + ch<br>print(out)</span>What is printed?",
+     "c": [
+      "paralll",
+      "e",
+      "lellarap",
+      "parallel"
+     ],
+     "a": 0,
+     "e": "Every character except “e” is added to out: paralll."
+    },
+    {
+     "q": "<span class='code'>x = 11<br>def f():<br>    x = 16<br>f()<br>print(x)</span>What is printed?",
+     "c": [
+      "16",
+      "11",
+      "27",
+      "Error"
+     ],
+     "a": 1,
+     "e": "The x inside f is a local variable. The global x is still 11."
+    },
+    {
+     "q": "<span class='code'>word = \"comput\"<br>out = \"\"<br>for ch in word:<br>    out = ch + out<br>print(out)</span>What is printed?",
+     "c": [
+      "tcompu",
+      "tupmoc",
+      "omputc",
+      "comput"
+     ],
+     "a": 1,
+     "e": "Each new character is put in front, so the word comes out reversed: tupmoc."
+    },
+    {
+     "q": "<span class='code'>x = 11<br>def f():<br>    x = 5<br>f()<br>print(x)</span>What is printed?",
+     "c": [
+      "16",
+      "5",
+      "11",
+      "Error"
+     ],
+     "a": 2,
+     "e": "The x inside f is a local variable. The global x is still 11."
+    },
+    {
+     "q": "<span class='code'>word = \"programming\"<br>n = 0<br>for ch in word:<br>    if ch == \"p\":<br>        n = n + 1<br>print(n)</span>What is printed?",
+     "c": [
+      "11",
+      "2",
+      "1",
+      "0"
+     ],
+     "a": 2,
+     "e": "The loop counts how often “p” appears in programming: 1."
+    },
+    {
+     "q": "<span class='code'>score = {\"Siti\": 24, \"Ravi\": 9, \"Jun\": 17}<br>print(\"Ravi\" in score)</span>What is printed?",
+     "c": [
+      "True",
+      "Error",
+      "Ravi",
+      "False"
+     ],
+     "a": 0,
+     "e": "in looks at the keys of the dictionary: True."
+    },
+    {
+     "q": "<span class='code'>x = 11<br>def f():<br>    x = 10<br>f()<br>print(x)</span>What is printed?",
+     "c": [
+      "Error",
+      "10",
+      "11",
+      "21"
+     ],
+     "a": 2,
+     "e": "The x inside f is a local variable. The global x is still 11."
+    },
+    {
+     "q": "<span class='code'>seats = {\"gold\": 5, \"blue\": 8, \"green\": 10}<br>seats[\"new\"] = 42<br>print(len(seats))</span>What is printed?",
+     "c": [
+      "6",
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "e": "“new” is a new key, so there are 4 pairs."
+    },
+    {
+     "q": "<span class='code'>score = {\"Devi\": 34, \"Mei\": 23, \"Jun\": 12}<br>best = \"Devi\"<br>for k in score:<br>    if score[k] &lt; score[best]:<br>        best = k<br>print(best)</span>What is printed?",
+     "c": [
+      "Devi",
+      "Jun",
+      "best",
+      "Mei"
+     ],
+     "a": 1,
+     "e": "best always holds the key with the smallest value so far, so Jun is printed."
+    },
+    {
+     "q": "<span class='code'>seats = {\"pink\": 19, \"red\": 3, \"gold\": 36}<br>seats[\"new\"] = 54<br>print(len(seats))</span>What is printed?",
+     "c": [
+      "6",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 3,
+     "e": "“new” is a new key, so there are 4 pairs."
+    },
+    {
+     "q": "<span class='code'>x = 5<br>def f():<br>    x = 12<br>f()<br>print(x)</span>What is printed?",
+     "c": [
+      "12",
+      "17",
+      "Error",
+      "5"
+     ],
+     "a": 3,
+     "e": "The x inside f is a local variable. The global x is still 5."
+    },
+    {
+     "q": "<span class='code'>word = \"singapore\"<br>n = 0<br>for ch in word:<br>    if ch == \"r\":<br>        n = n + 1<br>print(n)</span>What is printed?",
+     "c": [
+      "2",
+      "9",
+      "1",
+      "7"
+     ],
+     "a": 2,
+     "e": "The loop counts how often “r” appears in singapore: 1."
+    },
+    {
+     "q": "<span class='code'>text = \"14/03/2025\"<br>part = \"\"<br>parts = []<br>for ch in text + \"/\":<br>    if ch == \"/\":<br>        parts.append(part)<br>        part = \"\"<br>    else:<br>        part = part + ch<br>print(parts[2])</span>What is printed?",
+     "c": [
+      "14/03/2025",
+      "14",
+      "03",
+      "2025"
+     ],
+     "a": 3,
+     "e": "The text is cut at every “/”, giving the parts 14, 03 and 2025. Index 2 is 2025."
+    },
+    {
+     "q": "<span class='code'>stock = {\"glue\": 20, \"pens\": 26, \"clips\": 22}<br>stock[\"pens\"] = 50<br>print(len(stock))</span>What is printed?",
+     "c": [
+      "3",
+      "4",
+      "6",
+      "2"
+     ],
+     "a": 0,
+     "e": "“pens” is already a key and only its value changes, so there are 3 pairs."
+    }
+   ]
+  }
+ ],
+ "pdf_url": "",
+ "sort": 10,
+ "updated": "2026-12-07",
+ "country": "sg",
+ "subject": "computer-science",
+ "grade": "secondary-4"
+}

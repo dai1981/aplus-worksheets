@@ -912,7 +912,7 @@ def check():
             errs.append("%s: %s" % (rel, e)); continue
         if rel.startswith(("uk/", "ie/", "au/", "nz/", "sg/")):
             for x in set(re.findall(r"\b(?:colors?|centers?|meters|liters?|math|gray|mom|dimes?|nickels|cookies?|candy|sidewalk|favorite|dollars?|graders?|kindergarten|recess|faucet|eraser)\b", re.sub(r"<svg.*?</svg>|<[^>]*>", " ", h, flags=re.S), re.I)):
-                if x != "Gray" and not (rel[:3] == "sg/" and x.lower() == "eraser") and not (rel[:3] in ("au/", "nz/", "sg/") and x.lower() in ("dollar", "dollars", "recess")) and not ("/spanish/" in rel and x in ("color", "dime")) and not ("/computing/" in rel and x.lower() in ("cookie", "cookies")) and not (re.search("html|web", rel) and x in ("color", "center")):    # a surname (Stephen Gray); web cookies
+                if x != "Gray" and not (rel.startswith("sg/computer-science/") and x.lower() in ("cookie", "cookies", "math", "center")) and not (rel[:3] == "sg/" and x.lower() == "eraser") and not (rel[:3] in ("au/", "nz/", "sg/") and x.lower() in ("dollar", "dollars", "recess")) and not ("/spanish/" in rel and x in ("color", "dime")) and not ("/computing/" in rel and x.lower() in ("cookie", "cookies")) and not (re.search("html|web", rel) and x in ("color", "center")):    # a surname (Stephen Gray); web cookies
                     errs.append("%s: American word: %s" % (rel, x))
         w = words(h)
         if len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < 1200:

@@ -1,0 +1,123 @@
+# G3 Computing (SEC syllabus K349), Singapore. Written for the units of Secondary 3 and 4, with Singapore places, prices and laws.
+[secondary-3]
+units-binary-and-hexadecimal | bin:8 hx:bin hx:dec | bits:hex
+ fm Module 1 asks for both kinds of unit. How many <b>bytes</b> are {n} {u}? | n = 2..9/1 | u = kB,KiB | x = Bytes; 0; 10000; 8; | f = n*(u=="kB"?1000:1024) | k = {n} {u} | e = One {u} is {u=="kB"?1000:1024} bytes, so {n} {u} are {x} bytes.
+ sort Multiples of 1,000 or of 1,024? | 1,000: decimal = kB; MB; GB | 1,024: binary = KiB; MiB; TiB
+ pick Which are worth {g}? | denary 200 = C8 in hex; 11001000; 12 × 16 + 8 | denary 31 = 1F in hex; 00011111; 1 × 16 + 15 | -neither = 200 in hex; F1 in hex
+characters-images-and-sound | bin:8 hx:dec | pixels:depth
+ fm In ASCII <b>a</b> is 97. Which code has <b>{l}</b>? | l = c,f,k,m,r,t,z | x = Code; 90; 125; 1; | f = l.charCodeAt(0) | k = a = 97 | e = Count on from a: {l} is {x}.
+ fm A short message has {n} characters in 8-bit extended ASCII. How many <b>bits</b> is that? | n = 5..30/1 | x = Bits; 0; 240; 8; | f = n*8 | k = {n} characters | e = {n} × 8 = {x} bits, or {n} bytes.
+ sort Is extended ASCII enough? | Yes, 256 codes will do = Bukit Timah; $4.50; pasar malam | No, Unicode is needed = 新加坡; சிங்கப்பூர்; a smiling emoji
+spreadsheets-and-functions | sh:range sh:max sh:cell | cells
+ spot sheet_sg
+ pick A2 contains 47. Which formulas show {g}? | 7 = =MOD(A2, 10); =47-40 | 5 = =ROUND(A2/10, 0); =MOD(A2, 6) | -something else = =QUOTIENT(A2, 10); =A2+7
+ fm {p} students pass at 50 or more. A column holds 40 marks and <b>=COUNTIF(B2:B41, "&gt;=50")</b> shows {p}. What does <b>=COUNTIF(B2:B41, "&lt;50")</b> show? | p = 18..36/1 | x = Result; 0; 40; 1; | f = 40-p | k = 40 marks; {p} passes | e = The two conditions share the marks: 40 − {p} = {x}.
+spreadsheet-lookups-and-what-if-analysis | sh:abs sh:rel sh:abs | cells:copy
+ spot sheet_sg
+ pick Which references {g} when the formula is filled <b>down</b>? | change = B4; $B4; C7 | stay the same = $B$4; B$4; $A$1
+ order You need the price for a target profit of $300. Use Goal Seek. | write a formula for the profit > open Goal Seek > choose the profit cell and type 300 > choose the price as the cell to change > read the new price
+ sort VLOOKUP: exact match or a range? | FALSE: exact match = a student number; a product code; a name | TRUE: approximate match = a mark into a grade; an age into a ticket type; a mass into a postage rate
+computer-architecture | | parts
+ spot bus_sg
+ sort Which bus is it? | Address bus = goes one way only; says where; its width limits how much memory can be used | Data bus = goes both ways; carries what is stored there; a wider one moves more bits at a time
+ fm The address bus has {n} lines. How many places in memory can it name? | n = 3..8/1 | x = Places; 0; 260; 4; | f = Math.pow(2,n) | k = {n} lines | e = Each line is 0 or 1: 2 to the power of {n} is {x}.
+ pick Which happen {g}? | in main memory = the game you are playing is kept there; it is empty after a power cut | in secondary storage = your saved essay stays there; it holds the operating system overnight | -in the processor = two numbers are added; an instruction is decoded
+boolean-logic | gt:1 gt:2 tt:g:1 tt:g:2 | logic
+ pick Which work like {g}? | an AND gate = a lift moves: doors closed and a button pressed; a safe with two keys | an OR gate = a bus bell with many buttons; a door that opens for a card or a code | a NOT gate = a street lamp that is on when there is no daylight; a fridge light that goes off when the door is shut
+ fm A truth table has inputs A, B and C. In how many of the 8 rows is <b>{w}</b> equal to 1? | w = A AND B AND C,A OR B OR C,A AND B,A OR B | x = Rows; 0; 8; 1; | f = w=="A AND B AND C"?1:w=="A OR B OR C"?7:w=="A AND B"?2:6 | k = 3 inputs; 8 rows | e = Write the 8 rows and count: {x}.
+computational-thinking-and-algorithms | fl fl | tree
+ spot gate_sg
+ pick A library app lends books. Which are {g}? | inputs = the card number; the bar code of the book | processes = check whether the book is reserved; add 21 days to today’s date | outputs = the date to return it; the message “limit reached”
+ order Before you write a line of code: | read the problem and list the inputs > list the outputs > write down which inputs are valid > break the job into smaller parts > draw the flowchart
+ tree Is the card valid? | Has it at least $3? | Is it a concession card? | open the gate; ask to top up; send the user to the counter; reject the card
+trace-tables | cd:py:wh cd:py:for cd:py:nest | trace
+ line The program should add the numbers 1 to 5. Tap the <b>logic error</b>. => total = 0 ¶ *for i in range(1, 5): ¶   total = total + i ¶ print(total) ! range stops before 5. Use range(1, 6). | Tap the line that makes x <b>9</b>. => x = 4 ¶ y = 1 ¶ x = x + y ¶ y = x - y ¶ *x = x + y ! Before it x is 5 and y is 4.
+ fm n starts at {a}. The loop is <b>while n > 1: n = n // 2</b>. How many rounds are there? | a = 5,8,16,20,33,64 | x = Rounds; 0; 8; 1; | f = Math.floor(Math.log2(a)) | k = start {a} | e = Halve {a} again and again without the remainder: 1 is reached after {x} rounds.
+ order You suspect a mistake in a loop. | choose small test data > draw one column for each variable > write a new row for each round > compare with what you expected > correct the first line that differs
+programming-fundamentals | cd:py:if cd:py:wh vl:rng:py cd:py:div | trace
+ line A meal costs $12 before GST at 9%. Tap the <b>mistake</b>. => price = 12.00 ¶ rate = 0.09 ¶ *total = price * rate ¶ print(round(total, 2)) ! That is only the tax. Use price * (1 + rate). | The program should ask again until the PIN is right. Tap the <b>mistake</b>. => pin = input("PIN: ") ¶ *while pin == "4821": ¶   pin = input("Try again: ") ¶ print("Open") ! It repeats when the PIN is right. Use !=.
+ fm {s} seconds are shown as minutes and seconds. What is <b>{s} // 60</b>? | s = 125..590/5 | x = Minutes; 0; 10; 1; | f = Math.floor(s/60) | k = {s} s | e = {s} // 60 = {x}. The rest is {s} % 60.
+ sort for or while? | for: the number is known = print the 9 times table; add 30 marks; greet every name in a list | while: until something happens = ask until the input is valid; play until the lives are used up; read until the user types STOP
+data-types-and-string-handling | ix:py ix:py:sl ix:py:neg | list:slice
+ pick Which type fits {g}? | a string = a postal code such as 068804; an NRIC number; a block number such as 12A | an integer = the number of stops; the number of siblings | a float = a mass in kg; an MRT fare in dollars | -a Boolean = is the light on?; has she paid?
+ line code = "S3-07-MEI". Tap the line that prints <b>07</b>. => print(code[2:4]) ¶ *print(code[3:5]) ¶ print(code[3]) ¶ print(code[:5]) ! The characters are numbered from 0, so 0 and 7 are at 3 and 4. | Tap the line with the <b>error</b>. => age = input("Age: ") ¶ *next_year = age + 1 ¶ print(next_year) ! input gives a string. Write int(age) + 1.
+ fm What is <b>len("{w}")</b>? | w = Bishan,Toa Payoh,Pasir Ris,Yishun,Ang Mo Kio | x = Characters; 0; 14; 1; | f = w.length | k = spaces count | e = Letters and spaces together: {x}.
+ethics-law-and-society | | tree
+ sort Free of charge, but what may you do with it? | Freeware = you may use it but not see the code; the owner keeps the copyright; you may not sell a changed version | Free and open source = you may read the code; you may change it; you may pass on your version
+ pick Which are {g}? | shareware = a trial that ends after 30 days; a game with three free levels | software piracy = one licence used on twenty computers; a cracked copy from a forum | -allowed = a copy of open-source software for a friend; your own program on two of your computers
+ tree Did you make it yourself? | Did you use other people’s pictures? | Is there an open licence? | check their licence first; share it as you like; use it as the licence says; ask the owner
+ ud Self-checkout counters replace half of the cashiers in a shop => people the shop needs at the tills d; work for technicians u; price printed on the milk s ! Some jobs go and others appear. That is what “impact” questions ask for.
+twos-complement-and-extended-ascii | bin:8:tc bin:6:tc hx:bin | bits:neg
+ fm What is the <b>largest</b> number in {n}-bit two’s complement? | n = 4,5,6,8 | x = Largest; 0; 130; 1; | f = Math.pow(2,n-1)-1 | k = {n} bits | e = The first bit must be 0. The others give {x}.
+ order Write −45 in 8 bits. | write 45: 00101101 > flip every bit: 11010010 > add 1: 11010011 > check: −128 + 64 + 16 + 2 + 1 = −45
+ sort Negative or not? (8-bit two’s complement) | Negative = 10000000; 11111110; 10101010 | Zero or positive = 00000000; 01111111; 00110011
+nand-nor-xor-and-boolean-laws | gt:x tt:g:x tt:g:2 gt:x | logic:law
+ pick Which always equal {g}? | A = A OR (A AND B); A AND 1; NOT (NOT A) | 0 = A AND 0; A AND (NOT A) | 1 = A OR 1; A OR (NOT A)
+ pick Break the bar, change the sign. Which are {g}? | NOT (A AND B) = (NOT A) OR (NOT B); A NAND B | NOT (A OR B) = (NOT A) AND (NOT B); A NOR B | -neither = A XOR B; (NOT A) AND B
+ fm The lamp of a staircase works like XOR: every switch turns it over. There are <b>{n} switches</b>. How many of their settings light the lamp? | n = 2,3,4,5 | x = Settings; 0; 20; 1; | f = Math.pow(2,n-1) | k = {Math.pow(2,n)} settings | e = Half of the {Math.pow(2,n)} settings have an odd number of switches on: {x}.
+text-date-and-ranking-functions | sh:max sh:range | cells
+ pick A2 contains 3E-LIM. Which formulas show {g}? | LIM = =RIGHT(A2, 3); =MID(A2, 4, 3) | 3E = =LEFT(A2, 2); =MID(A2, 1, 2) | -a number = =LEN(A2); =FIND("-", A2)
+ fm Buses hold {b} students. What does <b>=CEILING.MATH({n}/{b}, 1)</b> show for {n} students? | n = 82..199/1 | b = 40 | x = Buses; 0; 6; 1; | f = Math.ceil(n/b) | k = {n} students; {b} per bus | e = {n} ÷ {b}, rounded up, is {x}.
+ sort Which function would you use? | A text function = initials from a name; the class out of a code; count the characters | A statistical function = the third best time; the mark in the middle; the place in class
+ zone LARGE(…, 1):33; LARGE(…, 2):33; LARGE(…, 3):34 | The jumps are 5.2 m, 5.9 m, 5.5 m and 5.7 m. Which formula gives <b>5.7</b>? => LARGE(…, 2) ! In order: 5.9, 5.7, 5.5, 5.2. | The jumps are 5.2 m, 5.9 m, 5.5 m and 5.7 m. Which formula gives <b>5.5</b>? => LARGE(…, 3) ! It is third from the top.
+[secondary-4]
+memory-and-storage | | parts
+ spot storage_sg
+ fm A video takes {m} MB. How many fit on a {g} GB drive? (1 GB = 1,000 MB) | m = 50,100,200,250 | g = 4,8,16 | x = Videos; 0; 330; 5; | f = g*1000/m | k = {g} GB; {m} MB each | e = {g} × 1,000 ÷ {m} = {x}.
+ pick Which fit {g}? | solid state = no moving parts; survives a drop on the MRT platform | magnetic = a lot of space for the price; a head over a turning disk | optical = read by a laser; ruined by deep scratches
+ sort Main memory or secondary storage? | Main memory = the processor reads it directly; empty after shutdown; a few GB in a handphone | Secondary storage = keeps data for years; slower; hundreds of GB
+networks-and-topologies | nw:cut nw:reach nw:cut | network
+ spot topo_sg
+ fm {n} devices form a <b>full mesh</b>: every device is linked to every other. How many links are there? | n = 3..8/1 | x = Links; 0; 28; 1; | f = n*(n-1)/2 | k = {n} devices | e = {n} × ({n} − 1) ÷ 2 = {x}. A star with a switch would need {n}.
+ sort Client-server or peer-to-peer? | Client-server = one computer holds the files; one place for passwords and backups; a school network | Peer-to-peer = every device is equal; a few laptops sharing files; no central control
+ pick Which belong to {g}? | a LAN = one school; one flat; the computers of a clinic | a WAN = all branches of a bank; the internet; offices in three countries
+error-detection-and-check-digits | badd:4 badd:5 | bits:add
+ fm Even parity. Seven bits contain <b>{n} ones</b>. Which parity bit is sent? | n = 0..7/1 | x = Parity bit; 0; 1; 1; | f = n%2 | k = {n} ones | e = The number of ones must become even, so the bit is {x}.
+ fm A receiver adds the bytes 90, {a} and 60 and keeps the remainder after division by 256. Which <b>checksum</b> does it get? | a = 110..190/10 | x = Checksum; 0; 100; 1; | f = (150+a)%256 | k = 90 + {a} + 60 | e = The sum is {150+a}. Take 256 away: {x}. | no = 150+a<256
+ pick Which describe {g}? | an echo check = the data comes back to the sender; the sender compares | an automatic repeat request = no reply in time, so send again; “packet 4 damaged, please repeat” | -a check digit = the last digit of an ISBN; finds most digits typed the wrong way round
+ sort Will an even parity check notice it? | It notices = one bit flipped; three bits flipped; five bits flipped | It misses = two bits flipped; four bits flipped; a 0 and a 1 that changed places
+network-security | cz:crack | wheel
+ spot phish_sg
+ sort Phishing or pharming? | Phishing = a message lures you; you tap a false link; an SMS about a parcel | Pharming = you type the right address and land on a false site; the way to the site was changed; no message is needed
+ pick Which help {g}? | against malware = software updates; an anti-malware program | against listening in = encryption; a page with https | -against forgetting = a diary; a phone reminder
+ tree Did you expect the message? | Does the link lead to the official site? | Does it ask for a password or an OTP? | open the app yourself and check; do not tap, report it; delete and block it; ignore it, or ask the sender another way
+functions-and-random-numbers | cd:py:fn vl:rnd:py cd:py:fl | random
+ spot func_sg
+ line Tap the line where the parameter gets its value. => def fare(stops): ¶   return 1.19 + 0.05 * stops ¶ *cost = fare(8) ¶ print(cost) ! 8 is passed to stops. | The function should return the larger number. Tap the <b>mistake</b>. => def larger(a, b): ¶   if a > b: ¶     return a ¶   *print(b) ! It must return b, or the caller gets None.
+ fm How many different results has <b>random.randint({a}, {b})</b>? | a = 1..5/1 | b = 6..30/1 | x = Results; 0; 30; 1; | f = b-a+1 | k = from {a} to {b} | e = Both ends count: {b} − {a} + 1 = {x}.
+ sort Local or global? | Local = made in the function; a parameter; gone afterwards | Global = made at the left margin; can be read in every function; needs the word global to be changed inside one
+lists-and-file-handling | cd:py:list ix:py ix:py:last | list:zero
+ line Tap the line that <b>adds a name to the end of the file</b> without deleting the others. => f = open("names.txt", "r") ¶ f = open("names.txt", "w") ¶ *f = open("names.txt", "a") ! a stands for append. w would empty the file first. | The program should print every line of the file. Tap the <b>mistake</b>. => f = open("menu.txt", "r") ¶ for line in f: ¶   *print(f) ¶ f.close() ! Print line, not f.
+ fm A list has {n} items. What is the index of the last one? | n = 5..20/1 | x = Index; 0; 20; 1; | f = n-1 | k = {n} items | e = It starts at 0, so the last index is {x}.
+ order Copy the marks from one file to another. | open the first file to read > open the second file to write > read a line > write it to the second file > close both files
+searching-and-sorting-algorithms | bs:15 srt:bub:5 srt:ins:5 | search
+ line best should hold the <b>lowest</b> time. Tap the mistake. => times = [58, 61, 55, 60] ¶ *best = 0 ¶ for t in times: ¶   if t < best: ¶     best = t ! No time is below 0. Start with times[0]. | The search should stop at the first match. Tap the line that <b>ends the loop</b>. => for i in range(len(names)): ¶   if names[i] == "Siti": ¶     print(i) ¶     *break ! break leaves the loop.
+ sort Must the loop look at every item? | Yes, always = find the highest mark; add up all the fares; count the passes | No, it can stop early = find the first Siti; is there a mark of 100?; find the first empty seat
+ fm Linear search in a list of {n} names. The name is at the <b>very end</b>. How many comparisons? | n = 8,15,25,40 | x = Comparisons; 0; 40; 1; | f = n | k = {n} names | e = Every name is compared once: {x}.
+producing-robust-programs | cd:py:if | trace
+ zone rejected:25; accepted (1 to 45):50; rejected again:25 | A program accepts a register number from 1 to 45. Where does <b>45</b> belong? => accepted (1 to 45) ! 45 is a boundary value and still valid. | A program accepts a register number from 1 to 45. Where does <b>46</b> belong? => rejected again ! 46 is the first number above the boundary.
+ pick Which validation is {g}? | a length check = a postal code has 6 digits; a handphone number has 8 digits | a presence check = the name must not be empty; an e-mail address is required | an existence check = the class code must be in the list of classes; the user name must be in the file
+ sort Normal, or meant to cause trouble? The mark must be 0 to 100. | Accepted = 57; 0; 100 | Rejected = -1; 101; "ten"
+ line The age must be 13 to 16. Tap the <b>mistake</b>. => age = int(input("Age: ")) ¶ *while age < 13 and age > 16: ¶   age = int(input("Again: ")) ¶ print("OK") ! No age is below 13 and above 16. Use or.
+programming-languages-and-ides | cd:py:seq | parts
+ spot ide_sg
+ pick Which cause {g}? | a syntax error = a missing colon; print("Hi" without the bracket | a run-time error = dividing by zero; int("seven") | a logic error = using > where >= is meant; an average divided by the wrong number
+ order The program crashes. What next? | read the last line of the error message > go to the line number > print the variables just before it > correct one thing > run the same test again
+ sort Which way of finding the error? | Print inspection = add print(total) in the loop; look at each value; print the type of a variable | Commenting out = put # in front of a part; see whether the error disappears; take the # away again later
+dictionaries-and-text-algorithms | ix:py:sl cd:py:list | trace
+ spot dict_sg
+ line stock = {"pen": 4, "file": 9}. Tap the line that <b>adds a new pair</b>. => print(stock["pen"]) ¶ stock["pen"] = 6 ¶ *stock["glue"] = 2 ¶ print(len(stock)) ! glue was not a key before. | Tap the line with the <b>KeyError</b>. => price = {"kopi": 1.6, "teh": 1.5} ¶ print(price["teh"]) ¶ *print(price["milo"]) ¶ print("milo" in price) ! There is no key milo. Test with in first.
+ sort List or dictionary? | List = the queue at a stall; ten temperatures in order; the laps of a race | Dictionary = price by dish; score by player; meaning by word
+ fm A loop counts the letter <b>s</b> in the word <b>{w}</b>. What does it find? | w = sessions,satays,hiss,seats,assessors | x = Count; 0; 6; 1; | f = w.split("s").length-1 | k = {w} | e = One more for every s: {x}.
+home-networks-packets-and-addresses | pk nw:route pk | network
+ spot flatnet_sg
+ spot packet_sg
+ sort Which address is it? | MAC address = 3C:5A:B4:0F:91:D2; belongs to the hardware; six pairs of hex digits | IP address = 192.168.1.23; given by the network you join; can change every day
+ fm A photo of {m} kB travels in packets with {p} bytes of data each. How many packets? (1 kB = 1,000 bytes) | m = 6,12,30,60 | p = 500,1000,1500 | x = Packets; 0; 120; 4; | f = m*1000/p | k = {m} kB; {p} bytes | e = {m} × 1,000 ÷ {p} = {x}.
+artificial-intelligence-and-online-falsehoods | | tree
+ spot knn_sg
+ spot post_sg
+ fm The new fruit is at ({a}, {b}) and a known fruit at ({a+3*m}, {b+4*m}). What is the <b>Euclidean distance</b>? | a = 10..25/1 | b = 15..30/1 | m = 1,2,3,4 | x = Distance; 0; 20; 1; | f = 5*m | k = differences {3*m} and {4*m} | e = √({3*m}² + {4*m}²) = {x}.
+ sort What could go wrong here? | Biased data = a face scanner trained only on adults; a voice app that knows only one accent; a hiring tool trained on one group | A false statement = an old flood photo called today’s; a made-up quotation of a minister; an invented rise in fares
+ pick Which push a post {g}? | up in an engagement feed = many angry comments; a long viewing time | -up because it is true = a reliable source; a correct number | down = nobody taps on it; most people scroll past
+ tree Is it a statement of fact? | Does a reliable source say the same? | Is it an attack on a person? | you may share it with the source; do not share it, report it; it is an opinion, but keep out of it; it is an opinion: agree or disagree

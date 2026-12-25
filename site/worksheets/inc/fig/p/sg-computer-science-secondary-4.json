@@ -1,0 +1,1520 @@
+{
+ "w": "en-sg-cs",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "uk",
+  "cur": "$",
+  "sep": 10000,
+  "th": " "
+ },
+ "u": {
+  "memory-and-storage": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "storage_sg"
+    },
+    {
+     "k": "fm",
+     "q": "A video takes {m} MB. How many fit on a {g} GB drive? (1 GB = 1,000 MB)",
+     "v": {
+      "m": [
+       50,
+       100,
+       200,
+       250
+      ],
+      "g": [
+       4,
+       8,
+       16,
+       16
+      ]
+     },
+     "x": [
+      "Videos",
+      0,
+      330,
+      5,
+      ""
+     ],
+     "f": "g*1000/m",
+     "k2": [
+      "{g} GB",
+      "{m} MB each"
+     ],
+     "e": "{g} × 1,000 ÷ {m} = {x}."
+    },
+    {
+     "k": "pick",
+     "q": "Which fit {g}?",
+     "g": {
+      "solid state": [
+       "no moving parts",
+       "survives a drop on the MRT platform"
+      ],
+      "magnetic": [
+       "a lot of space for the price",
+       "a head over a turning disk"
+      ],
+      "optical": [
+       "read by a laser",
+       "ruined by deep scratches"
+      ]
+     }
+    },
+    {
+     "k": "sort",
+     "q": "Main memory or secondary storage?",
+     "l": [
+      "Main memory",
+      [
+       "the processor reads it directly",
+       "empty after shutdown",
+       "a few GB in a handphone"
+      ]
+     ],
+     "r": [
+      "Secondary storage",
+      [
+       "keeps data for years",
+       "slower",
+       "hundreds of GB"
+      ]
+     ]
+    }
+   ]
+  },
+  "networks-and-topologies": {
+   "q": [
+    "s:0",
+    "nw:cut",
+    "nw:reach",
+    "nw:cut",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "network",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "topo_sg"
+    },
+    {
+     "k": "fm",
+     "q": "{n} devices form a <b>full mesh</b>: every device is linked to every other. How many links are there?",
+     "v": {
+      "n": [
+       3,
+       8,
+       1
+      ]
+     },
+     "x": [
+      "Links",
+      0,
+      28,
+      1,
+      ""
+     ],
+     "f": "n*(n-1)/2",
+     "k2": [
+      "{n} devices"
+     ],
+     "e": "{n} × ({n} − 1) ÷ 2 = {x}. A star with a switch would need {n}."
+    },
+    {
+     "k": "sort",
+     "q": "Client-server or peer-to-peer?",
+     "l": [
+      "Client-server",
+      [
+       "one computer holds the files",
+       "one place for passwords and backups",
+       "a school network"
+      ]
+     ],
+     "r": [
+      "Peer-to-peer",
+      [
+       "every device is equal",
+       "a few laptops sharing files",
+       "no central control"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Which belong to {g}?",
+     "g": {
+      "a LAN": [
+       "one school",
+       "one flat",
+       "the computers of a clinic"
+      ],
+      "a WAN": [
+       "all branches of a bank",
+       "the internet",
+       "offices in three countries"
+      ]
+     }
+    }
+   ]
+  },
+  "error-detection-and-check-digits": {
+   "q": [
+    "s:0",
+    "badd:4",
+    "badd:5",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "bits:add",
+   "d": [
+    {
+     "k": "fm",
+     "q": "Even parity. Seven bits contain <b>{n} ones</b>. Which parity bit is sent?",
+     "v": {
+      "n": [
+       0,
+       7,
+       1
+      ]
+     },
+     "x": [
+      "Parity bit",
+      0,
+      1,
+      1,
+      ""
+     ],
+     "f": "n%2",
+     "k2": [
+      "{n} ones"
+     ],
+     "e": "The number of ones must become even, so the bit is {x}."
+    },
+    {
+     "k": "fm",
+     "q": "A receiver adds the bytes 90, {a} and 60 and keeps the remainder after division by 256. Which <b>checksum</b> does it get?",
+     "v": {
+      "a": [
+       110,
+       190,
+       10
+      ]
+     },
+     "x": [
+      "Checksum",
+      0,
+      100,
+      1,
+      ""
+     ],
+     "f": "(150+a)%256",
+     "k2": [
+      "90 + {a} + 60"
+     ],
+     "e": "The sum is {150+a}. Take 256 away: {x}.",
+     "no": "150+a<256"
+    },
+    {
+     "k": "pick",
+     "q": "Which describe {g}?",
+     "g": {
+      "an echo check": [
+       "the data comes back to the sender",
+       "the sender compares"
+      ],
+      "an automatic repeat request": [
+       "no reply in time, so send again",
+       "“packet 4 damaged, please repeat”"
+      ],
+      "a check digit": [
+       "the last digit of an ISBN",
+       "finds most digits typed the wrong way round"
+      ]
+     },
+     "ask": [
+      "an echo check",
+      "an automatic repeat request"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Will an even parity check notice it?",
+     "l": [
+      "It notices",
+      [
+       "one bit flipped",
+       "three bits flipped",
+       "five bits flipped"
+      ]
+     ],
+     "r": [
+      "It misses",
+      [
+       "two bits flipped",
+       "four bits flipped",
+       "a 0 and a 1 that changed places"
+      ]
+     ]
+    }
+   ]
+  },
+  "network-security": {
+   "q": [
+    "s:0",
+    "cz:crack",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "wheel",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "phish_sg"
+    },
+    {
+     "k": "sort",
+     "q": "Phishing or pharming?",
+     "l": [
+      "Phishing",
+      [
+       "a message lures you",
+       "you tap a false link",
+       "an SMS about a parcel"
+      ]
+     ],
+     "r": [
+      "Pharming",
+      [
+       "you type the right address and land on a false site",
+       "the way to the site was changed",
+       "no message is needed"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Which help {g}?",
+     "g": {
+      "against malware": [
+       "software updates",
+       "an anti-malware program"
+      ],
+      "against listening in": [
+       "encryption",
+       "a page with https"
+      ],
+      "against forgetting": [
+       "a diary",
+       "a phone reminder"
+      ]
+     },
+     "ask": [
+      "against malware",
+      "against listening in"
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Did you expect the message?",
+      "Does the link lead to the official site?",
+      "Does it ask for a password or an OTP?"
+     ],
+     "i": [
+      "open the app yourself and check",
+      "do not tap, report it",
+      "delete and block it",
+      "ignore it, or ask the sender another way"
+     ]
+    }
+   ]
+  },
+  "functions-and-random-numbers": {
+   "q": [
+    "s:0",
+    "cd:py:fn",
+    "vl:rnd:py",
+    "cd:py:fl",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "random",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "func_sg"
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the line where the parameter gets its value.",
+       [
+        "def fare(stops):",
+        "  return 1.19 + 0.05 * stops",
+        "cost = fare(8)",
+        "print(cost)"
+       ],
+       2,
+       "8 is passed to stops."
+      ],
+      [
+       "The function should return the larger number. Tap the <b>mistake</b>.",
+       [
+        "def larger(a, b):",
+        "  if a > b:",
+        "    return a",
+        "  print(b)"
+       ],
+       3,
+       "It must return b, or the caller gets None."
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "How many different results has <b>random.randint({a}, {b})</b>?",
+     "v": {
+      "a": [
+       1,
+       5,
+       1
+      ],
+      "b": [
+       6,
+       30,
+       1
+      ]
+     },
+     "x": [
+      "Results",
+      0,
+      30,
+      1,
+      ""
+     ],
+     "f": "b-a+1",
+     "k2": [
+      "from {a} to {b}"
+     ],
+     "e": "Both ends count: {b} − {a} + 1 = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "Local or global?",
+     "l": [
+      "Local",
+      [
+       "made in the function",
+       "a parameter",
+       "gone afterwards"
+      ]
+     ],
+     "r": [
+      "Global",
+      [
+       "made at the left margin",
+       "can be read in every function",
+       "needs the word global to be changed inside one"
+      ]
+     ]
+    }
+   ]
+  },
+  "lists-and-file-handling": {
+   "q": [
+    "s:0",
+    "cd:py:list",
+    "ix:py",
+    "ix:py:last",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "list:zero",
+   "d": [
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the line that <b>adds a name to the end of the file</b> without deleting the others.",
+       [
+        "f = open(\"names.txt\", \"r\")",
+        "f = open(\"names.txt\", \"w\")",
+        "f = open(\"names.txt\", \"a\")"
+       ],
+       2,
+       "a stands for append. w would empty the file first."
+      ],
+      [
+       "The program should print every line of the file. Tap the <b>mistake</b>.",
+       [
+        "f = open(\"menu.txt\", \"r\")",
+        "for line in f:",
+        "  print(f)",
+        "f.close()"
+       ],
+       2,
+       "Print line, not f."
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "A list has {n} items. What is the index of the last one?",
+     "v": {
+      "n": [
+       5,
+       20,
+       1
+      ]
+     },
+     "x": [
+      "Index",
+      0,
+      20,
+      1,
+      ""
+     ],
+     "f": "n-1",
+     "k2": [
+      "{n} items"
+     ],
+     "e": "It starts at 0, so the last index is {x}."
+    },
+    {
+     "k": "order",
+     "q": "Copy the marks from one file to another.",
+     "i": [
+      "open the first file to read",
+      "open the second file to write",
+      "read a line",
+      "write it to the second file",
+      "close both files"
+     ]
+    }
+   ]
+  },
+  "searching-and-sorting-algorithms": {
+   "q": [
+    "s:0",
+    "bs:15",
+    "srt:bub:5",
+    "srt:ins:5",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "search",
+   "d": [
+    {
+     "k": "line",
+     "c": [
+      [
+       "best should hold the <b>lowest</b> time. Tap the mistake.",
+       [
+        "times = [58, 61, 55, 60]",
+        "best = 0",
+        "for t in times:",
+        "  if t < best:",
+        "    best = t"
+       ],
+       1,
+       "No time is below 0. Start with times[0]."
+      ],
+      [
+       "The search should stop at the first match. Tap the line that <b>ends the loop</b>.",
+       [
+        "for i in range(len(names)):",
+        "  if names[i] == \"Siti\":",
+        "    print(i)",
+        "    break"
+       ],
+       3,
+       "break leaves the loop."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Must the loop look at every item?",
+     "l": [
+      "Yes, always",
+      [
+       "find the highest mark",
+       "add up all the fares",
+       "count the passes"
+      ]
+     ],
+     "r": [
+      "No, it can stop early",
+      [
+       "find the first Siti",
+       "is there a mark of 100?",
+       "find the first empty seat"
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "Linear search in a list of {n} names. The name is at the <b>very end</b>. How many comparisons?",
+     "v": {
+      "n": [
+       8,
+       15,
+       25,
+       40
+      ]
+     },
+     "x": [
+      "Comparisons",
+      0,
+      40,
+      1,
+      ""
+     ],
+     "f": "n",
+     "k2": [
+      "{n} names"
+     ],
+     "e": "Every name is compared once: {x}."
+    }
+   ]
+  },
+  "producing-robust-programs": {
+   "q": [
+    "s:0",
+    "cd:py:if",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "zone",
+     "z": [
+      [
+       "rejected",
+       25
+      ],
+      [
+       "accepted (1 to 45)",
+       50
+      ],
+      [
+       "rejected again",
+       25
+      ]
+     ],
+     "c": [
+      [
+       "A program accepts a register number from 1 to 45. Where does <b>45</b> belong?",
+       "accepted (1 to 45)",
+       "45 is a boundary value and still valid."
+      ],
+      [
+       "A program accepts a register number from 1 to 45. Where does <b>46</b> belong?",
+       "rejected again",
+       "46 is the first number above the boundary."
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Which validation is {g}?",
+     "g": {
+      "a length check": [
+       "a postal code has 6 digits",
+       "a handphone number has 8 digits"
+      ],
+      "a presence check": [
+       "the name must not be empty",
+       "an e-mail address is required"
+      ],
+      "an existence check": [
+       "the class code must be in the list of classes",
+       "the user name must be in the file"
+      ]
+     }
+    },
+    {
+     "k": "sort",
+     "q": "Normal, or meant to cause trouble? The mark must be 0 to 100.",
+     "l": [
+      "Accepted",
+      [
+       "57",
+       "0",
+       "100"
+      ]
+     ],
+     "r": [
+      "Rejected",
+      [
+       "-1",
+       "101",
+       "\"ten\""
+      ]
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "The age must be 13 to 16. Tap the <b>mistake</b>.",
+       [
+        "age = int(input(\"Age: \"))",
+        "while age < 13 and age > 16:",
+        "  age = int(input(\"Again: \"))",
+        "print(\"OK\")"
+       ],
+       1,
+       "No age is below 13 and above 16. Use or."
+      ]
+     ]
+    }
+   ]
+  },
+  "programming-languages-and-ides": {
+   "q": [
+    "s:0",
+    "cd:py:seq",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "ide_sg"
+    },
+    {
+     "k": "pick",
+     "q": "Which cause {g}?",
+     "g": {
+      "a syntax error": [
+       "a missing colon",
+       "print(\"Hi\" without the bracket"
+      ],
+      "a run-time error": [
+       "dividing by zero",
+       "int(\"seven\")"
+      ],
+      "a logic error": [
+       "using > where >= is meant",
+       "an average divided by the wrong number"
+      ]
+     }
+    },
+    {
+     "k": "order",
+     "q": "The program crashes. What next?",
+     "i": [
+      "read the last line of the error message",
+      "go to the line number",
+      "print the variables just before it",
+      "correct one thing",
+      "run the same test again"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Which way of finding the error?",
+     "l": [
+      "Print inspection",
+      [
+       "add print(total) in the loop",
+       "look at each value",
+       "print the type of a variable"
+      ]
+     ],
+     "r": [
+      "Commenting out",
+      [
+       "put # in front of a part",
+       "see whether the error disappears",
+       "take the # away again later"
+      ]
+     ]
+    }
+   ]
+  },
+  "dictionaries-and-text-algorithms": {
+   "q": [
+    "s:0",
+    "ix:py:sl",
+    "cd:py:list",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "dict_sg"
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "stock = {\"pen\": 4, \"file\": 9}. Tap the line that <b>adds a new pair</b>.",
+       [
+        "print(stock[\"pen\"])",
+        "stock[\"pen\"] = 6",
+        "stock[\"glue\"] = 2",
+        "print(len(stock))"
+       ],
+       2,
+       "glue was not a key before."
+      ],
+      [
+       "Tap the line with the <b>KeyError</b>.",
+       [
+        "price = {\"kopi\": 1.6, \"teh\": 1.5}",
+        "print(price[\"teh\"])",
+        "print(price[\"milo\"])",
+        "print(\"milo\" in price)"
+       ],
+       2,
+       "There is no key milo. Test with in first."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "List or dictionary?",
+     "l": [
+      "List",
+      [
+       "the queue at a stall",
+       "ten temperatures in order",
+       "the laps of a race"
+      ]
+     ],
+     "r": [
+      "Dictionary",
+      [
+       "price by dish",
+       "score by player",
+       "meaning by word"
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "A loop counts the letter <b>s</b> in the word <b>{w}</b>. What does it find?",
+     "v": {
+      "w": [
+       "sessions",
+       "satays",
+       "hiss",
+       "seats",
+       "assessors"
+      ]
+     },
+     "x": [
+      "Count",
+      0,
+      6,
+      1,
+      ""
+     ],
+     "f": "w.split(\"s\").length-1",
+     "k2": [
+      "{w}"
+     ],
+     "e": "One more for every s: {x}."
+    }
+   ]
+  },
+  "home-networks-packets-and-addresses": {
+   "q": [
+    "s:0",
+    "pk",
+    "nw:route",
+    "pk",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "network",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "flatnet_sg"
+    },
+    {
+     "k": "spot",
+     "p_": "packet_sg"
+    },
+    {
+     "k": "sort",
+     "q": "Which address is it?",
+     "l": [
+      "MAC address",
+      [
+       "3C:5A:B4:0F:91:D2",
+       "belongs to the hardware",
+       "six pairs of hex digits"
+      ]
+     ],
+     "r": [
+      "IP address",
+      [
+       "192.168.1.23",
+       "given by the network you join",
+       "can change every day"
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "A photo of {m} kB travels in packets with {p} bytes of data each. How many packets? (1 kB = 1,000 bytes)",
+     "v": {
+      "m": [
+       6,
+       12,
+       30,
+       60
+      ],
+      "p": [
+       500,
+       1000,
+       1500,
+       1500
+      ]
+     },
+     "x": [
+      "Packets",
+      0,
+      120,
+      4,
+      ""
+     ],
+     "f": "m*1000/p",
+     "k2": [
+      "{m} kB",
+      "{p} bytes"
+     ],
+     "e": "{m} × 1,000 ÷ {p} = {x}."
+    }
+   ]
+  },
+  "artificial-intelligence-and-online-falsehoods": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4",
+    "s:5"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "knn_sg"
+    },
+    {
+     "k": "spot",
+     "p_": "post_sg"
+    },
+    {
+     "k": "fm",
+     "q": "The new fruit is at ({a}, {b}) and a known fruit at ({a+3*m}, {b+4*m}). What is the <b>Euclidean distance</b>?",
+     "v": {
+      "a": [
+       10,
+       25,
+       1
+      ],
+      "b": [
+       15,
+       30,
+       1
+      ],
+      "m": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     "x": [
+      "Distance",
+      0,
+      20,
+      1,
+      ""
+     ],
+     "f": "5*m",
+     "k2": [
+      "differences {3*m} and {4*m}"
+     ],
+     "e": "√({3*m}² + {4*m}²) = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "What could go wrong here?",
+     "l": [
+      "Biased data",
+      [
+       "a face scanner trained only on adults",
+       "a voice app that knows only one accent",
+       "a hiring tool trained on one group"
+      ]
+     ],
+     "r": [
+      "A false statement",
+      [
+       "an old flood photo called today’s",
+       "a made-up quotation of a minister",
+       "an invented rise in fares"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Which push a post {g}?",
+     "g": {
+      "up in an engagement feed": [
+       "many angry comments",
+       "a long viewing time"
+      ],
+      "up because it is true": [
+       "a reliable source",
+       "a correct number"
+      ],
+      "down": [
+       "nobody taps on it",
+       "most people scroll past"
+      ]
+     },
+     "ask": [
+      "up in an engagement feed",
+      "down"
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Is it a statement of fact?",
+      "Does a reliable source say the same?",
+      "Is it an attack on a person?"
+     ],
+     "i": [
+      "you may share it with the source",
+      "do not share it, report it",
+      "it is an opinion, but keep out of it",
+      "it is an opinion: agree or disagree"
+     ]
+    }
+   ]
+  }
+ },
+ "p": {
+  "storage_sg": {
+   "t": "Where data is kept",
+   "b": "",
+   "p": [
+    [
+     "ssd",
+     "solid-state drive",
+     "holds electric charges in tiny cells and has nothing that turns",
+     "<rect x='20' y='28' width='96' height='62' rx='5' fill='#6d7f8c' stroke='#2b3a33' stroke-width='2.4'/><rect x='30' y='40' width='20' height='38' rx='2' fill='#2b2b33' stroke='#2b3a33' stroke-width='1.2'/><rect x='58' y='40' width='20' height='38' rx='2' fill='#2b2b33' stroke='#2b3a33' stroke-width='1.2'/><rect x='86' y='40' width='20' height='38' rx='2' fill='#2b2b33' stroke='#2b3a33' stroke-width='1.2'/>",
+     68,
+     104
+    ],
+    [
+     "hdd",
+     "hard disk",
+     "has a head that floats over a turning magnetic plate",
+     "<rect x='136' y='18' width='92' height='84' rx='6' fill='#c4ccd0' stroke='#2b3a33' stroke-width='2.4'/><ellipse cx='178' cy='60' rx='32' ry='32' fill='#eef2f4' stroke='#2b3a33' stroke-width='2'/><ellipse cx='178' cy='60' rx='7' ry='7' fill='#aeb7b3' stroke='#2b3a33' stroke-width='2'/><path d='M218,92L186,64' fill='none' stroke='#59656e' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />",
+     182,
+     116
+    ],
+    [
+     "usb",
+     "thumb drive",
+     "fits on a keyring and gets lost just as easily",
+     "<rect x='250' y='44' width='64' height='30' rx='6' fill='#e58a6f' stroke='#2b3a33' stroke-width='2.4'/><rect x='314' y='50' width='24' height='18' rx='0' fill='#dfe4e2' stroke='#2b3a33' stroke-width='2'/><rect x='320' y='54' width='5' height='4' rx='0' fill='#2b3a33' stroke='#2b3a33' stroke-width='0'/><rect x='320' y='61' width='5' height='4' rx='0' fill='#2b3a33' stroke='#2b3a33' stroke-width='0'/>",
+     294,
+     92
+    ],
+    [
+     "dvd",
+     "optical disc",
+     "is read by light and spoiled by scratches",
+     "<ellipse cx='68' cy='176' rx='40' ry='40' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.4'/><ellipse cx='68' cy='176' rx='11' ry='11' fill='#fff' stroke='#2b3a33' stroke-width='2'/><path d='M92,152A34,34 0 0 1 102,176' fill='none' stroke='#f7b5a6' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />",
+     68,
+     228
+    ],
+    [
+     "clo",
+     "cloud storage",
+     "is a disk in somebody else’s building and needs a connection",
+     "<path d='M176,200C146,200 146,166 174,164C178,132 226,126 238,154C272,144 288,200 252,202Z' fill='#e9f3fb' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M214,190V166M204,175L214,164L224,175' fill='none' stroke='#5b9bd5' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' />",
+     216,
+     218
+    ]
+   ]
+  },
+  "topo_sg": {
+   "t": "Two network topologies",
+   "b": "<path d='M180,20V214' fill='none' stroke='#c4ccd0' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "star",
+     "star topology",
+     "needs only one cable for each device",
+     "<path d='M92,112L92,46' fill='none' stroke='#6b7a84' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M92,112L149,79' fill='none' stroke='#6b7a84' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M92,112L149,145' fill='none' stroke='#6b7a84' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M92,112L92,178' fill='none' stroke='#6b7a84' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M92,112L35,145' fill='none' stroke='#6b7a84' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M92,112L35,79' fill='none' stroke='#6b7a84' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><rect x='77.0' y='34.0' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='81.0' y='38.0' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='83.0' y='57.0' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/><rect x='134.15767664977295' y='67.0' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='138.15767664977295' y='71.0' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='140.15767664977295' y='90.0' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/><rect x='134.15767664977295' y='133.0' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='138.15767664977295' y='137.0' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='140.15767664977295' y='156.0' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/><rect x='77.0' y='166.0' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='81.0' y='170.0' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='83.0' y='189.0' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/><rect x='19.842323350227062' y='133.00000000000003' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='23.842323350227062' y='137.00000000000003' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='25.842323350227062' y='156.00000000000003' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/><rect x='19.842323350227055' y='67.0' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='23.842323350227055' y='71.0' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='25.842323350227055' y='90.0' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/>",
+     92,
+     218
+    ],
+    [
+     "sw",
+     "switch",
+     "is the one part whose failure stops the whole star",
+     "<rect x='68' y='100' width='48' height='24' rx='4' fill='#4f9a6d' stroke='#2b3a33' stroke-width='2.4'/><rect x='73' y='108' width='7' height='7' rx='1' fill='#fff' stroke='#2b3a33' stroke-width='0.8'/><rect x='83' y='108' width='7' height='7' rx='1' fill='#fff' stroke='#2b3a33' stroke-width='0.8'/><rect x='93' y='108' width='7' height='7' rx='1' fill='#fff' stroke='#2b3a33' stroke-width='0.8'/><rect x='103' y='108' width='7' height='7' rx='1' fill='#fff' stroke='#2b3a33' stroke-width='0.8'/>",
+     92,
+     90
+    ],
+    [
+     "mesh",
+     "mesh topology",
+     "still works when one link breaks, because there is another way round",
+     "<path d='M327,93L268,50' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M304,162L268,50' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M304,162L327,93' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M232,162L268,50' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M232,162L327,93' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M232,162L304,162' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M209,93L268,50' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M209,93L327,93' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M209,93L304,162' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M209,93L232,162' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><rect x='253.0' y='38.0' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='257.0' y='42.0' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='259.0' y='61.0' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/><rect x='311.9655040102995' y='80.84094634875326' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='315.9655040102995' y='84.84094634875326' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='317.9655040102995' y='103.84094634875326' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/><rect x='289.4426856421333' y='150.15905365124675' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='293.4426856421333' y='154.15905365124675' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='295.4426856421333' y='173.15905365124675' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/><rect x='216.5573143578667' y='150.15905365124675' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='220.5573143578667' y='154.15905365124675' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='222.5573143578667' y='173.15905365124675' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/><rect x='194.03449598970047' y='80.84094634875326' width='30' height='21' rx='3' fill='#3b4650' stroke='#2b3a33' stroke-width='1.8'/><rect x='198.03449598970047' y='84.84094634875326' width='22' height='13' rx='0' fill='#cfe6f8' stroke='#2b3a33' stroke-width='0'/><rect x='200.03449598970047' y='103.84094634875326' width='18' height='4' rx='1' fill='#3b4650' stroke='#2b3a33' stroke-width='0'/>",
+     268,
+     218
+    ]
+   ]
+  },
+  "phish_sg": {
+   "t": "A message that wants to trick you",
+   "b": "<rect x='10' y='8' width='340' height='224' rx='8' fill='#fff' stroke='#2b3a33' stroke-width='2.6'/>",
+   "p": [
+    [
+     "sen",
+     "sender",
+     "has an address that does not belong to the company",
+     "<rect x='18' y='16' width='324' height='28' rx='5' fill='#eef2f4' stroke='#2b3a33' stroke-width='1.6'/><text x='26' y='31' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>From: MyBank &lt;help@mybnk-333.biz&gt;</text>",
+     310,
+     54
+    ],
+    [
+     "hey",
+     "greeting",
+     "could be sent to a thousand people",
+     "<text x='28' y='70' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='start' dominant-baseline='central'>Dear customer,</text><rect x='20' y='58' width='140' height='24' fill='transparent'/>",
+     200,
+     72
+    ],
+    [
+     "urg",
+     "deadline",
+     "leaves you no time to ask anybody",
+     "<rect x='20' y='88' width='320' height='32' rx='5' fill='#fbe0da' stroke='#c94b2f' stroke-width='2'/><text x='180' y='105' font-size='17' font-weight='700' fill='#a3341c' text-anchor='middle' dominant-baseline='central'>Act NOW or lose your account!</text>",
+     304,
+     82
+    ],
+    [
+     "lin",
+     "link",
+     "looks like the bank but leads to another site",
+     "<text x='28' y='142' font-size='17' font-weight='700' fill='#1a5ca3' text-anchor='start' dominant-baseline='central'>Click here to log in</text><path d='M28,152H176' fill='none' stroke='#1a5ca3' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><rect x='20' y='128' width='164' height='28' fill='transparent'/>",
+     256,
+     144
+    ],
+    [
+     "ask",
+     "request",
+     "wants a password or an OTP, which no bank asks for",
+     "<rect x='20' y='162' width='206' height='26' rx='5' fill='#fff1d9' stroke='#d1800f' stroke-width='1.8'/><text x='28' y='176' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='start' dominant-baseline='central'>Send us your password</text>",
+     276,
+     176
+    ],
+    [
+     "att",
+     "attachment",
+     "could install malware when opened",
+     "<rect x='20' y='196' width='150' height='28' rx='5' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2'/><text x='30' y='211' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>bill.pdf.exe</text>",
+     216,
+     212
+    ]
+   ]
+  },
+  "func_sg": {
+   "t": "A function in Python",
+   "b": "<rect x='6' y='8' width='348' height='224' rx='8' fill='#f6f8fb' stroke='#2b3a33' stroke-width='2'/><text x='20' y='55' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#1a5ca3' text-anchor='start' dominant-baseline='central' xml:space='preserve'>def</text><text x='20' y='175' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#1f3b57' text-anchor='start' dominant-baseline='central' xml:space='preserve'>print(</text><text x='226' y='175' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#1f3b57' text-anchor='start' dominant-baseline='central' xml:space='preserve'>)</text>",
+   "p": [
+    [
+     "nam",
+     "function name",
+     "follows the word def",
+     "<rect x='60' y='42' width='50' height='24' rx='4' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.6'/><text x='65' y='55' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>area</text>",
+     85,
+     28
+    ],
+    [
+     "par",
+     "parameters",
+     "are local names for the values that come in",
+     "<rect x='114' y='42' width='170' height='24' rx='4' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.6'/><text x='119' y='55' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>(width, height):</text>",
+     200,
+     28
+    ],
+    [
+     "bod",
+     "body",
+     "is indented and runs only when it is called",
+     "<rect x='56' y='76' width='244' height='24' rx='4' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.6'/><text x='61' y='89' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>result = width * height</text>",
+     330,
+     88
+    ],
+    [
+     "ret",
+     "return",
+     "hands one result back to the line that asked",
+     "<rect x='56' y='110' width='146' height='24' rx='4' fill='#f7b5a6' stroke='#2b3a33' stroke-width='1.6'/><text x='61' y='123' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>return result</text>",
+     276,
+     122
+    ],
+    [
+     "cal",
+     "function call",
+     "makes the body run",
+     "<rect x='84' y='162' width='60' height='24' rx='4' fill='#d9b8ec' stroke='#2b3a33' stroke-width='1.6'/><text x='89' y='175' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>area(</text><rect x='202' y='162' width='22' height='24' rx='4' fill='#d9b8ec' stroke='#2b3a33' stroke-width='1.6'/><text x='207' y='175' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>)</text>",
+     116,
+     206
+    ],
+    [
+     "arg",
+     "arguments",
+     "are the actual values for this one call",
+     "<rect x='146' y='162' width='54' height='24' rx='4' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.6'/><text x='151' y='175' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>6, 4</text>",
+     186,
+     206
+    ]
+   ]
+  },
+  "ide_sg": {
+   "t": "A place to write programs",
+   "b": "<rect x='6' y='6' width='348' height='228' rx='8' fill='#fff' stroke='#2b3a33' stroke-width='2.6'/>",
+   "p": [
+    [
+     "run",
+     "run button",
+     "starts the cell or the program",
+     "<rect x='14' y='12' width='60' height='26' rx='6' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2'/><path d='M28,18L40,25L28,32Z' fill='#2f8f5b' stroke='#2b3a33' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />",
+     104,
+     25
+    ],
+    [
+     "num",
+     "line numbers",
+     "are named in every error message",
+     "<rect x='14' y='46' width='30' height='108' rx='0' fill='#e6eaec' stroke='#2b3a33' stroke-width='1.4'/><text x='29' y='60' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#59656e' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>1</text><text x='29' y='80' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#59656e' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>2</text><text x='29' y='100' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#59656e' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>3</text><text x='29' y='120' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#59656e' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>4</text><text x='29' y='140' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#59656e' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>5</text>",
+     29,
+     166
+    ],
+    [
+     "ed",
+     "editor",
+     "is where the code is typed and coloured",
+     "<rect x='46' y='46' width='300' height='108' rx='0' fill='#f6f8fb' stroke='#2b3a33' stroke-width='1.4'/><text x='54' y='60' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#1f3b57' text-anchor='start' dominant-baseline='central' xml:space='preserve'>name = input()</text><text x='54' y='80' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#a5480b' text-anchor='start' dominant-baseline='central' xml:space='preserve'>if name == \"Ada\":</text><text x='54' y='100' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#1f3b57' text-anchor='start' dominant-baseline='central' xml:space='preserve'>    print(\"Hello!\")</text><text x='54' y='120' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#a5480b' text-anchor='start' dominant-baseline='central' xml:space='preserve'>else:</text>",
+     270,
+     60
+    ],
+    [
+     "err",
+     "error marker",
+     "points at a line that breaks the rules of Python",
+     "<text x='54' y='140' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#1f3b57' text-anchor='start' dominant-baseline='central' xml:space='preserve'>    prnt(\"Bye\")</text><path d='M88,150q4,-5 8,0t8,0t8,0t8,0' fill='none' stroke='#c94b2f' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><rect x='80' y='131' width='110' height='22' fill='transparent'/>",
+     226,
+     142
+    ],
+    [
+     "out",
+     "output area",
+     "shows what print() sends there",
+     "<rect x='14' y='178' width='332' height='48' rx='4' fill='#263238' stroke='#2b3a33' stroke-width='1.6'/><text x='24' y='192' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#fff' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Ada</text><text x='24' y='212' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#b9f6ca' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Hello!</text>",
+     280,
+     202
+    ]
+   ]
+  },
+  "dict_sg": {
+   "t": "A dictionary in Python",
+   "b": "<rect x='4' y='4' width='352' height='232' rx='8' fill='#f6f8fb' stroke='#2b3a33' stroke-width='2'/>",
+   "p": [
+    [
+     "nam",
+     "name of the dictionary",
+     "is used together with a key in square brackets",
+     "<rect x='14' y='18' width='76' height='30' rx='4' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.6'/><text x='20' y='34' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>price =</text>",
+     52,
+     62
+    ],
+    [
+     "bra",
+     "curly brackets",
+     "tell Python that this is a dictionary and not a list",
+     "<text x='98' y='34' font-size='22' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>{</text><text x='262' y='140' font-size='22' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>}</text>",
+     262,
+     170
+    ],
+    [
+     "key",
+     "key",
+     "is what you look for; it can appear only once",
+     "<rect x='114' y='18' width='72' height='30' rx='4' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.6'/><text x='120' y='34' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>\"kopi\"</text>",
+     150,
+     10
+    ],
+    [
+     "val",
+     "value",
+     "is what you get back for a key",
+     "<rect x='204' y='18' width='52' height='30' rx='4' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.6'/><text x='210' y='34' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>1.60</text><text x='190' y='34' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>:</text><text x='260' y='34' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>,</text>",
+     288,
+     34
+    ],
+    [
+     "pai",
+     "key–value pair",
+     "belongs together and is followed by a comma",
+     "<rect x='110' y='58' width='150' height='30' rx='4' fill='#e9def4' stroke='#2b3a33' stroke-width='1.6'/><text x='120' y='74' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>\"teh\"  : 1.50,</text><text x='120' y='110' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>\"milo\" : 2.00,</text><text x='120' y='140' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>\"kaya\" : 2.40</text>",
+     300,
+     74
+    ],
+    [
+     "rea",
+     "reading a value",
+     "gives an error if the key is not there",
+     "<rect x='14' y='194' width='150' height='30' rx='4' fill='#f7c9bd' stroke='#2b3a33' stroke-width='1.6'/><text x='20' y='210' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>price[\"teh\"]</text>",
+     196,
+     210
+    ]
+   ]
+  },
+  "flatnet_sg": {
+   "t": "The network in a flat",
+   "b": "<rect x='4' y='4' width='352' height='232' rx='6' fill='#fbf7ee' stroke='#2b3a33' stroke-width='2'/><path d='M92,64H128M196,64H236M272,86V120' fill='none' stroke='#33424f' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M262,150L214,180M284,152V184' fill='none' stroke='#33424f' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "ont",
+     "modem",
+     "turns the signals of the provider’s line into signals for the network at home",
+     "<rect x='14' y='40' width='78' height='48' rx='6' fill='#fff3d6' stroke='#2b3a33' stroke-width='2.4'/><text x='53.0' y='65.0' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'></text><ellipse cx='30' cy='54' rx='3.5' ry='3.5' fill='#5cb85c' stroke='#2b3a33' stroke-width='1'/><ellipse cx='45' cy='54' rx='3.5' ry='3.5' fill='#5cb85c' stroke='#2b3a33' stroke-width='1'/><ellipse cx='60' cy='54' rx='3.5' ry='3.5' fill='#5cb85c' stroke='#2b3a33' stroke-width='1'/><ellipse cx='75' cy='54' rx='3.5' ry='3.5' fill='#5cb85c' stroke='#2b3a33' stroke-width='1'/><path d='M4,76H14' fill='none' stroke='#e08a00' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />",
+     53,
+     106
+    ],
+    [
+     "rou",
+     "router",
+     "decides whether a packet stays at home or goes out to the internet",
+     "<rect x='128' y='40' width='68' height='48' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.4'/><text x='162.0' y='65.0' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'></text><path d='M144,56H178M170,50L178,56L170,62M180,74H146M154,68L146,74L154,80' fill='none' stroke='#2b3a33' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' />",
+     162,
+     28
+    ],
+    [
+     "ap",
+     "wireless access point",
+     "lets handphones and tablets join by radio",
+     "<rect x='236' y='40' width='72' height='46' rx='6' fill='#e9def4' stroke='#2b3a33' stroke-width='2.4'/><text x='272.0' y='64.0' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'></text><path d='M252,40V20M292,40V20' fill='none' stroke='#2b3a33' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><path d='M265,14A8,8 0 0 1 279,14' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M259,14A15,15 0 0 1 285,14' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='272' cy='64' rx='6' ry='6' fill='#5cb85c' stroke='#2b3a33' stroke-width='1.4'/>",
+     334,
+     96
+    ],
+    [
+     "sw",
+     "switch",
+     "gives more sockets for cables and sends data only to the right one",
+     "<rect x='232' y='120' width='80' height='32' rx='6' fill='#dff3e4' stroke='#2b3a33' stroke-width='2.4'/><text x='272.0' y='137.0' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'></text><rect x='240' y='132' width='12' height='10' rx='1' fill='#33424f' stroke='#2b3a33' stroke-width='0'/><rect x='257' y='132' width='12' height='10' rx='1' fill='#33424f' stroke='#2b3a33' stroke-width='0'/><rect x='274' y='132' width='12' height='10' rx='1' fill='#33424f' stroke='#2b3a33' stroke-width='0'/><rect x='291' y='132' width='12' height='10' rx='1' fill='#33424f' stroke='#2b3a33' stroke-width='0'/>",
+     334,
+     138
+    ],
+    [
+     "nic",
+     "network interface controller",
+     "sits inside the device and carries its MAC address",
+     "<rect x='158' y='176' width='66' height='38' rx='4' fill='#d6dbdf' stroke='#2b3a33' stroke-width='2.4'/><rect x='164' y='181' width='54' height='28' rx='2' fill='#cfe6f8' stroke='#2b3a33' stroke-width='1.2'/><path d='M146,220H236L228,214H154Z' fill='#b9c2c8' stroke='#2b3a33' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><rect x='208' y='172' width='18' height='14' rx='2' fill='#ffd23f' stroke='#2b3a33' stroke-width='2'/>",
+     190,
+     230
+    ],
+    [
+     "pho",
+     "handphone",
+     "joins without a cable, so walls can weaken its signal",
+     "<rect x='60' y='150' width='30' height='54' rx='5' fill='#3b4650' stroke='#2b3a33' stroke-width='2.4'/><rect x='64' y='157' width='22' height='38' rx='2' fill='#cfe6f8' stroke='#2b3a33' stroke-width='1'/><path d='M68,142A8,8 0 0 1 82,142' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M62,142A15,15 0 0 1 88,142' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' />",
+     75,
+     220
+    ]
+   ]
+  },
+  "packet_sg": {
+   "t": "Inside a packet",
+   "b": "<path d='M20,44H340' fill='none' stroke='#a5aeb3' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "src",
+     "source address",
+     "is where a reply has to go",
+     "<rect x='16' y='70' width='74' height='84' rx='6' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/><text x='53' y='102' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>from</text><text x='53' y='122' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>192.0.2.7</text>",
+     53,
+     168
+    ],
+    [
+     "dst",
+     "destination address",
+     "is what every router on the way reads",
+     "<rect x='90' y='70' width='78' height='84' rx='6' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.2'/><text x='129' y='102' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>to</text><text x='129' y='122' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>203.0.113.5</text>",
+     129,
+     56
+    ],
+    [
+     "num",
+     "packet number",
+     "lets the receiver put the pieces back in order",
+     "<rect x='168' y='70' width='50' height='84' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='193' y='112' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>2/5</text>",
+     193,
+     168
+    ],
+    [
+     "dat",
+     "data",
+     "is one slice of the file or message",
+     "<rect x='218' y='70' width='88' height='84' rx='6' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/><text x='262' y='112' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>see you</text>",
+     262,
+     56
+    ],
+    [
+     "chk",
+     "checksum",
+     "is worked out again by the receiver to find damage",
+     "<rect x='306' y='70' width='40' height='84' rx='6' fill='#f7b5a6' stroke='#2b3a33' stroke-width='2.2'/><text x='326' y='112' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>9F</text>",
+     318,
+     168
+    ]
+   ]
+  },
+  "knn_sg": {
+   "t": "Rambutan or longan?",
+   "b": "<path d='M50,20V206H340' fill='none' stroke='#2b3a33' stroke-width='2.8' stroke-linejoin='round' stroke-linecap='round' /><text x='120' y='220' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>10</text><path d='M120,206v5' fill='none' stroke='#2b3a33' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><text x='190' y='220' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>20</text><path d='M190,206v5' fill='none' stroke='#2b3a33' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><text x='260' y='220' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>30</text><path d='M260,206v5' fill='none' stroke='#2b3a33' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><text x='330' y='220' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>40</text><path d='M330,206v5' fill='none' stroke='#2b3a33' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><text x='38' y='146' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>20</text><text x='38' y='86' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>30</text><text x='38' y='26' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>40</text>",
+   "p": [
+    [
+     "lon",
+     "longans",
+     "are light and small, so their points are at the bottom left",
+     "<ellipse cx='113' cy='134' rx='7' ry='7' fill='#d9b36c' stroke='#2b3a33' stroke-width='2'/><ellipse cx='134' cy='122' rx='7' ry='7' fill='#d9b36c' stroke='#2b3a33' stroke-width='2'/><ellipse cx='106' cy='116' rx='7' ry='7' fill='#d9b36c' stroke='#2b3a33' stroke-width='2'/><ellipse cx='141' cy='146' rx='7' ry='7' fill='#d9b36c' stroke='#2b3a33' stroke-width='2'/>",
+     118,
+     168
+    ],
+    [
+     "ram",
+     "rambutans",
+     "are heavier and wider, so their points are at the top right",
+     "<ellipse cx='260' cy='38' rx='7' ry='7' fill='#e0584a' stroke='#2b3a33' stroke-width='2'/><ellipse cx='288' cy='50' rx='7' ry='7' fill='#e0584a' stroke='#2b3a33' stroke-width='2'/><ellipse cx='302' cy='26' rx='7' ry='7' fill='#e0584a' stroke='#2b3a33' stroke-width='2'/>",
+     300,
+     60
+    ],
+    [
+     "new",
+     "new fruit",
+     "has no label yet",
+     "<path d='M204,71l9,9l-9,9l-9,-9Z' fill='#fff' stroke='#2b3a33' stroke-width='2.8' stroke-linejoin='round' stroke-linecap='round' />",
+     178,
+     74
+    ],
+    [
+     "nea",
+     "nearest neighbour",
+     "gives its label to the new fruit",
+     "<ellipse cx='246' cy='56' rx='7' ry='7' fill='#e0584a' stroke='#2b3a33' stroke-width='2'/><ellipse cx='246' cy='56' rx='13' ry='13' fill='none' stroke='#2f8f5b' stroke-width='2.6'/>",
+     262,
+     30
+    ],
+    [
+     "dis",
+     "distance",
+     "is √(6² + 4²), the shortest from the new fruit to a known one",
+     "<path d='M211,75L235,63' fill='none' stroke='#2f8f5b' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' />",
+     226,
+     90
+    ],
+    [
+     "fea",
+     "feature",
+     "is a property that is measured and used for comparing",
+     "<text x='196' y='234' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>mass in grams</text><g transform='rotate(-90 16 112)'><text x='16' y='112' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>width in mm</text></g>",
+     330,
+     192
+    ]
+   ]
+  },
+  "post_sg": {
+   "t": "A post with a correction (an invented example)",
+   "b": "<rect x='70' y='4' width='220' height='232' rx='10' fill='#fff' stroke='#2b3a33' stroke-width='2.6'/>",
+   "p": [
+    [
+     "not",
+     "correction notice",
+     "says that the post has a false statement of fact and links to the facts",
+     "<rect x='80' y='12' width='200' height='44' rx='5' fill='#ffe7bd' stroke='#2b3a33' stroke-width='2.2'/><text x='180' y='26' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>CORRECTION NOTICE</text><text x='180' y='43' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>This post is false. See facts.</text>",
+     326,
+     34
+    ],
+    [
+     "acc",
+     "account",
+     "says who posted it, but a name and a photo can be copied",
+     "<ellipse cx='98' cy='78' rx='14' ry='14' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.4'/><ellipse cx='98' cy='74' rx='5' ry='5' fill='#fff' stroke='#2b3a33' stroke-width='1.6'/><path d='M89,87C91,79 105,79 107,87' fill='#fff' stroke='#2b3a33' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round' /><text x='174' y='78' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>SG_News_Today</text>",
+     40,
+     78
+    ],
+    [
+     "cla",
+     "claim",
+     "is a statement of fact, so it can be checked",
+     "<rect x='80' y='100' width='200' height='44' rx='5' fill='#f6f8fb' stroke='#2b3a33' stroke-width='1.8'/><text x='180' y='115' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>All swimming pools close</text><text x='180' y='132' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>from tomorrow!!!</text>",
+     326,
+     122
+    ],
+    [
+     "pic",
+     "picture",
+     "may be old, from another place or made by AI",
+     "<rect x='80' y='150' width='200' height='48' rx='4' fill='#d3e7f4' stroke='#2b3a33' stroke-width='1.8'/><path d='M80,186Q100,178 120,186T160,186T200,186T240,186T280,186V198H80Z' fill='#7fb7de' stroke='#2b3a33' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='250' cy='164' rx='7' ry='7' fill='#ffd23f' stroke='#2b3a33' stroke-width='1.4'/>",
+     326,
+     174
+    ],
+    [
+     "eng",
+     "engagement",
+     "tells the feed to show the post to more people; it says nothing about truth",
+     "<path d='M94,224C82,214 84,204 94,210C104,204 106,214 94,224Z' fill='#e06a5a' stroke='#2b3a33' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round' /><text x='124' y='216' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>8.2k</text><path d='M168,220V212H186M180,206L187,212L180,218' fill='none' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><text x='214' y='216' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>3.1k</text>",
+     326,
+     216
+    ]
+   ]
+  }
+ }
+}

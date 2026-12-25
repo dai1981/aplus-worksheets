@@ -89,7 +89,7 @@ C = {
    ("science", "Science worksheets by level", "Short lessons with diagrams, 100 practice questions and a printable worksheet for every topic.",
     [("", "sg", "science", "MOE syllabus")])],
   faq=[("Are these worksheets free?", "Yes. Every lesson, quiz and printable PDF is free. No sign-up or email is needed."),
-       ("Do they match the MOE syllabus?", "Yes. Maths follows the MOE primary, O-Level and H2 Mathematics syllabuses, English follows the English Language Syllabus 2020 and the H1 General Paper, science follows the primary science, lower secondary science and O-Level Physics, Chemistry and Biology syllabuses, and computing follows O-Level Computing (7155)."),
+       ("Do they match the MOE syllabus?", "Yes. Maths follows the MOE primary, O-Level and H2 Mathematics syllabuses, English follows the English Language Syllabus 2020 and the H1 General Paper, science follows the primary science, lower secondary science and O-Level Physics, Chemistry and Biology syllabuses, and computing follows G3 Computing (K349, formerly O-Level 7155)."),
        ("Do they help with PSLE and O-Level?", "Yes. Primary 5 and 6 cover the skills tested in the PSLE, and Secondary 3 and 4 cover the O-Level syllabuses. Every topic ends with word problems."),
        ("What does each topic include?", FREE),
        ("Which level should my child start with?", "Start with your child's current level. If it feels hard, go back one level for a quick review."),
