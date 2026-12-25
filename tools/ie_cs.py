@@ -61,7 +61,7 @@ def law_unit():
                            ("Mixed practice", [(K.P(LAW, "What does {k} do?"), 7), (K.G(F.ETHICS), 7), (K.TF(*LAW_TF, topic="the law"), 6)])])
 
 
-FIX = [(r"GCSE specifications use 1,000 for a kilobyte; 1,024 is usually also accepted\.", "The prefix kilo means 1,000; 1,024 bytes is properly called a kibibyte, though many books still say kilobyte."),
+FIX = [(r"Dublin Underground map", "DART and Luas map"), (r"GCSE specifications use 1,000 for a kilobyte; 1,024 is usually also accepted\.", "The prefix kilo means 1,000; 1,024 bytes is properly called a kibibyte, though many books still say kilobyte."),
        (r"\bDenary\b", "Decimal"), (r"\bdenary\b", "decimal"), (r"the postcode matches a pattern such as AA9 9AA", "the Eircode matches a pattern such as D02 X285"),
        (r"\bpostcode", "Eircode"), (r"\bpupils\b", "students"), (r"\bpupil\b", "student"), (r"(,| and)? in OCR (pseudocode|exam reference language)", ""), (r"\bOCR notation:", "Notation:"),
        (r"fixed point decimal", "fixed point"), (r"VAT = 0\.2\b", "VAT = 0.23")]
