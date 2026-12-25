@@ -30,7 +30,7 @@ URL = {"P": "https://www.curriculumonline.ie/primary/curriculum-areas/mathematic
        "J": "https://www.curriculumonline.ie/junior-cycle/junior-cycle-subjects/mathematics/",
        "S": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/mathematics/"}
 STRANDS = {
-    "P": [("Algebra", r"pattern|sequence|algebra|equation|missing"), ("Data and Chance", r"graph|chart|pictogram|tally|data|statistic|mean|chance|probab|table"),
+    "P": [("Algebra", r"pattern|sequence|algebra|equation|missing"), ("Data and Chance", r"graph|chart|pictogram|tally|data|statistic|mean|chance|probab"),
           ("Shape and Space", r"shape|angle|symmetr|line|coordinate|position|direction|reflection|translation|circle|net|turn|2d|3d|polygon"),
           ("Measures", r"time|money|length|mass|capacity|measur|perimeter|area|volume|unit|clock"), ("Number", r".")],
     "J": [("Statistics and Probability", r"probab|statistic|frequency|average|mean|data|scatter|chart|graph-?s?-and|correlation|venn|tree"),
