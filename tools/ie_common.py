@@ -29,7 +29,7 @@ PLACES = {"London": "Dublin", "Manchester": "Cork", "Birmingham": "Galway", "Lee
           "Sheffield": "Dundalk", "Oxford": "Ennis", "Cambridge": "Tralee", "York": "Killarney", "Brighton": "Bray",
           "Nottingham": "Navan", "Leicester": "Carlow", "Bath": "Kinsale", "Plymouth": "Westport", "Coventry": "Mullingar",
           "Southampton": "Wicklow", "Wales": "Kerry", "Norwich": "Tullamore", "Exeter": "Clonmel", "Reading": "Naas", "Derby": "Letterkenny"}
-_PLACE_RE = re.compile(r"\b(%s)\b(?!(?<=Reading)(?! station| to | is \d)|(?<=Bath) (?:salts|water))" % "|".join(sorted(PLACES, key=len, reverse=True)))
+_PLACE_RE = re.compile(r"(?<!New )\b(%s)\b(?!(?<=Reading)(?! station| to | is \d)|(?<=Bath) (?:salts|water))" % "|".join(sorted(PLACES, key=len, reverse=True)))
 
 LEAKS = ["£", "GCSE", "A level", "A-level", "KS1", "KS2", "KS3", "KS4", "Key Stage", "SATs", "National Curriculum", "Ofsted", "DfE",
          "England", "Scotland", "British", "UK", "NHS", "Royal Mail", "Thames", "Severn", "Ben Nevis", "Snowdon",
@@ -87,7 +87,7 @@ def _node(s, level):
         s = re.sub(a, b, s)
     s = s.replace("£", "€")
     s = re.sub(r"\bDfE\s+", "", s)
-    s = re.sub(r"(?<![\w.])(\d+(?:\.\d+)?)p\b(?!\.m)", r"\1c", s)
+    if not re.search(r"\b1s|sub-shell|orbital", s): s = re.sub(r"(?<![\w.])(\d+(?:\.\d+)?)p\b(?!\.m)", r"\1c", s)
     s = re.sub(r"\bpound coins?\b", lambda m: m.group(0).replace("pound", "euro"), s)
     s = re.sub(r"\b(\d+) pence\b", r"\1 cent", s)
     s = re.sub(r"\bpence\b", "cent", s)
@@ -110,7 +110,7 @@ def _node(s, level):
     s = re.sub(r"\bA[ -]level\b", "Leaving Certificate Higher Level", s)
     s = re.sub(r"\bin England\b", "in Ireland", s)
     s = re.sub(r"\bthe UK\b", "Ireland", s)
-    s = re.sub(r"\bUK\b", "Portugal", s)
+    s = re.sub(r"\b([Aa]) UK\b", r"\1n Irish", s); s = re.sub(r"\bUK\b", "Irish", s)
     s = re.sub(r"\bYear (\d+)\b", lambda m: _yname(int(m.group(1))), s)
     s = re.sub(r"\bYears (\d+)[–-](\d+)\b", lambda m: "%s to %s" % (_yname(int(m.group(1))), _yname(int(m.group(2)))), s)
     s = re.sub(r"\b(\d+(?:\.\d+)?) miles\b", r"\1 km", s)
