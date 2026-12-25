@@ -14,7 +14,7 @@ WSRC = [("rain", "water that falls from the clouds"), ("a river", "water flowing
 WUSE = {"a way to save water": ["closing the tap while brushing", "using a bucket instead of a shower", "watering plants in the evening", "fixing a leaking tap",
                                 "reusing water from washing vegetables for plants", "collecting rainwater", "washing the car with a bucket, not a hose", "taking only as much water as you will drink"],
         "a way to waste water": ["leaving the tap running while brushing", "washing the floor with a running hose", "letting the overhead tank overflow", "ignoring a dripping tap",
-                                 "throwing away half a glass of drinking water", "playing with a running hose for fun", "washing a few clothes in a full machine", "bathing with many buckets of water"]}
+                                 "throwing away half a glass of drinking water", "playing with a running hose for fun", "running the washing machine for just two shirts", "bathing with many buckets of water"]}
 
 
 def c_water(k=None):
@@ -192,7 +192,7 @@ THQ = [("What is a natural thing?", "something we get from nature, such as a sto
        ("Why should we not use too much plastic?", "it does not rot and pollutes land and water", ["plastic is good for soil", "plastic rots quickly", "plastic is food for animals"], "Use cloth bags."),
        ("Which sense tells you if a thing is rough or smooth?", "touch", ["hearing", "smell", "taste"], "Feel it with your fingers."),
        ("What shape is a brick?", "a cuboid (like a box)", ["a ball", "a cone", "a ring"], "Bricks stack easily."),
-       ("Why are shoes soles made of rubber?", "rubber grips the ground and does not slip easily", ["rubber is slippery", "rubber is see-through", "rubber is heavy only"], "It also bends easily."),
+       ("Why are the soles of shoes made of rubber?", "rubber grips the ground and does not slip easily", ["rubber is slippery", "rubber is see-through", "rubber is heavy only"], "It also bends easily."),
        ("Why do we keep some things in glass bottles and some in plastic bottles?", "glass does not react with food and plastic is lighter", ["glass is always cheaper", "plastic is see-through only", "there is no reason"], "Pickles are often kept in glass jars."),
        ("Why is a sponge useful for cleaning?", "it soaks up water", ["it is hard", "it is heavy", "it is sharp"], "Squeeze out the water after use."),
        ("Why are umbrellas made of waterproof cloth?", "so that rain does not pass through", ["so it is heavy", "so it is see-through", "so it is rough"], "Plastic is also used.")]

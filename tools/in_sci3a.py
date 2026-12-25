@@ -113,7 +113,7 @@ MELAQ = [("What is a mela?", "a fair where people gather to buy, sell, play and 
          ("What do sellers use to weigh sweets at a mela?", "a weighing scale", ["a thermometer", "a ruler", "a clock"], "They sell sweets by weight."),
          ("What does a potter use to shape pots?", "a potter's wheel", ["a loom", "a sewing machine", "a hammer only"], "The clay is spun and shaped by hand."),
          ("Why do melas often happen at harvest time?", "farmers have new crops and time to celebrate", ["it is the coldest time", "schools are open", "there are no crops"], "People buy and sell new goods."),
-         ("Which coin is the smallest value used today in India?", "₹1", ["₹20", "₹10", "₹5"], "There are ₹1, ₹2, ₹5, ₹10 and ₹20 coins."),
+         ("Which of these coins has the smallest value?", "₹1", ["₹20", "₹10", "₹5"], "There are ₹1, ₹2, ₹5, ₹10 and ₹20 coins."),
          ("Which note is worth more: ₹50 or ₹20?", "₹50", ["₹20", "both are the same", "it cannot be told"], "Fifty is more than twenty."),
          ("What is the giant wheel's big round frame turned by?", "a motor or by people pushing", ["the wind only", "water in a river", "a horse sitting on it"], "Old village wheels were turned by hand."),
          ("Why do potters bake clay toys in a kiln?", "heating makes the clay hard and strong", ["to make them soft", "to colour them only", "to make them melt"], "Unbaked clay breaks easily."),
@@ -126,7 +126,7 @@ MSAFE = {"a safe thing to do at a mela": ["holding an adult's hand in the crowd"
 
 # =================================================================== Chapter 3: celebrating festivals
 FEST = [("Pongal", "Tamil Nadu"), ("Onam", "Kerala"), ("Bihu", "Assam"), ("Baisakhi", "Punjab"), ("Durga Puja", "West Bengal"), ("Ganesh Chaturthi", "Maharashtra"),
-        ("Hornbill Festival", "Nagaland"), ("Losar", "Ladakh and Sikkim"), ("Chhath Puja", "Bihar"), ("Ugadi", "Karnataka, Andhra Pradesh and Telangana"), ("Garba nights of Navratri", "Gujarat"), ("Lohri", "Punjab and Haryana")]
+        ("Hornbill Festival", "Nagaland"), ("Losar", "Ladakh and Sikkim"), ("Chhath Puja", "Bihar"), ("Ugadi", "Karnataka, Andhra Pradesh and Telangana"), ("Garba nights of Navratri", "Gujarat"), ("Rath Yatra", "Odisha")]
 NATF = [("Independence Day", "15 August"), ("Republic Day", "26 January"), ("Gandhi Jayanti", "2 October"), ("Children's Day", "14 November"), ("Teachers' Day", "5 September"), ("National Science Day", "28 February"),
         ("Ambedkar Jayanti", "14 April"), ("World Environment Day", "5 June"), ("International Day of Yoga", "21 June"), ("Earth Day", "22 April"), ("World Water Day", "22 March")]
 FFOOD = [("Pongal", "sweet pongal made from new rice, milk and jaggery"), ("Onam", "a sadya feast served on a banana leaf"), ("Eid-ul-Fitr", "sweet sevaiyan"),
@@ -183,7 +183,7 @@ def c_eat(k=None):
               "%s is the %s of the plant." % (_cap(f), p))
 
 
-PSIZE = {"a tree": ["mango", "neem", "banyan", "peepal", "coconut palm", "jamun", "tamarind"], "a shrub": ["rose", "hibiscus", "tulsi", "jasmine", "lemon", "henna"],
+PSIZE = {"a tree": ["mango", "neem", "banyan", "peepal", "coconut palm", "jamun", "tamarind"], "a shrub": ["rose", "hibiscus", "cotton plant", "jasmine", "lemon", "henna"],
          "a herb": ["grass", "mint", "coriander", "wheat", "spinach", "tomato"], "a climber": ["money plant", "grapevine", "bitter gourd", "bean plant", "pea plant"]}
 PLQ = [("What do plants need to grow?", "sunlight, water, air and soil", ["only darkness", "only sweets", "only sand"], "They make their own food."),
        ("Why are leaves green?", "they have a green substance called chlorophyll", ["they are painted", "they are wet", "they eat green food"], "It helps them make food."),
@@ -383,7 +383,7 @@ def UNITS3a():
           "Getting to Know Plants", "getting to know plants",
           "Free CBSE Class 3 EVS worksheets for NCERT Our Wondrous World Chapter 4: trees, shrubs, herbs and climbers, parts of a plant, the parts we eat, and what plants need to grow. 100 questions with answers.",
           "Plants have roots, stems, leaves, flowers, fruits and seeds.", "Plants need sunlight, water, air and soil.",
-          "<p>Plants can be big trees like the mango and neem, bushy shrubs like the rose and tulsi, small herbs like mint and grass, or climbers like the money plant. Each part has a job: roots hold the plant and take in water, the stem holds it up, leaves make food using sunlight, and flowers make fruits and seeds.</p>"
+          "<p>Plants can be big trees like the mango and neem, bushy shrubs like the rose and hibiscus, small herbs like mint and grass, or climbers like the money plant. Each part has a job: roots hold the plant and take in water, the stem holds it up, leaves make food using sunlight, and flowers make fruits and seeds.</p>"
           "<p>We eat different parts of plants: carrots are roots, potatoes are stems, spinach is leaves, cauliflower is flowers, mangoes are fruits and peas are seeds. Plants need sunlight, water, air and soil to grow.</p>",
           [("Which part is a carrot?", ["it grows down into the soil"], "the root"), ("Which part makes food?", ["green and flat"], "the leaf")],
           ["Thinking a potato is a root.", "Thinking plants need no sunlight.", "Calling a tall rose bush a tree."],
