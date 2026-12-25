@@ -252,7 +252,7 @@ GERM = [("What does a seed need to germinate?", "water, air and a suitable tempe
         ("What is the life span of a living thing?", "the time from its birth to its death", ["its size", "its food", "its colour"], "A mosquito lives for weeks; a tortoise for many years."),
         ("Which characteristic is shown when a chick hatches from an egg and becomes a hen?", "growth", ["excretion only", "response only", "no characteristic"], "Living things grow and develop."),
         ("Which of these shows that a plant responds to gravity?", "its roots always grow downwards", ["its leaves are green", "its flowers smell", "it gives oxygen"], "Shoots grow upwards towards light."),
-        ("Why are fresh green peas soaked before sowing?", "soaking softens the seed coat and starts germination", ["to make them sweet", "to kill the seed", "to change their colour"], "Seeds take in water and swell."),
+        ("Why are dry pea seeds soaked before sowing?", "soaking softens the seed coat and starts germination", ["to make them sweet", "to kill the seed", "to change their colour"], "Seeds take in water and swell."),
         ("What does a germinating seed use for food before it has leaves?", "food stored inside the seed", ["food from the soil", "sunlight only", "air only"], "Leaves make food later."),
         ("Why do we say that a plant moves?", "its parts move, such as leaves turning to light or a tendril coiling", ["it walks from place to place", "it flies", "it swims"], "Plants are fixed in one place."),
         ("Which of these is not a characteristic shared by all living things?", "moving from place to place", ["growing", "respiring", "reproducing"], "Most plants stay in one place."),

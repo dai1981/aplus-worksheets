@@ -157,7 +157,8 @@ def c_hab(k=None):
     if R.random() < 0.5 and a not in PLANTS_HAB:
         hs = sorted({x for b, x, _ in HAB if x != h and b not in PLANTS_HAB})
         return tq("Where does %s mainly live?" % a, h, R.sample(hs, 3), "%s lives in %s: %s." % (a[0].upper() + a[1:], h, ad))
-    ads = sorted({x for b, _, x in HAB if b != a})
+    cold = ("cold mountains", "the icy polar region")
+    ads = sorted({x for b, hh, x in HAB if hh != h and not (hh in cold and h in cold)})
     return tq("Which feature helps %s to live in %s?" % (a, h), ad, R.sample(ads, 3), "This is an adaptation to its habitat.")
 
 
@@ -188,8 +189,8 @@ DIV = [("What is biodiversity?", "the variety of plants, animals and other livin
 NUTR = [("carbohydrates", "giving us energy"), ("fats", "giving us much energy and storing it in the body"), ("proteins", "growth and repair of the body"),
         ("vitamins", "protecting the body from diseases and keeping us healthy"), ("minerals", "building bones and teeth and keeping the body working well"),
         ("dietary fibre (roughage)", "helping food move through the gut and preventing constipation"), ("water", "carrying nutrients and removing wastes, and keeping the body cool")]
-SRC = {"rich in carbohydrates": ["rice", "wheat chapati", "potato", "ragi (finger millet)", "jowar roti", "sugarcane"], "rich in proteins": ["dal (pulses)", "milk", "egg", "paneer", "soybean", "fish", "rajma"],
-       "rich in fats": ["ghee", "butter", "groundnuts", "coconut oil", "mustard oil", "cashew nuts"], "rich in vitamin C": ["amla", "orange", "lemon", "guava", "tomato"]}
+SRC = {"rich in carbohydrates": ["rice", "wheat chapati", "potato", "ragi (finger millet)", "jowar roti", "sugarcane"], "rich in proteins": ["dal (pulses)", "roasted chana", "egg white", "moong sprouts", "fish", "rajma"],
+       "rich in fats": ["ghee", "butter", "sesame oil", "coconut oil", "mustard oil", "vanaspati"], "rich in vitamin C": ["amla", "orange", "lemon", "guava", "tomato"]}
 DEF = [("scurvy", "vitamin C", "bleeding gums and slow healing of wounds"), ("rickets", "vitamin D", "soft and bent bones"),
        ("night blindness", "vitamin A", "poor vision in dim light"), ("beriberi", "vitamin B1", "weak muscles and very little energy"),
        ("anaemia", "iron", "tiredness and pale skin"), ("goitre", "iodine", "a swollen gland in the neck")]
