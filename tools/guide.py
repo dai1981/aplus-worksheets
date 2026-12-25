@@ -777,7 +777,7 @@ def render(src):
                     x.append("<p class='sn-ex-%s'>%s</p>" % (k, inline(u[2:] if k != "s" else u)))
             out.append("".join(x) + "</div>"); i += 1; continue
         if t.startswith("!"):
-            a, _, cap = t[1:].partition("|"); a = a.split()
+            a, _, cap = t[1:].replace("||", "\1", 1 if t.startswith("!model") else 0).partition("|"); a = a.replace("\1", "||").split()
             out.append(FIG[a[0]](a[1:], cap.strip())); i += 1; continue
         if t.startswith("> "):   # a text to read; "> # Title"
             x = []
