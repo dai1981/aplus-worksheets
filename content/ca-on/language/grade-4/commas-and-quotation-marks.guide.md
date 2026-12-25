@@ -51,7 +51,7 @@ Leila says **one** sentence. The writer cuts it open to tell us who’s talking.
 
 !draw 560 120 ; r 15 25 185 46 #ffe9a8+N 6 ; t 107 54 "“If we’re very quiet,”" 16 K ; r 210 25 140 46 #e8eef2+S 6 ; t 280 54 "whispered Leila," 15 K ; r 360 25 185 46 #ffe9a8+N 6 ; t 452 54 "“he’ll come out.”" 16 K ; t 107 98 "one sentence…" 14 N ; t 280 98 "the cut" 14 S ; t 452 98 "…the same sentence" 14 N | One spoken sentence with a cut in it
 
-But if she says **two** sentences, there’s a full stop at the cut: *“Be quiet**,**” whispered Leila**.** “**H**e’s coming out.”*
+But if she says **two** sentences, there’s a period at the cut: *“Be quiet**,**” whispered Leila**.** “**H**e’s coming out.”*
 
 ::: One sentence or two?
 ? *“I think” said Hugo “that he likes you.”*

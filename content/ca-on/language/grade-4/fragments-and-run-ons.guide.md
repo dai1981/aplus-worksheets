@@ -43,7 +43,7 @@ Find the spot where one full sentence ends and another begins. Put a pencil mark
 *The lights went out ❘ we lit a candle*
 
 | Repair | Result |
-| 1. **Full stop** | The lights went out**.** We lit a candle. |
+| 1. **Period** | The lights went out**.** We lit a candle. |
 | 2. **Comma + joining word** | The lights went out**, so** we lit a candle. |
 | 3. A **promise** word | **When** the lights went out, we lit a candle. |
 
@@ -76,4 +76,4 @@ You’re right. *Silence. Then a knock.* Authors do it on purpose, for drama. Yo
 
 ## Notes for home
 
-This is **B3.1, syntax and sentence structure**. Reading aloud finds more run-ons than any rule, since your child will run out of air. Ask them to read **exactly** what’s on the page, with a breath only at each full stop. They’ll laugh, and then they’ll fix it.
+This is **B3.1, syntax and sentence structure**. Reading aloud finds more run-ons than any rule, since your child will run out of air. Ask them to read **exactly** what’s on the page, with a breath only at each period. They’ll laugh, and then they’ll fix it.

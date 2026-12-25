@@ -43,9 +43,9 @@ Watch out for *Is, It* and *Be*. They’re short, but they matter: *What **Is** 
 
 In **French**, usually only the first word (and names) gets a capital: *Le petit prince*. So a French title in your French Immersion notebook looks different, and that’s right.
 
-## Commas, full stops and titles
+## Commas, periods and titles
 
-In Canada, a comma or a full stop goes **inside** the quotation marks: *We sang “Rust**,**” and then we went home.* A question mark goes inside only if it’s part of the title.
+In Canada, a comma or a period goes **inside** the quotation marks: *We sang “Rust**,**” and then we went home.* A question mark goes inside only if it’s part of the title.
 
 ::: Inside or outside?
 ? *Do you know the song “Two Loons”?*

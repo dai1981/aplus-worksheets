@@ -23,7 +23,7 @@ His real words were *I’m hungry*. This sentence only tells **about** them.
 | | Speaker last | Speaker first |
 | Comma | inside, before ” | right after *said* |
 | First word spoken | capital | capital |
-| The end | full stop after the speaker | full stop inside, before ” |
+| The end | period after the speaker | period inside, before ” |
 
 One rule covers it all: the punctuation that belongs to the speech **stays in the bubble**.
 
