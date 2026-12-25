@@ -8,7 +8,8 @@ CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", 
       "ca-on": {"lang": "en-ca", "subject": "math", "o": {"cur": "cad", "sep": 10000, "th": "\u00a0"}},
       "ie": {"lang": "en-ie", "subject": "maths", "o": {"cur": "eur"}},
       "nz": {"lang": "en-nz", "subject": "maths", "o": {"cur": "nzd", "sep": 10000, "th": "\u00a0"}},
-      "sg": {"lang": "en-sg", "subject": "maths", "o": {"cur": "sgd", "sep": 10000, "th": "\u00a0", "tsep": ".", "t24": ""}}}
+      "sg": {"lang": "en-sg", "subject": "maths", "o": {"cur": "sgd", "sep": 10000, "th": "\u00a0", "tsep": ".", "t24": ""}},
+      "in": {"lang": "en-in", "subject": "maths", "o": {"cur": "inr", "lakh": 1}}}
 UNITS = {}
 UNITS["us"] = """
 [kindergarten]
@@ -1077,6 +1078,116 @@ integration|integ|calc=area
 normal-distribution|data:norm|data=norm
 statistical-sampling-and-data|data:median data:q1 data:q3|data=dots,fit
 complex-numbers|vec:cpx|
+"""
+UNITS["in"] = """
+[class-1]
+mango-treat|frame:show nl:cmp:10 nl:more:1|ten=fr10
+making-10|frame:make10 ten:teen frame:show:20|ten=fr10
+how-many|frame:add:10 frame:sub:10|ten=fr10
+vegetable-farm|frame:add:20 nl:add:20 frame:sub:20|ten=fr10
+fun-with-numbers|ten:2 nl:cmp:100 nl:more:10|ten=b10
+utsav|pat:2 pat:3 nl:hop:lo|line=hop
+how-many-times|arr:add nl:hop:lo|array=mul
+how-much-can-we-spend|money:small money:mid|
+so-many-toys|data:tally data:pic|
+[class-2]
+a-day-at-the-beach|nl:hop:lo arr:add nl:hop:10|line=hop
+fun-with-numbers|ten:2 ten:ex nl:near:100|ten=b10
+decoration-for-festival|nl:add:100 ten:2 nl:more:10|line=add100
+ranis-gift|conv:mm:w nl:add:100|units=cm
+grouping-and-sharing|arr:add arr:div:lo arr:mul:lo|array=mul
+fun-at-the-fair|money:mid money:change money:big|
+data-handling|data:tally data:pic|
+[class-3]
+whats-in-a-name|data:tally data:pic|
+double-century|ten:3 ten:ex nl:more:10|ten=b10
+vacation-with-my-nani-maa|nl:add:100 bal:eq nl:more:10|line=add100
+house-of-hundreds-1|ten:3 nl:near:1000 nl:more:100|ten=b10
+raksha-bandhan|arr:mul:lo nl:hop:ks arr:add|array=mul
+fair-share|shade:part:mid nl:frac:lo shade:part|frac=one
+house-of-hundreds-2|nl:add:1000 ten:3 nl:more:100|ten=b10
+fun-at-class-party|arr:div:lo arr:div|array=mul
+filling-and-lifting|conv:kg+L:r conv:kg+L:w|units=kg,L
+give-and-take|bar:more:1000 nl:add:1000 bar:fewer:1000|bar=cmp
+time-goes-on|clock:five clock:one clock:el|clock
+the-surajkund-fair|money:big money:change|
+[class-4]
+pattern-around-us|pat:4 nl:seq pat:3|line=hop
+thousands-around-us|disc:4 nl:near:1000 disc:4:ren|disc=four
+sharing-and-measuring|shade:eq nl:frac shade:part|frac=one,cmp
+measuring-length|conv:km+cm conv:mm:r|units=km,cm
+the-cleanest-village|bar:rest:1000 bar:more:1000 nl:add:1000|bar=cmp
+weigh-it-pour-it|conv:kg+L conv:kg+L:r|units=kg,L
+equal-groups|arr:mul shift:mul10:w arr:fac|array=mul
+elephants-tigers-and-leopards|nl:round:100 nl:round:1000 bar:fewer:1000|line=round
+ticking-clocks-and-turning-calendar|clock:el clock:one|clock
+the-transport-museum|arr:div bar:times arr:mul|array=big
+data-handling|data:bar data:pic data:tally|
+[class-5]
+we-the-travellers-1|disc:5 disc:5:ren nl:near:1000|disc=four
+fractions|shade:eq shade:addu nl:mixed|frac=cmp,add
+we-the-travellers-2|nl:round:1000 bar:more:1000 bar:rest:1000|bar=cmp
+far-and-near|conv:km+cm conv:km+cm:e|units=km,cm
+the-dairy-farm|arr:mul bar:times shift:mul:w|array=big
+weight-and-capacity|conv:kg+L conv:kg+L:e|units=kg,L
+coconut-farm|arr:div bar:times|bar=unit
+racing-seconds|clock:24 clock:el clock:one|clock
+animal-jumps|nl:hop:any nl:lcm arr:fac|line=hop
+maps-and-locations|q1:pt q1:slide|q1
+data-through-pictures|data:bar:2 data:pic data:bar|
+[class-6]
+patterns-in-mathematics|nl:seq nl:nth pat:4|line=hop
+data-handling-and-presentation|data:bar data:tally data:pic|
+prime-time|arr:fac nl:lcm|array=mul
+fractions|shade:addu shade:eq nl:mixed|frac=add
+the-other-side-of-zero|nl:neg nl:add:neg nl:temp|line=neg
+[class-7]
+arithmetic-expressions|bal:eq|bal
+a-peek-beyond-the-point|disc:dec nl:dec:2 nl:roundd:1|disc=dec
+expressions-using-letter-numbers|nl:nth bal:eq|
+working-with-fractions|fxf shade:divu shade:share|frac=mul
+operations-with-integers|nl:add:neg nl:subn nl:neg|line=neg
+finding-common-ground|nl:lcm arr:fac|array=mul
+another-peek-beyond-the-point|shift:mul+div disc:dec:ren|slide
+connecting-the-dots|data:mean data:median data:bar|data=mean,dots
+finding-the-unknown|bal:one bal:two|bal
+[class-8]
+power-play|expo shift:sci|slide
+we-distribute-yet-things-multiply|tiles:exp|tiles=exp
+proportional-reasoning-1|ratio:rec bar:ratio ratio:scale|bar=unit
+fractions-in-disguise|pct:p+d+f ratio:whole ratio:pct|pct=grid,chg
+proportional-reasoning-2|rate:prop ratio:rate|ratio
+tales-by-dots-and-lines|data:mean data:median data:pie|data=mean,dots
+algebra-play|bal:both bal:two|bal
+[class-9]
+introduction-to-linear-polynomials|line:st nl:nth rate:dt|graph=line
+polynomials|tiles:fac shiftg:sq|graph=par
+number-systems|nl:root nl:roundd:01|line=round
+exploring-algebraic-identities|tiles:exp tiles:sq tiles:fac|tiles
+introduction-to-probability|shade:prob nl:likely|chance
+sequences-and-progressions|nl:nth nl:seq nl:seq:geo|line=hop
+understanding-data|data:median data:mean data:bar|data=mean,dots
+linear-equations-in-two-variables|line:st sys:show|graph=line
+[class-10]
+real-numbers|nl:lcm arr:fac|array=mul
+polynomials|shiftg:sq tiles:fac|graph=par
+pair-of-linear-equations-in-two-variables|sys sys:show|graph=sys
+quadratic-equations|tiles:fac tiles:sq|tiles
+arithmetic-progressions|nl:seq nl:nth|line=hop
+statistics|data:median data:mean|data=mean,dots
+probability|shade:prob nl:likely|chance
+[class-11]
+sets|venn|venn
+trigonometric-functions|uc:val uc:deg sine|graph=sine
+complex-numbers-and-quadratic-equations|vec:cpx|
+linear-inequalities|ineq:solve ineq|
+sequences-and-series|nl:seq:geo nl:nth nl:seq|line=hop
+straight-lines|line:st line:par|graph=line
+limits-and-derivatives|tan|calc=tan
+[class-12]
+application-of-derivatives|tan|calc=tan
+integrals|integ|calc=area
+vector-algebra|vec:tip vec:add+sub+scal|vec
 """
 def for_country(cc):
     sub = CC[cc]["subject"]; out = {}; g = None

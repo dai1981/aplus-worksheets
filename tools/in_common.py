@@ -158,6 +158,26 @@ IN_WORDS = [("Secondary 1", "Class 8"), ("Secondary 2", "Class 9"), ("Secondary 
             ("simultaneous linear equations", "pair of linear equations"), ("Simultaneous linear equations", "Pair of linear equations")]
 
 
+# Class 9 from 2026-27: CBSE syllabus 2026-27 and the new NCERT book Ganita Manjari -> sort, chapter (0: no chapter of its own), domain
+URL9 = "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf"
+C9 = {"coordinate-geometry": (1, 1), "introduction-to-linear-polynomials": (2, 2), "polynomials": (3, 2), "number-systems": (4, 3), "exploring-algebraic-identities": (5, 4), "circles": (6, 5), "area-and-perimeter": (7, 6),
+      "herons-formula": (8, 6), "introduction-to-probability": (9, 7), "sequences-and-progressions": (10, 8), "introduction-to-euclids-geometry": (11, 0), "lines-and-angles": (12, 0), "triangles": (13, 0),
+      "propositions-and-their-converses": (14, 9), "understanding-data": (15, 10), "statistics": (16, 10), "the-world-of-algorithms": (17, 11), "quadrilaterals": (18, 12), "linear-equations-in-two-variables": (19, 13), "surface-areas-and-volumes": (20, 14)}
+
+
+def class9(d):
+    """the 2026-27 numbering for a Class 9 unit"""
+    if d["slug"] not in C9: return d
+    sort, ch = C9[d["slug"]]; h = d["title"].split(":")[0]
+    d["sort"], d["standard_url"] = sort, URL9
+    if d["domain"] == "Statistics": d["domain"] = "Statistics and Probability"
+    d["standard_code"] = "Class 9, Ganita Manjari Chapter %d: %s" % (ch, h) if ch else "Class 9, CBSE Unit IV: %s" % h
+    d["seo_title"] = "%s Class 9 Worksheet with Answers (%s)" % (h, "Ganita Manjari Chapter %d" % ch if ch else "CBSE 2026-27")
+    old = {k: (re.sub(r"NCERT (Class 9 )?Chapter \d+", "Ganita Manjari Chapter %d" % ch if ch else "CBSE 2026-27", v) if isinstance(v, str) else v) for k, v in d.items() if k == "meta_desc"}
+    d.update(old); d["standard_text"] = d["standard_text"].replace("(summary of the CBSE syllabus)", "(summary of the CBSE Class IX Mathematics syllabus 2026-27)")
+    return d
+
+
 def indify(s):
     for a, b in IN_WORDS:
         s = s.replace(a, b)
@@ -196,6 +216,7 @@ def make(level, slug, sort, unit, chapter, title, short_title, std_text, meta, k
         "body_html": body, "faq": [{"q": indify(q), "a": indify(a)} for q, a in faq], "sets": sets,
         "pdf_url": "", "sort": sort, "updated": UPDATED,
     }
+    if level == 9: class9(unit_json)
     write_unit("in", "maths", "class-%d" % level, unit_json)
 
 

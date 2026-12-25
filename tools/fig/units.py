@@ -50,7 +50,15 @@ P = {
 PARA2 = {"de", "de-ch", "fr", "nl", "sv", "ko"}
 PARA1 = {"nb", "da"}
 RULES = """
-- coordinates-and-transformations@ca-on:5 triangles@in:10 angles@sg:3,my:3,tw:3 rotation@cn:5
+- coordinates-and-transformations@ca-on:5 angles@sg:3,my:3,tw:3 rotation@cn:5
+# India: the chapter names of Maths Mela, Ganita Prakash and Ganita Manjari
+SI triangles@in:10
+AP grandmothers-quilt@in:5
+CI area-and-perimeter@in:9
+TS a-tale-of-three-intersecting-lines@in:7 shapes-and-patterns@in:5
+TH quadrilaterals@in:9
+PD coordinate-geometry@in:10
+NB toy-joy@in:3 exploring-some-geometric-themes@in:8
 # area and perimeter
 A3 area@us:3,us-tx:3,ca-on:3,cn:3,br:3,br:4 area-with-square-units area-square-centimeters area-of-rectangles@ca-on:4 dikdortgenin-alani 
 AP area-perimeter-formulas area-and-perimeter-formulas area-and-perimeter@uk:4,ie:third-class,my:3,my:4,sg:3,sg:4,tw:4,ca-bc:5,ca-ab:5 perimeter-and-area@au:4,au:5,nz:5,nz:6,ng:3,ng:4,ng:5,za:3,th:4 area-of-rectangles area-units-and-rectangles perimetro-y-area@es:4,ar:4-grado,mx:4 perimetro-e-area@br:5 area@it:classe-quarta umfang-und-flaecheninhalt flaecheninhalt-und-umfang aires@fr:cm1,be-fr:p4 obwod-i-pole-prostokata chu-vi-va-dien-tich cevre-ve-alan cevre-ve-alan-iliskisi omtrek-en-oppervlakte@nl:groep-5,nl:groep-6,be-vl:leerjaar-3,be-vl:leerjaar-4 omkrets-och-area@se:4,se:5 omkrets-og-areal@no:5,no:6,dk:4,dk:5 rectangles@th:4 perimeter-area-and-volume@za:4,za:5,za:6 area-and-perimeter@uk:5,ie:fourth-class

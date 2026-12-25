@@ -2127,6 +2127,16 @@ function topic_defs($country = null, $subject = null) {
         // Class 9: Heron's Formula is the area of a triangle; Euclid's Geometry is points, lines and angles
         $d['area-and-perimeter']['in'] = substr($d['area-and-perimeter']['in'], 0, -1) . '|heron/';
         $d['angles']['in'] = substr($d['angles']['in'], 0, -1) . '|euclid/';
+        // Class 9 from 2026-27 (Ganita Manjari)
+        $gm = array(
+            'algebra' => '^introduction-to-linear-polynomials$|^exploring-algebraic-identities$|^sequences-and-progressions$',
+            'area-and-perimeter' => '^area-and-perimeter$', 'circles' => '^area-and-perimeter$',
+            'probability' => '^introduction-to-probability$', 'data-and-graphs' => '^understanding-data$',
+            'angles' => '^propositions-and-their-converses$', 'congruence-and-similarity' => '^propositions-and-their-converses$',
+            'factors-and-multiples' => '^the-world-of-algorithms$',
+        );
+        foreach ($gm as $k => $re) if (isset($d[$k])) $d[$k]['in'] = substr($d[$k]['in'], 0, -1) . '|' . $re . '/';
+        $d['coordinates-and-position']['out'] = substr($d['coordinates-and-position']['out'], 0, -1) . (strlen($d['coordinates-and-position']['out']) > 2 ? '|' : '') . '^propositions-/';
         // Classes 6-8 (Ganita Prakash chapter names)
         $gp = array(
             'factors-and-multiples' => '^prime-time$|common-ground|^number-play$',

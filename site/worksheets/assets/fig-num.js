@@ -8,7 +8,7 @@ var H=F.H,W=N.t,O=N.o||{},D=Math.PI/180,P=H.P,A=H.A,ln=H.ln,pg=H.pg,tx=H.tx,dot=
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function pick(a){return a[rnd(0,a.length-1)]}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
-function n(v,dp){var r=Math.pow(10,dp==null?6:dp),s=String(Math.round(Math.abs(v)*r+1e-9)/r),p=s.split(".");if(+p[0]>=(O.sep||1000))p[0]=p[0].replace(/\B(?=(\d{3})+$)/g,O.th||",");return(v<0&&/[1-9]/.test(p.join(""))?"−":"")+p.join(".")}
+function n(v,dp){var r=Math.pow(10,dp==null?6:dp),s=String(Math.round(Math.abs(v)*r+1e-9)/r),p=s.split(".");if(+p[0]>=(O.sep||1000))p[0]=O.lakh?p[0].replace(/(\d)(?=(\d\d)+\d$)/g,"$1,"):p[0].replace(/\B(?=(\d{3})+$)/g,O.th||",");return(v<0&&/[1-9]/.test(p.join(""))?"−":"")+p.join(".")}
 function m(k){var a=arguments;return String(W[k]==null?"["+k+"]":W[k]).replace(/\{(\d)\}/g,function(_,i){return a[+i+1]})}
 function g(a,b){a=Math.abs(a);return b?g(b,a%b):a}
 function fr(a,b,c){return(c?c+" ":"")+'<span class="fr"><span class="fn">'+a+'</span><span class="fd">'+b+"</span></span>"}
@@ -191,12 +191,13 @@ var SIL="#cfd5da",COP="#c98a5a",GLD="#e6c25a",CUR={
  aud:{s:"$",c:"c",coin:{5:[11.5,SIL],10:[13.5,SIL],20:[16,SIL],50:[18,SIL],100:[15.5,GLD],200:[13,GLD]},bill:{500:"#ecc9dd",1000:"#c3dcf2"},small:[[5,10,20],3,14,5],mid:[[5,10,20,50],8,37,5],big:[[5,10,20,50,100,200],22,95,5],change:[5,10,20,50,100,200]},
  eur:{s:"€",c:"c",coin:{1:[11,COP],2:[12,COP],5:[14,COP],10:[13.5,GLD],20:[15,GLD],50:[16.5,GLD],100:[16,"#dfe3e6"],200:[17.5,"#e9d18c"]},bill:{500:"#cfd6d4",1000:"#eab9ad",2000:"#b5cbe6"},small:[[1,2,5,10,20],6,38,1],mid:[[5,10,20,50],5,19,5],big:[[10,20,50,100,200,500],13,96,10],change:[5,10,20,50,100,200,500]},
  nzd:{s:"$",c:"c",coin:{10:[13,COP],20:[14,SIL],50:[16,SIL],100:[14.5,GLD],200:[17,GLD]},bill:{500:"#f1c39a",1000:"#b9d3ec"},small:[[10,20,50],3,14,10],mid:[[10,20,50,100],8,37,10],big:[[10,20,50,100,200,500],22,145,10],change:[10,20,50,100,200,500]},
- sgd:{s:"$",c:"¢",coin:{5:[11,GLD],10:[12.5,SIL],20:[14,SIL],50:[15.5,SIL],100:[17,"#dcc98a"]},bill:{200:"#d3c3e6",500:"#bfe0c4",1000:"#efb9b4",5000:"#b9d3ec"},small:[[5,10,20,50],3,19,5],mid:[[10,20,50,100],8,39,10],big:[[10,20,50,100,200,500],22,145,10],change:[10,20,50,100,200,500]}
+ sgd:{s:"$",c:"¢",coin:{5:[11,GLD],10:[12.5,SIL],20:[14,SIL],50:[15.5,SIL],100:[17,"#dcc98a"]},bill:{200:"#d3c3e6",500:"#bfe0c4",1000:"#efb9b4",5000:"#b9d3ec"},small:[[5,10,20,50],3,19,5],mid:[[10,20,50,100],8,39,10],big:[[10,20,50,100,200,500],22,145,10],change:[10,20,50,100,200,500]},
+ inr:{s:"₹",c:"p",coin:{100:[13,SIL],200:[15,SIL],500:[14,GLD],1000:[16,GLD],2000:[16.5,"#dcc98a"]},bill:{5000:"#a9dff0",10000:"#cdbfe6",20000:"#f7d774",50000:"#cfd3cf"},small:[[100,200,500,1000],6,29,100],mid:[[100,200,500,1000,2000,5000],36,99,100],big:[[1000,2000,5000,10000,20000,50000],13,96,1000],change:[100,200,500,1000,2000,5000],pay:[[5000,1200,4600,100],[10000,2300,9400,100],[10000,2300,9400,100]]}
 }[O.cur||"usd"];
 function cash(v){return v<100?v+CUR.c:CUR.s+Math.floor(v/100)+(v%100?"."+(v%100<10?"0":"")+v%100:"")}
 function coin(p,v,z){z=z||1;if(CUR.bill[v])return rc(p[0]-24*z,p[1]-13*z,48*z,26*z,CUR.bill[v],"#4f7a5a",2,3)+tx(p,CUR.s+v/100,INK,14*z);var c=CUR.coin[v];return ci(p,c[0]*z,c[1],"#6b5a45",2)+tx(p,v>=100?CUR.s+v/100:v+CUR.c,INK,(v>=10&&v<100?11:12)*z)}
 T.money=function(a){var k=a[0]||"small",use,t,cost,pay,q,ex;
- if(k!=="change"){var z=CUR[k];use=z[0];t=rnd(z[1],z[2])*z[3]}else{use=CUR.change;pay=pick([500,500,1000]);cost=rnd(pay===500?25:110,pay/5-8)*5;t=pay-cost}
+ if(k!=="change"){var z=CUR[k];use=z[0];t=rnd(z[1],z[2])*z[3]}else{use=CUR.change;if(CUR.pay){var py=pick(CUR.pay);pay=py[0];cost=rnd(py[1]/py[3],py[2]/py[3])*py[3]}else{pay=pick([500,500,1000]);cost=rnd(pay===500?25:110,pay/5-8)*5}t=pay-cost}
  var L=use.slice().reverse(),g0=[],r=t;L.forEach(function(v){while(r>=v){g0.push(v);r-=v}});q=cost?m("moChange",cash(cost),cash(pay)):m("moMake",cash(t));ex=(cost?m("exMoC",cash(pay),cash(cost),cash(t))+" ":"")+m("exMo",g0.map(cash).join(" + "),cash(t));
  function sum(l){return l.reduce(function(x,y){return x+y},0)}
  return{q:q,a:cash(t),s:{l:[]},ans:{l:g0},keep:1,ok:function(s){return sum(s.l)===t},ex:ex,sol:g0.map(function(v){return"c"+v}),h:function(){return[]},tap:function(s,k){if(k==="u")s.l=s.l.slice(0,-1);else if(s.l.length<20)s.l=s.l.concat(+k.slice(1))},

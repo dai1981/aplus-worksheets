@@ -1392,6 +1392,9 @@ P を点の関数に使うモジュール（gen_sg_maths_s3_angle_properties_of_
 1. number-systems ✓ 2. polynomials ✓ 3. coordinate-geometry ✓ 4. linear-equations-in-two-variables ✓ 5. introduction-to-euclids-geometry ✓ 6. lines-and-angles ✓
 7. triangles ✓ 8. quadrilaterals ✓ 9. circles ✓ 10. herons-formula ✓ 11. surface-areas-and-volumes ✓ 12. statistics ✓
 
+IN / Maths / Class 9 は 2026-27 から CBSE の新シラバスと NCERT Ganita Manjari：章番号・sort・standard_code・seo_title・standard_url は in_common.C9 と class9()（make が level 9 で自動。CBSE Unit IV の三角形・直線と角・ユークリッドは章番号を書かない）。新しい 8 単元は `python3 tools/gen_in_maths_c9_new.py [slug …]`：introduction-to-linear-polynomials exploring-algebraic-identities area-and-perimeter introduction-to-probability sequences-and-progressions propositions-and-their-converses understanding-data the-world-of-algorithms ✓
+IN / Maths の生成スクリプトを動かし直したら、`python3 tools/in_maths_own.py`（他国の動物・食べ物・スポーツ・地名・名前をインドのものに。"more" も）→ `python3 tools/apply_distractors.py` を実行する
+
 IN / Maths / Class 6–8（NCERT Ganita Prakash。1 単元 = 1 章。Class 7・8 は Part 1・2 に分かれ、章番号はパートごとに 1 から）— 生成スクリプトは `gen_in_maths_c6_*`・`c7_*`・`c8_*`。
 in_common.unit(level, part, chapter, slug, sort, strand, …, spec, R) で作る（part=0 は Class 6、spec は [(セット名, [(maker, 数)])] × 5）。standard_code は「Class 8, Ganita Prakash Part 2, Chapter 1: …」、standard_url は STD_URL_MID（NCERT textbook）、domain は strand N/A/G/M/D（Number／Algebra／Geometry／Mensuration／Data Handling）。sort は Part 1 → Part 2 の通し番号。
 unit() は全 maker を mid_ok で包む（MID_LEAKS で surf・backyard・sweets など他国の語を落とす、正解と同じ値の未約分の誤答（5/40 と 1/8）を落とす、a octagon → an octagon）。£ を書く UK の maker は in_common.rs()（£→₹、p→paise）。
