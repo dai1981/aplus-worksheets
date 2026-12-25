@@ -26,7 +26,9 @@ def load():
 
 
 _SP = [("colour", "color"), ("grey", "gray"), ("metre", "meter"), ("litre", "liter"), ("favourite", "favorite"), ("centre", "center"),
-       ("behaviour", "behavior"), ("neighbour", "neighbor")]
+       ("behaviour", "behavior"), ("neighbour", "neighbor"),
+       # New Zealand wording of the same distractor (tools/nz_sci_data.py SIMPLE)
+       ("mudskippers", "small fish"), ("creek", "stream"), ("eucalyptus", "lavender"), ("bushfire", "wildfire")]
 
 
 def _norm(c):
