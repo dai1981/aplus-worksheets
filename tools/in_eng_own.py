@@ -34,6 +34,15 @@ U = {
 KEEP = {"class-1/spelling-patterns", "class-3/spelling-patterns", "class-4/silent-letters", "class-1/homophones"}
 
 
+# Class 11-12: words left over from the US units
+HS = [("one food truck downtown", "one food cart in the market"), ("potholes downtown", "potholes in the market"), ("stadium is downtown", "stadium is by the river"), ("by ten cents", "by two rupees"), ("quarterback", "cricketer"),
+      ("The senate voted", "The House voted"), ("senator", "minister"), ("senators", "ministers"), ("movies", "films"), ("movie", "film"), ("a stoplight", "a traffic light"), ("one stoplight", "one traffic light"), ("cold apartment", "cold room"),
+      ("her car and her apartment", "her car and her flat"), ("parking lots", "car parks"), ("parking lot", "car park"), ("Call 911", "Call 112"), ("cafeteria", "canteen"), ("high school student", "senior secondary student"), ("a high school", "a school"),
+      ("teens", "teenagers"), ("closet", "cupboard"), ("pop quiz", "surprise test"), ("vacation", "holiday"), ("free candy", "free sweets"), ("city council", "municipal council"), ("1863", "1857"), ("up the canyon", "up the hillside"), ("Mom", "Mum"),
+      ("After the blizzard buried the cars", "After the rain flooded the whole street"), ("Looks like a little snow", "Looks like a little water"), ("a huge amount of snow", "a huge amount of water"), ("to see the snow", "to see the rain"), ("stared at the snow", "stared at the rain"),
+      ("the frozen lake", "the silent lake"), ("Kenji", "Kabir"), ("Imani", "Ishita"), ("Rosa", "Roshni"), ("Nora", "Noor"), ("Kim", "Rao"), ("Ms. Park", "Ms Pillai"), ("Ms. Rivera", "Ms Rawat"), ("Mr. Rao", "Mr Rao"), ("Mr. Kim", "Mr Rao")]
+
+
 def sub(t, a, b):
     t = re.sub(r"(?<![\w’'-])%s(?![\w-])" % re.escape(a), b, t)
     if a[0].islower():
@@ -73,7 +82,7 @@ def er(d):
 
 
 def conv(t, u):
-    for a, b in U.get(u, []) + ([] if u in KEEP else ALL) + NAMES: t = sub(t, a, b)
+    for a, b in U.get(u, []) + (HS if u[:8] in ("class-11", "class-12") else []) + ([] if u in KEEP else ALL) + NAMES: t = sub(t, a, b)
     return t
 
 
