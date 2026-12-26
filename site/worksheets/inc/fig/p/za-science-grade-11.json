@@ -277,7 +277,6 @@
   "photosynthesis": {
    "q": [
     "s:0",
-    "gr:read",
     "s:1",
     "s:2",
     "s:3",
@@ -452,7 +451,6 @@
   "cellular-respiration": {
    "q": [
     "s:0",
-    "ef",
     "s:1",
     "s:2",
     "s:3",
@@ -791,7 +789,6 @@
   "population-ecology": {
    "q": [
     "s:0",
-    "gr:read+odd",
     "s:1",
     "s:2",
     "s:3",
@@ -1587,7 +1584,7 @@
       0,
       50,
       0.1,
-      "R"
+      "rand"
      ],
      "f": "Math.round(3*a*b*10)/10",
      "k2": [
@@ -1704,14 +1701,14 @@
     },
     {
      "k": "fm",
-     "q": "The electronegativity of {a} is given with H = 2,1. How large is the difference ΔEN?",
+     "q": "How large is the difference in electronegativity (ΔEN) in the bond {a}?",
      "v": {
       "a": [
-       "C (2.5)",
-       "N (3.0)",
-       "O (3.5)",
-       "F (4.0)",
-       "Cl (3.0)"
+       "H–C",
+       "H–N",
+       "H–O",
+       "H–F",
+       "H–Cl"
       ]
      },
      "x": [
@@ -1721,12 +1718,15 @@
       0.1,
       ""
      ],
-     "f": "Math.round((parseFloat(a.replace(/[^0-9.]/g,\"\"))-2.1)*10)/10",
+     "f": "({\"H–C\":0.4,\"H–N\":0.9,\"H–O\":1.4,\"H–F\":1.9,\"H–Cl\":0.9})[a]",
      "k2": [
-      "H = 2,1",
-      "{a}"
+      "H 2,1",
+      "C 2,5",
+      "N and Cl 3,0",
+      "O 3,5",
+      "F 4,0"
      ],
-     "e": "Subtract 2,1: {x}"
+     "e": "Large value minus 2,1 gives {x}."
     },
     {
      "k": "sort",
