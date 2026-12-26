@@ -8,7 +8,7 @@ You will hardly find a 5c coin in a purse nowadays. South Africa stopped making 
 
 ## Big coin, big value?
 
-Not at all. The brown 50c coin is not small, but it buys less than the R1. And one R5 is worth more than four R1 coins. Children count *coins* before they count *value*. Ask, "Would you like these four coins or this one?" and lay down four R1s next to a R5.
+Not at all. The brown 50c coin is not small, but it buys less than the R1. And one R5 is worth more than four R1 coins. Children count *coins* before they count *value*. Ask, "Would you like these four coins or this one?" and lay down four R1s next to an R5.
 
 !rand 1 1 1 1 5 | Four coins make R4. One coin makes R5.
 

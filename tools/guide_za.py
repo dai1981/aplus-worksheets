@@ -98,7 +98,9 @@ def ry(a, cap, fig):
         else: v = [int(q) for q in z.split("+")]; n = sum(v); gap = [sum(v[:i]) for i in range(1, len(v))]
         x = 24; c = 0
         for i in range(n):
-            if i in gap: x += 24
+            if i in gap:
+                x += 24; m = ([q for q in gap if q > i] or [n])[0] - i
+                if x + 42 * (m - 1) > 480: y += 44; x = 24; c = 0
             elif c == 10: y += 44; x = 24; c = 0
             if x > 480: y += 44; x = 24; c = 0
             s += pic(k, x, y, .92); c += 1
