@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """ZA Maths: words from other countries -> South African ones (run after the gen_za_maths_* scripts and more_build.py, then apply_distractors.py)."""
 import base64, glob, gzip, json, os, re
+from fractions import Fraction
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W = [(r"a lorry", "a truck"), (r"lorries", "trucks"), (r"lorry", "truck"), (r"cuboids", "rectangular prisms"), (r"cuboid", "rectangular prism"), (r"mum", "mom"), (r"mum’s", "mom’s"),
      (r"minibeasts", "goggas"), (r"minibeast", "gogga"), (r"jumper", "jersey"), (r"durian", "mango"), (r"a beaver has 30 sticks in its dam", "a hamerkop has 30 sticks in its nest"), (r"salmon", "trout"), (r"snoek", "trout"), (r"loons", "flamingos"), (r"a loon", "a flamingo"), (r"loon", "flamingo"), (r"creek", "stream"), (r"granola bars", "muesli bars"), (r"granola bar", "muesli bar"), (r"field trips", "school outings"), (r"field trip", "school outing"), (r"lacrosse", "netball"), (r"snowstorm", "sandstorm"), (r"elevator", "lift"), (r"an elevator", "a lift")]
@@ -23,7 +24,15 @@ FILE = [""]
 NW = "one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety"
 
 
+def recur(m):
+    """0,333333 or 7,33333 in a choice -> a fraction."""
+    v = float(m.group(1) + "." + m.group(2)); f = Fraction(v).limit_denominator(12)
+    if abs(float(f) - v) > 2e-5 or f.denominator == 1: return m.group(0)
+    return "<span class='fr'><span class='fn'>%d</span><span class='fd'>%d</span></span>" % (f.numerator, f.denominator)
+
+
 def conv(t):
+    if "decimal" not in FILE[0]: t = re.sub(r"(?<![\d,])(\d+),(\d{5,})(?![\d…])", recur, t)
     t = re.sub(r"\bhundred (?=(?:%s)\b)" % NW, "hundred and ", t); t = re.sub(r"\bthousand (?=(?:%s)(?:-\w+)?\b(?! hundred))" % NW, "thousand and ", t)   # number names with "and"
     for a, b in SPECIAL: t = t.replace(a, b)
     for a, b in W:
