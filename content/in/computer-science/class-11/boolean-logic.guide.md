@@ -39,14 +39,14 @@ Give every gate a column of its own: A + B, C̅, and only then Q. In the board e
 
 ## De Morgan, told in a canteen
 
-The cook says: “It is not true that there is dosa **and** vada today.” What follows? At least one of them is missing: no dosa **or** no vada. The bar is broken in the middle and the sign below it turns round.
+The cook says: “It is not true that there is dosa **and** vada today.” What follows? At least one of them is missing: no dosa **or** no vada. In the notebook you draw one long bar over the whole bracket; here we write NOT in front of it. The long bar is broken in the middle and the sign below it turns round.
 
 | Law | In words |
-| (A · B)̅ = A̅ + B̅ | not both means one of them is missing |
-| (A + B)̅ = A̅ · B̅ | neither of the two |
+| NOT (A · B) = A̅ + B̅ | not both means one of them is missing |
+| NOT (A + B) = A̅ · B̅ | neither of the two |
 
 ::: Prove it as the examiner wants it
-? Show with a truth table that (A · B)̅ = A̅ + B̅.
+? Show with a truth table that NOT (A · B) = A̅ + B̅.
 For AB = 00, 01, 10, 11 the product A · B is 0, 0, 0, 1; so the left side is 1, 1, 1, 0.
 A̅ is 1, 1, 0, 0 and B̅ is 1, 0, 1, 0; so the right side is 1, 1, 1, 0.
 = both columns agree in all four rows, and that is the proof
@@ -80,7 +80,7 @@ First input: A · B. Second input: C̅.
 
 ## Everything from NAND
 
-Tie both inputs of a NAND together and you have a NOT, since (A · A)̅ = A̅. A NAND followed by this NOT is an AND. An OR can be made from three NANDs, by De Morgan. This is why NAND and NOR are called **universal gates**. A factory can produce a single kind of gate in large numbers and build a whole processor out of it.
+Tie both inputs of a NAND together and you have a NOT, since NOT (A · A) = A̅. A NAND followed by this NOT is an AND. An OR can be made from three NANDs, by De Morgan. This is why NAND and NOR are called **universal gates**. A factory can produce a single kind of gate in large numbers and build a whole processor out of it.
 
 ## Where Python meets the same laws
 

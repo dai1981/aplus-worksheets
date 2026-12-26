@@ -2,7 +2,7 @@
 
 Up to now your programs have walked straight on. **Flow of control** is about the other possibilities: turning off (selection) and going round in a circle (iteration). In Class XI it is the part from which practical tests take their first question. The syllabus even names the exercises: the absolute value, sorting three numbers, divisibility, a pattern, the sum of a series, a factorial. Here are all six, each with the thought behind it.
 
-## 1. The absolute value
+## The absolute value
 
 ```py
 n = -14
@@ -15,7 +15,7 @@ print(n)
 
 An `if` without `else` is enough, for a positive number should simply stay as it is. Test it with a negative number, a positive one and 0.
 
-## 2. Three numbers in order
+## Three numbers in order
 
 You may be tempted to write six cases. Think instead of three children who line up by height: whenever two neighbours stand wrongly, they change places.
 
@@ -34,7 +34,7 @@ print(a, b, c)
 
 Three separate `if`s, no `elif`: every comparison has to happen. After the second one the largest stands at the end; the third puts the other two in order.
 
-## 3. Divisible or not
+## Divisible or not
 
 ```py
 n = 56
@@ -50,7 +50,7 @@ by both
 
 The strictest question comes first. If you begin with `or`, “by both” is never reached.
 
-## 4. A pattern
+## A pattern
 
 ```py
 for i in range(1, 5):
@@ -67,7 +67,7 @@ for i in range(1, 5):
 
 Before writing, make a table for the paper: row number i, spaces 4 − i, numbers from 1 to i. The outer loop counts rows, the inner one fills a row, and the empty `print()` ends it. If the table is right, the program writes itself.
 
-## 5. The sum of a series
+## The sum of a series
 
 Find 1 + x + x² + … up to xⁿ.
 
@@ -87,7 +87,7 @@ There are n + 1 terms, since the 1 in front is x⁰. The next term is made from 
 
 If the signs alternate, 1 − x + x² − …, multiply `term` by `-x` instead. One character, a new series.
 
-## 6. The factorial
+## The factorial
 
 ::: Trace 5!
 ? `f = 1`, then `for i in range(2, 6): f *= i`. Which values does f take?
