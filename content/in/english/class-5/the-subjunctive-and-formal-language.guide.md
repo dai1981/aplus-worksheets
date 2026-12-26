@@ -68,7 +68,7 @@ You have been speaking the subjunctive without knowing it: *Long **live** India!
 5. **What** has happened – **what follows from it** – **what you ask for**
 6. *Yours faithfully,* and your full name
 
-CBSE and other boards want exactly this from Class 6 on, and it is worth starting now.
+You will write letters like this all through the middle school and in the board exams, so it is worth starting now.
 
 ## Too much of the good thing
 
