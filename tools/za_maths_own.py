@@ -33,6 +33,7 @@ def recur(m):
 
 def conv(t):
     if "decimal" not in FILE[0]: t = re.sub(r"(?<![\d,])(\d+),(\d{5,})(?![\d…])", recur, t)
+    t = re.sub(r"(ways can \d+ [a-z]+) are ", r"\1 be ", t)
     t = re.sub(r"\bhundred (?=(?:%s)\b)" % NW, "hundred and ", t); t = re.sub(r"\bthousand (?=(?:%s)(?:-\w+)?\b(?! hundred))" % NW, "thousand and ", t)   # number names with "and"
     for a, b in SPECIAL: t = t.replace(a, b)
     for a, b in W:
