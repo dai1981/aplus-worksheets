@@ -31,7 +31,7 @@ In Filipino conversation *Kasi umulan* is a fine answer to *Bakit?* In a written
 
 ## A long sentence is not a run-on
 
-*On Saturday mornings my grandmother sells rice cakes in front of the church.* Fourteen words, one subject, one verb. Good! A run-on can be very short: *I ran I fell.* <!--wrong-->
+*On Saturday mornings my grandmother sells rice cakes in front of the church.* Thirteen words, one subject, one verb. Good! A run-on can be very short: *I ran I fell.* <!--wrong-->
 
 ## Four ways to repair a crash
 
