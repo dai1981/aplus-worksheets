@@ -102,6 +102,7 @@ def boxed(x, y, w, h, k, lines, size=14):
 
 def flow(a, cap, fig):
     it = [part(x) for x in " ".join(a).split(";")]; n = len(it); w = {2: 150, 3: 104, 4: 80}[n]; g = 32 if n < 4 else 24
+    if n == 4 and max(len(z) for k, t in it for z in t.replace("_", " ").split()) > 9: return cycle(a, cap, fig, False)      # long words: two rows
     L = [wrap(t, int(w / 8.2)) for k, t in it]; ic = any(k for k, t in it)
     h = 17 * max(map(len, L)) + (72 if ic else 22); s = ""
     for i, (k, t) in enumerate(it):
@@ -111,7 +112,7 @@ def flow(a, cap, fig):
     return fig(s, n * w + (n - 1) * g + 6, h + 6, "steps: " + ", then ".join(t.replace("_", " ") for k, t in it), cap)
 
 
-def cycle(a, cap, fig):
+def cycle(a, cap, fig, close=True):
     """3 to 8 boxes that go around clockwise (4: 2 x 2, 5 and 6: 3 on top, 7 and 8: around a square)"""
     it = [part(x) for x in " ".join(a).split(";")]; n = len(it); W = 366
     c = 2 if n in (3, 4) else 3; w = 142 if c == 2 else 98; g = (W - 6 - c * w) / (c - 1)
@@ -120,7 +121,7 @@ def cycle(a, cap, fig):
     P = {3: [(.5, 0), (1, 1), (0, 1)], 4: [(0, 0), (1, 0), (1, 1), (0, 1)], 5: [(0, 0), (1, 0), (2, 0), (2, 1), (0, 1)], 6: [(0, 0), (1, 0), (2, 0), (2, 1), (1, 1), (0, 1)],
          7: [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (0, 2), (0, 1)], 8: [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (1, 2), (0, 2), (0, 1)]}[n]
     P = [(X(i), Y(j)) for i, j in P]; s = ""
-    for i in range(n):   # arrows between the boxes: from edge to edge
+    for i in range(n if close else n - 1):   # arrows between the boxes: from edge to edge
         (x1, y1), (x2, y2) = P[i], P[(i + 1) % n]
         if abs(y1 - y2) < 1:
             q = 1 if x2 > x1 else -1; s += arrow(x1 + q * (w / 2 + 4), y1, x2 - q * (w / 2 + 4), y2, COL["O"], 4)
@@ -128,7 +129,7 @@ def cycle(a, cap, fig):
             q = 1 if y2 > y1 else -1; s += arrow(x1 + (x2 - x1) * .4, y1 + q * (h / 2 + 4), x2 - (x2 - x1) * .25, y2 - q * (h / 2 + 4), COL["O"], 4)
     for (x, y), (k, t), l in zip(P, it, L):
         s += boxed(x, y, w, h, k, l, 14 if c == 2 else 13)
-    return fig(s, W, max(y for x, y in P) + h / 2 + 3, "cycle: " + ", then ".join(t.replace("_", " ") for k, t in it) + ", then again " + it[0][1].replace("_", " "), cap)
+    return fig(s, W, max(y for x, y in P) + h / 2 + 3, ("cycle: " if close else "steps: ") + ", then ".join(t.replace("_", " ") for k, t in it) + (", then again " + it[0][1].replace("_", " ") if close else ""), cap)
 
 
 def draw(a, cap, fig):
