@@ -16,7 +16,7 @@ NEED = ["country", "subject", "grade", "slug", "title", "short_title", "domain",
 BAD = [(re.compile(r"(?<![\d.,/])\b1 (minutes|hours|pencils|marks|apples|books|days|cups)\b"), "singular after 1"),
        (re.compile(r"\.\.(?!\.)"), "double period"),
        (re.compile(r"\b\d{1,2}:6\d\b"), "time like 9:60"),
-       (re.compile(r"\d[.,](?=\d{20})\d*(?:0{8,}[1-9]|9{8,})"), "a float with all its digits")]
+       (re.compile(r"\d[.,]\d{20,}"), "a float with all its digits (python3 tools/fix_floats.py)")]
 
 
 def text(s):
@@ -42,6 +42,9 @@ def main():
         for k in NEED:
             if not u.get(k):
                 errs.append("%s: missing %s" % (rel, k))
+        for k in ("title", "seo_title", "short_title", "domain", "standard_code", "standard_text", "meta_desc", "key_big", "key_sub"):
+            if not isinstance(u.get(k) or "", str) or (k == "domain" and len(u.get(k) or "") > 120):
+                errs.append("%s: %s is not a short text" % (rel, k))
         for k in ("title", "seo_title", "short_title", "meta_desc", "key_big", "key_sub"):
             if re.search(r"</?(sup|sub|span|b|i|br|em|strong)\b", u.get(k) or ""):
                 errs.append("%s: HTML tag in %s (shown as plain text)" % (rel, k))

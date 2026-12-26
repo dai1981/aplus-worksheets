@@ -3760,6 +3760,12 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - リンクは自動：算数トップ（学年の上）・学年・角度の単元のページに `angle3d_card()`（国の .py の grades・units）。`#3d-場面` でその場面が開く。サイトマップにも入る
 - 国を足す：近い国の .py をコピー → 場面・本文・FAQ を書き直す → COUNTRIES に足す → build.py → 絵（assets/a3/{国}-{場面}.webp と {国}-og.jpg）。angle3d.js・css を変えたら inc/angle3d.php の ANGLE3D_VER を上げる
 
+## スマホ幅のはみ出し（2026-12-26 に全部のページを 360px で測って直した）
+
+- 表は `sn-table` に min-width を付けない（600px 以下では表だけが横にスクロールする）。長い単語は枠の中で折る（ws.css の overflow-wrap・hyphenate-limit-chars）。grid の列は `minmax(0,1fr)`
+- 問題に計算機の生の数字（21.333333333333332149…）が残ったら check.py がエラーにする → `python3 tools/fix_floats.py`
+- 文字の欄（domain など）に辞書やリストが入っても check.py がエラーにする
+
 ## 触ってはいけないもの
 
 - `site/worksheets/inc/secret.php`（サーバーにだけある鍵。リポジトリに入れない）

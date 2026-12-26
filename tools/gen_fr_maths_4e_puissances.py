@@ -98,7 +98,7 @@ def S(m, e):
 
 def s4():
     k = R.choice(["big", "small", "lire", "pasbonne"])
-    m = Fr(R.randint(11, 999), 100)
+    m = Fr(R.randint(101, 999), 100)
     if m * 10 % 1 == 0 and R.random() < 0.5:
         m = Fr(R.randint(11, 99), 10)
     e = R.randint(3, 8) if k in ("big", "lire") else R.randint(-7, -2)

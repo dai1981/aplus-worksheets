@@ -6,7 +6,7 @@
 *{box-sizing:border-box;}
 body{margin:0;background:#fff;color:#222;
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
- font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%;}
+ font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%;overflow-wrap:break-word;}/* a very long word breaks instead of leaving the box */
 a{color:#0b6b3a;}
 img,svg{max-width:100%;}
 
@@ -130,7 +130,7 @@ img,svg{max-width:100%;}
 .sn-wrap .sn-ex-s{font-size:16px;line-height:1.7;margin:0 0 8px;}
 .sn-wrap .sn-ex-a{font-size:19px;font-weight:800;color:#006633;border-top:2px dashed #d8d0c4;padding-top:10px;margin:10px 0 12px;}
 .sn-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 24px;}
-table.sn-table{border-collapse:collapse;width:100%;min-width:460px;background:#fff;font-size:15.5px;}
+table.sn-table{border-collapse:collapse;width:100%;background:#fff;font-size:15.5px;}
 table.sn-table.sn-sm{min-width:0;}
 .sn-q table.sn-table,.sn-solved table.sn-table{min-width:0;width:max-content;max-width:100%;display:block;overflow-x:auto;}/* a table in a question scrolls by itself, not the page */
 @media(max-width:520px){table.sn-table.sn-sm th,table.sn-table.sn-sm td{padding:8px 9px;font-size:14.5px;}}
@@ -138,6 +138,12 @@ table.sn-table th{background:#006633;color:#fff;font-weight:700;text-align:left;
 table.sn-table td{padding:9px 12px;border:1px solid #ddd6c9;line-height:1.55;}
 table.sn-table tbody tr:nth-child(odd){background:#f5faf6;}
 table.sn-table td:first-child{font-weight:700;color:#0b4a2c;}
+/* phones: a table fits the screen; one that still cannot shrink scrolls by itself, never the page */
+@media(max-width:600px){
+ table.sn-table{display:block;overflow-x:auto;max-width:100%;}
+ .sn-tw>table.sn-table{display:table;overflow:visible;max-width:none;}
+ table.sn-table th,table.sn-table td{padding:8px 9px;font-size:14.5px;}
+}
 .sn-fig{margin:18px 0 24px;text-align:center;}
 .sn-fig svg{max-width:100%;height:auto;}
 .g-mk{margin:0;display:flex;flex-wrap:wrap;gap:8px 9px;align-items:flex-start;justify-content:center;background:#fffdf8;border:1px solid #e6ddcb;border-radius:12px;padding:16px 12px;font-size:19px;line-height:1.35;}   /* a sentence with labels (tools/guide_ela.py) */
@@ -269,8 +275,9 @@ mark.g-h1{background:#ffe9a8;color:inherit;padding:0 2px;border-radius:3px;}mark
 .sn-q .qfig svg{max-width:300px;max-height:220px;height:auto;display:block;margin:0 auto;}
 .sn-q .qfig svg[data-pf='lg']{max-width:min(440px,100%);max-height:300px;}   /* graphs, protractors, rulers: keep labels readable */
 .sn-q .qfig svg.nv{max-width:min(600px,100%);max-height:480px;}   /* picture puzzles (11+ non-verbal reasoning) */
-.sn-choices{display:grid;gap:10px;}
-.sn-choices.sn-c2{grid-template-columns:1fr 1fr;}
+.sn-choices{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);}
+.sn-choices.sn-c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.sn-q,.sn-choices button,.sn-fb{overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:24 6 6;}/* siebenhundertneunundzwanzigtausend… breaks inside the card */
 .sn-choices button{display:block;width:100%;text-align:center;font:inherit;font-size:20px;font-weight:700;color:#222;background:#fff;
  border:3px solid #cfc7ba;border-radius:12px;padding:13px 12px;cursor:pointer;line-height:1.4;position:relative;overflow:visible;}
 .sn-choices.sn-c2 button{padding:15px 8px;}
@@ -318,15 +325,17 @@ mark.g-h1{background:#ffe9a8;color:inherit;padding:0 2px;border-radius:3px;}mark
 .rv-box a{font-weight:700;color:#006633;}
 .rv-box span{font-size:13px;font-weight:700;color:#8a5200;white-space:nowrap;}
 
+@media(max-width:600px){.kj-tbl{display:block;overflow-x:auto;max-width:100%;}.kj-scroll .kj-tbl{display:table;overflow:visible;max-width:none;}.mx-tabs a{min-width:0;overflow-wrap:anywhere;hyphens:auto;}}
+
 /* ---------- scores ---------- */
 .sp-wrap{border:2px solid #ddd6c9;border-radius:12px;background:#fafaf7;padding:14px 16px;margin:0 0 20px;}
 .sp-wrap .h{font-size:13px;font-weight:800;color:#5b5249;margin:0 0 8px;text-transform:uppercase;letter-spacing:.05em;}
 .sp-bar{display:flex;align-items:center;gap:10px;}
-.sp-segs{display:flex;gap:4px;flex:1 1 auto;min-width:96px;}
+.sp-segs{display:flex;gap:4px;flex:1 1 auto;min-width:0;overflow:hidden;}
 .sp-segs i{display:block;flex:1 1 0;height:10px;border-radius:3px;background:#e3ded4;overflow:hidden;}
 .sp-segs i b{display:block;height:100%;background:#006633;border-radius:3px;}
 .sp-segs i.part b{background:#79b992;}
-.sp-num{font-size:13px;font-weight:800;color:#4a4238;white-space:nowrap;min-width:64px;text-align:right;}
+.sp-num{font-size:13px;font-weight:800;color:#4a4238;min-width:64px;max-width:55%;line-height:1.3;text-align:right;}
 .sp-row{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;}
 .sn-wrap .sp-total{font-size:15px;font-weight:700;color:#41382f;line-height:1.6;margin:0;}
 .sp-total b{font-size:26px;color:#006633;margin:0 .1em;}
@@ -516,7 +525,8 @@ ul.sn-links li a[aria-current="page"]{background:#006633;color:#fff;border-color
 @media(max-width:600px){
   .lv{padding:14px 12px;}
   .sn-wrap .lv-title{font-size:21px;}
-  .lv-cnt b{font-size:23px;}
+  .lv-cnt b{font-size:23px;}.sn-wrap .lv-cnt{flex:0 1 auto;max-width:92px;}.lv-head>div{min-width:0;}
+  .lv-sub,.lv-title{hyphens:auto;overflow-wrap:anywhere;}
   .lv-mk small{font-size:10.5px;}.lv-mk small .c{display:none;}.lv-mk.lo small{margin-top:22px;}
   .lv-track{padding-bottom:64px;}.lv-ends{margin-top:0;}
   .lv-ladder li{grid-template-columns:30px minmax(0,1fr) auto auto;gap:8px;padding:5px 6px;}

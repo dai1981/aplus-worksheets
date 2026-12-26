@@ -2123,7 +2123,7 @@ function site_header($crumbs) {
     echo '<a class="ws-brand" href="' . h(SITE_HOME) . '">' . brand_svg() . '<span>' . h(SITE_NAME) . '</span></a>';
     $ic = function ($d) { return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="' . $d . '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
     $wl = T('worksheets');
-    $ws = ($ul === 'en' || $ul === 'en-GB') ? 'Quizzes' : $wl;
+    $ws = strpos($ul, 'en') === 0 ? 'Quizzes' : (in_array(strtok($ul, '-'), array('de', 'fr', 'es', 'it', 'pt', 'nl', 'pl', 'sv', 'nb', 'da', 'id'), true) ? 'Quiz' : $wl);
     // quizzes & worksheets: a sheet with a check; study room: people studying together; progress: a rising line
     echo '<a class="ws-top-link ws-tb" href="' . h(home_link()) . '" title="' . h($wl) . '">' . $ic('M6 3h9l4 4v14H6zM14 3v5h5M9 14l2.2 2.2L16 11.5') . '<span class="l">' . h($wl) . '</span><span class="s">' . h($ws) . '</span></a>';
     $sr = study_room($ul);
@@ -2145,7 +2145,13 @@ function site_header($crumbs) {
 function study_room($ul) {
     $m = array('ja' => array('ja', 'みんなで自習', 'オンライン自習室'), 'zh-CN' => array('zh', '一起自习', '在线自习室'), 'zh-TW' => array('tw', '一起讀書', '線上自習室'),
                'ko' => array('ko', '함께 공부', '온라인 스터디룸'), 'vi' => array('vi', 'Học cùng nhau', 'Phòng tự học online'), 'id' => array('id', 'Belajar bareng', 'Ruang belajar online'));
-    $r = isset($m[$ul]) ? $m[$ul] : array('en', 'Study together', 'Online study room');
+    // the room itself speaks these six languages and English; the button still speaks the language of the page
+    $m2 = array('de' => array('Lernraum', 'Online-Lernraum'), 'fr' => array('Salle d’étude', 'Salle d’étude en ligne'), 'es' => array('Sala de estudio', 'Sala de estudio en línea'),
+                'it' => array('Sala studio', 'Sala studio online'), 'pt' => array('Sala de estudo', 'Sala de estudo online'), 'nl' => array('Samen leren', 'Online studieruimte'),
+                'pl' => array('Pokój nauki', 'Pokój nauki online'), 'sv' => array('Plugga ihop', 'Studierum online'), 'nb' => array('Lær sammen', 'Studierom på nett'),
+                'da' => array('Lær sammen', 'Online studierum'), 'tr' => array('Çalışma odası', 'Çevrimiçi çalışma odası'), 'th' => array('อ่านด้วยกัน', 'ห้องอ่านหนังสือออนไลน์'));
+    $b = strtolower(strtok($ul, '-'));
+    $r = isset($m[$ul]) ? $m[$ul] : (isset($m2[$b]) ? array('en', $m2[$b][0], $m2[$b][1]) : array('en', 'Study together', 'Online study room'));
     return array('/studyroom/?hl=' . $r[0], $r[1], $r[2]);
 }
 

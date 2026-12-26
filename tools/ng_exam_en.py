@@ -77,7 +77,7 @@ def U(slug, dom, title, kb, ks, std, fn, text, short=None):
     return dict(slug=slug, dom=dom, title=title, short=short or title, kb=kb, ks=ks, std=std, src=[], fn=fn, fshare=1.0, text=text)
 
 
-LEX, STR, ORAL, COMP = "Lexis", "Structure", "Spelling and Punctuation", "Comprehension"
+LEXIS, STR, ORAL, COMP = "Lexis", "Structure", "Spelling and Punctuation", "Comprehension"
 
 
 def _syn():
@@ -160,9 +160,9 @@ def lexis_structure():
 
 def units(exam, sect):
     vr = [
-        U("vocabulary-nearest-in-meaning", LEX, "Vocabulary: Nearest in Meaning", "Put each option into the sentence", "Replace the word with each option; the one that keeps the meaning is the answer. The opposite is often a trap.",
+        U("vocabulary-nearest-in-meaning", LEXIS, "Vocabulary: Nearest in Meaning", "Put each option into the sentence", "Replace the word with each option; the one that keeps the meaning is the answer. The opposite is often a trap.",
           "Lexis: words and expressions nearest in meaning to a given word.", _syn(), TX["syn"]),
-        U("vocabulary-opposite-in-meaning", LEX, "Vocabulary: Opposite in Meaning", "Say the meaning, then reverse it", "Decide what the word means, then choose the option that means the reverse. A synonym is often a trap.",
+        U("vocabulary-opposite-in-meaning", LEXIS, "Vocabulary: Opposite in Meaning", "Say the meaning, then reverse it", "Decide what the word means, then choose the option that means the reverse. A synonym is often a trap.",
           "Lexis: words and expressions opposite in meaning to a given word.", _ant(), TX["ant"]),
         U("concord", STR, "Concord", "Find the real subject first", "Singular subject, singular verb; plural subject, plural verb. Watch each, either, neither, along with and amounts.",
           "Structure: subject–verb concord, pronoun agreement and determiners.", [(4, own(C.sva)), (3, own(C.sva_error)), (1.5, own(C.det_fill)), (1, en("ps_3sg")), (1, en("was_were")), (1, en("poss_det"))], TX["concord"]),
@@ -176,7 +176,7 @@ def units(exam, sect):
           "Lexis and structure: choosing the word or form that best completes a sentence.", lexis_structure(), TX["struct"]),
         U("spelling-and-punctuation", ORAL, "Spelling and Punctuation", "Learn misspelt words by pattern", "Watch double letters, ie/ei, silent letters and endings; use capital letters, commas and apostrophes correctly.",
           "Spelling of commonly misspelt words and punctuation.", scale(cap(EN1.spelling), 6) + scale(cap(EN1.punctuation), 4) + [(1, en("ing_spell")), (0.6, en("plural"))], TX["spell"]),
-        U("idioms-and-figures-of-speech", LEX, "Idioms and Figures of Speech", "Idioms do not mean what the words say", "Choose the meaning that fits the whole sentence; know simile, metaphor, personification and homophones.",
+        U("idioms-and-figures-of-speech", LEXIS, "Idioms and Figures of Speech", "Idioms do not mean what the words say", "Choose the meaning that fits the whole sentence; know simile, metaphor, personification and homophones.",
           "Lexis: idioms, figures of speech, homophones and word formation.", scale(cap(EN2.figurative_language), 5) + scale(cap(EN2.homophones), 3) + scale(cap(EN2.prefixes_and_suffixes), 2) + [(0.8, en("phrasal"))], TX["fig"]),
         U("comprehension", COMP, "Comprehension", "The answer comes from the passage", "Skim for the main idea, then find the part of the passage that answers each question. Watch not, except and only.",
           "Comprehension of short passages: facts, inference, vocabulary in context and the writer’s purpose.",
