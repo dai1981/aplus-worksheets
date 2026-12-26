@@ -237,6 +237,7 @@ def join(src):
 
 def tidy(h, cc):
     h = re.sub(r"(?<=>)[^<]+", lambda m: _G.sub(lambda k: k.group(0).replace(" ", "\u00a0"), m.group(0)), h)
+    h = re.sub(r"(?<=>)[^<]+", lambda m: re.sub(r"(?<=\d) (?=(?:°C|%|€|k?m/h|m/s|[ckmdnµ]?m[²³]?|[kmµ]?g|[mc]?l|m?s|min|h|[kM]?[JWNV]|Hz|m?A|Pa|bar|dB|Ω)(?![\w/]))", "\u00a0", m.group(0)), h)   # a number stays with its unit
     h = re.sub(r"(<p class='sn-ex-a'>)(?!%s)" % ANS[cc], lambda m: m.group(1) + ANS[cc] + " ", h)
     h = re.sub(r"(?<=>)[^<]+", lambda m: re.sub(r"(?<![\d,.] )(?<![\d,.])(\d{1,4}|\?) ([+−·:]) (\d{1,4}|\?) = (\d{1,4}|\?)(?!\d)", "\\1\u00a0\\2\u00a0\\3\u00a0=\u00a0\\4", m.group(0)), h)
     w = WORD.get(cc, {})
