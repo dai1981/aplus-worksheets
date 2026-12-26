@@ -17,7 +17,7 @@ once more: 6 + 4 = 10
 = 20 m
 :::
 
-Nearly half of all mistakes on this page are the answer "10 m". Only the two sides with a number were added. Write the missing numbers into the drawing first.
+The most common wrong answer is "10 m". Only the two sides with a number were added. Write the missing numbers into the drawing first.
 
 ## Area: how many tiles?
 

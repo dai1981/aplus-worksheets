@@ -8,7 +8,7 @@ SPECIAL = [("on the barbecue", "on the braai"), ("BBQ", "BRAAI"), ("barbecue", "
            ("skates at the rink. He skates", "runs on the school field. He runs"), ("skates at the rink. She skates", "runs on the school field. She runs"), ("At the rink snack bar", "At the tuck shop"), ("An ice rink tank", "A farm dam"),
            ("canoeing at the cottage", "canoeing on the dam"), ("to a cottage near Sault Ste. Marie", "to a holiday house near Hermanus"), ("the cottage", "the holiday house"), ("holiday cottage", "holiday house"), ("Stanley Park", "Kirstenbosch"),
            ("snowboard wax kit", "surfboard wax kit"), ("One BC ferry", "One whale-watching boat"), ("British Columbia had", "one province had"), ("shovels driveways", "sweeps driveways"), ("with two R100 bills", "with two R100 notes"), ("skate in winter", "play soccer in winter"), ("in the city skate", "in the city play soccer"),
-           ("ringette team", "indoor hockey team"), ("In a census, Polokwane", "In a census, one city"), ("skates 2 laps on the field", "runs 2 laps on the field"), ("ℓ of gas", "ℓ of petrol"), ("laps does he skate", "laps does he run"), ("laps does she skate", "laps does she run"), ("skates 4 laps around the rink", "runs 4 laps around the field"), ("laps at the rink", "laps on the field"),
+           ("Blackbird", "Hadeda"), ("blackbird", "hadeda"), ("Magpie", "Hoopoe"), ("magpie", "hoopoe"), ("flying fox", "zip line"), ("ringette team", "indoor hockey team"), ("In a census, Polokwane", "In a census, one city"), ("skates 2 laps on the field", "runs 2 laps on the field"), ("ℓ of gas", "ℓ of petrol"), ("laps does he skate", "laps does he run"), ("laps does she skate", "laps does she run"), ("skates 4 laps around the rink", "runs 4 laps around the field"), ("laps at the rink", "laps on the field"),
            (" bills", " notes"), ("At the 2\u00a0021 census, ", "In a census, "), ("At the 2 021 census, ", "In a census, "), ("on the ice", "on the field"), ("gum tree", "thorn tree"), (">gum<", ">thorn<")]
 
 
@@ -24,6 +24,7 @@ def conv(t):
     for a, b in SPECIAL: t = t.replace(a, b)
     for a, b in W:
         t = re.sub(r"\b%s\b" % a, b, t); t = re.sub(r"\b%s\b" % (a[0].upper() + a[1:]), b[0].upper() + b[1:], t)
+    t = re.sub(r"<text [^>]*>,</text>", "", t)   # no comma in a column sum: here the comma is the decimal comma
     if any(y in FILE[0] for y in YF): t = re.sub(r"(?<![\d,\u00a0])2[\u00a0 ]02(\d)\b(?![\u00a0 ]?(?:cans|km|cm|m|people)\b|[\u00a0 ]\d)", r"202\1", t)
     if YEAR.search(t) or "leap year" in t: t = re.sub(r"\b(1[\u00a0 ]9|2[\u00a0 ]0)([0-3]\d)\b(?![\u00a0 ]?(?:km|cm|mm|m|ℓ|mℓ|g|kg|t|learners|people|tickets|litres)\b)", lambda m: m.group(0).replace("\u00a0", "").replace(" ", ""), t)
     return re.sub(r"\b([Aa])n (?=(?:gogga|braai|truck|mango)\b)", r"\1 ", t)
