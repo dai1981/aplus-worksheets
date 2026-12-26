@@ -25,7 +25,7 @@ You will multiply such decimals only in Grade 7. But you can already *judge* the
 | Sum | Friendly | About |
 | 5 912 ÷ 74 | 5 600 ÷ 70 | 80 |
 | 288 × 31 | 300 × 30 | 9 000 |
-| 49 % of R612 | half of 600 | R300 |
+| 49% of R612 | half of 600 | R300 |
 
 ## Too big or too small?
 

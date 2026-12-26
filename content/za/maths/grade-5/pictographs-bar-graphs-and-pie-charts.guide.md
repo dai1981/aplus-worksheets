@@ -24,7 +24,7 @@ A double bar graph puts two groups side by side: boys and girls, 5A and 5B, this
 
 ## Pie charts
 
-The circle is 100 % of the people, but in Grade 5 you think in fractions. A quarter of the circle, a third, a half. Our quiz has a few percentages: 50 % is a half, 25 % a quarter, 10 % a tenth. If 30 % of 50 families went to the sea, that is 3 × 5 = 15 families.
+The circle is 100% of the people, but in Grade 5 you think in fractions. A quarter of the circle, a third, a half. Our quiz has a few percentages: 50% is a half, 25% a quarter, 10% a tenth. If 30% of 50 families went to the sea, that is 3 × 5 = 15 families.
 
 ## Say something about the graph
 

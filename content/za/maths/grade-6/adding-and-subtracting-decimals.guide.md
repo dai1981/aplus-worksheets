@@ -42,4 +42,4 @@ Check like a cashier: 2,63 + 0,37 = 3, and 3 + 2 = 5.
 
 ## Till slip detective
 
-Take an old till slip. Cover the total. Estimate it by rounding each price to the nearest rand. Then add exactly, comma under comma. Compare with the printed total. Now calculate the change from R500. As a last step look for the line "VAT". In South Africa it is 15 % on most things, but some basic foods such as brown bread, milk and eggs are zero-rated. Can you find on your slip which products carry a small sign for this?
+Take an old till slip. Cover the total. Estimate it by rounding each price to the nearest rand. Then add exactly, comma under comma. Compare with the printed total. Now calculate the change from R500. As a last step look for the line "VAT". In South Africa it is 15% on most things, but some basic foods such as brown bread, milk and eggs are zero-rated. Can you find on your slip which products carry a small sign for this?
