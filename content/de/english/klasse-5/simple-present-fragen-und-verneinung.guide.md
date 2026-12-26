@@ -13,7 +13,7 @@ Stell dir vor, es gibt pro Satz genau **ein** s. In der Aussage sitzt es am Verb
 !mark She plays=s_am_Verb the_flute. | Aussage
 !mark Does=s_sitzt_hier she play=ohne_s the_flute? | Frage
 
-Zwei s sind eines zu viel: *Does she play**s*** <!--wrong--> ist falsch.
+Zwei s sind eines zu viel: *Does she play**s*** ist falsch. <!--wrong-->
 
 ## Warum überhaupt do?
 

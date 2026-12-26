@@ -32,7 +32,7 @@ fünf vor halb drei = 2.25
 
 *get up, have a shower, get dressed, have breakfast, brush my teeth, leave the house, catch the bus, get home, do my homework, have dinner, go to bed.*
 
-Man **hat** Frühstück und Dusche: *have breakfast, have a shower*. *Eat breakfast* hört man auch. Aber *make homework* <!--wrong--> ist falsch, richtig ist ***do** my homework*.
+Man **hat** Frühstück und Dusche: *have breakfast, have a shower*. *Eat breakfast* hört man auch. Aber *make homework* ist falsch, richtig ist ***do** my homework*. <!--wrong-->
 
 *Wake up* ist aufwachen, *get up* aufstehen. Dazwischen liegen bei manchen vierzig Minuten.
 

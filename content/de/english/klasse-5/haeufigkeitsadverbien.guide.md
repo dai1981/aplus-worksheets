@@ -25,7 +25,7 @@ Warum diese Ausnahme? *Be* ist ein Leichtgewicht, das Adverb schiebt sich dahint
 
 ## never verträgt kein don’t
 
-*I **don’t never** eat fish* <!--wrong--> ergibt doppelte Verneinung. Sag *I never eat fish*. Im bairischen Dialekt kennt man „Des hab i nia ned gsagt“, im Schulenglisch zählt einmal.
+*I **don’t never** eat fish* ergibt doppelte Verneinung. Sag *I never eat fish*. Im bairischen Dialekt kennt man „Des hab i nia ned gsagt“, im Schulenglisch zählt einmal. <!--wrong-->
 
 ## Einmal, zweimal, jeden Tag
 
