@@ -142,7 +142,7 @@ SAYS = [("Let's go to the park", "."), ("I found a shiny shell", "."), ("Can we 
         ("Is it going to rain today", "?"), ("Look at that rainbow", "!"), ("I will help you carry the box", "."), ("What time is lunch", "?"),
         ("My tooth fell out", "!"), ("Please close the door", "."), ("Who wants to play tag", "?"), ("The bus is here", "!"),
         ("I like your drawing", "."), ("Why is the sky blue", "?"), ("Don't touch the hot pan", "!"), ("It is my turn to read", ".")]
-VERBS = {".": ["said", "explained", "told us", "whispered"], "?": ["asked", "wondered"], "!": ["shouted", "yelled", "called"]}
+VERBS = {".": ["said", "explained", "announced", "whispered"], "?": ["asked", "wondered"], "!": ["shouted", "yelled", "called"]}
 
 
 def u_commas_quotes(U, P):
