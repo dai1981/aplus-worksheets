@@ -53,7 +53,7 @@ Why do we write *chef* and not *shef*? Because the word came from France. Why *s
 
 ## Silent letters
 
-*k*now, ha*l*f, com*b*, *w*rite, *h*our. Say them wrong on purpose when you learn them: **k-now**, com-**b**, **w-rite**. It sounds silly, and that is why it stays in your head.
+**k**now, ha**l**f, com**b**, **w**rite, **h**our. Say them wrong on purpose when you learn them: **k-now**, com-**b**, **w-rite**. It sounds silly, and that is why it stays in your head.
 
 ::: Wake them
 ? *clim_, _nee, ca_f, _rong, _onest*
