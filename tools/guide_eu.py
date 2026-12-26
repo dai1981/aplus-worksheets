@@ -12,6 +12,7 @@ In the figure lines (!line, !plot ...) before the | write 0.5; the page shows 0,
   !stellen H Z E / 3 4 5 / 0 7 2 | c    place-value table, any headings
   !reihe apple 5 / banana 5-2 / ball 3+4 | c   rows of things (names of sci_kids and k_pics); - = crossed out, + = a gap
   !feld 65 | c                             Hunderterfeld: 65 of 100 dots coloured, row by row
+  !rects 6x4 8x3 5x3+3x2 | c              rectangles of unit squares with the lengths; a+b = an L: b (the same corner) under a
   !strich Tier Striche Anzahl / Hund:5 Katze:8 | c   tally table, first the three headings
   !streifen Blau:5:b Rot:3:r / ... = guide.py !strip;   money: !euro 1c 50c €2 €10 (guide_ie.py)"""
 import re
@@ -190,7 +191,19 @@ def strich(a, cap, fig):
     return fig(s, X[2] + 78, 40 + 34 * len(Q), cap, cap)
 
 
-FIG = {"feld": feld, "reihe": reihe, "strich": strich, "zwanzig": zwanzig, "tafel": tafel, "mauer": mauer, "haus": haus, "zerlege": zerlege, "stellen": stellen, "karo": karo}
+def rects(a, cap, fig):
+    q, s, x, H = 18, "", 30, 0
+    for t in a:
+        P = [tuple(int(v) for v in u.split("x")) for u in t.split("+")]; y = 26; W = max(w for w, _ in P)
+        for i, (w, h) in enumerate(P):
+            f = "#cfe8d9" if i == 0 else "#f6d9a8"
+            s += "".join(rc(x + c * q, y + r * q, q, q, f, "#7fa892", 1) for r in range(h) for c in range(w)) + rc(x, y, w * q, h * q, "none", INK, 2.2)
+            s += T(x + w * q / 2, y - 7 if i == 0 else y + h * q + 18, str(w), 14, INK) + T(x - 13, y + h * q / 2 + 5, str(h), 14, INK); y += h * q
+        x += W * q + 46; H = max(H, y)
+    return fig(s, x - 26, H + (24 if any("+" in t for t in a) else 10), cap, cap)
+
+
+FIG = {"rects": rects, "feld": feld, "reihe": reihe, "strich": strich, "zwanzig": zwanzig, "tafel": tafel, "mauer": mauer, "haus": haus, "zerlege": zerlege, "stellen": stellen, "karo": karo}
 ANS = {"de": "Lösung:", "at": "Lösung:", "ch": "Lösung:", "fr": "Réponse\u00a0:", "es": "Respuesta:", "br": "Resposta:"}
 WORD = {"de": {"hundreds": "H", "tens": "Z", "ones": "E", "thousands": "T", "impossible": "unmöglich", "unlikely": "selten", "equal": "halb/halb", "likely": "oft", "certain": "sicher", "cube": "Würfel", "cuboid": "Quader", "sphere": "Kugel", "cylinder": "Zylinder", "cone": "Kegel", "pyramid": "Pyramide", "prism": "Prisma"}}
 
