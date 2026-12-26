@@ -30,6 +30,8 @@ def conv(t):
         t = re.sub(r"\b%s\b" % a, b, t); t = re.sub(r"\b%s\b" % (a[0].upper() + a[1:]), b[0].upper() + b[1:], t)
     t = re.sub(r"<text [^>]*>,</text>", "", t)   # no comma in a column sum: here the comma is the decimal comma
     if any(y in FILE[0] for y in ("position-and-movement", "transformation", "tessellations", "numeric-patterns", "geometric-patterns")): t = re.sub(r"\((−?\d+), (−?\d+)\)", r"(\1; \2)", t)   # points: (3; 4)
+    t = re.sub(r"\ba (octagon|eleven|eight|isosceles|equilateral|obtuse|acute|11-|18-|8-)", r"an \1", t)
+    t = re.sub(r"(?<![\d,. \u00a0])(\d)(\d{3}),(\d+ (?:cm|m|km|mm|ℓ|kg|g))", "\\1\u00a0\\2,\\3", t)
     t = re.sub(r"(\d)\.(\d*)<span class='ov'>", r"\1,\2<span class='ov'>", t)   # recurring decimals
     t = re.sub(r"(<text [^>]*>)\.</text>", r"\1 ,</text>", t)   # the decimal comma in a column sum (the space keeps it from the line above)
     if any(y in FILE[0] for y in YF): t = re.sub(r"(?<![\d,\u00a0])2[\u00a0 ]02(\d)\b(?![\u00a0 ]?(?:cans|km|cm|m|people)\b|[\u00a0 ]\d)", r"202\1", t)
