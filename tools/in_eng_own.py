@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nz_eng_own import walk
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-ALL = [("wellies", "gumboots"), ("In the box there was", "In my story there was"), ("robins", "mynahs"), ("robin", "mynah"), ("an oak tree", "a banyan tree"), ("oak tree", "banyan tree"), ("an old oak", "an old banyan"), ("an ancient oak", "an ancient banyan"), ("an oak", "a banyan"),
+ALL = [("fluffy ginger arjun", "fluffy ginger tomcat"), ("wellies", "gumboots"), ("In the box there was", "In my story there was"), ("robins", "mynahs"), ("robin", "mynah"), ("an oak tree", "a banyan tree"), ("oak tree", "banyan tree"), ("an old oak", "an old banyan"), ("an ancient oak", "an ancient banyan"), ("an oak", "a banyan"),
        ("old oak", "old banyan"), ("headteachers", "principals"), ("headteacher", "principal"), ("barn", "cowshed"), ("jumper", "sweater"), ("crisps", "chips"), ("scones", "cookies"),
        ("70 miles per hour", "110 kilometres per hour"), ("miles", "kilometres"), ("a mile", "a kilometre"), ("Christmas", "Diwali"), ("bacon", "dosa"), ("sausages", "rotis"), 
        ("a church bell", "a temple bell"), ("at the church", "at the post office"), ("the church", "the temple"), ("twelve pounds", "two hundred rupees"), ("two pounds", "twenty rupees"), ("Grandad", "Grandpa"),

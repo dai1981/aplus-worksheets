@@ -42,7 +42,7 @@ So: <!--wrong-->*I done it* and <!--wrong-->*I have went* have both swapped part
 
 ## One no is enough
 
-*I have**n’t** got **no** pencil.* Two *no*s! In Standard English they fight, and one has to go:
+*I have**n’t** got **no** pencil.* That is *no* two times! In Standard English they fight, and one has to go:
 
 - *I haven’t got **any** pencil.*
 - *I have got **no** pencil.*
