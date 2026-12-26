@@ -342,7 +342,7 @@ def hund(a, cap):
 
 def area(a, cap):
     """area model, not to scale: rows x columns, e.g. 30 4 x 20 7"""
-    k = a.index("x"); R, C = [[int(v) for v in t] for t in (a[:k], a[k + 1:])]
+    k = a.index("x"); R, C = [[float(v) if "." in v else int(v) for v in t] for t in (a[:k], a[k + 1:])]
     hs = [92 if i == 0 and len(R) > 1 else 62 for i in range(len(R))]; ws = [max(90, 170 - 50 * j) for j in range(len(C))]
     col = ["#9fd0b4", "#f6d9a8", "#b9d3ee", "#e6c6dd", "#d9e8a8", "#f3c1b8", "#cfd3d8", "#fff2b3"]; s, y, n = "", 30, 0
     for i, r in enumerate(R):

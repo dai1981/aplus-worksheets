@@ -230,6 +230,7 @@ def join(src):
     def j(x):
         x = re.sub(r"(?<=\d),(?=\d)", ".", _G.sub(lambda m: m.group(0).replace(" ", ""), x)).replace(" · ", " × ")
         x = re.sub(r"(?<=[\d)}]) : (?=[\d({])", " ÷ ", x); x = _units(re.sub(r"(?<=\d) Rest (?=\d)", " R ", x))
+        x = re.sub(r"(?<=\d) %", "%", x)
         return re.sub(r"(?<=\d) ?(?:€|ct|km|cm|mm|dm|m|kg|g|t|ml|l|h|min|s|°)(?![\w²³/])", "", x)
     return "\n".join(l[:l.index("|")] + j(l[l.index("|"):]) if l[:1] == "!" and "|" in l else j(l) for l in src.split("\n"))
 
