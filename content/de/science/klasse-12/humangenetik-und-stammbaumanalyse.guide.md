@@ -13,7 +13,7 @@ Victoria von Großbritannien war Trägerin der Bluterkrankheit. Über ihre Töch
 | kranke Mutter, gesunder Sohn | X-rezessiv |
 | kranke Frau überhaupt | Y-chromosomal |
 
-3. **Genotypen** eintragen, unsichere mit Fragezeichen (A?).
+Trage erst danach die **Genotypen** ein, unsichere mit Fragezeichen (A?).
 
 Schreib „ausgeschlossen, **weil** Person 5 …“. Häufigkeiten wie „fast nur Männer sind krank“ machen etwas nur wahrscheinlich. Ausschließen kann man es nur an konkreten Personen.
 

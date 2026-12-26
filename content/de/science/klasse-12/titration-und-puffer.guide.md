@@ -48,7 +48,7 @@ Indikatoren sind selbst schwache Säuren, deren Säure- und Baseform verschieden
 
 ## Leitfähigkeitstitration
 
-Bei trüben Lösungen misst man statt der Farbe den Strom. H₃O⁺ und OH⁻ leiten besonders gut. Die Leitfähigkeit sinkt bis zum Äquivalenzpunkt und steigt danach. Der Schnittpunkt zweier **Geraden** liefert das Ergebnis. Dieses Verfahren prüft das Abitur gern am Beispiel Balsamico-Essig oder Rotwein.
+Bei trüben Lösungen misst man statt der Farbe den Strom. H₃O⁺ und OH⁻ leiten besonders gut. Die Leitfähigkeit sinkt bis zum Äquivalenzpunkt und steigt danach. Der Schnittpunkt zweier **Geraden** liefert das Ergebnis. Gut geeignet ist das für dunklen Balsamico-Essig oder Rotwein, bei denen man keinen Farbumschlag sieht.
 
 ## Praktische Aufgabe mit Rechnung
 
