@@ -9,6 +9,8 @@ Pictures of the French classroom (used by guide.py):
   !compar Léa:8 Tom:11 | c        schéma de comparaison: two or three bars, the difference marked by an arrow;  Louise:21x5 = five parts of 21
   !file 12 20 15 | c              file numérique: boxes from 12 to 20, 15 is hidden; more numbers = more hidden boxes; =17 = coloured
   !graine 47 | c                  47 as sticks: 4 bundles of ten and 7 single ones
+  !doseur 1000 200 5 440 mL | c   measuring jug: highest mark, step written, spaces in a step, level, unit
+  !cent 100 37 | c           squares cut in 100 (columns of ten, then small squares)
   !cases 5 4 star:B3 tree:D1 A1>C2 | c   quadrillage, letters below, 1 is the bottom line; icons in cells; A1>C1>C2 = a path
   !tableau centaines dizaines unités / 2 4 7 / 0 3 5 | c   numeration table with coloured heads (first letters c d u ... give the colour)"""
 import re
@@ -25,16 +27,17 @@ def posee(a, cap, fig):
     t = " ".join(a); mode = "c" if t.endswith("compensation") else "k"; t = re.sub(r" (cassage|compensation)$", "", t)
     op = "x" if " x " in t else "-" if " - " in t else "+"; P = t.split(" %s " % op); q, s = 34, ""
     if op == "x":
-        A, M = P; k, m = int(A), int(M); parts = [k * int(z) * 10 ** i for i, z in enumerate(M[::-1])] if len(M) > 1 else []; rows = [str(x) for x in parts] + [str(k * m)]
+        A, M = P; dp = lambda x: len(x.partition(",")[2]); dA, dM = dp(A), dp(M); A, M = A.replace(",", ""), M.replace(",", ""); k, m = int(A), int(M); parts = [k * int(z) * 10 ** i for i, z in enumerate(M[::-1])] if len(M) > 1 else []; rows = [str(x) for x in parts] + [str(k * m).zfill(dA + dM + 1)]
         n = max(len(x) for x in rows + [A, M]) + 1; W = n * q + 16; X = lambda i: W - 14 - q * i - q / 2      # i = place from the right
         def put(txt, y, col=INK, dim=0):
             for i, z in enumerate(txt[::-1]): out.append(T(X(i), y, z, 25, "#a9a197" if dim and i < dim else col))
-        out = []; put(A, 34); put(M, 66); out.append(T(X(n - 1), 66, "×", 24)); out.append(ln(8, 78, W - 8, 78)); y = 108
+        out = []; comma = lambda d, y, col=INK: out.append(T(X(d) + q / 2, y + 2, ",", 27, col)) if d else None
+        put(A, 34); put(M, 66); out.append(T(X(n - 1), 66, "×", 24)); out.append(ln(8, 78, W - 8, 78)); y = 108
         for i, r in enumerate(rows[:-1]):
             put(r, y, B if i % 2 == 0 else G, i); y += 32
             if i: out.append(T(X(n - 1), y - 32, "+", 22))
         if parts: out.append(ln(8, y - 22, W - 8, y - 22)); y += 6
-        put(rows[-1], y, O); return fig("".join(out), W, y + 14, cap, cap)
+        put(rows[-1], y, O); comma(dA, 34); comma(dM, 66); comma(dA + dM, y, O); return fig("".join(out), W, y + 14, cap, cap)
     D = max(len(x.partition(",")[2]) for x in P); I = max(len(x.partition(",")[0]) for x in P)
     V = [int(x.replace(",", "") + "0" * (D - len(x.partition(",")[2]))) for x in P]; tot = sum(V) if op == "+" else V[0] - V[1]
     n = max(I + D, len(str(tot))); g = 14 if D else 0; W = (n + 1) * q + g + 16
@@ -70,7 +73,7 @@ def posee(a, cap, fig):
         for i in range(n):
             nb = 1 if z[0][i] < z[1][i] + b else 0
             if nb: s += T(X(i) - 15, ty + 2, "1", 15, R)
-            if b: s += T(X(i) + 14, ty + 46, "+1", 14, R)
+            if b: s += T(X(i) + (-17 if D and i == D else 16), ty + 50, "+1", 12, R)
             b = nb
     L = max(len(str(tot)), D + 1)
     for i in range(L): s += T(X(i), yb + 28, str(tot // 10 ** i % 10), 25, O)
@@ -80,7 +83,7 @@ def posee(a, cap, fig):
 
 def potence(a, cap, fig):
     A, b, d = a[0], int(a[1]), int(a[2]) if len(a) > 2 else 0; q, s = 24, ""; N = len(A) + d; dig = A + "0" * d; W0 = N * q + 34
-    X = lambda i: 26 + q * i + (10 if d and i >= len(A) else 0); cur, Q, y, st = 0, "", 34, 0
+    X = lambda i: 36 + q * i + (10 if d and i >= len(A) else 0); cur, Q, y, st = 0, "", 34, 0
     s += "".join(T(X(i), y, z, 24) for i, z in enumerate(A)) + (T(X(len(A)) - 17, y, ",", 24) if d else "")
     for i, z in enumerate(dig):
         cur = cur * 10 + int(z)
@@ -162,7 +165,24 @@ def cases(a, cap, fig):
     return fig(s, 36 + q * n, 32 + q * m, cap, cap)
 
 
-FIG = {"cases": cases, "posee": posee, "potence": potence, "barres": barres, "compar": compar, "file": file, "graine": graine, "tableau": tableau}
+def cent(a, cap, fig):
+    s, x0 = "", 6
+    for t in a:                                    # 37 of 100 small squares, by columns of ten;  100 = a whole
+        k, q = int(t), 15
+        for i in range(100): s += rc(x0 + q * (i // 10), 6 + q * (9 - i % 10), q, q, "#8fcaa6" if i < k // 10 * 10 else "#f4c98a" if i < k else "#fff", "#7f9a8a", 1)
+        s += "<rect x='%g' y='6' width='150' height='150' fill='none' stroke='%s' stroke-width='2.4'/>" % (x0, INK); x0 += 172
+    return fig(s, x0 - 14, 162, cap, cap)
+
+
+def doseur(a, cap, fig):
+    hi, st, n, v = float(a[0]), float(a[1]), int(a[2]), float(a[3]); H = 170; Y = lambda u: 186 - H * u / hi * .94; s = ""      # doseur 1000 200 5 440 mL
+    s += "<path d='M42 %gH158V186H42Z' fill='#9fd0ee'/>" % Y(v) + "<path d='M42 12V186H158V12M158 52h18q12 0 12 12v44q0 12 -12 12h-18' fill='none' stroke='%s' stroke-width='3.4' stroke-linecap='round'/>" % INK
+    for i in range(1, int(round(hi / st)) * n + 1):
+        u = i * st / n; b = i % n == 0; s += ln(42, Y(u), 42 + (30 if b else 16), Y(u), INK, 2.4 if b else 1.5) + (T(98, Y(u) + 5, "{:,g}".format(u).replace(",", "\u00a0").replace(".", ","), 15) if b else "")
+    return fig(s + ln(150, Y(v), 206, Y(v), R, 2.4) + T(100, 206, a[4], 15, G), 220, 212, cap, cap)
+
+
+FIG = {"doseur": doseur, "cent": cent, "cases": cases, "posee": posee, "potence": potence, "barres": barres, "compar": compar, "file": file, "graine": graine, "tableau": tableau}
 WORD = {"Yes": "Oui", "No": "Non", "AND": "ET", "OR": "OU", "NOT": "NON", "hundreds": "centaines", "tens": "dizaines", "ones": "unités", "thousands": "milliers", "triangular prism": "prisme droit", "half of the circumference": "demi-périmètre",
         "impossible": "impossible", "unlikely": "peu probable", "equal": "une chance sur deux", "likely": "probable", "certain": "certain", "cube": "cube", "cuboid": "pavé droit", "sphere": "boule", "cylinder": "cylindre", "cone": "cône", "pyramid": "pyramide", "prism": "prisme"}
 
@@ -171,5 +191,6 @@ def space(h):
     """French spacing in the finished page: a no-break space before : ; ? ! % € and inside « »"""
     def f(m):
         t = m.group(0); t = re.sub(r" (?=[:;?!%€»])", NB, t); t = t.replace("« ", "«" + NB)
+        t = re.sub(r"(?<=\d) h(?: (?=\d\d(?!\d)))?", lambda k: NB + "h" + (NB if k.group(0).endswith(" ") else ""), t)
         return re.sub(r"(?<=\d) (?=(?:L|cL|dL|mL|hL|kWh|GHz|kHz|MHz|mol|°)(?![\w/]))", NB, t)
     return re.sub(r"(?<=>)[^<]+", f, h)
