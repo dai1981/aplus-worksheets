@@ -10,7 +10,7 @@ Take the line `area = 3.14 * r ** 2`.
 | keyword | none | fixed meaning: if, for, True, None, and |
 | identifier | area, r | a name that you give |
 | literal | 3.14, 2 | a value that is written down |
-| operator | =, *, ** | does something |
+| operator | `=` `*` `**` | does something |
 | punctuator | none | brackets, commas, colon |
 
 **Rules for identifiers**: letters, digits and underscore; no digit in front; no keyword; capitals count.
