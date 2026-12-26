@@ -46,8 +46,9 @@ PACK[("za", "maths")] = ("en-za-mth", ["fig-set", "fig-cs"], {"grp": "uk", "cur"
 PACK[("za", "science")] = ("en-za-sci", ["fig-set", "fig-sci"], {"hemi": "s", "grp": "au", "sep": 1000, "th": "\u00a0", "dec": ","})
 PACK[("za", "computer-science")] = PACK[("za", "coding-and-robotics")] = ("en-za-cs", ["fig-set", "fig-cs"], {"grp": "uk", "cur": "R", "sep": 1000, "th": "\u00a0", "dec": ","})
 PACK[("ph", "computer-science")] = ("en-ph-cs", ["fig-set", "fig-cs"], {"grp": "us", "cur": "₱"})
-import pics_cs_ph, pics_sci_ph, pics_mth_ph, pics_cs_za, pics_sci_za, pics_sci_in, pics_cs_in, pics_cs_sg, pics_cs_ie, pics_sci_ie, pics_sci_sg, pics_sci, pics_sci_ca, pics_sci_nz, pics_soc, pics_cs, pics_cs_gb, pics_cs_au, pics_cs_ca, pics_cs_nz, pics_mth_nz, pics_mth_ie, pics_mth_sg, pics_mth_in, pics_mth_za
-pics_sci.PIC.update(pics_mth_za.PIC); pics_sci.PIC.update(pics_cs_ph.PIC)
+PACK[("de", "mathe")] = ("de-mth", ["fig-set", "fig-cs"], {"grp": "uk", "num": "de", "cur": "eur", "csuf": "ct", "x10": 1, "sep": 10000, "th": "\u00a0", "dec": ","})
+import pics_mth_de, pics_cs_ph, pics_sci_ph, pics_mth_ph, pics_cs_za, pics_sci_za, pics_sci_in, pics_cs_in, pics_cs_sg, pics_cs_ie, pics_sci_ie, pics_sci_sg, pics_sci, pics_sci_ca, pics_sci_nz, pics_soc, pics_cs, pics_cs_gb, pics_cs_au, pics_cs_ca, pics_cs_nz, pics_mth_nz, pics_mth_ie, pics_mth_sg, pics_mth_in, pics_mth_za
+pics_sci.PIC.update(pics_mth_de.PIC); pics_sci.PIC.update(pics_mth_za.PIC); pics_sci.PIC.update(pics_cs_ph.PIC)
 pics_sci.PIC.update(pics_sci_ph.PIC); pics_sci.WEB.update(pics_sci_ph.WEB); pics_sci.CV.update(pics_sci_ph.CV); pics_sci.PIC.update(pics_mth_ph.PIC); pics_sci.CV.update(pics_mth_ph.CV)
 pics_sci.PIC.update(pics_sci_za.PIC); pics_sci.WEB.update(pics_sci_za.WEB); pics_sci.CV.update(pics_sci_za.CV); pics_sci.IC.update(pics_sci_za.IC)
 pics_sci.PIC.update(pics_mth_in.PIC)
@@ -233,7 +234,7 @@ def build(dump, parse_words):
     for (cc, subj), (lang, js, o) in PACK.items():
         f = os.path.join(H, "sets", cc + "-" + subj + ".txt")
         if not os.path.isfile(f): continue
-        langs[lang] = js; G, g, u, n = {}, None, None, 0; W = parse_words(lang)
+        langs[lang] = js; G, g, u, n = {}, None, None, 0; W = parse_words(lang); W = dict(parse_words(o["num"]), **W) if o.get("num") else W
         for ln in open(f, encoding="utf-8"):
             ln = ln.rstrip()
             if not ln or ln[0] == "#": continue

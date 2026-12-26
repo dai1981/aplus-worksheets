@@ -3,7 +3,7 @@
    Units: inc/fig/{country}.json ("u": "subject/grade/slug" => question types), words: inc/fig/t/{language}.json. Both are made by
    tools/fig/build.py (edit tools/fig/units.py and tools/fig/t/{language}.txt, not the JSON). Drawing: assets/fig.js + fig.css.
    A country without a file, or a unit that is not in the list, keeps the page as it was. */
-define('FIG_VER', '20261226c');            // ?v= of fig.js / fig.css: change it when they change
+define('FIG_VER', '20261226d');            // ?v= of fig.js / fig.css: change it when they change
 
 function fig_unit($cc, $subject, $grade, $slug) {
     static $C = array();
@@ -52,7 +52,7 @@ function lab_html($f) {
    Units: inc/fig/num-{country}.json, words: inc/fig/n/{language}.json, both made by tools/fig/build_num.py (edit tools/fig/units_num.py and tools/fig/n/). */
 function num_unit($cc, $subject, $grade, $slug) {
     $f = __DIR__ . '/fig/p/' . $cc . '-' . $subject . '-' . $grade . '.json';       // science, social studies, computing: tools/fig/packs.py
-    if (preg_match('/^[a-z0-9-]+$/', $cc . $subject . $grade) && is_file($f)) { $p = pack_unit(json_decode((string)file_get_contents($f), true), $slug); if ($p || strpos($subject, 'math') !== 0) return $p; }   // maths: a pack for some units, number figures for the others
+    if (preg_match('/^[a-z0-9-]+$/', $cc . $subject . $grade) && is_file($f)) { $p = pack_unit(json_decode((string)file_get_contents($f), true), $slug); if ($p || !preg_match('/^mat/', $subject)) return $p; }   // maths: a pack for some units, number figures for the others
     $f = __DIR__ . '/fig/num-' . $cc . '.json';
     if (!preg_match('/^[a-z-]{2,6}$/', $cc) || !is_file($f)) return null;
     $c = json_decode((string)file_get_contents($f), true);
@@ -67,7 +67,7 @@ function num_unit($cc, $subject, $grade, $slug) {
     $w = json_decode((string)@file_get_contents(__DIR__ . '/fig/n/' . $c['lang'] . '.json'), true);
     if (!$w) return null;
     $u = $q ? array('q' => $q, 'lab' => '') : $c['u'][$k];
-    return array('t' => $w['t'], 'o' => (object)$c['o'], 'q' => $u['q'], 'lab' => lab_text(array('labs' => array($k => $u['lab']), 'lab' => $w['lab'], 't' => array()), $k));
+    return array('t' => $w['t'], 'o' => (object)$c['o'], 'q' => $u['q'], 'lab' => lab_text(array('labs' => array($k => $u['lab']), 'lab' => $w['lab'], 't' => $w['t']), $k));
 }
 /* one unit of a pack: its question types and sets, only the pictures and the words that they use */
 function pack_unit($c, $slug) {
@@ -85,8 +85,15 @@ function pack_unit($c, $slug) {
     foreach ($u['q'] as $q) { $x = explode(':', $q); if ($x[0] !== 's' && isset($w['k'][$x[0]])) $k += array_flip($w['k'][$x[0]]); }
     $x = 'l:' . strtok($u['lab'], ':=');
     if (isset($w['k'][$x])) $k += array_flip($w['k'][$x]);
-    return array('t' => array_intersect_key($w['t'], $k), 'o' => (object)$c['o'], 'q' => $u['q'], 'd' => (object)$u['d'], 'p' => (object)$p, 'js' => $c['js'],
-        'lab' => lab_text(array('labs' => array('x' => $u['lab']), 'lab' => $w['lab'], 't' => array()), 'x'));
+    $t = array_intersect_key($w['t'], $k); $lt = array();
+    if (isset($c['o']['num'])) {                                     // number figures and labs in a pack of this language (o.num), and its way to write numbers
+        $m = json_decode((string)@file_get_contents(__DIR__ . '/fig/n/' . $c['o']['num'] . '.json'), true);
+        $x = 0; foreach ($u['q'] as $q) if (strpos($q, 's:') !== 0) $x = 1;
+        $lt = $m['t']; $t += $x ? $lt : array_intersect_key($lt, array_flip(array('dec', 'mul', 'div', 'pt', 'pct', 'col', 'uhr', 'metric')));
+        $w['lab'] += $m['lab'];
+    }
+    return array('t' => $t, 'o' => (object)$c['o'], 'q' => $u['q'], 'd' => (object)$u['d'], 'p' => (object)$p, 'js' => $c['js'],
+        'lab' => lab_text(array('labs' => array('x' => $u['lab']), 'lab' => $w['lab'], 't' => $lt), 'x'));
 }
 /* before the quiz: the data and the scripts (fig = the page also has the geometry figures, which load the same files) */
 function num_open($n, $fig) {
