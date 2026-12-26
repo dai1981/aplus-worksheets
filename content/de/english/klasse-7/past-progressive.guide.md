@@ -7,7 +7,7 @@ Was tat jeder um 20.17 Uhr, als das Licht ausging?
 
 Vier Handlungen laufen, eine platzt hinein. Diese beiden Rollen, **Hintergrund** und **Ereignis**, sind das ganze Kapitel.
 
-!draw 360 150 ; - 30,80 330,80 K 2.5 ; r 60 60 220 18 G 6 ; t 170 48 "I was hiding the charger" 14 G ; > 200,130 200,86 R "" 3 ; t 262 126 "the lights went out" 14 R | Balken = past progressive, Blitz = simple past
+!draw 360 150 ; - 30,80 330,80 K 2.5 ; r 60 60 220 18 G 6 ; t 170 48 "I was hiding the charger" 14 G ; > 200,130 200,86 R "" 3 ; t 280 126 "the lights went out" 14 R | Balken = past progressive, Blitz = simple past
 
 ## Bauen
 
