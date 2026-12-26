@@ -24,7 +24,9 @@ Speed constant → net force zero.
 
 ::: Four steps
 ? Work out the acceleration in the picture.
-1. Arrows drawn. 2. Net: 100 − 45 = 55 N. 3. a = F ÷ m = 55 ÷ 10
+1. Arrows drawn.
+2. Net: 100 − 45 = 55 N.
+3. a = F ÷ m = 55 ÷ 10
 = 5.5 m/s² to the right. (4. Is this realistic? A sprinter reaches about this at the start. Yes.)
 :::
 

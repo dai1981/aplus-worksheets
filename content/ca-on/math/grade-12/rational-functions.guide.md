@@ -41,7 +41,11 @@ Left of −1, test x = −2: {−8//−1} = 8, up there
 = two branches: upper left and lower right of the crossing (−1, 2)
 :::
 
-1. Factor, holes. 2. Walls. 3. Ends. 4. Intercepts (top = 0, and x = 0). 5. Test one number in each region.
+1. Factor, holes.
+2. Walls.
+3. Ends.
+4. Intercepts (top = 0, and x = 0).
+5. Test one number in each region.
 
 ## Equations and inequalities
 

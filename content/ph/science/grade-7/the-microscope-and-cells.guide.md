@@ -36,14 +36,14 @@ Pull the thin, clear skin from the inside of an onion leaf. To your eye it is on
 The picture is upside down and reversed. If you push the slide left, it moves right. A black ring with a clear center is an air bubble, not a cell!
 
 ## What is in a cell?
-| Part | Job | Animal | Plant |
-| cell membrane | controls what goes in and out | yes | yes |
-| cytoplasm | jelly where the work is done | yes | yes |
-| nucleus | holds the instructions (DNA) | yes | yes |
-| mitochondria | release energy from food | yes | yes |
-| cell wall | stiff outside | no | yes |
-| chloroplasts | make food with light | no | yes, in green parts |
-| large vacuole | stores water, keeps the cell firm | no | yes |
+| Part | Job | Found in |
+| cell membrane | controls what goes in and out | both |
+| cytoplasm | jelly where the work is done | both |
+| nucleus | holds the instructions (DNA) | both |
+| mitochondria | release energy from food | both |
+| cell wall | stiff outside | plants only |
+| chloroplasts | make food with light | plants, in green parts |
+| large vacuole | stores water, keeps the cell firm | plants only |
 
 Onion skin has **no** chloroplasts. It grows without light. For green dots use *lumot* or a water plant.
 

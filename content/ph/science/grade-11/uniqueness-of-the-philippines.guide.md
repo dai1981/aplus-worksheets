@@ -41,7 +41,7 @@ All three belong to the Asian side of Huxley’s line.
 = Palawan
 :::
 
-!barg 10 plants:45 mammals:60 amphibians:75 reptiles:70 birds:35 | About how many percent of our land species live only here (rounded; estimates vary).
+!barg 10 plants:45 mammals:60 frogs:75 reptiles:70 birds:35 | About how many percent of our land species live only here (rounded; estimates vary).
 
 ## Rich in ground, rich in sea
 - Copper, gold, nickel, chromite

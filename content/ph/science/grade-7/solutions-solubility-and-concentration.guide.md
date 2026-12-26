@@ -54,10 +54,10 @@ The practice set also has questions with **moles per liter**. That unit belongs 
 ## Acid, base, salt
 Many solutions are acidic or basic. **Litmus paper** tells:
 
-| | Blue litmus | Red litmus | At home |
-| acid | turns red | stays red | vinegar, calamansi, battery acid |
-| base | stays blue | turns blue | soap, lime (*apog*), baking soda |
-| neutral salt solution | no change | no change | salt water |
+| Kind (at home) | Blue litmus | Red litmus |
+| **acid:** vinegar, calamansi, battery acid | turns red | stays red |
+| **base:** soap, lime (*apog*), baking soda | stays blue | turns blue |
+| **neutral salt solution:** salt water | no change | no change |
 
 When an acid meets a base, they give a **salt and water**. Purple cabbage or *talong* skin makes a home indicator.
 

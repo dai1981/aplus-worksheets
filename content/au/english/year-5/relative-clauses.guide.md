@@ -25,7 +25,9 @@ There's only one Nullarbor. But there are lots of roads.
 
 Two facts: *Quokkas are marsupials. They live on Rottnest Island.*
 
-1. Double: *Quokkas / They*. 2. They → **which**. 3. Right behind the noun: *Quokkas**, which live on Rottnest Island,** are marsupials.*
+1. Double: *Quokkas / They*.
+2. They → **which**.
+3. Right behind the noun: *Quokkas**, which live on Rottnest Island,** are marsupials.*
 
 Or the other way: *Quokkas**, which are marsupials,** live on Rottnest Island.* What is in the tail counts for less. So put your **main point** in the main clause.
 

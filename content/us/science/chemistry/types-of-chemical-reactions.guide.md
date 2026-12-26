@@ -46,7 +46,9 @@ Halogens replace each other the other way: F₂ > Cl₂ > Br₂ > I₂.
 
 If you mix NaCl and KNO₃ solutions, you get four kinds of ions that swim around, and nothing else. A reaction happens only if some ions leave the solution:
 
-1. as a **solid** (precipitate), 2. as a **gas**, 3. as **water** (acid + base).
+1. as a **solid** (precipitate),
+2. as a **gas**,
+3. as **water** (acid + base).
 
 | Mostly soluble | Mostly insoluble |
 | all with Na⁺, K⁺, NH₄⁺, NO₃⁻ | carbonates, phosphates (except with Na⁺, K⁺, NH₄⁺) |

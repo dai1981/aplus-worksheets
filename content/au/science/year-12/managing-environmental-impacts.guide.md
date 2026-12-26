@@ -86,7 +86,11 @@ This is not "tradition instead of science" but a joint method with two sources.
 
 ## Decision grid for any case
 
-1. Who gains, who bears the risk? 2. Reversible? 3. How certain is the data? 4. What about people not yet born? 5. Are there alternatives, including *not doing it*?
+1. Who gains, who bears the risk?
+2. Reversible?
+3. How certain is the data?
+4. What about people not yet born?
+5. Are there alternatives, including *not doing it*?
 
 Write one sentence for each and then a judgement with "because". That is the structure of a full-mark answer.
 

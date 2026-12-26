@@ -12,7 +12,7 @@ The disco ball throws dots on the wall. The microphone squeals. The singer hears
 For both: **v = f × λ**.
 
 ## Sound at work
-!barg 500 air:343 water:1480 bamboo:4500 steel:5900 | Speed of sound in m/s (about; bamboo along the fiber).
+!barg 1000 air:343 water:1480 bamboo:4500 steel:5900 | Speed of sound in m/s (about; bamboo along the fiber).
 
 ::: Echo across the ravine
 ? You shout in Banaue and hear the echo after 1.8 s. How far is the other side?
@@ -52,7 +52,7 @@ sin⁻¹ 0.53 ≈ 32
 **Total internal reflection:** from water or glass outward, above a critical angle, *nothing* gets out. This keeps light in an **optical fiber** for kilometers. Internet traffic between our islands runs as light flashes through cables on the sea floor.
 
 ## Lenses with one formula
-{1/f} = {1/d}ₒ + {1/d}ᵢ (object and image distance)
+**1/f = 1/dₒ + 1/dᵢ** (object and image distance)
 
 ::: Camera
 ? A lens with f = 5 cm looks at a flower 30 cm away. Where is the image?

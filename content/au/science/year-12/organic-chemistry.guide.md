@@ -24,7 +24,11 @@ Acids form *two* hydrogen bonds at once and hold together in pairs (**dimers**).
 
 ## Naming in five steps
 
-1. Longest chain **with the functional group**. 2. Number so that the *functional group* gets the lowest number (before double bond, before side chains). 3. Side chains with their numbers. 4. Alphabetical order (di-, tri- don't count). 5. Commas between numbers, hyphens between number and letter.
+1. Longest chain **with the functional group**.
+2. Number so that the *functional group* gets the lowest number (before double bond, before side chains).
+3. Side chains with their numbers.
+4. Alphabetical order (di-, tri- don't count).
+5. Commas between numbers, hyphens between number and letter.
 
 ::: Give the name
 ? CH₃CH(CH₃)CH₂CH(OH)CH₃

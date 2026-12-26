@@ -173,7 +173,7 @@ def barg(a, cap, fig):
     st = float(a[0].replace(",", ".")); V = [q.rsplit(":", 1) for q in a[1:]]; V = [(k.replace("_", " "), float(v.replace(",", "."))) for k, v in V]
     n = int(-(-max(v for _, v in V) // st)); H = 150.0; w = min(64, 330 / len(V)); W = 52 + w * len(V) + 8; s = ""
     for i in range(n + 1):
-        y = 160 - H * i / n; s += "<path d='M46 %.1fH%.1f' stroke='#d5d5d5' stroke-width='1'/>" % (y, W) + T(38, y + 5, ("%g" % (st * i)).replace(".", ","), 13, INK).replace("text-anchor='middle'", "text-anchor='end'")
+        y = 160 - H * i / n; s += "<path d='M46 %.1fH%.1f' stroke='#d5d5d5' stroke-width='1'/>" % (y, W) + T(38, y + 5, (("%g" % (st * i)).replace(".", ",") if "," in a[0] else "%g" % (st * i)), 13, INK).replace("text-anchor='middle'", "text-anchor='end'")
     for i, (k, v) in enumerate(V):
         h = H * v / (st * n); x = 52 + i * w; s += "<rect x='%.1f' y='%.1f' width='%.1f' height='%.1f' fill='#7fb99a' stroke='%s' stroke-width='1.6'/>" % (x + w * .16, 160 - h, w * .68, h, INK) + T(x + w / 2, 178, k, 13, INK)
     s += "<path d='M46 6V160H%.1f' fill='none' stroke='%s' stroke-width='2'/>" % (W, INK)

@@ -39,13 +39,13 @@ Tuna and squid lose their food, so there will be fewer of them.
 :::
 
 ## Six ways to live together
-| Name | A | B | Example |
-| mutualism | + | + | clownfish and sea anemone |
-| commensalism | + | 0 | orchid on a narra tree |
-| parasitism | + | − | lice on a dog, *bulate* in a child |
-| predation | + | − | gecko and moth |
-| competition | − | − | two roosters, one hen house; weeds and palay |
-| neutral | 0 | 0 | an egret and a butterfly |
+| Name | A, B | Example |
+| mutualism | + / + | clownfish and sea anemone |
+| commensalism | + / 0 | orchid on a narra tree |
+| parasitism | + / − | lice on a dog, *bulate* in a child |
+| predation | + / − | gecko and moth |
+| competition | − / − | two roosters, one hen house; weeds and palay |
+| neutral | 0 / 0 | an egret and a butterfly |
 
 + means it is helped, − it is harmed, 0 nothing changes.
 

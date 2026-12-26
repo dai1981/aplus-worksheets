@@ -8,7 +8,12 @@ The painting of the Sydney Harbour Bridge is never finished: when one end is don
 
 ### Oxidation numbers: rules in order of priority
 
-1. Element: 0. 2. Simple ion: its charge. 3. F: −1. 4. H: +1 (in metal hydrides −1). 5. O: −2 (in peroxides −1, with F positive). 6. The sum = the charge.
+1. Element: 0.
+2. Simple ion: its charge.
+3. F: −1.
+4. H: +1 (in metal hydrides −1).
+5. O: −2 (in peroxides −1, with F positive).
+6. The sum = the charge.
 
 ::: Practice
 ? Find the oxidation number of S in S₈, H₂S, SO₂, SO₄²⁻, S₂O₃²⁻.

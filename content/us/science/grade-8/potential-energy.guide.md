@@ -85,7 +85,9 @@ This is how a roller coaster works. Only the first hill is climbed with a motor.
 
 The standard asks for a model that shows how the *arrangement* changes the stored energy. Make a set of three drawings for one system, for example a slingshot:
 
-1. rubber band loose, 2. half stretched, 3. fully stretched.
+1. rubber band loose,
+2. half stretched,
+3. fully stretched.
 
 Under each drawing put a bar for the PE. Use arrows for the forces. In a second set show the release: the PE bar shrinks, a KE bar grows.
 

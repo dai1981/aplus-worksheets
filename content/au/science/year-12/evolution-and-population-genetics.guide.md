@@ -6,7 +6,10 @@ In 1859 rabbits arrived in Australia, in 1935 the cane toad, in 1950 myxomatosis
 
 ## Selection: four conditions
 
-1. Variation 2. It is *heritable* 3. More offspring than can survive 4. Survival or reproduction depends on the trait.
+1. Variation
+2. It is *heritable*
+3. More offspring than can survive
+4. Survival or reproduction depends on the trait.
 
 | Type | Favoured | Example |
 | directional | one extreme | toads at the front with longer legs |

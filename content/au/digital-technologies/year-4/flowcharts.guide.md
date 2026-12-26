@@ -56,7 +56,10 @@ Out of a diamond come **two** arrows, and on them it says *Yes* and *No*. One ar
 
 ## From a story to a chart
 
-1. Write the steps on sticky notes. 2. Turn every note with *if* into a diamond (turn the paper round by a corner!). 3. Lay them out, and only then draw arrows. 4. Walk through it twice: once with every *yes*, once with every *no*.
+1. Write the steps on sticky notes.
+2. Turn every note with *if* into a diamond (turn the paper round by a corner!).
+3. Lay them out, and only then draw arrows.
+4. Walk through it twice: once with every *yes*, once with every *no*.
 
 ## A chart for the wall
 

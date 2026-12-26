@@ -64,7 +64,9 @@ A magpie sings. The air trembles. A microphone turns this into a wave, and the c
 
 ## Three traps
 
-1. *16 colours* isn't *16 bits* but **4** bits. 2. The answer's asked for in bytes, and you've stopped at bits. 3. *3 minutes* have to become 180 **seconds** first.
+1. *16 colours* isn't *16 bits* but **4** bits.
+2. The answer's asked for in bytes, and you've stopped at bits.
+3. *3 minutes* have to become 180 **seconds** first.
 
 ::: Which trap?
 ? 100 × 100 pixels, 256 colours: *100 × 100 × 256*

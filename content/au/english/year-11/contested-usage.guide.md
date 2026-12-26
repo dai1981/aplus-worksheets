@@ -51,7 +51,9 @@ In the 17th and 18th century some scholars wanted English to behave like Latin. 
 
 ## Where do you look it up?
 
-1. **Macquarie Dictionary:** Australian usage, with notes. 2. **Style Manual** (stylemanual.gov.au): what government texts do. 3. A **corpus** or a news archive: what people really write. If the three disagree, you've found a yellow light.
+1. **Macquarie Dictionary:** Australian usage, with notes.
+2. **Style Manual** (stylemanual.gov.au): what government texts do.
+3. A **corpus** or a news archive: what people really write. If the three disagree, you've found a yellow light.
 
 ## Defend a word
 

@@ -756,8 +756,18 @@ import guide_ela   # !mark !steps and "> " text boxes for language
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, inline)) for k, f in guide_ela.FIG.items()})
 
 
+def split_steps(l):
+    """ "1. a 2. b 3. c" on one line -> one line per step """
+    if not re.match(r"1\. .*\s2\. .*\s3\. ", l): return [l]
+    r, n = [], 2
+    while True:
+        m = re.search(r"\s+%d\. " % n, l)
+        if not m: return r + [l]
+        r.append(l[:m.start()]); l = l[m.start():].strip(); n += 1
+
+
 def render(src):
-    out, L, i = [], src.replace("\r", "").replace("<!--wrong-->", "").replace("\\|", "\x01").split("\n"), 0
+    out, L, i = [], [y for x in src.replace("\r", "").replace("<!--wrong-->", "").replace("\\|", "\x01").split("\n") for y in split_steps(x)], 0
     if L and L[0].strip() == "!replace":
         i = 1
     while i < len(L):

@@ -41,7 +41,10 @@ It isn't about good and bad. A child who tells the truth can be an unreliable na
 
 ## Prove it
 
-1. **What does the narrator claim?** 2. **What else is in the text** (dates, actions, what others say)? 3. **Where do the two collide?** 4. **What do we learn about him from that?**
+1. **What does the narrator claim?**
+2. **What else is in the text** (dates, actions, what others say)?
+3. **Where do the two collide?**
+4. **What do we learn about him from that?**
 
 > *He insists that they had only "little differences", but immediately names a boat and money. The list undoes the word "little", and we begin to look for what he hasn't listed.*
 

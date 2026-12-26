@@ -1,6 +1,10 @@
 ## Shapes: a method that always works
 
-1. Outer electrons of the central atom. 2. Add one for each bond (H, F, Cl ...). 3. Subtract the charge (+) or add it (−). 4. Divide by 2: electron pairs. 5. Pairs − bonds = lone pairs.
+1. Outer electrons of the central atom.
+2. Add one for each bond (H, F, Cl ...).
+3. Subtract the charge (+) or add it (−).
+4. Divide by 2: electron pairs.
+5. Pairs − bonds = lone pairs.
 
 | Pairs | No lone pair | 1 lone pair | 2 lone pairs |
 | 2 | linear 180° | | |

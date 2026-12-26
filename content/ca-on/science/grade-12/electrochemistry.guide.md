@@ -8,7 +8,11 @@ Push a zinc nail and a piece of copper into a lemon, connect a small clock, and 
 
 ## Oxidation numbers: bookkeeping
 
-1. Element alone: 0. 2. Simple ion: its charge. 3. O is −2 (in peroxides −1). 4. H is +1 (with metals −1). 5. The sum is the total charge.
+1. Element alone: 0.
+2. Simple ion: its charge.
+3. O is −2 (in peroxides −1).
+4. H is +1 (with metals −1).
+5. The sum is the total charge.
 
 ::: Three quick ones
 ? S in H₂SO₄, Cr in Cr₂O₇²⁻, C in C₂H₆O.

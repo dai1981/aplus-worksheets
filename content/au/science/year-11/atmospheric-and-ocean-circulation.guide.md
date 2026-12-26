@@ -10,7 +10,9 @@ Where it rises: low pressure, clouds, rain. Where it sinks: high pressure, dry, 
 
 ::: Why is Australia so dry?
 ? Name three reasons.
-1. The *subtropical high* at about 30°: air sinks and warms. 2. The Great Dividing Range takes the rain out of the south-east trade winds (*rain shadow*). 3. Cold water off the west coast? *Unlike* Chile and Namibia we have a *warm* current there, the Leeuwin.
+1. The *subtropical high* at about 30°: air sinks and warms.
+2. The Great Dividing Range takes the rain out of the south-east trade winds (*rain shadow*).
+3. Cold water off the west coast? *Unlike* Chile and Namibia we have a *warm* current there, the Leeuwin.
 = 1 and 2 are right, 3 isn't. Without the Leeuwin Current Perth would be drier still
 :::
 

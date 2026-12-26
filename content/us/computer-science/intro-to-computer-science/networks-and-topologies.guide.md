@@ -94,7 +94,11 @@ About 99% of the traffic between the continents does not go through satellites b
 
 ::: Troubleshooting like a pro
 ? No web page opens on Mia's laptop. What do you ask, from the inside to the outside?
-1. Is the Wi-Fi on? 2. Does it work on other devices? 3. Does the router answer? 4. Does an IP address work? 5. Only one page, or all?
+1. Is the Wi-Fi on?
+2. Does it work on other devices?
+3. Does the router answer?
+4. Does an IP address work?
+5. Only one page, or all?
 = Each question cuts the number of possible causes in half. That is binary search in real life!
 :::
 

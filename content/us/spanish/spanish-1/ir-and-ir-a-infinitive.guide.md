@@ -37,7 +37,9 @@ It works like English "going to," word for word. You can now talk about the futu
 
 ::: Build it
 ? "My sister is going to sell her bike."
-1. mi hermana → va 2. a 3. to sell → vender
+1. mi hermana → va
+2. a
+3. to sell → vender
 = Mi hermana va a vender su bicicleta.
 :::
 

@@ -65,7 +65,10 @@ Data centres need power and water for cooling. An old phone has gold, copper, li
 
 ## How to write six marks
 
-1. Name **who's** concerned: users, company, workers, society. 2. For and against. 3. Law **and** ethics. 4. **Your** judgement with a reason. Without the fourth point it's only a list.
+1. Name **who's** concerned: users, company, workers, society.
+2. For and against.
+3. Law **and** ethics.
+4. **Your** judgement with a reason. Without the fourth point it's only a list.
 
 ::: A model
 ? *Should schools use face recognition for the roll?*

@@ -22,7 +22,10 @@ For the running order you need the *minutes* of an act. You do not need the colo
 
 ### 4. Algorithm: write the steps down
 
-1. Put the shortest act first. 2. Put a loud one after a quiet one. 3. Add the minutes. 4. If the sum is over 60, ask for shorter acts and go back to 3.
+1. Put the shortest act first.
+2. Put a loud one after a quiet one.
+3. Add the minutes.
+4. If the sum is over 60, ask for shorter acts and go back to 3.
 
 Now anyone can plan the show, even if you are ill.
 

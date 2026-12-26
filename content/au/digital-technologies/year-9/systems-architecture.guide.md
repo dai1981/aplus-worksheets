@@ -19,7 +19,10 @@ A help: M**A**R – **a**ddress. M**D**R – **d**ata.
 ## Two rounds in slow motion
 
 ::: The PC says 12
-1. MAR gets 12, PC goes to 13. 2. MDR gets *LOAD 30*. 3. The control unit understands: get what's in 30. 4. MAR gets 30, MDR gets 7, ACC gets 7.
+1. MAR gets 12, PC goes to 13.
+2. MDR gets *LOAD 30*.
+3. The control unit understands: get what's in 30.
+4. MAR gets 30, MDR gets 7, ACC gets 7.
 = After the first round: PC 13, ACC 7
 :::
 

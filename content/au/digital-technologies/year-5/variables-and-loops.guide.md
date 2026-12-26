@@ -70,7 +70,9 @@ rain = 40. 80 + 40 − 60
 
 ## What's a good loop made of?
 
-1. **Before:** set the start. 2. **Inside:** change something. 3. **Afterwards:** use the result. If the *set* slips inside, you start again from the beginning in every round.
+1. **Before:** set the start.
+2. **Inside:** change something.
+3. **Afterwards:** use the result. If the *set* slips inside, you start again from the beginning in every round.
 
 ## Your own tank
 

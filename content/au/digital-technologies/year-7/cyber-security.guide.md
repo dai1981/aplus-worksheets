@@ -54,7 +54,9 @@ No protection is enough by itself. That's why there are layers:
 
 ## After a leak
 
-1. Change the password, and everywhere else you used the same one. 2. Turn on two-factor. 3. Be suspicious of calls that know your birthday: that's now for sale. Real help is at **cyber.gov.au**.
+1. Change the password, and everywhere else you used the same one.
+2. Turn on two-factor.
+3. Be suspicious of calls that know your birthday: that's now for sale. Real help is at **cyber.gov.au**.
 
 ## May I try it out?
 

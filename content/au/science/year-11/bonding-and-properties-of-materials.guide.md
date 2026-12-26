@@ -109,7 +109,10 @@ Beach sand near **Eneabba** (WA) is separated in exactly this way: spirals let l
 
 ## Checklist for "explain why..."
 
-1. Name the *type* of structure. 2. Name the *particles*. 3. Name the *force* between them and its strength. 4. Link it to the *property*. Four sentences, four marks.
+1. Name the *type* of structure.
+2. Name the *particles*.
+3. Name the *force* between them and its strength.
+4. Link it to the *property*. Four sentences, four marks.
 
 ## Test unknown crystals
 

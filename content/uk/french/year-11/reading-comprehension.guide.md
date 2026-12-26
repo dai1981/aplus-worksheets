@@ -48,7 +48,10 @@
 
 ## Unknown word? Four tools
 
-1. **family:** *silencieux* ← silence 2. **English:** *passager* 3. **prefix:** *in-, re-, dé-* 4. **sentence:** something you can forget on a bus, and that’s funny …
+1. **family:** *silencieux* ← silence
+2. **English:** *passager*
+3. **prefix:** *in-, re-, dé-*
+4. **sentence:** something you can forget on a bus, and that’s funny …
 
 ::: Guess from the context
 ? *Il a enfilé son manteau, car il gelait dehors.*

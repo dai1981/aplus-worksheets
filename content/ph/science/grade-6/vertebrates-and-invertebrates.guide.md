@@ -6,12 +6,12 @@ This one difference splits the animal world in two:
 **Vertebrates** have a backbone. **Invertebrates** have none. Of 100 kinds of animals, about 95 or more are invertebrates!
 
 ## Five classes with a backbone
-| Class | Skin | Young | Philippine example |
-| mammals | hair | born live, drink milk | tamaraw, tarsier, dugong |
-| birds | feathers | hard eggs | Philippine eagle, *kalaw* |
-| reptiles | dry scales | soft or hard eggs on land | Philippine crocodile, sea turtle |
-| amphibians | moist, no scales | eggs in water, tadpoles | Luzon frogs |
-| fish | wet scales, fins | mostly eggs in water | bangus, *lapu-lapu* |
+| Class, with examples | Skin | Young |
+| **mammals:** tamaraw, tarsier, dugong | hair | born live, drink milk |
+| **birds:** Philippine eagle, *kalaw* | feathers | hard eggs |
+| **reptiles:** Philippine crocodile, sea turtle | dry scales | soft or hard eggs on land |
+| **amphibians:** Luzon frogs | moist, no scales | eggs in water, tadpoles |
+| **fish:** bangus, *lapu-lapu* | wet scales, fins | mostly eggs in water |
 
 The **tamaraw** lives only on Mindoro. It looks like a small carabao, but its horns form a V.
 

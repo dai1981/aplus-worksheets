@@ -33,7 +33,11 @@ The bulb only lights if there is a **complete loop**: out of one end of the cell
 
 ::: The finger test
 ? How do you check a circuit in a picture?
-1. Start at one end of the cell. 2. Follow the wire with your finger. 3. Do you go *through* the bulb? 4. Do you arrive at the *other* end of the cell? 5. Is there no gap?
+1. Start at one end of the cell.
+2. Follow the wire with your finger.
+3. Do you go *through* the bulb?
+4. Do you arrive at the *other* end of the cell?
+5. Is there no gap?
 = Five times yes: it lights
 :::
 

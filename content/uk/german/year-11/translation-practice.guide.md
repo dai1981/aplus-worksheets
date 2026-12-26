@@ -70,7 +70,10 @@ You’ve forgotten *schrecklich*? *Das Wetter war **sehr schlecht*** gets the me
 
 ## Last check: four quick glances
 
-1. Every **noun** a capital? 2. Every **verb** where it belongs? 3. ***der → den*** after the verb? 4. Dots on *für, über, Mädchen, schön*?
+1. Every **noun** a capital?
+2. Every **verb** where it belongs?
+3. ***der → den*** after the verb?
+4. Dots on *für, über, Mädchen, schön*?
 
 ::: Four mistakes, find them
 ? *Am samstag ich habe ein Kuchen gebacken, weil meine Oma hatte Geburtstag.*

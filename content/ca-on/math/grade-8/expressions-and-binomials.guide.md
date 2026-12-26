@@ -69,7 +69,10 @@ But x can't be 1 here. The width would be 0. And what about x = 0? −1 m wide? 
 
 ## True or false?
 
-1. 5x + 2 = 7x  2. 3a + 3b = 6ab  3. −x is always negative  4. 2(x + 4) and 2x + 8 are equal
+1. 5x + 2 = 7x
+2. 3a + 3b = 6ab
+3. −x is always negative
+4. 2(x + 4) and 2x + 8 are equal
 
 1: only if x = 1. 2: no, different letters. 3: no! If x = −5, then −x = 5. 4: yes, always.
 
