@@ -8,7 +8,7 @@ var H=F.H,W=N.t,O=N.o||{},D=Math.PI/180,P=H.P,A=H.A,ln=H.ln,pg=H.pg,tx=H.tx,dot=
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function pick(a){return a[rnd(0,a.length-1)]}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
-function n(v,dp){var r=Math.pow(10,dp==null?6:dp),s=String(Math.round(Math.abs(v)*r+1e-9)/r),p=s.split(".");if(+p[0]>=(O.sep||1000))p[0]=O.lakh?p[0].replace(/(\d)(?=(\d\d)+\d$)/g,"$1,"):p[0].replace(/\B(?=(\d{3})+$)/g,O.th||",");return(v<0&&/[1-9]/.test(p.join(""))?"−":"")+p.join(".")}
+function n(v,dp){var r=Math.pow(10,dp==null?6:dp),s=String(Math.round(Math.abs(v)*r+1e-9)/r),p=s.split(".");if(+p[0]>=(O.sep||1000))p[0]=O.lakh?p[0].replace(/(\d)(?=(\d\d)+\d$)/g,"$1,"):p[0].replace(/\B(?=(\d{3})+$)/g,O.th||",");return(v<0&&/[1-9]/.test(p.join(""))?"−":"")+p.join(O.dec||".")}
 function m(k){var a=arguments;return String(W[k]==null?"["+k+"]":W[k]).replace(/\{(\d)\}/g,function(_,i){return a[+i+1]})}
 function g(a,b){a=Math.abs(a);return b?g(b,a%b):a}
 function fr(a,b,c){return(c?c+" ":"")+'<span class="fr"><span class="fn">'+a+'</span><span class="fd">'+b+"</span></span>"}
@@ -111,12 +111,12 @@ F.conv={U:U,sk:sk,say:say,un:un};
 /* place-value slide: × and ÷ by powers of ten, units, scientific notation */
 var SX=function(e,w){return 12+(4-e)*(w||42)},SN=[1e4,1e3,100,10,1,.1,.01,.001].map(function(x){return n(x)});
 /* dg digits, e place of the first digit, k places moved to the left, us = units of the two rows (or nothing) */
-function board(dg,e,k,d,us){var w=us?37:42,h=w/2,o=rc(12,8,w*8,182,"#fff","#b9cbbf",2,6),i,top=e+k,l=dg.length,lo=top-l+1,t=k>0?1:-1,D1=function(x,y){return dot([x,y],5,RED)};for(i=0;i<8;i++){o+=(i?ln([12+i*w,8],[12+i*w,190],"#d5e4da",1.5):"")+tx([12+i*w+h,22],SN[i],GRY,i===0||i===7?10.5:12)}o+=ln([12,36],[12+w*8,36],"#b9cbbf",2);
+function board(dg,e,k,d,us){var w=us?37:42,h=w/2,o=rc(12,8,w*8,182,"#fff","#b9cbbf",2,6),i,top=e+k,l=dg.length,lo=top-l+1,t=k>0?1:-1,CM=function(x,y,c){return O.dec?path([[x+2,y+1],[x-3,y+11]],c,3.4):""},D1=function(x,y){return dot([x,y],5,RED)+CM(x,y,RED)};for(i=0;i<8;i++){o+=(i?ln([12+i*w,8],[12+i*w,190],"#d5e4da",1.5):"")+tx([12+i*w+h,22],SN[i],GRY,i===0||i===7?10.5:12)}o+=ln([12,36],[12+w*8,36],"#b9cbbf",2);
  dg.forEach(function(c,j){o+=tx([SX(e-j,w)+h,55],c,"#6d7d73",22)});for(i=e-l;i>=0;i--)o+=tx([SX(i,w)+h,55],0,"#6d7d73",22);for(i=e+1;i<=0;i++)o+=tx([SX(i,w)+h,55],0,"#6d7d73",22);
  for(i=0;i!==k;i+=t){var x=SX(e+i,w)+h,z=SX(e+i+t,w)+h;o+='<path d="M'+r2(x)+',102Q'+r2((x+z)/2)+",82 "+r2(z)+',101" fill="none" stroke="'+BLU+'" stroke-width="2.2"/>'+pg([[z,103],[z+t*8,98],[z+t*3,93]],BLU,BLU,1)+tx([(x+z)/2,80],t>0?"×10":"÷10","#1a5ca3",11)}
  dg.forEach(function(c,j){var x=SX(top-j,w);o+=rc(x+2.5,106,w-5,44,"#ffe1b8",ORG,2.5,7)+tx([x+h,129],c,"#7a3e00",27)});
  for(i=lo-1;i>=0;i--)o+=tx([SX(i,w)+h,129],0,INK,25);for(i=top+1;i<=0;i++)o+=tx([SX(i,w)+h,129],0,INK,25);
- return o+dot([SX(-1,w),62],4.5,"#6d7d73")+D1(SX(-1,w),144)+(us?tx([330,55],us[0],"#6d7d73",20)+tx([330,129],us[1],"#8a4500",22):"")}
+ return o+dot([SX(-1,w),62],4.5,"#6d7d73")+CM(SX(-1,w),62,"#6d7d73")+D1(SX(-1,w),144)+(us?tx([330,55],us[0],"#6d7d73",20)+tx([330,129],us[1],"#8a4500",22):"")}
 T.shift=function(a){var kd=pick(a[0].split("+")),l=pick([1,2,2,3]),dg=[rnd(1,9)],i,e,k,q,val,p;for(i=1;i<l;i++)dg.push(rnd(i===l-1?1:0,9));
  do{k=rnd(1,3)*(kd==="div"||kd==="convB"?-1:1);e=rnd(-2,4)}while(e+k>4||e-l+1+k<-3||e-l+1<-3||(kd==="mul10"&&(k!==1))||(a[1]==="w"&&(e-l+1<0||e-l+1+k<0)));
  if(kd==="sci"){e=0;do{k=rnd(-3,4)}while(!k||k-l+1<-3)}if(kd==="convS"||kd==="convB"){var c=pick(a[1]==="us"?[["km","m",3],["m","cm",2],["kg","g",3],["L","mL",3],["cm","mm",1]]:[["km","m",3],["m","cm",2],["kg","g",3],["L","mL",3],["cm","mm",1]]);k=c[2]*(kd==="convB"?-1:1);do{l=dg.length;e=rnd(-1,4)}while((e+k>4||e-l+1+k<-3||e-l+1<-3))}
@@ -192,9 +192,10 @@ var SIL="#cfd5da",COP="#c98a5a",GLD="#e6c25a",CUR={
  eur:{s:"€",c:"c",coin:{1:[11,COP],2:[12,COP],5:[14,COP],10:[13.5,GLD],20:[15,GLD],50:[16.5,GLD],100:[16,"#dfe3e6"],200:[17.5,"#e9d18c"]},bill:{500:"#cfd6d4",1000:"#eab9ad",2000:"#b5cbe6"},small:[[1,2,5,10,20],6,38,1],mid:[[5,10,20,50],5,19,5],big:[[10,20,50,100,200,500],13,96,10],change:[5,10,20,50,100,200,500]},
  nzd:{s:"$",c:"c",coin:{10:[13,COP],20:[14,SIL],50:[16,SIL],100:[14.5,GLD],200:[17,GLD]},bill:{500:"#f1c39a",1000:"#b9d3ec"},small:[[10,20,50],3,14,10],mid:[[10,20,50,100],8,37,10],big:[[10,20,50,100,200,500],22,145,10],change:[10,20,50,100,200,500]},
  sgd:{s:"$",c:"¢",coin:{5:[11,GLD],10:[12.5,SIL],20:[14,SIL],50:[15.5,SIL],100:[17,"#dcc98a"]},bill:{200:"#d3c3e6",500:"#bfe0c4",1000:"#efb9b4",5000:"#b9d3ec"},small:[[5,10,20,50],3,19,5],mid:[[10,20,50,100],8,39,10],big:[[10,20,50,100,200,500],22,145,10],change:[10,20,50,100,200,500]},
- inr:{s:"₹",c:"p",coin:{100:[13,SIL],200:[15,SIL],500:[14,GLD],1000:[16,GLD],2000:[16.5,"#dcc98a"]},bill:{5000:"#a9dff0",10000:"#cdbfe6",20000:"#f7d774",50000:"#cfd3cf"},small:[[100,200,500,1000],6,29,100],mid:[[100,200,500,1000,2000,5000],36,99,100],big:[[1000,2000,5000,10000,20000,50000],13,96,1000],change:[100,200,500,1000,2000,5000],pay:[[5000,1200,4600,100],[10000,2300,9400,100],[10000,2300,9400,100]]}
+ inr:{s:"₹",c:"p",coin:{100:[13,SIL],200:[15,SIL],500:[14,GLD],1000:[16,GLD],2000:[16.5,"#dcc98a"]},bill:{5000:"#a9dff0",10000:"#cdbfe6",20000:"#f7d774",50000:"#cfd3cf"},small:[[100,200,500,1000],6,29,100],mid:[[100,200,500,1000,2000,5000],36,99,100],big:[[1000,2000,5000,10000,20000,50000],13,96,1000],change:[100,200,500,1000,2000,5000],pay:[[5000,1200,4600,100],[10000,2300,9400,100],[10000,2300,9400,100]]},
+ zar:{s:"R",c:"c",coin:{10:[11,COP],20:[12.5,COP],50:[14.5,COP],100:[13.5,SIL],200:[15.5,SIL],500:[17,"#dcc98a"]},bill:{1000:"#b9dcbf",2000:"#dcc3a4",5000:"#efb3b0",10000:"#b9cfe8",20000:"#f3cf9b"},small:[[10,20,50],3,19,10],mid:[[100,200,500],6,19,100],big:[[100,200,500,1000,2000,5000],23,99,100],change:[100,200,500,1000,2000,5000],pay:[[5000,1200,4600,100],[10000,2300,9400,100],[2000,700,1800,100]]}
 }[O.cur||"usd"];
-function cash(v){return v<100?v+CUR.c:CUR.s+Math.floor(v/100)+(v%100?"."+(v%100<10?"0":"")+v%100:"")}
+function cash(v){return v<100?v+CUR.c:CUR.s+Math.floor(v/100)+(v%100?(O.dec||".")+(v%100<10?"0":"")+v%100:"")}
 function coin(p,v,z){z=z||1;if(CUR.bill[v])return rc(p[0]-24*z,p[1]-13*z,48*z,26*z,CUR.bill[v],"#4f7a5a",2,3)+tx(p,CUR.s+v/100,INK,14*z);var c=CUR.coin[v];return ci(p,c[0]*z,c[1],"#6b5a45",2)+tx(p,v>=100?CUR.s+v/100:v+CUR.c,INK,(v>=10&&v<100?11:12)*z)}
 T.money=function(a){var k=a[0]||"small",use,t,cost,pay,q,ex;
  if(k!=="change"){var z=CUR[k];use=z[0];t=rnd(z[1],z[2])*z[3]}else{use=CUR.change;if(CUR.pay){var py=pick(CUR.pay);pay=py[0];cost=rnd(py[1]/py[3],py[2]/py[3])*py[3]}else{pay=pick([500,500,1000]);cost=rnd(pay===500?25:110,pay/5-8)*5}t=pay-cost}
@@ -209,7 +210,7 @@ var Q1={x:44,y:206,u:22,w:13,h:8};
 function q1p(p){return[Q1.x+p[0]*Q1.u,Q1.y-p[1]*Q1.u]}
 function q1o(){var o=grid(Q1.x,Q1.y-Q1.h*Q1.u,Q1.u,Q1.w,Q1.h),i;o+=ln([Q1.x,Q1.y],[Q1.x+Q1.w*Q1.u+12,Q1.y],INK,2.6)+ln([Q1.x,Q1.y],[Q1.x,Q1.y-Q1.h*Q1.u-12],INK,2.6)+tx([Q1.x+Q1.w*Q1.u+20,Q1.y],"x",INK,15)+tx([Q1.x,Q1.y-Q1.h*Q1.u-20],"y",INK,15);for(i=0;i<=Q1.w;i++)o+=tx([Q1.x+i*Q1.u,Q1.y+15],i,INK,12);for(i=1;i<=Q1.h;i++)o+=tx([Q1.x-14,Q1.y-i*Q1.u],i,INK,12);return o}
 function q1v(p){return[clamp(Math.round((p[0]-Q1.x)/Q1.u),0,Q1.w),clamp(Math.round((Q1.y-p[1])/Q1.u),0,Q1.h)]}
-function q1t(p){return"("+p[0]+", "+p[1]+")"}
+function q1t(p){return"("+p[0]+(O.dec?"; ":", ")+p[1]+")"}
 T.q1=function(a){var k=a[0]||"pt",b,t,dx,dy,q,ex;
  if(k==="pt"){do{t=[rnd(1,11),rnd(1,7)]}while(t[0]===t[1]);b=[0,0];q=m("q1Pt",q1t(t));ex=m("exQ1Pt",t[0],t[1])}
  else{do{b=[rnd(1,11),rnd(1,7)];dx=rnd(2,6)*pick([1,-1]);dy=rnd(1,5)*pick([1,-1]);t=[b[0]+dx,b[1]+dy]}while(t[0]<0||t[0]>12||t[1]<0||t[1]>7);q=m("q1Slide",q1t(b),m(dx>0?"right":"left",Math.abs(dx)),m(dy>0?"up":"down",Math.abs(dy)));ex=m("exQ1Slide",b[0]+(dx>0?" + ":" − ")+Math.abs(dx)+" = "+t[0],b[1]+(dy>0?" + ":" − ")+Math.abs(dy)+" = "+t[1])}
@@ -273,7 +274,7 @@ function bondPic(w,l,r,ed,dots,x,v){var A1=[180,36],L1=[132,122],R1=[228,122],o=
 
 /* ------------------------------------------------ place-value chart with number discs. disc:3|4|5 whole numbers, disc:dec, +:ren = more than 9 in one place */
 var DC=["#f3b0a6","#f7d488","#b9dfb6","#a9cdf0","#d5bdea"];
-function discs(P0,c,y0){var L=P0.length,w=344/L,o=rc(8,6,344,172,"#fff","#b9cbbf",2,8),i,j,r=L>4?11:12.5;P0.forEach(function(p,i){if(i)o+=ln([8+i*w,6],[8+i*w,178],"#b9cbbf",1.6);o+=rc(8+i*w,6,w,24,DC[i],"#b9cbbf",1)+tx([8+(i+.5)*w,18],m("dc_"+p),INK,L>3?11:14);var per=L>4?2:L>3?3:4,W3=w/per;for(j=0;j<c[i];j++)o+=ci([8+i*w+(j%per+.5)*W3,48+Math.floor(j/per)*(per<4?24:28)],per<4?Math.min(11,W3/2-1.5):13,DC[i],INK,1.3)+tx([8+i*w+(j%per+.5)*W3,48.5+Math.floor(j/per)*(per<4?24:28)],p>=1000?p/1000+"k":p,INK,p>=1?(per<4?9:11):8)});return o}
+function discs(P0,c,y0){var L=P0.length,w=344/L,o=rc(8,6,344,172,"#fff","#b9cbbf",2,8),i,j,r=L>4?11:12.5;P0.forEach(function(p,i){if(i)o+=ln([8+i*w,6],[8+i*w,178],"#b9cbbf",1.6);o+=rc(8+i*w,6,w,24,DC[i],"#b9cbbf",1)+tx([8+(i+.5)*w,18],m("dc_"+p),INK,L>3?11:14);var per=L>4?2:L>3?3:4,W3=w/per;for(j=0;j<c[i];j++)o+=ci([8+i*w+(j%per+.5)*W3,48+Math.floor(j/per)*(per<4?24:28)],per<4?Math.min(11,W3/2-1.5):13,DC[i],INK,1.3)+tx([8+i*w+(j%per+.5)*W3,48.5+Math.floor(j/per)*(per<4?24:28)],p>=1000?p/1000+"k":n(p),INK,p>=1?(per<4?9:11):8)});return o}
 T.disc=function(a){var k=a[0]||"3",P0=k==="dec"?[1,.1,.01]:k==="dec3"?[1,.1,.01,.001]:k==="5"?[10000,1000,100,10,1]:k==="4"?[1000,100,10,1]:[100,10,1],L=P0.length,c=P0.map(function(p,i){return i?rnd(0,i===L-1?7:6):rnd(1,k==="3"||k==="dec"?5:4)}),mx=L>4?12:L>3?15:16,i,v=0,q,un=P0[L-1],r0=function(x){return Math.round(x/un)*un};if(c[L-1]===0)c[L-1]=rnd(1,7);
  P0.forEach(function(p,i){v+=p*c[i]});v=Math.round(v*1000)/1000;var ren=a[1]==="ren";
  if(ren){i=rnd(1,L-1);var b=c.slice();if(b[i-1]<1)b[i-1]=c[i-1]=1,v=Math.round(P0.reduce(function(z,p,j){return z+p*c[j]},0)*1000)/1000;b[i-1]--;b[i]+=10;q=m("dcRen",b.map(function(z,j){return z?"<b>"+z+" "+m((z===1?"dc1_":"dc_")+P0[j]).toLowerCase()+"</b>":""}).filter(Boolean).join(", "))}else q=m("dcShow",n(v,3));
@@ -321,7 +322,7 @@ function plane(o){o=o||{};var x0=o.x0==null?-9:o.x0,x1=o.x1||9,y0=o.y0==null?-6:
   f:function(f,c,w,x,a,b){var seg=[],p=[],k,N1=180,A0=a==null?x0:a,B1=b==null?x1:b,s="";for(k=0;k<=N1;k++){var v=A0+(B1-A0)*k/N1,y=f(v);if(isFinite(y)&&y>=y0-.4&&y<=y1+.4)p.push([X(v),Y(clamp(y,y0,y1))]);else{if(p.length>1)seg.push(p);p=[]}}if(p.length>1)seg.push(p);seg.forEach(function(q){s+=path(q,c,w||3.5,0,x)});return s}}}
 function sg(v,x){return v===0?"":(v<0?" − ":" + ")+(x&&Math.abs(v)===1?"":n(Math.abs(v)))+(x||"")}
 function xh(h){return h===0?"x":"(x"+sg(-h)+")"}
-function pt(p){return"("+n(p[0])+", "+n(p[1])+")"}
+function pt(p){return"("+n(p[0])+(O.dec?"; ":", ")+n(p[1])+")"}
 function hv(P0,k,l,st){return function(p){var a=clamp(Math.round(P0.x(p[0])/(st||1))*(st||1),P0.x0+(l||1),P0.x1-(l||1)),b=clamp(Math.round(P0.y(p[1])/(st||1))*(st||1),P0.y0+(l||0),P0.y1-(l||0));return[a,b]}}
 function lab2(pl,p,t,c){var x=pl.X(p[0]),y=pl.Y(p[1]);return tx([clamp(x+(p[0]>(pl.x1+pl.x0)/2+2?-40:40),30,326),clamp(p[1]<0?y+18:y-17,12,226)],t,c||"#8a4500",15)}
 /* one graph with one moving point = shift of a parent graph */
