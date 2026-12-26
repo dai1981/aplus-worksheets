@@ -2,9 +2,9 @@
 Outside it is 40 °C or 12 °C. Your thermometer under the arm shows nearly the same. While you read this, your body also keeps sugar, water, salt, oxygen and pressure within narrow limits, without asking you. This balance is **homeostasis**.
 
 ## The loop
-!flow stimulus: it gets hot ; receptors in skin and brain ; hypothalamus decides ; sweat, wide vessels: cooler
+!flow stimulus: it gets hot ; receptors in skin and brain ; brain center decides ; sweat, wide vessels: cooler
 
-Because the answer works **against** the change, we call it **negative feedback**. A refrigerator does the same: too warm, motor on; cold enough, motor off.
+The center is called the **hypothalamus**. Because the answer works **against** the change, we call it **negative feedback**. A refrigerator does the same: too warm, motor on; cold enough, motor off.
 
 ::: Set the thermostat
 ? A fridge switches on at 6 °C and off at 3 °C. Draw what the temperature does in one hour. Does it ever stand still?

@@ -20,7 +20,7 @@
 | hydro | about 25 | while there is water |
 | wind, nuclear | about 12 | wind: when it blows; nuclear: always |
 
-!barg 200 coal:900 gas:480 solar:45 geothermal:40 hydro:25 wind:12 | Grams of CO₂ for each kilowatt-hour (middle values).
+!barg 200 coal:900 gas:480 solar:45 hydro:25 wind:12 | Grams of CO₂ for each kilowatt-hour (middle values).
 
 **Base load** (always needed) and **peak** (6 to 9 p.m. in homes, 1 to 3 p.m. for aircon) need different answers.
 
