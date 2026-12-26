@@ -73,7 +73,7 @@ def posee(a, cap, fig):
         for i in range(n):
             nb = 1 if z[0][i] < z[1][i] + b else 0
             if nb: s += T(X(i) - 15, ty + 2, "1", 15, R)
-            if b: s += T(X(i) + (-17 if D and i == D else 16), ty + 50, "+1", 12, R)
+            if b: s += T(X(i) + (-17 if D and i >= D else 16), ty + 50, "+1", 12, R)
             b = nb
     L = max(len(str(tot)), D + 1)
     for i in range(L): s += T(X(i), yb + 28, str(tot // 10 ** i % 10), 25, O)
