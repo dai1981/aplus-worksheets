@@ -7,7 +7,7 @@ In the figure lines (!line, !plot ...) before the | write 0.5; the page shows 0,
   !tafel 100 23 24 33 | c        Hundertertafel with marked numbers;  !tafel 40 5 10 15 = only the rows up to 40;  a-b = a run
   !mauer 3 4 2 | c               Zahlenmauer, bottom row; the rows above are worked out. _ in a second part hides: !mauer 3 4 2 / 1.2 2.1 (row.place from below, from 1)
   !haus 10 1+9 2+8 _+7 | c       Zahlenhaus
-  !karo 348 + 275 | c            written calculation on squared paper with carries: a + b (+ c), a - b, a x b, a : b
+  !karo 632 ~ 257 (Entbündeln) / !karo 348 + 275 | c            written calculation on squared paper with carries: a + b (+ c), a - b, a x b, a : b
   !zerlege 8 + 5 > 2 3 | c       the number after the sign is split: 8 + 5 with branches 2 and 3
   !stellen H Z E / 3 4 5 / 0 7 2 | c    place-value table, any headings
   !reihe apple 5 / banana 5-2 / ball 3+4 | c   rows of things (names of sci_kids and k_pics); - = crossed out, + = a gap
@@ -83,9 +83,25 @@ def stellen(a, cap, fig):
 
 def karo(a, cap, fig):
     """on squared paper: one digit in each square"""
-    q = 26; e = " ".join(a); op = re.search(r" ([+\-x:]) ", e)[1]; N = [int(x) for x in re.split(r" [+\-x:] ", e)]; cells, lines, small = [], [], []
+    q = 26; e = " ".join(a); op = re.search(r" ([+\-x:~]) ", e)[1]; N = [int(x) for x in re.split(r" [+\-x:~] ", e)]; cells, lines, small = [], [], []
     put = lambda c, r, t, col=INK: cells.append((c, r, str(t), col))
-    if op in "+-":
+    if op == "~":                                          # Entbündeln: the new values above the crossed-out digits
+        A, B2 = str(N[0]), str(N[1]); W = len(A) + 1; D = [int(d) for d in A[::-1]]; E = [int(d) for d in B2[::-1]] + [0] * (len(A) - len(B2)); D0 = D[:]
+        for p in range(len(D)):
+            if D[p] < E[p]:
+                j = p + 1
+                while D[j] == 0: j += 1
+                D[j] -= 1
+                for m in range(j - 1, p, -1): D[m] += 9
+                D[p] += 10
+        for i, d in enumerate(A):
+            put(1 + i, 1, d); v = D[len(A) - 1 - i]
+            if v != int(d): put(1 + i, 0, v, R); lines.append((1.22 + i, 1.82, 1.78 + i, 1.2))
+        for i, d in enumerate(B2): put(W - len(B2) + i, 2, d)
+        put(0, 2, "−"); lines.append((0, 3, W, 3)); t = str(N[0] - N[1])
+        for i, d in enumerate(t): put(W - len(t) + i, 3, d, G)
+        cols, rows = W, 4
+    elif op in "+-":
         W = max(len(str(x)) for x in N + [sum(N) if op == "+" else N[0]]) + 1; res = sum(N) if op == "+" else N[0] - N[1]
         for r, v in enumerate(N):
             for i, d in enumerate(str(v)): put(W - len(str(v)) + i, r, d)
@@ -176,14 +192,31 @@ def strich(a, cap, fig):
 
 FIG = {"feld": feld, "reihe": reihe, "strich": strich, "zwanzig": zwanzig, "tafel": tafel, "mauer": mauer, "haus": haus, "zerlege": zerlege, "stellen": stellen, "karo": karo}
 ANS = {"de": "Lösung:", "at": "Lösung:", "ch": "Lösung:", "fr": "Réponse\u00a0:", "es": "Respuesta:", "br": "Resposta:"}
-WORD = {"de": {"hundreds": "H", "tens": "Z", "ones": "E", "thousands": "T", "cube": "Würfel", "cuboid": "Quader", "sphere": "Kugel", "cylinder": "Zylinder", "cone": "Kegel", "pyramid": "Pyramide", "prism": "Prisma"}}
+WORD = {"de": {"hundreds": "H", "tens": "Z", "ones": "E", "thousands": "T", "impossible": "unmöglich", "unlikely": "selten", "equal": "halb/halb", "likely": "oft", "certain": "sicher", "cube": "Würfel", "cuboid": "Quader", "sphere": "Kugel", "cylinder": "Zylinder", "cone": "Kegel", "pyramid": "Pyramide", "prism": "Prisma"}}
+
+
+_FAM = [{"mm": 1, "cm": 10, "dm": 100, "m": 1000, "km": 10**6}, {"ct": 1, "€": 100}, {"mg": 1, "g": 1000, "kg": 10**6, "t": 10**9}, {"ml": 1, "cl": 10, "l": 1000, "hl": 10**5}, {"s": 1, "min": 60, "h": 3600}]
+
+
+def _units(x):
+    """different units of one kind in one sum: everything in the smallest one (3 € + 30 ct = 3.30 €)"""
+    for F in _FAM:
+        u = "|".join(sorted(F, key=len, reverse=True)); q = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?) ?(%s)(?![\w²³/])" % u)
+        def one(part):
+            b = [F[m.group(2)] for m in q.finditer(part)]
+            if "=" not in part or len(set(b)) < 2 or "/h" in part: return part
+            w = lambda m: "%.10g" % (float(m.group(1)) * F[m.group(2)] / min(b))
+            part = re.sub(r"(?<![\d.])(\d+(?:\.\d+)?) ?(%s) (\d+(?:\.\d+)?) ?(%s)(?![\w²³/])" % (u, u), lambda m: "%.10g" % ((float(m.group(1)) * F[m.group(2)] + float(m.group(3)) * F[m.group(4)]) / min(b)), part)
+            return q.sub(w, part)
+        x = "".join(one(t) for t in re.split(r"((?:[.;:!?] |, |\|))", x))
+    return x
 
 
 def join(src):
     """12 345 -> 12345, 2,5 -> 2.5, 3 · 4 -> 3 × 4, 12 : 3 -> 12 ÷ 3, so that the sums can be checked (points are (3|4))"""
     def j(x):
         x = re.sub(r"(?<=\d),(?=\d)", ".", _G.sub(lambda m: m.group(0).replace(" ", ""), x)).replace(" · ", " × ")
-        x = re.sub(r"(?<=[\d)}]) : (?=[\d({])", " ÷ ", x); x = re.sub(r"(?<=\d) Rest (?=\d)", " R ", x)
+        x = re.sub(r"(?<=[\d)}]) : (?=[\d({])", " ÷ ", x); x = _units(re.sub(r"(?<=\d) Rest (?=\d)", " R ", x))
         return re.sub(r"(?<=\d) ?(?:€|ct|km|cm|mm|dm|m|kg|g|t|ml|l|h|min|s|°)(?![\w²³/])", "", x)
     return "\n".join(l[:l.index("|")] + j(l[l.index("|"):]) if l[:1] == "!" and "|" in l else j(l) for l in src.split("\n"))
 
@@ -191,6 +224,7 @@ def join(src):
 def tidy(h, cc):
     h = re.sub(r"(?<=>)[^<]+", lambda m: _G.sub(lambda k: k.group(0).replace(" ", "\u00a0"), m.group(0)), h)
     h = re.sub(r"(<p class='sn-ex-a'>)(?!%s)" % ANS[cc], lambda m: m.group(1) + ANS[cc] + " ", h)
+    h = re.sub(r"(?<=>)[^<]+", lambda m: re.sub(r"(?<![\d,.] )(?<![\d,.])(\d{1,4}|\?) ([+−·:]) (\d{1,4}|\?) = (\d{1,4}|\?)(?!\d)", "\\1\u00a0\\2\u00a0\\3\u00a0=\u00a0\\4", m.group(0)), h)
     w = WORD.get(cc, {})
     def f(t):
         t = re.sub(r"(?<![\d,.])\d{1,3}(?:,\d{3})+(?![\d,])", lambda m: m.group(0).replace(",", "") if len(m.group(0)) < 6 and cc != "br" else m.group(0).replace(",", "." if cc == "br" else "\u00a0"), t)
