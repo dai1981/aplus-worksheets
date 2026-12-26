@@ -41,8 +41,10 @@ PACK[("ie", "science")] = ("en-ie-sci", ["fig-set", "fig-sci"], {"grp": "au"})
 PACK[("sg", "science")] = ("en-sg-sci", ["fig-set", "fig-sci"], {"grp": "au", "sep": 10000, "th": "\u00a0"})
 PACK[("in", "science")] = ("en-in-sci", ["fig-set", "fig-sci"], {"grp": "au", "cur": "₹", "lakh": 1})
 PACK[("za", "maths")] = ("en-za-mth", ["fig-set", "fig-cs"], {"grp": "uk", "cur": "R", "sep": 1000, "th": "\u00a0", "dec": ","})
-import pics_sci_in, pics_cs_in, pics_cs_sg, pics_cs_ie, pics_sci_ie, pics_sci_sg, pics_sci, pics_sci_ca, pics_sci_nz, pics_soc, pics_cs, pics_cs_gb, pics_cs_au, pics_cs_ca, pics_cs_nz, pics_mth_nz, pics_mth_ie, pics_mth_sg, pics_mth_in, pics_mth_za
+PACK[("za", "science")] = ("en-za-sci", ["fig-set", "fig-sci"], {"hemi": "s", "grp": "au", "sep": 1000, "th": "\u00a0", "dec": ","})
+import pics_sci_za, pics_sci_in, pics_cs_in, pics_cs_sg, pics_cs_ie, pics_sci_ie, pics_sci_sg, pics_sci, pics_sci_ca, pics_sci_nz, pics_soc, pics_cs, pics_cs_gb, pics_cs_au, pics_cs_ca, pics_cs_nz, pics_mth_nz, pics_mth_ie, pics_mth_sg, pics_mth_in, pics_mth_za
 pics_sci.PIC.update(pics_mth_za.PIC)
+pics_sci.PIC.update(pics_sci_za.PIC); pics_sci.WEB.update(pics_sci_za.WEB); pics_sci.CV.update(pics_sci_za.CV); pics_sci.IC.update(pics_sci_za.IC)
 pics_sci.PIC.update(pics_mth_in.PIC)
 pics_sci.PIC.update(pics_sci_in.PIC); pics_sci.WEB.update(pics_sci_in.WEB); pics_sci.CV.update(pics_sci_in.CV); pics_sci.IC.update(pics_sci_in.IC)
 pics_sci.PIC.update(pics_mth_sg.PIC)

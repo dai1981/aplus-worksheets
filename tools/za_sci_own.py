@@ -3,7 +3,16 @@
 import glob, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # whole phrases first, then single words; only text between tags and aria-labels is changed
-R = [("squirrels and jays gather the same acorns", "squirrels and hornbills eat the same marula fruits"), ("squirrels and jays", "squirrels and hornbills"),
+R = [("Tasmanian devils have very low genetic diversity. Why has this made devil facial tumour disease worse?", "Cheetahs have very low genetic diversity. Why can doctors graft skin between two cheetahs that are not related?"),
+     ("the disease is caused by a virus that only attacks devils with very high genetic diversity", "because cheetahs have no immune system at all, like other big cats"), ("the disease is caused by a mutation in the climate", "because the skin mutates to fit"), ("low diversity makes them grow too fast", "because they heal too fast"),
+     ("their immune systems do not recognise tumour cells from other devils as foreign", "because their immune systems do not see the other cheetah’s cells as foreign"), ("Similar genes mean the tumour cells are not rejected.", "Similar genes mean that the graft is not rejected. A new disease could therefore harm nearly all of them."),
+     ("Tasmanian devils have low genetic diversity, which helped facial tumour disease spread.", "Cheetahs have low genetic diversity, so one new disease could harm nearly all of them."), ("Cheetahs and Tasmanian devils show low diversity.", "Cheetahs show low diversity: they went through at least one bottleneck long ago."),
+     ("Hendra virus spreads from flying foxes via horses.", "Rabies spreads from the bite of a dog, a jackal or a mongoose."), ("Marsupial sugar gliders and placental colugos of South-East Asia both glide.", "South African euphorbias and American cacti both have thick green stems that store water."),
+     ("A sugar glider has a skin flap between its front and back legs. How does this feature help it survive?", "A chameleon has feet that grip like tongs and a tail that can hold on. How do these features help it survive?"), ("to glide from tree to tree", "to climb along thin twigs without falling"), ("helps the sugar glider survive", "helps the chameleon survive"),
+     ("native grass", "grass"), ("Native grass", "Grass"), ("thorny devil", "aardvark"), ("herring gull", "kelp gull"), ("Herring gull", "Kelp gull"), ("Which group of mammals does the Tasmanian devil belong to?", "Which group of mammals does the elephant belong to?"), ("The Tasmanian devil is a marsupial.", "The kangaroo is a marsupial. There are no wild marsupials in South Africa."), ("Tasmanian devil", "kangaroo"),
+     ("You saw Orion's stars in the winter sky. Where can you look for them next winter?", "You saw Orion's stars in the summer sky. Where can you look for them next summer?"), ("in the winter sky again", "in the summer sky again"), ("in the summer daytime sky", "in the daytime sky"),
+     ("Polaris", "Canopus"), ("Canopus is about 430 light years", "Canopus is about 310 light years"), ("takes about 450 years", "takes about 310 years"), ("Canopus is about 450 light-years away", "Canopus is about 310 light-years away"), ("430 seconds", "310 seconds"), ("430 days", "310 days"), ("430 years", "310 years"), ("430 minutes", "310 minutes"),
+     ("A soccer is", "A soccer ball is"), ("Why does a cold drink can get wet on the outside?", "Why does a can of cooldrink from the fridge get wet on the outside?"), ("the Moon from the Northern Hemisphere", "the Moon from South Africa"), ("Waxing phases are lit on the right; waning phases are lit on the left.", "Seen from South Africa, waxing phases are lit on the left and waning phases on the right."), ("squirrels and jays gather the same acorns", "squirrels and hornbills eat the same marula fruits"), ("squirrels and jays", "squirrels and hornbills"),
      ("oak leaves", "thorn tree leaves"), ("Oak leaves", "Thorn tree leaves"), ("blue tits", "white-eyes"), ("blue tit", "white-eye"), ("Blue tits", "White-eyes"), ("Blue tit", "White-eye"),
      ("tawny owls", "eagle-owls"), ("a tawny owl", "an eagle-owl"), ("tawny owl", "eagle-owl"), ("Tawny owl", "Eagle-owl"), ("wood mouse", "striped mouse"), ("wood mice", "striped mice"), ("Wood mouse", "Striped mouse"),
      ("a lynx catches a snowshoe hare", "a caracal catches a scrub hare"), ("snowshoe hares", "scrub hares"), ("snowshoe hare", "scrub hare"), ("Snowshoe hare", "Scrub hare"), ("A lynx", "A caracal"), ("a lynx", "a caracal"), ("lynx", "caracal"), ("Lynx", "Caracal"),
@@ -42,6 +51,10 @@ def walk(o):
     if isinstance(o, dict):
         if "q" in o and "c" in o:
             s = json.dumps(o, ensure_ascii=False)
+            if "elephant belong to?" not in s and "Which group of mammals does the Tasmanian" in s: o = dict(o, a=o["c"].index("placental mammal"), e="An elephant calf grows inside its mother, fed through a placenta.")
+            if "from the Northern Hemisphere. Which phase" in s:   # the Moon is upside down here: turn the picture round
+                w = float(re.search(r"viewBox='0 0 ([\d.]+)", o["q"])[1]); o = dict(o, q=o["q"].replace("<g font-family", "<g transform='translate(%g,0) scale(-1,1)' font-family" % w, 1)); s = json.dumps(o, ensure_ascii=False); assert "scale(-1" in s, s[:300]
+            else: s = json.dumps(o, ensure_ascii=False)
             if re.search("fawn|Yellowstone|acorn does not", s): return o
             if "food web" in s and "bear" in s: s = re.sub(r"\bbear\b", "baboon", re.sub(r"\bBear\b", "Baboon", s))
             if "Site A" in s: s = s.replace("salamander", "gecko").replace("Salamander", "Gecko")
