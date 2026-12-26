@@ -29,7 +29,9 @@ _SP = [("colour", "color"), ("grey", "gray"), ("metre", "meter"), ("litre", "lit
        ("behaviour", "behavior"), ("neighbour", "neighbor"),
        # New Zealand wording of the same distractor (tools/nz_sci_data.py SIMPLE)
        ("mudskippers", "small fish"), ("creek", "stream"), ("eucalyptus", "lavender"), ("bushfire", "wildfire"),
-       ("bicarb soda", "baking soda"), ("photosynthesises", "photosynthesizes")]
+       ("bicarb soda", "baking soda"), ("photosynthesises", "photosynthesizes"),
+       # Philippine wording (tools/ph_eng_own.py)
+       ("in the spring", "in may"), ("cold in the snow", "cold in the stream"), ("food in winter", "food in the rainy season"), ("hoping for snow", "hoping for sunshine")]
 
 
 def _norm(c):

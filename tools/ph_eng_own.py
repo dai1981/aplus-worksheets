@@ -62,6 +62,8 @@ ALL = [
     ("Denver", "Davao"), ("Bear Creek", "Pulang Creek"), ("Maple School", "Molave School"), ("Maple Avenue", "Mabini Avenue"), ("Maple Street", "Mabini Street"), ("Oak Street", "Rizal Street"), ("Elm Drive", "Luna Drive"), ("Elm Street bridge", "Luna Street bridge"), ("Elm Street", "Luna Street"), ("main street named Elm", "main street named Rizal"),
     ("Oak trees", "Narra trees"), ("The old oak has", "The old acacia has"), ("an ancient oak", "an ancient balete"), ("the tall oak tree", "the tall mango tree"), ("The old oak tree", "The old mango tree"), ("sturdy oak", "sturdy narra"), ("sturdy, oak", "sturdy, narra"), ("tall oak", "tall narra"), ("oak : tree", "narra : tree"),
     ("My favorite tree is a maple", "My favorite tree is a narra"), ("A tree ____ leaves turn red is a maple", "A tree ____ leaves turn red in summer is a talisay"), ("A tree whose leaves turn red is a maple", "A tree whose leaves turn red in summer is a talisay"), ("maple", "talisay"), ("Maple trees turn red in the dry season", "Talisay trees turn red in the dry season"),
+    ("from the Philippines to Mexico", "from Canada to Mexico"), ("flows into the Gulf of Mexico", "flows into the Babuyan Channel"), ("it runs ___ the two provinces", "it runs ___ the lake and the bay"), ("In Filipino usage, a collective noun", "In American and Philippine English, a collective noun"),
+    ("How fast are glaciers in Mount Apo melting", "How much live coral is left at Tubbataha Reef"), ("data from PHIVOLCS", "yearly survey data from the reef’s park office"), ("to study glaciers", "to study its forests"), ("the scientists at the glaciers", "the scientists"), ("glaciers", "forests"),
     ("it snows", "it floods"), ("county fair", "town fiesta"), ("county population", "provincial population"), ("in the next county", "in the next province"), ("Our county", "Our province"), ("her mitten", "her slipper"), ("might be icy", "might be flooded"), ("a big snowstorm", "a big flood"),
     ("road was icy", "road was flooded"), ("loves the snow", "loves the beach"), ("feed the hive in winter", "feed the hive in the rainy season"), ("that feeds the hive in winter", "that feeds the hive in the rainy season"), ("hive in winter", "hive in the rainy season"), ("oak", "narra"),
     ("a raccoon", "a monkey"), ("A raccoon", "A monkey"), ("hungry raccoon", "hungry dog"), ("raccoon", "monkey"), ("bluebird", "bluebird"), ("squirrel will gather nuts", "squirrel will gather nuts"),
@@ -94,11 +96,23 @@ def conv(t, u):
     return t
 
 
+SPARE = {"grade-2/fables-and-lessons": ["Ant built a very big nest under the tall tree.", "The rice in the field was yellow and ready."], "grade-3/literal-and-nonliteral-language": ["Nora washed her cold feet after the race."],
+         "grade-7/allusions": ["The market was so loud that nobody could hear the bell."], "grade-7/phrases-and-clauses": ["under the old bridge near the river"]}
+
+
+def nodup(e, u):
+    for s in e["sets"]:
+        for i in s["items"]:
+            for n, c in enumerate(i["c"]):
+                if n != i["a"] and c in i["c"][:n]: i["c"][n] = next((x for x in SPARE.get(u, []) if x not in i["c"]), c)
+
+
 def main():
     n = 0; dry = "--dry" in sys.argv
     for p in sorted(glob.glob(ROOT + "/content/ph/english/*/*.json")):
         u = p.split("/ph/english/")[1][:-5]; raw = open(p, encoding="utf-8").read(); d = json.loads(raw)
         e = walk(d, lambda t: conv(t, u))
+        nodup(e, u)
         if e == d: continue
         for s, s0 in zip(e["sets"], d["sets"]):
             for i, i0 in zip(s["items"], s0["items"]):
