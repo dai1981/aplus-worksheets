@@ -49,6 +49,7 @@ Format
   !rupees !mala !tilli !cheez !thali !toran !kolam !lakh !dice !chitra = Indian classroom (money, ganitmala, stick bundles, things, plates, toran, kolam, picture graphs, lakhs and crores), see guide_in.py; in in/ write 1,23,456
   !rand !flard !io !ry !kraal !ubu !taxi !frame !pict = South African classroom (money, Flard cards, flow diagrams, rows of things, kraals, beadwork, taxi seats, counting frame, pictographs), see guide_za.py; in za/ write 1 000, 2,5, R12,50 and (3; 4)
   !piso !hanay !bilao !jeep !banig !sungka !tala !larawan = Philippine classroom (money, rows of things, equal groups on trays, jeepney seats, mat patterns, sungka houses, tally table, pictograph), see guide_ph.py
+  !zwanzig !tafel !mauer !haus !karo !zerlege !stellen = German classroom, see guide_eu.py; in de/ fr/ es/ write 0,5 and 12 345, in de/ also 3 · 4 and 12 : 3
   !mark !steps, "> text to read" with ==highlight== ~~second highlight~~: for language, see guide_ela.py
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
 """
@@ -750,6 +751,8 @@ import guide_in
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_in.FIG.items()})
 import guide_ph
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_ph.FIG.items()})
+import guide_eu
+FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_eu.FIG.items()})
 import guide_za
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_za.FIG.items()})
 import guide_ela   # !mark !steps and "> " text boxes for language
@@ -845,7 +848,7 @@ def apply(u, unit_json):
     p = path_of(unit_json)
     if os.path.exists(p):
         src = open(p, encoding="utf-8").read()
-        h = guide_au.tidy(render(src), u.get("country")) if u.get("country", "")[:3] in ("au", "ca-", "nz", "sg") else guide_za.tidy(render(src)) if u.get("country") == "za" else render(src)
+        h = guide_au.tidy(render(src), u.get("country")) if u.get("country", "")[:3] in ("au", "ca-", "nz", "sg") else guide_za.tidy(render(src)) if u.get("country") == "za" else guide_eu.tidy(render(src), u["country"]) if u.get("country", "") + "/" in guide_eu.EU else render(src)
         u["body_html"] = h if src.startswith("!replace") else u.get("body_html", "") + h
     return u
 
@@ -927,6 +930,8 @@ def check():
             src = guide_au.join(src)
         if rel.startswith("za/"):
             src = guide_za.join(src)
+        if rel.startswith(guide_eu.EU):
+            src = guide_eu.join(src)
         try:
             h = render(src)
         except Exception as e:
