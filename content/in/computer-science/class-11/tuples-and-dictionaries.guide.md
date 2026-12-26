@@ -13,9 +13,13 @@ Two things lie in the drawer at home. The birth certificate: name, date, place, 
 a = (5)
 b = (5,)
 c = 5, 6
-print(type(a).__name__, type(b).__name__, type(c).__name__)
+print(type(a))
+print(type(b))
+print(type(c))
 ---
-int tuple tuple
+<class 'int'>
+<class 'tuple'>
+<class 'tuple'>
 ```
 
 Round brackets alone are just brackets, as in mathematics. Only the comma makes a tuple. Forget it, and the program fails much later in a place where nobody looks.
@@ -50,14 +54,14 @@ Why use tuples at all? They are quicker, they protect against accidents, and the
 ## Dictionaries: ask for the key
 
 ```py
-rain = {"Kochi": 3000, "Jaipur": 600}
-rain["Shimla"] = 1500
-rain["Jaipur"] = 650
+rain = {"Kochi": 3000, "Agra": 600}
+rain["Leh"] = 100
+rain["Agra"] = 650
 print(rain)
 print("Kochi" in rain, 3000 in rain)
 print(len(rain))
 ---
-{'Kochi': 3000, 'Jaipur': 650, 'Shimla': 1500}
+{'Kochi': 3000, 'Agra': 650, 'Leh': 100}
 True False
 3
 ```

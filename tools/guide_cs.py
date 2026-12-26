@@ -4,7 +4,8 @@ Code and pictures for the computer science guides (used by guide.py):
   ```py            Python; ```py n = with line numbers; also ```java ```csp ```sql ```html ```text ```blocks
   print(2 ** 3)
   ---              (optional) what the program shows; checked by  python3 tools/guide_cs.py verify
-  8                (lines "# input: 5" at the top are typed in by the user and stay visible)
+  8                (```py keep: files stay for the next keep program; ```py norun: not checked)
+                   (lines "# input: 5" at the top are typed in by the user and stay visible)
   ```
   ```blocks        Scratch-like blocks; indent 2 spaces inside repeat / forever / if / else
   !robot 5 4 1,4,U R R U U goal=3,2 wall=2,3 | c      grid 5 x 4, start column,row,direction; arrows U D L R, or F2 (forward 2) TL TR
@@ -291,11 +292,13 @@ def verify(files):
     import os, subprocess, tempfile
     bad = n = 0
     for f in files:
+        keep = tempfile.TemporaryDirectory()      # ```py keep = uses the files written by the earlier "keep" programs of the page
         for m in re.finditer(r"(?ms)^```(\w+)([^\n]*)\n(.*?)^```", open(f, encoding="utf-8").read()):
             lang, code = m.group(1), m.group(3).rstrip("\n")
             if lang not in ("py", "java", "csp") or "norun" in m.group(2): continue
             code, _, res = code.partition("\n---\n"); inp = "\n".join(re.findall(r"(?m)^(?:#|//) input: ?(.*)$", code)) + "\n"; n += 1
             with tempfile.TemporaryDirectory() as d:
+                if "keep" in m.group(2): d = keep.name
                 if lang == "csp":
                     import csp_run
                     r = subprocess.run([sys.executable, "-c", csp_run.to_py(code)], input=inp, capture_output=True, text=True, timeout=10, cwd=d)

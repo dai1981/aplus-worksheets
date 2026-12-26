@@ -6,11 +6,11 @@ People stand in a definite order. New ones join at the end. Somebody is let in b
 
 This distinction decides more output questions than any other.
 
-| Changes the list, returns None | Leaves it alone, returns a result |
+| Changes the list, gives None | Leaves it, gives a result |
 | `append(x)` `insert(i, x)` `extend(L)` | `len(L)` `sum(L)` |
 | `remove(x)` | `max(L)` `min(L)` |
 | `sort()` `reverse()` | `sorted(L)` |
-| (`pop()` changes *and* returns) | `L.index(x)` `L.count(x)` |
+| (`pop()` changes *and* returns) | `index(x)` `count(x)` |
 
 If you write `L = L.append(5)`, you have thrown the list away and kept `None`.
 

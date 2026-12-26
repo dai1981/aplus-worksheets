@@ -46,11 +46,9 @@ False
 
 ## Methods, sorted by what comes back
 
-| Returns a new string | Returns a number | Returns True or False |
-| `upper()` `lower()` `title()` | `find(x)` | `isalpha()` |
-| `capitalize()` | `index(x)` | `isdigit()` |
-| `replace(a, b)` | `count(x)` | `isalnum()` `isspace()` |
-| `strip()` `lstrip()` `rstrip()` | `len(s)` (a function) | `startswith(x)` `endswith(x)` |
+- **A new string**: `upper()`, `lower()`, `title()`, `capitalize()`, `replace(a, b)`, `strip()`, `lstrip()`, `rstrip()`
+- **A number**: `find(x)`, `index(x)`, `count(x)`, and the function `len(s)`
+- **True or False**: `isalpha()`, `isdigit()`, `isalnum()`, `isspace()`, `isupper()`, `startswith(x)`, `endswith(x)`
 
 Three return something else: `split()` a **list**, `partition()` a **tuple** of three, `join()` makes a string out of a list.
 
