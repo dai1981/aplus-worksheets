@@ -4,6 +4,7 @@ Pictures from South African classrooms for the guides (used by guide.py). In za/
   !rand 50n 20n 5 2 1 50c 10c | c          South African money: n = note (10 20 50 100 200), c = cents (10 20 50), else a rand coin (1 2 5)
   !flard 345 / 207 | c                     Flard cards: the cards next to each other and the same cards stacked on top of each other
   !io 3 5 8 ; ×4 ; +2 ; 14 22 34 | c       flow diagram: inputs ; rule(s) ; outputs (? = a box to fill in)
+  !barg 10 walk:35 taxi:20 | c           bar graph, the first number is the step of the scale
   !ry goat 7 / hen 5-2 / hut 3+4 | c       rows of things; - = crossed out, + = a gap between the groups
   !kraal goat 3x4 | c                      equal groups: 3 kraals with 4 goats each
   !ubu r w b r w b ? | c                   a string of beads (r red, w white, b blue, y yellow, g green, k black, o orange, p pink), ? = which bead?
@@ -168,7 +169,18 @@ def pict(a, cap, fig):
     return fig(s, max(W, 230), y, "Pictograph: " + ", ".join(t.rsplit(":", 1)[0].split("=")[1].replace("_", " ") + " " + t.rsplit(":", 1)[1] for t in a), cap)
 
 
-FIG = {"rand": rand, "flard": flard, "io": io, "ry": ry, "kraal": kraal, "ubu": ubu, "taxi": taxi, "frame": frame, "pict": pict}
+def barg(a, cap, fig):
+    st = float(a[0].replace(",", ".")); V = [q.rsplit(":", 1) for q in a[1:]]; V = [(k.replace("_", " "), float(v.replace(",", "."))) for k, v in V]
+    n = int(-(-max(v for _, v in V) // st)); H = 150.0; w = min(64, 330 / len(V)); W = 52 + w * len(V) + 8; s = ""
+    for i in range(n + 1):
+        y = 160 - H * i / n; s += "<path d='M46 %.1fH%.1f' stroke='#d5d5d5' stroke-width='1'/>" % (y, W) + T(38, y + 5, ("%g" % (st * i)).replace(".", ","), 13, INK).replace("text-anchor='middle'", "text-anchor='end'")
+    for i, (k, v) in enumerate(V):
+        h = H * v / (st * n); x = 52 + i * w; s += "<rect x='%.1f' y='%.1f' width='%.1f' height='%.1f' fill='#7fb99a' stroke='%s' stroke-width='1.6'/>" % (x + w * .16, 160 - h, w * .68, h, INK) + T(x + w / 2, 178, k, 13, INK)
+    s += "<path d='M46 6V160H%.1f' fill='none' stroke='%s' stroke-width='2'/>" % (W, INK)
+    return fig(s, int(W + 6), 186, "Bar graph: " + "; ".join("%s %g" % x for x in V), cap)
+
+
+FIG = {"barg": barg, "rand": rand, "flard": flard, "io": io, "ry": ry, "kraal": kraal, "ubu": ubu, "taxi": taxi, "frame": frame, "pict": pict}
 _G = re.compile(r"(?<![\d,.])\d{1,3}(?: \d{3})+(?![\d])")
 
 
