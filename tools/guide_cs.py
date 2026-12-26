@@ -60,8 +60,8 @@ def fence(head, lines, fig):
 # ---------------------------------------------------------------- blocks
 def kind(t):
     w = t.lower()
-    for rx, c in ((r"when |define ", "#d99a00"), (r"repeat|forever|if |else|wait|stop|create", "#d9822b"), (r"move|turn|go to|glide|point|change x|change y|set x|set y|forward|bounce", "#3b7dd8"),
-                  (r"say|think|show|hide|switch|next cost|next back|print", "#7a5bc7"), (r"play|start sound", "#b84fb0"), (r"set |change |add |delete |replace|insert", "#d0651c"), (r"ask", "#2e8fb0")):
+    for rx, c in ((r"when |define |wenn |definiere ", "#d99a00"), (r"repeat|forever|if |else|wait|stop|create|wiederhole|falls |sonst|warte|fortlaufend", "#d9822b"), (r"move|turn|go to|glide|point|change x|change y|set x|set y|forward|bounce|gehe|drehe|gleite|setze [xy]\b|ändere [xy]\b", "#3b7dd8"),
+                  (r"say|think|show|hide|switch|next cost|next back|print|sage|zeige", "#7a5bc7"), (r"play|start sound", "#b84fb0"), (r"set |change |add |delete |replace|insert|setze |ändere ", "#d0651c"), (r"ask|frage", "#2e8fb0")):
         if re.match(rx, w): return c
     return "#c2456b"
 
@@ -79,15 +79,15 @@ def blocks(lines, cap, fig):
             s.insert(0, "<path d='M%d %.1fV%.1f' stroke='%s' stroke-width='14'/>" % (x + 7, y0 + 10, y + 8, c))
             s.append("<rect x='%d' y='%.1f' width='%.1f' height='13' rx='5' fill='%s'/>" % (x, y, w, c)); y += 15
     for d, t in items:
-        c = kind(t); is_else = t.startswith("else")
+        c = kind(t); is_else = t.startswith(("else", "sonst"))
         if is_else:
             while stack and stack[-1][0] > d: close(stack[-1][0])
         else: close(d)
-        x, w = 8 + d * 16, W(t); wmax = max(wmax, x + w); hat = t.lower().startswith(("when ", "define "))
+        x, w = 8 + d * 16, W(t); wmax = max(wmax, x + w); hat = t.lower().startswith(("when ", "define ", "wenn ", "definiere "))
         if hat: s.append("<path d='M%d %.1fq34 -16 70 0z' fill='%s'/>" % (x, y + 9, c)); y += 4
         s.append("<rect x='%d' y='%.1f' width='%.1f' height='%d' rx='6' fill='%s' stroke='#fff' stroke-width='1.2'/>" % (x, y, w, H, c))
         s.append("<text x='%d' y='%.1f' font-size='14' font-weight='700' fill='#fff'>%s</text>" % (x + 13, y + 20, S.esc(t)))
-        if not is_else and re.match(r"(repeat|forever|if )", t.lower()): stack.append((d, y, c, w))
+        if not is_else and re.match(r"(repeat|forever|if |wiederhole|falls |fortlaufend)", t.lower()): stack.append((d, y, c, w))
         y += H
     close(0)
     return fig("".join(s), max(wmax + 8, 150), y + 6, "program: " + "; ".join(t for d, t in items), cap)
@@ -189,7 +189,7 @@ def chart(a, cap, fig):
             q, body = [T(z.strip()) for z in t[5:].split("=>")]; g, h = box(cx, y, 172, q, "d"); m = y + h / 2; g1, h1 = box(299, m, 122, body); top = m - h1 / 2; g1, h1 = box(299, top, 122, body)
             s += g + ar(cx + 86, m, 238, m) + S.txt(cx + 90, m - 8, "Yes", 13, "G", True, "start") + g1 + ln((299, top), (299, y - 11), (cx + 12, y - 11)) + ar(cx + 14, y - 11, cx + 1, y - 11) + S.txt(cx + 10, y + h + 15, "No", 13, "R", True, "start"); y += max(h, h / 2 + h1 / 2) + 2
         else:
-            sh = "p" if t[0] == "/" else "o" if t in ("Start", "End", "Stop") else "r"; t = T(t.lstrip("/")); g, h = box(cx, y, 90 if sh == "o" else min(230, max(120, 30 + 7.8 * len(t))), t, sh); s += g; y += h
+            sh = "p" if t[0] == "/" else "o" if t in ("Start", "End", "Stop", "Ende") else "r"; t = T(t.lstrip("/")); g, h = box(cx, y, 90 if sh == "o" else min(230, max(120, 30 + 7.8 * len(t))), t, sh); s += g; y += h
     return fig(s, W, y + 6, "flowchart: " + "; ".join(T(t).replace("=>", ", then") for t in it), cap)
 
 
