@@ -48,6 +48,7 @@ Format
   !pie !fcirc !long (pie chart, circles in equal parts, long multiplication) !sgd !nb !discs !model = Singapore classroom (coins, number bonds, number discs, bar models), see guide_sg.py; in sg/ also 4536 and 45 307
   !rupees !mala !tilli !cheez !thali !toran !kolam !lakh !dice !chitra = Indian classroom (money, ganitmala, stick bundles, things, plates, toran, kolam, picture graphs, lakhs and crores), see guide_in.py; in in/ write 1,23,456
   !rand !flard !io !ry !kraal !ubu !taxi !frame !pict = South African classroom (money, Flard cards, flow diagrams, rows of things, kraals, beadwork, taxi seats, counting frame, pictographs), see guide_za.py; in za/ write 1 000, 2,5, R12,50 and (3; 4)
+  !piso !hanay !bilao !jeep !banig !sungka !tala !larawan = Philippine classroom (money, rows of things, equal groups on trays, jeepney seats, mat patterns, sungka houses, tally table, pictograph), see guide_ph.py
   !mark !steps, "> text to read" with ==highlight== ~~second highlight~~: for language, see guide_ela.py
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
 """
@@ -747,6 +748,8 @@ import guide_sg
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_sg.FIG.items()})
 import guide_in
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_in.FIG.items()})
+import guide_ph
+FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_ph.FIG.items()})
 import guide_za
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_za.FIG.items()})
 import guide_ela   # !mark !steps and "> " text boxes for language

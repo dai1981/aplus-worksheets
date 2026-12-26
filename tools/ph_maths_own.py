@@ -13,7 +13,7 @@ SPECIAL = [("In volleyball, a player", "In basketball, a player"), ("goes up 1 w
     ("home. How many mitts are in the box", "home. How many mitts are in the stand"), ("Birds at the Feeder", "Birds Near Our School"), ("Minibeasts We Saw", "Small Animals We Saw"), ("Granola bars", "Banana cue"), ("a lorry", "a truck"), ("fizzy drink", "soft drink"), ("Rangers tag 50 deer", "Rangers in Palawan tag 50 sea turtles"), ("200 deer", "200 turtles"), ("many deer", "many turtles"), ("Primary School", "Elementary School")]
 W = [("maple", "mango"), ("snowballs", "clay balls"), ("snowball", "clay ball"), ("mitts", "umbrellas"), ("mitt", "umbrella"), ("robins", "mayas"), ("robin", "maya"), ("magpies", "kingfishers"), ("magpie", "kingfisher"), ("galahs", "doves"), ("galah", "dove"), ("lorikeets", "parrots"), ("lorikeet", "parrot"),
     ("finches", "sunbirds"), ("finch", "sunbird"), ("blue jays", "egrets"), ("blue jay", "egret"), ("Blue Jays", "Egrets"), ("Blue Jay", "Egret"), ("minibeasts", "small animals"), ("minibeast", "animal"), ("prata", "adobo"), ("lacrosse", "badminton"), ("oakfield", "Mabini"), ("hillside", "Rizal"), ("ottawa", "Vigan"),
-    ("pence", "pesos"), ("mum", "Mom"), ("yoghurt", "yogurt"), ("flavour", "flavor"), ("slabs", "tiles"), ("slab", "tile"), ("geese", "ducks"), ("goose", "duck"), ("oatmeal", "coconut"), ("paddle-pop", "popsicle"), ("sushi", "pancit"), ("cherries", "calamansi"), ("orchard", "farm")]
+    ("pence", "pesos"), ("mum", "Mom"), ("yoghurt", "yogurt"), ("flavour", "flavor"), ("slabs", "tiles"), ("slab", "tile"), ("geese", "ducks"), ("goose", "duck"), ("oatmeal", "coconut"), ("paddle-pop", "popsicle"), ("sushi", "pancit"), ("cherries", "calamansi"), ("orchard", "farm"), ("putos", "puto cakes")]
 
 
 def conv(t):
