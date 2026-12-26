@@ -43,7 +43,7 @@ Personification is a special case of metaphor. If a **human** action is given to
 
 ## Alliteration is for the ear
 
-It is the **sound** that counts, not the letter. *Cheerful chefs* – yes. *Cheerful kings and chemists* – no: *ch* in *chemist* is a *k*. *Phantom figures float* – yes, although one is spelt with *ph*.
+It is the **sound** that counts, not the letter. *Cheerful children* – yes. *Cheerful chemists and chefs* – no: *ch* sounds like *k* in *chemist* and like *sh* in *chef*. *Phantom figures float* – yes, although one is spelt with *ph*.
 
 Tongue-twisters are pure alliteration, in all languages: *Kachcha papad, pakka papad!*
 
