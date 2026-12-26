@@ -8,7 +8,7 @@ SPECIAL = [("on the barbecue", "on the braai"), ("BBQ", "BRAAI"), ("barbecue", "
            ("skates at the rink. He skates", "runs on the school field. He runs"), ("skates at the rink. She skates", "runs on the school field. She runs"), ("At the rink snack bar", "At the tuck shop"), ("An ice rink tank", "A farm dam"),
            ("canoeing at the cottage", "canoeing on the dam"), ("to a cottage near Sault Ste. Marie", "to a holiday house near Hermanus"), ("the cottage", "the holiday house"), ("holiday cottage", "holiday house"), ("Stanley Park", "Kirstenbosch"),
            ("snowboard wax kit", "surfboard wax kit"), ("One BC ferry", "One whale-watching boat"), ("British Columbia had", "one province had"), ("shovels driveways", "sweeps driveways"), ("with two R100 bills", "with two R100 notes"), ("skate in winter", "play soccer in winter"), ("in the city skate", "in the city play soccer"),
-           ("Blackbird", "Hadeda"), ("blackbird", "hadeda"), ("Magpie", "Hoopoe"), ("magpie", "hoopoe"), ("flying fox", "zip line"), ("ringette team", "indoor hockey team"), ("In a census, Polokwane", "In a census, one city"), ("skates 2 laps on the field", "runs 2 laps on the field"), ("ℓ of gas", "ℓ of petrol"), ("laps does he skate", "laps does he run"), ("laps does she skate", "laps does she run"), ("skates 4 laps around the rink", "runs 4 laps around the field"), ("laps at the rink", "laps on the field"),
+           ("Waterfront", "Park"), ("Commercial–Broadway", "Rosebank"), ("Metrotown", "Sandton"), ("New Westminster", "Marlboro"), ("King Pieter", "Midrand"), ("swim meet", "swimming gala"), ("like SkyTrain", "like the Gautrain"), ("like Gautrain", "like the Gautrain"), ("Hot dinner", "Hot meal"), ("hot dinner", "hot meal"), ("a indoor", "an indoor"), ("A indoor", "An indoor"), ("SkyTrain Expo Line", "Gautrain timetable"), ("SkyTrain", "Gautrain"), ("Ashford", "Mbekweni"), ("Brookfield", "Zamdela"), ("School dinners", "School meals"), ("School dinner", "School meal"), ("school dinners", "school meals"), ("school dinner", "school meal"), ("Packed lunches", "Lunch boxes"), ("Packed lunch", "Lunch box"), ("packed lunches", "lunch boxes"), ("packed lunch", "lunch box"), ("mixed numerals", "mixed numbers"), ("mixed numeral", "mixed number"), ("Mixed numeral", "Mixed number"), ("sneakers", "takkies"), ("Blackbird", "Hadeda"), ("blackbird", "hadeda"), ("Magpie", "Hoopoe"), ("magpie", "hoopoe"), ("flying fox", "zip line"), ("ringette team", "indoor hockey team"), ("In a census, Polokwane", "In a census, one city"), ("skates 2 laps on the field", "runs 2 laps on the field"), ("ℓ of gas", "ℓ of petrol"), ("laps does he skate", "laps does he run"), ("laps does she skate", "laps does she run"), ("skates 4 laps around the rink", "runs 4 laps around the field"), ("laps at the rink", "laps on the field"),
            (" bills", " notes"), ("At the 2\u00a0021 census, ", "In a census, "), ("At the 2 021 census, ", "In a census, "), ("on the ice", "on the field"), ("gum tree", "thorn tree"), (">gum<", ">thorn<")]
 
 
@@ -20,7 +20,11 @@ YF = ("grade-4/time", "grade-5/pictographs-bar-graphs-and-pie-charts", "grade-7/
 FILE = [""]
 
 
+NW = "one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety"
+
+
 def conv(t):
+    t = re.sub(r"\bhundred (?=(?:%s)\b)" % NW, "hundred and ", t); t = re.sub(r"\bthousand (?=(?:%s)(?:-\w+)?\b(?! hundred))" % NW, "thousand and ", t)   # number names with "and"
     for a, b in SPECIAL: t = t.replace(a, b)
     for a, b in W:
         t = re.sub(r"\b%s\b" % a, b, t); t = re.sub(r"\b%s\b" % (a[0].upper() + a[1:]), b[0].upper() + b[1:], t)
