@@ -19,7 +19,7 @@ Vor Instrumenten steht *the*: *I play **the** piano.* Vor Sportarten nicht: *I p
 
 ## Mögen in Stufen
 
-!steps I_love_it. ; I_like_it. ; It’s_OK. ; I_don’t_like_it. | von „liebe ich“ bis „mag ich nicht“
+!steps I love it. ; I like it. ; It’s OK. ; I don’t like it. | von „liebe ich“ bis „mag ich nicht“
 
 Nach *like* und *love* bekommt das Tunwort **-ing**: *I like danc**ing**.* Endet es auf e, fällt das e weg (*dance, dancing*). Bei *swim* und *run* verdoppelt sich der letzte Buchstabe: *swimming, running*.
 

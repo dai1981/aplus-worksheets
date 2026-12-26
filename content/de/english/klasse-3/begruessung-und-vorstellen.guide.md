@@ -35,7 +35,7 @@ Halte die Hand vor den Mund und sag *what*. Spürst du die Luft?
 
 *How are you?* heißt „Wie geht es dir?“. Verwechsle es nicht mit *How **old** are you?*, da geht es um dein Alter.
 
-!steps I’m_great! ; I’m_fine,_thanks. ; I’m_OK. ; Not_so_good. | von super bis nicht so gut
+!steps I’m great! ; I’m fine, thanks. ; I’m OK. ; Not so good. | von super bis nicht so gut
 
 Danach fragst du zurück: *And you?* Das ist höflich.
 
