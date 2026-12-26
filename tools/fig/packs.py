@@ -41,12 +41,13 @@ PACK[("ie", "science")] = ("en-ie-sci", ["fig-set", "fig-sci"], {"grp": "au"})
 PACK[("sg", "science")] = ("en-sg-sci", ["fig-set", "fig-sci"], {"grp": "au", "sep": 10000, "th": "\u00a0"})
 PACK[("in", "science")] = ("en-in-sci", ["fig-set", "fig-sci"], {"grp": "au", "cur": "₹", "lakh": 1})
 PACK[("ph", "math")] = ("en-ph-mth", ["fig-set", "fig-cs"], {"grp": "us", "cur": "₱"})
+PACK[("ph", "science")] = ("en-ph-sci", ["fig-set", "fig-sci"], {"grp": "us", "cur": "₱"})
 PACK[("za", "maths")] = ("en-za-mth", ["fig-set", "fig-cs"], {"grp": "uk", "cur": "R", "sep": 1000, "th": "\u00a0", "dec": ","})
 PACK[("za", "science")] = ("en-za-sci", ["fig-set", "fig-sci"], {"hemi": "s", "grp": "au", "sep": 1000, "th": "\u00a0", "dec": ","})
 PACK[("za", "computer-science")] = PACK[("za", "coding-and-robotics")] = ("en-za-cs", ["fig-set", "fig-cs"], {"grp": "uk", "cur": "R", "sep": 1000, "th": "\u00a0", "dec": ","})
-import pics_mth_ph, pics_cs_za, pics_sci_za, pics_sci_in, pics_cs_in, pics_cs_sg, pics_cs_ie, pics_sci_ie, pics_sci_sg, pics_sci, pics_sci_ca, pics_sci_nz, pics_soc, pics_cs, pics_cs_gb, pics_cs_au, pics_cs_ca, pics_cs_nz, pics_mth_nz, pics_mth_ie, pics_mth_sg, pics_mth_in, pics_mth_za
+import pics_sci_ph, pics_mth_ph, pics_cs_za, pics_sci_za, pics_sci_in, pics_cs_in, pics_cs_sg, pics_cs_ie, pics_sci_ie, pics_sci_sg, pics_sci, pics_sci_ca, pics_sci_nz, pics_soc, pics_cs, pics_cs_gb, pics_cs_au, pics_cs_ca, pics_cs_nz, pics_mth_nz, pics_mth_ie, pics_mth_sg, pics_mth_in, pics_mth_za
 pics_sci.PIC.update(pics_mth_za.PIC)
-pics_sci.PIC.update(pics_mth_ph.PIC); pics_sci.CV.update(pics_mth_ph.CV)
+pics_sci.PIC.update(pics_sci_ph.PIC); pics_sci.WEB.update(pics_sci_ph.WEB); pics_sci.CV.update(pics_sci_ph.CV); pics_sci.PIC.update(pics_mth_ph.PIC); pics_sci.CV.update(pics_mth_ph.CV)
 pics_sci.PIC.update(pics_sci_za.PIC); pics_sci.WEB.update(pics_sci_za.WEB); pics_sci.CV.update(pics_sci_za.CV); pics_sci.IC.update(pics_sci_za.IC)
 pics_sci.PIC.update(pics_mth_in.PIC)
 pics_sci.PIC.update(pics_sci_in.PIC); pics_sci.WEB.update(pics_sci_in.WEB); pics_sci.CV.update(pics_sci_in.CV); pics_sci.IC.update(pics_sci_in.IC)
@@ -85,7 +86,7 @@ def num(x):
         except ValueError: return x
 GB = [("colored", "coloured"), ("color", "colour"), ("vapor", "vapour"), ("fertiliz", "fertilis"), ("esophagus", "oesophagus"), ("behavior", "behaviour"), ("depolariz", "depolaris"), ("repolariz", "repolaris"), ("neutraliz", "neutralis"), ("toward ", "towards ")]
 def loc(cc, s): 
-    if cc[:2] == "us": return s.replace("dentine", "dentin")
+    if cc[:2] in ("us", "ph"): return s.replace("dentine", "dentin")
     for a, b in (GB if cc[:2] != "ca" else [("colored", "coloured"), ("color", "colour"), ("vapor", "vapour"), ("behavior", "behaviour")]): s = re.sub(r"\b" + a, b, s)
     return s
 def parse(ln, cc, w):
