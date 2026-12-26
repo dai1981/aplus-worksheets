@@ -9,6 +9,7 @@ Pictures of the French classroom (used by guide.py):
   !compar Léa:8 Tom:11 | c        schéma de comparaison: two or three bars, the difference marked by an arrow
   !file 12 20 15 | c              file numérique: boxes from 12 to 20, 15 is hidden; more numbers = more hidden boxes; =17 = coloured
   !graine 47 | c                  47 as sticks: 4 bundles of ten and 7 single ones
+  !cases 5 4 star:B3 tree:D1 A1>C2 | c   quadrillage, letters below, 1 is the bottom line; icons in cells; A1>C1>C2 = a path
   !tableau centaines dizaines unités / 2 4 7 / 0 3 5 | c   numeration table with coloured heads (first letters c d u ... give the colour)"""
 import re
 from guide_ca import T
@@ -144,7 +145,24 @@ def tableau(a, cap, fig):
     return fig(s, 8 + n * w, 40 + 38 * (len(P) - 1), cap, cap)
 
 
-FIG = {"posee": posee, "potence": potence, "barres": barres, "compar": compar, "file": file, "graine": graine, "tableau": tableau}
+def cases(a, cap, fig):
+    import guide_sci
+    n, m, q = int(a[0]), int(a[1]), 44; s = ""; C = lambda k: (30 + q * (ord(k[0]) - 65) + q / 2, 6 + q * (m - int(k[1:])) + q / 2)
+    for i in range(n):
+        for j in range(m): s += rc(30 + q * i, 6 + q * j, q, q, "#fff" if (i + j) % 2 else "#f3f8f4", "#9db3a5", 1.4)
+        s += T(30 + q * i + q / 2, 6 + q * m + 20, chr(65 + i), 16, G)
+    for j in range(m): s += T(16, 6 + q * j + q / 2 + 6, str(m - j), 16, G)
+    for t in a[2:]:
+        if ">" in t:
+            P = [C(k) for k in t.split(">")]; s += "<circle cx='%g' cy='%g' r='9' fill='%s'/>" % (P[0] + (R,))
+            for (x, y), (X, Y) in zip(P, P[1:]): s += ln(x, y, X, Y, R, 3.5)
+            (x, y), (X, Y) = P[-2:]; dx, dy = (X > x) - (X < x), (Y > y) - (Y < y)
+            s += "<path d='M%g %gL%g %gL%g %gZ' fill='%s'/>" % (X + 9 * dx, Y + 9 * dy, X - 5 * dx + 8 * dy, Y - 5 * dy + 8 * dx, X - 5 * dx - 8 * dy, Y - 5 * dy - 8 * dx, R)
+        else: k, c = t.split(":"); x, y = C(c); s += guide_sci.icon(k, x, y, .42)
+    return fig(s, 36 + q * n, 32 + q * m, cap, cap)
+
+
+FIG = {"cases": cases, "posee": posee, "potence": potence, "barres": barres, "compar": compar, "file": file, "graine": graine, "tableau": tableau}
 WORD = {"Yes": "Oui", "No": "Non", "AND": "ET", "OR": "OU", "NOT": "NON", "hundreds": "centaines", "tens": "dizaines", "ones": "unités", "thousands": "milliers", "triangular prism": "prisme droit", "half of the circumference": "demi-périmètre",
         "impossible": "impossible", "unlikely": "peu probable", "equal": "une chance sur deux", "likely": "probable", "certain": "certain", "cube": "cube", "cuboid": "pavé droit", "sphere": "boule", "cylinder": "cylindre", "cone": "cône", "pyramid": "pyramide", "prism": "prisme"}
 
