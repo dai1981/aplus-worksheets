@@ -3,14 +3,29 @@
 import base64, glob, gzip, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W = [(r"a lorry", "a truck"), (r"lorries", "trucks"), (r"lorry", "truck"), (r"cuboids", "rectangular prisms"), (r"cuboid", "rectangular prism"), (r"mum", "mom"), (r"mum’s", "mom’s"),
-     (r"minibeasts", "goggas"), (r"minibeast", "gogga"), (r"jumper", "jersey"), (r"durian", "mango"), (r"a beaver has 30 sticks in its dam", "a hamerkop has 30 sticks in its nest"), (r"salmon", "snoek")]
-SPECIAL = [("on the barbecue", "on the braai"), ("BBQ", "BRAAI"), ("barbecue", "braai"), ("gum tree", "thorn tree"), (">gum<", ">thorn<")]
+     (r"minibeasts", "goggas"), (r"minibeast", "gogga"), (r"jumper", "jersey"), (r"durian", "mango"), (r"a beaver has 30 sticks in its dam", "a hamerkop has 30 sticks in its nest"), (r"salmon", "trout"), (r"snoek", "trout"), (r"loons", "flamingos"), (r"a loon", "a flamingo"), (r"loon", "flamingo"), (r"creek", "stream"), (r"granola bars", "muesli bars"), (r"granola bar", "muesli bar"), (r"field trips", "school outings"), (r"field trip", "school outing"), (r"lacrosse", "netball"), (r"snowstorm", "sandstorm"), (r"elevator", "lift"), (r"an elevator", "a lift")]
+SPECIAL = [("on the barbecue", "on the braai"), ("BBQ", "BRAAI"), ("barbecue", "braai"), ("Skate one lap of the rink", "Run one lap of the field"), ("to skate one lap of the rink", "to run one lap of the field"), ("Laps skated", "Laps run"),
+           ("skates at the rink. He skates", "runs on the school field. He runs"), ("skates at the rink. She skates", "runs on the school field. She runs"), ("At the rink snack bar", "At the tuck shop"), ("An ice rink tank", "A farm dam"),
+           ("canoeing at the cottage", "canoeing on the dam"), ("to a cottage near Sault Ste. Marie", "to a holiday house near Hermanus"), ("the cottage", "the holiday house"), ("holiday cottage", "holiday house"), ("Stanley Park", "Kirstenbosch"),
+           ("snowboard wax kit", "surfboard wax kit"), ("One BC ferry", "One whale-watching boat"), ("British Columbia had", "one province had"), ("shovels driveways", "sweeps driveways"), ("with two R100 bills", "with two R100 notes"), ("skate in winter", "play soccer in winter"), ("in the city skate", "in the city play soccer"),
+           ("In a census, Polokwane", "In a census, one city"), ("skates 2 laps on the field", "runs 2 laps on the field"), ("ℓ of gas", "ℓ of petrol"), ("laps does he skate", "laps does he run"), ("laps does she skate", "laps does she run"), ("skates 4 laps around the rink", "runs 4 laps around the field"), ("laps at the rink", "laps on the field"),
+           (" bills", " notes"), ("At the 2\u00a0021 census, ", "In a census, "), ("At the 2 021 census, ", "In a census, "), ("on the ice", "on the field"), ("gum tree", "thorn tree"), (">gum<", ">thorn<")]
+
+
+M = "January|February|March|April|May|June|July|August|September|October|November|December"
+YEAR = re.compile(r"\b(?:[Ii]n|[Tt]he year|(?:%s)(?:<[^>]*>|\s)*)[\u00a0 ]?(?:<[^>]*>)*(?:1[\u00a0 ]9|2[\u00a0 ]0)[0-3]\d\b(?![\u00a0 ]?(?:km|cm|mm|m|ℓ|mℓ|g|kg|parts|=))" % M)
+
+
+YF = ("grade-4/time", "grade-5/pictographs-bar-graphs-and-pie-charts", "grade-7/bar-graphs-histograms-and-pie-charts", "grade-8/histograms-pie-charts-and-line-graphs", "grade-6/addition-and-subtraction", "grade-5/addition-and-subtraction")
+FILE = [""]
 
 
 def conv(t):
     for a, b in SPECIAL: t = t.replace(a, b)
     for a, b in W:
         t = re.sub(r"\b%s\b" % a, b, t); t = re.sub(r"\b%s\b" % (a[0].upper() + a[1:]), b[0].upper() + b[1:], t)
+    if any(y in FILE[0] for y in YF): t = re.sub(r"(?<![\d,\u00a0])2[\u00a0 ]02(\d)\b(?![\u00a0 ]?(?:cans|km|cm|m|people)\b|[\u00a0 ]\d)", r"202\1", t)
+    if YEAR.search(t) or "leap year" in t: t = re.sub(r"\b(1[\u00a0 ]9|2[\u00a0 ]0)([0-3]\d)\b(?![\u00a0 ]?(?:km|cm|mm|m|ℓ|mℓ|g|kg|t|learners|people|tickets|litres)\b)", lambda m: m.group(0).replace("\u00a0", "").replace(" ", ""), t)
     return re.sub(r"\b([Aa])n (?=(?:gogga|braai|truck|mango)\b)", r"\1 ", t)
 
 
@@ -24,7 +39,7 @@ def walk(o):
 if __name__ == "__main__":
     n = 0
     for f in sorted(glob.glob(ROOT + "/content/za/maths/*/*.json")):
-        s = open(f, encoding="utf-8").read(); d = json.loads(s); more = d.pop("more", None); e = walk(d); ch = e != d
+        FILE[0] = f; s = open(f, encoding="utf-8").read(); d = json.loads(s); more = d.pop("more", None); e = walk(d); ch = e != d
         if more:
             m = json.loads(gzip.decompress(base64.b64decode(more))); k = walk(m)
             if k != m: ch = True; more = base64.b64encode(gzip.compress(json.dumps(k, ensure_ascii=False, separators=(",", ":")).encode(), 9, mtime=0)).decode()
