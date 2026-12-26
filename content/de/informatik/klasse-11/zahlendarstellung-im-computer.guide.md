@@ -70,7 +70,7 @@ Steht irgendwo „fÃ¼r“ statt „für“, wurde ein UTF-8-Text mit der falsc
 - Gleitkommazahlen nie mit == vergleichen, sondern mit einer kleinen Toleranz.
 - Bei Schleifen ganze Zahlen zählen und erst innen teilen, statt 0,1 aufzusummieren.
 
-## Missverständnisse
+## Kurz richtiggestellt
 
 - „Mehr Stellen beseitigen das Problem.“ Sie machen den Fehler kleiner, aber 0,1 bleibt periodisch. <!--wrong-->
 - „UTF-8 heißt: 8 Bit je Zeichen.“ Es heißt, dass in Einheiten von 8 Bit gespeichert wird. <!--wrong-->
