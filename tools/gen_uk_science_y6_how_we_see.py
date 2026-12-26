@@ -67,7 +67,7 @@ def g_eye():
         return None
     if k:
         return item("Which description matches %s?" % p, j, R.sample([x[1] for x in EYE if x[0] != p], 3), "%s: %s." % (p[0].upper() + p[1:], j))
-    return item("Which part of the eye is %s?" % j, p, R.sample([x[0] for x in EYE if x[0] != p], 3), "%s: %s." % (p[0].upper() + p[1:], j))
+    return item("Which part of the eye %s%s?" % ("is " if j.startswith("the ") else "", j), p, R.sample([x[0] for x in EYE if x[0] != p], 3), "%s: %s." % (p[0].upper() + p[1:], j))
 
 
 def g_pupil():
