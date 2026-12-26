@@ -1,0 +1,1967 @@
+{
+ "w": "en-in-cs",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "uk",
+  "cur": "₹",
+  "lakh": 1
+ },
+ "u": {
+  "binary-and-csv-files": {
+   "q": [
+    "s:0",
+    "pk",
+    "hx:bin",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "list:grid",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "csv_in"
+    },
+    {
+     "k": "pick",
+     "q": "Which belong to {g}?",
+     "g": {
+      "binary files": [
+       "pickle.dump(rec, f)",
+       "mode 'rb'",
+       "pickle.load(f)"
+      ],
+      "CSV files": [
+       "csv.writer(f)",
+       "one record in each line",
+       "can be opened in a spreadsheet"
+      ]
+     }
+    },
+    {
+     "k": "order",
+     "q": "Search for roll number 12 in a binary file.",
+     "i": [
+      "open the file with 'rb'",
+      "start a try block",
+      "load one record after another in a loop",
+      "compare the roll number",
+      "stop at EOFError and close the file"
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "A CSV row is read. Tap the line that stops with an <b>error</b>.",
+       [
+        "import csv",
+        "f = open(\"marks.csv\")",
+        "for row in csv.reader(f):",
+        "  print(row[1] + 5)"
+       ],
+       3,
+       "row[1] is a string. Write int(row[1]) + 5."
+      ],
+      [
+       "Tap the line that <b>adds a record</b> and keeps the old ones.",
+       [
+        "f = open(\"s.dat\", \"rb\")",
+        "f = open(\"s.dat\", \"wb\")",
+        "f = open(\"s.dat\", \"ab\")"
+       ],
+       2,
+       "a means append. wb would begin an empty file."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Can you read it in Notepad?",
+     "l": [
+      "Yes, as text",
+      [
+       "a .csv file",
+       "a .txt file",
+       "a .py file"
+      ]
+     ],
+     "r": [
+      "No, only strange signs",
+      [
+       "a pickled dictionary",
+       "a photo",
+       "a song"
+      ]
+     ]
+    }
+   ]
+  },
+  "exception-handling": {
+   "q": [
+    "s:0",
+    "cd:py:if",
+    "cd:py:div",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "try_in"
+    },
+    {
+     "k": "pick",
+     "q": "Which raise {g}?",
+     "g": {
+      "ZeroDivisionError": [
+       "10 / 0",
+       "5 % 0"
+      ],
+      "ValueError": [
+       "int(\"ten\")",
+       "int(\"4.5\")"
+      ],
+      "IndexError": [
+       "[1, 2][5]",
+       "\"abc\"[9]"
+      ]
+     }
+    },
+    {
+     "k": "order",
+     "q": "The user types <b>0</b>: x = 10 / n fails. What happens?",
+     "i": [
+      "the try block begins",
+      "the division raises an exception",
+      "the rest of try is left out",
+      "the matching except runs",
+      "finally runs"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Caught or not? except ZeroDivisionError:",
+     "l": [
+      "Caught",
+      [
+       "7 / 0",
+       "7 // 0",
+       "7 % 0"
+      ]
+     ],
+     "r": [
+      "Not caught",
+      [
+       "int(\"a\")",
+       "open(\"lost.txt\")",
+       "[][0]"
+      ]
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Did the try block raise an exception?",
+      "Is there an except that fits?",
+      "Is there an else block?"
+     ],
+     "i": [
+      "except runs, then finally",
+      "finally runs, then the program stops",
+      "else runs, then finally",
+      "only finally runs"
+     ]
+    }
+   ]
+  },
+  "functions": {
+   "q": [
+    "s:0",
+    "cd:py:fn",
+    "cd:py:fn:fl",
+    "cd:py:fn",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "func_in"
+    },
+    {
+     "k": "pick",
+     "q": "def bill(amount, gst=5, tip=0). Which calls are {g}?",
+     "g": {
+      "correct": [
+       "bill(200)",
+       "bill(200, 12)",
+       "bill(tip=10, amount=200)"
+      ],
+      "wrong": [
+       "bill()",
+       "bill(gst=5, 200)",
+       "bill(1, 2, 3, 4)"
+      ]
+     }
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the line that stops with an <b>error</b>.",
+       [
+        "def total(a, b):",
+        "  s = a + b",
+        "  return s",
+        "print(total(3, 4))",
+        "print(s)"
+       ],
+       4,
+       "s is local. It does not exist outside the function."
+      ],
+      [
+       "Tap the header that is <b>not allowed</b>.",
+       [
+        "def f(a, b):",
+        "def f(a, b=2):",
+        "def f(a=1, b):",
+        "def f(a=1, b=2):"
+       ],
+       2,
+       "A parameter without a default cannot follow one with a default."
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "<b>def f(a, b={d}): return a * b</b>. What is <b>f({a}) + f({a}, 2)</b>?",
+     "v": {
+      "a": [
+       2,
+       8,
+       1
+      ],
+      "d": [
+       3,
+       4,
+       5,
+       5
+      ]
+     },
+     "x": [
+      "Value",
+      0,
+      60,
+      1,
+      ""
+     ],
+     "f": "a*d+a*2",
+     "k2": [
+      "b = {d}, then b = 2"
+     ],
+     "e": "{a} × {d} + {a} × 2 = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "Local or global?",
+     "l": [
+      "Local",
+      [
+       "a parameter",
+       "made inside def",
+       "gone after return"
+      ]
+     ],
+     "r": [
+      "Global",
+      [
+       "made at the left margin",
+       "read from everywhere",
+       "needs global to be changed inside"
+      ]
+     ]
+    }
+   ]
+  },
+  "network-devices-and-topologies": {
+   "q": [
+    "s:0",
+    "nw:reach",
+    "nw:cut",
+    "nw:route",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "network",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "campus_in"
+    },
+    {
+     "k": "spot",
+     "p_": "topo3_in"
+    },
+    {
+     "k": "pick",
+     "q": "Which device is it? {g}",
+     "g": {
+      "repeater": [
+       "makes a weak signal strong again",
+       "is needed when the cable is too long"
+      ],
+      "switch": [
+       "sends only to the right port",
+       "learns MAC addresses"
+      ],
+      "router": [
+       "joins different networks",
+       "chooses a route"
+      ]
+     }
+    },
+    {
+     "k": "sort",
+     "q": "Which size?",
+     "l": [
+      "LAN",
+      [
+       "one school",
+       "one office building",
+       "the lab with 40 computers"
+      ]
+     ],
+     "r": [
+      "WAN",
+      [
+       "offices in Pune, Kochi and Guwahati",
+       "the internet",
+       "all ATMs of a bank"
+      ]
+     ]
+    }
+   ]
+  },
+  "network-protocols-and-the-web": {
+   "q": [
+    "s:0",
+    "pk",
+    "pk",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "mail_in"
+    },
+    {
+     "k": "pick",
+     "q": "Which protocols {g}?",
+     "g": {
+      "belong to e-mail": [
+       "SMTP",
+       "POP3"
+      ],
+      "belong to web pages": [
+       "HTTP",
+       "HTTPS"
+      ],
+      "do another job": [
+       "VoIP",
+       "TELNET"
+      ]
+     },
+     "ask": [
+      "belong to e-mail",
+      "belong to web pages"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "HTML or XML?",
+     "l": [
+      "HTML",
+      [
+       "the tags are fixed",
+       "says how a page is shown",
+       "h1 and table are two of its tags"
+      ]
+     ],
+     "r": [
+      "XML",
+      [
+       "you invent the tags",
+       "carries data",
+       "rollno can be a tag"
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "From the question to the page",
+     "i": [
+      "you type a domain name",
+      "DNS finds the IP address",
+      "the browser sends an HTTPS request",
+      "the web server sends the HTML file",
+      "the browser shows it"
+     ]
+    }
+   ]
+  },
+  "networks-and-transmission-media": {
+   "q": [
+    "s:0",
+    "pk",
+    "nw:route",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "network:send",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "media_in"
+    },
+    {
+     "k": "fm",
+     "q": "How long does a file of <b>{m} MB</b> take at <b>{r} Mbps</b>?",
+     "v": {
+      "m": [
+       10,
+       20,
+       40,
+       60
+      ],
+      "r": [
+       4,
+       8,
+       16,
+       16
+      ]
+     },
+     "x": [
+      "Seconds",
+      0,
+      120,
+      5,
+      "s"
+     ],
+     "f": "m*8/r",
+     "k2": [
+      "{m} MB = {m*8} Mb",
+      "{r} Mbps"
+     ],
+     "e": "{m*8} ÷ {r} = {x} s."
+    },
+    {
+     "k": "pick",
+     "q": "Which medium fits {g}?",
+     "g": {
+      "optical fibre": [
+       "a cable under the sea to Chennai",
+       "very high speed over 50 km"
+      ],
+      "microwave": [
+       "two hills in sight of each other",
+       "no cable across a valley"
+      ],
+      "infrared": [
+       "the remote control of a TV",
+       "inside one room"
+      ]
+     }
+    },
+    {
+     "k": "sort",
+     "q": "Circuit switching or packet switching?",
+     "l": [
+      "Circuit",
+      [
+       "one path is kept free for the whole call",
+       "the old telephone",
+       "the line is busy even in a pause"
+      ]
+     ],
+     "r": [
+      "Packet",
+      [
+       "the message is cut up",
+       "pieces may take different paths",
+       "the internet"
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "A short history",
+     "i": [
+      "ARPANET, 1969",
+      "NSFNET joins universities",
+      "the World Wide Web is invented",
+      "public internet in India, 1995"
+     ]
+    }
+   ]
+  },
+  "python-mysql-connectivity": {
+   "q": [
+    "s:0",
+    "db:sql:1",
+    "db:sql:and",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4",
+    "s:5"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "conn_in"
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Does the query change the table?",
+      "Did execute() run without an error?",
+      "Do you want every row at once?"
+     ],
+     "i": [
+      "con.commit()",
+      "con.rollback()",
+      "cur.fetchall()",
+      "cur.fetchone() in a loop"
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Add a record from Python.",
+     "i": [
+      "import mysql.connector",
+      "con = mysql.connector.connect(…)",
+      "cur = con.cursor()",
+      "cur.execute(\"INSERT …\")",
+      "con.commit()"
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "The new record is <b>not in the table</b> the next day. After which line is commit() missing?",
+       [
+        "cur = con.cursor()",
+        "q = \"INSERT INTO BOOK VALUES (%s, %s)\"",
+        "cur.execute(q, (7, \"Godan\"))",
+        "con.close()"
+       ],
+       2,
+       "Without con.commit() the change is thrown away."
+      ],
+      [
+       "Tap the line that lets a stranger <b>slip in SQL</b>.",
+       [
+        "name = input()",
+        "q = \"SELECT * FROM S WHERE N='\" + name + \"'\"",
+        "cur.execute(q)",
+        "print(cur.fetchall())"
+       ],
+       1,
+       "Text is glued into the query. Use %s and give the value separately."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Does it need commit()?",
+     "l": [
+      "Yes",
+      [
+       "INSERT",
+       "UPDATE",
+       "DELETE"
+      ]
+     ],
+     "r": [
+      "No",
+      [
+       "SELECT",
+       "SHOW TABLES",
+       "DESCRIBE"
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "A query finds {n} rows. After <b>fetchone()</b> and <b>fetchmany({k0})</b>, how many does <b>fetchall()</b> return?",
+     "v": {
+      "n": [
+       8,
+       20,
+       1
+      ],
+      "k0": [
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     "x": [
+      "Rows",
+      0,
+      20,
+      1,
+      ""
+     ],
+     "f": "n-1-k0",
+     "k2": [
+      "{n} rows",
+      "1 and {k0} are gone"
+     ],
+     "e": "{n} − 1 − {k0} = {x}."
+    }
+   ]
+  },
+  "python-revision-tour": {
+   "q": [
+    "s:0",
+    "cd:py:list",
+    "cd:py:wh",
+    "ix:py:sl",
+    "cd:py:nest",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "pick",
+     "q": "Which are {g}?",
+     "g": {
+      "mutable": [
+       "a list",
+       "a dictionary",
+       "what append() changes"
+      ],
+      "immutable": [
+       "a tuple",
+       "a string",
+       "an integer"
+      ]
+     }
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "a = [1, 2]; b = a. Tap the line that <b>also changes a</b>.",
+       [
+        "b = [1, 2, 3]",
+        "c = a[:]",
+        "b.append(3)",
+        "print(a + [3])"
+       ],
+       2,
+       "b and a are two names for one list."
+      ],
+      [
+       "Tap the line with the <b>TypeError</b>.",
+       [
+        "print(\"3\" * 2)",
+        "print(3 * 2)",
+        "print(\"3\" + 2)",
+        "print(\"3\" + \"2\")"
+       ],
+       2,
+       "A string and an integer cannot be joined."
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "What does <b>print({a} ** 2 % {b})</b> show?",
+     "v": {
+      "a": [
+       4,
+       12,
+       1
+      ],
+      "b": [
+       5,
+       7,
+       10,
+       10
+      ]
+     },
+     "x": [
+      "Shown",
+      0,
+      10,
+      1,
+      ""
+     ],
+     "f": "a*a%b",
+     "k2": [
+      "{a} ** 2 = {a*a}"
+     ],
+     "e": "{a*a} % {b} = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "What is printed: a list or None?",
+     "l": [
+      "A list",
+      [
+       "print(sorted([3, 1]))",
+       "print([3] + [1])",
+       "print(list(\"ab\"))"
+      ]
+     ],
+     "r": [
+      "None",
+      [
+       "print([3, 1].sort())",
+       "print([3].append(1))",
+       "print([3, 1].reverse())"
+      ]
+     ]
+    }
+   ]
+  },
+  "relational-databases": {
+   "q": [
+    "s:0",
+    "db:w:1",
+    "db:w:and",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "table_in"
+    },
+    {
+     "k": "fm",
+     "q": "A relation has {r} tuples and {c} attributes. {n} new students are added and <b>one column</b>. What is now <b>{w}</b>?",
+     "v": {
+      "r": [
+       10,
+       20,
+       1
+      ],
+      "c": [
+       3,
+       6,
+       1
+      ],
+      "n": [
+       2,
+       5,
+       1
+      ],
+      "w": [
+       "the degree",
+       "the cardinality"
+      ]
+     },
+     "x": [
+      "Value",
+      0,
+      26,
+      1,
+      ""
+     ],
+     "f": "w==\"the degree\"?c+1:r+n",
+     "k2": [
+      "{r} rows",
+      "{c} columns"
+     ],
+     "e": "Degree counts columns: {c+1}. Cardinality counts rows: {r+n}."
+    },
+    {
+     "k": "pick",
+     "q": "Table PUPIL. Which column could be {g}?",
+     "g": {
+      "a candidate key": [
+       "admission number",
+       "Aadhaar number"
+      ],
+      "no key": [
+       "name",
+       "date of birth",
+       "section"
+      ]
+     },
+     "ask": [
+      "a candidate key"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Which of the two tables? A pupil has one bus route, a route has many pupils.",
+     "l": [
+      "ROUTE: here it is the primary key",
+      [
+       "RouteNo, each only once",
+       "the name of the driver stands beside it",
+       "never NULL"
+      ]
+     ],
+     "r": [
+      "PUPIL: here it is a foreign key",
+      [
+       "RouteNo, often repeated",
+       "only numbers that exist in the other table",
+       "one route beside each pupil"
+      ]
+     ]
+    }
+   ]
+  },
+  "sql-aggregates-and-joins": {
+   "q": [
+    "s:0",
+    "db:sql:1",
+    "db:sql:or",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4",
+    "s:5"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "group_in"
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Are the facts in two tables?",
+      "Do both have a column with the same name and meaning?",
+      "Do you want one figure for each group?"
+     ],
+     "i": [
+      "NATURAL JOIN",
+      "JOIN with ON and the two columns",
+      "GROUP BY",
+      "a simple SELECT"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "Table BUS has {a} rows and table DRIVER {b}. How many rows has their <b>Cartesian product</b>?",
+     "v": {
+      "a": [
+       2,
+       8,
+       1
+      ],
+      "b": [
+       3,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "Rows",
+      0,
+      72,
+      1,
+      ""
+     ],
+     "f": "a*b",
+     "k2": [
+      "{a} rows",
+      "{b} rows"
+     ],
+     "e": "{a} × {b} = {x}. An equi-join keeps only those that belong together."
+    },
+    {
+     "k": "pick",
+     "q": "The column Marks holds 40, 60, NULL and 80. Which show {g}?",
+     "g": {
+      "60": [
+       "AVG(Marks)",
+       "SUM(Marks) / 3",
+       "SUM(Marks) / COUNT(Marks)"
+      ],
+      "not 60": [
+       "COUNT(*)",
+       "COUNT(Marks)",
+       "MAX(Marks)"
+      ]
+     }
+    },
+    {
+     "k": "sort",
+     "q": "WHERE or HAVING?",
+     "l": [
+      "WHERE: about single rows",
+      [
+       "Marks > 60",
+       "City = 'Surat'",
+       "Name LIKE 'A%'"
+      ]
+     ],
+     "r": [
+      "HAVING: about groups",
+      [
+       "COUNT(*) > 2",
+       "AVG(Marks) > 60",
+       "MAX(Fee) < 900"
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "In which order does MySQL think?",
+     "i": [
+      "FROM: take the table",
+      "WHERE: drop rows",
+      "GROUP BY: make heaps",
+      "HAVING: drop heaps",
+      "ORDER BY: sort what is left"
+     ]
+    }
+   ]
+  },
+  "sql-queries": {
+   "q": [
+    "s:0",
+    "db:sql:and",
+    "db:sql:or",
+    "db:sql:1",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "query_in"
+    },
+    {
+     "k": "pick",
+     "q": "Name LIKE … Which names fit {g}?",
+     "g": {
+      "'A%'": [
+       "Aditi",
+       "Arjun",
+       "Anu"
+      ],
+      "'%a'": [
+       "Kavya",
+       "Sneha"
+      ],
+      "'__' (two underscores)": [
+       "Om",
+       "Jo"
+      ]
+     }
+    },
+    {
+     "k": "sort",
+     "q": "DDL or DML?",
+     "l": [
+      "DDL: the structure",
+      [
+       "CREATE TABLE",
+       "ALTER TABLE",
+       "DROP TABLE"
+      ]
+     ],
+     "r": [
+      "DML: the data",
+      [
+       "INSERT",
+       "UPDATE",
+       "DELETE"
+      ]
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Some phone numbers are missing. Tap the line that finds them.",
+       [
+        "SELECT * FROM S WHERE Phone = NULL;",
+        "SELECT * FROM S WHERE Phone = 0;",
+        "SELECT * FROM S WHERE Phone IS NULL;",
+        "SELECT * FROM S WHERE Phone = '';"
+       ],
+       2,
+       "NULL is no value, so nothing is equal to it."
+      ],
+      [
+       "All of Class XI go up by 2 marks. Tap the line that would change <b>every</b> student.",
+       [
+        "UPDATE S SET M = M + 2 WHERE C = 'XI';",
+        "UPDATE S SET M = M + 2;",
+        "SELECT M + 2 FROM S;"
+       ],
+       1,
+       "Without WHERE, UPDATE takes all rows."
+      ]
+     ]
+    }
+   ]
+  },
+  "stack-data-structure": {
+   "q": [
+    "s:0",
+    "stk:st",
+    "stk:st",
+    "stk:st",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "stack",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "stack_in"
+    },
+    {
+     "k": "fm",
+     "q": "A stack is empty. There are {p} pushes and {q} pops. How many items are left?",
+     "v": {
+      "p": [
+       5,
+       12,
+       1
+      ],
+      "q": [
+       1,
+       4,
+       1
+      ]
+     },
+     "x": [
+      "Items",
+      0,
+      12,
+      1,
+      ""
+     ],
+     "f": "p-q",
+     "k2": [
+      "{p} pushes",
+      "{q} pops"
+     ],
+     "e": "{p} − {q} = {x}."
+    },
+    {
+     "k": "pick",
+     "q": "Which work like {g}?",
+     "g": {
+      "a stack: last in, first out": [
+       "the undo button",
+       "a pile of steel plates",
+       "the back button of a browser"
+      ],
+      "a queue: first in, first out": [
+       "a ticket counter",
+       "print jobs",
+       "a bus stop"
+      ]
+     },
+     "ask": [
+      "a stack: last in, first out"
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "def pop_item(s): Tap the line that <b>prevents an underflow</b>.",
+       [
+        "def pop_item(s):",
+        "  if s == []:",
+        "    return \"Underflow\"",
+        "  return s.pop()"
+       ],
+       1,
+       "It looks first whether there is anything left to take."
+      ],
+      [
+       "s = [4, 7, 9], the top is 9. Tap the line that <b>looks</b> at the top and leaves it there.",
+       [
+        "s.pop()",
+        "s.pop(0)",
+        "s[-1]",
+        "s[0]"
+       ],
+       2,
+       "s[-1] is the last item. pop() would remove it."
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Turn the word PUNE round with a stack.",
+     "i": [
+      "push P, U, N and E",
+      "pop E",
+      "pop N",
+      "pop U",
+      "pop P: now you read ENUP"
+     ]
+    }
+   ]
+  },
+  "text-files": {
+   "q": [
+    "s:0",
+    "cd:py:list",
+    "ix:py:sl",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4",
+    "s:5"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "file_in"
+    },
+    {
+     "k": "pick",
+     "q": "Which modes {g}?",
+     "g": {
+      "delete the old contents": [
+       "'w'",
+       "'w+'"
+      ],
+      "keep them and write at the end": [
+       "'a'",
+       "'a+'"
+      ],
+      "give an error if the file is missing": [
+       "'r'",
+       "'r+'"
+      ]
+     }
+    },
+    {
+     "k": "fm",
+     "q": "Each of {n} lines has {c} letters and ends with <b>\\n</b>. What is <b>len(f.read())</b>?",
+     "v": {
+      "n": [
+       2,
+       6,
+       1
+      ],
+      "c": [
+       4,
+       10,
+       1
+      ]
+     },
+     "x": [
+      "Characters",
+      0,
+      66,
+      1,
+      ""
+     ],
+     "f": "n*(c+1)",
+     "k2": [
+      "{n} lines",
+      "{c} letters + 1"
+     ],
+     "e": "{n} × ({c} + 1) = {x}. The line break is a character as well."
+    },
+    {
+     "k": "sort",
+     "q": "What do you get?",
+     "l": [
+      "One string",
+      [
+       "f.read()",
+       "f.readline()",
+       "f.read(5)"
+      ]
+     ],
+     "r": [
+      "A list",
+      [
+       "f.readlines()",
+       "f.read().split()",
+       "list(f)"
+      ]
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Count the lines that begin with T. Tap the <b>mistake</b>.",
+       [
+        "n = 0",
+        "f = open(\"poem.txt\")",
+        "for line in f:",
+        "  if line == \"T\":",
+        "    n = n + 1"
+       ],
+       3,
+       "It compares the whole line. Use line[0] == \"T\"."
+      ],
+      [
+       "Tap the line after which nothing is left to read.",
+       [
+        "f = open(\"poem.txt\")",
+        "a = f.readline()",
+        "b = f.read()",
+        "c = f.read()"
+       ],
+       2,
+       "read() goes to the end, so c is an empty string."
+      ]
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Does the file exist already?",
+      "Do you want to keep what is in it?",
+      "Do you want to create it?"
+     ],
+     "i": [
+      "open it with 'a'",
+      "open it with 'w'",
+      "open it with 'w'",
+      "reading it gives an error"
+     ]
+    }
+   ]
+  }
+ },
+ "p": {
+  "csv_in": {
+   "t": "Writing marks.csv with Python",
+   "b": "<rect x='4' y='4' width='352' height='122' rx='8' fill='#f6f8fb' stroke='#2b3a33' stroke-width='2'/><text x='12' y='104' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>f.close()</text><rect x='64' y='140' width='232' height='96' rx='4' fill='#fffdf2' stroke='#2b3a33' stroke-width='2.2'/>",
+   "p": [
+    [
+     "imp",
+     "csv module",
+     "knows the rules for commas and quotation marks",
+     "<rect x='10' y='10' width='100' height='20' rx='3' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.4'/><text x='12' y='21' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>import csv</text>",
+     152,
+     21
+    ],
+    [
+     "opn",
+     "newline=''",
+     "stops an empty line after each row",
+     "<text x='12' y='42' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>f = open(\"marks.csv\",\"w\",</text><rect x='212' y='32' width='98' height='20' rx='3' fill='#f7c9bd' stroke='#2b3a33' stroke-width='1.4'/><text x='216' y='43' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>newline='')</text>",
+     330,
+     64
+    ],
+    [
+     "wri",
+     "writer object",
+     "turns a list into a line of text",
+     "<rect x='10' y='53' width='154' height='20' rx='3' fill='#e9def4' stroke='#2b3a33' stroke-width='1.4'/><text x='12' y='64' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>w = csv.writer(f)</text>",
+     214,
+     65
+    ],
+    [
+     "row",
+     "writerow()",
+     "writes one record",
+     "<rect x='10' y='74' width='264' height='20' rx='3' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.4'/><text x='12' y='85' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>w.writerow([7, \"Anu\", 81])</text>",
+     312,
+     86
+    ],
+    [
+     "hea",
+     "header row",
+     "gives the names of the columns",
+     "<rect x='70' y='146' width='220' height='22' rx='3' fill='#ffe7bd' stroke='#2b3a33' stroke-width='1.4'/><text x='76' y='158' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Roll,Name,Marks</text>",
+     30,
+     158
+    ],
+    [
+     "rec",
+     "record",
+     "is one line of the file",
+     "<rect x='70' y='172' width='220' height='22' rx='3' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.4'/><text x='76' y='184' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>7,Anu,81</text><text x='76' y='208' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>8,Farhan,74</text>",
+     328,
+     184
+    ],
+    [
+     "com",
+     "delimiter",
+     "stands between two fields; here it is a comma",
+     "<rect x='83' y='199' width='9' height='20' rx='2' fill='#8cd49a' stroke='#2b3a33' stroke-width='1.2'/><text x='84' y='208' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>,</text>",
+     30,
+     212
+    ]
+   ]
+  },
+  "try_in": {
+   "t": "The blocks of exception handling",
+   "b": "<rect x='4' y='4' width='352' height='232' rx='8' fill='#f6f8fb' stroke='#2b3a33' stroke-width='2'/>",
+   "p": [
+    [
+     "try",
+     "try block",
+     "contains the lines in which something may go wrong",
+     "<rect x='12' y='10' width='252' height='66' rx='4' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.6'/><text x='18' y='22' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>try:</text><text x='42' y='42' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>n = int(input(\"People: \"))</text><text x='42' y='62' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>print(600 / n)</text>",
+     304,
+     24
+    ],
+    [
+     "zer",
+     "first except block",
+     "runs if the user types 0",
+     "<rect x='12' y='82' width='252' height='42' rx='4' fill='#f7c9bd' stroke='#2b3a33' stroke-width='1.6'/><text x='18' y='93' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>except ZeroDivisionError:</text><text x='42' y='112' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>print(\"Nobody?\")</text>",
+     308,
+     104
+    ],
+    [
+     "val",
+     "second except block",
+     "runs if the user types ten in letters",
+     "<rect x='12' y='130' width='252' height='42' rx='4' fill='#ffe7bd' stroke='#2b3a33' stroke-width='1.6'/><text x='18' y='141' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>except ValueError:</text><text x='42' y='160' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>print(\"Digits, please\")</text>",
+     308,
+     152
+    ],
+    [
+     "fin",
+     "finally block",
+     "runs in every case, with or without an error",
+     "<rect x='12' y='178' width='252' height='48' rx='4' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.6'/><text x='18' y='191' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>finally:</text><text x='42' y='212' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>print(\"Bill closed\")</text>",
+     306,
+     202
+    ]
+   ]
+  },
+  "func_in": {
+   "t": "A function in Python",
+   "b": "<rect x='6' y='8' width='348' height='224' rx='8' fill='#f6f8fb' stroke='#2b3a33' stroke-width='2'/><text x='20' y='55' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#1a5ca3' text-anchor='start' dominant-baseline='central' xml:space='preserve'>def</text><text x='20' y='175' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#1f3b57' text-anchor='start' dominant-baseline='central' xml:space='preserve'>print(</text><text x='226' y='175' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#1f3b57' text-anchor='start' dominant-baseline='central' xml:space='preserve'>)</text>",
+   "p": [
+    [
+     "nam",
+     "function name",
+     "follows the word def and obeys the rules for identifiers",
+     "<rect x='60' y='42' width='50' height='24' rx='4' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.6'/><text x='65' y='55' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>area</text>",
+     85,
+     28
+    ],
+    [
+     "par",
+     "parameters",
+     "stands in the header and waits for values",
+     "<rect x='114' y='42' width='170' height='24' rx='4' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.6'/><text x='119' y='55' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>(width, height):</text>",
+     200,
+     28
+    ],
+    [
+     "bod",
+     "function body",
+     "is the indented block that runs at each call",
+     "<rect x='56' y='76' width='244' height='24' rx='4' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.6'/><text x='61' y='89' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>result = width * height</text>",
+     330,
+     88
+    ],
+    [
+     "ret",
+     "return statement",
+     "ends the function and hands a value back",
+     "<rect x='56' y='110' width='146' height='24' rx='4' fill='#f7b5a6' stroke='#2b3a33' stroke-width='1.6'/><text x='61' y='123' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>return result</text>",
+     276,
+     122
+    ],
+    [
+     "cal",
+     "function call",
+     "is where the flow of execution jumps into the function",
+     "<rect x='84' y='162' width='60' height='24' rx='4' fill='#d9b8ec' stroke='#2b3a33' stroke-width='1.6'/><text x='89' y='175' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>area(</text><rect x='202' y='162' width='22' height='24' rx='4' fill='#d9b8ec' stroke='#2b3a33' stroke-width='1.6'/><text x='207' y='175' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>)</text>",
+     116,
+     206
+    ],
+    [
+     "arg",
+     "arguments",
+     "is an actual value passed to the function",
+     "<rect x='146' y='162' width='54' height='24' rx='4' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.6'/><text x='151' y='175' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>6, 4</text>",
+     186,
+     206
+    ]
+   ]
+  },
+  "campus_in": {
+   "t": "The campus question: 4 blocks, one server",
+   "b": "<path d='M88,64L150,104M210,104L272,64M150,136L88,178M210,136L272,178' fill='none' stroke='#e2a23b' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "srv",
+     "ADMIN block (90 PCs)",
+     "gets the server: most of the traffic stays inside it",
+     "<rect x='134' y='94' width='92' height='54' rx='5' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.6'/><text x='180' y='110' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>ADMIN</text><text x='180' y='130' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>90 PCs</text>",
+     180,
+     160
+    ],
+    [
+     "lib",
+     "LIBRARY (15 PCs)",
+     "is a leaf of the star",
+     "<rect x='14' y='36' width='74' height='50' rx='4' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.4'/><text x='51' y='52' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>LIBRARY</text><text x='51' y='70' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>15 PCs</text>",
+     52,
+     100
+    ],
+    [
+     "lab",
+     "LAB (40 PCs)",
+     "is so far away that copper cable needs help",
+     "<rect x='272' y='36' width='74' height='50' rx='4' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.4'/><text x='309' y='52' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>LAB</text><text x='309' y='70' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>40 PCs</text>",
+     312,
+     100
+    ],
+    [
+     "sw",
+     "switch in each block",
+     "joins the computers inside a building",
+     "<rect x='14' y='160' width='74' height='50' rx='4' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.4'/><text x='51' y='176' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>HOSTEL</text><rect x='30' y='188' width='42' height='16' rx='3' fill='#ffd89a' stroke='#2b3a33' stroke-width='2'/><text x='51' y='196' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>switch</text>",
+     52,
+     224
+    ],
+    [
+     "rep",
+     "repeater",
+     "is placed where a cable is longer than about 90 to 100 m",
+     "<ellipse cx='240' cy='85' rx='11' ry='11' fill='#f2a593' stroke='#2b3a33' stroke-width='2.4'/><text x='240' y='85' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>R</text>",
+     226,
+     62
+    ],
+    [
+     "rou",
+     "router",
+     "joins the campus to the internet",
+     "<rect x='272' y='160' width='74' height='50' rx='4' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.4'/><text x='309' y='176' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>GATE</text><rect x='286' y='188' width='46' height='16' rx='3' fill='#e9def4' stroke='#2b3a33' stroke-width='2'/><text x='309' y='196' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>router</text>",
+     312,
+     224
+    ]
+   ]
+  },
+  "topo3_in": {
+   "t": "Bus, star and tree",
+   "b": "",
+   "p": [
+    [
+     "bus",
+     "bus topology",
+     "needs little cable, but one break in it stops everybody",
+     "<path d='M30,34V60' fill='none' stroke='#59656e' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><rect x='21' y='27' width='18' height='14' rx='3' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/><path d='M62,86V60' fill='none' stroke='#59656e' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><rect x='53' y='79' width='18' height='14' rx='3' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/><path d='M94,34V60' fill='none' stroke='#59656e' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><rect x='85' y='27' width='18' height='14' rx='3' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/><path d='M126,86V60' fill='none' stroke='#59656e' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><rect x='117' y='79' width='18' height='14' rx='3' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/><ellipse cx='78' cy='60' rx='70' ry='40' fill='transparent'/>",
+     78,
+     112
+    ],
+    [
+     "bac",
+     "backbone",
+     "is the one cable that all the computers of the bus share",
+     "<path d='M12,60H148' fill='none' stroke='#d86a4e' stroke-width='6' stroke-linejoin='round' stroke-linecap='round' />",
+     160,
+     40
+    ],
+    [
+     "ter",
+     "terminator",
+     "swallows the signal at the end so that it does not come back",
+     "<rect x='6' y='50' width='8' height='20' rx='0' fill='#3b4650' stroke='#2b3a33' stroke-width='1.6'/><rect x='146' y='50' width='8' height='20' rx='0' fill='#3b4650' stroke='#2b3a33' stroke-width='1.6'/>",
+     36,
+     14
+    ],
+    [
+     "sta",
+     "star topology",
+     "is easy to repair: one bad cable cuts off one computer",
+     "<path d='M270,62L226,30' fill='none' stroke='#59656e' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><rect x='217' y='23' width='18' height='14' rx='3' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/><path d='M270,62L314,30' fill='none' stroke='#59656e' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><rect x='305' y='23' width='18' height='14' rx='3' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/><path d='M270,62L220,84' fill='none' stroke='#59656e' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><rect x='211' y='77' width='18' height='14' rx='3' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/><path d='M270,62L320,84' fill='none' stroke='#59656e' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><rect x='311' y='77' width='18' height='14' rx='3' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/><path d='M270,62L270,108' fill='none' stroke='#59656e' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><rect x='261' y='101' width='18' height='14' rx='3' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/>",
+     270,
+     14
+    ],
+    [
+     "sw",
+     "switch",
+     "is the centre: if it fails, the whole star is down",
+     "<rect x='252' y='52' width='36' height='20' rx='4' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/>",
+     208,
+     58
+    ],
+    [
+     "tre",
+     "tree topology",
+     "joins several stars and is easy to extend floor by floor",
+     "<path d='M180,148L104,178M180,148L256,178M104,178L64,208M104,178L104,208M104,178L144,208M256,178L216,208M256,178L256,208M256,178L296,208' fill='none' stroke='#59656e' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><rect x='162' y='138' width='36' height='18' rx='4' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/><rect x='88' y='170' width='32' height='16' rx='4' fill='#ffd89a' stroke='#2b3a33' stroke-width='2'/><rect x='240' y='170' width='32' height='16' rx='4' fill='#ffd89a' stroke='#2b3a33' stroke-width='2'/><rect x='55' y='203' width='18' height='14' rx='3' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/><rect x='95' y='203' width='18' height='14' rx='3' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/><rect x='135' y='203' width='18' height='14' rx='3' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/><rect x='207' y='203' width='18' height='14' rx='3' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/><rect x='247' y='203' width='18' height='14' rx='3' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/><rect x='287' y='203' width='18' height='14' rx='3' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/>",
+     180,
+     230
+    ]
+   ]
+  },
+  "mail_in": {
+   "t": "How an e-mail from Kochi reaches Shimla",
+   "b": "",
+   "p": [
+    [
+     "sen",
+     "sender’s computer",
+     "has the mail program in which the message is written",
+     "<rect x='20' y='24' width='58' height='38' rx='4' fill='#3b4650' stroke='#2b3a33' stroke-width='2.4'/><rect x='25' y='29' width='48' height='28' rx='2' fill='#cfe6f8' stroke='#2b3a33' stroke-width='1.2'/><path d='M16,62H82L88,72H10Z' fill='#c4ccd0' stroke='#2b3a33' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' />",
+     52,
+     90
+    ],
+    [
+     "sm1",
+     "SMTP, first step",
+     "pushes the mail from the sender to the mail server",
+     "<path d='M92,48H146M138,40L148,48L138,56' fill='none' stroke='#c8452f' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><text x='118' y='30' font-size='14' font-weight='700' fill='#c8452f' text-anchor='middle' dominant-baseline='central'>SMTP</text>",
+     118,
+     70
+    ],
+    [
+     "se1",
+     "sender’s mail server",
+     "asks DNS where the other domain is and passes the mail on",
+     "<rect x='156' y='18' width='40' height='62' rx='4' fill='#59656e' stroke='#2b3a33' stroke-width='2.4'/><path d='M163,30H189' fill='none' stroke='#8cd49a' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><path d='M163,44H189' fill='none' stroke='#8cd49a' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><path d='M163,58H189' fill='none' stroke='#8cd49a' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><path d='M163,70H189' fill='none' stroke='#8cd49a' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />",
+     176,
+     96
+    ],
+    [
+     "sm2",
+     "SMTP, second step",
+     "carries the mail from one server to the other",
+     "<path d='M204,60C250,80 280,100 292,128M280,122L294,132L300,114' fill='none' stroke='#c8452f' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><text x='276' y='78' font-size='14' font-weight='700' fill='#c8452f' text-anchor='middle' dominant-baseline='central'>SMTP</text>",
+     300,
+     60
+    ],
+    [
+     "se2",
+     "receiver’s mail server",
+     "keeps the mail in a mailbox until somebody fetches it",
+     "<rect x='286' y='142' width='40' height='62' rx='4' fill='#59656e' stroke='#2b3a33' stroke-width='2.4'/><path d='M293,154H319' fill='none' stroke='#8cd49a' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><path d='M293,168H319' fill='none' stroke='#8cd49a' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><path d='M293,182H319' fill='none' stroke='#8cd49a' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><path d='M293,194H319' fill='none' stroke='#8cd49a' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />",
+     300,
+     220
+    ],
+    [
+     "imp",
+     "IMAP or POP3",
+     "pulls the mail out of the mailbox",
+     "<path d='M278,176H128M138,168L126,176L138,184' fill='none' stroke='#2f7fd6' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><text x='204' y='160' font-size='14' font-weight='700' fill='#2f7fd6' text-anchor='middle' dominant-baseline='central'>IMAP / POP3</text>",
+     204,
+     196
+    ],
+    [
+     "rec",
+     "receiver’s phone",
+     "shows the mail; the sender may be offline long ago",
+     "<rect x='74' y='138' width='44' height='76' rx='7' fill='#2b3038' stroke='#2b3a33' stroke-width='2.4'/><rect x='79' y='146' width='34' height='56' rx='2' fill='#cfe6f8' stroke='#2b3a33' stroke-width='1.2'/><rect x='84' y='160' width='24' height='16' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.6'/><path d='M84,160L96,169L108,160' fill='none' stroke='#2b3a33' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round' />",
+     62,
+     226
+    ]
+   ]
+  },
+  "media_in": {
+   "t": "Six transmission media",
+   "b": "<path d='M180,8V232' fill='none' stroke='#c9c2b4' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "twi",
+     "twisted pair",
+     "is the cheap copper cable of a LAN; twisting keeps noise down",
+     "<path d='M14,44C26,30 38,58 50,44S74,30 86,44S110,58 122,44S146,30 158,44' fill='none' stroke='#e58a2f' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' /><path d='M14,44C26,58 38,30 50,44S74,58 86,44S110,30 122,44S146,58 158,44' fill='none' stroke='#3f6fa8' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />",
+     86,
+     70
+    ],
+    [
+     "coa",
+     "coaxial cable",
+     "has one core inside a metal shield, as for cable TV",
+     "<rect x='14' y='100' width='84' height='30' rx='4' fill='#3b4650' stroke='#2b3a33' stroke-width='2.4'/><rect x='98' y='105' width='26' height='20' rx='0' fill='#c4ccd0' stroke='#2b3a33' stroke-width='2'/><rect x='124' y='109' width='18' height='12' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='2'/><path d='M142,115H160' fill='none' stroke='#d9853b' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round' />",
+     86,
+     144
+    ],
+    [
+     "fib",
+     "optical fibre",
+     "sends light through glass; no electric noise can disturb it",
+     "<path d='M14,192C60,170 110,214 158,186' fill='none' stroke='#cfe6f8' stroke-width='13' stroke-linejoin='round' stroke-linecap='round' /><path d='M14,192C60,170 110,214 158,186' fill='none' stroke='#ffd23f' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><path d='M158,186l10,-8M158,186l12,2M158,186l8,10' fill='none' stroke='#e2a23b' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' />",
+     86,
+     222
+    ],
+    [
+     "rad",
+     "radio waves",
+     "goes through walls in all directions",
+     "<ellipse cx='212' cy='44' rx='6' ry='6' fill='#c8452f' stroke='#2b3a33' stroke-width='1.8'/><path d='M223,32A16,16 0 0 1 223,55' fill='none' stroke='#5b9bd5' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><path d='M231,24A28,28 0 0 1 231,63' fill='none' stroke='#5b9bd5' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><path d='M240,16A40,40 0 0 1 240,72' fill='none' stroke='#5b9bd5' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><rect x='286' y='26' width='24' height='38' rx='4' fill='#2b3038' stroke='#2b3a33' stroke-width='2.2'/>",
+     270,
+     78
+    ],
+    [
+     "mic",
+     "microwaves",
+     "travels in a straight line from tower to tower",
+     "<path d='M204,150L216,100L228,150M314,150L326,100L338,150' fill='none' stroke='#2b3a33' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='222' cy='104' rx='7' ry='12' fill='#fff' stroke='#2b3a33' stroke-width='2.4'/><ellipse cx='320' cy='104' rx='7' ry='12' fill='#fff' stroke='#2b3a33' stroke-width='2.4'/><path d='M234,104H308' fill='none' stroke='#c8452f' stroke-dasharray='9 6' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />",
+     270,
+     132
+    ],
+    [
+     "inf",
+     "infrared",
+     "needs a clear view and stays inside the room",
+     "<rect x='196' y='184' width='48' height='18' rx='5' fill='#2b3038' stroke='#2b3a33' stroke-width='2.2'/><ellipse cx='206' cy='193' rx='3' ry='3' fill='#e5523a' stroke='#2b3a33' stroke-width='0'/><path d='M248,188L290,178M248,193H290M248,198L290,208' fill='none' stroke='#e5523a' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><rect x='298' y='172' width='46' height='36' rx='3' fill='#59656e' stroke='#2b3a33' stroke-width='2.4'/>",
+     270,
+     222
+    ]
+   ]
+  },
+  "conn_in": {
+   "t": "From Python to a MySQL table and back",
+   "b": "<rect x='4' y='4' width='352' height='232' rx='8' fill='#f6f8fb' stroke='#2b3a33' stroke-width='2'/>",
+   "p": [
+    [
+     "con",
+     "connection object",
+     "is the open line to the database, made with host, user, password and database",
+     "<rect x='10' y='12' width='274' height='26' rx='4' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.6'/><text x='16' y='26' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>con = mysql.connector.connect(…)</text>",
+     322,
+     25
+    ],
+    [
+     "cur",
+     "cursor object",
+     "carries your queries to the database and the rows back",
+     "<rect x='10' y='48' width='170' height='26' rx='4' fill='#e9def4' stroke='#2b3a33' stroke-width='1.6'/><text x='16' y='62' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>cur = con.cursor()</text>",
+     216,
+     61
+    ],
+    [
+     "exe",
+     "execute()",
+     "sends one SQL statement",
+     "<rect x='10' y='84' width='340' height='46' rx='4' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.6'/><text x='16' y='97' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>cur.execute(\"SELECT * FROM BOOK</text><text x='116' y='118' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>WHERE Price &gt; %s\"</text>",
+     60,
+     118
+    ],
+    [
+     "par",
+     "parameters",
+     "goes in place of %s, safely, as a tuple",
+     "<rect x='268' y='107' width='72' height='21' rx='3' fill='#ffe7bd' stroke='#2b3a33' stroke-width='1.4'/><text x='272' y='118' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>, (300,))</text>",
+     304,
+     142
+    ],
+    [
+     "fet",
+     "fetchall()",
+     "gives a list of tuples, one for each row",
+     "<rect x='10' y='154' width='278' height='26' rx='4' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.6'/><text x='16' y='168' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>for r in cur.fetchall(): print(r)</text>",
+     322,
+     168
+    ],
+    [
+     "com",
+     "commit()",
+     "is needed after INSERT, UPDATE and DELETE to keep the change",
+     "<rect x='10' y='196' width='118' height='26' rx='4' fill='#f7c9bd' stroke='#2b3a33' stroke-width='1.6'/><text x='16' y='210' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>con.commit()</text>",
+     172,
+     209
+    ]
+   ]
+  },
+  "table_in": {
+   "t": "A relation",
+   "b": "<rect x='40' y='100' width='62' height='26' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.4'/><text x='71.0' y='114' font-size='13.5' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>102</text><rect x='102' y='100' width='90' height='26' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.4'/><text x='147.0' y='114' font-size='13.5' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Imran</text><rect x='192' y='100' width='72' height='26' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.4'/><text x='228.0' y='114' font-size='13.5' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>XII</text><rect x='264' y='100' width='62' height='26' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.4'/><text x='295.0' y='114' font-size='13.5' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>R4</text><rect x='40' y='152' width='62' height='26' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.4'/><text x='71.0' y='166' font-size='13.5' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>104</text><rect x='102' y='152' width='90' height='26' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.4'/><text x='147.0' y='166' font-size='13.5' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Lalita</text><rect x='192' y='152' width='72' height='26' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.4'/><text x='228.0' y='166' font-size='13.5' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>XI</text><rect x='264' y='152' width='62' height='26' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.4'/><text x='295.0' y='166' font-size='13.5' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>R4</text>",
+   "p": [
+    [
+     "rel",
+     "relation",
+     "is the table with its name; it stands after FROM",
+     "<rect x='40' y='8' width='286' height='28' rx='4' fill='#e9def4' stroke='#2b3a33' stroke-width='2'/><text x='183' y='23' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>PUPIL</text>",
+     22,
+     22
+    ],
+    [
+     "nam",
+     "value",
+     "belongs to one row and one column and is a single fact",
+     "<rect x='102' y='74' width='90' height='26' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.4'/><text x='147.0' y='88' font-size='13.5' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Ritu</text>",
+     60,
+     200
+    ],
+    [
+     "att",
+     "attribute",
+     "is a column; their number is the degree",
+     "<rect x='40' y='44' width='62' height='26' rx='0' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.4'/><text x='71.0' y='58' font-size='13.5' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>AdmNo</text><rect x='102' y='44' width='90' height='26' rx='0' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.4'/><text x='147.0' y='58' font-size='13.5' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Name</text><rect x='192' y='44' width='72' height='26' rx='0' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.4'/><text x='228.0' y='58' font-size='13.5' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Class</text><rect x='264' y='44' width='62' height='26' rx='0' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.4'/><text x='295.0' y='58' font-size='13.5' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Route</text>",
+     342,
+     58
+    ],
+    [
+     "tup",
+     "tuple",
+     "is a row; their number is the cardinality",
+     "<rect x='40' y='126' width='62' height='26' rx='0' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.4'/><text x='71.0' y='140' font-size='13.5' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>103</text><rect x='102' y='126' width='90' height='26' rx='0' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.4'/><text x='147.0' y='140' font-size='13.5' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Tenzin</text><rect x='192' y='126' width='72' height='26' rx='0' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.4'/><text x='228.0' y='140' font-size='13.5' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>XII</text><rect x='264' y='126' width='62' height='26' rx='0' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.4'/><text x='295.0' y='140' font-size='13.5' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>R1</text><rect x='38' y='124' width='290' height='30' rx='3' fill='none' stroke='#2b3a33' stroke-width='3.2'/>",
+     346,
+     140
+    ],
+    [
+     "pri",
+     "primary key",
+     "tells every tuple from every other and is never NULL",
+     "<rect x='40' y='74' width='62' height='26' rx='0' fill='#ffd23f' stroke='#2b3a33' stroke-width='1.4'/><text x='71.0' y='88' font-size='13.5' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>101</text>",
+     18,
+     88
+    ],
+    [
+     "dom",
+     "domain",
+     "is the set of values allowed in a column, here XI and XII",
+     "<rect x='192' y='74' width='72' height='26' rx='0' fill='#ffe7bd' stroke='#2b3a33' stroke-width='1.4'/><text x='228.0' y='88' font-size='13.5' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>XI</text><text x='170' y='208' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#8a4500' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Class ∈ {XI, XII}</text>",
+     236,
+     226
+    ],
+    [
+     "for",
+     "foreign key",
+     "is the primary key of another table, ROUTE",
+     "<rect x='264' y='74' width='62' height='26' rx='0' fill='#f7c9bd' stroke='#2b3a33' stroke-width='1.4'/><text x='295.0' y='88' font-size='13.5' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>R2</text><path d='M340,88H350V196H330' fill='none' stroke='#59656e' stroke-width='2.8' stroke-linejoin='round' stroke-linecap='round' />",
+     312,
+     194
+    ]
+   ]
+  },
+  "group_in": {
+   "t": "SELECT House, AVG(Runs) … GROUP BY House",
+   "b": "<text x='12' y='20' font-size='12.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>SELECT House, AVG(Runs) FROM MATCHES</text><text x='12' y='38' font-size='12.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>WHERE Runs &gt; 0 GROUP BY House</text><text x='12' y='56' font-size='12.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>HAVING COUNT(*) &gt; 1;</text><path d='M100,142H124M116,136L126,142L116,148M218,142H242M234,136L244,142L234,148' fill='none' stroke='#8a4500' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "tab",
+     "all rows",
+     "comes straight from the table named after FROM",
+     "<rect x='14' y='80' width='82' height='20' rx='0' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.2'/><text x='19' y='91' font-size='12.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Ganga 40</text><rect x='14' y='101' width='82' height='20' rx='0' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.2'/><text x='19' y='112' font-size='12.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Kaveri 20</text><rect x='14' y='122' width='82' height='20' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.2'/><text x='19' y='133' font-size='12.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Tapi   0</text><rect x='14' y='143' width='82' height='20' rx='0' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.2'/><text x='19' y='154' font-size='12.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Ganga 60</text><rect x='14' y='164' width='82' height='20' rx='0' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.2'/><text x='19' y='175' font-size='12.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Tapi  35</text><rect x='14' y='185' width='82' height='20' rx='0' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.2'/><text x='19' y='196' font-size='12.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Kaveri 70</text>",
+     55,
+     220
+    ],
+    [
+     "whe",
+     "row with 0 runs",
+     "is thrown out by WHERE before any group is made",
+     "<path d='M14,122L96,142M14,142L96,122' fill='none' stroke='#c8452f' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='55' cy='132' rx='40' ry='9' fill='transparent'/>",
+     122,
+     116
+    ],
+    [
+     "gro",
+     "groups",
+     "is made by GROUP BY: equal names go together",
+     "<rect x='132' y='80' width='82' height='20' rx='0' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.2'/><text x='137' y='91' font-size='12.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Ganga 40</text><rect x='132' y='101' width='82' height='20' rx='0' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.2'/><text x='137' y='112' font-size='12.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Ganga 60</text><rect x='132' y='130' width='82' height='20' rx='0' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.2'/><text x='137' y='141' font-size='12.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Kaveri 20</text><rect x='132' y='151' width='82' height='20' rx='0' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.2'/><text x='137' y='162' font-size='12.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Kaveri 70</text>",
+     174,
+     70
+    ],
+    [
+     "hav",
+     "group with one row",
+     "is thrown out by HAVING",
+     "<rect x='132' y='180' width='82' height='20' rx='0' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.2'/><text x='137' y='191' font-size='12.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Tapi  35</text><path d='M132,180L214,200M132,200L214,180' fill='none' stroke='#c8452f' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />",
+     174,
+     214
+    ],
+    [
+     "res",
+     "result",
+     "has one row for each group that is left",
+     "<rect x='250' y='112' width='82' height='20' rx='0' fill='#33607f' stroke='#2b3a33' stroke-width='1.2'/><text x='255' y='123' font-size='12.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'></text><text x='255' y='123' font-size='12.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#fff' text-anchor='start' dominant-baseline='central' xml:space='preserve'>House AVG</text><rect x='250' y='133' width='82' height='20' rx='0' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.2'/><text x='255' y='144' font-size='12.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Ganga 50</text><rect x='250' y='154' width='82' height='20' rx='0' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.2'/><text x='255' y='165' font-size='12.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Kaveri 45</text>",
+     292,
+     98
+    ]
+   ]
+  },
+  "query_in": {
+   "t": "The clauses of a SELECT statement",
+   "b": "<rect x='4' y='4' width='352' height='232' rx='8' fill='#f6f8fb' stroke='#2b3a33' stroke-width='2'/>",
+   "p": [
+    [
+     "sel",
+     "SELECT",
+     "chooses the columns",
+     "<rect x='12' y='14' width='156' height='26' rx='4' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.6'/><text x='18' y='28' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#8a4500' text-anchor='start' dominant-baseline='central' xml:space='preserve'>SELECT</text><text x='77.14999999999999' y='28' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Name, City</text>",
+     212,
+     27
+    ],
+    [
+     "ali",
+     "alias",
+     "gives a column another heading in the output",
+     "<rect x='74' y='46' width='184' height='26' rx='4' fill='#e9def4' stroke='#2b3a33' stroke-width='1.6'/><text x='80' y='60' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Fee * 12 AS Yearly</text>",
+     286,
+     60
+    ],
+    [
+     "fro",
+     "FROM",
+     "names the table",
+     "<rect x='12' y='80' width='130' height='26' rx='4' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.6'/><text x='18' y='94' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#8a4500' text-anchor='start' dominant-baseline='central' xml:space='preserve'>FROM</text><text x='60.25' y='94' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>STUDENT</text>",
+     186,
+     93
+    ],
+    [
+     "whe",
+     "WHERE",
+     "chooses the rows",
+     "<rect x='12' y='114' width='288' height='26' rx='4' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.6'/><text x='18' y='128' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#8a4500' text-anchor='start' dominant-baseline='central' xml:space='preserve'>WHERE</text><text x='68.69999999999999' y='128' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>City IN ('Patna', 'Gaya')</text>",
+     326,
+     128
+    ],
+    [
+     "lik",
+     "LIKE",
+     "compares with a pattern: % stands for any number of letters",
+     "<rect x='46' y='146' width='200' height='26' rx='4' fill='#ffe7bd' stroke='#2b3a33' stroke-width='1.6'/><text x='52' y='160' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>AND Name LIKE 'S%'</text>",
+     284,
+     160
+    ],
+    [
+     "ord",
+     "ORDER BY",
+     "sorts the output; DESC means from large to small",
+     "<rect x='12' y='180' width='178' height='26' rx='4' fill='#f7c9bd' stroke='#2b3a33' stroke-width='1.6'/><text x='18' y='194' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#8a4500' text-anchor='start' dominant-baseline='central' xml:space='preserve'>ORDER BY</text><text x='94.05' y='194' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Fee DESC;</text>",
+     236,
+     194
+    ]
+   ]
+  },
+  "stack_in": {
+   "t": "A stack as a Python list",
+   "b": "<path d='M112,56V220H228V56' fill='none' stroke='#2b3a33' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><rect x='120' y='186' width='100' height='30' rx='3' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2'/><text x='170' y='202' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>'home'</text><rect x='120' y='154' width='100' height='30' rx='3' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2'/><text x='170' y='170' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>'news'</text><rect x='120' y='122' width='100' height='30' rx='3' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2'/><text x='170' y='138' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>'cricket'</text>",
+   "p": [
+    [
+     "top",
+     "top",
+     "is the only end where anything happens: s[-1]",
+     "<rect x='120' y='90' width='100' height='30' rx='3' fill='#ffd89a' stroke='#2b3a33' stroke-width='2'/><text x='170' y='106' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>'score'</text>",
+     260,
+     128
+    ],
+    [
+     "pus",
+     "push",
+     "adds an element: s.append(x)",
+     "<path d='M52,26C110,10 146,30 150,78M141,70L151,82L160,69' fill='none' stroke='#1d6b40' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />",
+     40,
+     44
+    ],
+    [
+     "pop",
+     "pop",
+     "takes the last element off: s.pop()",
+     "<path d='M190,78C194,30 230,10 292,26M280,16L295,27L280,36' fill='none' stroke='#c8452f' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />",
+     306,
+     46
+    ],
+    [
+     "bot",
+     "bottom",
+     "was put in first and comes out last: s[0]",
+     "<rect x='118' y='184' width='104' height='34' rx='4' fill='none' stroke='#2b3a33' stroke-width='3.4'/><ellipse cx='170' cy='201' rx='48' ry='14' fill='transparent'/>",
+     256,
+     202
+    ],
+    [
+     "und",
+     "underflow",
+     "happens if you pop from an empty stack",
+     "<path d='M20,130V206H76V130' fill='none' stroke='#2b3a33' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><text x='48' y='170' font-size='18' font-weight='700' fill='#8b98a0' text-anchor='middle' dominant-baseline='central'>[ ]</text>",
+     48,
+     222
+    ]
+   ]
+  },
+  "file_in": {
+   "t": "Reading a text file",
+   "b": "<rect x='20' y='12' width='200' height='128' rx='4' fill='#fffdf2' stroke='#2b3a33' stroke-width='2.4'/><text x='32' y='56' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Rain comes to Pune.</text><text x='32' y='80' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Peacocks dance.</text>",
+   "p": [
+    [
+     "nl",
+     "newline character",
+     "ends each line and counts as one character",
+     "<rect x='184' y='24' width='26' height='20' rx='3' fill='#f7c9bd' stroke='#2b3a33' stroke-width='1.4'/><text x='186' y='35' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>\\n</text><text x='32' y='35' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>June is hot.</text><text x='168' y='35' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'></text>",
+     262,
+     34
+    ],
+    [
+     "poi",
+     "file pointer",
+     "marks the place where the next read begins; tell() gives it",
+     "<path d='M32,92V66' fill='none' stroke='#c8452f' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M26,96L32,86L38,96Z' fill='#c8452f' stroke='#c8452f' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />",
+     92,
+     104
+    ],
+    [
+     "eof",
+     "end of file",
+     "is reached when read() gives an empty string",
+     "<rect x='156' y='114' width='56' height='20' rx='3' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.4'/><text x='184' y='124' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>EOF</text>",
+     262,
+     124
+    ],
+    [
+     "opn",
+     "open() with 'r'",
+     "opens the file for reading only and puts the pointer at 0",
+     "<rect x='20' y='152' width='218' height='22' rx='3' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.4'/><text x='26' y='163' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>f = open(\"a.txt\", \"r\")</text>",
+     298,
+     164
+    ],
+    [
+     "rdl",
+     "readline()",
+     "reads one line and moves on to the next",
+     "<rect x='20' y='178' width='160' height='22' rx='3' fill='#e9def4' stroke='#2b3a33' stroke-width='1.4'/><text x='26' y='189' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>s = f.readline()</text>",
+     222,
+     190
+    ],
+    [
+     "clo",
+     "close()",
+     "gives the file free and saves what is still in the buffer",
+     "<rect x='20' y='204' width='100' height='22' rx='3' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.4'/><text x='26' y='215' font-size='13.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>f.close()</text>",
+     160,
+     216
+    ]
+   ]
+  }
+ }
+}

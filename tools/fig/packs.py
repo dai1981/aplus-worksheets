@@ -35,11 +35,12 @@ PACK[("in", "maths")] = ("en-in-mth", ["fig-set", "fig-cs"], {"grp": "uk", "cur"
 PACK[("nz", "digital-technologies")] = ("en-nz-cs", ["fig-set", "fig-cs"], {"grp": "au", "cur": "$", "sep": 10000, "th": "\u00a0"})
 PACK[("ie", "computing")] = ("en-ie-cs", ["fig-set", "fig-cs"], {"grp": "uk", "cur": "€"})
 PACK[("sg", "computer-science")] = ("en-sg-cs", ["fig-set", "fig-cs"], {"grp": "uk", "cur": "$", "sep": 10000, "th": "\u00a0"})
+PACK[("in", "computer-science")] = ("en-in-cs", ["fig-set", "fig-cs"], {"grp": "uk", "cur": "₹", "lakh": 1})
 PACK[("nz", "science")] = ("en-nz-sci", ["fig-set", "fig-sci"], {"hemi": "s", "grp": "au", "sep": 10000, "th": "\u00a0"})
 PACK[("ie", "science")] = ("en-ie-sci", ["fig-set", "fig-sci"], {"grp": "au"})
 PACK[("sg", "science")] = ("en-sg-sci", ["fig-set", "fig-sci"], {"grp": "au", "sep": 10000, "th": "\u00a0"})
 PACK[("in", "science")] = ("en-in-sci", ["fig-set", "fig-sci"], {"grp": "au", "cur": "₹", "lakh": 1})
-import pics_sci_in, pics_cs_sg, pics_cs_ie, pics_sci_ie, pics_sci_sg, pics_sci, pics_sci_ca, pics_sci_nz, pics_soc, pics_cs, pics_cs_gb, pics_cs_au, pics_cs_ca, pics_cs_nz, pics_mth_nz, pics_mth_ie, pics_mth_sg, pics_mth_in
+import pics_sci_in, pics_cs_in, pics_cs_sg, pics_cs_ie, pics_sci_ie, pics_sci_sg, pics_sci, pics_sci_ca, pics_sci_nz, pics_soc, pics_cs, pics_cs_gb, pics_cs_au, pics_cs_ca, pics_cs_nz, pics_mth_nz, pics_mth_ie, pics_mth_sg, pics_mth_in
 pics_sci.PIC.update(pics_mth_in.PIC)
 pics_sci.PIC.update(pics_sci_in.PIC); pics_sci.WEB.update(pics_sci_in.WEB); pics_sci.CV.update(pics_sci_in.CV); pics_sci.IC.update(pics_sci_in.IC)
 pics_sci.PIC.update(pics_mth_sg.PIC)
@@ -48,7 +49,7 @@ pics_sci.PIC.update(pics_mth_nz.PIC); pics_sci.CV.update(pics_mth_nz.CV)
 pics_sci.PIC.update(pics_sci_nz.PIC); pics_sci.WEB.update(pics_sci_nz.WEB); pics_sci.CV.update(pics_sci_nz.CV); pics_sci.IC.update(pics_sci_nz.IC)
 pics_sci.PIC.update(pics_sci_ie.PIC); pics_sci.WEB.update(pics_sci_ie.WEB); pics_sci.CV.update(pics_sci_ie.CV); pics_sci.IC.update(pics_sci_ie.IC)
 pics_sci.PIC.update(pics_sci_sg.PIC); pics_sci.WEB.update(pics_sci_sg.WEB); pics_sci.CV.update(pics_sci_sg.CV); pics_sci.IC.update(pics_sci_sg.IC)
-pics_sci.PIC.update(pics_cs_sg.PIC); pics_sci.PIC.update(pics_cs_ie.PIC); pics_sci.PIC.update(pics_cs_ca.PIC); pics_sci.PIC.update(pics_cs_nz.PIC)
+pics_sci.PIC.update(pics_cs_in.PIC); pics_sci.PIC.update(pics_cs_sg.PIC); pics_sci.PIC.update(pics_cs_ie.PIC); pics_sci.PIC.update(pics_cs_ca.PIC); pics_sci.PIC.update(pics_cs_nz.PIC)
 pics_sci.PIC.update(pics_cs_gb.PIC); pics_sci.PIC.update(pics_cs_au.PIC)
 pics_sci.PIC.update(pics_sci_ca.PIC); pics_sci.WEB.update(pics_sci_ca.WEB); pics_sci.PIC.update(pics_cs.PIC); pics_sci.CV.update(pics_cs.CV); pics_sci.IC.update(pics_cs.IC)
 pics_sci.PIC.update(pics_soc.PIC); pics_sci.CV.update(pics_soc.CV)
@@ -66,7 +67,7 @@ def icon(k):
 def item(s):
     s = s.strip(); m = re.match(r"(.+?)@(\w+)$", s)
     return [m[1].strip(), icon(m[2])] if m else s
-def items(s): return [item(x) for x in s.split(";") if x.strip()]
+def items(s): return [item(x) for x in re.split(r"(?<!&lt)(?<!&gt)(?<!&amp);", s) if x.strip()]
 def num(x):
     x = x.strip()
     if re.match(r'0\d', x): return x      # bits such as 0010
