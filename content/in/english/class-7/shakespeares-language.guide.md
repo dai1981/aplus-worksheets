@@ -14,7 +14,7 @@ You will have understood more than you think. *Good morning! How are you? Have y
 | hath, doth | has, does | old ending *-th* |
 | art | are | *thou art* |
 | ere | before | in *ere long* |
-| anon | soon | |
+| anon | soon | in *ever and anon* |
 | hark | listen | in *hark back* |
 | prithee | please | *I pray thee* |
 | wherefore | **why** | *therefore* gives the answer |

@@ -8,7 +8,7 @@ One gate, one creak, one drip, one window. In the first text your shoulders go u
 
 ## Mood and tone
 
-| | Mood | Tone |
+| Question | Mood | Tone |
 | whose feeling? | the **reader’s** | the **writer’s** or speaker’s |
 | ask | What is the air like in here? | How does he feel about it? |
 | words for it | tense, peaceful, eerie, joyful, gloomy | mocking, proud, bitter, admiring, serious |

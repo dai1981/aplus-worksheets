@@ -37,7 +37,7 @@ But with time, money and distance we think of one whole: *less than five minutes
 
 ## Pairs worth an extra look in India
 
-| Not the same | |
+| This way | That way |
 | **lend** – I give it to you | **borrow** – I take it from you |
 | **teach** – the teacher does it | **learn** – the pupil does it |
 | **remember** – it comes to me | **remind** – you make me remember |
