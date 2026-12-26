@@ -16,6 +16,9 @@ def parse(lang):
         k, v = ln.split("|", 1)
         if k in d[cur]: sys.exit("%s [%s] %s twice" % (lang, cur, k))
         d[cur][k] = v.split(" // ") if k.startswith("i_") else v
+    if lang[:2] == "fr":        # French: no-break space inside « » and before : ; ? ! %
+        z = lambda x: re.sub(r"(?<=\S) (?=[:;?!»%€])", "\u00a0", x).replace("« ", "«\u00a0")
+        for c in d: d[c] = {k: [z(x) for x in v] if isinstance(v, list) else v if k == "pt" else z(v) for k, v in d[c].items()}
     if not base: return d
     b = parse(base)
     for s in d:

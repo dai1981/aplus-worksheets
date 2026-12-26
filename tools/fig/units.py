@@ -50,6 +50,12 @@ P = {
 PARA2 = {"de", "de-ch", "fr", "nl", "sv", "ko"}
 PARA1 = {"nb", "da"}
 RULES = """
+# France
+CO reperage-dans-le-plan@fr:5e
+MT translations@fr:4e
+CC mediatrice-et-cercle@fr:6e
+TQ parallelogrammes@fr:5e
+SY symetrie-axiale@fr:ce1
 - coordinates-and-transformations@ca-on:5 angles@sg:3,my:3,tw:3 rotation@cn:5
 # India: the chapter names of Maths Mela, Ganita Prakash and Ganita Manjari
 SI triangles@in:10

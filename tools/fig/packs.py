@@ -50,8 +50,9 @@ PACK[("de", "mathe")] = ("de-mth", ["fig-set", "fig-cs"], {"grp": "uk", "num": "
 PACK[("de", "informatik")] = ("de-cs", ["fig-set", "fig-cs"], {"grp": "de", "cur": "€", "sep": 10000, "th": "\u00a0", "dec": ",", "fn": {"SUM": "SUMME", "AVERAGE": "MITTELWERT"}, "gw": {"NOT": "NICHT", "AND": "UND", "OR": "ODER"},
     "vn": {"score": "punkte", "coins": "taler", "total": "summe", "nums": "zahlen", "best": "groesste", "count": "anzahl", "names": "namen", "word": "wort", "grid": "tabelle", "twice": "doppelt", "add": "addiere"}})
 PACK[("de", "science")] = ("de-sci", ["fig-set", "fig-sci"], {"grp": "de", "cur": "€", "sep": 10000, "th": "\u00a0", "dec": ","})
-import pics_cs_de, pics_sci_de2, pics_sci_de, pics_mth_de, pics_cs_ph, pics_sci_ph, pics_mth_ph, pics_cs_za, pics_sci_za, pics_sci_in, pics_cs_in, pics_cs_sg, pics_cs_ie, pics_sci_ie, pics_sci_sg, pics_sci, pics_sci_ca, pics_sci_nz, pics_soc, pics_cs, pics_cs_gb, pics_cs_au, pics_cs_ca, pics_cs_nz, pics_mth_nz, pics_mth_ie, pics_mth_sg, pics_mth_in, pics_mth_za
-pics_sci.PIC.update(pics_cs_de.PIC); pics_sci.CV.update(pics_cs_de.CV); pics_sci.PIC.update(pics_sci_de2.PIC); pics_sci.CV.update(pics_sci_de2.CV); pics_sci.PIC.update(pics_sci_de.PIC); pics_sci.WEB.update(pics_sci_de.WEB); pics_sci.CV.update(pics_sci_de.CV); pics_sci.PIC.update(pics_mth_de.PIC); pics_sci.PIC.update(pics_mth_za.PIC); pics_sci.PIC.update(pics_cs_ph.PIC)
+PACK[("fr", "maths")] = ("fr-mth", ["fig-set", "fig-cs"], {"grp": "uk", "num": "fr", "cur": "eur", "csuf": "c", "x10": 1, "sep": 1000, "th": "\u00a0", "dec": ",", "br": 1})
+import pics_mth_fr, pics_cs_de, pics_sci_de2, pics_sci_de, pics_mth_de, pics_cs_ph, pics_sci_ph, pics_mth_ph, pics_cs_za, pics_sci_za, pics_sci_in, pics_cs_in, pics_cs_sg, pics_cs_ie, pics_sci_ie, pics_sci_sg, pics_sci, pics_sci_ca, pics_sci_nz, pics_soc, pics_cs, pics_cs_gb, pics_cs_au, pics_cs_ca, pics_cs_nz, pics_mth_nz, pics_mth_ie, pics_mth_sg, pics_mth_in, pics_mth_za
+pics_sci.PIC.update(pics_mth_fr.PIC); pics_sci.PIC.update(pics_cs_de.PIC); pics_sci.CV.update(pics_cs_de.CV); pics_sci.PIC.update(pics_sci_de2.PIC); pics_sci.CV.update(pics_sci_de2.CV); pics_sci.PIC.update(pics_sci_de.PIC); pics_sci.WEB.update(pics_sci_de.WEB); pics_sci.CV.update(pics_sci_de.CV); pics_sci.PIC.update(pics_mth_de.PIC); pics_sci.PIC.update(pics_mth_za.PIC); pics_sci.PIC.update(pics_cs_ph.PIC)
 pics_sci.PIC.update(pics_sci_ph.PIC); pics_sci.WEB.update(pics_sci_ph.WEB); pics_sci.CV.update(pics_sci_ph.CV); pics_sci.PIC.update(pics_mth_ph.PIC); pics_sci.CV.update(pics_mth_ph.CV)
 pics_sci.PIC.update(pics_sci_za.PIC); pics_sci.WEB.update(pics_sci_za.WEB); pics_sci.CV.update(pics_sci_za.CV); pics_sci.IC.update(pics_sci_za.IC)
 pics_sci.PIC.update(pics_mth_in.PIC)
@@ -80,7 +81,7 @@ def icon(k):
 def item(s):
     s = s.strip(); m = re.match(r"(.+?)@(\w+)$", s)
     return [m[1].strip(), icon(m[2])] if m else s
-def items(s): return [item(x) for x in re.split(r"(?<!&lt)(?<!&gt)(?<!&amp);", s) if x.strip()]
+def items(s): return [item(x) for x in re.split(r"(?<!&lt)(?<!&gt)(?<!&amp)(?<!\u00a0)(?<!&#123)(?<!&#125);", s) if x.strip()]
 def num(x):
     x = x.strip()
     if re.match(r'0\d', x): return x      # bits such as 0010
@@ -241,6 +242,7 @@ def build(dump, parse_words):
         for ln in open(f, encoding="utf-8"):
             ln = ln.rstrip()
             if not ln or ln[0] == "#": continue
+            if cc == "fr" and ln[0] == " ": ln = " " + re.sub(r"(?<=\S) (?=[:;?»%€])", "\u00a0", ln.strip()).replace("« ", "«\u00a0")      # French spacing (" ;" inside coordinates is not a separator)
             if ln[0] == "[": g = ln[1:-1]; G[g] = {"u": {}, "p": {}}; continue
             w = "%s/%s" % (g, u)
             if ln[0] == " ":

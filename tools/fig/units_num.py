@@ -12,7 +12,8 @@ CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", 
       "in": {"lang": "en-in", "subject": "maths", "o": {"cur": "inr", "lakh": 1}},
       "za": {"lang": "en-za", "subject": "maths", "o": {"cur": "zar", "sep": 1000, "th": "\u00a0", "dec": ","}},
       "ph": {"lang": "en-ph", "subject": "math", "o": {"cur": "php", "sep": 1000}},
-      "de": {"lang": "de", "subject": "mathe", "o": {"cur": "eur", "csuf": "ct", "x10": 1, "sep": 10000, "th": "\u00a0", "dec": ","}}}
+      "de": {"lang": "de", "subject": "mathe", "o": {"cur": "eur", "csuf": "ct", "x10": 1, "sep": 10000, "th": "\u00a0", "dec": ","}},
+      "fr": {"lang": "fr", "subject": "maths", "o": {"cur": "eur", "csuf": "c", "x10": 1, "sep": 1000, "th": "\u00a0", "dec": ",", "br": 1}}}
 UNITS = {}
 UNITS["us"] = """
 [kindergarten]
@@ -1603,6 +1604,187 @@ skalarprodukt-und-winkel|vec:add+sub+scal+neg|vec
 [klasse-13]
 bedingte-wahrscheinlichkeit|venn|
 statistische-kennzahlen|data:median data:q1 data:q3|data=dots,norm
+"""
+UNITS["fr"] = """
+[cp]
+nombres-jusqu-a-100|ten:2 ten:ex nl:int:100|ten=b10
+comparer-et-ranger-les-nombres|nl:cmp:100 nl:near:100 nl:cmp:20|line=add100
+compter-et-suites|nl:hop:10 nl:more:1 pat:2 pat:3|line=hop
+tables-d-addition|frame:add:20 frame:over:20 bond|ten=fr10
+calcul-mental|nl:more:10 frame:make10 nl:more:1|line=add20
+addition-posee|ten:2 nl:add:100:p|ten=b10
+sens-de-la-soustraction|frame:sub:20 frame:back:20 bond|ten=fr10
+doubles-et-moities|frame:dbl:20 frame:half:20|ten=fr10
+problemes|bar:rest:20 bond nl:add:20|bar=cmp
+longueurs|conv:mm:w|
+monnaie|money:e|
+lire-l-heure|clock:h|clock=read
+tableaux-et-diagrammes|data:tally data:bar:1|
+[ce1]
+nombres-jusqu-a-1000|ten:3 disc:3 nl:int:1000|disc=three
+comparer-et-ranger-les-nombres|nl:cmp:1000 nl:near:1000|line=add100
+compter-pair-et-impair|nl:hop:lo nl:more:10|line=hop
+complements-a-la-dizaine-et-a-100|frame:make10 bar:rest bal:eq|bar=cmp
+calcul-mental|nl:more:10 nl:more:100 nl:add:100|line=add100
+addition-posee|disc:3:ren disc:3|disc=three
+soustraction-posee|bar:fewer disc:3:ren|disc=three
+doubles-et-moities|frame:dbl:20 frame:half:20|ten=fr10
+problemes|bar:rest bar:more bar:fewer|bar=cmp
+longueurs-et-perimetres|conv:cm+km:e conv:mm:w conv:cm:w|units=cm,km
+masses-et-contenances|conv:kg:e conv:kg:r|units=kg
+monnaie|money:mid money:big money:change|
+heures-et-durees|clock:h clock:half clock:q|clock=read,dur
+tableaux-et-diagrammes|data:bar:1 data:tally|
+sens-de-la-multiplication|arr:add arr:mul:lo|array=mul
+tables-de-multiplication|arr:mul nl:hop|array=mul
+fractions|shade:part:mid shade:part|frac=one
+[ce2]
+nombres-jusqu-a-10-000|disc:4 nl:int:1000|disc=four
+comparer-et-ranger-les-nombres|nl:cmp:1000 nl:near:1000|line=round
+calcul-mental|nl:add:1000 nl:more:100 shift:mul:w|slide
+addition-posee|disc:4:ren disc:4|disc=four
+soustraction-posee|bar:fewer:1000 disc:4:ren|disc=four
+tables-de-multiplication|arr:mul nl:hop|array=mul
+multiplication-posee|shift:mul:w arr:mul|array=big
+division-et-partages|arr:div nl:hop|array=mul
+fractions|nl:frac shade:eq shade:part|frac=cmp
+additionner-et-soustraire-des-fractions|shade:add shade:sub|frac=one
+problemes|bar:times bar:more:1000 bar:rest:1000|bar=cmp,unit
+masses-et-contenances|conv:kg+t+cL+dL:c conv:kg+cL:r|units=kg,t,cL,dL
+heures-et-durees|clock:five clock:el clock:24|clock
+monnaie|money:big money:change|
+tableaux-et-diagrammes|data:bar:2 data:pic|
+[cm1]
+nombres-jusqu-a-999-999|disc:5 shift:mul:w|disc=four
+comparer-encadrer-et-ranger-les-nombres|nl:round:1000 nl:round:10000 nl:round:100 nl:near:1000|line=round
+multiples-et-diviseurs|arr:fac nl:hop|array=mul
+calcul-mental|shift:mul:w nl:add:1000|slide
+addition-et-soustraction-posees|disc:4:ren bar:fewer:1000|disc=four
+multiplication-posee|arr:mul shift:mul:w|array=big
+division-euclidienne|nl:hop arr:div|array=mul
+fractions|nl:mixed nl:frac shade:part|frac=one
+comparer-additionner-et-soustraire-des-fractions|shade:eq shade:add shade:sub|frac=cmp
+fraction-d-une-quantite|nl:ofn bar:frac|bar=frac
+fractions-decimales|disc:dec nl:dec|disc=dec
+nombres-decimaux|nl:dec nl:dec:2 disc:dec|disc=dec
+egalites-a-trous-et-programmes-de-calcul|bal:eq bal:one|bar=cmp
+problemes|bar:times bar:rest:1000|bar=unit,cmp
+proportionnalite|ratio:rec ratio:rate|ratio=line
+masses-et-contenances|conv:kg+t+cL+dL:c shift:convS+convB:cl:w shift:convS+convB:t:w|units=kg,t,L,cL,dL
+heures-et-durees|clock:el clock:24 conv:h|clock=dur
+tableaux-et-graphiques|data:bar:2 data:bar|
+probabilites|nl:likely:3 nl:likely:w|chance
+[cm2]
+nombres-jusqu-a-999-999-999|disc:5 shift:mul+div:w|slide
+comparer-encadrer-et-ranger-les-nombres|nl:round:10000 nl:round:1000|line=round
+multiples-et-diviseurs|nl:lcm arr:fac|line=hop
+calcul-mental|shift:mul+div nl:add:1000|slide
+addition-et-soustraction-posees|disc:dec disc:4:ren|disc=dec
+multiplication-posee|shift:mul:w arr:mul|array=big
+division-decimale|shift:div arr:div|slide
+fractions|nl:mixed nl:frac|frac=one
+comparer-additionner-et-soustraire-des-fractions|shade:addu shade:eq shade:subu|frac=cmp,add
+fraction-d-une-quantite-et-multiplication|shade:mulw nl:ofn bar:frac|bar=frac
+fractions-decimales|pct:f+d nl:fdp|pct=grid
+nombres-decimaux|nl:roundd:1 nl:dec:2 disc:dec|disc=dec
+egalites-a-trous-et-programmes-de-calcul|bal:one bal:eq|
+problemes|bar:times bar:frac|bar=unit,frac
+proportionnalite|ratio:rec ratio:pct ratio:scale|ratio=line
+masses-et-contenances|shift:convS+convB:cl shift:convS+convB:t conv:kg+t+cL|units=t,kg,cL,L
+heures-et-durees|clock:el conv:h|clock=dur
+tableaux-et-graphiques|data:pie data:bar|
+probabilites|shade:prob nl:likely:w|chance
+[6e]
+nombres-entiers-et-decimaux|nl:dec:2 shift:mul+div disc:dec3|slide
+comparer-ranger-et-arrondir|nl:roundd:01 nl:roundd:1 nl:dec:2|line=round
+addition-et-soustraction-de-decimaux|disc:dec:ren nl:dec:2|disc=dec
+multiplication-de-decimaux|shift:mul+div|slide
+division|shift:div arr:div nl:hop|array=mul
+multiples-diviseurs-et-criteres|arr:fac nl:lcm|array=mul
+fractions-et-nombres-mixtes|nl:mixed nl:frac shade:eq|frac=one,cmp
+calculer-avec-des-fractions|shade:addu shade:subu shade:mulw nl:ofn|frac=add
+proportionnalite-et-pourcentages|ratio:pct ratio:rec ratio:rate|pct=of
+schemas-en-barres-et-balances|bar:times bar:frac bal:two|bar=unit,frac
+durees|clock:el conv:h|clock=dur
+donnees-et-diagrammes|data:pie data:bar|
+probabilites|shade:prob nl:likely|chance
+[5e]
+nombres-relatifs|nl:neg nl:opp nl:temp|line=neg
+additionner-et-soustraire-des-relatifs|nl:add:neg nl:subn|line=neg
+comparer-additionner-et-soustraire-des-fractions|shade:addu shade:subu shade:eq|frac=add
+carres-et-cubes|arr:sq|array=mul
+calcul-litteral|nl:nth|
+premieres-equations|bal:one bal:two|bal
+proportionnalite|ratio:rec ratio:rate rate:prop|ratio=line
+pourcentages-et-proportions|ratio:pct pct:p+d+f|pct=grid,of
+fonctions-tableaux-et-graphiques|rate:dt+water+pay|graph=line
+statistiques|data:mean data:pie data:bar|data=mean
+probabilites|shade:prob shade:prob:pct|chance
+[4e]
+multiplier-et-diviser-des-relatifs|nl:mulneg nl:add:neg nl:subn|line=neg
+operations-sur-les-fractions|fxf shade:divu shade:addu|frac=mul
+puissances|shift:sci|slide
+racine-carree|nl:root nl:irr|
+equations|bal:both bal:two|bal
+proportionnalite-et-ratios|bar:ratio ratio:rec rate:prop|bar=unit
+pourcentages-et-coefficients-multiplicateurs|ratio:pct ratio:whole|pct=chg
+fonctions-et-representations-graphiques|rate:dt+vt+water|graph=line
+statistiques|data:median data:mean|data=mean
+probabilites|shade:prob shade:prob:pct|chance
+[3e]
+fractions-irreductibles-et-diviseurs|arr:fac nl:lcm shade:eq|frac=cmp
+puissances-et-notation-scientifique|shift:sci|slide
+racines-carrees-et-equation-x2-a|nl:root nl:irr|
+developper-et-factoriser|tiles:exp|tiles=exp
+identites-remarquables|tiles:sq tiles:exp|tiles=exp
+equations-produit-nul-et-inequations|ineq ineq:solve bal:both|bal
+pourcentages-ratios-et-echelles|ratio:pct ratio:scale bar:ratio|pct=chg
+vecteurs-et-translations|vec:tip vec:add|vec
+statistiques|data:median data:mean|data=mean
+probabilites|shade:prob nl:likely|chance
+[seconde]
+arithmetique|arr:fac nl:lcm|array=mul
+nombres-reels-et-intervalles|nl:irr ineq nl:root|
+valeur-absolue-et-encadrements|nl:abs nl:err ineq:solve|line=neg
+puissances-et-racines-carrees|shift:sci nl:root|slide
+calcul-litteral|tiles:sq tiles:exp|tiles=exp
+equations-et-inequations|ineq:solve bal:both|bal
+variations-et-extremums|shiftg:sq|graph=par
+fonctions-affines|line:si line:par|graph=line
+vecteurs|vec:add+sub+scal|vec
+coordonnees-et-colinearite|vec:tip vec:scal+neg|vec
+equations-de-droites|line:par line:si|graph=line
+systemes-lineaires|sys:show sys|graph=sys
+pourcentages-et-evolutions|ratio:pct ratio:whole|pct=chg
+statistiques|data:mean data:median|data=mean
+probabilites|venn shade:prob|chance
+echantillonnage|shade:prob:pct|chance
+[premiere]
+ensembles-et-logique|venn|
+suites-numeriques|nl:nth nl:seq|line=hop
+suites-arithmetiques|nl:seq nl:nth|line=hop
+suites-geometriques|nl:seq:geo expo|graph=exp
+forme-canonique-et-sommet|shiftg:sq tiles:sq|graph=par
+equations-du-second-degre|tiles:fac shiftg:sq|graph=par
+nombre-derive-et-tangente|tan|calc=tan
+fonctions-derivees|tan|calc=tan
+fonction-exponentielle|expo shiftg:exp|graph=exp
+croissance-et-decroissance-exponentielles|expo ratio:pct|graph=exp
+cercle-trigonometrique-et-radian|uc:rad uc:deg|uc
+fonctions-cosinus-et-sinus|uc:val sine|graph=sine
+produit-scalaire|vec:add+sub+scal|vec
+vecteur-normal-et-equations-de-droites|line:par vec:tip|graph=line
+equations-de-cercles-et-paraboles|circ shiftg:sq|graph=circ,par
+probabilites-conditionnelles|venn|
+independance-et-probabilites-totales|venn shade:prob|chance
+variables-aleatoires-et-esperance|shade:prob|chance
+variance-et-ecart-type|data:mean data:norm|data=mean,norm
+[terminale]
+limites-de-fonctions|shiftg:rec+exp|graph=shift
+derivation-et-convexite|tan shiftg:cub|calc=tan
+fonctions-trigonometriques|sine uc:val|graph=sine
+calcul-integral|integ|calc=area
+sommes-de-variables-aleatoires-et-concentration|data:norm|chance
 """
 def for_country(cc):
     sub = CC[cc]["subject"]; out = {}; g = None

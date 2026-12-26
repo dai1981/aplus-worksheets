@@ -1,0 +1,937 @@
+{
+ "w": "fr-mth",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "uk",
+  "num": "fr",
+  "cur": "eur",
+  "csuf": "c",
+  "x10": 1,
+  "sep": 1000,
+  "th": " ",
+  "dec": ",",
+  "br": 1
+ },
+ "u": {
+  "raisonnement-par-recurrence": {
+   "q": [
+    "s:0",
+    "nl:nth",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "line=hop",
+   "d": [
+    {
+     "k": "order",
+     "q": "Tu démontres une propriété P(n) pour tout entier n ⩾ 0.",
+     "i": [
+      "énoncer clairement P(n)",
+      "vérifier P(0)",
+      "supposer P(n) vraie pour un entier n fixé",
+      "en déduire P(n + 1)",
+      "conclure pour tout n"
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Touche la ligne où le raisonnement se trompe.",
+       [
+        "P(n) : 2ⁿ ⩾ n + 1",
+        "P(0) : 1 ⩾ 1, vrai",
+        "On suppose P(n) vraie pour tout n",
+        "On montre P(n + 1)"
+       ],
+       2,
+       "On suppose P(n) vraie pour un entier n fixé, pas pour tous : sinon il n’y a plus rien à montrer."
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "u(0) = {a} et u(n + 1) = 2u(n) + 1. Combien vaut u(2) ?",
+     "v": {
+      "a": [
+       0,
+       8,
+       1
+      ]
+     },
+     "x": [
+      "u(2)",
+      0,
+      40,
+      1,
+      ""
+     ],
+     "f": "4*a+3",
+     "k2": [
+      "u(1) = 2 × {a} + 1 = {2*a+1}"
+     ],
+     "e": "2 × {2*a+1} + 1 = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "L’initialisation est faite au rang 3. L’hérédité est vraie à partir du rang 3. Pour quels rangs a-t-on démontré P(n) ?",
+     "l": [
+      "Démontré",
+      [
+       "n = 3",
+       "n = 4",
+       "n = 100"
+      ]
+     ],
+     "r": [
+      "Pas démontré",
+      [
+       "n = 0",
+       "n = 1",
+       "n = 2"
+      ]
+     ]
+    }
+   ]
+  },
+  "limites-de-suites": {
+   "q": [
+    "s:0",
+    "nl:seq:geo",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "fm",
+     "q": "Limite de ({a}n² + 5) ÷ (2n² − 1) ?",
+     "v": {
+      "a": [
+       2,
+       12,
+       2
+      ]
+     },
+     "x": [
+      "limite",
+      0,
+      8,
+      1,
+      ""
+     ],
+     "f": "a/2",
+     "k2": [
+      "On garde les termes en n²."
+     ],
+     "e": "On factorise par n² : la limite est {a} ÷ 2 = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "La forme est-elle indéterminée ?",
+     "l": [
+      "Indéterminée",
+      [
+       "∞ − ∞",
+       "0 × ∞",
+       "∞ ÷ ∞"
+      ]
+     ],
+     "r": [
+      "On sait conclure",
+      [
+       "∞ + ∞",
+       "5 ÷ ∞",
+       "−3 × ∞"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Quelles suites ont pour limite {g} ?",
+     "g": {
+      "0": [
+       "1/n",
+       "0,8ⁿ",
+       "(−0,5)ⁿ"
+      ],
+      "+∞": [
+       "n²",
+       "1,02ⁿ",
+       "√n"
+      ],
+      "pas de limite": [
+       "(−1)ⁿ",
+       "(−2)ⁿ"
+      ]
+     },
+     "ask": [
+      "0",
+      "+∞"
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Est-ce une forme indéterminée ?",
+      "Est-ce un quotient de polynômes ?",
+      "La suite est-elle encadrée ou minorée ?"
+     ],
+     "i": [
+      "factoriser par le terme de plus haut degré",
+      "factoriser ou utiliser l’expression conjuguée",
+      "gendarmes ou comparaison",
+      "opérations sur les limites"
+     ]
+    }
+   ]
+  },
+  "continuite-et-valeurs-intermediaires": {
+   "q": [
+    "s:0",
+    "shiftg:cub",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "fm",
+     "q": "f(x) = x³ sur [0 ; 5]. Entre quels entiers est la solution de f(x) = {a} ? Donne le plus petit des deux.",
+     "v": {
+      "a": [
+       5,
+       20,
+       50,
+       100
+      ]
+     },
+     "x": [
+      "entier",
+      0,
+      5,
+      1,
+      ""
+     ],
+     "f": "a==5?1:a==20?2:a==50?3:4",
+     "k2": [
+      "1, 8, 27, 64, 125"
+     ],
+     "e": "{x}³ < {a} < ({x} + 1)³."
+    },
+    {
+     "k": "fm",
+     "q": "La suite u(n + 1) = 0,5u(n) + {a} converge. Quelle est sa limite ?",
+     "v": {
+      "a": [
+       1,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "limite",
+      0,
+      20,
+      1,
+      ""
+     ],
+     "f": "2*a",
+     "k2": [
+      "ℓ = 0,5ℓ + {a}"
+     ],
+     "e": "0,5ℓ = {a}, donc ℓ = {x}."
+    },
+    {
+     "k": "order",
+     "q": "Tu montres que x³ + x = 5 a une unique solution dans [1 ; 2].",
+     "i": [
+      "poser f(x) = x³ + x",
+      "f est continue sur [1 ; 2]",
+      "f est strictement croissante",
+      "f(1) = 2 et f(2) = 10 encadrent 5",
+      "conclure avec le théorème des valeurs intermédiaires"
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "f est-elle continue sur l’intervalle ?",
+      "k est-il entre f(a) et f(b) ?",
+      "Peut-on découper en intervalles où f est continue ?"
+     ],
+     "i": [
+      "au moins une solution, une seule si f est strictement monotone",
+      "le théorème ne dit rien : étudier les variations",
+      "appliquer le théorème sur chaque morceau",
+      "le théorème ne s’applique pas"
+     ]
+    }
+   ]
+  },
+  "logarithme-neperien": {
+   "q": [
+    "s:0",
+    "expo",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "graph=exp",
+   "d": [
+    {
+     "k": "fm",
+     "q": "ln({Math.pow(2,a)}) = … × ln 2. Quel est le nombre manquant ?",
+     "v": {
+      "a": [
+       2,
+       8,
+       1
+      ]
+     },
+     "x": [
+      "facteur",
+      0,
+      10,
+      1,
+      ""
+     ],
+     "f": "a",
+     "k2": [
+      "ln(aⁿ) = n ln a"
+     ],
+     "e": "{Math.pow(2,a)} est 2 à la puissance {x}."
+    },
+    {
+     "k": "sort",
+     "q": "Vrai pour tous les réels a > 0 et b > 0 ?",
+     "l": [
+      "Vrai",
+      [
+       "ln(ab) = ln a + ln b",
+       "ln(1/a) = −ln a",
+       "ln(a²) = 2 ln a"
+      ]
+     ],
+     "r": [
+      "Faux",
+      [
+       "ln(a + b) = ln a + ln b",
+       "ln(ab) = ln a × ln b",
+       "ln(a²) = (ln a)²"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Quel est le signe de ln x ? Choisis les nombres x dont le logarithme est {g}.",
+     "g": {
+      "négatif": [
+       "0,5",
+       "1/3",
+       "0,99"
+      ],
+      "positif": [
+       "2",
+       "1,01",
+       "100"
+      ]
+     }
+    },
+    {
+     "k": "ud",
+     "c": [
+      [
+       "x augmente vers +∞.",
+       [
+        [
+         "ln x",
+         "u"
+        ],
+        [
+         "ln x ÷ x à partir de e",
+         "d"
+        ],
+        [
+         "1/x",
+         "d"
+        ]
+       ],
+       "ln x tend vers +∞, mais beaucoup plus lentement que x."
+      ]
+     ]
+    }
+   ]
+  },
+  "primitives-et-equations-differentielles": {
+   "q": [
+    "s:0",
+    "expo",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "fm",
+     "q": "F est la primitive de f(x) = {2*a}x qui vérifie F(0) = {b}. Combien vaut F(1) ?",
+     "v": {
+      "a": [
+       1,
+       9,
+       1
+      ],
+      "b": [
+       1,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "F(1)",
+      0,
+      20,
+      1,
+      ""
+     ],
+     "f": "a+b",
+     "k2": [
+      "F(x) = {a}x² + C"
+     ],
+     "e": "F(0) = C = {b}, donc F(1) = {a} + {b} = {x}."
+    },
+    {
+     "k": "fm",
+     "q": "Quelle est la solution constante de y′ = −{a}y + {a*b} ?",
+     "v": {
+      "a": [
+       2,
+       6,
+       1
+      ],
+      "b": [
+       1,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "constante",
+      0,
+      10,
+      1,
+      ""
+     ],
+     "f": "b",
+     "k2": [
+      "y′ = 0"
+     ],
+     "e": "{a}y = {a*b}, donc y = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "La primitive proposée est-elle juste ?",
+     "l": [
+      "Juste",
+      [
+       "x² → x³ ÷ 3",
+       "cos x → sin x",
+       "1/x → ln x sur ]0 ; +∞["
+      ]
+     ],
+     "r": [
+      "Fausse",
+      [
+       "x² → 2x",
+       "sin x → cos x",
+       "e²ˣ → e²ˣ"
+      ]
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "L’équation est-elle y′ = ay ?",
+      "Connais-tu une valeur y(x₀) ?",
+      "L’équation est-elle y′ = ay + b ?"
+     ],
+     "i": [
+      "y = Ceᵃˣ, puis on calcule C",
+      "toutes les fonctions y = Ceᵃˣ",
+      "ajouter la solution constante −b/a",
+      "chercher une primitive"
+     ]
+    }
+   ]
+  },
+  "denombrement": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "fm",
+     "q": "Combien de codes de {a} chiffres peut-on écrire avec les chiffres 1, 2, 3 ? (répétitions permises)",
+     "v": {
+      "a": [
+       2,
+       5,
+       1
+      ]
+     },
+     "x": [
+      "codes",
+      0,
+      250,
+      1,
+      ""
+     ],
+     "f": "Math.pow(3,a)",
+     "k2": [
+      "3 choix pour chaque place"
+     ],
+     "e": "3 choix, {a} fois : {x}."
+    },
+    {
+     "k": "fm",
+     "q": "Combien de groupes de 2 élèves peut-on former avec {a} élèves ?",
+     "v": {
+      "a": [
+       4,
+       12,
+       1
+      ]
+     },
+     "x": [
+      "groupes",
+      0,
+      70,
+      1,
+      ""
+     ],
+     "f": "a*(a-1)/2",
+     "k2": [
+      "{a} × {a-1} couples ordonnés"
+     ],
+     "e": "On divise par 2, car l’ordre ne compte pas : {x}."
+    },
+    {
+     "k": "sort",
+     "q": "L’ordre compte-t-il ?",
+     "l": [
+      "Oui",
+      [
+       "un podium",
+       "un code de téléphone",
+       "l’anagramme d’un mot"
+      ]
+     ],
+     "r": [
+      "Non",
+      [
+       "une équipe de 5",
+       "une main de 8 cartes",
+       "3 parfums dans une coupe"
+      ]
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "L’ordre compte-t-il ?",
+      "Peut-on répéter ?",
+      "Prend-on tous les éléments ?"
+     ],
+     "i": [
+      "nᵏ (k-uplets)",
+      "arrangements : n × (n − 1) × …",
+      "un seul choix possible",
+      "combinaisons : k parmi n"
+     ]
+    }
+   ]
+  },
+  "droites-et-plans-de-l-espace": {
+   "q": [
+    "s:0",
+    "vec:tip",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "fr_espace"
+    },
+    {
+     "k": "fm",
+     "q": "A(1 ; 2 ; 0) et le vecteur directeur u(2 ; 1 ; 3). Quelle est la cote z du point de paramètre t = {a} ?",
+     "v": {
+      "a": [
+       0,
+       8,
+       1
+      ]
+     },
+     "x": [
+      "z",
+      0,
+      30,
+      1,
+      ""
+     ],
+     "f": "3*a",
+     "k2": [
+      "z = 0 + 3t"
+     ],
+     "e": "3 × {a} = {x}."
+    },
+    {
+     "k": "fm",
+     "q": "u(2 ; 3 ; 5) et v({2*a} ; {3*a} ; z) sont colinéaires. Combien vaut z ?",
+     "v": {
+      "a": [
+       2,
+       8,
+       1
+      ]
+     },
+     "x": [
+      "z",
+      0,
+      45,
+      1,
+      ""
+     ],
+     "f": "5*a",
+     "k2": [
+      "coefficient : {2*a} ÷ 2 = {a}"
+     ],
+     "e": "5 × {a} = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "Dans l’espace, vrai ou faux ?",
+     "l": [
+      "Vrai",
+      [
+       "deux droites parallèles sont coplanaires",
+       "deux droites sécantes sont coplanaires",
+       "trois points non alignés définissent un plan"
+      ]
+     ],
+     "r": [
+      "Faux",
+      [
+       "deux droites sans point commun sont parallèles",
+       "deux vecteurs non colinéaires suffisent pour tout l’espace",
+       "trois vecteurs sont toujours coplanaires"
+      ]
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Les vecteurs directeurs sont-ils colinéaires ?",
+      "Ont-elles un point commun ?",
+      "Le système a-t-il une solution ?"
+     ],
+     "i": [
+      "confondues",
+      "strictement parallèles",
+      "sécantes",
+      "non coplanaires"
+     ]
+    }
+   ]
+  },
+  "orthogonalite-et-distances-dans-l-espace": {
+   "q": [
+    "s:0",
+    "vec:tip",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "fm",
+     "q": "u(1 ; 2 ; {a}) et v(3 ; {b} ; 1). Combien vaut u · v ?",
+     "v": {
+      "a": [
+       1,
+       9,
+       1
+      ],
+      "b": [
+       1,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "u · v",
+      0,
+      35,
+      1,
+      ""
+     ],
+     "f": "3+2*b+a",
+     "k2": [
+      "xx′ + yy′ + zz′"
+     ],
+     "e": "3 + {2*b} + {a} = {x}."
+    },
+    {
+     "k": "fm",
+     "q": "Distance de O(0 ; 0 ; 0) au plan x + 2y + 2z − {3*a} = 0 ?",
+     "v": {
+      "a": [
+       1,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "distance",
+      0,
+      10,
+      1,
+      ""
+     ],
+     "f": "a",
+     "k2": [
+      "norme de (1",
+      "2",
+      "2) : 3"
+     ],
+     "e": "{3*a} ÷ 3 = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "Le vecteur n(2 ; −1 ; 3) est-il normal au plan ?",
+     "l": [
+      "Oui",
+      [
+       "2x − y + 3z = 0",
+       "2x − y + 3z + 7 = 0",
+       "−4x + 2y − 6z + 1 = 0"
+      ]
+     ],
+     "r": [
+      "Non",
+      [
+       "2x + y + 3z = 0",
+       "x − 2y + 3z = 0",
+       "3x − y + 2z = 0"
+      ]
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Le produit scalaire u · n est-il nul ? (u dirige la droite, n est normal au plan)",
+      "Un point de la droite est-il dans le plan ?",
+      "u et n sont-ils colinéaires ?"
+     ],
+     "i": [
+      "la droite est contenue dans le plan",
+      "la droite est strictement parallèle au plan",
+      "la droite est orthogonale au plan",
+      "la droite coupe le plan"
+     ]
+    }
+   ]
+  },
+  "loi-binomiale": {
+   "q": [
+    "s:0",
+    "shade:prob",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "fr_arbre"
+    },
+    {
+     "k": "fm",
+     "q": "X suit la loi binomiale de paramètres {a} et 0,2. Combien vaut E(X) ?",
+     "v": {
+      "a": [
+       5,
+       50,
+       5
+      ]
+     },
+     "x": [
+      "E(X)",
+      0,
+      12,
+      1,
+      ""
+     ],
+     "f": "a/5",
+     "k2": [
+      "E(X) = np"
+     ],
+     "e": "{a} × 0,2 = {x}."
+    },
+    {
+     "k": "fm",
+     "q": "Parmi {a} épreuves, combien de chemins donnent exactement 2 succès ?",
+     "v": {
+      "a": [
+       3,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "chemins",
+      0,
+      40,
+      1,
+      ""
+     ],
+     "f": "a*(a-1)/2",
+     "k2": [
+      "2 parmi {a}"
+     ],
+     "e": "{a} × {a-1} ÷ 2 = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "X suit-elle une loi binomiale ?",
+     "l": [
+      "Oui",
+      [
+       "nombre de 6 en 10 lancers d’un dé",
+       "nombre de « pile » en 20 lancers",
+       "tirages avec remise : nombre de boules rouges"
+      ]
+     ],
+     "r": [
+      "Non",
+      [
+       "tirages sans remise dans une urne de 10 boules",
+       "numéro du premier 6 obtenu",
+       "somme de deux dés"
+      ]
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Cherches-tu « au moins un succès » ?",
+      "Connais-tu n et p ?",
+      "Cherches-tu exactement k succès ?"
+     ],
+     "i": [
+      "1 − (1 − p)ⁿ",
+      "identifier n et p dans l’énoncé",
+      "(k parmi n) pᵏ(1 − p)ⁿ⁻ᵏ",
+      "P(X ⩽ k) : calculatrice ou Python"
+     ]
+    }
+   ]
+  }
+ },
+ "p": {
+  "fr_espace": {
+   "t": "Le cube ABCDEFGH",
+   "b": "<rect x='0' y='0' width='360' height='240' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='0'/><path d='M90 96L150 50H290V170L230 216H90Z' fill='#f4f8fb' stroke='#2b3a33' stroke-width='0' stroke-linejoin='round' stroke-linecap='round' /><path d='M90 96H230V216H90ZM90 96L150 50H290L230 96M290 50V170L230 216' fill='none' stroke='#2b3a33' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M150 50V170H290M150 170L90 216' fill='none' stroke='#2b3a33' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' stroke-dasharray='7 6'/><text x='76' y='224' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>A</text><text x='242' y='228' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>B</text><text x='304' y='176' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>C</text><text x='138' y='160' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>D</text><text x='76' y='92' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>E</text><text x='222' y='112' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>F</text><text x='304' y='44' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>G</text><text x='142' y='36' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>H</text>",
+   "p": [
+    [
+     "ref",
+     "la droite (AB)",
+     "elle porte l’arête du bas, devant",
+     "<line x1='90' y1='216' x2='230' y2='216' stroke='#c8452f' stroke-width='6' stroke-linecap='round' />",
+     160,
+     230
+    ],
+    [
+     "para",
+     "la droite (HG), parallèle à (AB)",
+     "elle a le même vecteur directeur que (AB)",
+     "<line x1='150' y1='50' x2='290' y2='50' stroke='#2f8f57' stroke-width='6' stroke-linecap='round' />",
+     220,
+     36
+    ],
+    [
+     "nonco",
+     "la droite (CG), non coplanaire avec (AB)",
+     "ni parallèle ni sécante : aucun plan ne contient les deux",
+     "<line x1='290' y1='50' x2='290' y2='170' stroke='#d98a1f' stroke-width='6' stroke-linecap='round' />",
+     308,
+     110
+    ],
+    [
+     "secante",
+     "la droite (AE), sécante avec (AB)",
+     "elles se coupent au point A",
+     "<line x1='90' y1='96' x2='90' y2='216' stroke='#2f7fc4' stroke-width='6' stroke-linecap='round' />",
+     74,
+     156
+    ]
+   ]
+  },
+  "fr_arbre": {
+   "t": "Deux épreuves de Bernoulli",
+   "b": "<rect x='0' y='0' width='360' height='240' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='0'/><line x1='50' y1='120' x2='160' y2='64' stroke='#9fb0bd' stroke-width='3' stroke-linecap='round' /><line x1='50' y1='120' x2='160' y2='176' stroke='#9fb0bd' stroke-width='3' stroke-linecap='round' /><line x1='184' y1='64' x2='286' y2='34' stroke='#9fb0bd' stroke-width='3' stroke-linecap='round' /><line x1='184' y1='64' x2='286' y2='94' stroke='#9fb0bd' stroke-width='3' stroke-linecap='round' /><line x1='184' y1='176' x2='286' y2='146' stroke='#9fb0bd' stroke-width='3' stroke-linecap='round' /><line x1='184' y1='176' x2='286' y2='206' stroke='#9fb0bd' stroke-width='3' stroke-linecap='round' /><ellipse cx='172' cy='64' rx='14' ry='14' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/><text x='172' y='64' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>S</text><ellipse cx='172' cy='176' rx='14' ry='14' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/><ellipse cx='300' cy='34' rx='14' ry='14' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/><text x='300' y='34' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>S</text><ellipse cx='300' cy='94' rx='14' ry='14' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/><text x='300' y='94' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>E</text><ellipse cx='300' cy='146' rx='14' ry='14' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/><text x='300' y='146' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>S</text><ellipse cx='300' cy='206' rx='14' ry='14' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/><text x='300' y='206' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>E</text>",
+   "p": [
+    [
+     "p",
+     "la probabilité p",
+     "elle s’écrit sur la branche qui mène au succès",
+     "<rect x='82' y='66' width='30' height='26' rx='6' fill='#ffe1b8' stroke='#2b3a33' stroke-width='2'/><text x='97' y='79' font-size='18' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>p</text>",
+     97,
+     50
+    ],
+    [
+     "q",
+     "la probabilité 1 − p",
+     "elle s’écrit sur la branche qui mène à l’échec",
+     "<rect x='70' y='152' width='50' height='26' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2'/><text x='95' y='165' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>1 − p</text>",
+     95,
+     192
+    ],
+    [
+     "echec",
+     "l’issue « échec »",
+     "le contraire du succès",
+     "<ellipse cx='172' cy='176' rx='15' ry='15' fill='#f6cfc6' stroke='#2b3a33' stroke-width='2.4'/><text x='172' y='176' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>E</text>",
+     172,
+     202
+    ],
+    [
+     "chemin",
+     "le chemin de deux succès",
+     "on multiplie le long des branches : p × p",
+     "<line x1='50' y1='120' x2='160' y2='64' stroke='#2f8f57' stroke-width='6' stroke-linecap='round' /><line x1='186' y1='62' x2='286' y2='34' stroke='#2f8f57' stroke-width='6' stroke-linecap='round' />",
+     238,
+     36
+    ]
+   ]
+  }
+ }
+}
