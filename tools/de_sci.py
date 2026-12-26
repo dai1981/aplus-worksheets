@@ -114,6 +114,26 @@ def nq(q, ans, wrongs, unit, e, d=3):
     u = ("" if unit == "°" else NB) + unit if unit else ""
     return it(q, a + u, [x + u for x in out[:3]], e)
 # ------------------------------------------------------------ Aufgabenteile
+# no double negative: the question about the other group
+POS = {
+ "Was gehört nicht zu den Dingen, die Kaninchen nicht fressen dürfen?": "Was dürfen Kaninchen fressen?",
+ "Was gehört nicht zu den nicht brennbaren Stoffen?": "Was davon ist brennbar?",
+ "Was gehört nicht zu den ungesunden Gewohnheiten?": "Was ist eine gesunde Gewohnheit?",
+ "Was gehört nicht zu den Orten, an denen Kresse nicht keimt?": "Wo keimt Kresse gut?",
+ "Was gehört nicht zu den Dingen, die selbst nicht leuchten?": "Was leuchtet selbst?",
+ "Was gehört nicht zu den nicht erneuerbaren Energieträgern?": "Welcher Energieträger ist erneuerbar?",
+ "Was gehört nicht zu den nicht nachhaltigen Maßnahmen?": "Welche Maßnahme ist nachhaltig?",
+ "Was gehört nicht zu den Orten ohne Schall?": "Wo kann sich Schall ausbreiten?",
+ "Was gehört nicht zu den unbelebten Dingen?": "Was gehört zur belebten Natur?",
+ "Was gehört nicht zu den unpolaren Molekülen?": "Welches Molekül ist polar?",
+ "Was gehört nicht zu den Dingen, die ein Magnet nicht anzieht?": "Was zieht ein Magnet an?",
+ "Was gehört nicht zu den Fällen, in denen Reibung unerwünscht ist?": "Wo ist Reibung erwünscht?",
+ "Was gehört nicht zu den Dingen, die eine Pflanze nicht braucht?": "Was braucht eine Pflanze zum Wachsen?",
+ "Was gehört nicht zu den unpolaren Stoffen?": "Welcher Stoff ist polar?",
+ "Was gehört nicht zu den Stoffen, die ein Magnet nicht anzieht?": "Welchen Stoff zieht ein Magnet an?"
+}
+
+
 class K:
     def __init__(self, R):
         self.R = R
@@ -193,7 +213,7 @@ class K:
             other = [(h, x) for h in names if h != g for x in groups[h] if x not in mine]
             if neg and R.R.random() < 0.4 and len(mine) >= 3:
                 h, a = R.R.choice(other)
-                return it(zu(neg.format(g=g)), a, R.R.sample(mine, 3), zu("%s gehört zu %s." % (a[0].upper() + a[1:], h)))
+                return it(POS.get(zu(neg.format(g=g)), zu(neg.format(g=g))), a, R.R.sample(mine, 3), zu("%s gehört zu %s." % (a[0].upper() + a[1:], h)))
             a = R.R.choice(mine)
             ws = sorted({x for _, x in other})
             if len(ws) < 3:
