@@ -95,3 +95,17 @@ PIC["fr_projete"] = ("Du point M à la droite (d)", W0 + E(130, 46, 5, 5, K, 0) 
     ("mh", "la distance MH", "c’est le plus court chemin de M à (d)", L(130, 46, 130, 190, RD, 6), 110, 110),
     ("mp", "le segment oblique [MP]", "c’est l’hypoténuse du triangle MHP, il est plus long que MH", L(130, 46, 278, 190, OR, 5), 222, 110),
     ("droit", "l’angle droit en H", "sans lui, H ne serait pas le projeté orthogonal", R(130, 172, 18, 18, YE, 2.4), 162, 176)])
+# short labels for the pictures in the guides (!pic)
+SHORT = {"fr_cour": {"sous": "sous", "sur": "sur", "entre": "entre", "devant": "devant", "dans": "dans"},
+         "fr_vitrail": {"carre": "le carré"},
+         "fr_epicerie": {"cube": "cube", "boule": "boule", "cylindre": "cylindre", "pave": "pavé", "cone": "cône", "pyramide": "pyramide"},
+         "fr_droites": {"segment": "segment [AB]", "demi": "demi-droite [Ox)", "droite": "droite (d)", "para": "parallèle", "perp": "perpend."},
+         "fr_trig": {"hyp": "hypoténuse", "adj": "côté adjacent à B", "opp": "opposé", "droit": "", "angle": ""},
+         "fr_circonscrit": {"hyp": "hypoténuse", "centre": "", "mediane": "médiane", "droit": ""},
+         "fr_courbe": {"absc": "abscisses", "ordo": "ordonnées", "courbe": "courbe de f", "point": "M(3 ; 2)", "ante": "antécédent", "image": "image"},
+         "fr_signes": {"zero": "", "barre": "valeur interdite", "neg": "", "ligne": ""},
+         "fr_variations": {"zero": "", "neg": "", "max": "maximum", "min": "minimum", "monte": ""},
+         "fr_sphere": {"greenwich": "Greenwich"},
+         "fr_espace": {"ref": "(AB)", "para": "(HG)", "nonco": "(CG)", "secante": "(AE)"},
+         "fr_arbre": {"p": "", "q": "", "echec": "échec", "chemin": "p × p"},
+         "fr_projete": {"d": "", "mh": "distance", "mp": "oblique", "droit": ""}}

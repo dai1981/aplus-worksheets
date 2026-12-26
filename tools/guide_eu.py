@@ -209,6 +209,8 @@ OUT = {"de": "Ausgabe", "at": "Ausgabe", "ch": "Ausgabe", "fr": "Affichage", "es
 WORD = {"de": {"Yes": "Ja", "No": "Nein", "AND": "UND", "OR": "ODER", "NOT": "NICHT", "hundreds": "H", "tens": "Z", "ones": "E", "thousands": "T", "triangular prism": "Dreiecksprisma", "half of the circumference": "halber Umfang", "impossible": "unmöglich", "unlikely": "selten", "equal": "halb/halb", "likely": "oft", "certain": "sicher", "cube": "Würfel", "cuboid": "Quader", "sphere": "Kugel", "cylinder": "Zylinder", "cone": "Kegel", "pyramid": "Pyramide", "prism": "Prisma"}}
 
 
+import guide_fr
+WORD["fr"] = guide_fr.WORD
 _FAM = [{"mm": 1, "cm": 10, "dm": 100, "m": 1000, "km": 10**6}, {"ct": 1, "€": 100}, {"mg": 1, "g": 1000, "kg": 10**6, "t": 10**9}, {"ml": 1, "cl": 10, "l": 1000, "hl": 10**5}, {"s": 1, "min": 60, "h": 3600}]
 
 
@@ -237,16 +239,18 @@ def join(src):
 
 
 def tidy(h, cc):
+    if cc == "fr": h = guide_fr.space(h)
     h = h.replace("<span class='ct'>Output</span>", "<span class='ct'>%s</span>" % OUT[cc])
     h = re.sub(r"(?<=>)[^<]+", lambda m: _G.sub(lambda k: k.group(0).replace(" ", "\u00a0"), m.group(0)), h)
     h = re.sub(r"(?<=>)[^<]+", lambda m: re.sub(r"(?<=\d) (?=(?:°C|%|€|k?m/h|m/s|[ckmdnµ]?m[²³]?|[kmµ]?g|[mc]?l|m?s|min|h|[kM]?[JWNV]|Hz|m?A|Pa|bar|dB|Ω)(?![\w/]))", "\u00a0", m.group(0)), h)   # a number stays with its unit
     h = re.sub(r"(<p class='sn-ex-a'>)(?!%s)" % ANS[cc], lambda m: m.group(1) + ANS[cc] + " ", h)
-    h = re.sub(r"(?<=>)[^<]+", lambda m: re.sub(r"(?<![\d,.] )(?<![\d,.])(\d{1,4}|\?) ([+−·:]) (\d{1,4}|\?) = (\d{1,4}|\?)(?!\d)", "\\1\u00a0\\2\u00a0\\3\u00a0=\u00a0\\4", m.group(0)), h)
+    h = re.sub(r"(?<=>)[^<]+", lambda m: re.sub(r"(?<![\d,.] )(?<![\d,.])(\d{1,4}|\?)[ \u00a0]([+−·:×÷])[ \u00a0](\d{1,4}|\?)[ \u00a0]=[ \u00a0](\d{1,4}|\?)(?!\d)", "\\1\u00a0\\2\u00a0\\3\u00a0=\u00a0\\4", m.group(0)), h)
     w = WORD.get(cc, {})
     def f(t):
-        t = re.sub(r"(?<![\d,.])\d{1,3}(?:,\d{3})+(?![\d,])", lambda m: m.group(0).replace(",", "") if len(m.group(0)) < 6 and cc != "br" else m.group(0).replace(",", "." if cc == "br" else "\u00a0"), t)
+        t = re.sub(r"(?<![\d,.])\d{1,3}(?:,\d{3})+(?![\d,])", lambda m: m.group(0).replace(",", "") if len(m.group(0)) < 6 and cc not in ("br", "fr") else m.group(0).replace(",", "." if cc == "br" else "\u00a0"), t)
         t = re.sub(r"(?<![\d.])(\d+)\.(\d+)(?![\d.]*\.?\d)", r"\1,\2", t)
         if cc in ("de", "at", "ch"): t = t.replace("×", "·").replace(" ÷ ", " : ")
+        if cc == "fr": t = re.sub(r"^(\d{1,2}):(\d\d)$", lambda m: m[1] + "\u00a0h" + ("" if m[2] == "00" else "\u00a0" + m[2]), t)
         t = re.sub(r"^€(\d+)$", "\\1\u00a0€", t); t = re.sub(r"^(\d+)c$", "\\1\u00a0" + ("ct" if cc in ("de", "at") else "c"), t)
         return w.get(t.strip(), t)
     def svg(v):
