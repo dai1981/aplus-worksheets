@@ -10,7 +10,8 @@ CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", 
       "nz": {"lang": "en-nz", "subject": "maths", "o": {"cur": "nzd", "sep": 10000, "th": "\u00a0"}},
       "sg": {"lang": "en-sg", "subject": "maths", "o": {"cur": "sgd", "sep": 10000, "th": "\u00a0", "tsep": ".", "t24": ""}},
       "in": {"lang": "en-in", "subject": "maths", "o": {"cur": "inr", "lakh": 1}},
-      "za": {"lang": "en-za", "subject": "maths", "o": {"cur": "zar", "sep": 1000, "th": "\u00a0", "dec": ","}}}
+      "za": {"lang": "en-za", "subject": "maths", "o": {"cur": "zar", "sep": 1000, "th": "\u00a0", "dec": ","}},
+      "ph": {"lang": "en-ph", "subject": "math", "o": {"cur": "php", "sep": 1000}}}
 UNITS = {}
 UNITS["us"] = """
 [kindergarten]
@@ -1186,6 +1187,66 @@ limits-and-derivatives|tan|calc=tan
 application-of-derivatives|tan|calc=tan
 integrals|integ|calc=area
 vector-algebra|vec:tip vec:add+sub+scal|vec
+"""
+UNITS["ph"] = """
+[grade-1]
+counting-to-100|nl:more:1 nl:hop:10 nl:near:100|line=hop
+reading-and-writing-numbers-to-100|ten:2 nl:near:100|ten=b10
+comparing-and-ordering-numbers-to-20|nl:cmp:20 nl:near:20 frame:show:20|ten=fr10
+composing-and-decomposing-numbers-to-10|bond:10 frame:make10|bond
+addition-within-20|frame:add:20 nl:add:20|line=add20
+addition-word-problems-within-20|bond:20 frame:add:20 nl:add:20|bond
+ordering-numbers-to-100|nl:near:100 nl:cmp:100 ten:2|line=hop
+skip-counting-by-2s-5s-and-10s|nl:hop:lo nl:hop:10|line=hop
+tens-and-ones|ten:2 ten:ex ten:teen|ten=b10
+adding-within-100-without-regrouping|nl:add:100:p ten:2|line=add100
+pictographs|data:tally|
+subtraction-within-20|frame:sub:20 nl:add:20|ten=fr10
+missing-numbers-and-equivalent-expressions|bal:eq bond:20|bond
+subtracting-within-100-without-regrouping|nl:add:100:m ten:2|line=add100
+repeating-patterns|pat:2 pat:3|
+halves-and-quarters|shade:part:lo|frac=one
+philippine-money|money:mid money:small|
+telling-time|clock:h clock:half clock:q|clock=read
+[grade-4]
+numbers-up-to-1000000|disc:5 disc:5:ren|disc=four
+rounding-and-estimating|nl:round:1000 nl:round:100|line=round
+adding-and-subtracting-to-1000000|bar:rest:1000 bar:more:1000 bar:fewer:1000|bar=cmp
+multiplying-whole-numbers|shift:mul10:w arr:mul bar:times|array=big
+dividing-whole-numbers|arr:div bar:times|bar=unit
+multi-step-word-problems-and-money|money:change bar:more:1000 bar:rest:1000|bar=cmp
+order-of-operations-mdas|bal:eq|bal
+proper-improper-fractions-and-mixed-numbers|nl:mixed nl:frac shade:part|frac=one
+adding-and-subtracting-similar-fractions|shade:add shade:sub nl:mixed|frac=add
+converting-units-of-length-mass-and-capacity|conv:km+cm+kg+L conv:km+cm+kg+L:e|units=km,cm,kg,L
+converting-time-and-elapsed-time|clock:el clock:one|clock
+comparing-and-ordering-dissimilar-fractions|nl:frac shade:eq|frac=cmp
+equivalent-fractions-and-simplest-form|shade:eq|frac=one,cmp
+factors-and-multiples|arr:fac nl:hop:any|array=mul
+adding-and-subtracting-dissimilar-fractions|shade:addu shade:subu|frac=add
+decimal-numbers-to-hundredths|disc:dec pct:f+d nl:dec|disc=dec
+comparing-ordering-and-rounding-decimals|nl:dec nl:roundd:1 disc:dec|disc=dec
+patterns|nl:seq nl:hop:any pat:4|line=hop
+number-sentences-properties-and-equivalent-facts|bal:eq bal:one|bal
+[grade-7]
+percentage-increase-and-decrease|ratio:pct ratio:whole|pct=chg,of
+discount-commission-vat-and-simple-interest|ratio:pct ratio:whole|pct=of,chg
+rates-and-speed|rate:dt+water ratio:rate ratio:rec|ratio=line
+fractions-decimals-and-percentages|pct:p+d+f nl:fdp|pct=grid
+ordering-rational-numbers-on-a-number-line|nl:nfrac nl:fdp nl:dec:2|line=neg
+operations-on-rational-numbers|nl:add:neg shade:addu shade:subu|frac=add
+square-roots-and-cube-roots|nl:root|
+irrational-numbers-on-the-number-line|nl:root nl:irr|
+converting-units-of-measure|conv:km+cm+kg+L conv:ft+lb+yd shift:convS|units
+integers-and-absolute-value|nl:neg nl:abs nl:opp|line=neg
+adding-and-subtracting-integers|nl:add:neg nl:subn nl:temp|line=neg
+multiplying-and-dividing-integers|nl:mulneg|line=neg
+order-of-operations-gemdas|bal:eq|bal
+algebraic-expressions|nl:nth tiles:exp|tiles=exp
+properties-of-equality-and-solving-equations|bal:one bal:two|bal
+scientific-notation|shift:sci|slide
+probability-experiments-and-outcomes|shade:prob nl:likely shade:prob:pct|chance
+statistical-graphs|data:pie data:bar|
 """
 UNITS["za"] = """
 [grade-r]
