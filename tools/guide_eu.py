@@ -250,6 +250,7 @@ def tidy(h, cc):
         t = re.sub(r"(?<![\d,.])\d{1,3}(?:,\d{3})+(?![\d,])", lambda m: m.group(0).replace(",", "") if len(m.group(0)) < 6 and cc not in ("br", "fr") else m.group(0).replace(",", "." if cc == "br" else "\u00a0"), t)
         t = re.sub(r"(?<![\d.])(\d+)\.(\d+)(?![\d.]*\.?\d)", r"\1,\2", t)
         if cc in ("de", "at", "ch"): t = t.replace("×", "·").replace(" ÷ ", " : ")
+        if cc == "fr" and re.fullmatch(r"\d{4,}", t) and not 1400 < int(t) < 2100: t = "{:,}".format(int(t)).replace(",", "\u00a0")
         if cc == "fr": t = re.sub(r"^(\d{1,2}):(\d\d)$", lambda m: m[1] + "\u00a0h" + ("" if m[2] == "00" else "\u00a0" + m[2]), t)
         t = re.sub(r"^€(\d+)$", "\\1\u00a0€", t); t = re.sub(r"^(\d+)c$", "\\1\u00a0" + ("ct" if cc in ("de", "at") else "c"), t)
         return w.get(t.strip(), t)

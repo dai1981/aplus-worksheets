@@ -6,7 +6,7 @@ Pictures of the French classroom (used by guide.py):
   !posee 34 x 6 / 34 x 26 | c     multiplication with the partial products
   !potence 87 5 | c               division « en potence », with the subtractions;  !potence 87 5 2 = two decimals of the quotient
   !barres 34:élèves / 20:filles ?:garçons | c     schéma en barres parties-tout: the whole above, the parts below (lengths in proportion, ? is worked out)
-  !compar Léa:8 Tom:11 | c        schéma de comparaison: two or three bars, the difference marked by an arrow
+  !compar Léa:8 Tom:11 | c        schéma de comparaison: two or three bars, the difference marked by an arrow;  Louise:21x5 = five parts of 21
   !file 12 20 15 | c              file numérique: boxes from 12 to 20, 15 is hidden; more numbers = more hidden boxes; =17 = coloured
   !graine 47 | c                  47 as sticks: 4 bundles of ten and 7 single ones
   !cases 5 4 star:B3 tree:D1 A1>C2 | c   quadrillage, letters below, 1 is the bottom line; icons in cells; A1>C1>C2 = a path
@@ -104,7 +104,7 @@ def _p(t): v, _, n = t.partition(":"); return v, n.replace("_", " ")
 def barres(a, cap, fig):
     up, dn = " ".join(a).split(" / "); W, L = _p(up); P = [_p(x) for x in dn.split()]; f = lambda v: float(v.replace(",", "."))
     k = [f(v) if v != "?" else None for v, _ in P]; tot = f(W) if W != "?" else sum(k); un = k.count(None)
-    k = [v if v is not None else (tot - sum(x for x in k if x is not None)) / un for v in k]; w = 340.0; mn = 62.0
+    k = [v if v is not None else (tot - sum(x for x in k if x is not None)) / un for v in k]; w = 340.0; mn = min(62.0, w / len(P))
     ws = [max(mn, w * v / tot) for v in k]; z = w / sum(ws); ws = [v * z for v in ws]; x = 6; col = ["#fde3c8", "#d7e8f8", "#dff0e3", "#efe0f6", "#fbe9a9", "#f7d4cc"]
     s = rc(6, 6, w, 46, "#fff8e8" if W != "?" else "#fff", INK, 2.2, 5) + T(6 + w / 2, 35, W + (" " + L if L else ""), 19, O if W == "?" else INK)
     for i, ((v, n), wi) in enumerate(zip(P, ws)):
@@ -113,9 +113,9 @@ def barres(a, cap, fig):
 
 
 def compar(a, cap, fig):
-    P = [t.rsplit(":", 1) for t in a]; k = [float(v.replace(",", ".")) for _, v in P]; m = max(k); w = 230.0 / m; s = ""; col = ["#fde3c8", "#d7e8f8", "#dff0e3"]
-    for i, ((n, v), x) in enumerate(zip(P, k)): s += T(98, 34 + 44 * i, n.replace("_", " "), 16, INK, True, "end") + rc(106, 10 + 44 * i, max(26, x * w), 36, col[i % 3], INK, 2.2, 5) + T(106 + max(26, x * w) / 2, 35 + 44 * i, v, 18)
-    if len(k) == 2:
+    P = [t.rsplit(":", 1) for t in a]; f = lambda v: float(v.replace(",", ".").split("x")[0]) * int((v.split("x") + ["1"])[1]); k = [f(v) for _, v in P]; m = max(k); w = 230.0 / m; s = ""; col = ["#fde3c8", "#d7e8f8", "#dff0e3"]
+    for i, ((n, v), x) in enumerate(zip(P, k)): s += T(98, 34 + 44 * i, n.replace("_", " "), 16, INK, True, "end") + (rc(106, 10 + 44 * i, max(26, x * w), 36, col[i % 3], INK, 2.2, 5) + T(106 + max(26, x * w) / 2, 35 + 44 * i, v, 18) if "x" not in v else "".join(rc(106 + j * x * w / int(v.split("x")[1]), 10 + 44 * i, x * w / int(v.split("x")[1]), 36, col[i % 3], INK, 2.2, 5) + T(106 + (j + .5) * x * w / int(v.split("x")[1]), 35 + 44 * i, v.split("x")[0], 17) for j in range(int(v.split("x")[1]))))
+    if len(k) == 2 and not any("x" in v for _, v in P):
         j = 0 if k[0] < k[1] else 1; X = 106 + max(26, k[j] * w); y = 28 + 44 * j
         s += "<path d='M%g %gH336' stroke='%s' stroke-width='2.4' stroke-dasharray='6 5' fill='none'/>" % (X + 3, y, R) + (T((X + 338) / 2, y + (-8 if j else 22 - 28 * 1), "écart", 14, R) if 336 - X > 46 else "")
     return fig(s, 344, 12 + 44 * len(k), cap, cap)
