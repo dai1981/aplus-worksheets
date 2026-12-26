@@ -57,7 +57,7 @@ Young’s double slit and gratings (d sin θ = nλ, spacing = λD ÷ d) come fro
 
 ## Use and nuisance
 
-- Harbour walls: swell bends round the end. Engineers in Ngqura built a second wall for it.
+- Harbour walls: swell bends round the end. Engineers test it with models in water tanks before they build.
 - Radio: long waves reach the valley behind the mountain; 5G with its short waves needs a mast in every street.
 - Telescopes: the wider the dish, the *less* diffraction and the sharper the picture. MeerKAT links 64 dishes, which act like one with a diameter of 8 km.
 - The rainbow colours on a DVD: thousands of grooves act as slits.
