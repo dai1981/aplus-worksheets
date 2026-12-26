@@ -45,7 +45,10 @@ TEXT = re.compile(r"(<[^>]*>)")
 
 def one(t):
     for a, b in R: t = t.replace(a, b)
-    t = re.sub(r"squirrels{2,}", "squirrels", t).replace("Woodlice", "Pill bugs").replace("woodlice", "pill bugs")
+    t = re.sub(r"squirrels{2,}", "squirrels", t).replace("Woodlice", "Pill bugs").replace("go to a basement or a small inside room", "go to a strong inside room away from windows").replace("an underground shelter or an inside room with no windows on the lowest floor", "a strong inside room without windows, on high ground")
+    t = re.sub(r"\b([Tt])ornado(?:es)?\b|\b([Hh])urricanes?\b", lambda m: ("T" if (m[1] == "T" or m[2] == "H") else "t") + "yphoon" + ("s" if m[0].endswith("s") else ""), t).replace("Harvestmen", "Mites").replace("harvestman", "mite").replace("a holly", "a santan").replace("A holly", "A santan").replace("a paddock", "a rice field").replace("dry paddock", "dry field")
+    t = t.replace("typhoons, typhoons", "typhoons").replace("an underground storm shelter", "a strong evacuation center").replace("blizzards", "heat waves").replace("a blizzard", "a heat wave")
+    t = re.sub(r"\b(a )?cod\b", lambda m: (m[1] or "") + "lapu-lapu", t).replace("defensible space", "a cleared space").replace("cleared a cleared space", "a cleared space").replace("woodlice", "pill bugs")
     for a, b in W: t = re.sub(r"(?<![\w-])%s(?![\w])" % a, b, t); t = re.sub(r"(?<![\w-])%s(?![\w])" % (a[0].upper() + a[1:]), b[0].upper() + b[1:], t)
     t = re.sub(r"\b(?!Isaac|William|James|Max|Michael|Sir|Edwin|State|Use|By|Investigate|Degrees)[A-Z][a-z]+ (Newton|Harvey|Chadwick|Planck|Faraday)\b(?=$|[ ,.?;/])(?!['’])", lambda m: P[m.group(1)] + " " + m.group(1) if not re.match(r"(?:The|A|An|In|What|How|Why|Did|When|Who|And|From|Which|Is) ", m.group(0)) else m.group(0), t)
     t = re.sub(r"\ba (narra leaves|ferns|eggplant leaves|camote leaves)\b", r"\1", t)
@@ -82,6 +85,9 @@ def mm(t): return max(5, round((t - 3) * 10))
 
 def weather(n, k):
     q = n["q"]
+    D = "Doppler radar warnings and underground shelters"
+    if D in n["c"]:
+        n["c"] = [("early warnings, strong roofs and safe evacuation centers" if j == n["a"] else "wider roads and more street lights") if c == D else c for j, c in enumerate(n["c"])]
     if "Thu snowy" in q:   # no snow here: the same week as a table
         rows = re.findall(r"(Mon|Tue|Wed|Thu|Fri) (\w+)", re.search(r"aria-label='weather chart: ([^']*)", q)[1].replace("snowy", "rainy"))
         n["q"] = "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Day</th><th>Weather</th></tr></thead><tbody>%s</tbody></table></div>%s" % ("".join("<tr><td>%s</td><td>%s</td></tr>" % x for x in rows), q[q.index("</div>") + 6:])
@@ -114,6 +120,11 @@ def walk(o):
     if isinstance(o, dict):
         if "q" in o and "c" in o:
             if "running through Luzon and Mindanao" in o["q"]: return o
+            c = o["c"]
+            if any("ornado" in x for x in c) and any("urricane" in x for x in c):   # both become "typhoon": keep one
+                w = "urricane" if "ornado" in c[o["a"]] else "ornado"
+                pl = any(x in ("tornadoes", "hurricanes") for x in c)
+                o = dict(o, c=[("heat waves" if pl else "a heat wave") if w in x and j != o["a"] else x for j, x in enumerate(c)])
             n = {k: (walk(v) if k != "a" else v) for k, v in o.items()}
             for k, r in WEB.items():
                 if k in n["q"]:
