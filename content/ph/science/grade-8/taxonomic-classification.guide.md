@@ -16,12 +16,12 @@ Handwritten names are underlined.
 ## Eight ranks
 From big to small: **D**omain, **K**ingdom, **P**hylum, **C**lass, **O**rder, **F**amily, **G**enus, **S**pecies. *Dear Kuya Pedro, Cook Our Favorite Ginataang Sitaw.*
 
-| Rank | Human | Tarsier | Bangus |
-| Domain | Eukarya | Eukarya | Eukarya |
-| Kingdom | Animalia | Animalia | Animalia |
-| Phylum | Chordata | Chordata | Chordata |
-| Class | **Mammalia** | **Mammalia** | Actinopterygii |
-| Order | **Primates** | **Primates** | Gonorynchiformes |
+| Rank | Human and tarsier | Bangus |
+| Domain | Eukarya | Eukarya |
+| Kingdom | Animalia | Animalia |
+| Phylum | Chordata | Chordata |
+| Class | **Mammalia** | Actinopterygii |
+| Order | **Primates** | Gonorynchiformes |
 
 ::: Who is closer?
 ? Is the tarsier closer to you or to the bangus? How can you tell from the table?
@@ -31,13 +31,15 @@ Human and bangus share only the ranks down to the phylum.
 :::
 
 ## Three domains, six kingdoms
-| Domain | Kingdom | Cells | Food |
-| Bacteria | Bacteria | no nucleus | make or take in |
-| Archaea | Archaea | no nucleus; many live in hot or salty places | make or take in |
-| Eukarya | Protista | nucleus, mostly one cell | both kinds |
-| Eukarya | Fungi | nucleus, wall of chitin | take in after digesting outside |
-| Eukarya | Plantae | nucleus, wall of cellulose | make it with light |
-| Eukarya | Animalia | nucleus, no wall | eat |
+| Kingdom | Cells | Food |
+| Bacteria | no nucleus | make or take in |
+| Archaea | no nucleus; many live in hot or salty places | make or take in |
+| Protista | nucleus, mostly one cell | both kinds |
+| Fungi | nucleus, wall of chitin | take in after digesting outside |
+| Plantae | nucleus, wall of cellulose | make it with light |
+| Animalia | nucleus, no wall | eat |
+
+The first two are domains of their own. The last four together form the domain **Eukarya**.
 
 Archaea were found in hot springs, and we have many of those, from Los Baños to Camiguin.
 

@@ -8,16 +8,16 @@ A plastic bottle, water, a bit of bleach, a hole in the roof. By day it shines l
 Watch out: *renewable* and *clean* are not the same. Burning wood is renewable only if new trees grow, and the smoke is harmful.
 
 ## What powers the Philippines?
-!barg 20 coal:62 gas:14 oil:2 geothermal:8 hydro:8 solar_wind_etc:6 | Percent of our electricity (rounded; about 2023–2024). The mix changes each year.
+!barg 20 coal:62 gas:14 oil:2 heat:8 water:8 others:6 | Percent of our electricity (rounded; about 2023–2024). Heat: geothermal. Others: sun, wind, biomass. The mix changes each year.
 
 About one fifth is renewable. The government’s goal is 35% by 2030 and 50% by 2040.
 
-| Source | Where | Good | Not so good |
-| geothermal | Tiwi, Leyte, Negros, Bacman | day and night | only near hot rock |
-| hydro | Agus, Magat, San Roque | cheap, can be stored | drought; villages must move |
-| wind | Bangui, Burgos, Pililla | no fuel | calm days |
-| solar | Nueva Ecija, Negros, roofs | fast to build | night, needs land |
-| biomass | rice husk, *bagasse* | uses waste | must be collected |
+| Source, where | Good | Not so good |
+| geothermal (Tiwi, Leyte, Negros) | day and night | only near hot rock |
+| hydro (Agus, Magat, San Roque) | cheap, can be stored | drought; villages must move |
+| wind (Bangui, Burgos, Pililla) | no fuel | calm days |
+| solar (Nueva Ecija, Negros, roofs) | fast to build | night, needs land |
+| biomass (rice husk, *bagasse*) | uses waste | must be collected |
 
 We were among the first countries in the world to use geothermal power on a large scale, and we are still among the top producers.
 
