@@ -78,7 +78,7 @@ function pack_unit($c, $slug) {
     $p = array();
     $k = array_flip($w['c']);
     foreach ($u['d'] as $d) {
-        $k += array_flip($w['k']['s:' . $d['k']]);
+        if (isset($w['k']['s:' . $d['k']])) $k += array_flip($w['k']['s:' . $d['k']]);
         if (isset($d['p_'])) $p[$d['p_']] = $c['p'][$d['p_']];
     }
     if (!empty($u['w'])) $p['#world'] = $c['p']['#world'];          // the world map behind the grid (latitude and longitude)

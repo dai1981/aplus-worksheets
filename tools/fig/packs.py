@@ -253,6 +253,7 @@ def build(dump, parse_words):
                 if y["lab"] == "globe" or y.get("w"): y["w"] = 1; x["p"]["#world"] = {"d": pics_soc.world_bg()}
                 if not y["lab"] and any(d["k"] in ("map", "tl", "cv") for d in y["d"]): y["lab"] = "parts"      # something to explore: always show it under the quiz
                 if y["lab"].split(":")[0] == "parts" and not any(d["k"] in ("spot", "map", "mapg", "tl", "cv") for d in y["d"]): BAD.append("%s/%s/%s: nothing to explore for parts" % (cc, g, k))
+                if "fig-cs" not in js and any(d["k"] in ("tree", "line") for d in y["d"]): BAD.append("%s/%s/%s: tree and line need fig-cs.js" % (cc, g, k))
                 if y["lab"].split(":")[0] == "tree" and not any(d["k"] == "tree" for d in y["d"]): BAD.append("%s/%s/%s: no tree for the lab" % (cc, g, k))
                 if y["lab"].split(":")[0] == "trace" and not any(q[:3] == "cd:" for q in y["q"]): BAD.append("%s/%s/%s: no code for the lab" % (cc, g, k))
                 if not y["q"]: BAD.append("%s/%s/%s: no question" % (cc, g, k))
