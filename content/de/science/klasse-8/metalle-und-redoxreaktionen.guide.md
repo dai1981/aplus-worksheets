@@ -16,12 +16,10 @@ Mischt man schwarzes Kupferoxid mit Kohlenstoff und erhitzt kräftig, glüht es 
 
 Ein Stoff verliert Sauerstoff, ein anderer bekommt ihn. Beides geschieht im selben Augenblick, darum das Doppelwort **Red-Ox**.
 
-| | CuO | C |
-| Sauerstoff | gibt ab | nimmt auf |
-| Vorgang | Reduktion | Oxidation |
-| Rolle | Oxidationsmittel | Reduktionsmittel |
+- **Kupferoxid** gibt Sauerstoff ab. Es wird **reduziert** und ist das **Oxidationsmittel**.
+- **Kohlenstoff** nimmt Sauerstoff auf. Er wird **oxidiert** und ist das **Reduktionsmittel**.
 
-CuO ist das Kupferoxid, C der Kohlenstoff. Die letzte Zeile verwirrt viele. Denk an ein Waschmittel: Es wäscht **das andere**. Ein Reduktionsmittel reduziert das andere und wird dabei selbst oxidiert.
+Die Rollen verwirren viele. Denk an ein Waschmittel: Es wäscht **das andere**. Ein Reduktionsmittel reduziert das andere und wird dabei selbst oxidiert.
 
 ## Reagiert es oder nicht?
 
