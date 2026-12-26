@@ -193,7 +193,7 @@ def join(src):
 def tidy(h):
     h = re.sub(r"(?<=>)[^<]+", lambda m: _G.sub(lambda k: k.group(0).replace(" ", "\u00a0"), m.group(0)), h).replace(">cuboid</text>", ">rectangular prism</text>")
     def f(t):
-        t = re.sub(r"(?<![\d,.])\d{1,3}(?:,\d{3})+(?![\d,])", lambda m: m.group(0).replace(",", "\u00a0"), t); t = re.sub(r"(?<![\d.])\d{4,6}(?![\d.])", lambda m: sp(m.group(0)), t)
-        t = re.sub(r"\((−?\d+(?:\.\d+)?), ?(−?\d+(?:\.\d+)?)\)", r"(\1; \2)", t); return re.sub(r"(?<=\d)\.(?=\d)", ",", t)
+        t = re.sub(r"(?<![\d,.])\d{1,3}(?:,\d{3})+(?![\d,])", lambda m: m.group(0).replace(",", "\u00a0"), t); t = re.sub(r"(?<![\d.])\d{4,6}(?![\d.])", lambda m: m.group(0) if set(m.group(0)) <= set("01") and m.group(0) not in ("1000", "10000", "100000") else sp(m.group(0)), t)   # 0110 is binary
+        t = re.sub(r"\((−?\d+(?:\.\d+)?), ?(−?\d+(?:\.\d+)?)\)", r"(\1; \2)", t); return re.sub(r"(?<![\d.])(\d+)\.(\d+)(?![\d.]*\.?\d)", r"\1,\2", t)   # not in 192.168.0.1
     h = re.sub(r"<svg.*?</svg>", lambda v: re.sub(r"(<text[^>]*>)([^<]*)", lambda m: m.group(1) + f(m.group(2)), v.group(0)), h, flags=re.S)
     return re.sub(r"(?<=aria-label=')[^']*", lambda m: f(m.group(0)), h)
