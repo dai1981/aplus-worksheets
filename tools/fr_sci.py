@@ -305,6 +305,70 @@ def lesson(think, examples, mist):
     return fr_common.fp(h)
 
 
+# ------------------------------------------------------------ les questions fabriquées avec un modèle : grammaire
+VERBE = set("""a abîme absorbe accélère accueille achemine active affaiblit affiche agit aide allonge améliore amène apporte aspire assure attire attrape bloque broie brasse capte change coupe commande conduit contient convertit correspond crée
+date déclenche délimite détecte détruit devient dirige donne économise élabore élimine émet empêche enregistre entoure envoie est évacue évite explique fabrique fait favorise filtre fixe fond fournit fonctionne freine garde guide
+identifie indique isole joue laisse libère limite maintient mange mène mesure mobilise modifie montre neutralise nourrit ouvre ferme perd permet perturbe peut plie pollue pompe porte prélève prépare présente produit protège purifie qui
+ralentit ramène réalise reçoit récupère réduit régule relie rend renforce repère répète retient réunit sécrète sent sépare sert soutient stocke supporte tend tient tire tourne traite transforme transmet transporte tue utilise vaut voit vient
+absorbent accroche acquiert affiche allume appartient arrête augmente bouge brille chasse chauffe circule colle compte connaît conserve contrôle couvre creuse décompose décrit déplace désinfecte diminue dissout dure éclaire écrase emporte
+entraîne exécute flotte forme gagne gonfle grandit informe jaunit monte nage passe pond possède pousse prend pèse provoque raccourcit rejette remplace résiste respire ressemble rouille s se suit tombe va vit vole mord répond possède
+apparaît attaque augmente baisse bat combat compare consomme cuit descend enlève envoie étire fane germe mélange naît perce réagit réfléchit rejoint renvoie reproduit réserve retire serre signale souffle suit trie veut vibre""".split())
+VERBE -= {"réserve", "absorbent"}
+VERBE |= {"mâche", "forme", "caractérise", "met", "allume", "occupe", "trouble"}
+
+
+def _verbe(v):
+    w = re.match(r"(?:n’|s’|l’|d’|ne |se |le |la |les )?([\w-]+)", v)
+    if re.match(r"(le|la|les|l’|un|une|des) ?", v) and not re.match(r"(le|la|les|l’) ?[\w-]+(e|it) (la|le|les|au|par|dans|avec|pour)\b", v):
+        return False
+    return bool(re.match(r"(n’|s’|ne |se )", v)) or w[1].lower() in VERBE
+
+
+def gram(q):
+    """« Quel dipôle récepteur qui tourne ? » -> « Quel dipôle correspond à : récepteur qui tourne ? » etc."""
+    q0 = q
+    q = q.replace("la ébullition", "l’ébullition").replace("de la lame et la lamelle", "de la lame et de la lamelle").replace("de l’humain et le chimpanzé", "de l’humain et du chimpanzé")
+    m = re.match(r"(Qu’est-ce qui|Quel(?:le)? (?:partie de la fleur|partie|organe|moyen|dipôle|composant|activité|élément|cellule|technique|verrerie|organite|grandeur|ion|force)) (?!: |correspond|explique |utilise-t-on|de la cellule|dépend)(.+) \?$", q)
+    if m and not _verbe(m[2]):
+        w0 = m[2].split()[0]
+        if re.search("[a-zéè]ent$", w0) and w0 not in ("récipient", "élément", "mouvement", "document", "courant"):
+            if m[1] == "Qu’est-ce qui": return "Quels éléments %s ?" % m[2]
+            g = m[1].split(" ")
+            return "%s %ss %s ?" % (g[0] + "s", g[1], " ".join(g[2:] + [m[2]]))
+        return "%s correspond à : %s ?" % (m[1], re.sub("^est ", "", m[2]))
+    m = re.match(r"Qu’est-ce qu(?:e |’)(contient .*|nombre .*|particule .*|atome ou .*|espace .*) \?$", q)
+    if m: return "Qu’est-ce qui correspond à : %s ?" % m[1]
+    m = re.match(r"Qu’est-ce qui est (mesure|petits|se trouble)(.*) \?$", q)
+    if m: return "Qu’est-ce qui correspond à : %s%s ?" % (m[1], m[2])
+    m = re.match(r"Que désigne (.+) \?$", q)
+    if m:
+        k = m[1]
+        if k.startswith("les "): return "Que désignent %s ?" % k
+        if not re.match(r"(le |la |l’|un |une |1 |Δ|Σ)", k): return "Que veut dire : %s ?" % k
+    m = re.match(r"Que devient (.+) pendant l’effort \?$", q)
+    if m: return "Que se passe-t-il %s ?" % m[1] if m[1].startswith("après") else "Pendant l’effort, que devient ceci : %s ?" % m[1]
+    q = re.sub(r"^Que fait les ", "Que font les ", q)
+    q = re.sub(r"^Quel effet a les ", "Quel effet ont les ", q)
+    q = re.sub(r"^Quel effet a ((?:ajouter|augmenter|diluer|diviser|refroidir) .*)$", r"Quel est l’effet : \1", q)
+    q = re.sub(r"^Que dit la loi pour ", "Que dit la loi : ", q)
+    q = re.sub(r"^Que dit (?!le |la |l’|ou )(.*)$", r"Quelle loi ou relation : \1", q)
+    q = re.sub(r"^Que dit ou que désigne (?!le |la |l’)", "Que dit ou que désigne : ", q)
+    q = re.sub(r"^Que vaut ou que demande ", "Que vaut ou que demande : ", q)
+    q = re.sub(r"^(Quelle (?:valeur|relation|relation ou condition|valeur ou unité|unité ou valeur)) pour (?!le |la |l’|les |un |une )", r"\1 : ", q)
+    q = re.sub(r"^Quel test met en évidence ", "Quel test met en évidence : ", q)
+    q = re.sub(r"^Quel spectre donne ", "Quel spectre : ", q)
+    q = re.sub(r"^Quelle relation donne concentration", "Quelle relation donne la concentration", q)
+    q = re.sub(r"^Quel est le mouvement si ((?:un|une) .*)$", r"Quel est le mouvement : \1", q)
+    q = re.sub(r"^Que signifie ou à quoi sert ", "Que signifie ou à quoi sert : ", q)
+    q = re.sub(r"^Quelle grandeur s’exprime en (le |la |l’)", r"Quelle grandeur a pour unité \1", q)
+    q = re.sub(r"^Que nous apprennent (le |la |l’)", r"Que nous apprend \1", q)
+    q = re.sub(r"^Qu’est-ce qui date (de depuis)", "Qu’est-ce qui date : depuis", q)
+    q = re.sub(r"^Qu’est-ce qui explique le Soleil se lève", "Qu’est-ce qui explique ceci : le Soleil se lève", q)
+    q = re.sub(r"^Que sais-tu d[e’] ?(accélération|angle) (.*) en chute libre", r"Que sais-tu sur ce point, en chute libre : \1 \2", q)
+    q = re.sub(r"^Que sais-tu d[e’] ?accélération en chute libre", "Que sais-tu de l’accélération en chute libre", q)
+    return q
+
+
 def build(grade, u, sort):
     n = GRADES[grade]
     U_ = Unit(seed_of(n, sort))
@@ -312,7 +376,7 @@ def build(grade, u, sort):
     for s in sets:
         s["title"] = esc(s["title"])
         for x in s["items"]:
-            x["q"], x["e"] = esc(x["q"]), esc(x["e"])
+            x["q"], x["e"] = esc(gram(x["q"])), esc(x["e"])
             x["c"] = [esc(c) for c in x["c"]]
             for t in [x["q"], x["e"]] + x["c"]:
                 ok_text(t, u["slug"])
