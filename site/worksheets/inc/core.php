@@ -1246,13 +1246,13 @@ function js_text($lang) {
             'goFor' => 'Los geht\'s', 'later' => 'Später', 'notStarted' => 'Noch nicht begonnen',
             // Prüfungen (Abitur): Stufen bis zur Prüfung
             'tierExam' => array('warm' => 'Aufgewärmt', 'build' => 'Grundlagen sitzen', 'track' => 'Auf Kurs',
-                                'strong' => 'Starke Vorbereitung', 'mock' => 'Bereit für die Probeklausur', 'ready' => 'Bereit fürs Abitur',
+                                'strong' => 'Starke Vorbereitung', 'mock' => 'Bereit für die Probeprüfung', 'ready' => 'Bereit für die Prüfung',
                                 'top' => 'Auf dem Weg zur 1,0'),
             'ex_stage' => 'Stufe {n} von {m}', 'ex_toReady' => 'Bis „{t}“', 'ex_yourRank' => 'Deine Vorbereitung: {name}', 'ex_rankOf' => '{name}',
             'ex_ranks' => 'Bis zur Prüfung', 'ex_levelUp' => 'Stufe geschafft!',
-            'ex_allDone' => 'Alle Stufen geschafft. Du bist bereit fürs Abitur!',
+            'ex_allDone' => 'Alle Stufen geschafft. Du bist bereit für die Prüfung!',
             'ex_moreAfter' => 'Nach „{t}“ gibt es weitere Stufen',
-            'ex_how' => 'Jede richtige Antwort bringt dich weiter. Jede Aufgabenart zählt bis zu 1000 Aufgaben (in diesem Fach insgesamt {n}). Übe alle Arten, um „Bereit fürs Abitur“ zu erreichen.',
+            'ex_how' => 'Jede richtige Antwort bringt dich weiter. Jede Aufgabenart zählt bis zu 1000 Aufgaben (in diesem Fach insgesamt {n}). Übe alle Arten, um „Bereit für die Prüfung“ zu erreichen.',
             'sep' => '.',
     );
     $J['tr'] = array(
@@ -1906,13 +1906,13 @@ function js_text($lang) {
             'goFor' => '도전', 'later' => '나중에', 'notStarted' => '아직 시작 전',
             // 시험(수능): 시험까지의 단계
             'tierExam' => array('warm' => '몸풀기 완료', 'build' => '기초 다지기', 'track' => '순조로운 진행',
-                                'strong' => '상위권 수험생', 'mock' => '모의고사 준비 완료', 'ready' => '수능 준비 완료',
+                                'strong' => '상위권 수험생', 'mock' => '모의고사 준비 완료', 'ready' => '시험 준비 완료',
                                 'top' => '만점권'),
             'ex_stage' => '{m}단계 중 {n}단계', 'ex_toReady' => '「{t}」까지', 'ex_yourRank' => '{name} 준비 단계', 'ex_rankOf' => '{name}',
-            'ex_ranks' => '수능까지', 'ex_levelUp' => '단계 달성!',
-            'ex_allDone' => '모든 단계를 달성했어요. 수능 당일을 맞을 준비가 되었어요!',
+            'ex_ranks' => '시험까지', 'ex_levelUp' => '단계 달성!',
+            'ex_allDone' => '모든 단계를 달성했어요. 시험 당일을 맞을 준비가 되었어요!',
             'ex_moreAfter' => '「{t}」 다음에도 단계가 더 있어요',
-            'ex_how' => '맞힐 때마다 한 걸음씩 나아가요. 문제 유형마다 1000문제까지 세요(이 영역은 모두 {n}문제). 모든 유형을 골고루 풀어 「수능 준비 완료」까지 가세요.',
+            'ex_how' => '맞힐 때마다 한 걸음씩 나아가요. 문제 유형마다 1000문제까지 세요(이 영역은 모두 {n}문제). 모든 유형을 골고루 풀어 「시험 준비 완료」까지 가세요.',
     );
     foreach (mix_texts_js() as $l => $a) if (isset($J[$l])) $J[$l] = array_merge($J[$l], $a);   // 10-question round (inc/mix_text.php)
     foreach (review_texts_js() as $l => $a) if (isset($J[$l])) $J[$l] = array_merge($J[$l], $a);   // review (inc/review_text.php)

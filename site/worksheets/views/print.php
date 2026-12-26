@@ -212,6 +212,12 @@ echo breadcrumb_ld(array(array(T('worksheets'), ''), array($country['name'], $se
     var s = ss[i], ph = parseFloat(getComputedStyle(s).minHeight), f = 1;
     while (s.offsetHeight > ph + 1 && f > 0.72) { f -= 0.04; s.style.setProperty('--fs', f.toFixed(2)); }
   }
+  // on a phone the paper is shown smaller, so the whole width fits the screen (the printed page keeps its size)
+  function fit() {
+    var w = document.documentElement.clientWidth;
+    document.documentElement.style.setProperty('--sz', ss.length && w < 830 ? ((w - 12) / 820).toFixed(3) : 1);
+  }
+  fit(); window.addEventListener('resize', fit);
 })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
