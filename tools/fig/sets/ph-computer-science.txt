@@ -1,0 +1,122 @@
+# TechPro electives in the Philippines (DepEd Strengthened Senior High School Curriculum): Grade 11 Computer Programming (Java), Grade 12 Computer Systems Servicing. Written for these units.
+[grade-11]
+variables-and-primitive-types | cd:java:seq:div | trace
+ pick A sari-sari store program. For which data does {g} fit best? | int = number of eggs in the tray; days until payday | double = price of a kilo of rice; weight of the garlic | boolean = is the store open; has the customer paid | -String = name of the customer; cellphone number
+ fm {a} eggs go into trays of 12. What is <b>{a} % 12</b>? | a = 13..70/1 | x = Eggs left; 0; 12; 1; | f = a%12 | k = {a} eggs; 12 in a tray | no = a%12==0 | e = {Math.floor(a/12)} full trays hold {Math.floor(a/12)*12} eggs. {a} − {Math.floor(a/12)*12} = {x}.
+ line Tap the line that does <b>not compile</b>. => int stock = 24; ¶ double price = 7.50; ¶ *int total = stock * price; ¶ boolean low = stock < 5; ! int times double gives a double. It does not fit into an int without a cast.
+casting-and-ranges | cd:java:div | trace
+ fm {p} pesos are shared by {n} friends. What does <b>{p} / {n}</b> give in Java (int / int)? | p = 50,75,100,125,130,155 | n = 4,6,8 | x = Result; 0; 40; 1; | f = Math.floor(p/n) | k = {p} pesos; {n} friends | e = {n} × {x} = {n*x}. The rest, {p-n*x}, is thrown away by int division.
+ fm A meter shows {d}. What is <b>(int) ({d} + 0.5)</b>? | d = 3.2,4.5,6.4,7.8,9.1,11.6 | x = Result; 0; 15; 1; | f = Math.floor(d+0.5) | k = add 0.5; cut off | e = {d} + 0.5 = {Math.round((d+0.5)*10)/10}. Without its decimals: {x}. So it was rounded.
+ sort The population of the Philippines is over 100 million, that of the world over 8 billion. Does the number fit into an int? | It fits = 115000000; 2000000000; -273 | It does not: use long = 8200000000; 3000000000; Integer.MAX_VALUE + 1L
+the-math-class | vl:rnd:java | random
+ fm A square rice field has {a} m². What does <b>Math.sqrt({a})</b> give for the side in meters? | a = 400,900,1600,2500,3600 | x = Side; 0; 80; 1; m | f = Math.sqrt(a) | k = area {a} m² | e = {x} × {x} = {a}. In Java the result is the double {x}.0.
+ fm Yesterday {a} °C, today {b} °C. What is <b>Math.abs({b} - {a})</b>? | a = 31,33,35 | b = 24,26,27,29 | x = Difference; 0; 15; 1; | f = Math.abs(b-a) | k = {b} − {a} = −{a-b} | e = abs drops the minus sign: {x}.
+ pick What does the call give? Tap all that give {g}. | a double = Math.sqrt(16); Math.pow(2, 5); Math.random() | an int = Math.abs(-9); (int) 4.8 | -a mistake = Math.squareroot(9); math.abs(3)
+objects-and-references | | parts
+ spot refs_ph
+ sort A class or an object? | Class: the plan = Jeepney with route and seats; the file Jeepney.java; what new needs to know | Object: one real thing = the jeep with 22 seats to Antipolo; what new Jeepney(22) hands back; the thing a variable refers to
+ line Tap the line that crashes with a <b>NullPointerException</b>. => Jeepney a = new Jeepney(22); ¶ Jeepney b = null; ¶ a.ride(3); ¶ *b.ride(3); ! b refers to nothing, and nothing cannot ride. | After which line do two variables refer to <b>one</b> object? => Jeepney a = new Jeepney(22); ¶ Jeepney b = new Jeepney(22); ¶ *a = b; ¶ a.ride(5); ! a and b now hold the same reference. The first jeep is lost.
+string-methods | ix:java:sl | list:slice
+ fm How long is the username? <b>"{w}".length()</b> | w = lando,marites,jp_2026,juan.cruz,boss_madam | x = Length; 0; 14; 1; | f = w.length | k = "{w}" | e = Letters, digits, dots and lines all count: {x}.
+ pick String s = "Bagong Taon"; Which calls give {g}? | a String = s.substring(0, 6); s.toUpperCase(); s.trim() | an int = s.length(); s.indexOf("T") | a boolean = s.equals("Bagong"); s.contains("on")
+ line The login always fails. Tap the line with the <b>bug</b>. => String pin = in.nextLine(); ¶ String saved = "2580"; ¶ *if (pin == saved) { ¶   open(); ¶ } ! == asks if it is the same object. For the same text you need pin.equals(saved).
+boolean-expressions-and-if-statements | cd:java:if fl tt:java:1 | trace
+ spot flow_ph
+ line Entrance to a museum, age is 60. Tap the line that <b>runs</b>. => if (age < 13) price = 30; ¶ else if (age < 60) price = 50; ¶ *else price = 40; ! 60 < 13 is false, 60 < 60 is false. The rest goes to else. | Tap the line that must <b>change</b>: 60-year-olds should get the discount. => if (student) discount = 20; ¶ *else if (age > 60) discount = 20; ¶ else discount = 0; ! 60 > 60 is false. It must be >=.
+equivalent-boolean-expressions-and-comparing-objects | tt:java:2 gt:2 | logic:law
+ pick Which mean the same as {g}? | !(paid && packed) = !paid || !packed; at least one of the two is missing | !(rain || wind) = !rain && !wind; neither rain nor wind | !(age >= 18) = age < 18; younger than eighteen
+ sort String a = new String("Cebu"); String b = new String("Cebu"); What does Java say? | true = a.equals(b); a.compareTo(b) == 0; a != b | false = a == b; a.equals("cebu"); a.length() == 5
+while-and-for-loops | cd:java:for:wh vl:rng:java | trace
+ fm You have ₱{s} and save ₱{w} each week until you have ₱{g}. How often does <b>while (savings < goal)</b> run? | s = 0,200,400 | w = 100,200 | g = 1000,1200,1600 | x = Weeks; 0; 18; 1; | f = (g-s)/w | k = start ₱{s}; + ₱{w} a week; goal ₱{g} | e = ₱{g-s} are missing. {g-s} ÷ {w} = {x} rounds.
+ sort Which loop is the better tool? | for: the number is known = print 30 name tags; the 12 months of a year; every index of an array | while: nobody knows how often = ask until the PIN is right; read until the file ends; roll until a six comes
+ line The loop never stops. Tap the line that is <b>wrong</b>. => int n = 10; ¶ while (n > 0) { ¶   System.out.println(n); ¶   *n++; ¶ } ! n goes up and stays above 0. It must be n--.
+string-algorithms-and-nested-loops | cd:java:nest ix:java:sl | trace
+ fm A videoke tournament: {t} teams sing against each other, each pair once. How many rounds of <b>if (i < j)</b> print a pair? | t = 3..9/1 | x = Pairs; 0; 40; 1; | f = t*(t-1)/2 | k = {t} teams | e = {t} × {t-1} ÷ 2 = {x}, because A–B and B–A are the same pair.
+ order Count the letter a in the String s. | int count = 0; > for (int i = 0; i < s.length(); i++) > if (s.substring(i, i + 1).equals("a")) > count++; > return count;
+ line The program should print a triangle of stars. Tap the line that makes a <b>square</b>. => for (int r = 1; r <= 4; r++) { ¶   *for (int c = 1; c <= 4; c++) ¶     System.out.print("*"); ¶   System.out.println(); ¶ } ! For a triangle the inner loop must stop at r: c <= r.
+writing-classes | | parts
+ spot class_ph
+ pick Encapsulation. Which are {g}? | private = the balance of an account; the PIN; a list of past orders | public = the constructor; the method deposit; the method getBalance
+ line Tap the line that makes the account <b>unsafe</b>. => public class Alkansya { ¶   *public double balance; ¶   public void add(double p) { ¶     if (p > 0) balance += p; ¶   } ¶ } ! Everybody could write a.balance = -500. It must be private. | The balance stays 0. Tap the line with the <b>bug</b>. => private double balance; ¶ public Alkansya(double balance) { ¶   *balance = balance; ¶ } ! The parameter is set to itself. It must be this.balance = balance.
+methods-scope-and-static | cd:java:fn | trace
+ sort Is there one for the class, or one in each object? | One for the class (static) = how many tickets were printed in all; the VAT rate; a method like Math.max | One in each object = the seat number of a ticket; the name of a passenger; the method getSeat
+ pick Where can you use a variable that is {g}? | an instance variable = in every method of the class; in the constructor | a local variable = only in its own method; only after its declaration | -nowhere = in another program; before the class exists
+ fm Look: static int next = 100; the constructor does <b>number = next; next++;</b> What number does ticket no. {k} get? | k = 2..15/1 | x = Number; 100; 116; 1; | f = 99+k | k = first ticket: 100 | e = 100 + {k} − 1 = {x}.
+arrays | ix:java ix:java:last cd:java:list | list:zero
+ spot array_ph
+ line int[] kilos = new int[7]; Tap the line that <b>throws an exception</b>. => kilos[0] = 12; ¶ kilos[6] = 9; ¶ *kilos[7] = 4; ¶ kilos[kilos.length - 1] = 3; ! Seven elements have the indexes 0 to 6.
+arraylist | ix:jal ix:jal:last | list
+ spot list_ph
+ line pila is [Ana, Ben, Cil]. Which line makes it <b>[Ben, Cil]</b>? => pila.get(0); ¶ *pila.remove(0); ¶ pila.set(0, "Ben"); ¶ pila.remove(1); ! The person at index 0 leaves. Everybody else moves up.
+ sort Which collection fits? | ArrayList = names in the order of arrival; the same item may come twice; you need “number 3” | HashMap = find the price by the name; a phone book; how often each word occurs
+2d-arrays | ix:java:2d | list:grid
+ spot seats_ph
+ fm int[][] seat = new int[{r}][{c}]; How many seats does the bus have? | r = 6..12/1 | c = 4,5 | x = Seats; 0; 60; 1; | f = r*c | k = {r} rows; {c} in a row | e = {r} × {c} = {x}.
+ line Tap the line that must change so that <b>column 2</b> is added up. => int sum = 0; ¶ for (int r = 0; r < seat.length; r++) ¶   *sum += seat[2][r]; ! The row index comes first. It must be seat[r][2].
+searching-and-sorting | bs:15 srt:bub:5 srt:ins:6 srt:sel:6 | sorting
+ fm Binary search in {n} customer numbers. How many checks at most? | n = 7,15,31,63,127 | x = Checks; 0; 10; 1; | f = Math.log2(n+1) | k = {n} sorted numbers | e = Each check halves what is left. After {x} checks nothing is left.
+ sort May you use binary search? | Yes, it is sorted = the class list by surname; receipts by number; a dictionary | No, sort it first = customers as they arrived; prices as they were typed; a shuffled deck
+recursion | cd:java:rec | trace
+ spot calls_ph
+ line Tap the <b>base case</b>. => static int pow2(int n) { ¶   *if (n == 0) return 1; ¶   return 2 * pow2(n - 1); ¶ } ! Here the method answers without calling itself. | Tap the line that causes a <b>StackOverflowError</b>. => static void count(int n) { ¶   if (n == 0) return; ¶   System.out.println(n); ¶   *count(n + 1); ¶ } ! n grows and never becomes 0. It must be n - 1.
+text-files-wrappers-and-data | cd:java:list | trace
+ spot file_ph
+ pick Which are {g}? | checked: Java makes you catch or declare them = IOException; FileNotFoundException; your own class that extends Exception | unchecked: bugs in the program = NullPointerException; ArithmeticException; NumberFormatException
+ fm The file has the line “suka;{q};{p}”. After split you compute <b>Integer.parseInt(t[1]) * Integer.parseInt(t[2])</b>. What comes out? | q = 2..6/1 | p = 15,18,20,25 | x = Pesos; 0; 160; 1; | f = q*p | k = t[1] = "{q}"; t[2] = "{p}" | e = parseInt turns the texts into ints: {q} × {p} = {x}.
+[grade-12]
+computer-assembly-and-tools | | parts
+ spot tools_ph
+ spot board_ph
+ order Assemble the system unit. | put on the wrist strap > seat the CPU in its socket > fasten the cooler and plug in its fan > press the RAM into its slots > screw the motherboard into the case > connect the power cables > close the case
+ pick 5S in the lab. Which are {g}? | Sort (Seiri) = throw away the dead mouse; keep only the tools for today | Set in order (Seiton) = give each screwdriver its hook; label the drawers | Shine (Seiso) = wipe the bench; sweep up the bits of wire
+units-binary-and-hexadecimal | bin:8 hx:bin hx:dec badd:8 | bits:hex
+ fm You download an ISO file of {g} GB at {s} MB per second. How many seconds? (1 GB = 1,000 MB) | g = 2,4,5,6 | s = 10,20,25,50 | x = Seconds; 0; 600; 10; s | f = g*1000/s | k = {g} GB = {g*1000} MB | e = {g*1000} ÷ {s} = {x} s.
+ fm A MAC address has 12 hexadecimal digits. How many bits do <b>{n}</b> of these digits need? | n = 2..12/1 | x = Bits; 0; 50; 2; | f = n*4 | k = 1 hex digit = 4 bits | e = {n} × 4 = {x}.
+memory-and-storage | bin:6 | parts
+ spot storage_ph
+ sort What does the brownout destroy? | Gone = a letter that was never saved; what lies in RAM; the contents of the cache | Still there = the operating system on the SSD; the firmware in the flash chip; photos on the hard disk
+ fm A flash drive has {g} GB free. A backup of one learner’s folder needs {m} MB. How many folders fit? (1 GB = 1,000 MB) | g = 4,8,16 | m = 200,400,500 | x = Folders; 0; 80; 1; | f = g*1000/m | k = {g*1000} MB free | e = {g*1000} ÷ {m} = {x}.
+ ud You replace the hard disk of a 2014 laptop with an SSD of the same size => starting speed u; noise d; storage space s ! No moving parts: faster and silent, but the size is the same.
+systems-architecture | bin:4 | parts
+ spot cpureg_ph
+ order One fetch–decode–execute cycle | the PC gives the address to the MAR > the PC is raised by one > the instruction comes into the MDR > the control unit decodes it > the ALU does the work
+ fm A CPU runs at {g} GHz. How many million cycles are that in one second? | g = 1.6,2.4,2.9,3.2,3.6 | x = Million; 0; 4000; 100; | f = g*1000 | k = 1 GHz = 1,000 million per second | e = {g} × 1,000 = {x}.
+ ud The fan is full of dust and the CPU becomes 98 °C hot => clock speed, because the CPU protects itself d; temperature after a cleaning d; number of cores s ! It is called thermal throttling. The CPU slows down so that it survives.
+systems-software | | tree
+ order Install an operating system from a flash drive. | back up the owner’s files > write the ISO image to the flash drive > set the boot order in the BIOS/UEFI > start from the flash drive > choose the partition > install the drivers > create the user account
+ sort Is it a job of the operating system or of a utility? | Operating system = share out the memory; run the printer through its driver; ask for your password | Utility = shrink a folder to a ZIP; look for malware; make a copy of the whole disk
+ tree Does the computer show anything on the screen? | Does Windows start? | Does the power light come on? | update the drivers and scan for malware; start from the USB drive and repair the system; check the monitor, the cable and the RAM; check the outlet and the power supply
+ pick You open the BIOS/UEFI setup. Which things can you {g}? | do here = change the boot order; set the date and time; see if the SSD is found | -not do here = install a printer driver; change the wallpaper; write a letter
+networks-and-topologies | nw:reach nw:cut nw:route | network:cut
+ spot topo_ph
+ spot lab_ph
+ sort Peer-to-peer or client-server? | Peer-to-peer = three computers in a small shop; everybody shares own folders; no extra computer needed | Client-server = one login for 40 machines; files are backed up in one place; rules for the whole laboratory
+protocols-and-layers | pk nw:route | network:send
+ spot layers_ph
+ pick Which are used for {g}? | web pages = HTTP; HTTPS | e-mail = SMTP; IMAP; POP3 | addresses and names = DHCP; DNS
+ sort IPv4 or IPv6? | IPv4 = 192.168.10.5; four numbers from 0 to 255; 32 bits | IPv6 = 2001:db8::7; hexadecimal digits and colons; 128 bits
+network-cabling-and-ip-configuration | bin:8 nw:reach | parts
+ spot rj45_ph
+ order Terminate an Ethernet cable. | strip about 2 cm of the jacket > untwist and straighten the pairs > arrange the 8 wires in color order > cut the ends straight > push them into the plug > crimp > check with the LAN tester
+ fm Subnet mask 255.255.255.{m}. How many devices can get an address? | m = 0,128,192,224,240 | x = Hosts; 0; 260; 2; | f = 256-m-2 | k = 256 − {m} = {256-m} addresses | e = The network address and the broadcast address are not for devices: {256-m} − 2 = {x}.
+ pick Which addresses are {g}? | private = 192.168.1.20; 10.4.0.7; 172.20.5.1 | public = 8.8.8.8; 172.40.1.1 | -impossible = 192.168.1.300; 10.0.256.4
+network-servers-and-services | nw:cut | parts
+ spot dhcp_ph
+ pick Who does this job: {g}? | DNS server = turns a name into an IP address; keeps a forward lookup zone | DHCP server = hands out addresses for a lease time; keeps the exclusion range | file server = holds the redirected folders; lets you map drive Z:
+ fm The DHCP scope runs from .{a} to .{b}, and {e} addresses are excluded for printers. How many can be handed out? | a = 50,100 | b = 149,199 | e = 5,10,20 | x = Addresses; 0; 150; 1; | f = b-a+1-e | k = .{a} and .{b} both count | e = {b} − {a} + 1 = {b-a+1}. {b-a+1} − {e} = {x}.
+ zone SSH 22:20; DNS 53:20; HTTP 80:20; HTTPS 443:20; RDP 3389:20 | Which port stays open for <b>Remote Desktop</b>? => RDP 3389 ! Never leave it open to the whole internet without a VPN. | Which port asks <b>which IP belongs to this name</b>? => DNS 53 ! Without it only numbers work. | ends = low; high
+network-security | cz:crack | wheel
+ spot phish_ph
+ pick Which attack is {g}? | aimed at people = a text about a parcel with a link; a caller who asks for the OTP; a “free load” page that wants your login | aimed at machines = trying all passwords; a flood of requests on a server; a worm
+ sort Who should have the right to do it in the school lab? | Administrator = install a program; change the IP address; delete an account | Learner = open the browser; save in the own folder; print two pages
+ ud The lab turns on WPA3 and changes the Wi-Fi password every term => work for an eavesdropper u; number of strangers in the network d; length of the Ethernet cables s ! Encryption protects what goes through the air. Cables stay as they are.
+hardware-troubleshooting-and-maintenance | fl | tree
+ spot job_ph
+ order The six steps of troubleshooting | identify the problem > establish a theory of the cause > test the theory > make a plan and carry it out > check that the whole system works > write down what you found and did
+ pick You open the command line. Which are {g}? | network tools = ping; ipconfig; tracert; nslookup | care for the disk = chkdsk; diskpart | -no commands at all = blower; thermal paste
+ tree Does ping to the router work? | Does ping to 8.8.8.8 work? | Is the cable in and the light on? | the network is fine: test DNS with nslookup; ask the provider or restart the modem; check the IP address with ipconfig; plug it in or change the cable
+philippine-ict-laws-and-ethics | | tree
+ pick Which belong under {g}? | RA 10173, Data Privacy Act = a list of phone numbers lies open at the counter; a school publishes grades with full names | RA 10175, Cybercrime Prevention Act = somebody logs in to another person’s account; a fake page collects card numbers | RA 8293, Intellectual Property Code = a shop installs copied software; a logo is taken from another artist
+ sort You repair a customer’s laptop. Is it all right? | All right = copy the files because she signed for a backup; delete your copy after she has it back; tell her that the license has expired | Not all right = look through her photos; keep a copy just in case; send a friend a screenshot
+ tree Is it your own work? | Did you use pictures or code of others? | Did the owner allow it, or does the license? | name the source and follow the license; it is yours: publish it; use it as the license says; do not use it, ask or choose another
+ ud A shop collects only the name and number of its customers, no birthday and no ID card => data that can be stolen d; work with a data breach d; quality of the repair s ! Collect only what you need: the Data Privacy Act calls this proportionality.

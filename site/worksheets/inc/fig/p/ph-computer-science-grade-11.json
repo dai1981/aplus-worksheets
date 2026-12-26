@@ -1,0 +1,1437 @@
+{
+ "w": "en-ph-cs",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "us",
+  "cur": "₱"
+ },
+ "u": {
+  "variables-and-primitive-types": {
+   "q": [
+    "s:0",
+    "cd:java:seq:div",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "pick",
+     "q": "A sari-sari store program. For which data does {g} fit best?",
+     "g": {
+      "int": [
+       "number of eggs in the tray",
+       "days until payday"
+      ],
+      "double": [
+       "price of a kilo of rice",
+       "weight of the garlic"
+      ],
+      "boolean": [
+       "is the store open",
+       "has the customer paid"
+      ],
+      "String": [
+       "name of the customer",
+       "cellphone number"
+      ]
+     },
+     "ask": [
+      "int",
+      "double",
+      "boolean"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "{a} eggs go into trays of 12. What is <b>{a} % 12</b>?",
+     "v": {
+      "a": [
+       13,
+       70,
+       1
+      ]
+     },
+     "x": [
+      "Eggs left",
+      0,
+      12,
+      1,
+      ""
+     ],
+     "f": "a%12",
+     "k2": [
+      "{a} eggs",
+      "12 in a tray"
+     ],
+     "no": "a%12==0",
+     "e": "{Math.floor(a/12)} full trays hold {Math.floor(a/12)*12} eggs. {a} − {Math.floor(a/12)*12} = {x}."
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the line that does <b>not compile</b>.",
+       [
+        "int stock = 24;",
+        "double price = 7.50;",
+        "int total = stock * price;",
+        "boolean low = stock < 5;"
+       ],
+       2,
+       "int times double gives a double. It does not fit into an int without a cast."
+      ]
+     ]
+    }
+   ]
+  },
+  "casting-and-ranges": {
+   "q": [
+    "s:0",
+    "cd:java:div",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "fm",
+     "q": "{p} pesos are shared by {n} friends. What does <b>{p} / {n}</b> give in Java (int / int)?",
+     "v": {
+      "p": [
+       50,
+       75,
+       100,
+       125,
+       130,
+       155
+      ],
+      "n": [
+       4,
+       6,
+       8,
+       8
+      ]
+     },
+     "x": [
+      "Result",
+      0,
+      40,
+      1,
+      ""
+     ],
+     "f": "Math.floor(p/n)",
+     "k2": [
+      "{p} pesos",
+      "{n} friends"
+     ],
+     "e": "{n} × {x} = {n*x}. The rest, {p-n*x}, is thrown away by int division."
+    },
+    {
+     "k": "fm",
+     "q": "A meter shows {d}. What is <b>(int) ({d} + 0.5)</b>?",
+     "v": {
+      "d": [
+       3.2,
+       4.5,
+       6.4,
+       7.8,
+       9.1,
+       11.6
+      ]
+     },
+     "x": [
+      "Result",
+      0,
+      15,
+      1,
+      ""
+     ],
+     "f": "Math.floor(d+0.5)",
+     "k2": [
+      "add 0.5",
+      "cut off"
+     ],
+     "e": "{d} + 0.5 = {Math.round((d+0.5)*10)/10}. Without its decimals: {x}. So it was rounded."
+    },
+    {
+     "k": "sort",
+     "q": "The population of the Philippines is over 100 million, that of the world over 8 billion. Does the number fit into an int?",
+     "l": [
+      "It fits",
+      [
+       "115000000",
+       "2000000000",
+       "-273"
+      ]
+     ],
+     "r": [
+      "It does not: use long",
+      [
+       "8200000000",
+       "3000000000",
+       "Integer.MAX_VALUE + 1L"
+      ]
+     ]
+    }
+   ]
+  },
+  "the-math-class": {
+   "q": [
+    "s:0",
+    "vl:rnd:java",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "random",
+   "d": [
+    {
+     "k": "fm",
+     "q": "A square rice field has {a} m². What does <b>Math.sqrt({a})</b> give for the side in meters?",
+     "v": {
+      "a": [
+       400,
+       900,
+       1600,
+       2500,
+       3600
+      ]
+     },
+     "x": [
+      "Side",
+      0,
+      80,
+      1,
+      "m"
+     ],
+     "f": "Math.sqrt(a)",
+     "k2": [
+      "area {a} m²"
+     ],
+     "e": "{x} × {x} = {a}. In Java the result is the double {x}.0."
+    },
+    {
+     "k": "fm",
+     "q": "Yesterday {a} °C, today {b} °C. What is <b>Math.abs({b} - {a})</b>?",
+     "v": {
+      "a": [
+       31,
+       33,
+       35,
+       35
+      ],
+      "b": [
+       24,
+       26,
+       27,
+       29
+      ]
+     },
+     "x": [
+      "Difference",
+      0,
+      15,
+      1,
+      ""
+     ],
+     "f": "Math.abs(b-a)",
+     "k2": [
+      "{b} − {a} = −{a-b}"
+     ],
+     "e": "abs drops the minus sign: {x}."
+    },
+    {
+     "k": "pick",
+     "q": "What does the call give? Tap all that give {g}.",
+     "g": {
+      "a double": [
+       "Math.sqrt(16)",
+       "Math.pow(2, 5)",
+       "Math.random()"
+      ],
+      "an int": [
+       "Math.abs(-9)",
+       "(int) 4.8"
+      ],
+      "a mistake": [
+       "Math.squareroot(9)",
+       "math.abs(3)"
+      ]
+     },
+     "ask": [
+      "a double",
+      "an int"
+     ]
+    }
+   ]
+  },
+  "objects-and-references": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "refs_ph"
+    },
+    {
+     "k": "sort",
+     "q": "A class or an object?",
+     "l": [
+      "Class: the plan",
+      [
+       "Jeepney with route and seats",
+       "the file Jeepney.java",
+       "what new needs to know"
+      ]
+     ],
+     "r": [
+      "Object: one real thing",
+      [
+       "the jeep with 22 seats to Antipolo",
+       "what new Jeepney(22) hands back",
+       "the thing a variable refers to"
+      ]
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the line that crashes with a <b>NullPointerException</b>.",
+       [
+        "Jeepney a = new Jeepney(22);",
+        "Jeepney b = null;",
+        "a.ride(3);",
+        "b.ride(3);"
+       ],
+       3,
+       "b refers to nothing, and nothing cannot ride."
+      ],
+      [
+       "After which line do two variables refer to <b>one</b> object?",
+       [
+        "Jeepney a = new Jeepney(22);",
+        "Jeepney b = new Jeepney(22);",
+        "a = b;",
+        "a.ride(5);"
+       ],
+       2,
+       "a and b now hold the same reference. The first jeep is lost."
+      ]
+     ]
+    }
+   ]
+  },
+  "string-methods": {
+   "q": [
+    "s:0",
+    "ix:java:sl",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "list:slice",
+   "d": [
+    {
+     "k": "fm",
+     "q": "How long is the username? <b>\"{w}\".length()</b>",
+     "v": {
+      "w": [
+       "lando",
+       "marites",
+       "jp_2026",
+       "juan.cruz",
+       "boss_madam"
+      ]
+     },
+     "x": [
+      "Length",
+      0,
+      14,
+      1,
+      ""
+     ],
+     "f": "w.length",
+     "k2": [
+      "\"{w}\""
+     ],
+     "e": "Letters, digits, dots and lines all count: {x}."
+    },
+    {
+     "k": "pick",
+     "q": "String s = \"Bagong Taon\"; Which calls give {g}?",
+     "g": {
+      "a String": [
+       "s.substring(0, 6)",
+       "s.toUpperCase()",
+       "s.trim()"
+      ],
+      "an int": [
+       "s.length()",
+       "s.indexOf(\"T\")"
+      ],
+      "a boolean": [
+       "s.equals(\"Bagong\")",
+       "s.contains(\"on\")"
+      ]
+     }
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "The login always fails. Tap the line with the <b>bug</b>.",
+       [
+        "String pin = in.nextLine();",
+        "String saved = \"2580\";",
+        "if (pin == saved) {",
+        "  open();",
+        "}"
+       ],
+       2,
+       "== asks if it is the same object. For the same text you need pin.equals(saved)."
+      ]
+     ]
+    }
+   ]
+  },
+  "boolean-expressions-and-if-statements": {
+   "q": [
+    "s:0",
+    "cd:java:if",
+    "fl",
+    "tt:java:1",
+    "s:1"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "flow_ph"
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Entrance to a museum, age is 60. Tap the line that <b>runs</b>.",
+       [
+        "if (age < 13) price = 30;",
+        "else if (age < 60) price = 50;",
+        "else price = 40;"
+       ],
+       2,
+       "60 < 13 is false, 60 < 60 is false. The rest goes to else."
+      ],
+      [
+       "Tap the line that must <b>change</b>: 60-year-olds should get the discount.",
+       [
+        "if (student) discount = 20;",
+        "else if (age > 60) discount = 20;",
+        "else discount = 0;"
+       ],
+       1,
+       "60 > 60 is false. It must be >=."
+      ]
+     ]
+    }
+   ]
+  },
+  "equivalent-boolean-expressions-and-comparing-objects": {
+   "q": [
+    "s:0",
+    "tt:java:2",
+    "gt:2",
+    "s:1"
+   ],
+   "lab": "logic:law",
+   "d": [
+    {
+     "k": "pick",
+     "e": {
+      "(paid && packed)": "!paid || !packed; at least one of the two is missing",
+      "(rain || wind)": "!rain && !wind; neither rain nor wind",
+      "(age >= 18)": "age < 18; younger than eighteen"
+     },
+     "q": "Which mean the same as {g}?",
+     "g": {}
+    },
+    {
+     "k": "sort",
+     "q": "String a = new String(\"Cebu\"); String b = new String(\"Cebu\"); What does Java say?",
+     "l": [
+      "true",
+      [
+       "a.equals(b)",
+       "a.compareTo(b) == 0",
+       "a != b"
+      ]
+     ],
+     "r": [
+      "false",
+      [
+       "a == b",
+       "a.equals(\"cebu\")",
+       "a.length() == 5"
+      ]
+     ]
+    }
+   ]
+  },
+  "while-and-for-loops": {
+   "q": [
+    "s:0",
+    "cd:java:for:wh",
+    "vl:rng:java",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "fm",
+     "q": "You have ₱{s} and save ₱{w} each week until you have ₱{g}. How often does <b>while (savings < goal)</b> run?",
+     "v": {
+      "s": [
+       0,
+       200,
+       400,
+       400
+      ],
+      "w": [
+       100,
+       200
+      ],
+      "g": [
+       1000,
+       1200,
+       1600,
+       1600
+      ]
+     },
+     "x": [
+      "Weeks",
+      0,
+      18,
+      1,
+      ""
+     ],
+     "f": "(g-s)/w",
+     "k2": [
+      "start ₱{s}",
+      "+ ₱{w} a week",
+      "goal ₱{g}"
+     ],
+     "e": "₱{g-s} are missing. {g-s} ÷ {w} = {x} rounds."
+    },
+    {
+     "k": "sort",
+     "q": "Which loop is the better tool?",
+     "l": [
+      "for: the number is known",
+      [
+       "print 30 name tags",
+       "the 12 months of a year",
+       "every index of an array"
+      ]
+     ],
+     "r": [
+      "while: nobody knows how often",
+      [
+       "ask until the PIN is right",
+       "read until the file ends",
+       "roll until a six comes"
+      ]
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "The loop never stops. Tap the line that is <b>wrong</b>.",
+       [
+        "int n = 10;",
+        "while (n > 0) {",
+        "  System.out.println(n);",
+        "  n++;",
+        "}"
+       ],
+       3,
+       "n goes up and stays above 0. It must be n--."
+      ]
+     ]
+    }
+   ]
+  },
+  "string-algorithms-and-nested-loops": {
+   "q": [
+    "s:0",
+    "cd:java:nest",
+    "ix:java:sl",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "fm",
+     "q": "A videoke tournament: {t} teams sing against each other, each pair once. How many rounds of <b>if (i < j)</b> print a pair?",
+     "v": {
+      "t": [
+       3,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "Pairs",
+      0,
+      40,
+      1,
+      ""
+     ],
+     "f": "t*(t-1)/2",
+     "k2": [
+      "{t} teams"
+     ],
+     "e": "{t} × {t-1} ÷ 2 = {x}, because A–B and B–A are the same pair."
+    },
+    {
+     "k": "order",
+     "q": "Count the letter a in the String s.",
+     "i": [
+      "int count = 0;",
+      "for (int i = 0; i < s.length(); i++)",
+      "if (s.substring(i, i + 1).equals(\"a\"))",
+      "count++;",
+      "return count;"
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "The program should print a triangle of stars. Tap the line that makes a <b>square</b>.",
+       [
+        "for (int r = 1; r <= 4; r++) {",
+        "  for (int c = 1; c <= 4; c++)",
+        "    System.out.print(\"*\");",
+        "  System.out.println();",
+        "}"
+       ],
+       1,
+       "For a triangle the inner loop must stop at r: c <= r."
+      ]
+     ]
+    }
+   ]
+  },
+  "writing-classes": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "class_ph"
+    },
+    {
+     "k": "pick",
+     "q": "Encapsulation. Which are {g}?",
+     "g": {
+      "private": [
+       "the balance of an account",
+       "the PIN",
+       "a list of past orders"
+      ],
+      "public": [
+       "the constructor",
+       "the method deposit",
+       "the method getBalance"
+      ]
+     }
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the line that makes the account <b>unsafe</b>.",
+       [
+        "public class Alkansya {",
+        "  public double balance;",
+        "  public void add(double p) {",
+        "    if (p > 0) balance += p;",
+        "  }",
+        "}"
+       ],
+       1,
+       "Everybody could write a.balance = -500. It must be private."
+      ],
+      [
+       "The balance stays 0. Tap the line with the <b>bug</b>.",
+       [
+        "private double balance;",
+        "public Alkansya(double balance) {",
+        "  balance = balance;",
+        "}"
+       ],
+       2,
+       "The parameter is set to itself. It must be this.balance = balance."
+      ]
+     ]
+    }
+   ]
+  },
+  "methods-scope-and-static": {
+   "q": [
+    "s:0",
+    "cd:java:fn",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "sort",
+     "q": "Is there one for the class, or one in each object?",
+     "l": [
+      "One for the class (static)",
+      [
+       "how many tickets were printed in all",
+       "the VAT rate",
+       "a method like Math.max"
+      ]
+     ],
+     "r": [
+      "One in each object",
+      [
+       "the seat number of a ticket",
+       "the name of a passenger",
+       "the method getSeat"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Where can you use a variable that is {g}?",
+     "g": {
+      "an instance variable": [
+       "in every method of the class",
+       "in the constructor"
+      ],
+      "a local variable": [
+       "only in its own method",
+       "only after its declaration"
+      ],
+      "nowhere": [
+       "in another program",
+       "before the class exists"
+      ]
+     },
+     "ask": [
+      "an instance variable",
+      "a local variable"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "Look: static int next = 100; the constructor does <b>number = next; next++;</b> What number does ticket no. {k} get?",
+     "v": {},
+     "k2": [
+      "first ticket: 100"
+     ],
+     "x": [
+      "Number",
+      100,
+      116,
+      1,
+      ""
+     ],
+     "f": "99+k",
+     "e": "100 + {k} − 1 = {x}."
+    }
+   ]
+  },
+  "arrays": {
+   "q": [
+    "s:0",
+    "ix:java",
+    "ix:java:last",
+    "cd:java:list",
+    "s:1"
+   ],
+   "lab": "list:zero",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "array_ph"
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "int[] kilos = new int[7]; Tap the line that <b>throws an exception</b>.",
+       [
+        "kilos[0] = 12;",
+        "kilos[6] = 9;",
+        "kilos[7] = 4;",
+        "kilos[kilos.length - 1] = 3;"
+       ],
+       2,
+       "Seven elements have the indexes 0 to 6."
+      ]
+     ]
+    }
+   ]
+  },
+  "arraylist": {
+   "q": [
+    "s:0",
+    "ix:jal",
+    "ix:jal:last",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "list",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "list_ph"
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "pila is [Ana, Ben, Cil]. Which line makes it <b>[Ben, Cil]</b>?",
+       [
+        "pila.get(0);",
+        "pila.remove(0);",
+        "pila.set(0, \"Ben\");",
+        "pila.remove(1);"
+       ],
+       1,
+       "The person at index 0 leaves. Everybody else moves up."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Which collection fits?",
+     "l": [
+      "ArrayList",
+      [
+       "names in the order of arrival",
+       "the same item may come twice",
+       "you need “number 3”"
+      ]
+     ],
+     "r": [
+      "HashMap",
+      [
+       "find the price by the name",
+       "a phone book",
+       "how often each word occurs"
+      ]
+     ]
+    }
+   ]
+  },
+  "2d-arrays": {
+   "q": [
+    "s:0",
+    "ix:java:2d",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "list:grid",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "seats_ph"
+    },
+    {
+     "k": "fm",
+     "q": "int[][] seat = new int[{r}][{c}]; How many seats does the bus have?",
+     "v": {
+      "r": [
+       6,
+       12,
+       1
+      ],
+      "c": [
+       4,
+       5
+      ]
+     },
+     "x": [
+      "Seats",
+      0,
+      60,
+      1,
+      ""
+     ],
+     "f": "r*c",
+     "k2": [
+      "{r} rows",
+      "{c} in a row"
+     ],
+     "e": "{r} × {c} = {x}."
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the line that must change so that <b>column 2</b> is added up.",
+       [
+        "int sum = 0;",
+        "for (int r = 0; r < seat.length; r++)",
+        "  sum += seat[2][r];"
+       ],
+       2,
+       "The row index comes first. It must be seat[r][2]."
+      ]
+     ]
+    }
+   ]
+  },
+  "searching-and-sorting": {
+   "q": [
+    "s:0",
+    "bs:15",
+    "srt:bub:5",
+    "srt:ins:6",
+    "srt:sel:6",
+    "s:1"
+   ],
+   "lab": "sorting",
+   "d": [
+    {
+     "k": "fm",
+     "q": "Binary search in {n} customer numbers. How many checks at most?",
+     "v": {
+      "n": [
+       7,
+       15,
+       31,
+       63,
+       127
+      ]
+     },
+     "x": [
+      "Checks",
+      0,
+      10,
+      1,
+      ""
+     ],
+     "f": "Math.log2(n+1)",
+     "k2": [
+      "{n} sorted numbers"
+     ],
+     "e": "Each check halves what is left. After {x} checks nothing is left."
+    },
+    {
+     "k": "sort",
+     "q": "May you use binary search?",
+     "l": [
+      "Yes, it is sorted",
+      [
+       "the class list by surname",
+       "receipts by number",
+       "a dictionary"
+      ]
+     ],
+     "r": [
+      "No, sort it first",
+      [
+       "customers as they arrived",
+       "prices as they were typed",
+       "a shuffled deck"
+      ]
+     ]
+    }
+   ]
+  },
+  "recursion": {
+   "q": [
+    "s:0",
+    "cd:java:rec",
+    "s:1"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "calls_ph"
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Tap the <b>base case</b>.",
+       [
+        "static int pow2(int n) {",
+        "  if (n == 0) return 1;",
+        "  return 2 * pow2(n - 1);",
+        "}"
+       ],
+       1,
+       "Here the method answers without calling itself."
+      ],
+      [
+       "Tap the line that causes a <b>StackOverflowError</b>.",
+       [
+        "static void count(int n) {",
+        "  if (n == 0) return;",
+        "  System.out.println(n);",
+        "  count(n + 1);",
+        "}"
+       ],
+       3,
+       "n grows and never becomes 0. It must be n - 1."
+      ]
+     ]
+    }
+   ]
+  },
+  "text-files-wrappers-and-data": {
+   "q": [
+    "s:0",
+    "cd:java:list",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "file_ph"
+    },
+    {
+     "k": "pick",
+     "q": "Which are {g}?",
+     "g": {
+      "checked: Java makes you catch or declare them": [
+       "IOException",
+       "FileNotFoundException",
+       "your own class that extends Exception"
+      ],
+      "unchecked: bugs in the program": [
+       "NullPointerException",
+       "ArithmeticException",
+       "NumberFormatException"
+      ]
+     }
+    },
+    {
+     "k": "fm",
+     "q": "The file has the line “suka;{q};{p}”. After split you compute <b>Integer.parseInt(t[1]) * Integer.parseInt(t[2])</b>. What comes out?",
+     "v": {
+      "q": [
+       2,
+       6,
+       1
+      ],
+      "p": [
+       15,
+       18,
+       20,
+       25
+      ]
+     },
+     "x": [
+      "Pesos",
+      0,
+      160,
+      1,
+      ""
+     ],
+     "f": "q*p",
+     "k2": [
+      "t[1] = \"{q}\"",
+      "t[2] = \"{p}\""
+     ],
+     "e": "parseInt turns the texts into ints: {q} × {p} = {x}."
+    }
+   ]
+  }
+ },
+ "p": {
+  "refs_ph": {
+   "t": "Three variables, two objects",
+   "b": "",
+   "p": [
+    [
+     "obj",
+     "first object",
+     "was made by the first new",
+     "<rect x='214' y='22' width='124' height='70' rx='10' fill='#ffe7bd' stroke='#2b3a33' stroke-width='2.4'/><text x='276' y='44' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>Jeep</text><text x='276' y='68' font-size='11.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>route \"Antipolo\"</text>",
+     276,
+     108
+    ],
+    [
+     "ob2",
+     "second object",
+     "has the same content, but it is another object",
+     "<rect x='214' y='140' width='124' height='70' rx='10' fill='#ffe7bd' stroke='#2b3a33' stroke-width='2.4'/><text x='276' y='162' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>Jeep</text><text x='276' y='186' font-size='11.5' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>route \"Antipolo\"</text>",
+     276,
+     226
+    ],
+    [
+     "a",
+     "variable a",
+     "refers to the first object",
+     "<rect x='16' y='22' width='74' height='36' rx='5' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.2'/><text x='53' y='41' font-size='16' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>a</text><path d='M92,40H206M196,33L207,40L196,47' fill='none' stroke='#2f8f5b' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round' />",
+     30,
+     14
+    ],
+    [
+     "b",
+     "variable b",
+     "was set with b = a, so a == b is true",
+     "<rect x='16' y='86' width='74' height='36' rx='5' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='53' y='105' font-size='16' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>b</text><path d='M92,104L206,66M193,62L207,65L198,76' fill='none' stroke='#5b9bd5' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round' />",
+     30,
+     134
+    ],
+    [
+     "c",
+     "variable c",
+     "refers to its own object: a == c is false, a.equals(c) may be true",
+     "<rect x='16' y='158' width='74' height='36' rx='5' fill='#e9def4' stroke='#2b3a33' stroke-width='2.2'/><text x='53' y='177' font-size='16' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>c</text><path d='M92,176H206M196,169L207,176L196,183' fill='none' stroke='#8a5aa8' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round' />",
+     30,
+     206
+    ]
+   ]
+  },
+  "flow_ph": {
+   "t": "A flowchart: how long until the senior discount?",
+   "b": "<path d='M180,42V56M174,50L180,56L186,50' fill='none' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><path d='M180,92V106M174,100L180,106L186,100' fill='none' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><path d='M180,142V156M174,150L180,156L186,150' fill='none' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><path d='M126,184H60V52M54,60L60,52L66,60' fill='none' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><text x='104' y='174' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>No</text>",
+   "p": [
+    [
+     "ter",
+     "oval",
+     "is the start or the end",
+     "<rect x='134' y='10' width='92' height='32' rx='16' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.4'/><text x='180' y='27' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Start</text>",
+     262,
+     26
+    ],
+    [
+     "io",
+     "parallelogram",
+     "means input or output, in Java a Scanner or println",
+     "<path d='M128,58H246L232,92H114Z' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><text x='180' y='76' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>INPUT age</text>",
+     300,
+     76
+    ],
+    [
+     "pro",
+     "rectangle",
+     "is a statement such as an assignment",
+     "<rect x='116' y='108' width='128' height='34' rx='0' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.4'/><text x='180' y='126' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>left = 60 − age</text>",
+     300,
+     126
+    ],
+    [
+     "dec",
+     "diamond",
+     "becomes an if or a loop condition",
+     "<path d='M180,158L234,184L180,210L126,184Z' fill='#f7b5a6' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><text x='180' y='185' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>left &gt; 0?</text>",
+     262,
+     198
+    ],
+    [
+     "sub",
+     "arrow",
+     "shows what comes next",
+     "<path d='M234,184H282' fill='none' stroke='#2b3a33' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M274,178L282,184L274,190' fill='none' stroke='#2b3a33' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><text x='256' y='174' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Yes</text><ellipse cx='260' cy='184' rx='26' ry='12' fill='transparent'/>",
+     316,
+     184
+    ]
+   ]
+  },
+  "class_ph": {
+   "t": "A class for the tindahan",
+   "b": "<rect x='4' y='4' width='352' height='232' rx='8' fill='#f6f8fb' stroke='#2b3a33' stroke-width='2'/><text x='12' y='226' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>}</text>",
+   "p": [
+    [
+     "hed",
+     "class header",
+     "gives the blueprint its name",
+     "<rect x='8' y='8' width='188' height='22' rx='4' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.6'/><text x='14' y='21' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>public class Paninda {</text>",
+     236,
+     18
+    ],
+    [
+     "ins",
+     "instance variables",
+     "are different in every object and hidden by private",
+     "<rect x='26' y='32' width='186' height='38' rx='4' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.6'/><text x='32' y='45' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>private String name;</text><text x='32' y='62' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>private int stock;</text>",
+     290,
+     50
+    ],
+    [
+     "con",
+     "constructor",
+     "runs once when new makes the object",
+     "<rect x='26' y='74' width='256' height='38' rx='4' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.6'/><text x='32' y='87' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>public Paninda(String n, int s)</text><text x='32' y='104' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>{ name = n; stock = s; }</text>",
+     320,
+     92
+    ],
+    [
+     "acc",
+     "accessor (getter)",
+     "answers a question and changes nothing",
+     "<rect x='26' y='116' width='230' height='38' rx='4' fill='#f7b5a6' stroke='#2b3a33' stroke-width='1.6'/><text x='32' y='129' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>public int getStock()</text><text x='32' y='146' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>{ return stock; }</text>",
+     306,
+     134
+    ],
+    [
+     "mut",
+     "mutator",
+     "changes the object, but only if the rule allows it",
+     "<rect x='26' y='158' width='268' height='54' rx='4' fill='#d9b8ec' stroke='#2b3a33' stroke-width='1.6'/><text x='32' y='171' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>public void sell(int n) {</text><text x='32' y='188' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>  if (n &lt;= stock) stock -= n;</text><text x='32' y='205' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>}</text>",
+     326,
+     186
+    ]
+   ]
+  },
+  "array_ph": {
+   "t": "int[] fare = {13, 15, 13, 20, 25};",
+   "b": "<text x='180' y='44' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#1a3f63' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>int[] fare = {13, 15, 13, 20, 25};</text>",
+   "p": [
+    [
+     "idx",
+     "indexes",
+     "run from 0 to length − 1",
+     "<rect x='56' y='66' width='250' height='24' rx='3' fill='#e6e3dc' stroke='#2b3a33' stroke-width='1.6'/><text x='81' y='79' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#59656e' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>0</text><text x='131' y='79' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#59656e' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>1</text><text x='181' y='79' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#59656e' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>2</text><text x='231' y='79' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#59656e' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>3</text><text x='281' y='79' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#59656e' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>4</text>",
+     328,
+     78
+    ],
+    [
+     "fir",
+     "fare[0]",
+     "is the first element",
+     "<rect x='56' y='92' width='50' height='50' rx='0' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/><text x='81' y='118' font-size='18' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>13</text>",
+     28,
+     118
+    ],
+    [
+     "mid",
+     "fare[3]",
+     "is the fourth element",
+     "<rect x='106' y='92' width='100' height='50' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.4'/><text x='131' y='118' font-size='18' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>15</text><text x='181' y='118' font-size='18' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>13</text><rect x='206' y='92' width='50' height='50' rx='0' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.2'/><text x='231' y='118' font-size='18' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>20</text>",
+     231,
+     160
+    ],
+    [
+     "las",
+     "fare[fare.length - 1]",
+     "is always the last element",
+     "<rect x='256' y='92' width='50' height='50' rx='0' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='281' y='118' font-size='18' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>25</text>",
+     292,
+     178
+    ],
+    [
+     "out",
+     "fare[5]",
+     "does not exist: ArrayIndexOutOfBoundsException",
+     "<rect x='310' y='92' width='44' height='50' rx='0' fill='#fff' stroke='#b03a1e' stroke-width='2'/><text x='332' y='118' font-size='20' font-weight='700' fill='#b03a1e' text-anchor='middle' dominant-baseline='central'>?</text>",
+     332,
+     200
+    ]
+   ]
+  },
+  "list_ph": {
+   "t": "ArrayList&lt;String&gt; pila",
+   "b": "<text x='20' y='30' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#1a3f63' text-anchor='start' dominant-baseline='central' xml:space='preserve'>pila.add(1, \"Ben\");</text><rect x='30' y='92' width='50' height='46' rx='5' fill='#fff' stroke='#2b3a33' stroke-width='2'/><text x='55' y='116' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>Ana</text><path d='M112,60V84M106,76L112,86L118,76' fill='none' stroke='#8a4500' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "new",
+     "index 1 after the call",
+     "belongs to the newcomer",
+     "<rect x='84' y='92' width='50' height='46' rx='5' fill='#ffd89a' stroke='#2b3a33' stroke-width='2'/><text x='109' y='116' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>Ben</text>",
+     112,
+     50
+    ],
+    [
+     "mov",
+     "elements that moved",
+     "have an index that is one higher than before",
+     "<rect x='138' y='92' width='50' height='46' rx='5' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2'/><text x='163' y='116' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>Cil</text><rect x='192' y='92' width='50' height='46' rx='5' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2'/><text x='217' y='116' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>Dan</text><path d='M140,150C150,162 164,162 172,150M194,150C204,162 218,162 226,150' fill='none' stroke='#5b9bd5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' />",
+     190,
+     176
+    ],
+    [
+     "siz",
+     "pila.size()",
+     "is a method, not .length: now 4",
+     "<rect x='262' y='92' width='80' height='46' rx='5' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2'/><text x='302' y='116' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>size 4</text>",
+     302,
+     152
+    ],
+    [
+     "typ",
+     "&lt;String&gt;",
+     "tells which kind of object may be inside",
+     "<rect x='90' y='196' width='180' height='30' rx='5' fill='#e9def4' stroke='#2b3a33' stroke-width='1.8'/><text x='180' y='212' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>ArrayList&lt;String&gt;</text>",
+     306,
+     212
+    ]
+   ]
+  },
+  "seats_ph": {
+   "t": "int[][] seat: 1 = taken, 0 = free",
+   "b": "<rect x='96' y='56' width='42' height='36' rx='5' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='117' y='75' font-size='16' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>1</text><rect x='142' y='56' width='42' height='36' rx='5' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='163' y='75' font-size='16' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>1</text><rect x='188' y='56' width='42' height='36' rx='5' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='209' y='75' font-size='16' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>0</text><rect x='96' y='136' width='42' height='36' rx='5' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='117' y='155' font-size='16' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>1</text><rect x='188' y='136' width='42' height='36' rx='5' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='209' y='155' font-size='16' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>0</text><rect x='96' y='176' width='42' height='36' rx='5' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='117' y='195' font-size='16' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>1</text><rect x='142' y='176' width='42' height='36' rx='5' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='163' y='195' font-size='16' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>1</text><rect x='188' y='176' width='42' height='36' rx='5' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='209' y='195' font-size='16' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>1</text>",
+   "p": [
+    [
+     "row",
+     "row seat[1]",
+     "is itself an array with four values",
+     "<rect x='96' y='96' width='42' height='36' rx='5' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.8'/><text x='117' y='115' font-size='16' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>0</text><rect x='142' y='96' width='42' height='36' rx='5' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.8'/><text x='163' y='115' font-size='16' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>1</text><rect x='188' y='96' width='42' height='36' rx='5' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.8'/><text x='209' y='115' font-size='16' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>1</text><text x='62' y='114' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>[1]</text>",
+     30,
+     114
+    ],
+    [
+     "col",
+     "column 3",
+     "is visited when only the row index changes",
+     "<rect x='234' y='56' width='42' height='36' rx='5' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.8'/><text x='255' y='75' font-size='16' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>1</text><rect x='234' y='136' width='42' height='36' rx='5' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.8'/><text x='255' y='155' font-size='16' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>1</text><rect x='234' y='176' width='42' height='36' rx='5' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.8'/><text x='255' y='195' font-size='16' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>0</text><rect x='234' y='96' width='42' height='36' rx='5' fill='#e6d9c0' stroke='#2b3a33' stroke-width='1.8'/><text x='255' y='115' font-size='16' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>1</text><text x='255' y='40' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>[3]</text>",
+     306,
+     60
+    ],
+    [
+     "one",
+     "seat[2][1]",
+     "is in the third row and the second column",
+     "<rect x='142' y='136' width='42' height='36' rx='5' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/><text x='163' y='155' font-size='16' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>0</text>",
+     62,
+     156
+    ],
+    [
+     "rws",
+     "seat.length",
+     "is 4, the number of rows",
+     "<rect x='288' y='116' width='62' height='26' rx='5' fill='#e9def4' stroke='#2b3a33' stroke-width='1.8'/><text x='319' y='130' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>4 rows</text>",
+     319,
+     158
+    ],
+    [
+     "cls",
+     "seat[0].length",
+     "is the number of columns",
+     "<rect x='152' y='218' width='90' height='20' rx='5' fill='#f7b5a6' stroke='#2b3a33' stroke-width='1.8'/><text x='197' y='229' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>4 columns</text>",
+     284,
+     228
+    ]
+   ]
+  },
+  "calls_ph": {
+   "t": "sum(3) = 3 + sum(2) …",
+   "b": "<path d='M92,40V226H276V40' fill='none' stroke='#2b3a33' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "mai",
+     "sum(3)",
+     "was called first and must wait the longest",
+     "<rect x='100' y='184' width='168' height='36' rx='4' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/><text x='110' y='203' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>sum(3)</text><text x='258' y='203' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#59656e' text-anchor='end' dominant-baseline='central' xml:space='preserve'>3 + ?</text>",
+     52,
+     204
+    ],
+    [
+     "two",
+     "sum(2)",
+     "waits for sum(1)",
+     "<rect x='100' y='144' width='168' height='36' rx='4' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='110' y='163' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>sum(2)</text><text x='258' y='163' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#59656e' text-anchor='end' dominant-baseline='central' xml:space='preserve'>2 + ?</text>",
+     52,
+     164
+    ],
+    [
+     "one",
+     "sum(1)",
+     "waits for the base case",
+     "<rect x='100' y='104' width='168' height='36' rx='4' fill='#e9def4' stroke='#2b3a33' stroke-width='2.2'/><text x='110' y='123' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>sum(1)</text><text x='258' y='123' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#59656e' text-anchor='end' dominant-baseline='central' xml:space='preserve'>1 + ?</text>",
+     52,
+     124
+    ],
+    [
+     "bas",
+     "sum(0)",
+     "is the base case: it returns 0 and calls nobody",
+     "<rect x='100' y='64' width='168' height='36' rx='4' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.2'/><text x='110' y='83' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>sum(0)</text><text x='258' y='83' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#59656e' text-anchor='end' dominant-baseline='central' xml:space='preserve'>0</text>",
+     318,
+     84
+    ],
+    [
+     "res",
+     "result",
+     "comes back to the bottom at last: 6",
+     "<rect x='292' y='184' width='56' height='36' rx='18' fill='#fff' stroke='#2b3a33' stroke-width='2.4'/><text x='320' y='203' font-size='18' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#1d6b40' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>6</text>",
+     320,
+     232
+    ]
+   ]
+  },
+  "file_ph": {
+   "t": "Reading stock.txt",
+   "b": "<rect x='14' y='14' width='128' height='118' rx='4' fill='#fffdf2' stroke='#2b3a33' stroke-width='2.4'/><text x='24' y='66' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>suka 12</text><text x='24' y='88' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>toyo 7</text><text x='78' y='122' font-size='13' font-weight='700' fill='#59656e' text-anchor='middle' dominant-baseline='central'>stock.txt</text><path d='M146,66H168M160,58L170,66L160,74' fill='none' stroke='#8a4500' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "lin",
+     "first line",
+     "is read by the first nextLine()",
+     "<rect x='20' y='32' width='114' height='22' rx='3' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.6'/><text x='24' y='44' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>bigas 30</text>",
+     78,
+     24
+    ],
+    [
+     "ope",
+     "new Scanner(new File(…))",
+     "opens the file",
+     "<rect x='172' y='14' width='184' height='40' rx='4' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.6'/><text x='178' y='27' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Scanner in = new</text><text x='178' y='44' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'> Scanner(new File(f));</text>",
+     266,
+     68
+    ],
+    [
+     "has",
+     "in.hasNextLine()",
+     "asks if there is still something to read",
+     "<rect x='150' y='146' width='202' height='24' rx='4' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.6'/><text x='156' y='159' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>while (in.hasNextLine())</text>",
+     100,
+     158
+    ],
+    [
+     "nex",
+     "in.nextLine()",
+     "hands over the next line as a String",
+     "<rect x='146' y='174' width='208' height='24' rx='4' fill='#e9def4' stroke='#2b3a33' stroke-width='1.6'/><text x='152' y='187' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>String s = in.nextLine();</text>",
+     92,
+     186
+    ],
+    [
+     "clo",
+     "in.close()",
+     "gives the file back to the system",
+     "<rect x='150' y='202' width='100' height='24' rx='4' fill='#f7b5a6' stroke='#2b3a33' stroke-width='1.6'/><text x='156' y='215' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>in.close();</text>",
+     100,
+     214
+    ],
+    [
+     "exc",
+     "throws IOException",
+     "admits that the file may be missing",
+     "<rect x='180' y='82' width='172' height='24' rx='4' fill='#fff' stroke='#2b3a33' stroke-width='1.6'/><text x='186' y='95' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>throws IOException</text>",
+     266,
+     122
+    ]
+   ]
+  }
+ }
+}
