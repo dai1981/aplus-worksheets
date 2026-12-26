@@ -29,7 +29,7 @@ Format
   !xy4 6 A,-3,4 B,2,-5 | c (four quadrants)   !ineq 0 10 >= 4 | c (solutions on a number line)
   !circle r5_cm d12_m | c    !sectors 16 | c (why A = pi r r)    !cross 50 x 130° | c (crossing lines; labels right top left bottom)
   !box 0 50 10 A:4,10,20,30,44 B:... | c (box plots: min, Q1, median, Q3, max)
-  !para 60 a b c d e f g h | c (parallel lines, transversal)   !pyth 3 4 | c (squares on a right triangle)     2^−3 x^n 2^(3+4) = exponents, x_1 a_(n−1) = small below
+  !para 60 a b c d e f g h | c (parallel lines, transversal)   !pyth 3 4 | c (squares on a right triangle)     2^−3 x^n 2^(3+4) = exponents, §AB §u = vectors with an arrow, x_1 a_(n−1) = small below
   !fn -4 6 -6 8 1 2 x^2-2*x-3 A,1,-4 x=1 | c (graphs; x from to, y from to, steps; ~ dashed, >x+1 shaded, @0:3 part, o,2,3 open dot, .A / ^A name below / above;
       r:4*sin(3*t)@0:pi polar curve, c:5*cos(t);3*sin(t)@0:2*pi curve with x and y)      [[1 2; 3 4]] matrix, [[|1 2; 3 4|]] determinant
   !mul x 5 / x -2 / x^2 5x -2x -10 | c (multiplication grid with letters)
@@ -81,6 +81,7 @@ def inline(s):
     s = re.sub(r"(?<![A-Za-z])([A-Za-z])_([a-z]{2,}(?![\w])|\w|\([^()]+\))", lambda m: m.group(1) + "<sub>%s</sub>" % m.group(2).strip("()"), s)
     s = re.sub(r"([\w)])\^\(([^()]+)\)", r"\1<sup>\2</sup>", s)
     s = re.sub(r"([\w)])\^([−-]?(?:\d+|[A-Za-z]))", lambda m: m.group(1) + "<sup>%s</sup>" % m.group(2).replace("-", "−"), s)
+    s = re.sub(r"§([A-Za-z0]+′?)", r"<span class='vec'>\1</span>", s)   # §AB = a vector
     s = re.sub(r"==(\S.*?)==", r"<mark class='g-h1'>\1</mark>", s)
     s = re.sub(r"~~(\S.*?)~~", r"<mark class='g-h2'>\1</mark>", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)

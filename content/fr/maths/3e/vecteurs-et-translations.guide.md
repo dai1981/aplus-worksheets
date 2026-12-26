@@ -5,22 +5,22 @@ Une flèche a une direction, un sens, une longueur. On l’appelle un **vecteur*
 
 ## Coordonnées
 ::: A(−4 ; 3) et B(1 ; −2)
-? Coordonnées du vecteur AB ?
+? Coordonnées du vecteur §AB ?
 En abscisse : 1 − (−4) = 5
 En ordonnée : −2 − 3 = −5
 = (5 ; −5)
 :::
 
-« Arrivée moins départ », comme pour une évolution de température. Le vecteur BA a les coordonnées **opposées** : (−5 ; 5).
+« Arrivée moins départ », comme pour une évolution de température. Le vecteur §BA a les coordonnées **opposées** : (−5 ; 5).
 
 ## Vecteurs égaux et parallélogramme
-> Dire que le vecteur AB est égal au vecteur CD, c’est dire que **ABDC** est un parallélogramme.
+> Dire que le vecteur §AB est égal au vecteur §CD, c’est dire que **ABDC** est un parallélogramme.
 
 L’ordre surprend : A, B, D, C. Suis la première flèche, saute à l’arrivée de la seconde, remonte. Un tracé rapide évite de se tromper.
 
 ::: A(1 ; 2), B(4 ; 4), C(7 ; 3)
 ? Trouve D pour que ABCD soit un parallélogramme.
-Il faut que le vecteur AD soit égal au vecteur BC
+Il faut que le vecteur §AD soit égal au vecteur §BC
 BC : (3 ; −1)
 D : (1 + 3 ; 2 − 1)
 = D(4 ; 1)
@@ -39,7 +39,7 @@ Les longueurs, elles, ne s’ajoutent **pas** : AB = 3 et BC = 4 peuvent donner 
 En coordonnées, on ajoute : (5 ; −7) et (0 ; 3) donnent (5 ; −4).
 
 ## Milieu
-I est le milieu de [AB] quand le vecteur AI est égal au vecteur IB. Ses coordonnées sont les moyennes de celles de A et de B. Pour A(2 ; 5) et B(8 ; −1) : I(5 ; 2).
+I est le milieu de [AB] quand le vecteur §AI est égal au vecteur §IB. Ses coordonnées sont les moyennes de celles de A et de B. Pour A(2 ; 5) et B(8 ; −1) : I(5 ; 2).
 
 ## Longueur d’un déplacement
 Un vecteur (3 ; 4) a pour longueur √(3² + 4²) = 5, dans un repère où les unités sont égales et les axes perpendiculaires. Pythagore, encore.
