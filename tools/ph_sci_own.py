@@ -45,6 +45,7 @@ TEXT = re.compile(r"(<[^>]*>)")
 
 def one(t):
     for a, b in R: t = t.replace(a, b)
+    t = re.sub(r"squirrels{2,}", "squirrels", t).replace("Woodlice", "Pill bugs").replace("woodlice", "pill bugs")
     for a, b in W: t = re.sub(r"(?<![\w-])%s(?![\w])" % a, b, t); t = re.sub(r"(?<![\w-])%s(?![\w])" % (a[0].upper() + a[1:]), b[0].upper() + b[1:], t)
     t = re.sub(r"\b(?!Isaac|William|James|Max|Michael|Sir|Edwin|State|Use|By|Investigate|Degrees)[A-Z][a-z]+ (Newton|Harvey|Chadwick|Planck|Faraday)\b(?=$|[ ,.?;/])(?!['’])", lambda m: P[m.group(1)] + " " + m.group(1) if not re.match(r"(?:The|A|An|In|What|How|Why|Did|When|Who|And|From|Which|Is) ", m.group(0)) else m.group(0), t)
     t = re.sub(r"\ba (narra leaves|ferns|eggplant leaves|camote leaves)\b", r"\1", t)
@@ -68,6 +69,46 @@ def boxes(q):   # the box of a food web fits its (new) word
 KEEP = ("slug", "standard_url", "country", "subject", "grade", "standard_code", "more")
 
 
+# weather and sunset data: a Philippine rain record and real sunset times instead of a cold January and an 8:30 p.m. sunset
+SUN = dict(January="5:45", February="6:00", March="6:05", April="6:10", May="6:15", June="6:25", July="6:29", August="6:20", September="6:00", October="5:38", November="5:25", December="5:28")
+BRGY = {"Lake Town": "San Roque", "Fox Hollow": "Santa Cruz", "Elm Park": "Poblacion", "Stone Creek": "San Isidro", "a city in Japan": "Malinao", "Riverside": "Bagong Silang", "Sun Prairie": "San Jose", "Hill Valley": "Mabini", "Pine Grove": "Del Pilar"}
+TRIP = [("a hike in January", "It rains a little.", ["It rains the most of the whole year.", "It rains hard almost every day.", "It rains more than in July."], "January"),
+        ("a kite day in March", "It is mostly dry.", ["It is the wettest month here.", "It rains more than in September.", "It rains as much as in July."], "March"),
+        ("a trip in July", "It rains a lot, so bring rain gear.", ["It is the driest month here.", "It rains less than in January.", "There is no rain at all."], "July")]
+
+
+def mm(t): return max(5, round((t - 3) * 10))
+
+
+def weather(n, k):
+    q = n["q"]
+    if "Thu snowy" in q:   # no snow here: the same week as a table
+        rows = re.findall(r"(Mon|Tue|Wed|Thu|Fri) (\w+)", re.search(r"aria-label='weather chart: ([^']*)", q)[1].replace("snowy", "rainy"))
+        n["q"] = "<div class='sn-tw'><table class='sn-table'><thead><tr><th>Day</th><th>Weather</th></tr></thead><tbody>%s</tbody></table></div>%s" % ("".join("<tr><td>%s</td><td>%s</td></tr>" % x for x in rows), q[q.index("</div>") + 6:])
+        n["e"] = n["e"].replace("pictures", "days")
+    if "bar graph of average temperature by month" in q:
+        def f(m):
+            t = (164 - float(m[1])) / 3.75; h = round(mm(t) * .375, 1)
+            return "y='%.1f' width='36.0' height='%.1f'" % (164 - h, h)
+        q = re.sub(r"y='([\d.]+)' width='36.0' height='[\d.]+'", f, q)
+        for a in (40, 30, 20, 10): q = q.replace("text-anchor='end'>%d<" % a, "text-anchor='end'>%d<" % (a * 10))
+        q = q.replace("bar graph of average temperature by month", "bar graph of rain by month").replace(">°C<", ">mm<")
+        q = re.sub(r"The graph shows the average temperature in (.*?)\.", lambda m: "The graph shows the rain measured each month in Barangay %s." % BRGY.get(m[1], "San Roque"), q)
+        n["q"] = q.replace("is coldest", "is the driest").replace("is warmest", "is the wettest")
+        n["e"] = re.sub(r"\((\d+) °C\)", lambda m: "(%d mm)" % mm(int(m[1])), n["e"])
+    elif "Average temperature</th>" in q and "planning a trip to" in q:
+        who, pl = re.search(r"</div>(\w+) is planning a trip to (.*?) in ", q).groups(); T = TRIP[k % 3]
+        q = re.sub(r"(\d+) °C", lambda m: "%d mm" % mm(int(m[1])), q).replace("Average temperature</th>", "Rain</th>")
+        v = re.search(r"<td>%s</td><td>(\d+ mm)" % T[3], q)[1]
+        n["q"] = q[:q.index("</div>") + 6] + "This is the rain record of Barangay %s. %s’s class plans %s. What does the record tell them?" % (BRGY.get(pl, "San Roque"), who, T[0])
+        w = list(T[2]); n["c"] = [T[1] if j == n["a"] else w.pop() for j in range(4)]
+        n["e"] = "In %s only %s of rain fell. Compare it with July." % (T[3], v) if T[3] != "July" else "In July %s fell, the most of these months." % v
+    elif "<th>Sunset</th>" in q and "p.m." in q:
+        n["q"] = re.sub(r"<td>(\w+)</td><td>[\d:]+ p\.m\.</td>", lambda m: "<td>%s</td><td>%s p.m.</td>" % (m[1], SUN[m[1]]), q).replace("play outside after dinner while it is still light", "play outside after school for as long as it is light")
+        n["e"] = re.sub(r"(\w+): sunset at [\d:]+ p\.m\.+", lambda m: "%s: the Sun sets at %s p.m." % (m[1], SUN[m[1]]), n["e"])
+    return n
+
+
 def walk(o):
     if isinstance(o, str): return conv(o)
     if isinstance(o, dict):
@@ -80,6 +121,7 @@ def walk(o):
                     for a, b in r: s = s.replace(a, b)
                     n = json.loads(s)
             if "food web of" in n["q"]: n["q"] = boxes(n["q"])
+            n = weather(n, sum(map(ord, n["q"][-60:])))
             return n if len(set(n["c"])) == len(n["c"]) else o   # two choices would become the same
         return {k: (v if k in KEEP else walk(v)) for k, v in o.items()}
     return [walk(x) for x in o] if isinstance(o, list) else o
