@@ -13,7 +13,7 @@ Offene Mineralwasserflasche: kein Gleichgewicht. Verschlossen: ja.
 ## Massenwirkungsgesetz mit Fahrplan
 
 > aA + bB ⇌ cC + dD
-> K = [C]^c · [D]^d : ([A]^a · [B]^b)
+> K = [C]ᶜ · [D]ᵈ : ([A]ᵃ · [B]ᵇ)
 
 Produkte oben, Edukte unten, Koeffizienten als **Hochzahlen**. Feststoffe lässt man weg.
 

@@ -44,7 +44,7 @@ Ketone reagieren nicht, weil ihnen das H am Carbonyl-C fehlt. Glucose reagiert p
 
 ## Isomerie sortieren
 
-!flow gleiche_Summenformel ; anders_verknüpft? ; ja:_Konstitution | Ja: Konstitutionsisomere. Nein: Stereoisomere mit anderer räumlicher Lage.
+!flow gleiche_Formel ; anders_verknüpft? ; ja:_Konstitution | Ja: Konstitutionsisomere. Nein: Stereoisomere mit anderer räumlicher Lage.
 
 **Konstitutionsisomere:** Ethanol und Dimethylether, beide C₂H₆O. Der eine siedet bei 78 °C, der andere bei −25 °C. Warum? Wasserstoffbrücken.
 

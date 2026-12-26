@@ -47,7 +47,7 @@ Reibung macht die Amplitude kleiner, die Dauer aber kaum länger. Regt man im ri
 
 Moderne Hochhäuser tragen oben tonnenschwere Pendel, die gegen das Schwanken arbeiten. Der Berliner Fernsehturm hat ein kleineres in der Spitze.
 
-!draw 360 180 ; - 40,14 40,156 340,156 K 2 ; c R 4 "M44 132C150 126 160 24 186 24S220 134 330 146" ; c B 4 "M44 134C140 126 160 88 184 88S230 134 330 146" ; ~ 186,24 186,156 S 1.5 ; t 186 174 "Eigenfrequenz" 13 ; t 252 40 "wenig gedämpft" 13 ; t 262 96 "stark gedämpft" 13 | Resonanzkurven: Amplitude in Abhängigkeit von der Anregungsfrequenz
+!draw 360 180 ; - 40,14 40,156 340,156 K 2 ; c R 4 "M44 132C150 126 160 24 186 24S220 134 330 146" ; c B 4 "M44 134C140 126 160 88 184 88S230 134 330 146" ; ~ 186,24 186,156 S 1.5 ; t 186 174 "Eigenfrequenz" 13 ; t 272 46 "wenig gedämpft" 13 R ; t 104 100 "stark gedämpft" 13 B | Resonanzkurven: Amplitude in Abhängigkeit von der Anregungsfrequenz
 
 ## Brücke zur Welle
 
