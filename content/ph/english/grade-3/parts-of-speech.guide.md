@@ -38,7 +38,7 @@ loud → rooster; loudly → crows
 
 ## He, she, it
 
-One Filipino word, *siya*, becomes **he** or **she**. *Lola is here. **She** brought* bibingka*.* For things and animals use **it**. When you retell a story, stop at each *he* and *she*: is it still the right person?
+One Filipino word, *siya*, becomes **he** or **she**. *Lola is here. **She** brought us bibingka.* For things and animals use **it**. When you retell a story, stop at each *he* and *she*: is it still the right person?
 
 *Demonstrative* pronouns point with a finger: **this** and **these** near you, **that** and **those** far away. In Filipino there are three: *ito, iyan, iyon*. English has only near and far.
 

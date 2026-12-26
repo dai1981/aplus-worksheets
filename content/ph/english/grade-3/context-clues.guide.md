@@ -8,7 +8,7 @@ You walk to a cousin’s house and do not know the way. What do you do? You look
 
 ## Signs and what they look like
 
-- **In other words**: *The* datu*, **the leader of the village**, spoke first.*
+- **In other words**: *The datu, **the leader of the village**, spoke first.*
 - **Opposite**: *Some frogs are poisonous, **but** this one is harmless.*
 - **Examples**: *Citrus fruits **such as calamansi and pomelo** are sour.*
 - **What happens**: *The bag was so bulky that it did not fit through the door.*

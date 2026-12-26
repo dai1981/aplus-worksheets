@@ -39,7 +39,7 @@ Say it with *because*: The chickens had a party because Nena forgot to cover the
 
 ## After is not the same as because
 
-*I ate* pandesal*. Then it rained.* Did your bread make the rain? No! Two things can happen one after the other without a cause.
+*I ate a pandesal. Then it rained.* Did your bread make the rain? No! Two things can happen one after the other without a cause.
 
 ## More than one
 
