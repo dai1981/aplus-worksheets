@@ -205,7 +205,7 @@ def rects(a, cap, fig):
 
 FIG = {"rects": rects, "feld": feld, "reihe": reihe, "strich": strich, "zwanzig": zwanzig, "tafel": tafel, "mauer": mauer, "haus": haus, "zerlege": zerlege, "stellen": stellen, "karo": karo}
 ANS = {"de": "Lösung:", "at": "Lösung:", "ch": "Lösung:", "fr": "Réponse\u00a0:", "es": "Respuesta:", "br": "Resposta:"}
-WORD = {"de": {"hundreds": "H", "tens": "Z", "ones": "E", "thousands": "T", "impossible": "unmöglich", "unlikely": "selten", "equal": "halb/halb", "likely": "oft", "certain": "sicher", "cube": "Würfel", "cuboid": "Quader", "sphere": "Kugel", "cylinder": "Zylinder", "cone": "Kegel", "pyramid": "Pyramide", "prism": "Prisma"}}
+WORD = {"de": {"hundreds": "H", "tens": "Z", "ones": "E", "thousands": "T", "triangular prism": "Dreiecksprisma", "impossible": "unmöglich", "unlikely": "selten", "equal": "halb/halb", "likely": "oft", "certain": "sicher", "cube": "Würfel", "cuboid": "Quader", "sphere": "Kugel", "cylinder": "Zylinder", "cone": "Kegel", "pyramid": "Pyramide", "prism": "Prisma"}}
 
 
 _FAM = [{"mm": 1, "cm": 10, "dm": 100, "m": 1000, "km": 10**6}, {"ct": 1, "€": 100}, {"mg": 1, "g": 1000, "kg": 10**6, "t": 10**9}, {"ml": 1, "cl": 10, "l": 1000, "hl": 10**5}, {"s": 1, "min": 60, "h": 3600}]
