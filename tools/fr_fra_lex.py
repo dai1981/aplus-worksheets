@@ -44,6 +44,14 @@ ER = ["parler", "chanter", "jouer", "regarder", "marcher", "danser", "aimer", "�
       "trouver", "fermer", "habiter", "entrer", "rester", "monter", "dessiner", "travailler", "goûter", "visiter", "raconter", "demander", "cacher"]
 IR = ["finir", "choisir", "grandir", "réussir", "remplir", "obéir", "punir", "rougir", "bâtir", "salir"]
 IRREG = sorted(PRES)
+# verbes employés seulement dans quelques phrases (hypothèse avec si) : ne pas les ajouter à IRREG
+PRES.update({"comprendre": "comprends comprends comprend comprenons comprenez comprennent", "acheter": "achète achètes achète achetons achetez achètent",
+             "voyager": "voyage voyages voyage voyageons voyagez voyagent"})
+FUT.update({"comprendre": "comprendr", "acheter": "achèter"})
+PP.update({"comprendre": "compris"})
+PS.update({"comprendre": "compris compris comprit comprîmes comprîtes comprirent", "voyager": "voyageai voyageas voyagea voyageâmes voyageâtes voyagèrent"})
+SUBJ.update({"comprendre": "comprenne comprennes comprenne comprenions compreniez comprennent"})
+IMPF = {"voyager": "voyageais voyageais voyageait voyagions voyagiez voyageaient"}
 TENSES = ["présent", "imparfait", "futur", "passé simple", "conditionnel présent", "subjonctif présent",
           "passé composé", "plus-que-parfait", "futur antérieur", "passé antérieur", "conditionnel passé"]
 END = {"présent_er": "e es e ons ez ent", "présent_ir": "is is it issons issez issent", "imparfait": "ais ais ait ions iez aient",
@@ -74,6 +82,8 @@ def present(v, p):
 
 
 def imparfait(v, p):
+    if v in IMPF:
+        return IMPF[v].split()[p]
     st = "ét" if v == "être" else present(v, 3)[:-3]
     return st + _e("imparfait", p)
 
