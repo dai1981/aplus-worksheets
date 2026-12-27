@@ -235,7 +235,7 @@ def join(src):
         x = re.sub(r"(?<=[\d)}]) : (?=[\d({])", " ÷ ", x); x = _units(re.sub(r"(?<=\d) (?:Rest|y resto|con resto|e resto) (?=\d)", " R ", x))
         x = re.sub(r"(?<=\d) %", "%", re.sub(r"\b(?:sin|sen|cos|tan|tg|lg|log|ln)[ (]\d[\d.]*[°)]*", "x", re.sub(r"[A-Za-z][′″]\([^()]*\)", "x", x)))
         return re.sub(r"(?<=\d) ?(?:€|ct|km|cm|mm|dm|m|kg|g|t|ml|l|h|min|s|°)(?![\w²³/])", "", x)
-    return "\n".join(l[:l.index("|")] + j(l[l.index("|"):]) if l[:1] == "!" and "|" in l else j(l) for l in src.split("\n"))
+    return "\n".join(l[:l.index("|")] + j(l[l.index("|"):]) if l[:1] == "!" and "|" in l else l if l[:1] == "!" else j(l) for l in src.split("\n"))
 
 
 def tidy(h, cc):
