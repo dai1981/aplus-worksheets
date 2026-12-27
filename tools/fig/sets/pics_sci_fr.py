@@ -296,7 +296,7 @@ fr-lentille = sg-lens | L’image donnée par une lentille convergente
  ax = axe optique ~ passe par le centre de la lentille
  obj = objet ~ est placé avant le foyer objet
  lens = lentille convergente ~ rapproche les rayons de l’axe
- ray = rayon parallèle à l’axe ~ ressort en passant par F′
+ ray = rayon parallèle ~ est d’abord parallèle à l’axe et ressort en passant par F′
  f = foyer image F′ ~ est le point où se croisent les rayons parallèles
  img = image ~ est réelle et renversée
 fr-eolienne = ie-turbine | L’intérieur d’une éolienne
@@ -495,7 +495,7 @@ PIC["fr-sens"] = ("Les organes des sens", R(0, 0, 360, 240, SKY, 0) + P("M150,19
 WEB = {
  "fr-haie": (["Aubépine@tree; Ronce@plant; Herbe@grass", "Chenille@caterpillar; Campagnol@mouse; Lapin@rabbit", "Mésange@bird; Belette", "Épervier@hawk; Renard@fox"], "Aubépine>Chenille Ronce>Chenille Herbe>Campagnol Herbe>Lapin Ronce>Lapin Chenille>Mésange Campagnol>Belette Campagnol>Renard Lapin>Renard Mésange>Épervier"),
  "fr-ocean": (["Phytoplancton@plankton; Algues@kelp", "Zooplancton@shrimp; Patelle@snail", "Sardine@fish; Crabe@crab", "Goéland@bird; Dauphin@hector"], "Phytoplancton>Zooplancton Algues>Patelle Zooplancton>Sardine Patelle>Crabe Crabe>Goéland Sardine>Goéland Sardine>Dauphin"),
- "fr-foret": (["Chêne@tree; Feuilles mortes@leaf", "Écureuil@squirrel; Cerf@deer; Ver de terre@worm", "Merle@bird; Martre@cat", "Autour@hawk; Loup@dog"], "Chêne>Écureuil Chêne>Cerf Feuilles_mortes>Ver_de_terre Ver_de_terre>Merle Écureuil>Martre Écureuil>Autour Merle>Autour Cerf>Loup"),
+ "fr-foret": (["Chêne@tree; Litière@leaf", "Écureuil@squirrel; Cerf@deer; Lombric@worm", "Merle@bird; Martre@cat", "Autour@hawk; Loup@dog"], "Chêne>Écureuil Chêne>Cerf Litière>Lombric Lombric>Merle Écureuil>Martre Écureuil>Autour Merle>Autour Cerf>Loup"),
 }
 import pics_sci
 C = """heating | temps → | température | On chauffe régulièrement de la glace. Place la boule là où la glace <b>fond</b>. ~ Pendant la fusion, la température reste à 0 °C : c’est le premier palier. | On chauffe régulièrement de la glace. Place la boule là où l’eau <b>bout</b>. ~ Pendant l’ébullition, la température reste à 100 °C : c’est le second palier. | On chauffe régulièrement de la glace. Place la boule là où il n’y a que de l’<b>eau liquide</b>. ~ Entre les deux paliers, tout est liquide et la température monte.
