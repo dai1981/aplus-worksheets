@@ -4,7 +4,7 @@
 
 ## O mapa das perguntas
 
-!tree Falta_algo?(não:_VI,sim(o_quê?_VTD,a_quem?_VTI,os_dois:_VTDI)) | Pergunte «o quê?» e depois «a quem? de quê? em quê?».
+!tree Falta_algo?(não:_VI,sim(VTD,VTI,VTDI)) | Pergunte «o quê?» e depois «a quem? de quê? em quê?».
 
 | Tipo | Exemplo |
 | VI | O gato **sumiu**. |
