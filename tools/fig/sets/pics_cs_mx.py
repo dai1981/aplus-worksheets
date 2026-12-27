@@ -8,7 +8,7 @@ from pics_cs_fr import box, ar, dot
 W = [(r"\bordenador\b", "computadora"), (r"\bel computadora\b", "la computadora"), (r"\bmóvil\b", "celular"), (r"\berrata\b", "error de dedo"), (r"\btrozos\b", "pedazos"), (r"\btrozo\b", "pedazo"), (r"\baltavoz\b", "bocina"),
      (r"\binstituto\b", "plantel"), (r"\bhonrada\b", "honesta"), (r"\bNotas\b", "Calificaciones"), (r"\bdeprisa\b", "rápido"), (r"\bun computadora\b", "una computadora"), (r"\bEl bulo\b", "La noticia falsa"), (r"\bel bulo\b", "la noticia falsa"),
      (r"\bhabitación\b", "recámara"), (r"\benseña\b", "muestra"), (r"\bsuma de comprobación\b", "suma de verificación"), (r"\bclave ajena\b", "clave foránea"), (r"\ben curso\b", "en proceso"), (r"\breconocimiento\b", "atribución"), (r"«", "“"), (r"»", "”"),
-     (r"36,72 N  4,42 O", "20.4 N  97.4 O"), (r"2,4 MB", "2.4 MB"), (r"p \+ 0,2 · p", "p + 0.2 × p"), (r"cuando no hay computadora", "sin computadora"), (r"\bcable submarino\b", "cable submarino"), (r"\bfactura\b", "factura"), (r"\bla web\b", "la página"), (r"Pulsa aquí", "Da clic aquí"), (r"\bbolis\b", "plumas"), (r">cola<", ">lápiz<"), (r"\bvídeo\b", "video"), (r"\bEn curso\b", "En proceso"), (r"Reserva de pista", "Reserva de cancha"), (r"nombre@centro\.es", "nombre@escuela.test"), (r"\bNada\b", "Aura"), (r"\bPlatero\b", "Balún"), (r"\bIrene\b", "Itzel"), (r"\bNR\b", "XM"), (r"gráfico", "gráfica"), (r"\bhonrado\b", "honesto")]
+     (r"36,72 N  4,42 O", "20.4 N  97.4 O"), (r"2,4 MB", "2.4 MB"), (r"p \+ 0,2 · p", "p + 0.2 × p"), (r"cuando no hay computadora", "sin computadora"), (r"\bcable submarino\b", "cable submarino"), (r"\bfactura\b", "factura"), (r"\bla web\b", "la página"), (r"Pulsa aquí", "Da clic aquí"), (r"\bbolis\b", "plumas"), (r">cola<", ">lápiz<"), (r"\bvídeo\b", "video"), (r"\bEn curso\b", "En proceso"), (r"Reserva de pista", "Reserva de cancha"), (r"nombre@centro\.es", "ana@prepa.test"), (r"\bNada\b", "Aura"), (r"\bPlatero\b", "Balún"), (r"\bIrene\b", "Itzel"), (r"\bNR\b", "XM"), (r"gráfico", "gráfica"), (r"\bhonrado\b", "honesto")]
 def w(s):
     for a, b in W: s = re.sub(a, b, s)
     return s
@@ -75,5 +75,8 @@ PIC["mxd-baches"] = ("Datos abiertos de una colonia", R(10, 10, 236, 220, "#eef2
  ("le", "simbología", "explica qué significa cada marca", R(256, 82, 96, 34, "#fff", 2, 5) + E(272, 99, 6, 6, "#c0392b", 1.6) + T(312, 100, "bache", 14), 304, 128),
  ("de", "botón de descarga", "te da la tabla para analizarla tú", R(256, 146, 96, 38, "#bfe6cb", 2, 5) + T(304, 166, "CSV", 16), 304, 198)])
 mv("mxd-phishing", "prisa inventada", name="prisa")
+mv("mxd-hoja", "letra de la columna", 306, 104, "columna"); mv("mxd-hoja", "número de la fila", 26, 232, "fila"); mv("mxd-hoja", "celda de texto", 26, 78, "texto")
+for _a, _b, _x in (("texto de ejemplo", "ejemplo", 324), ("mensaje de error", "error", 40), ("botón secundario", "secundario", 34), ("botón principal", "principal", 326), ("indicador de progreso", "progreso", 324)): mv("mxd-formulario", _a, _x, name=_b)
+mv("mxd-huerto", "programa en la nube", 200, name="programa")
 for _k, _t in list(PIC.items()):  # labels stay inside the drawing
     PIC[_k] = (_t[0], _t[1], [tuple(z[:4]) + (max(len(z[1]) * 3.7 + 3, min(357 - len(z[1]) * 3.7, z[4])),) + tuple(z[5:]) if z[1] else z for z in _t[2]]) + tuple(_t[3:])
