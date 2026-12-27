@@ -1,6 +1,6 @@
 ## The chapter with the largest number of the book
 
-602200000000000000000000. This is how many particles are in 12 g of carbon. Do not try to imagine it. If all the people in the world counted together, a hundred each second, they would need more than twenty thousand years. *Atomic Foundations of Matter* is about the trick by which chemists nevertheless count atoms: **they weigh them.**
+**602200000000000000000000**. This is how many particles are in 12 g of carbon. Do not try to imagine it. If all the people in the world counted together, a hundred each second, they would need more than twenty thousand years. *Atomic Foundations of Matter* is about the trick by which chemists nevertheless count atoms: **they weigh them.**
 
 ## Two laws from the balance
 

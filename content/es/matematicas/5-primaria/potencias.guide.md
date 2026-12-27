@@ -33,10 +33,10 @@ Dobla una hoja de papel. Tienes 2 capas. Otra vez: 4. Otra: 8.
 Inténtalo. A partir de la séptima casi nadie puede: son 128 capas.
 
 ## Potencias de 10
-| Potencia | 10¹ | 10² | 10³ | 10⁴ | 10⁶ |
-| Valor | 10 | 100 | 1000 | 10 000 | 1 000 000 |
+| Potencia | 10¹ | 10² | 10³ | 10⁴ |
+| Valor | 10 | 100 | 1000 | 10 000 |
 
-El exponente cuenta los **ceros**. Con ellas se escribe cualquier número por órdenes:
+El exponente cuenta los **ceros**: un millón, con seis ceros, es 10⁶. Con ellas se escribe cualquier número por órdenes:
 
 40 720 = 4 × 10⁴ + 7 × 10² + 2 × 10
 

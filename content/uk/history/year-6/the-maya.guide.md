@@ -1,6 +1,6 @@
 ## A city under trees
 
-1839. The American John Lloyd Stephens and the English artist **Frederick Catherwood** hack their way through the jungle of Honduras. Sweat, mosquitoes, mud. Then a stone face, four metres high, is looking at them. Behind it another. Copán! Catherwood stands in the mud with gloves on against the insects, and draws. When his pictures come out in London, people hardly believe it.
+It is 1839. The American John Lloyd Stephens and the English artist **Frederick Catherwood** hack their way through the jungle of Honduras. Sweat, mosquitoes, mud. Then a stone face, four metres high, is looking at them. Behind it another. Copán! Catherwood stands in the mud with gloves on against the insects, and draws. When his pictures come out in London, people hardly believe it.
 
 !map -95,12,-84,23 borders ; a G -93.5,17.5 -92.5,15 -89,14 -87.5,15.5 -88,18 -87,21.3 -90.3,21.3 -91,18.7 "Maya lands" ; * -89.62,17.22 "Tikal" R ; o -92.05,17.48 "Palenque" L ; o -89.14,14.84 "Copán" R ; o -88.57,20.68 "Chichén Itzá" L ; o -89.08,16.75 "Caracol" R ; t -86,18.6 "Caribbean Sea" 13 B | Never one empire, but dozens of cities which traded, married and fought with each other
 

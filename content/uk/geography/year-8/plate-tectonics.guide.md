@@ -1,6 +1,6 @@
 ## A lonely idea
 
-1912. **Alfred Wegener**, a German weather researcher, says that the continents have moved. Geologists laugh at him: *What force is supposed to push them?* He doesn’t know. In 1930 he dies on the Greenland ice.
+It is 1912. **Alfred Wegener**, a German weather researcher, says that the continents have moved. Geologists laugh at him: *What force is supposed to push them?* He doesn’t know. In 1930 he dies on the Greenland ice.
 
 | His clues | |
 | South America and Africa fit | like jigsaw pieces |

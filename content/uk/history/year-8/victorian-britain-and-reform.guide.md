@@ -38,7 +38,7 @@ The petition of 1842 was six miles long, with 3.3 million names. Parliament said
 
 ## The workhouse: hard on purpose
 
-1834. The principle of *less eligibility*: life inside must be worse than that of the poorest worker outside. Man, wife and children are separated. Uniform, oakum picking, watery gruel.
+**1834.** The principle of *less eligibility*: life inside must be worse than that of the poorest worker outside. Man, wife and children are separated. Uniform, oakum picking, watery gruel.
 
 ::: What was the thinking behind it?
 = "If help is pleasant, nobody will work." So only people who are truly in need will come. The mistake: most were old, sick, orphans, or had lost their work through no fault of their own
