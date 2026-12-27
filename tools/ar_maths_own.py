@@ -29,8 +29,13 @@ VOS = [(re.compile(a), b) for a, b in (
     (r"\bcompruébala\b", "comprobala"), (r"\b(y |, )?señálalo\b", lambda m: (m[1] or "") + ("señalalo" if m[1] else "Señalalo")), (r"\bañadiendo\b", "agregando"), (r"\bse añade\b", "se agrega"), (r"\bañadir\b", "agregar"), (r"\bañadimos\b", "agregamos"),
     (r"en el mismo sitio", "en el mismo lugar"), (r"\bpalmos\b", "cuartas"), (r"\brestar es quitar\b", "restar es sacar"))]
 KEEP = ("slug", "country", "subject", "grade", "standard_url", "pdf_url", "updated")
+# imperativos de tú al empezar una frase, en cualquier texto
+INI = [(re.compile(r"(^|[.:;>¿¡!?] ?)" + a), b) for a, b in (
+    (r"Saca(?= factor)", r"\1Sacá"), (r"Cambia(?= el signo)", r"\1Cambiá"), (r"Sumá y resta\b", r"\1Suma y resta"), (r"Trunca ", r"\1Truncá "), (r"Introduce ", r"\1Introducí "), (r"Alinea ", r"\1Alineá "), (r"Coloca ", r"\1Colocá "), (r"Continúa ", r"\1Continuá "), (r"Separa ", r"\1Separá "),
+    (r"Tacha ", r"\1Tachá "), (r"Subraya ", r"\1Subrayá "), (r"Lleva (?=el valor)", r"\1Llevá "), (r"Resta (?=términos)", r"\1Restá "), (r"Traslada ", r"\1Trasladá "), (r"Amplía ", r"\1Ampliá "), (r"Quita (?=el par)", r"\1Sacá "), (r"Marca (?=d[oó]nde)", r"\1Marcá "), (r"Repasa ", r"\1Repasá "), (r"Desplaza ", r"\1Desplazá "),
+    (r"Amplifica ", r"\1Amplificá "), (r"Escalona ", r"\1Escaloná "), (r"Estudia (?=aparte)", r"\1Estudiá "), (r"Lee (?=la|el|los|todo)", r"\1Leé "))] + [(re.compile(r"\bllévate\b"), "llevate"), (re.compile(r"menor, pide una"), "menor, pedí una"), (re.compile(r"\bestampas una"), "estampás una")]
 def t(x):
-    for r, b in R: x = r.sub(b, x)
+    for r, b in R + INI: x = r.sub(b, x)
     return x
 def walk(o, k=None):
     if k in KEEP: return o
