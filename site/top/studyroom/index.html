@@ -65,15 +65,14 @@ body{color:var(--ink);}
 .js-board::after{display:none;content:"";position:absolute;right:14px;bottom:-1px;width:34px;height:6px;border-radius:2px;background:#f4f1e8;}
 @media (max-width:575px){.js-roompanel{border-radius:0;border-left:0;border-right:0;margin-left:-12px;margin-right:-12px;padding:0 0 12px;}
 .js-board{border-radius:0;border-left:0;border-right:0;}
-.js-roompanel .js-room,.js-roompanel .js-more,.js-roompanel .js-list,.js-roompanel .js-tip{margin-left:12px;margin-right:12px;width:calc(100% - 24px);}}
+.js-roompanel .js-room,.js-roompanel .js-more,.js-roompanel .js-tip{margin-left:12px;margin-right:12px;width:calc(100% - 24px);}}
 .js-room{width:100%;height:auto;display:block;}
-.js-more{display:none;width:100%;margin-top:8px;background:#f6f9f7;border:1px dashed #c9d8cf;border-radius:10px;padding:9px;font-weight:700;color:var(--gd);cursor:pointer;}
+.js-more{display:none;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:8px;background:#fff;border:2px solid var(--g);border-radius:12px;padding:10px;font-size:1rem;font-weight:800;color:var(--gd);cursor:pointer;}
+.js-more.up{border:1px solid #c9d8cf;color:var(--mu);}
+.js-more.up svg{transform:rotate(180deg);}
 .js-more:hover{background:var(--gl);}
-.js-list{display:none;}
-.js-list.open{display:flex;}
 .js-who{font-size:0.8rem;color:var(--mu);margin:6px 0 0;}
 .js-who a{color:var(--gd);font-weight:700;text-decoration:underline;}
-.js-list{flex-wrap:wrap;gap:6px;margin-top:8px;}
 .js-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);border-radius:999px;padding:4px 11px;font-size:0.85rem;}
 .js-chip i{font-style:normal;background:var(--g);color:#fff;border-radius:999px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:800;}
 .js-chip.me{border-color:var(--me);}
@@ -626,8 +625,7 @@ body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI","No
         <g id="js-fx"></g>
       </svg>
     </div>
-    <button class="js-more" id="js-more" type="button"></button>
-    <div class="js-list" id="js-list"></div>
+    <button class="js-more" id="js-more" type="button"><span id="js-more-t"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
   </section>
 
   <section class="js-panel" id="js-chatpanel">
@@ -817,7 +815,7 @@ brk_s:['休憩中','Break','休息','休息','휴식','Nghỉ','Rehat'],
 cheer_s:['応援','Cheer','加油','加油','응원','Cổ vũ','Ayo!'],
 bye_s:['またね','Bye!','再见','再見','안녕','Tạm biệt','Dah!'],
 close:['閉じる','Close','收起','收起','닫기','Đóng','Tutup'],
-more_n:['ほか {n}人が勉強中　すべて見る','{n} more studying · See all','还有 {n} 人在学习 · 查看全部','還有 {n} 人在讀書 · 查看全部','{n}명 더 공부 중 · 모두 보기','Còn {n} người đang học · Xem tất cả','{n} orang lagi belajar · Lihat semua'],
+more_n:['もっと見る（あと{n}人）','Show more ({n} more)','查看更多（还有{n}人）','查看更多（還有{n}人）','더 보기 ({n}명 더)','Xem thêm ({n} bạn nữa)','Lihat lagi ({n} orang)'],
 ev_in:['{n}さんが来ました','{n} joined','{n} 来了','{n} 來了','{n}님이 왔어요','{n} đã vào phòng','{n} masuk'],
 ev_out:['{n}さん おつかれさま','Good work, {n}!','{n}，辛苦了','{n}，辛苦了','{n}님 수고했어요','{n} vất vả rồi!','Kerja bagus, {n}!'],
 ev_auto:['がんばっているあなたに、ハートが届きました！','A heart for your hard work!','努力的你收到了一颗爱心！','努力的你收到了一顆愛心！','열심히 하는 당신에게 하트가 도착했어요!','Một trái tim cho sự chăm chỉ của bạn!','Hati untuk kerja kerasmu!'],
@@ -1015,7 +1013,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
 (function(){
   var API = 'api.php', BASE = document.getElementById('js-app').getAttribute('data-room') || 'jp', ROOM = BASE;
   var SEATS_MAX = 30;  // jishu_api.php の1部屋の定員と同じに
-  var SHOW = 10;
+  var SHOW = 10, seatWant = 10;  // いま描く席の数／「もっと見る」で5席ずつ増える数
   var ERR = {};
   function fillLang(){ 'nick nick_ng nick_rsv full ng contact link fast not_in login empty db net save spam dup mute wait_in ban'.split(' ').forEach(function(k){ ERR[k] = k === 'empty' ? '' : T('e_' + k); }); }
   function $(id){ return document.getElementById(id); }
@@ -1047,7 +1045,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   if(ls('jishu_in') === day() && /^[a-z]+\d*$/.test(ls('jishu_room') || '') && (ls('jishu_room') || '').indexOf(BASE) === 0) ROOM = ls('jishu_room');
   setTimeout(updateName, 0);
 
-  var inRoom = false, base = 0, baseAt = 0, beatT, tickT, lastChat = 0, polls = 0, listOpen = false, lastRoom = [];
+  var inRoom = false, base = 0, baseAt = 0, beatT, tickT, lastChat = 0, polls = 0, lastRoom = [];
 
   // 国（国旗用）：タイムゾーン、なければブラウザの言語の地域から
   var TZCC = 'Africa/Accra=gh,Africa/Addis_Ababa=et,Africa/Algiers=dz,Africa/Cairo=eg,Africa/Casablanca=ma,Africa/Ceuta=es,Africa/Dar_es_Salaam=tz,Africa/Johannesburg=za,Africa/Kampala=ug,Africa/Lagos=ng,Africa/Nairobi=ke,Africa/Tunis=tn,America/Adak=us,America/Anchorage=us,America/Araguaina=br,America/Argentina/Buenos_Aires=ar,America/Argentina/Catamarca=ar,America/Argentina/Cordoba=ar,America/Argentina/Jujuy=ar,America/Argentina/La_Rioja=ar,America/Argentina/Mendoza=ar,America/Argentina/Rio_Gallegos=ar,America/Argentina/Salta=ar,America/Argentina/San_Juan=ar,America/Argentina/San_Luis=ar,America/Argentina/Tucuman=ar,America/Argentina/Ushuaia=ar,America/Atikokan=ca,America/Bahia=br,America/Bahia_Banderas=mx,America/Belem=br,America/Blanc-Sablon=ca,America/Boa_Vista=br,America/Bogota=co,America/Boise=us,America/Cambridge_Bay=ca,America/Campo_Grande=br,America/Cancun=mx,America/Caracas=ve,America/Chicago=us,America/Chihuahua=mx,America/Ciudad_Juarez=mx,America/Coyhaique=cl,America/Creston=ca,America/Cuiaba=br,America/Dawson=ca,America/Dawson_Creek=ca,America/Denver=us,America/Detroit=us,America/Edmonton=ca,America/Eirunepe=br,America/Fort_Nelson=ca,America/Fortaleza=br,America/Glace_Bay=ca,America/Goose_Bay=ca,America/Guayaquil=ec,America/Halifax=ca,America/Hermosillo=mx,America/Indiana/Indianapolis=us,America/Indiana/Knox=us,America/Indiana/Marengo=us,America/Indiana/Petersburg=us,America/Indiana/Tell_City=us,America/Indiana/Vevay=us,America/Indiana/Vincennes=us,America/Indiana/Winamac=us,America/Inuvik=ca,America/Iqaluit=ca,America/Juneau=us,America/Kentucky/Louisville=us,America/Kentucky/Monticello=us,America/Lima=pe,America/Los_Angeles=us,America/Maceio=br,America/Manaus=br,America/Matamoros=mx,America/Mazatlan=mx,America/Menominee=us,America/Merida=mx,America/Metlakatla=us,America/Mexico_City=mx,America/Moncton=ca,America/Monterrey=mx,America/Montevideo=uy,America/New_York=us,America/Nome=us,America/Noronha=br,America/North_Dakota/Beulah=us,America/North_Dakota/Center=us,America/North_Dakota/New_Salem=us,America/Ojinaga=mx,America/Phoenix=us,America/Porto_Velho=br,America/Punta_Arenas=cl,America/Rankin_Inlet=ca,America/Recife=br,America/Regina=ca,America/Resolute=ca,America/Rio_Branco=br,America/Santarem=br,America/Santiago=cl,America/Sao_Paulo=br,America/Sitka=us,America/St_Johns=ca,America/Swift_Current=ca,America/Tijuana=mx,America/Toronto=ca,America/Vancouver=ca,America/Whitehorse=ca,America/Winnipeg=ca,America/Yakutat=us,Antarctica/Macquarie=au,Asia/Almaty=kz,Asia/Amman=jo,Asia/Anadyr=ru,Asia/Aqtau=kz,Asia/Aqtobe=kz,Asia/Atyrau=kz,Asia/Baghdad=iq,Asia/Bahrain=bh,Asia/Bangkok=th,Asia/Barnaul=ru,Asia/Brunei=bn,Asia/Chita=ru,Asia/Colombo=lk,Asia/Dhaka=bd,Asia/Dubai=ae,Asia/Ho_Chi_Minh=vn,Asia/Hong_Kong=hk,Asia/Hovd=mn,Asia/Irkutsk=ru,Asia/Jakarta=id,Asia/Jayapura=id,Asia/Jerusalem=il,Asia/Kamchatka=ru,Asia/Karachi=pk,Asia/Kathmandu=np,Asia/Khandyga=ru,Asia/Kolkata=in,Asia/Krasnoyarsk=ru,Asia/Kuala_Lumpur=my,Asia/Kuching=my,Asia/Kuwait=kw,Asia/Macau=mo,Asia/Magadan=ru,Asia/Makassar=id,Asia/Manila=ph,Asia/Muscat=om,Asia/Novokuznetsk=ru,Asia/Novosibirsk=ru,Asia/Omsk=ru,Asia/Oral=kz,Asia/Phnom_Penh=kh,Asia/Pontianak=id,Asia/Qatar=qa,Asia/Qostanay=kz,Asia/Qyzylorda=kz,Asia/Riyadh=sa,Asia/Sakhalin=ru,Asia/Samarkand=uz,Asia/Seoul=kr,Asia/Shanghai=cn,Asia/Singapore=sg,Asia/Srednekolymsk=ru,Asia/Taipei=tw,Asia/Tashkent=uz,Asia/Tehran=ir,Asia/Tokyo=jp,Asia/Tomsk=ru,Asia/Ulaanbaatar=mn,Asia/Urumqi=cn,Asia/Ust-Nera=ru,Asia/Vientiane=la,Asia/Vladivostok=ru,Asia/Yakutsk=ru,Asia/Yangon=mm,Asia/Yekaterinburg=ru,Atlantic/Azores=pt,Atlantic/Canary=es,Atlantic/Madeira=pt,Atlantic/Reykjavik=is,Australia/Adelaide=au,Australia/Brisbane=au,Australia/Broken_Hill=au,Australia/Darwin=au,Australia/Eucla=au,Australia/Hobart=au,Australia/Lindeman=au,Australia/Lord_Howe=au,Australia/Melbourne=au,Australia/Perth=au,Australia/Sydney=au,Europe/Amsterdam=nl,Europe/Astrakhan=ru,Europe/Athens=gr,Europe/Belgrade=rs,Europe/Berlin=de,Europe/Bratislava=sk,Europe/Brussels=be,Europe/Bucharest=ro,Europe/Budapest=hu,Europe/Busingen=de,Europe/Copenhagen=dk,Europe/Dublin=ie,Europe/Helsinki=fi,Europe/Istanbul=tr,Europe/Kaliningrad=ru,Europe/Kirov=ru,Europe/Kyiv=ua,Europe/Lisbon=pt,Europe/Ljubljana=si,Europe/London=gb,Europe/Luxembourg=lu,Europe/Madrid=es,Europe/Minsk=by,Europe/Moscow=ru,Europe/Oslo=no,Europe/Paris=fr,Europe/Prague=cz,Europe/Riga=lv,Europe/Rome=it,Europe/Samara=ru,Europe/Saratov=ru,Europe/Simferopol=ua,Europe/Sofia=bg,Europe/Stockholm=se,Europe/Tallinn=ee,Europe/Ulyanovsk=ru,Europe/Vienna=at,Europe/Vilnius=lt,Europe/Volgograd=ru,Europe/Warsaw=pl,Europe/Zagreb=hr,Europe/Zurich=ch,Pacific/Auckland=nz,Pacific/Bougainville=pg,Pacific/Chatham=nz,Pacific/Easter=cl,Pacific/Fiji=fj,Pacific/Galapagos=ec,Pacific/Honolulu=us,Pacific/Port_Moresby=pg,Asia/Calcutta=in,Asia/Saigon=vn,Asia/Katmandu=np,Asia/Rangoon=mm,America/Buenos_Aires=ar,Europe/Kiev=ua,Asia/Istanbul=tr';
@@ -1088,7 +1086,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     if(r === ROOM) return;
     var go = function(){
       ROOM = r; ls('jishu_room', r);
-      slots = []; for(var i = 0; i < SHOW; i++) slots.push(null);
+      seatWant = 10; slots = []; for(var i = 0; i < SHOW; i++) slots.push(null);
       ghosts = {}; prevSeats = null; prevTd = {}; lastEv = -1; lastRoom = [];
       room(enter ? 'enter' : 'state');
     };
@@ -1442,6 +1440,18 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     return d + 'Z';
   }
 
+  // 描く席の数を決める（10席から。「もっと見る」で5席＝1列ずつ増える。人が減れば列も減る）
+  function setShow(n){
+    var need = Math.max(10, Math.ceil(n / 5) * 5), was = SHOW;
+    if(seatWant > need) seatWant = need;
+    SHOW = seatWant;
+    if(SHOW === was) return;
+    while(slots.length < SHOW) slots.push(null);
+    slots.length = SHOW;
+    for(var g in ghosts) if(+g >= SHOW) delete ghosts[g];
+    $('js-room').setAttribute('viewBox', '0 0 480 ' + (50 + SHOW / 5 * 86));
+  }
+
   // 席の割り当て（いる人の位置は動かさない。あなたは必ず表示）
   function layout(list){
     var by = {}, now = Date.now(), entering = {};
@@ -1470,6 +1480,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   }
 
   function drawSeats(list){
+    setShow(list.length);
     var L = layout(list), s = '', shown = 0, occ = [];
     for(var i = 0; i < SHOW; i++) if(slots[i] !== null && L.by[slots[i]] && !L.by[slots[i]].brk) occ.push(i);
     // 動く人はランダムに3人まで
@@ -1486,14 +1497,17 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     // 動きの始まりをずらす
     Array.prototype.forEach.call($('js-seats').querySelectorAll('.a-nod .hd,.a-flip .pg,.a-write .pen'), function(el){ el.style.animationDelay = (Math.random() * 2).toFixed(2) + 's'; });
     var rest = list.length - shown;
-    $('js-more').style.display = rest > 0 ? 'block' : 'none';
-    $('js-more').textContent = listOpen ? T('close') : T('more_n', {n: rest});
-    if(rest <= 0){ listOpen = false; $('js-list').classList.remove('open'); }
+    var mb = $('js-more'), mo = rest > 0;
+    mb.style.display = mo || SHOW > 10 ? 'flex' : 'none';
+    mb.classList.toggle('up', !mo);
+    $('js-more-t').textContent = mo ? T('more_n', {n: rest}) : T('close');
     clearTimeout(ghostTimer);
     if(Object.keys(ghosts).length) ghostTimer = setTimeout(function(){ drawSeats(lastRoom); }, 1700);
   }
   $('js-more').addEventListener('click', function(){
-    listOpen = !listOpen; $('js-list').classList.toggle('open', listOpen); drawSeats(lastRoom);
+    var up = this.classList.contains('up'), y = this.getBoundingClientRect().top;
+    seatWant = up ? 10 : SHOW + 5; drawSeats(lastRoom);
+    if(up) window.scrollBy(0, this.getBoundingClientRect().top - y);   // 閉じたとき、画面の位置が飛ばないように
   });
 
   // ---- 演出 ----
@@ -1785,9 +1799,6 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     lastRoom = d.room;
     prevSeats = {}; d.room.forEach(function(p){ prevSeats[p.seat] = 1; });
     events(d);
-    $('js-list').innerHTML = d.room.map(function(p){
-      return '<span class="js-chip' + (p.me ? ' me' : '') + '">' + esc(p.n) + ' <small>' + (p.sub ? esc(SN(p.sub)) + ' · ' : '') + esc(T('today')) + ' ' + fmt(p.td || 0) + (p.ch ? ' · ' + esc(T('cheer_s')) + ' ' + p.ch : '') + (p.brk ? ' · ' + esc(T('brk')) : p.so ? ' · ' + esc(T('so_now')) : '') + '</small></span>';
-    }).join('');
     $('js-today').textContent = fmt(d.myToday);
     mySubs = d.mySubs || {}; curSub = d.mySub || $('js-subj').value;
     newApi = d.ps !== undefined; $('js-pause').hidden = !newApi;   // 古い jishu_api.php のときは出さない
