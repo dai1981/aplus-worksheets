@@ -19,7 +19,7 @@ C’est pourquoi les satellites embarquent des horloges atomiques. Ton télépho
 
 Une distance te place sur une sphère. Deux sphères se coupent selon un cercle, trois en deux points. L’un des deux est généralement loin de la surface terrestre : on l’élimine.
 
-!draw 360 190 ; c B 2.5 "M67,80A58,58 0 1 0 183,80A58,58 0 1 0 67,80" ; c O 2.5 "M175,84A60,60 0 1 0 295,84A60,60 0 1 0 175,84" ; c G 2.5 "M133,132A45,45 0 1 0 223,132A45,45 0 1 0 133,132" ; o 125 80 5 B ; o 235 84 5 O ; o 178 132 5 G ; t 106 74 "S1" 14 B ; t 254 78 "S2" 14 O ; t 200 148 "S3" 14 G ; o 179 88 6 R ; t 205 104 "toi" 14 R | À plat, trois cercles suffisent à trouver le point commun.
+!draw 360 190 ; c B 2.5 "M67,80A58,58 0 1 0 183,80A58,58 0 1 0 67,80" ; c O 2.5 "M175,84A60,60 0 1 0 295,84A60,60 0 1 0 175,84" ; c G 2.5 "M133,132A45,45 0 1 0 223,132A45,45 0 1 0 133,132" ; o 125 80 5 B ; o 235 84 5 O ; o 178 132 5 G ; t 106 74 "S1" 14 B ; t 254 78 "S2" 14 O ; t 178 158 "S3" 14 G ; o 179 88 6 R ; - 180,42 179,80 R 1.5 ; t 180 36 "toi" 14 R | À plat, trois cercles suffisent à trouver le point commun.
 
 Le GPS est américain. L’Europe a son propre système, **Galileo**, et la plupart des téléphones écoutent plusieurs systèmes à la fois.
 
