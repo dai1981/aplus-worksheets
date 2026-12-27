@@ -227,7 +227,7 @@ def UNITS(grade):
                          ("legge di Snell", "n₁ sen i = n₂ sen r"), ("dispersione", "i colori si separano perché n dipende dal colore")],
             "Che cos’è: {k}?", D),
            ("Mezzi", {"i mezzi con indice di rifrazione maggiore di quello dell’acqua": ["vetro", "diamante", "zaffiro", "quarzo"], "i fenomeni dovuti alla rifrazione": ["matita che sembra spezzata in acqua", "arcobaleno", "miraggio", "piscina che sembra meno profonda"],
-                      "i fenomeni dovuti alla riflessione": ["immagine nello specchio", "eco luminosa del lago", "riflesso sulla vetrina", "luce della Luna"]})],
+                      "i fenomeni dovuti alla riflessione": ["immagine nello specchio", "montagne riflesse nel lago", "riflesso sulla vetrina", "luce della Luna"]})],
           ["Angolo di incidenza e di riflessione sono uguali.", "n = c : v.", "La fibra ottica usa la riflessione totale.", "La lente d’ingrandimento è convergente.", "Il miope usa lenti divergenti.",
            "L’immagine di uno specchio piano è virtuale.", "1/p + 1/q = 1/f."],
           [("Nell’acqua la luce è più veloce che nell’aria.", "È più lenta."), ("Il miope usa lenti convergenti.", "Usa lenti divergenti."), ("Lo specchio piano dà immagini reali.", "Dà immagini virtuali."),
