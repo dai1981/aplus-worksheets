@@ -10,7 +10,7 @@ for a, b in (("un bolígrafo", "una birome"), ("el bolígrafo", "la birome"), ("
              ("patinetes", "monopatines"), ("patinete", "monopatín"), ("una furgoneta", "una camioneta"), ("furgoneta", "camioneta"), ("conchas", "caracolas"), ("concha", "caracola"), ("frutería", "verdulería"),
              ("un instituto", "una escuela"), ("al instituto", "a la escuela"), ("el instituto", "la escuela"), ("instituto", "escuela"), ("a partes iguales", "en partes iguales"),
              ("los balones", "las pelotas"), ("un balón", "una pelota"), ("el balón", "la pelota"), ("balones", "pelotas"), ("balón", "pelota"), ("una cometa", "un barrilete"), ("la cometa", "el barrilete"), ("cometa", "barrilete"),
-             ("unidades de millar", "unidades de mil"), ("decenas de millar", "decenas de mil"), ("centenas de millar", "centenas de mil"), ("unidad de millar", "unidad de mil"), ("decena de millar", "decena de mil"), ("centena de millar", "centena de mil"), ("millares", "miles"), ("cuántos pelotas", "cuántas pelotas"), ("barrilete está atada", "barrilete está atado"), ("ordenada en el origen", "ordenada al origen"), ("la desviación típica", "el desvío estándar"), ("desviación típica", "desvío estándar"), ("de el desvío", "del desvío"), ("a el desvío", "al desvío"),
+             ("unidades de millar", "unidades de mil"), ("decenas de millar", "decenas de mil"), ("centenas de millar", "centenas de mil"), ("unidad de millar", "unidad de mil"), ("decena de millar", "decena de mil"), ("centena de millar", "centena de mil"), ("millares", "miles"), ("palmos", "cuartas"), ("un palmo", "una cuarta"), ("se añade", "se agrega"), ("añadimos", "agregamos"), ("añadir", "agregar"), ("cuántos cuartas", "cuántas cuartas"), ("cuántos pelotas", "cuántas pelotas"), ("barrilete está atada", "barrilete está atado"), ("ordenada en el origen", "ordenada al origen"), ("la desviación típica", "el desvío estándar"), ("desviación típica", "desvío estándar"), ("de el desvío", "del desvío"), ("a el desvío", "al desvío"),
              ("un piso", "un departamento"), ("ESPAÑA", "TAMAÑO"), ("Comunidad Valenciana tiene", "Un país imaginario tiene"),
              # pretérito perfecto simple
              ("se ha sacado", "se sacó"), ("ha sacado", "sacó"), ("que menos veces ha salido", "que menos veces salió"), ("que más veces ha salido", "que más veces salió"), ("ha salido", "salió"), ("se han recorrido", "se recorrieron"), ("han recorrido", "recorrieron"),
@@ -19,6 +19,15 @@ for a, b in (("un bolígrafo", "una birome"), ("el bolígrafo", "la birome"), ("
              ("han quedado", "quedaron"), ("hemos andado", "caminamos"), ("han aprobado", "aprobaron"), ("ha aprobado", "aprobó"), ("se ha movido", "se movió"), ("ha vendido", "vendió"), ("has respondido", "respondiste"), ("hemos hecho", "hicimos"),
              ("he pensado", "pensé"), ("ha ocurrido", "ocurrió"), ("ha llegado", "llegó")):
     w(a, b)
+# tú que había quedado en las lecciones → voseo (solo body_html, faq, key_*; con contexto, porque «suma» o «cambia» también son 3.ª persona o sustantivo)
+VOS = [(re.compile(a), b) for a, b in (
+    (r"\bse igualá\b", "se iguala"), (r"\bse despejá\b", "se despeja"), (r"(?<!se )\biguala(?=\.| a 0 y| las cifras| el número)", "igualá"), (r"(?<=: )(<[^>]*>)?despeja (?=la misma|una inc)", r"\1despejá "), (r"\by llévala", "y llevala"), (r"(?<!se )\bdespeja(?= x²| de abajo)", "despejá"), (r"\bpásalas\b", "pasalas"), (r", cuenta(?= cuántos caben| de 2 en 2| hacia| los)", ", contá"),
+    (r"(?<=y )(cuenta)(?= ha[cs])", "contá"), (r"(?<=, )suma(?= 10 | 11|<| 100 | 12| horas|\s)", "sumá"), (r"(?<=y )suma (?=1\b|10|\(o)", "sumá "), (r"(?<=y )resta 1\b", "restá 1"), (r"(?<=y )quita (?=1\b)", "sacá "), (r"\b[Ss]uma y divide\b", "Sumá y dividí"),
+    (r"(?<=: )(<[^>]*>)?suma(?= todos los datos)", r"\1sumá"), (r"(?<=y )divide entre", "dividí por"), (r", divide(?= \(la coma)", ", dividí"), (r", divide entre", ", dividí por"), (r"\bdivídelo entre", "dividilo por"), (r"\bdivídela en", "dividila en"), (r"(?<=: )suma entre", "suma dividida por"),
+    (r"\blee la(?= *(?:<[^>]*>)* *leyenda)", "leé la"), (r"\blee siempre", "leé siempre"), (r"\b(pon)(?= (?:la coma|el (?:dedo|signo|centro)))", "poné"), (r"\bve contando", "andá contando"), (r", empieza(?= a medir| en el| por)", ", empezá"), (r"\bcoloca(?= coma| los números)", "colocá"),
+    (r"(?<=: )(<[^>]*>)?saca(?= factor)", r"\1sacá"), (r"(?<=falta c, )saca", "sacá"), (r"(?<=: )factoriza y", "factorizá y"), (r"\bsepáralo\b", "separalo"), (r"\bsepáralas\b", "separalas"), (r"(?<=: )di 8", "decí 8"), (r", haz\b", ", hacé"), (r"\bescríbelas\b", "escribilas"), (r"\bponlas una al lado\b", "ponelas una al lado"),
+    (r"\bcompruébala\b", "comprobala"), (r"\b(y |, )?señálalo\b", lambda m: (m[1] or "") + ("señalalo" if m[1] else "Señalalo")), (r"\bañadiendo\b", "agregando"), (r"\bse añade\b", "se agrega"), (r"\bañadir\b", "agregar"), (r"\bañadimos\b", "agregamos"),
+    (r"en el mismo sitio", "en el mismo lugar"), (r"\bpalmos\b", "cuartas"), (r"\brestar es quitar\b", "restar es sacar"))]
 KEEP = ("slug", "country", "subject", "grade", "standard_url", "pdf_url", "updated")
 def t(x):
     for r, b in R: x = r.sub(b, x)
@@ -32,6 +41,11 @@ def main():
     nf = 0
     for f in sorted(glob.glob("content/ar/matematica/*/*.json")):
         s = open(f, encoding="utf-8").read(); d = json.loads(s); e = walk(d)
+        for k in ("body_html", "key_big", "key_sub"):
+            for r, b in VOS: e[k] = r.sub(b, e[k])
+        for q in e["faq"]:
+            for k in q:
+                for r, b in VOS: q[k] = r.sub(b, q[k])
         if d.get("more"):
             m = json.loads(gzip.decompress(base64.b64decode(d["more"]))); m2 = walk(m)
             for st in m2:
