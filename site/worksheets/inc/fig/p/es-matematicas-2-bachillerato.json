@@ -1,0 +1,871 @@
+{
+ "w": "es-mth",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "uk",
+  "num": "es",
+  "cur": "eur",
+  "csuf": "c",
+  "x10": 1,
+  "sep": 10000,
+  "th": " ",
+  "dec": ",",
+  "ov": 1
+ },
+ "u": {
+  "matrices": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "fm",
+     "q": "A es de orden {a} × {b} y B, de orden {b} × {c}. ¿Cuántos elementos tiene A · B?",
+     "v": {
+      "a": [
+       2,
+       4,
+       1
+      ],
+      "b": [
+       2,
+       5,
+       1
+      ],
+      "c": [
+       2,
+       5,
+       1
+      ]
+     },
+     "x": [
+      "elementos",
+      0,
+      25,
+      1,
+      ""
+     ],
+     "f": "a*c",
+     "k2": [
+      "A · B es de orden {a} × {c}"
+     ],
+     "e": "{a} × {c} = {x}."
+    },
+    {
+     "k": "fm",
+     "q": "Fila ({a}, {b}) por columna (2, 3). ¿Qué número sale?",
+     "v": {
+      "a": [
+       1,
+       6,
+       1
+      ],
+      "b": [
+       1,
+       6,
+       1
+      ]
+     },
+     "x": [
+      "resultado",
+      0,
+      35,
+      1,
+      ""
+     ],
+     "f": "2*a+3*b",
+     "k2": [
+      "primero con primero",
+      "segundo con segundo"
+     ],
+     "e": "{a} × 2 + {b} × 3 = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "A es 2 × 3 y B es 3 × 4. ¿Existe esta operación?",
+     "l": [
+      "Existe",
+      [
+       "A · B",
+       "5A",
+       "Aᵗ"
+      ]
+     ],
+     "r": [
+      "No existe",
+      [
+       "B · A",
+       "A + B",
+       "A²"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "A y B son cuadradas del mismo orden. ¿Qué igualdades {g}?",
+     "g": {
+      "valen siempre": [
+       "A · I = A",
+       "(A + B)ᵗ = Aᵗ + Bᵗ",
+       "(AB)ᵗ = BᵗAᵗ"
+      ],
+      "pueden fallar": [
+       "AB = BA",
+       "(AB)ᵗ = AᵗBᵗ",
+       "(A + B)² = A² + 2AB + B²"
+      ]
+     }
+    },
+    {
+     "k": "tree",
+     "t": [
+      "¿Es cuadrada la matriz?",
+      "¿Su determinante es distinto de 0?",
+      "¿Tiene dos filas proporcionales?"
+     ],
+     "i": [
+      "tiene inversa",
+      "no tiene inversa",
+      "no hay inversa y el rango baja",
+      "no hay inversa, pero se puede hallar su rango"
+     ]
+    }
+   ]
+  },
+  "determinantes": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "fm",
+     "q": "La primera fila es ({a}, {b}) y la segunda, (1, 4). ¿Cuánto vale el determinante?",
+     "v": {
+      "a": [
+       2,
+       7,
+       1
+      ],
+      "b": [
+       1,
+       6,
+       1
+      ]
+     },
+     "x": [
+      "determinante",
+      0,
+      30,
+      1,
+      ""
+     ],
+     "f": "4*a-b",
+     "k2": [
+      "a · d − b · c"
+     ],
+     "e": "{a} × 4 − {b} × 1 = {x}."
+    },
+    {
+     "k": "fm",
+     "q": "Una matriz 2 × 2 tiene determinante {a}. Multiplicas toda la matriz por 3. ¿Cuánto vale el nuevo determinante?",
+     "v": {
+      "a": [
+       1,
+       6,
+       1
+      ]
+     },
+     "x": [
+      "determinante",
+      0,
+      60,
+      1,
+      ""
+     ],
+     "f": "9*a",
+     "k2": [
+      "el 3 sale una vez por cada fila"
+     ],
+     "e": "3² × {a} = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "¿Cambia el valor del determinante?",
+     "l": [
+      "No cambia",
+      [
+       "trasponer la matriz",
+       "sumar a una fila otra multiplicada por 5",
+       "restar a una fila otra fila"
+      ]
+     ],
+     "r": [
+      "Cambia",
+      [
+       "intercambiar dos filas",
+       "multiplicar una fila por 2",
+       "cambiar el signo a una sola fila"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "¿Qué filas hacen que el determinante {g}?",
+     "g": {
+      "valga 0 seguro": [
+       "dos filas iguales",
+       "una fila de ceros",
+       "una fila que es suma de otras dos"
+      ],
+      "no tenga por qué ser 0": [
+       "una fila de unos",
+       "dos filas con el mismo primer número",
+       "una fila con un solo cero"
+      ]
+     },
+     "ask": [
+      "valga 0 seguro"
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "¿Es 2 × 2?",
+      "¿Son proporcionales sus filas?",
+      "¿Es 3 × 3?"
+     ],
+     "i": [
+      "vale 0 sin calcular",
+      "ad − bc",
+      "regla de Sarrus o hacer ceros",
+      "hacer ceros y desarrollar por una línea"
+     ]
+    }
+   ]
+  },
+  "sistemas-de-ecuaciones-lineales": {
+   "q": [
+    "s:0",
+    "sys:show",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "sort",
+     "q": "Hay 3 incógnitas. rg A es el rango de la matriz; rg A*, el de la ampliada. ¿Tiene solución?",
+     "l": [
+      "Tiene",
+      [
+       "rg A = 3 y rg A* = 3",
+       "rg A = 2 y rg A* = 2",
+       "rg A = 1 y rg A* = 1"
+      ]
+     ],
+     "r": [
+      "No tiene",
+      [
+       "rg A = 2 y rg A* = 3",
+       "rg A = 1 y rg A* = 2",
+       "rg A = 0 y rg A* = 1"
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "Un sistema compatible tiene {a} incógnitas y rango {b}. ¿De cuántos parámetros depende la solución?",
+     "v": {
+      "a": [
+       4,
+       6,
+       1
+      ],
+      "b": [
+       1,
+       3,
+       1
+      ]
+     },
+     "x": [
+      "parámetros",
+      0,
+      6,
+      1,
+      ""
+     ],
+     "f": "a-b",
+     "k2": [
+      "parámetros = incógnitas − rango"
+     ],
+     "e": "{a} − {b} = {x}."
+    },
+    {
+     "k": "fm",
+     "q": "Por Cramer, det A = {a} y el determinante de x vale {a*b}. ¿Cuánto vale x?",
+     "v": {
+      "a": [
+       2,
+       6,
+       1
+      ],
+      "b": [
+       1,
+       7,
+       1
+      ]
+     },
+     "x": [
+      "x",
+      0,
+      10,
+      1,
+      ""
+     ],
+     "f": "b",
+     "k2": [
+      "x = det Aₓ/det A"
+     ],
+     "e": "{a*b}/{a} = {x}."
+    },
+    {
+     "k": "order",
+     "q": "Discutir un sistema 3 × 3 con un parámetro m.",
+     "i": [
+      "hallar det A en función de m",
+      "resolver det A = 0",
+      "decir qué pasa en los demás valores",
+      "estudiar cada valor especial",
+      "escribir la conclusión"
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "¿rg A = rg A*?",
+      "¿Es igual al número de incógnitas?",
+      "¿Seguro que son distintos?"
+     ],
+     "i": [
+      "compatible determinado",
+      "compatible indeterminado",
+      "incompatible",
+      "vuelve a calcular los rangos"
+     ]
+    }
+   ]
+  },
+  "vectores-en-el-espacio": {
+   "q": [
+    "s:0",
+    "vec:tip",
+    "vec:add+sub+scal",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "es_cubo",
+     "no": [
+      "base"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "u = ({a}, 1, 2) y v = (3, {b}, 1). ¿Cuánto vale u · v?",
+     "v": {
+      "a": [
+       1,
+       6,
+       1
+      ],
+      "b": [
+       1,
+       6,
+       1
+      ]
+     },
+     "x": [
+      "u · v",
+      0,
+      30,
+      1,
+      ""
+     ],
+     "f": "3*a+b+2",
+     "k2": [
+      "coordenada por coordenada"
+     ],
+     "e": "{3*a} + {b} + 2 = {x}."
+    },
+    {
+     "k": "fm",
+     "q": "¿Qué valor de m hace perpendiculares a (m, 2, −{a}) y (1, 3, 2)?",
+     "v": {
+      "a": [
+       4,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "m",
+      0,
+      15,
+      1,
+      ""
+     ],
+     "f": "2*a-6",
+     "k2": [
+      "el producto escalar tiene que valer 0"
+     ],
+     "e": "m + 6 − {2*a} = 0, así que m = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "¿Qué sale de la operación?",
+     "l": [
+      "Un número",
+      [
+       "u · v",
+       "el producto mixto [u, v, w]",
+       "el módulo de u"
+      ]
+     ],
+     "r": [
+      "Un vector",
+      [
+       "u × v",
+       "3u",
+       "u − v"
+      ]
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "¿Buscas un ángulo o ver si son perpendiculares?",
+      "¿Vale 0 el producto escalar?",
+      "¿Buscas un área?"
+     ],
+     "i": [
+      "son perpendiculares",
+      "cos α = u · v/(|u| |v|)",
+      "módulo del producto vectorial",
+      "volumen: valor absoluto del producto mixto"
+     ]
+    }
+   ]
+  },
+  "rectas-y-planos-en-el-espacio": {
+   "q": [
+    "s:0",
+    "vec:tip",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4",
+    "s:5"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "es_cubo"
+    },
+    {
+     "k": "fm",
+     "q": "El plano es 2x + y + z = {a}. ¿En qué valor corta al eje Z?",
+     "v": {
+      "a": [
+       2,
+       12,
+       1
+      ]
+     },
+     "x": [
+      "z",
+      0,
+      15,
+      1,
+      ""
+     ],
+     "f": "a",
+     "k2": [
+      "en el eje Z: x = 0, y = 0"
+     ],
+     "e": "0 + 0 + z = {a}."
+    },
+    {
+     "k": "fm",
+     "q": "Una recta pasa por (1, 0, 2) con dirección (1, 2, 3). ¿Cuál es la z del punto con λ = {a}?",
+     "v": {
+      "a": [
+       1,
+       5,
+       1
+      ]
+     },
+     "x": [
+      "z",
+      0,
+      20,
+      1,
+      ""
+     ],
+     "f": "2+3*a",
+     "k2": [
+      "z = 2 + 3λ"
+     ],
+     "e": "2 + 3 × {a} = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "Plano x + 2y − z = 3. ¿Está el punto en el plano?",
+     "l": [
+      "Está",
+      [
+       "(3, 0, 0)",
+       "(1, 1, 0)",
+       "(0, 2, 1)"
+      ]
+     ],
+     "r": [
+      "No está",
+      [
+       "(0, 0, 3)",
+       "(1, 1, 1)",
+       "(2, 1, 0)"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "¿Qué datos determinan {g}?",
+     "g": {
+      "un único plano": [
+       "tres puntos no alineados",
+       "un punto y un vector normal",
+       "dos rectas que se cortan"
+      ],
+      "una única recta": [
+       "dos puntos distintos",
+       "un punto y un vector director",
+       "dos planos secantes"
+      ]
+     }
+    },
+    {
+     "k": "tree",
+     "t": [
+      "¿Te dan un vector normal?",
+      "¿Te dan también un punto?",
+      "¿Te dan un punto y dos direcciones?"
+     ],
+     "i": [
+      "Ax + By + Cz + D = 0 directamente",
+      "falta D: hay infinitos planos paralelos",
+      "el normal sale del producto vectorial",
+      "busca dos direcciones entre los puntos"
+     ]
+    }
+   ]
+  },
+  "posiciones-angulos-y-distancias": {
+   "q": [
+    "s:0",
+    "vec:tip",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "es_cubo"
+    },
+    {
+     "k": "fm",
+     "q": "Distancia del punto (0, 0, {a}) al plano x + 2y + 2z = 0, multiplicada por 3.",
+     "v": {
+      "a": [
+       2,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "3 · d",
+      0,
+      20,
+      1,
+      ""
+     ],
+     "f": "2*a",
+     "k2": [
+      "|Ax + By + Cz + D|/√(A² + B² + C²)",
+      "√(1 + 4 + 4) = 3"
+     ],
+     "e": "|2 × {a}| = {x}, y la distancia es {x}/3."
+    },
+    {
+     "k": "fm",
+     "q": "Los planos z = {a} y z = {b} son paralelos. ¿A qué distancia están?",
+     "v": {
+      "a": [
+       8,
+       15,
+       1
+      ],
+      "b": [
+       1,
+       6,
+       1
+      ]
+     },
+     "x": [
+      "distancia",
+      0,
+      15,
+      1,
+      ""
+     ],
+     "f": "a-b",
+     "k2": [
+      "son horizontales"
+     ],
+     "e": "{a} − {b} = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "Rectas que contienen aristas de un cubo. ¿Tienen algún punto común?",
+     "l": [
+      "Se cortan",
+      [
+       "dos aristas que salen del mismo vértice",
+       "una arista y la diagonal de una cara que empieza en ella",
+       "dos diagonales de la misma cara"
+      ]
+     ],
+     "r": [
+      "No se cortan",
+      [
+       "dos aristas paralelas",
+       "dos aristas que se cruzan",
+       "las diagonales paralelas de dos caras opuestas"
+      ]
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "¿Son proporcionales los vectores directores?",
+      "¿Está un punto de r en s?",
+      "¿Vale 0 el determinante de los directores y PQ?"
+     ],
+     "i": [
+      "coincidentes",
+      "paralelas",
+      "se cortan",
+      "se cruzan"
+     ]
+    }
+   ]
+  },
+  "integrales-indefinidas": {
+   "q": [
+    "s:0",
+    "tan",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "fm",
+     "q": "Una primitiva de {a}x² es k · x³. ¿Cuánto vale k?",
+     "v": {
+      "a": [
+       3,
+       6,
+       9,
+       12,
+       15
+      ]
+     },
+     "x": [
+      "k",
+      0,
+      6,
+      1,
+      ""
+     ],
+     "f": "a/3",
+     "k2": [
+      "sube el exponente a 3",
+      "divide entre 3"
+     ],
+     "e": "{a}/3 = {x}."
+    },
+    {
+     "k": "fm",
+     "q": "F(x) = x² + C y F({a}) = {a*a+b}. ¿Cuánto vale C?",
+     "v": {
+      "a": [
+       1,
+       5,
+       1
+      ],
+      "b": [
+       1,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "C",
+      0,
+      10,
+      1,
+      ""
+     ],
+     "f": "b",
+     "k2": [
+      "sustituye el punto"
+     ],
+     "e": "{a*a+b} − {a*a} = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "¿Qué método conviene?",
+     "l": [
+      "Por partes",
+      [
+       "∫ x eˣ dx",
+       "∫ x sen x dx",
+       "∫ ln x dx"
+      ]
+     ],
+     "r": [
+      "Casi inmediata o cambio",
+      [
+       "∫ 2x eˣ² dx",
+       "∫ cos 3x dx",
+       "∫ x/(x² + 1) dx"
+      ]
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Toca la línea donde está el error.",
+       [
+        "∫ (3x² + 4) dx",
+        "= 3∫ x² dx + ∫ 4 dx",
+        "= 3 · x³ + 4x + C ¶"
+       ],
+       2,
+       "Falta dividir entre 3: sale x³ + 4x + C."
+      ],
+      [
+       "Toca la línea donde está el error.",
+       [
+        "∫ 1/x³ dx",
+        "= ∫ x⁻³ dx",
+        "= x⁻²/(−3) + C"
+       ],
+       2,
+       "El exponente nuevo es −2 y se divide entre −2."
+      ]
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "¿Es inmediata?",
+      "¿Falta solo una constante?",
+      "¿Es un producto de tipos distintos?"
+     ],
+     "i": [
+      "ajusta la constante",
+      "aplica la tabla",
+      "integración por partes",
+      "cambio de variable o fracciones simples"
+     ]
+    }
+   ]
+  }
+ },
+ "p": {
+  "es_cubo": {
+   "t": "Un cubo en el espacio",
+   "b": "<rect x='0' y='0' width='360' height='240' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='0'/><path d='M90 90L150 46H290V166L230 210H90Z' fill='#f3f7fb' stroke='#2b3a33' stroke-width='0' stroke-linejoin='round' stroke-linecap='round' /><path d='M150 46V166H290M150 166L90 210' fill='none' stroke='#8d97a1' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' stroke-dasharray='7 6'/><path d='M90 90H230V210H90ZM90 90L150 46H290V166L230 210M230 90L290 46' fill='none' stroke='#2b3a33' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><text x='78' y='218' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>A</text><text x='242' y='218' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>B</text><text x='302' y='172' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>C</text><text x='138' y='160' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>D</text><text x='78' y='90' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>E</text><text x='244' y='104' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>F</text><text x='302' y='42' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>G</text><text x='140' y='38' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>H</text>",
+   "p": [
+    [
+     "diag",
+     "la diagonal del cubo",
+     "va de A a G por el interior; con arista a mide a√3",
+     "<line x1='90' y1='210' x2='290' y2='46' stroke='#c8452f' stroke-width='5' stroke-linecap='round' />",
+     206,
+     126
+    ],
+    [
+     "cara",
+     "la diagonal de una cara",
+     "va de B a E sin salir de la cara de delante; con arista a mide a√2",
+     "<line x1='230' y1='210' x2='90' y2='90' stroke='#d98a1f' stroke-width='5' stroke-linecap='round' />",
+     118,
+     132
+    ],
+    [
+     "para",
+     "una arista paralela a AB",
+     "HG tiene la misma dirección que AB y no la corta",
+     "<line x1='150' y1='46' x2='290' y2='46' stroke='#2f8f57' stroke-width='6' stroke-linecap='round' />",
+     220,
+     32
+    ],
+    [
+     "cruza",
+     "una arista que se cruza con AB",
+     "CG no corta a AB ni es paralela a ella",
+     "<line x1='290' y1='46' x2='290' y2='166' stroke='#7c5cc4' stroke-width='6' stroke-linecap='round' />",
+     308,
+     108
+    ],
+    [
+     "base",
+     "el plano de la base",
+     "contiene A, B, C y D",
+     "<path d='M90 210H230L290 166H150Z' fill='#a9cdec' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' />",
+     190,
+     190
+    ]
+   ]
+  }
+ }
+}
