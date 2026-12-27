@@ -30,7 +30,7 @@ UNITS = [
     U("plural-nouns", "G", "El plural de los sustantivos", "El plural",
       "Inglés 6.º de Primaria: ejercicios del plural – -s, -es, -ies, -ves y plurales irregulares como children, feet, mice. 100 preguntas con respuestas.",
       "cat → cats, box → boxes, baby → babies", "Plurales irregulares: man → men, child → children, foot → feet",
-      ["Normalmente se agrega -s: book → books",
+      ["Normalmente se añade -s: book → books",
        "Después de s, x, ch, sh, o: -es: bus → buses, watch → watches. Consonante + y → -ies: city → cities",
        "Irregulares: man → men, woman → women, child → children, tooth → teeth, mouse → mice, sheep → sheep"],
       [("one box, two ____", ["x → -es"], "boxes"), ("one child, three ____", ["irregular"], "children")],

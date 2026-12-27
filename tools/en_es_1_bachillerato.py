@@ -69,7 +69,7 @@ UNITS = [
       ["Edad y estados con be: I’m 15. I’m hungry. I’m cold.",
        "Preposiciones: depend on, married to, interested in, good at, listen to, wait for",
        "Sin plural: information, advice, news, homework, furniture"],
-      [("Tengo 16 años.", ["be + edad"], "I’m 16."), ("Depende del clima.", ["depend on"], "It depends on the weather.")],
+      [("Tengo 16 años.", ["be + edad"], "I’m 16."), ("Depende del tiempo.", ["depend on"], "It depends on the weather.")],
       [("I am agree.", "I agree."), ("She explained me the problem.", "She explained the problem to me."), ("The people is nice.", "The people are nice.")],
       [("¿Por qué I agree y no I am agree?", "agree es un verbo, no un adjetivo."), ("¿Cómo digo “un consejo”?", "a piece of advice; advice no tiene plural."),
        ("¿Por qué people are?", "people es plural en inglés.")],

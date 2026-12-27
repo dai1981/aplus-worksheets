@@ -33,8 +33,8 @@ T = {
     "have_got_neg": "Negación: hasn’t got (he, she, it); con los demás, haven’t got. {s}",
     "have_got_q": "Pregunta con have got: Has/Have va al principio y got queda después del sujeto. {s}",
     # plural
-    "plural_s": "Normalmente se agrega -s: {sg} → {pl}.",
-    "plural_es": "Después de s, x, ch, sh y o se agrega -es: {sg} → {pl}.",
+    "plural_s": "Normalmente se añade -s: {sg} → {pl}.",
+    "plural_es": "Después de s, x, ch, sh y o se añade -es: {sg} → {pl}.",
     "plural_ies": "Consonante + y: la y cambia a -ies. {sg} → {pl}.",
     "plural_ves": "Algunas palabras en -f o -fe cambian a -ves: {sg} → {pl}.",
     "plural_irr": "Plural irregular que hay que aprender: {sg} → {pl}.",
@@ -75,7 +75,7 @@ T = {
     "sop_hab": "“{sig}” indica un hábito → present simple.",
     # pasado
     "was_were": "Simple past de be: was (I, he, she, it), were (you, we, they). {s}",
-    "past_reg": "Verbo regular: se agrega -ed ({w} → {form}). {s}", "past_irr": "Verbo irregular: {w} → {form}. {s}",
+    "past_reg": "Verbo regular: se añade -ed ({w} → {form}). {s}", "past_irr": "Verbo irregular: {w} → {form}. {s}",
     "past_neg": "Negación en simple past: didn’t + forma base. {s}", "past_q": "Pregunta en simple past: Did + forma base. {s}",
     "past_prog": "Past continuous (was/were + -ing) para la acción larga que estaba pasando: {s}",
     "when_while_when": "when suele introducir la acción corta y repentina: {s}",
@@ -88,10 +88,10 @@ T = {
     "fl_count": "“{w}” es contable → (a) few. a few = algunos, few = pocos.", "fl_unc": "“{w}” no es contable → (a) little. a little = un poco de, little = poco.",
     # comparativos
     "comp_short": "Adjetivo corto: -er. {w} → {form}.", "comp_y": "Consonante + y cambia a -ier: {w} → {form}.",
-    "comp_double": "Vocal corta + consonante: se duplica la consonante: {w} → {form}.", "comp_e": "Termina en -e: solo se agrega -r: {w} → {form}.",
+    "comp_double": "Vocal corta + consonante: se duplica la consonante: {w} → {form}.", "comp_e": "Termina en -e: solo se añade -r: {w} → {form}.",
     "comp_long": "Adjetivo largo: more + adjetivo: {w} → {form}.", "comp_irr": "Irregular: {w} → {form}.",
     "sup_short": "Adjetivo corto: the …-est. {w} → {form}.", "sup_y": "Consonante + y cambia a -iest: {w} → {form}.",
-    "sup_double": "Vocal corta + consonante: se duplica la consonante: {w} → {form}.", "sup_e": "Termina en -e: solo se agrega -st: {w} → {form}.",
+    "sup_double": "Vocal corta + consonante: se duplica la consonante: {w} → {form}.", "sup_e": "Termina en -e: solo se añade -st: {w} → {form}.",
     "sup_long": "Adjetivo largo: the most + adjetivo: {w} → {form}.", "sup_irr": "Irregular: {w} → {form}.",
     "than": "En la comparación, “que” se dice than (no then): {s}", "as_as": "“tan … como” se dice as … as: {s}",
     # futuro
@@ -192,7 +192,7 @@ T = {
     "sit_birthday": "Hoy es el cumpleaños de tu amiga.", "sit_toilet": "Buscas el baño.",
     "sit_open_window": "Hace calor. Preguntas si puedes abrir la ventana.", "sit_understand": "No entiendes una pregunta.",
     "sit_meet": "Conoces a una persona y la saludas.", "sit_thanks": "Das muchas gracias.",
-    "sit_weather": "Preguntas cómo está el clima hoy.", "sit_hungry": "Dices que tienes hambre.", "sit_cold_room": "Dices que tienes frío.",
+    "sit_weather": "Preguntas cómo está el tiempo hoy.", "sit_hungry": "Dices que tienes hambre.", "sit_cold_room": "Dices que tienes frío.",
     "sit_age": "Dices que tienes trece años.", "sit_like_better": "Dices que prefieres el té al café.",
     "sit_look_forward": "Escribes que tienes muchas ganas de conocer a tu amiga por correspondencia.", "sit_borrow": "Quieres que tu amigo te preste su bici.",
     "sit_since_years": "Dices que vives aquí desde hace tres años.", "sit_become": "Dices que quieres ser veterinario.",
@@ -212,7 +212,7 @@ T = {
     "why_agree": "agree es un verbo: I agree (sin am).", "why_opinion": "“en mi opinión” = in my opinion.",
     "why_ill": "Se dice I don’t feel well (sin me).", "why_thanks": "Thank you very much es la fórmula habitual.",
     "why_meet": "meet = conocer, encontrarse; meat = la carne.", "why_understand": "Negación con don’t: I don’t understand.",
-    "v_colour_q": "¿De qué color es?", "v_what_is": "¿Cómo se dice en inglés?", "v_weather_q": "¿Cómo está el clima?", "v_pic_label": "imagen",
+    "v_colour_q": "¿De qué color es?", "v_what_is": "¿Cómo se dice en inglés?", "v_weather_q": "¿Cómo está el tiempo?", "v_pic_label": "imagen",
 }
 
 T.update({
@@ -323,9 +323,9 @@ T.update({
     "dc_condition": "Condición: unless (= if not), provided that: {s}",
 })
 
-THEME = {"colours": "los colores", "school": "los útiles escolares", "animals": "los animales", "family": "la familia", "body": "el cuerpo", "food": "la comida y las bebidas",
-         "clothes": "la ropa", "weather": "el clima", "seasons": "las estaciones", "house": "la casa", "free_time": "el tiempo libre y los deportes",
-         "town": "la ciudad", "transport": "los medios de transporte", "jobs": "las profesiones", "feelings": "las emociones", "subjects": "las materias",
+THEME = {"colours": "los colores", "school": "el material escolar", "animals": "los animales", "family": "la familia", "body": "el cuerpo", "food": "la comida y las bebidas",
+         "clothes": "la ropa", "weather": "el tiempo", "seasons": "las estaciones", "house": "la casa", "free_time": "el tiempo libre y los deportes",
+         "town": "la ciudad", "transport": "los medios de transporte", "jobs": "las profesiones", "feelings": "las emociones", "subjects": "las asignaturas",
          "routine": "el día a día", "holidays": "las vacaciones y los viajes", "media": "los medios y la tecnología", "environment": "el medio ambiente",
          "health": "la salud", "shopping": "las compras", "verbs_basic": "las acciones", "adjectives": "los adjetivos",
          "work": "el trabajo", "society": "la sociedad y la política", "technology": "la ciencia y la tecnología",
@@ -401,7 +401,7 @@ ES = {
     "station": "la estación", "bus stop": "la parada de autobús", "supermarket": "el supermercado", "baker’s": "la panadería", "library": "la biblioteca",
     "museum": "el museo", "hospital": "el hospital", "police station": "la comisaría", "post office": "la oficina de correos", "cinema": "el cine",
     "park": "el parque", "church": "la iglesia", "swimming pool": "la piscina", "café": "la cafetería", "bank": "el banco", "sports centre": "el polideportivo",
-    "shopping centre": "el centro comercial", "bridge": "el puente", "street": "la calle", "zoo": "el zoológico", "town hall": "el ayuntamiento",
+    "shopping centre": "el centro comercial", "bridge": "el puente", "street": "la calle", "zoo": "el zoo", "town hall": "el ayuntamiento",
     "chemist’s": "la farmacia",
     # transport
     "car": "el coche", "bus": "el autobús", "train": "el tren", "bike": "la bici", "plane": "el avión", "ship": "el barco",
