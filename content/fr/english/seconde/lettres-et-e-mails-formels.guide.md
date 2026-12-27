@@ -51,7 +51,7 @@ Garder le problème, retirer l’insulte.
 = I was very disappointed with the service I received.
 :::
 
-## Les contractions et l’heure
+## Les contractions et le ton
 
 Pas de *I’m*, *don’t* dans une lettre formelle. Pas d’émojis, pas de points d’exclamation. Relis à voix haute : une phrase que tu ne dirais pas devant un inconnu doit sortir.
 
