@@ -237,7 +237,7 @@ def UNITS(grade):
           "Identificar as diferentes camadas que estruturam o planeta Terra (da estrutura interna à atmosfera) e suas principais características.",
           "crosta, manto, núcleo externo e interno, litosfera, hidrosfera, atmosfera e biosfera",
           "Crosta, manto e núcleo", "Por fora: atmosfera, hidrosfera e biosfera. Por dentro: crosta, manto e núcleo.",
-          ["A Terra tem camadas: a crosta (fina e sólida, onde vivemos), o manto (rochas quentes e pastosas, o magma) e o núcleo (ferro e níquel, muito quente).",
+          ["A Terra tem camadas: a crosta (fina e sólida, onde vivemos), o manto (rochas muito quentes, quase todas sólidas, que se deformam devagar) e o núcleo (ferro e níquel, muito quente).",
            "O núcleo externo é líquido e o interno é sólido por causa da enorme pressão.",
            "Por fora, a atmosfera é a camada de gases; a hidrosfera reúne a água; a biosfera é onde há vida; a litosfera é a crosta com a parte rígida do manto."],
           [("Qual é a camada mais fina da Terra?", ["A crosta tem de 5 a 70 km.", "O manto tem quase 2.900 km."], "A crosta.")],
