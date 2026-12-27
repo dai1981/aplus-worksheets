@@ -2,7 +2,7 @@
 
 Ela não sabe quem você é, quantos já passaram nem que dia é hoje. Sabe uma coisa só: estou **travada** ou estou **destravada**. E isso basta. Um autômato é uma máquina com memória mínima: o seu **estado** é tudo o que ela lembra.
 
-!draw 320 130 ; e 80 65 50 26 none ; e 240 65 56 26 none ; t 80 70 "travada" 14 K ; t 240 70 "destravada" 14 K ; > 112,42 200,42 G 3 ; > 200,88 112,88 O 3 ; t 157 32 "cartão" 14 G ; t 157 108 "empurrão" 14 O | Elipses são estados. Setas são transições, com o evento escrito em cima.
+!draw 320 130 ; e 80 65 50 26 none ; e 240 65 56 26 none ; t 80 70 "travada" 14 K ; t 240 70 "destravada" 14 K ; > 112,42 200,42 G ; > 200,88 112,88 O ; t 157 32 "cartão" 14 G ; t 157 108 "empurrão" 14 O | Elipses são estados. Setas são transições, com o evento escrito em cima.
 
 ## A tabela diz tudo
 
@@ -34,12 +34,19 @@ def aceita(palavra):
     estado = "par"
     for c in palavra:
         if c == "1":
-            estado = "ímpar" if estado == "par" else "par"
+            if estado == "par":
+                estado = "ímpar"
+            else:
+                estado = "par"
     return estado == "par"
 
-print(aceita("1010"), aceita("111"), aceita(""))
+print(aceita("1010"))
+print(aceita("111"))
+print(aceita(""))
 ---
-True False True
+True
+False
+True
 ```
 
 A palavra vazia foi aceita: zero uns é par. O estado inicial também é final. Repare que a máquina **não conta**. Ela só troca de lado a cada 1.
