@@ -110,7 +110,7 @@ def s4_terminos():
         return mcq("Hugo dice que %s − %s = %s. Prueba: %s + %s = %s. ¿Está bien?" % (num(a), num(b), num(r), num(r), num(b), num(r + b)), "sí" if ok else "no", ["no" if ok else "sí", "solo si es par", "no se puede saber"],
                    "La diferencia más el sustraendo debe dar el minuendo (%s): <b>%s</b>." % (num(a), "sí" if ok else "no"))
     w = {"minuendo": num(a), "sustraendo": num(b), "diferencia": num(a - b)}[k]
-    return mcq("En %s − %s = %s, ¿cuál es el %s?" % (num(a), num(b), num(a - b), k), w, [x for x in (num(a), num(b), num(a - b)) if x != w] + [num(a + b)], "Minuendo − sustraendo = diferencia: el %s es <b>%s</b>." % (k, w))
+    return mcq("En %s − %s = %s, ¿cuál es %s %s?" % (num(a), num(b), num(a - b), "la" if k == "diferencia" else "el", k), w, [x for x in (num(a), num(b), num(a - b)) if x != w] + [num(a + b)], "Minuendo − sustraendo = diferencia: el %s es <b>%s</b>." % (k, w))
 
 
 def s5_problema():

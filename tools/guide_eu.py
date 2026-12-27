@@ -209,8 +209,8 @@ OUT = {"de": "Ausgabe", "at": "Ausgabe", "ch": "Ausgabe", "fr": "Affichage", "es
 WORD = {"de": {"Yes": "Ja", "No": "Nein", "AND": "UND", "OR": "ODER", "NOT": "NICHT", "hundreds": "H", "tens": "Z", "ones": "E", "thousands": "T", "triangular prism": "Dreiecksprisma", "half of the circumference": "halber Umfang", "impossible": "unmöglich", "unlikely": "selten", "equal": "halb/halb", "likely": "oft", "certain": "sicher", "cube": "Würfel", "cuboid": "Quader", "sphere": "Kugel", "cylinder": "Zylinder", "cone": "Kegel", "pyramid": "Pyramide", "prism": "Prisma"}}
 
 
-import guide_fr
-WORD["fr"] = guide_fr.WORD
+import guide_fr, guide_es
+WORD["fr"] = guide_fr.WORD; WORD["es"] = guide_es.WORD
 _FAM = [{"mm": 1, "cm": 10, "dm": 100, "m": 1000, "km": 10**6}, {"ct": 1, "€": 100}, {"mg": 1, "g": 1000, "kg": 10**6, "t": 10**9}, {"ml": 1, "cl": 10, "l": 1000, "hl": 10**5}, {"s": 1, "min": 60, "h": 3600}]
 
 
@@ -232,8 +232,8 @@ def join(src):
     """12 345 -> 12345, 2,5 -> 2.5, 3 · 4 -> 3 × 4, 12 : 3 -> 12 ÷ 3, so that the sums can be checked (points are (3|4))"""
     def j(x):
         x = re.sub(r"(?<=\d),(?=\d)", ".", _G.sub(lambda m: m.group(0).replace(" ", ""), x)).replace(" · ", " × ")
-        x = re.sub(r"(?<=[\d)}]) : (?=[\d({])", " ÷ ", x); x = _units(re.sub(r"(?<=\d) Rest (?=\d)", " R ", x))
-        x = re.sub(r"(?<=\d) %", "%", re.sub(r"\b(?:sin|cos|tan|lg|ln)[ (]\d[\d.]*[°)]*", "x", re.sub(r"[A-Za-z][′″]\([^()]*\)", "x", x)))
+        x = re.sub(r"(?<=[\d)}]) : (?=[\d({])", " ÷ ", x); x = _units(re.sub(r"(?<=\d) (?:Rest|y resto|con resto|e resto) (?=\d)", " R ", x))
+        x = re.sub(r"(?<=\d) %", "%", re.sub(r"\b(?:sin|sen|cos|tan|tg|lg|log|ln)[ (]\d[\d.]*[°)]*", "x", re.sub(r"[A-Za-z][′″]\([^()]*\)", "x", x)))
         return re.sub(r"(?<=\d) ?(?:€|ct|km|cm|mm|dm|m|kg|g|t|ml|l|h|min|s|°)(?![\w²³/])", "", x)
     return "\n".join(l[:l.index("|")] + j(l[l.index("|"):]) if l[:1] == "!" and "|" in l else j(l) for l in src.split("\n"))
 
