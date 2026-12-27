@@ -2,7 +2,7 @@
 
 O português resolve tudo com um *né*. *Está frio, né? Você vem, né? Eles saíram, né?* O inglês responde com um espelho invertido, que muda a cada frase:
 
-!cells It’s_cold isn’t* it? / You’re! coming aren’t* you? / They_left didn’t* they? noidx | Repete o verbo auxiliar, troca o sinal e termina com um pronome.
+!cells It’s_cold isn’t* it? / You’re_coming aren’t* you? / They_left didn’t* they? noidx | Repete o verbo auxiliar, troca o sinal e termina com um pronome.
 
 ## A receita do espelho
 

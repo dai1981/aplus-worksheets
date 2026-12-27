@@ -4,7 +4,7 @@
 
 A causa está no passado: a mudança. O efeito está **agora**: as línguas. Nem o tipo 2 nem o tipo 3 dão conta sozinhos. É preciso misturar.
 
-!cells passado: If_I_had_moved* I_would_have… / hoje: If_I_moved I_would…! | Causa verde (passado) e efeito laranja (hoje): escolha uma peça de cada linha.
+!cells passado: If_I_had_moved* I_would_have… / hoje: If_I_moved I_would…! noidx | Causa verde (passado) e efeito laranja (hoje): escolha uma peça de cada linha.
 
 ## As duas misturas
 

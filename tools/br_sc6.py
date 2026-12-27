@@ -243,7 +243,7 @@ def UNITS(grade):
           [("Qual é a camada mais fina da Terra?", ["A crosta tem de 5 a 70 km.", "O manto tem quase 2.900 km."], "A crosta.")],
           [("O centro da Terra é oco.", "O núcleo é formado principalmente de ferro e níquel."), ("A crosta é a camada mais grossa.", "A crosta é a mais fina.")],
           [("Como sabemos o que há dentro da Terra?", "Estudando como as ondas dos terremotos atravessam as camadas."), ("De onde vem o magma dos vulcões?", "Do manto.")],
-          [("Camadas", [("a crosta", "camada sólida e fina onde vivemos"), ("o manto", "camada de rochas quentes e pastosas"), ("o núcleo externo", "camada líquida de ferro e níquel"),
+          [("Camadas", [("a crosta", "camada sólida e fina onde vivemos"), ("o manto", "camada de rochas quentes, quase toda sólida"), ("o núcleo externo", "camada líquida de ferro e níquel"),
                         ("o núcleo interno", "esfera sólida de ferro e níquel no centro"), ("a litosfera", "crosta mais a parte rígida do manto"), ("a atmosfera", "camada de gases que envolve a Terra"),
                         ("a hidrosfera", "conjunto de toda a água da Terra"), ("a biosfera", "parte da Terra onde há vida")],
             "O que é {k}?", D),
