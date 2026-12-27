@@ -102,8 +102,9 @@ def malha(a, cap, fig):
     return fig(s, 32 + w * q, 32 + h * q, cap, cap)
 
 
-def lado(a, cap, fig): return S.compara(a, cap, fig)
-FIG = {"armada": armada, "chave": chave, "dourado": dourado, "qvl": qvl, "reais": reais, "folhinha": folhinha, "malha": malha, "linha": S.tramos, "barrinhas": F.barres, "lado": lado}
+def lado(a, cap, fig): return S.compara(a, cap, fig).replace(">¿?<", ">?<")
+def linha(a, cap, fig): return re.sub(r">(\d)(\d{3})</text>", ">\\1.\u2060\\2</text>", S.tramos(a, cap, fig))      # places on the line are numbers, not years
+FIG = {"armada": armada, "chave": chave, "dourado": dourado, "qvl": qvl, "reais": reais, "folhinha": folhinha, "malha": malha, "linha": linha, "barrinhas": F.barres, "lado": lado}
 WORD = {"Yes": "Sim", "No": "Não", "AND": "E", "OR": "OU", "NOT": "NÃO", "hundreds": "C", "tens": "D", "ones": "U", "thousands": "UM", "écart": "diferença", "triangular prism": "prisma", "half of the circumference": "metade da circunferência", "impossible": "impossível", "unlikely": "pouco provável", "equal": "igual", "likely": "provável", "certain": "certo",
         "cube": "cubo", "cuboid": "bloco", "sphere": "esfera", "cylinder": "cilindro", "cone": "cone", "pyramid": "pirâmide", "prism": "prisma", "Key": "Legenda", "Group": "Grupo", "Tally": "Marcas", "Frequency": "Total", "hour": "horas", "minute": "minutos"}
 def join(s): return re.sub(r"(?<![\d.,])\d{1,3}(?:\.\d{3})+(?![\d.]*\d)", lambda m: m.group(0).replace(".", ""), s)
