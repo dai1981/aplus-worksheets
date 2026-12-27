@@ -1,6 +1,6 @@
 ## La gara dei nastri
 Due nastri: quale è più lungo? Se uno parte più avanti, la gara non vale. Metti gli inizi vicini, come i corridori sulla linea di partenza. Poi guarda dove finiscono.
-!draw 320 120 ; r 40 20 200 22 #d9483b 4 ; r 40 60 150 22 #2f6fb4 4 ; - 40,8 40,100 K 3 ; t 296 36 "più lungo" 13 K ; t 238 76 "più corto" 13 K | I nastri partono dalla stessa riga: così si vede chi è più lungo.
+!draw 320 120 ; r 40 20 200 22 #d9483b 4 ; r 40 60 150 22 #2f6fb4 4 ; - 40,8 40,100 K 3 ; t 276 36 "più lungo" 13 K ; t 238 76 "più corto" 13 K | I nastri partono dalla stessa riga: così si vede chi è più lungo.
 Quello rosso arriva più lontano: è più lungo.
 ## Misurare con i mattoncini
 Non puoi mettere vicini il tuo banco e la porta. Allora usa un aiutante che si ripete: un mattoncino.

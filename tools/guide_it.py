@@ -8,6 +8,8 @@ Pictures of the Italian classroom (used by guide.py). In it/ write 4536, 12 000,
   !regoli 10 / 7 3 / 6 4 | c      regoli (numeri in colore), one train in each row
   !linea 0 20 7 | c               linea dei numeri made of boxes; more numbers = coloured
   !tabella h da u / 4 5 3 | c     place-value table with coloured heads
+  !mese 3/2027 21 | c             calendar page, Monday first, days marked
+  !piatti star 3x4 | c            equal groups: 3 plates with 4 things (icons of guide_sci)
   !barre 34:pere / 20:mature ?:acerbe | c     the whole and the parts      !confronta Ada:8 Leo:11 | c     two bars and the difference"""
 import re
 import guide_fr as F, guide_es as S
@@ -44,6 +46,29 @@ def tabella(a, cap, fig):
     return fig(s, 8 + n * w, 8 + len(L) * 34, cap, cap)
 
 
-FIG = {"colonna": colonna, "divisione": S.caja, "abaco": abaco, "scala": S.escalera, "regoli": S.regletas, "linea": S.tramos, "tabella": tabella, "barre": F.barres, "confronta": S.compara}
+MESI = "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split()
+def mese(a, cap, fig):
+    import calendar
+    m, y = map(int, a[0].split("/")); M = {int(t) for t in a[1:]}; w = 46; s = rc(4, 4, 7 * w, 28, "#2f8f57", INK, 1.6) + T(4 + 3.5 * w, 24, "%s %d" % (MESI[m - 1], y), 16, "#fff")
+    s += "".join(rc(4 + i * w, 32, w, 24, "#e3f0e6", INK, 1.2) + T(4 + i * w + w / 2, 49, d, 12.5, R if i == 6 else INK) for i, d in enumerate("lun mar mer gio ven sab dom".split()))
+    W = calendar.Calendar(0).monthdayscalendar(y, m)
+    for r, wk in enumerate(W):
+        for i, d in enumerate(wk): s += rc(4 + i * w, 56 + r * 28, w, 28, "#ffd98a" if d in M else "#fff" if d else "#f1efe9", INK, 1.2) + (T(4 + i * w + w / 2, 76 + r * 28, str(d), 15, R if i == 6 and d not in M else INK) if d else "")
+    return fig(s, 8 + 7 * w, 60 + 28 * len(W), cap, cap)
+
+
+def piatti(a, cap, fig):
+    import guide_sci
+    g, n = map(int, a[1].split("x")); per = min(g, 3 if g < 7 else 4); w = 108; s = ""; c = 1 if n == 1 else 2 if n < 5 else 3; r = -(-n // c); z = .36 if n < 5 else .27; st = 100 * z
+    for i in range(g):
+        cx, cy = 54 + i % per * w, 54 + i // per * w
+        s += "<circle cx='%d' cy='%d' r='49' fill='#fdf6e6' stroke='#c79a62' stroke-width='3'/><circle cx='%d' cy='%d' r='42' fill='#fff' stroke='#e2cda6' stroke-width='1.4'/>" % (cx, cy, cx, cy)
+        for j in range(n):
+            k = c if j // c < r - 1 or n % c == 0 else n % c
+            s += guide_sci.icon(a[0], cx + (j % c - (k - 1) / 2) * st, cy + (j // c - (r - 1) / 2) * st, z)
+    return fig(s, per * w, (g - 1) // per * w + w, cap, cap)
+
+
+FIG = {"mese": mese, "piatti": piatti, "colonna": colonna, "divisione": S.caja, "abaco": abaco, "scala": S.escalera, "regoli": S.regletas, "linea": S.tramos, "tabella": tabella, "barre": F.barres, "confronta": S.compara}
 WORD = {"Yes": "Sì", "No": "No", "AND": "E", "OR": "O", "NOT": "NON", "hundreds": "h", "tens": "da", "ones": "u", "thousands": "uk", "écart": "differenza", "triangular prism": "prisma", "half of the circumference": "metà circonferenza", "impossible": "impossibile", "unlikely": "poco probabile", "equal": "uguale", "likely": "molto probabile", "certain": "certo",
         "cube": "cubo", "cuboid": "parallelepipedo", "sphere": "sfera", "cylinder": "cilindro", "cone": "cono", "pyramid": "piramide", "prism": "prisma", "Key": "Legenda", "Group": "Gruppo", "Tally": "Crocette", "Frequency": "Totale", "hour": "ore", "minute": "minuti"}
