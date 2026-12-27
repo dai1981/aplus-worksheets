@@ -357,7 +357,7 @@ def area(a, cap):
             if i == 0:
                 s += "<text x='%d' y='22' text-anchor='middle' font-size='18' font-weight='700' fill='%s'>%s</text>" % (x + ws[j] / 2, INK, format(c, ","))
             s += "<rect x='%d' y='%d' width='%d' height='%d' fill='%s' stroke='%s' stroke-width='2'/><text x='%d' y='%d' text-anchor='middle' font-size='19' fill='%s'>%s</text>" % (
-                x, y, ws[j], hs[i], col[n % 8], INK, x + ws[j] / 2, y + hs[i] / 2 + 6, INK, format(r * c, ","))
+                x, y, ws[j], hs[i], col[n % 8], INK, x + ws[j] / 2, y + hs[i] / 2 + 6, INK, format(r * c if isinstance(r * c, int) else float("%.6f" % (r * c)), ",").replace(".0", "") if r * c == int(r * c) else format(float("%.6f" % (r * c)), ","))
             x += ws[j]; n += 1
         y += hs[i]
     return fig(s, 62 + sum(ws), y + 2, "area model: %s times %s" % (" + ".join(map(str, R)), " + ".join(map(str, C))), cap)
