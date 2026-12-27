@@ -613,6 +613,13 @@ PIC["es-molino"] = ("Un molino de viento de La Mancha", R(0, 0, 360, 200, SKY, 0
  ("aspas", "aspas", "empiezan a girar con el viento", "".join("<g transform='rotate(%d 176 82)'>%s</g>" % (a, P("M176,82V4", "none", 4) + R(164, 6, 24, 54, "#fff6dc", 2)) for a in (25, 115, 205, 295)), 64, 84),
  ("palo", "palo de gobierno", "sirve para empujar la caperuza", P("M226,82L316,200", "none", 7, "#8b6a45"), 306, 150),
  ("muela", "muela", "es la piedra que tritura el grano", E(188, 196, 28, 8, "#a8a29a") + HIT(188, 196, 28, 12), 188, 224)])
+# labels that would lie on each other
+def _at(pic, **pos):
+    t = PIC[pic]
+    PIC[pic] = t[:2] + ([q[:4] + pos[q[0]] + tuple(q[6:]) if q[0] in pos else q for q in t[2]],) + tuple(t[3:])
+_at("es-eclipses", e=(176, 224), m2=(304, 216))
+_at("es-potable", fil=(208, 62), dis=(296, 62))
+_at("es-onda", cr=(38, 28), wl=(136, 14))
 WEB = {
  "es-encinar": (["Pasto@grass; Encina@tree", "Conejo@rabbit; Ratón@mouse; Saltamontes", "Lince@cat; Zorro@fox; Mochuelo@owl"], "Pasto>Conejo Pasto>Saltamontes Encina>Ratón Conejo>Lince Conejo>Zorro Ratón>Zorro Ratón>Mochuelo Saltamontes>Mochuelo"),
  "es-mar": (["Fitoplancton@plankton; Posidonia@kelp", "Zooplancton@shrimp; Erizo de mar", "Sardina@fish; Sargo@fish", "Delfín@whale; Gaviota@bird"], "Fitoplancton>Zooplancton Posidonia>Erizodemar Zooplancton>Sardina Erizodemar>Sargo Sardina>Delfín Sardina>Gaviota Sargo>Delfín"),
