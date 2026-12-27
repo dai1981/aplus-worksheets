@@ -868,7 +868,7 @@ e_dup:['同じ書き込みは続けて送れません。','You can\'t send the s
 e_wait_in:['入室して1分たつと書き込めます。','You can write 1 minute after you enter.','进入1分钟后才能留言。','進入1分鐘後才能留言。','입실하고 1분 뒤에 쓸 수 있어요.','Vào phòng 1 phút sau mới viết được.','Kamu bisa menulis 1 menit setelah masuk.'],
 e_mute:['しばらく書き込めません（10分後にもう一度どうぞ）。','You can\'t post for a while (try again in 10 minutes).','暂时不能留言（请10分钟后再试）。','暫時不能留言（請10分鐘後再試）。','잠시 쓸 수 없어요 (10분 후 다시 해 주세요).','Tạm thời không thể viết (thử lại sau 10 phút).','Tidak bisa menulis sementara (coba lagi 10 menit lagi).'],
 solo_b:['閉じて勉強','Screen off','关屏学习','關螢幕讀書','화면 끄고 공부','Tắt màn hình','Layar mati'],
-solo_end:['勉強を終える','Finish studying','结束学习','結束讀書','공부 마치기','Kết thúc học','Selesai belajar'],
+solo_end:['ただいま！戻りました','I\'m back!','我回来了！','我回來了！','다녀왔어요!','Mình đã quay lại!','Aku sudah kembali!'],
 brk_b:['休憩','Break','休息','休息','휴식','Nghỉ','Jeda'],
 brk_re:['勉強を再開する','Resume studying','继续学习','繼續讀書','공부 다시 시작','Học tiếp','Lanjut belajar'],
 brk_note:['休憩中です。時間は止まっています','You\'re on break. The timer is stopped','休息中，计时已暂停','休息中，計時已暫停','휴식 중이에요. 시간이 멈춰 있어요','Đang nghỉ. Đồng hồ đã dừng','Sedang istirahat. Waktu berhenti'],
@@ -889,7 +889,6 @@ so_rem:['戻って「できた」を押すと、時間に入ります','Come bac
 so_title:['【戻ってきてね】','Come back! ','【回来吧】','【回來吧】','[돌아와요] ','Quay lại nhé! ','Ayo kembali! '],
 so_bye:['いってらっしゃい！{t}に戻ってきてね','Good luck! Come back at {t}','加油！{t}记得回来','加油！{t}記得回來','힘내요! {t}에 돌아와요','Cố lên! Quay lại lúc {t} nhé','Semangat! Kembali jam {t} ya'],
 wb:['おかえりなさい！','Welcome back!','欢迎回来！','歡迎回來！','어서 와요!','Chào mừng trở lại!','Selamat datang kembali!'],
-gw:['おつかれさま！','Good work!','辛苦了！','辛苦了！','수고했어요!','Vất vả rồi!','Kerja bagus!'],
 so_q:['{n}分 勉強できましたか？','Did you study for {n} min?','学了{n}分钟吗？','讀了{n}分鐘嗎？','{n}분 공부했나요?','Bạn đã học {n} phút chứ?','Kamu belajar {n} menit?'],
 so_qs:['できた分が、今日の勉強時間に入ります','This is added to today\'s study time','会计入今天的学习时间','會計入今天的讀書時間','오늘 공부 시간에 더해져요','Sẽ được cộng vào thời gian học hôm nay','Akan ditambahkan ke waktu belajar hari ini'],
 so_done:['できた！{n}分を足す','Done! Add {n} min','完成了！加{n}分钟','完成了！加{n}分鐘','다 했어요! {n}분 더하기','Xong rồi! Cộng {n} phút','Selesai! Tambah {n} menit'],
@@ -1972,7 +1971,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     var st = m > 60 ? 15 : m > 25 ? 10 : 5, c = '';
     for(var i = st; i < m; i += st) c += '<button type="button" data-m="' + i + '">' + esc(T('min_n', {n: i})) + '</button>';
     soEl = document.createElement('div'); soEl.className = 'js-stay'; soEl.setAttribute('role', 'dialog'); soEl.setAttribute('aria-modal', 'true');
-    soEl.innerHTML = '<div><b>' + esc(T(done ? 'wb' : 'gw')) + '<br>' + esc(T('so_q', {n: m})) + '</b><p>' + esc(T('so_qs')) + '</p>'
+    soEl.innerHTML = '<div><b>' + esc(T('wb')) + '<br>' + esc(T('so_q', {n: m})) + '</b><p>' + esc(T('so_qs')) + '</p>'
       + '<button type="button" class="js-btn" data-m="' + m + '">' + esc(T('so_done', {n: m})) + '</button>'
       + '<button type="button" class="js-link" data-x="1">' + esc(T('so_part')) + '</button><div class="js-somin" hidden>' + c + '<button type="button" data-m="0">' + esc(T('so_no')) + '</button></div>'
       + (done ? '' : '<button type="button" class="js-link" data-x="2">' + esc(T('so_more')) + '</button>') + '</div>';
