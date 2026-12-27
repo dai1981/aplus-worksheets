@@ -16,6 +16,7 @@ CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", 
       "fr": {"lang": "fr", "subject": "maths", "o": {"cur": "eur", "csuf": "c", "x10": 1, "sep": 1000, "th": "\u00a0", "dec": ",", "br": 1}},
       "es": {"lang": "es", "subject": "matematicas", "o": {"cur": "eur", "csuf": "c", "x10": 1, "sep": 10000, "th": "\u00a0", "dec": ",", "ov": 1}},
       "it": {"lang": "it", "subject": "matematica", "o": {"cur": "eur", "csuf": "c", "x10": 1, "sep": 10000, "th": "\u00a0", "dec": ",", "ov": 1}},
+      "mx": {"lang": "es-mx", "subject": "matematicas", "o": {"cur": "mxn", "sep": 1000, "th": "\u00a0", "ov": 1}},
       "br": {"lang": "pt", "subject": "matematica", "o": {"cur": "brl", "sep": 1000, "th": ".\u2060", "dec": ","}}}      # 1.000: the word joiner keeps loc() from reading the dot as a decimal point
 UNITS = {}
 UNITS["us"] = """
@@ -2300,3 +2301,172 @@ def for_country(cc):
         if cc + "/" + k in tr: print("trial unit:", cc, k); continue
         out[k] = {"q": q.split(), "lab": lab}
     return out
+UNITS["mx"] = """
+[preescolar]
+contar-hasta-10|frame:show:20 data:tally|ten=fr10
+numeros-hasta-el-20|frame:show:20 ten:teen|ten=fr10
+comparar-colecciones|nl:cmp:10 frame:show|ten=fr10
+agregar-y-quitar|frame:add:10 frame:sub:10|ten=fr10
+separar-y-repartir|frame:half:20 frame:make10|bond
+monedas-y-billetes|money:small|
+patrones|pat:2 pat:3|line=hop
+clasificar-y-registrar-datos|data:tally data:bar:1|
+[1-primaria]
+numeros-hasta-100|ten:2 ten:ex nl:hop:10|ten=b10
+comparar-y-ordenar-numeros|nl:cmp:100 nl:near:100 nl:int:100|line=add100
+sucesiones-y-patrones|pat:3 nl:hop:10 pat:2|line=hop
+sumas-y-restas-hasta-20|frame:add:20 bond frame:sub:20|ten=fr10
+calculo-mental|frame:make10 nl:more:10 frame:over:20|line=add20
+problemas-de-suma-y-resta|bond nl:add:20 bar:rest:20|bond
+sumas-iguales-y-multiplicacion|arr:add nl:hop:lo|array=mul
+tablas-y-pictogramas|data:tally data:bar:1|
+[2-primaria]
+numeros-hasta-1000|ten:3 disc:3 nl:int:1000|disc=three
+comparar-y-ordenar-numeros|nl:near:1000 nl:cmp:1000 disc:3|line=add100
+sucesiones-y-patrones|nl:seq pat:4 pat:3|line=hop
+suma-y-resta|nl:add:100 disc:3:ren frame:over:20|disc=three
+calculo-mental|nl:more:100 nl:more:10 frame:dbl:20|line=add100
+problemas-de-suma-y-resta|bar:more bar:rest bar:fewer|bar=cmp
+multiplicacion|arr:mul:lo arr:add nl:hop:lo|array=mul
+reparto-y-division|arr:div:lo|array=mul
+dobles-y-mitades|frame:dbl:20 frame:half:20 bar:times|ten=fr10
+tablas-y-pictogramas|data:pic data:bar:1|
+[3-primaria]
+numeros-hasta-9999|disc:4 nl:int:1000|disc=four
+comparar-y-ordenar-numeros|nl:near:1000 nl:cmp:1000 nl:round:100|line=round
+suma-y-resta|disc:4:ren bar:more:1000 nl:add:1000|disc=four
+calculo-mental|nl:more:100 bal:eq nl:add:1000|line=add100
+tablas-de-multiplicar|arr:mul nl:hop arr:fac|array=mul
+multiplicacion|arr:mul shift:mul:w bar:times|array=big
+division|arr:div nl:hop|array=mul
+problemas|bar:rest:1000 bar:times bar:fewer:1000|bar=cmp,unit
+fracciones|shade:part nl:frac shade:part:mid|frac=one
+medidas-de-longitud|conv:mm:w conv:cm:r conv:km+cm:e|units=km,cm,mm
+masa-y-capacidad|conv:kg:e conv:kg+L:r|units=kg,L
+el-reloj-y-el-tiempo|clock:q clock:five clock:el|clock
+el-dinero|money:mid money:big money:change|
+tablas-y-graficas|data:bar:2 data:pic|
+sucesiones-y-patrones|nl:seq pat:4 bal:eq|line=hop
+[4-primaria]
+numeros-hasta-99999|disc:5 shift:mul:w|disc=four
+comparar-y-redondear-numeros|nl:round:1000 nl:round:100 nl:near:1000|line=round
+suma-y-resta|bar:more:1000 disc:4:ren bar:rest:1000|disc=four
+multiplicacion|shift:mul:w arr:mul|array=big
+division|arr:div nl:hop|array=mul
+dobles-triples-y-mitades|bar:times arr:mul:lo|bar=unit
+problemas|bar:times bar:rest:1000 money:change|bar=unit,cmp
+fracciones|nl:frac shade:part nl:mixed|frac=one
+fracciones-equivalentes|shade:eq nl:frac|frac=cmp
+numeros-decimales|disc:dec nl:dec nl:dec:2|disc=dec
+suma-y-resta-de-decimales|disc:dec:ren money:change nl:dec:2|disc=dec
+suma-y-resta-de-fracciones|shade:add shade:sub|frac=add
+longitud-masa-y-capacidad|conv:km+cm+mm:c conv:kg+L:r shift:convS+convB:cm:w|units=km,cm,mm,kg,L
+el-tiempo|clock:el clock:five clock:24|clock
+tablas-y-graficas|data:bar:2 data:pic data:mode|
+[5-primaria]
+numeros-hasta-cientos-de-millones|disc:5 nl:round:10000 shift:mul+div:w|slide
+multiplicacion-y-division|arr:mul bar:times shift:mul:w|array=big
+numeros-decimales|disc:dec3 nl:dec:2 nl:roundd:1|disc=dec
+operaciones-con-decimales|disc:dec:ren shift:mul+div|slide
+fracciones|nl:mixed shade:eq nl:frac|frac=one,cmp
+suma-y-resta-de-fracciones|shade:addu shade:subu shade:add|frac=add
+multiplicacion-de-fracciones-por-un-natural|shade:mulw nl:ofn|frac=one
+proporcionalidad|ratio:rec ratio:rate bar:times|ratio=line
+porcentajes|pct:p ratio:pct pct:f|pct=grid,of
+longitud-masa-y-capacidad|shift:convS+convB:cl:w conv:kg+t+L:c shift:convS+convB:t:w|units=km,kg,t,L
+tablas-y-graficas|data:bar data:pic data:mode|
+probabilidad|nl:likely:w shade:prob nl:likely:3|chance
+[6-primaria]
+fracciones-y-decimales|nl:fdp shade:eq nl:mixed|frac=cmp
+suma-y-resta-de-fracciones|shade:addu shade:subu|frac=add
+operaciones-con-decimales|shift:mul+div nl:roundd:1 disc:dec:ren|slide
+division-de-fracciones-entre-naturales|shade:share fxf shade:divu|frac=mul
+proporcionalidad|ratio:rate ratio:rec ratio:scale|ratio=line
+porcentajes|ratio:pct pct:p+d+f ratio:whole|pct
+graficas-circulares|data:pie pct:p|pct=grid
+media-moda-y-rango|data:mean data:mode|data=mean
+probabilidad|shade:prob nl:likely shade:prob:pct|chance
+[1-secundaria]
+numeros-con-signo|nl:neg nl:temp nl:abs nl:opp|line=neg
+operaciones-con-numeros-con-signo|nl:add:neg nl:mulneg|line=neg
+fracciones-y-decimales|nl:fdp nl:nfrac nl:dec:2|frac=cmp
+operaciones-con-fracciones-y-decimales|shade:addu fxf shift:mul+div shade:divu|frac=add,mul
+mcd-y-mcm|nl:lcm arr:fac|line=hop
+sucesiones-aritmeticas|nl:nth nl:seq|line=hop
+lenguaje-algebraico|bal:one nl:nth tiles:exp|tiles=exp
+ecuaciones-lineales|bal:two bal:both|bal
+problemas-con-ecuaciones|bar:ratio bal:two bar:times|bal
+porcentajes|ratio:pct ratio:whole pct:p+d+f|pct=of,chg
+proporcionalidad|ratio:rate ratio:rec rate:prop+dt|ratio=line
+conversion-de-unidades|shift:convS+convB:t shift:convS+convB:cl conv:mi|units=km,kg,t,L
+tablas-y-graficas|data:pie data:bar data:pic|
+frecuencias-y-medidas-de-tendencia-central|data:mean data:median data:mode|data=mean
+probabilidad|shade:prob shade:prob:pct nl:likely|chance
+[2-secundaria]
+numeros-con-signo-en-la-recta|nl:nfrac nl:abs nl:opp nl:neg|line=neg
+propiedades-de-las-operaciones|bal:eq arr:mul nl:add:neg|array=big
+potencias-y-raiz-cuadrada|arr:sq nl:root|array=mul
+notacion-cientifica|shift:sci|slide
+expresiones-algebraicas-de-perimetros-y-areas|tiles:exp tiles:fac|tiles=exp
+operaciones-con-polinomios|tiles:exp tiles:sq|tiles=exp
+desigualdades|ineq ineq:solve|bal
+sistemas-de-ecuaciones|sys:show sys|graph=sys
+proporcionalidad-directa-e-inversa|rate:prop+dt+water ratio:rate|graph=line
+histogramas-y-graficas-de-linea|data:bar data:fit|
+media-mediana-moda-y-rango|data:median data:mean data:mode|data=mean
+probabilidad-de-eventos|venn shade:prob nl:likely|chance
+[3-secundaria]
+jerarquia-de-operaciones|arr:sq bal:eq shift:sci|array=mul
+sucesiones-cuadraticas|nl:nth nl:seq arr:sq|line=hop
+productos-notables-y-factorizacion|tiles:sq tiles:fac tiles:exp|tiles=exp
+ecuaciones-cuadraticas|tiles:fac tiles:sq shiftg:sq|tiles=sq
+variacion-lineal-cuadratica-e-inversa|rate:prop+dt+vt shiftg:sq+rec|graph=line,par
+reparto-proporcional|bar:ratio ratio:rec|bar=unit
+razones-trigonometricas|uc:val uc:deg|uc
+interpretacion-de-graficas|data:pie data:bar rate:dt+water|graph=line
+medidas-de-dispersion|data:q1 data:median data:mean|data=dots
+eventos-independientes-y-juegos-justos|shade:prob fxf shade:prob:pct|chance
+[pensamiento-matematico-1]
+probabilidad-frecuencial|shade:prob:pct nl:likely shade:prob|chance
+probabilidad-teorica|shade:prob venn nl:likely|chance
+probabilidad-condicional-y-teorema-de-bayes|venn shade:prob|chance
+graficas-estadisticas|data:pie data:bar data:q1|data=dots
+correlacion-y-recta-de-ajuste|data:fit line:si|data=fit
+medidas-de-tendencia-central-y-dispersion|data:mean data:median data:q1|data=mean
+distribucion-normal|data:norm|data=norm
+prueba-de-hipotesis|data:norm|data=norm
+[pensamiento-matematico-2]
+lenguaje-algebraico-y-productos-notables|tiles:sq tiles:exp tiles:fac|tiles=exp
+modelacion-algebraica|bal:both bar:ratio rate:pay+dt|bal
+divisibilidad-y-numeros-primos|arr:fac nl:hop|array=mul
+mcd-y-mcm|nl:lcm arr:fac|line=hop
+numeros-reales|nl:irr nl:abs ineq nl:fdp|line=neg
+proporcionalidad-y-porcentajes|ratio:pct ratio:rate ratio:whole|pct=of,chg
+matematica-financiera|expo ratio:pct ratio:whole|pct=chg
+geometria-analitica|line:par line:si circ|graph=line
+funciones-lineales-cuadraticas-y-polinomiales|line:si shiftg:sq shiftg:cub|graph=line,par
+sistemas-de-ecuaciones-lineales|sys sys:show|graph=sys
+[pensamiento-matematico-3]
+recta-tangente|tan line:si|calc=tan
+modelacion-con-funciones|rate:vt+water+pay expo line:si|graph=line,exp
+analisis-grafico-de-funciones|shiftg:sq+rec+exp|graph=shift
+limites|shiftg:rec nl:near:100|graph=shift
+continuidad|shiftg:rec+sq|graph=shift
+la-derivada|tan|calc=tan
+reglas-de-derivacion|tan|calc=tan
+razon-de-cambio-instantanea|tan rate:vt|calc=tan
+analisis-de-funciones-con-derivadas|tan shiftg:cub|calc=tan
+funciones-exponenciales-y-logaritmicas|expo nl:log shiftg:exp|graph=exp
+funciones-trigonometricas|uc:rad uc:val sine|uc
+teorema-fundamental-del-calculo|integ|calc=area
+[temas-selectos-1]
+geometria-y-razones-trigonometricas|uc:val uc:deg|uc
+rectas-y-sistemas-de-ecuaciones|line:par sys line:si|graph=line
+parabola|shiftg:sq|graph=par
+circunferencia|circ|graph=circ
+[temas-selectos-2]
+composicion-y-sistemas-dinamicos|expo nl:seq:geo|graph=exp
+sucesiones-y-series|nl:seq:geo nl:nth nl:seq|line=hop
+sumas-de-riemann|integ|calc=area
+integral-definida-y-teorema-fundamental|integ|calc=area
+"""

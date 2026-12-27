@@ -1,0 +1,265 @@
+# México: units without a number figure. Nueva Escuela Mexicana (Saberes y Pensamiento Científico) and MCCEMS.
+[preescolar]
+el-tiempo | | parts spot mx_calendario - ultimo
+ order Un día de escuela. | despertarse > ir a la escuela > comer > cenar > dormirse
+ order Así crece un frijol. | sembrar el frijol > sale una raíz > sale el tallo > salen las hojas > hay vainas nuevas
+ pick ¿Qué hacemos {g}? | en la mañana = desayunar; ponerse el uniforme; decir «buenos días» | en la noche = ponerse la pijama; ver las estrellas; decir «buenas noches»
+ sort ¿De día o de noche? | De día = sale el Sol; jugamos en el recreo; canta el gallo | De noche = brillan las estrellas; prendemos la luz; vuela el murciélago
+figuras-y-cuerpos | | parts spot mx_papel - hexagono rombo
+ spot mx_tianguis - prisma piramide
+ sort ¿Rueda o se queda quieto? | Puede rodar = pelota; canica; lata acostada | No rueda = dado; caja de zapatos; ladrillo
+ pick ¿Qué tiene forma de {g}? | círculo = tortilla; moneda; rueda | rectángulo = puerta; cuaderno; billete | -triángulo = quesadilla; rebanada de pizza
+longitud-peso-y-capacidad | | parts spot mx_zocalo - encima arriba
+ sort ¿Más pesado o más ligero que tu mochila? | Más ligero = pluma; hoja de árbol; globo | Más pesado = camión; refrigerador; caballo
+ order Del que le cabe menos al que le cabe más. | cuchara > vaso > cubeta > tinaco
+ order Del más corto al más largo. | grano de arroz > lápiz > escoba > autobús
+ ud Le echas más agua al vaso. => el nivel del agua u; el tamaño del vaso s; lo que falta para llenarlo d ! El agua sube; el vaso es el mismo, así que queda menos lugar vacío.
+numeros-ordinales | | parts spot mx_zocalo - arriba lado
+ order De la primera a la quinta. | primera > segunda > tercera > cuarta > quinta
+ order Para hacer una quesadilla. | primero, calentar la tortilla > segundo, poner el queso > tercero, doblarla > cuarto, esperar a que se derrita > quinto, comerla
+ order Del sexto al décimo. | sexto > séptimo > octavo > noveno > décimo
+posiciones-y-recorridos | rob:end:4 | robot
+ spot mx_zocalo
+ sort ¿Arriba o abajo de tu cintura? | Arriba = cabeza; hombros; nariz | Abajo = rodillas; pies; tobillos
+ pick ¿Qué está {g} de la escuela? | adentro = pizarrón; pupitre; librero del salón | afuera = parada del camión; semáforo; nubes
+ order Del salón a la calle. | salir del salón > bajar la escalera > cruzar el patio > pasar la puerta > llegar a la banqueta
+[1-primaria]
+cuerpos-geometricos | | parts spot mx_tianguis
+ sort ¿Se puede apilar bien? | Sí = caja; ladrillo; dado | No = pelota; naranja; canica
+ pick ¿Qué tiene {g}? | alguna superficie curva = cilindro; cono; esfera | todas sus caras planas = cubo; prisma; pirámide
+ tree ¿Tiene alguna parte curva? | ¿Tiene punta? | ¿Son cuadradas todas sus caras? | cono; cilindro o esfera; cubo; prisma o pirámide
+dias-semanas-y-meses | | parts spot mx_calendario
+ fm Hoy es {a} de marzo. ¿Qué fecha será dentro de una semana? | a = 1..20/1 | x = marzo; 1; 31; 1; | f = a+7 | k = una semana son 7 días; baja un renglón en el calendario | e = {a} + 7 = {x}.
+ order De domingo a jueves. | domingo > lunes > martes > miércoles > jueves
+ order Fechas de un mismo año. | Día de Reyes > Día de la Bandera > Día del Niño > Día de la Independencia > Día de Muertos
+ sort ¿Hay clases normalmente ese día? | Sí = lunes; miércoles; viernes | No = sábado; domingo; 25 de diciembre
+figuras-geometricas | | parts spot mx_papel
+ pick ¿Qué tiene {g}? | 4 lados = cuadrado; rectángulo; rombo | 3 lados = banderín en pico; escuadra; señal de «ceda el paso» | -6 lados = hexágono; celda de un panal
+ fm Con palitos haces {a} triángulos separados. ¿Cuántos palitos usas? | a = 1..5/1 | x = palitos; 0; 18; 1; | f = 3*a | k = cada triángulo lleva 3 palitos | e = {a} veces 3 son {x}.
+ tree ¿Tiene lados rectos? | ¿Tiene 3 lados? | ¿Es redonda? | triángulo; cuadrado, rectángulo o rombo; círculo; otra figura con curvas
+longitud-y-masa | conv:kg:e | units=cm,kg
+ fm Una cinta mide {a} clips y otra mide {b} clips. ¿Cuántos clips más mide la primera? | a = 8..15/1 | b = 3..7/1 | x = clips de más; 0; 15; 1; | f = a-b | k = ponlas juntas desde el mismo extremo y cuenta lo que sobra | e = {a} − {b} = {x}.
+ sort Balanza: ¿qué lado baja? | Baja este lado = una sandía contra una uva; un ladrillo contra una pluma; tres mangos contra uno igual | Baja el otro lado = una hoja contra un libro; un frijol contra una papa; una moneda contra una cubeta con agua
+ ud Mides la misma mesa con un objeto más corto que antes. => cuántas veces cabe el objeto u; el largo de la mesa s; el tamaño de la unidad d ! La mesa no cambió. Una unidad corta cabe más veces.
+[2-primaria]
+calendario | | parts spot mx_calendario
+ fm Hoy es {a} de octubre. ¿Qué fecha será en 2 semanas? | a = 1..16/1 | x = octubre; 1; 31; 1; | f = a+14 | k = 2 semanas = 7 + 7 días | e = {a} + 14 = {x}.
+ fm Faltan {a} semanas y {b} días para la fiesta. ¿Cuántos días son? | a = 1..4/1 | b = 1..6/1 | x = días; 0; 35; 1; | f = 7*a+b | k = cuenta 7 por cada semana y suma los días sueltos | e = {7*a} + {b} = {x}.
+ sort ¿Cuántos días tiene el mes? | 31 días = enero; mayo; diciembre | 30 días = abril; junio; septiembre
+ order De enero a mayo. | enero > febrero > marzo > abril > mayo
+figuras-geometricas | | parts spot mx_papel
+ spot mx_tianguis - esfera
+ fm Un polígono tiene {a} lados. ¿Cuántos vértices tiene? | a = 3..10/1 | x = vértices; 0; 12; 1; | f = a | k = en cada vértice se juntan dos lados | e = Tiene tantos vértices como lados: {x}.
+ sort ¿Es un polígono? | Sí = triángulo; pentágono; cuadrado | No = círculo; óvalo; una línea abierta
+ order De menos a más lados. | triángulo > cuadrado > pentágono > hexágono > octágono
+longitud-masa-y-capacidad | conv:L:e conv:cm:r | units=cm,kg,L
+ fm A una jarra le caben {a} vasos. ¿Cuántos vasos llenas con {b} jarras? | a = 3..6/1 | b = 2..4/1 | x = vasos; 0; 30; 1; | f = a*b | k = suma {a} una vez por cada jarra | e = {b} veces {a} son {x}.
+ sort ¿Qué unidad te conviene más? | Pasos = largo del patio; ancho de la calle; de la puerta a la reja | Cuartas = largo de la mesa; ancho del pizarrón; alto de la silla
+ ud Cambias el vaso por una taza más grande para llenar la misma jarra. => cuántas veces la viertes d; el agua que le cabe a la jarra s; lo que llevas en cada viaje u ! En cada viaje llevas más agua, así que haces menos viajes.
+[3-primaria]
+cuerpos-geometricos | | parts spot mx_tianguis
+ fm Un cubo tiene 12 aristas. ¿Cuántos popotes necesitas para {a} cubos separados? | a = 1..5/1 | x = popotes; 0; 60; 1; | f = 12*a | k = un popote por cada arista | e = {a} × 12 = {x}.
+ pick ¿Qué cuerpo tiene {g}? | exactamente 6 caras = cubo; caja de zapatos; ladrillo | solo caras planas con una punta arriba = pirámide cuadrangular; pirámide triangular; pirámide pentagonal | -superficie curva = cono; cilindro
+ order De menos a más vértices. | esfera > cono > pirámide triangular > pirámide cuadrangular > cubo
+ tree ¿Son planas todas sus caras? | ¿Se juntan sus caras en una punta? | ¿Tiene dos bases redondas? | pirámide; prisma; cilindro; cono o esfera
+figuras-geometricas | | parts spot mx_papel
+ sort ¿Cómo son los lados del triángulo? | Isósceles = 5 cm, 5 cm, 3 cm; 4 cm, 7 cm, 7 cm; 6 cm, 6 cm, 9 cm | Escaleno = 3 cm, 4 cm, 5 cm; 6 cm, 7 cm, 8 cm; 5 cm, 9 cm, 10 cm
+ pick ¿Qué letra {g}? | tiene eje de simetría = A; M; T | no tiene eje de simetría = F; J; P
+ tree ¿Tiene 4 lados? | ¿Son rectos sus 4 ángulos? | ¿Tiene 3 lados? | cuadrado o rectángulo; rombo u otro cuadrilátero; triángulo; pentágono, hexágono…
+[4-primaria]
+cuadrilateros |  | tree
+ spot mx_papel - circulo triangulo hexagono
+ fm Un romboide tiene un ángulo de {a}°. ¿Cuánto mide el ángulo que está junto a él? | a = 50..80/5 | x = grados; 0; 180; 5; ° | f = 180-a | k = dos ángulos seguidos de un paralelogramo suman 180° | e = 180 − {a} = {x}.
+ pick ¿Qué figura tiene {g}? | sus 4 lados iguales = cuadrado; rombo | sus 4 ángulos rectos = cuadrado; rectángulo | -un solo par de lados paralelos = trapecio isósceles; trapecio rectángulo
+ sort ¿Es un paralelogramo? | Sí = rombo; rectángulo; romboide | No = trapecio; trapezoide; papalote con dos pares de lados distintos
+ tree ¿Tiene dos pares de lados paralelos? | ¿Tiene ángulos rectos? | ¿Tiene un par de lados paralelos? | cuadrado o rectángulo; rombo o romboide; trapecio; trapezoide
+[5-primaria]
+poligonos-y-circulo |  | parts
+ spot mx_circulo - tangente secante exterior
+ fm El radio de un comal mide {a} cm. ¿Cuánto mide su diámetro? | a = 8..25/1 | x = diámetro; 0; 60; 1; cm | f = 2*a | k = el diámetro son dos radios seguidos | e = 2 × {a} = {x} cm.
+ fm Una rueda tiene {a} cm de diámetro. ¿Cuánto mide el radio? | a = 20..70/2 | x = radio; 0; 40; 1; cm | f = a/2 | k = el radio es la mitad del diámetro | e = {a} ÷ 2 = {x} cm.
+ sort ¿Qué triángulo es, por sus ángulos? | Acutángulo = 60°, 60°, 60°; 50°, 60°, 70°; 80°, 55°, 45° | Obtusángulo = 100°, 40°, 40°; 120°, 30°, 30°; 95°, 50°, 35°
+[6-primaria]
+poligonos-regulares |  | parts
+ spot mx_papel - circulo
+ fm Un hexágono regular mide {a} cm de lado. ¿Cuál es su perímetro? | a = 3..15/1 | x = perímetro; 0; 100; 1; cm | f = 6*a | k = 6 lados iguales | e = 6 × {a} = {x} cm.
+ fm El perímetro de un pentágono regular es de {5*a} cm. ¿Cuánto mide cada lado? | a = 4..16/1 | x = lado; 0; 20; 1; cm | f = a | k = reparte el perímetro entre 5 lados | e = {5*a} ÷ 5 = {x} cm.
+ sort ¿Es regular? | Sí = cuadrado; triángulo equilátero; hexágono de lados y ángulos iguales | No = rombo sin ángulos rectos; rectángulo alargado; triángulo isósceles de 5, 5 y 3 cm
+ order De menor a mayor suma de ángulos interiores. | triángulo > cuadrilátero > pentágono > hexágono > octágono
+sistemas-de-numeracion | | parts spot mx_maya
+ fm Un número maya tiene {a} rayas y {b} puntos en un solo nivel. ¿Qué número es? | a = 1..3/1 | b = 1..4/1 | x = valor; 0; 20; 1; | f = 5*a+b | k = raya = 5; punto = 1 | e = {a} × 5 + {b} = {x}.
+ fm Hay {a} en el segundo nivel y {b} en el primero. ¿Qué número maya es? | a = 1..9/1 | b = 0..19/1 | x = valor; 0; 200; 1; | f = 20*a+b | k = el segundo nivel cuenta de 20 en 20; suma el primer nivel | e = {a} × 20 + {b} = {x}.
+ sort ¿Está bien escrito el número romano? | Sí = XL = 40; IX = 9; CD = 400 | No = XXXX = 40; VIIII = 9; IC = 99
+ pick ¿Qué sistema {g}? | cambia el valor del símbolo según su lugar = decimal; maya | no cambia el valor del símbolo según su lugar = egipcio; mexica (azteca)
+[1-secundaria]
+construcciones-con-regla-y-compas | line:perp | parts
+ spot mx_notables - altura mediana
+ fm P está en la mediatriz de AB y PA = {a} cm. ¿Cuánto mide PB? | a = 4..18/1 | x = PB; 0; 20; 1; cm | f = a | k = todo punto de la mediatriz queda igual de lejos de los dos extremos | e = PB = PA = {x} cm.
+ fm La bisectriz parte un ángulo de {2*a}°. ¿Cuánto mide cada parte? | a = 15..70/5 | x = grados; 0; 90; 5; ° | f = a | k = son dos ángulos iguales | e = {2*a} ÷ 2 = {x}°.
+ order Trazar la mediatriz de AB. | abrir el compás más de la mitad de AB > trazar un arco con centro en A > trazar otro arco con centro en B, sin cambiar la abertura > marcar los dos cruces de los arcos > unir los cruces con la regla
+ order Trazar la bisectriz de un ángulo. | apoyar el compás en el vértice > cortar los dos lados con un arco > desde cada corte, trazar un arco igual > marcar el cruce > unirlo con el vértice
+ sort ¿Se puede construir el triángulo? | Sí = 3, 4 y 5 cm; 6, 6 y 10 cm; 5, 7 y 9 cm | No = 2, 3 y 6 cm; 4, 5 y 9 cm; 1, 8 y 10 cm
+cuerpos-geometricos |  | parts
+ spot mx_tianguis
+ fm Un prisma tiene bases de {a} lados. ¿Cuántas aristas tiene? | a = 3..10/1 | x = aristas; 0; 36; 1; | f = 3*a | k = {a} abajo, {a} arriba y {a} de pie | e = 3 × {a} = {x}.
+ fm Un poliedro convexo tiene {a} caras y {b} vértices. ¿Cuántas aristas tiene? | a = 6,8,10 | b = 5,6,8,12 | x = aristas; 0; 24; 1; | f = a+b-2 | k = Euler: C + V − A = 2 | e = {a} + {b} − 2 = {x}. | no = a==6&&b==12||a==10&&b==5||a==8&&b==5
+ sort ¿Poliedro o cuerpo redondo? | Poliedro = pirámide de base cuadrada; caja de cereal; prisma hexagonal | Cuerpo redondo = tambo de agua; barquillo; balón
+ tree ¿Son planas todas sus caras? | ¿Tiene dos bases iguales y paralelas? | ¿Tiene alguna base? | prisma; pirámide; cilindro o cono; esfera
+rectas-notables-de-la-circunferencia |  | parts
+ spot mx_circulo
+ fm La cuerda más larga de una circunferencia mide {2*a} cm. ¿Cuánto mide el radio? | a = 3..15/1 | x = radio; 0; 20; 1; cm | f = a | k = la cuerda más larga es el diámetro | e = {2*a} ÷ 2 = {x} cm.
+ sort El radio mide 5 cm. ¿Qué recta es, según su distancia al centro? | Secante = distancia 0 cm; distancia 3 cm; distancia 4.9 cm | Exterior = distancia 5.1 cm; distancia 6 cm; distancia 10 cm
+ tree ¿La distancia del centro a la recta es menor que el radio? | ¿Pasa por el centro? | ¿Es igual al radio? | secante que contiene un diámetro; secante; tangente; exterior
+[2-secundaria]
+distancias-y-desigualdad-del-triangulo | line:perp | tree
+ fm Dos lados miden {a} cm y {b} cm. ¿Cuál es el mayor entero posible para el tercero? | a = 5..12/1 | b = 3..9/1 | x = tercer lado; 0; 24; 1; cm | f = a+b-1 | k = debe ser menor que la suma de los otros dos | e = Menor que {a+b}: a lo más {x} cm.
+ fm Dos lados miden {a} cm y {b} cm. ¿Cuál es el menor entero posible para el tercero? | a = 9..15/1 | b = 3..8/1 | x = tercer lado; 0; 15; 1; cm | f = a-b+1 | k = debe ser mayor que la diferencia | e = Mayor que {a-b}: por lo menos {x} cm.
+ sort ¿Existe el triángulo? | Sí = 7, 8 y 12; 5, 5 y 9; 10, 10 y 1 | No = 4, 6 y 10; 2, 7 y 11; 3, 3 y 8
+ ud Un punto se aleja de una recta en dirección perpendicular. => la distancia a la recta u; el ángulo de la perpendicular s; la longitud del segmento perpendicular u ! El segmento perpendicular se alarga, pero sigue formando 90°.
+ tree ¿Es el lado mayor menor que la suma de los otros dos? | ¿Son iguales los tres? | ¿Es igual a la suma? | triángulo equilátero; triángulo isósceles o escaleno; los tres segmentos quedan encimados en una recta; no alcanzan a cerrarse
+rectas-y-puntos-notables-del-triangulo | | parts spot mx_notables
+ fm Una mediana mide {3*a} cm. ¿A qué distancia del vértice está el baricentro? | a = 2..12/1 | x = distancia; 0; 30; 1; cm | f = 2*a | k = el baricentro está a 2/3 de la mediana desde el vértice | e = 2/3 de {3*a} = {x} cm.
+ pick ¿Qué corresponde a {g}? | incentro = se cruzan las bisectrices; centro del círculo inscrito; está igual de lejos de los tres lados | circuncentro = se cruzan las mediatrices; centro del círculo que pasa por los vértices; está igual de lejos de los tres vértices
+ sort ¿Dónde queda el ortocentro? | Adentro = triángulo equilátero; triángulo de 50°, 60° y 70°; triángulo de 80°, 50° y 50° | Afuera = triángulo de 120°, 30° y 30°; triángulo de 100°, 45° y 35°; triángulo de 95°, 60° y 25°
+ tree ¿Sale siempre de un vértice? | ¿Llega al punto medio del lado opuesto? | ¿Es perpendicular a un lado en su punto medio? | mediana; altura o bisectriz; mediatriz; no es una recta notable
+[3-secundaria]
+areas-y-volumenes-con-expresiones-algebraicas | tiles:exp | tree
+ fm Un tinaco es un prisma de base x² = {a*a} y altura {b}. ¿Cuál es su volumen? | a = 1..4/1 | b = 2..9/1 | x = volumen; 0; 150; 1; | f = a*a*b | k = volumen = área de la base × altura | e = {a*a} × {b} = {x}.
+ fm A = b · h ÷ 2, con A = {a*b} y b = {2*a}. ¿Cuánto vale h? | a = 2..8/1 | b = 2..12/1 | x = altura; 0; 15; 1; | f = b | k = h = 2A ÷ b | e = 2 × {a*b} ÷ {2*a} = {x}.
+ line Toca el renglón donde está el error. => Despejar h en V = π r² h ¶ V ÷ π = r² h ¶ *h = V ÷ π − r² ! r² multiplica a h, así que pasa dividiendo: h = V ÷ (π r²). | Toca el renglón donde está el error. => (x + 3)(x + 2) ¶ = x² + 2x + 3x + 6 ¶ *= x² + 6x + 6 ! 2x + 3x = 5x.
+ sort ¿Expresa un área o un volumen? | Área = x(x + 4); 6x²; πr² | Volumen = x³; 2x² · x; πr²h
+ tree ¿La letra está multiplicada? | ¿Está también al cuadrado? | ¿Está sumada a algo? | divide y luego saca raíz; divide entre lo que la multiplica; resta lo que sobra; usa otra operación inversa
+poligonos-regulares-y-teselados |  | tree
+ fm Un polígono regular tiene {a} lados. ¿Cuánto mide su ángulo central? | a = 3,4,5,6,8,9,10,12 | x = grados; 0; 120; 1; ° | f = 360/a | k = reparte la vuelta completa | e = 360 ÷ {a} = {x}°.
+ fm El ángulo exterior de un polígono regular mide {a}°. ¿Cuántos lados tiene? | a = 30,36,40,45,60,72,90,120 | x = lados; 0; 12; 1; | f = 360/a | k = todos los ángulos exteriores suman 360° | e = 360 ÷ {a} = {x}.
+ sort ¿Teselan el plano estas piezas iguales? | Sí = triángulos equiláteros; cuadrados; hexágonos regulares | No = pentágonos regulares; octágonos regulares; decágonos regulares
+ pick ¿Qué combinación en un vértice {g}? | suma 360° = 4 cuadrados; 3 hexágonos; 2 octágonos y 1 cuadrado | no suma 360° = 3 pentágonos; 2 hexágonos y 1 cuadrado; 3 octágonos
+ tree ¿Son polígonos regulares iguales? | ¿Divide su ángulo interior a 360° sin resto? | ¿Suman 360° los ángulos en cada vértice? | teselan; no teselan; puede ser un teselado semirregular; quedan huecos o se enciman
+problemas-con-ecuaciones-cuadraticas | tiles:fac tiles:sq | tree
+ fm Un terreno mide x de ancho y x + {a} de largo; su área es {b*(b+a)} m². ¿Cuánto mide x? | a = 1..6/1 | b = 3..12/1 | x = ancho; 0; 15; 1; m | f = b | k = x² + {a}x − {b*(b+a)} = 0; la solución negativa no sirve | e = {x} × {b+a} = {b*(b+a)}.
+ fm El producto de dos enteros positivos seguidos es {a*(a+1)}. ¿Cuál es el menor? | a = 3..15/1 | x = menor; 0; 20; 1; | f = a | k = n(n + 1) = {a*(a+1)} | e = {x} × {a+1} = {a*(a+1)}.
+ line Toca el renglón donde está el error. => x(x + 2) = 35 ¶ x² + 2x − 35 = 0 ¶ (x + 7)(x − 5) = 0 ¶ *x = 7 o x = −5 ! De x + 7 = 0 sale x = −7; de x − 5 = 0, x = 5. | Toca el renglón donde está el error. => Área: x(x + 4) = 60 ¶ *x = 60 o x + 4 = 60 ¶ x = 60 o x = 56 ! Ese paso solo vale cuando el producto es 0.
+ order Resolver un problema con ecuación cuadrática. | decir qué es x > escribir la ecuación > pasar todo a un lado > resolver > descartar las soluciones que no tienen sentido
+ tree ¿Está todo de un lado y 0 del otro? | ¿Se factoriza fácil? | ¿Hay un producto con x en los dos factores? | iguala a 0 cada factor; usa la fórmula general; desarrolla y pasa todo a un lado; revisa: tal vez es una ecuación lineal
+solidos-de-revolucion-y-desarrollos-planos |  | parts
+ spot mx_tianguis - prisma cubo
+ fm El desarrollo de un cilindro de radio {a} cm lleva un rectángulo. Con π = 3, ¿cuánto mide su base? | a = 2..9/1 | x = base; 0; 60; 1; cm | f = 6*a | k = la base del rectángulo mide lo mismo que la circunferencia: 2πr | e = 2 × 3 × {a} = {x} cm.
+ pick ¿Qué sirve para obtener {g}? | un cilindro = girar un rectángulo sobre un lado; dos círculos y un rectángulo | un cono = girar un triángulo rectángulo sobre un cateto; un círculo y un sector circular | -una esfera = girar un semicírculo sobre su diámetro
+ sort ¿Es un sólido de revolución? | Sí = trompo; vaso; pelota | No = dado; pirámide; ladrillo
+ tree ¿La figura que gira es un rectángulo? | ¿Gira sobre uno de sus lados? | ¿Es un triángulo rectángulo que gira sobre un cateto? | cilindro; depende de dónde esté el eje; cono; esfera si es un semicírculo
+[pensamiento-matematico-1]
+variabilidad-y-toma-de-decisiones | data:mean data:bar | tree
+ sort ¿Es una pregunta estadística? | Sí = ¿cuánto tardan en llegar los alumnos del grupo?; ¿cuántas horas duermen los jóvenes de tu prepa?; ¿cuánto gastan al día en transporte? | No = ¿a qué hora empieza la clase de hoy?; ¿cuántos alumnos hay en la lista?; ¿en qué año naciste?
+ pick ¿Qué fenómeno es {g}? | aleatorio = lluvia de mañana; resultado de un volado; minutos que tarda el camión | determinista = hora de salida del Sol mañana; caída de una piedra al soltarla; área de un cuadrado de lado 3
+ order Decidir con datos. | plantear la pregunta > juntar los datos > organizarlos y resumirlos > mirar cuánto varían > decidir y decir qué tan seguro es
+ tree ¿Son parecidas las dos medias? | ¿Varía mucho más una opción? | ¿Se traslapan mucho los datos? | elige la que varía menos si necesitas constancia; cualquiera sirve; junta más datos antes de decidir; elige la de mejor media
+tecnicas-de-conteo | arr:mul | tree
+ fm Una cocina económica ofrece {a} sopas, {b} guisados y 2 aguas. ¿Cuántas comidas distintas hay? | a = 2..4/1 | b = 2..6/1 | x = comidas; 0; 50; 1; | f = a*b*2 | k = multiplica las opciones de cada paso | e = {a} × {b} × 2 = {x}.
+ fm ¿Cuántos saludos de mano hay si {a} personas se saludan todas entre sí? | a = 3..10/1 | x = saludos; 0; 50; 1; | f = a*(a-1)/2 | k = C(n, 2) = n(n − 1) ÷ 2 | e = {a} × {a-1} ÷ 2 = {x}.
+ sort ¿Importa el orden? | Sí = contraseña de 4 letras; oro, plata y bronce; presidente y tesorero | No = 3 ingredientes para una pizza; equipo de 5 personas; 2 libros para llevar
+ tree ¿Importa el orden? | ¿Se usan todos los elementos? | ¿Se puede repetir? | n!; n!/(n − k)! si no se repite; combinaciones con repetición; n!/(k!(n − k)!)
+tipos-de-variables | data:tally data:bar:1 | tree
+ pick ¿Qué variable es {g}? | cualitativa nominal = estado donde naciste; tipo de sangre; compañía de celular | cuantitativa continua = estatura; tiempo de traslado; masa de una sandía | -cualitativa ordinal = talla de playera; nivel de satisfacción
+ sort ¿Discreta o continua? | Discreta = hermanos que tienes; goles de un partido; materias aprobadas | Continua = temperatura del salón; distancia a la escuela; volumen de agua
+ sort Para saber cuánta población tiene un municipio, ¿es buena fuente? | Buena = censo del INEGI; informe que explica su método; datos abiertos del gobierno | Dudosa = cadena de mensajes sin autor; captura de pantalla sin fecha; anuncio que quiere vender algo
+ tree ¿Es un número que se cuenta o se mide? | ¿Se cuenta de uno en uno? | ¿Tienen orden las categorías? | cuantitativa discreta; cuantitativa continua; cualitativa ordinal; cualitativa nominal
+tablas-de-doble-entrada | venn | tree
+ fm De {10*a} estudiantes que desayunan, {b*a} llegan a tiempo. ¿Qué porcentaje es? | a = 2..8/1 | b = 3..9/1 | x = porcentaje; 0; 100; 1; % | f = 10*b | k = parte ÷ total del renglón × 100 | e = {b*a} ÷ {10*a} = {x} %.
+ fm El riesgo en el grupo expuesto es de {a*b} de cada 100 y en el otro, de {b} de cada 100. ¿Cuánto vale el riesgo relativo? | a = 2..6/1 | b = 2..9/1 | x = RR; 0; 10; 1; | f = a | k = RR = riesgo en expuestos ÷ riesgo en no expuestos | e = {a*b} ÷ {b} = {x}.
+ sort ¿Qué indica el riesgo relativo? | Más riesgo en el grupo expuesto = RR = 2; RR = 1.4; RR = 5 | Menos riesgo en el grupo expuesto = RR = 0.5; RR = 0.8; RR = 0.1
+ tree ¿Son iguales las proporciones de cada renglón? | ¿Es grande la muestra? | ¿Es grande la diferencia? | no se ve relación; no se ve relación, pero hay pocos datos; hay indicios de relación; puede ser azar: junta más datos
+valores-atipicos-y-paradoja-de-simpson | data:median data:mean | tree
+ fm Q₁ = {a} y Q₃ = {a+b}. ¿A partir de qué valor un dato alto es atípico? | a = 5..20/1 | b = 2..12/2 | x = límite; 0; 60; 1; | f = a+b+1.5*b | k = RIC = {b}; Q₃ + 1.5 × RIC | e = {a+b} + 1.5 × {b} = {x}.
+ ud En una lista de sueldos agregas uno altísimo. => la media u; el rango u; el número de datos u ! El dato extremo jala la media y alarga el rango; además hay un dato más.
+ sort ¿Cambia mucho con un valor atípico? | Cambia mucho = media; rango; desviación estándar | Cambia poco = mediana; moda; rango intercuartílico
+ tree ¿Es un error de captura? | ¿Se puede corregir? | ¿Pasa el límite de 1.5 × RIC? | corrígelo; quítalo y explica por qué; es atípico: reporta con y sin él; no es atípico
+muestreo | data:mean shade:prob | tree
+ fm Hay {a*b} alumnos y quieres una muestra sistemática de {b}. ¿Cada cuántos eliges uno? | a = 4..20/1 | b = 10,20,25,50 | x = salto k; 0; 25; 1; | f = a | k = k = población ÷ muestra | e = {a*b} ÷ {b} = {x}.
+ fm El {10*a} % de la escuela es de primer año. En una muestra estratificada de 50, ¿cuántos deben ser de primero? | a = 1..9/1 | x = alumnos; 0; 50; 1; | f = 5*a | k = la muestra guarda la misma proporción | e = {10*a} % de 50 = {x}.
+ sort Quieres saber cuánto lee toda la prepa. ¿Tiene sesgo la muestra? | Tiene sesgo = solo el club de lectura; solo tus amigos; quienes respondan en internet | Es al azar = sorteo con la lista completa; uno de cada 20 en la lista, con inicio al azar; sorteo dentro de cada grado
+ tree ¿Se divide la población en grupos? | ¿Se sortean personas dentro de cada grupo? | ¿Se elige uno de cada k? | estratificado; por conglomerados: se sortean grupos completos; sistemático; aleatorio simple
+estudios-observacionales-y-experimentos | data:fit | tree
+ sort ¿Observacional o experimento? | Observacional = anotar cuánto duermen y qué calificación sacan; comparar expedientes de un hospital; contar quién usa casco | Experimento = sortear quién usa la aplicación nueva; repartir al azar dos fertilizantes; dar medicina o placebo por sorteo
+ pick ¿Qué ayuda a {g}? | comparar bien = grupo control; placebo; medir igual en los dos grupos | repartir las demás variables = asignar al azar | -confundir = que cada quien elija su grupo
+ order Hacer un experimento. | plantear la hipótesis > reunir participantes > sortear los grupos > aplicar el tratamiento a uno > comparar los resultados
+ tree ¿Asigna el investigador el tratamiento? | ¿Lo asigna al azar? | ¿Hay relación en los datos? | se puede hablar de causa; cuidado: los grupos ya podían ser distintos; hay asociación, no prueba de causa; no se ve asociación
+[pensamiento-matematico-2]
+lenguaje-natural-y-lenguaje-matematico | bal:two | tree
+ fm «El doble de la suma de un número y {a}». Si el número es {b}, ¿cuánto vale? | a = 2..9/1 | b = 1..9/1 | x = valor; 0; 40; 1; | f = 2*(a+b) | k = primero la suma y luego el doble: 2(x + {a}) | e = 2 × ({b} + {a}) = {x}.
+ fm «El doble de un número, aumentado en {a}». Si el número es {b}, ¿cuánto vale? | a = 2..9/1 | b = 1..9/1 | x = valor; 0; 40; 1; | f = 2*b+a | k = primero el doble y luego la suma: 2x + {a} | e = 2 × {b} + {a} = {x}.
+ sort ¿Es una proposición? | Sí = 7 es primo; Mérida está en Yucatán; 2 + 2 = 5 | No = ¡qué calor!; cierra la puerta; ¿ya comiste?
+ pick p es verdadera y q es falsa. ¿Qué fórmula es {g}? | verdadera = p ∨ q; ¬q; q → p | falsa = p ∧ q; ¬p; p → q
+ tree ¿Dice «todos»? | ¿La quieres negar? | ¿Dice «algún»? | «existe alguno que no»; déjala igual: ∀; su negación es «ninguno»; busca el conectivo: y, o, si… entonces
+programacion-lineal | sys:show ineq | parts
+ spot mx_region
+ fm Ganancia: 40x + 30y. ¿Cuántos pesos da el vértice ({a}, {b})? | a = 0..6/1 | b = 1..6/1 | x = ganancia; 0; 450; 10; pesos | f = 40*a+30*b | k = $40 por cada x; $30 por cada y | e = 40 × {a} + 30 × {b} = {x}.
+ fm Restricción: 3x + y ≤ {3*a}. Si y = 0, ¿cuál es el valor máximo de x? | a = 2..12/1 | x = x; 0; 15; 1; | f = a | k = 3x ≤ {3*a} | e = {3*a} ÷ 3 = {x}.
+ sort Restricciones: x + y ≤ 8, x ≥ 2, y ≥ 0. ¿Está en la región factible? | Está = (2, 6); (5, 0); (3, 4) | No está = (1, 3); (6, 4); (4, −1)
+ order Un taller de alebrijes planea su semana. | decidir qué son x e y > escribir los límites de horas y pintura > escribir la ganancia > dibujar la región > evaluar la ganancia en cada vértice
+[pensamiento-matematico-3]
+origen-del-calculo | line:si | tree
+ fm Un corredor va del metro {a} al metro {a+4*b} en 4 segundos. ¿Cuál es su velocidad promedio? | a = 0..20/5 | b = 2..9/1 | x = velocidad; 0; 12; 1; m/s | f = b | k = cambio de posición ÷ tiempo | e = {4*b} ÷ 4 = {x} m/s.
+ fm f(x) = x². ¿Cuál es la razón de cambio promedio entre {a} y {a+1}? | a = 0..8/1 | x = razón; 0; 20; 1; | f = 2*a+1 | k = [f(b) − f(a)] ÷ (b − a) | e = {(a+1)*(a+1)} − {a*a} = {x}.
+ sort ¿A qué se acerca la suma infinita? | A un número = 1/2 + 1/4 + 1/8 + …; 0.3 + 0.03 + 0.003 + …; 1 + 1/3 + 1/9 + … | Crece sin límite = 1 + 1 + 1 + …; 1 + 2 + 4 + …; 0.1 + 0.1 + 0.1 + …
+ ud El intervalo de tiempo se hace cada vez más pequeño. => el cambio de posición en el intervalo d; qué tan cerca queda la velocidad promedio de la instantánea u ! Con intervalos más cortos cambia menos la posición y el promedio se acerca a la velocidad del instante.
+ tree ¿Buscas cuánto cambia en un intervalo? | ¿Lo quieres por unidad de tiempo? | ¿Buscas lo que pasa en un solo instante? | razón de cambio promedio; cambio total: f(b) − f(a); límite de las razones promedio: derivada; quizá un área: integral
+optimizacion | shiftg:sq tan | tree
+ fm Con {4*a} m de malla cercas un corral rectangular. ¿Cuál es el área máxima? | a = 2..12/1 | x = área; 0; 150; 1; m² | f = a*a | k = con perímetro fijo, conviene el cuadrado | e = Lado {a} m: {a} × {a} = {x} m².
+ fm A(x) = {2*a}x − x². ¿Para qué x es máxima? | a = 2..15/1 | x = x; 0; 20; 1; | f = a | k = A′(x) = {2*a} − 2x | e = {2*a} − 2x = 0, así que x = {x}.
+ line Toca el renglón donde está el error. => A = x(30 − x) ¶ A = 30x − x² ¶ *A′ = 30 − x ¶ x = 30 ! La derivada de x² es 2x: A′ = 30 − 2x y x = 15.
+ order Resolver un problema de optimización. | escribir lo que quieres hacer máximo o mínimo > usar la condición para dejar una sola variable > derivar > igualar a cero > comprobar y contestar la pregunta
+ tree ¿Es f″ negativa donde f′ = 0? | ¿Está en el intervalo permitido? | ¿Es f″ positiva? | máximo local; revisa los extremos del intervalo; mínimo local; estudia el signo de f′
+modelacion-con-ecuaciones-diferenciales | expo | tree
+ fm Euler: P = {100*a}, dP/dt = 0.1P y Δt = 1. ¿Cuánto vale P después de un paso? | a = 1..8/1 | x = P; 0; 900; 10; | f = 110*a | k = P nueva = P + dP/dt × Δt | e = {100*a} + {10*a} = {x}.
+ fm El café está a {a} °C y el cuarto, a 20 °C. Si dT/dt = −0.1(T − 20), ¿cuántos grados por minuto pierde? | a = 40..90/10 | x = rapidez; 0; 10; 1; °C/min | f = (a-20)/10 | k = 0.1 × la diferencia con el cuarto | e = 0.1 × {a-20} = {x}.
+ pick ¿Qué situación {g}? | crece proporcionalmente a lo que hay = bacterias con alimento de sobra; dinero con interés continuo | baja proporcionalmente a lo que hay = medicamento en la sangre; material radiactivo | -se acerca a la temperatura del cuarto = café servido; agua sacada del refrigerador
+ tree ¿Cambia en proporción a la cantidad que hay? | ¿Aumenta? | ¿Cambia en proporción a una diferencia? | dP/dt = kP; dN/dt = −kN; enfriamiento de Newton; busca otro modelo
+[temas-selectos-1]
+leyes-de-senos-y-cosenos | uc:val | parts
+ spot mx_triangulo
+ fm Un triángulo tiene A = {a}° y B = {b}°. ¿Cuánto mide C? | a = 30..80/5 | b = 25..70/5 | x = C; 0; 130; 5; ° | f = 180-a-b | k = los tres ángulos suman 180° | e = 180 − {a} − {b} = {x}.
+ fm Dos lados miden {a} y {b} y forman 90°. ¿Cuánto vale c²? | a = 2..8/1 | b = 2..8/1 | x = c²; 0; 130; 1; | f = a*a+b*b | k = cos 90° = 0 | e = {a*a} + {b*b} − 0 = {x}.
+ sort ¿Con qué ley empiezas? | Senos = dos ángulos y un lado; un lado, su ángulo opuesto y otro lado; dos ángulos y el lado entre ellos | Cosenos = los tres lados; dos lados y el ángulo que forman
+ tree ¿Conoces un lado y su ángulo opuesto? | ¿Conoces otro ángulo? | ¿Conoces los tres lados? | ley de senos; ley de senos, pero revisa si hay dos soluciones; ley de cosenos para un ángulo; ley de cosenos si tienes dos lados y el ángulo entre ellos
+geometria-euclidiana-y-no-euclidiana |  | tree
+ fm En el plano, dos ángulos de un triángulo miden {a}° y {b}°. ¿Cuánto mide el tercero? | a = 40..80/5 | b = 30..70/5 | x = tercero; 0; 130; 5; ° | f = 180-a-b | k = en la geometría de Euclides suman 180° | e = 180 − {a} − {b} = {x}.
+ pick ¿Qué pasa en {g}? | el plano de Euclides = por un punto pasa una sola paralela; los ángulos del triángulo suman 180° | la esfera = no hay paralelas; los ángulos del triángulo suman más de 180° | -la geometría hiperbólica = por un punto pasan infinitas paralelas; los ángulos del triángulo suman menos de 180°
+ sort ¿Es un círculo máximo de la Tierra? | Sí = ecuador; un meridiano junto con su opuesto; la ruta más corta prolongada | No = trópico de Cáncer; círculo polar; paralelo 19° norte
+ tree ¿Hay exactamente una paralela por un punto exterior? | ¿Suman 180° los ángulos del triángulo? | ¿No hay ninguna paralela? | euclidiana; revisa: falta algún postulado; elíptica (como la esfera); hiperbólica
+elipse | | parts spot mx_elipse
+ fm En una elipse a = {a} y b = {b}. ¿Cuánto mide el eje mayor? | a = 5..15/1 | b = 1..4/1 | x = eje mayor; 0; 30; 1; | f = 2*a | k = el eje mayor mide 2a | e = 2 × {a} = {x}.
+ fm Un punto de la elipse está a {a} de un foco y a {b} del otro. ¿Cuánto vale a? | a = 4,6,8,10 | b = 2,4,6 | x = a; 0; 10; 1; | f = (a+b)/2 | k = la suma de distancias es 2a | e = ({a} + {b}) ÷ 2 = {x}.
+ fm b = {3*a} y c = {4*a}. ¿Cuánto mide el semieje mayor? | a = 1..5/1 | x = a; 0; 30; 1; | f = 5*a | k = a² = b² + c² | e = √({9*a*a} + {16*a*a}) = {x}.
+ ud Los focos se alejan del centro y el eje mayor queda igual. => la excentricidad u; el semieje menor b d; el semieje mayor a s ! b² = a² − c²: si c crece y a no cambia, b baja y e = c/a sube.
+ order De más redonda a más alargada. | e = 0.05 > e = 0.3 > e = 0.6 > e = 0.95
+ecuacion-general-de-segundo-grado | shiftg:sq circ | tree
+ fm A = {a}, B = {2*b} y C = {a}. ¿Cuánto vale B² − 4AC, sin el signo menos? | a = 4..8/1 | b = 1..3/1 | x = valor absoluto; 0; 260; 1; | f = 4*a*a-4*b*b | k = B² = {4*b*b}; 4AC = {4*a*a} | e = {4*b*b} − {4*a*a} = −{x}: es del tipo elipse.
+ pick ¿Qué ecuación tiene la forma de {g}? | una elipse = 4x² + 9y² = 36; x² + 2y² − 8 = 0 | una hipérbola = x² − y² = 9; 4x² − 9y² − 36 = 0 | una parábola = y² − 8x = 0; x² + 4y − 4 = 0
+ sort No hay término xy. ¿Qué cónica es? | Circunferencia = x² + y² = 16; 3x² + 3y² − 12 = 0; x² + y² + 2x − 8 = 0 | Hipérbola = x² − 4y² = 4; 9x² − y² = 9; y² − x² = 1
+ tree ¿Hay término xy? | ¿Es negativo B² − 4AC? | ¿Es 0 uno de A y C? | del tipo elipse; parábola si da 0, hipérbola si es positivo; parábola; compara los signos de A y C
+fractales | expo shade:part | tree
+ fm Koch: empiezas con {a} segmentos. ¿Cuántos hay después de un paso? | a = 1,3,4,12,16 | x = segmentos; 0; 64; 1; | f = 4*a | k = cada segmento se cambia por 4 | e = {a} × 4 = {x}.
+ fm Cantor: ¿cuántos segmentos hay después de {a} pasos? | a = 1..6/1 | x = segmentos; 0; 70; 1; | f = Math.pow(2,a) | k = cada segmento deja 2 | e = 2 multiplicado {a} veces: {x}.
+ ud En cada paso de la curva de Koch… => el número de segmentos u; el largo de cada segmento d; el largo total u ! Cada segmento se cambia por 4 de un tercio: el largo total se multiplica por 4/3.
+ ud En cada paso del triángulo de Sierpiński… => el número de triángulos rellenos u; el área rellena d; la forma de cada triángulo s ! Quedan 3 triángulos por cada uno, con 3/4 del área; todos siguen siendo semejantes.
+ sort En la naturaleza, ¿se parece una parte al todo? | Sí, se parece = helecho; romanesco; red de ríos | No = canica; ladrillo; plato
+ tree ¿Se repite la figura a otra escala? | ¿Es una copia exacta? | ¿Se construye con una regla repetida? | fractal geométrico, como Sierpiński; parecido estadístico, como una costa; revisa la regla: ¿reduce copias?; no es un fractal
+[temas-selectos-2]
+integral-indefinida | tan | tree
+ fm ∫ {a}x² dx = k · x³ + C. ¿Cuánto vale k? | a = 3,6,9,12,15,18 | x = k; 0; 8; 1; | f = a/3 | k = sube el exponente a 3; divide entre 3 | e = {a} ÷ 3 = {x}.
+ fm F(x) = x³ + C pasa por (2, {8+a}). ¿Cuánto vale C? | a = 1..12/1 | x = C; 0; 15; 1; | f = a | k = sustituye x = 2: 2³ = 8 | e = {8+a} − 8 = {x}.
+ line Toca el renglón donde está el error. => ∫ (6x + 5) dx ¶ = ∫ 6x dx + ∫ 5 dx ¶ *= 6x² + 5x + C ! Falta dividir entre 2: 3x² + 5x + C. | Toca el renglón donde está el error. => ∫ (x + 1)² dx ¶ = ∫ (x² + 2x + 1) dx ¶ = x³/3 + x² + x ¶ *Es la única respuesta ! Falta la constante: + C.
+ sort ¿Es una antiderivada de 2x? | Sí = x²; x² + 7; x² − 1/2 | No = 2; 2x²; x² + x
+ tree ¿Es una potencia de x? | ¿Es el exponente −1? | ¿Es una suma de potencias? | ln |x| + C; sube el exponente y divide; integra término por término; busca en la tabla: eˣ, sen x, cos x
+ecuaciones-diferenciales | expo | tree
+ fm Logístico: dP/dt = 0.1P(1 − P/M) con P = {10*a} y M = {20*a}. ¿Cuánto vale dP/dt? | a = 2..20/2 | x = dP/dt; 0; 12; 1; | f = a/2 | k = 1 − P/M = 0.5 | e = 0.1 × {10*a} × 0.5 = {x}.
+ ud Modelo logístico: P ya está muy cerca de M. => la rapidez de crecimiento d; la capacidad M s; el espacio que queda libre d ! El factor 1 − P/M se acerca a 0 y el crecimiento se frena.
+ ud Presa y depredador: de pronto hay muchos más conejos. => el alimento de los coyotes u; después, los coyotes u; más tarde, los conejos d ! Con más comida nacen más coyotes, y con más coyotes bajan los conejos.
+ pick ¿Qué describe el modelo {g}? | logístico = crece rápido y luego se frena; tiene una capacidad M; su gráfica parece una S | exponencial = crece sin límite; dP/dt = kP; tiempo de duplicación fijo
+ tree ¿Hay dos poblaciones que se afectan? | ¿Una se come a la otra? | ¿Hay un límite de espacio o de alimento? | Lotka-Volterra; modelo de competencia; logístico; exponencial
+metodos-numericos | nl:root | tree
+ fm Bisección: la raíz está entre {a} y {a+2*b}. ¿Qué punto pruebas? | a = 0..10/1 | b = 1..6/1 | x = punto medio; 0; 20; 1; | f = a+b | k = (a + b) ÷ 2 | e = ({a} + {a+2*b}) ÷ 2 = {x}.
+ fm Un intervalo mide {a}. ¿Cuánto mide después de 3 bisecciones? | a = 8,16,24,32,40 | x = largo; 0; 10; 1; | f = a/8 | k = cada paso lo parte a la mitad: 2 × 2 × 2 = 8 | e = {a} ÷ 8 = {x}.
+ sort f es continua. ¿Asegura el cambio de signo una raíz en el intervalo? | Sí = f(1) = −3 y f(2) = 5; f(0) = 4 y f(1) = −1; f(2) = −0.1 y f(3) = 0.2 | No = f(1) = 2 y f(2) = 6; f(0) = −4 y f(1) = −1; f(2) = 0.5 y f(3) = 0.1
+ order Un paso de Newton-Raphson. | elegir un punto inicial > calcular f y f′ en ese punto > dividir f entre f′ > restar el resultado al punto > repetir con el punto nuevo
+ tree ¿Conoces un intervalo con cambio de signo? | ¿Quieres un método seguro aunque sea lento? | ¿Puedes calcular la derivada? | bisección; Newton-Raphson desde un punto del intervalo; Newton-Raphson; aproximaciones sucesivas con x = g(x)
