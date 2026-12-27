@@ -33,12 +33,12 @@ for k, c in ES.CV.items():
 def ln(d, c, s=7): return P(d, "none", s, c)
 A, Y, V, G = "#2f6fb5", "#e7a52b", "#4f9a6d", "#6b7a84"
 PIC["mxd-metro"] = ("Transbordos del centro del Metro de la CDMX: un grafo", "", [
- ("dg", "arista de la Línea 8", "une Bellas Artes con Salto del Agua", ln("M212,76L152,160", V), 210, 128),
- ("e1", "arista de la Línea 2", "une Hidalgo con Bellas Artes", ln("M78,60H202", A), 138, 40),
+ ("dg", "Línea 8", "es una arista: une Bellas Artes con Salto del Agua", ln("M212,76L152,160", V), 160, 104),
+ ("e1", "Línea 2", "es una arista: une Hidalgo con Bellas Artes", ln("M78,60H202", A), 138, 40),
  ("ve", "vértice", "es una estación: aquí, Bellas Artes", dot(222, 60, "BA", "#fff", 20, 15), 292, 60),
- ("pe", "arista con peso", "además indica los minutos del recorrido", ln("M222,80V158", A) + T(240, 120, "6", 17), 300, 120),
+ ("pe", "peso", "además indica los minutos del recorrido", ln("M222,80V158", A) + T(240, 120, "6", 17), 280, 120),
  ("e2", "camino", "va de Balderas a Pino Suárez y pasa por Salto del Agua", ln("M78,178H118", "#d6418a") + ln("M162,178H200", "#d6418a") + dot(140, 178, "SA", "#fff", 19, 14), 140, 214),
- ("tr", "vértice de transbordo", "aquí cambias entre las líneas 1 y 2", dot(222, 178, "PS", "#ffe07a", 20, 15), 292, 200),
+ ("tr", "transbordo", "aquí cambias entre las líneas 1 y 2", dot(222, 178, "PS", "#ffe07a", 20, 15), 288, 178),
  ("ci", "ciclo", "sale de Hidalgo y regresa sin repetir tramo", ln("M58,80V158", "#8a9a2b") + dot(58, 60, "H", "#fff", 20, 15) + dot(58, 178, "B", "#fff", 20, 15) + P("M92,96q30,-12 50,6q6,18 -10,30q-26,10 -44,-6", "none", 3, "#c0392b") + ar(96, 134, 86, 122, "#c0392b", 3) + HIT(114, 114, 28, 22), 116, 116)])
 def rl(y, n, x=36, a=288): return "".join(R(x, y + 9 * i, a - (60 if i == n - 1 else 0), 3.4, "#b9c2c8", 0, 1) for i in range(n))
 PIC["mxd-aviso"] = ("Un aviso de privacidad por dentro", R(20, 4, 320, 232, "#fbfcfd", 2, 8), [
