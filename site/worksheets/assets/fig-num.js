@@ -308,7 +308,7 @@ T.data=function(a){var k=a[0],i,q,ex,v,t;
 };
 
 /* ------------------------------------------------ Venn diagrams: tap the regions */
-T.venn=function(a){var C1=[136,122],C2=[224,122],r=74,L=[["A ∪ B",[0,1,2]],["A ∩ B",[1]],["A′",[2,3]],["B′",[0,3]],["(A ∪ B)′",[3]],["(A ∩ B)′",[0,2,3]],["A ∩ B′",[0]],["A′ ∩ B",[2]]],z=pick(a[0]==="lo"?L.slice(0,4):L),nm=O.br?z[0].replace(/\(([^)]*)\)′|([AB])′/g,function(_,x,y){return"<span class='ov'>"+(x||y)+"</span>"}):z[0],i=Math.sqrt(r*r-44*44),t1=[180,122-i],t2=[180,122+i];
+T.venn=function(a){var C1=[136,122],C2=[224,122],r=74,L=[["A ∪ B",[0,1,2]],["A ∩ B",[1]],["A′",[2,3]],["B′",[0,3]],["(A ∪ B)′",[3]],["(A ∩ B)′",[0,2,3]],["A ∩ B′",[0]],["A′ ∩ B",[2]]],z=pick(a[0]==="lo"?L.slice(0,4):L),nm=O.br||O.ov?z[0].replace(/\(([^)]*)\)′|([AB])′/g,function(_,x,y){return"<span class='ov'>"+(x||y)+"</span>"}):z[0],i=Math.sqrt(r*r-44*44),t1=[180,122-i],t2=[180,122+i];
  var S=["M"+t1+"A74,74 0 1,0 "+t2+"A74,74 0 0,1 "+t1+"Z","M"+t1+"A74,74 0 0,1 "+t2+"A74,74 0 0,1 "+t1+"Z","M"+t1+"A74,74 0 1,1 "+t2+"A74,74 0 0,0 "+t1+"Z","M16,14H344V230H16ZM"+t1+"A74,74 0 1,0 "+t2+"A74,74 0 1,0 "+t1+"Z"];var w={0:0,1:0,2:0,3:0};z[1].forEach(function(k){w[k]=1});
  return{q:m("veShade",nm),a:nm,s:{0:0,1:0,2:0,3:0},ans:w,ok:function(s){return[0,1,2,3].every(function(k){return!!s[k]===!!w[k]})},ex:m("exVe"+L.indexOf(z)),sol:z[1].map(String),tap:function(s,k){s[k]=s[k]?0:1},h:function(){return[]},draw:function(s,d){var o="";[3,0,2,1].forEach(function(k){var p='<path d="'+S[k]+'" fill-rule="evenodd" fill="'+(s[k]?"#ffb84d":"#fff")+'" stroke="'+INK+'" stroke-width="2.5"/>';o+=d?p:key(k,p,k+1)});return o+tx([70,40],"A",INK,20)+tx([290,40],"B",INK,20)}}};
 /* moments: a seesaw */
