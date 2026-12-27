@@ -1,7 +1,7 @@
 ## Un sismo, tres estaciones
 Cuando tiembla, una estación sismológica puede saber a qué **distancia** ocurrió, por el retraso entre las ondas P y S, pero no en qué dirección. Traza un círculo. Con dos estaciones, dos círculos y hasta dos cruces. Con la tercera queda un solo punto: el epicentro. El GPS usa una idea hermana.
 
-!draw 300 200 ; c G 2 "M13.84 75A76.16 76.16 0 1 1 166.158 75A76.16 76.16 0 1 1 13.8423 75" ; c O 2 "M149.81 70A65.19 65.19 0 1 1 280.192 70A65.19 65.19 0 1 1 149.808 70" ; c B 2 "M103.90 150A46.10 46.10 0 1 1 196.098 150A46.10 46.10 0 1 1 103.902 150" ; o 90 75 4 G ; o 215 70 4 O ; o 150 150 4 B ; o 160 105 6 R | Tres distancias señalan un solo lugar
+!draw 300 200 ; c G 2 "M15.67 80A74.33 74.33 0 1 1 164.33 80A74.33 74.33 0 1 1 15.67 80" ; c O 2 "M149.81 70A65.19 65.19 0 1 1 280.19 70A65.19 65.19 0 1 1 149.81 70" ; c B 2 "M103.90 150A46.10 46.10 0 1 1 196.10 150A46.10 46.10 0 1 1 103.90 150" ; o 90 80 4 G ; o 215 70 4 O ; o 150 150 4 B ; o 160 105 6 R | Tres distancias señalan un solo lugar
 
 ## Por qué la ecuación tiene cuadrados
 “(x, y) está a r unidades de (h, k)” es Pitágoras: (x − h)² + (y − k)² = r². Los signos aparecen cambiados: (x + 4)² es x − (−4), centro en −4.
