@@ -7,7 +7,7 @@ Pictures of the Mexican classroom (used by guide.py). In mx/ write 4 536, 12 345
   !maya 7 13 20 45 | c          Mayan numerals (dot, bar, shell), levels from the top, the value under each one
   !papel R B R B ? | c          a string of papel picado: colours R B G O P Y, ? = empty flag, R* = with a star cut out, Ro = circle
   !mes 9/2026 15 16 | c         one month, Sunday first (D L M M J V S), days marked
-  !canastas 3 4 N | c           3 baskets with 4 pieces of fruit each (N naranja, L limón, J jitomate, A aguacate)
+  !canastas 3 4 N | c           3 baskets with 4 pieces of fruit each (N naranja, L limón, J jitomate, A aguacate, M mango)
   !tira 1 10 3 7 | c            number track;   !lugar UM C D U / 4 5 3 6 | c  place value"""
 import calendar, datetime, re
 import guide_fr as F, guide_es as S, guide_eu as E
@@ -100,7 +100,7 @@ def mes(a, cap, fig):
     return fig(s, 8 + 7 * w, 64 + (f + n + 6) // 7 * h, cap, cap)
 
 
-FRU = {"N": ("#f08a2c", "#c9620f"), "L": ("#8cc152", "#4f7f22"), "J": ("#e0452f", "#9c2414"), "A": ("#4b6b3a", "#2c4420")}
+FRU = {"M": ("#f5b82e", "#b9770e"), "N": ("#f08a2c", "#c9620f"), "L": ("#8cc152", "#4f7f22"), "J": ("#e0452f", "#9c2414"), "A": ("#4b6b3a", "#2c4420")}
 def canastas(a, cap, fig):
     n, k = int(a[0]), int(a[1]); c = FRU[a[2] if len(a) > 2 else "N"]; w, p = 92, min(n, 5); s = ""
     for i in range(n):
