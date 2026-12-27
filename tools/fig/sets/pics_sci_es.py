@@ -619,6 +619,7 @@ def _at(pic, **pos):
     PIC[pic] = t[:2] + ([q[:4] + pos[q[0]] + tuple(q[6:]) if q[0] in pos else q for q in t[2]],) + tuple(t[3:])
 _at("es-eclipses", e=(176, 224), m2=(304, 216))
 _at("es-potable", fil=(208, 62), dis=(296, 62))
+_at("es-operon", i=(40, 178), o=(170, 178))
 _at("es-onda", cr=(38, 28), wl=(136, 14))
 WEB = {
  "es-encinar": (["Pasto@grass; Encina@tree", "Conejo@rabbit; Ratón@mouse; Saltamontes", "Lince@cat; Zorro@fox; Mochuelo@owl"], "Pasto>Conejo Pasto>Saltamontes Encina>Ratón Conejo>Lince Conejo>Zorro Ratón>Zorro Ratón>Mochuelo Saltamontes>Mochuelo"),
