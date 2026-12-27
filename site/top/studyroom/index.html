@@ -1392,7 +1392,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   function seatSvg(p, i, cls){
     var q = cellXY(i), x = q.x, y = q.y, col = p.brk ? '#b4bfba' : p.me ? '#f08c00' : '#1f9d55', s = '';
     s += '<g class="seat ' + (p.me ? 'mine' : 'other') + (p.brk ? ' brk' : '') + ' ' + (p.brk ? '' : (cls || '')) + '" data-seat="' + p.seat + '">';
-    s += '<title>' + esc(p.n + (p.sub ? ' (' + SN(p.sub) + ')' : '') + ' · ' + T('today') + ' ' + fmt(p.td || 0) + ((p.me ? gGet().m : p.gm) ? ' · ' + GT.today + ' ' + gMinTxt(p.me ? gGet().m : p.gm) : '') + (p.brk ? ' · ' + T('brk') : '')) + '</title>';
+    s += '<title>' + esc(p.n + (p.sub ? ' (' + SN(p.sub) + ')' : '') + ' · ' + T('today') + ' ' + fmt(p.td || 0) + ((p.me ? gGet().m : p.gm) ? ' · ' + GT.today + ' ' + gMinTxt(p.me ? gGet().m : p.gm) : '') + (p.brk ? ' · ' + T('brk') : p.so ? ' · ' + T('so_now') : '')) + '</title>';
     s += '<rect class="desk" x="' + (x-1) + '" y="' + y + '" width="86" height="22" rx="4" fill="#fff" stroke="' + (p.me ? '#f6c27a' : '#d5ddd9') + '" stroke-width="1.5"/>';
     var cc = flagOf(p);
     if(cc) s += flagItem(cc, x, y, !p.brk);
