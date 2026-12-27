@@ -80,3 +80,4 @@ Take a wavy line, drawn by a friend, without any formula. Draw the graph of its 
 ## For the course
 
 MCV4U wants you to *verify* the power rule, by first principles or with technology, and then use it. You get faster with every exercise, so don't stop writing "f′(x) =" in front. If only the numbers are there, neither you nor your teacher will know which function it was.
+

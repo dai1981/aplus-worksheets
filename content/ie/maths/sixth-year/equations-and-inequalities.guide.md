@@ -84,3 +84,4 @@ Which numbers are closer to 1 than to −5? The halfway point is −2.
 3. Write “x is at least 3 away from −1” with absolute value signs.
 
 *Answers: 1. x = 3, y = 4, z = 5. 2. x ≤ −3 or x ≥ 3. 3. |x + 1| ≥ 3.*
+

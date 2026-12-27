@@ -38,3 +38,4 @@ f(t) in Litern, t in Minuten: f′(t) in Litern **pro** Minute. f′(5) = −3 h
 
 ## Tacho selbst gebaut
 Filmt eine rollende Kugel neben einem Maßband oder nutzt die Wegaufzeichnung eures Handys beim Fahrradfahren. Erstellt eine Tabelle mit Zeit und Weg. Berechnet die mittlere Geschwindigkeit in immer kürzeren Zeitabständen um denselben Moment. Ab wann werden die Werte unzuverlässig, obwohl h kleiner wird? Was unterscheidet die Messung vom Grenzwert in der Mathematik?
+

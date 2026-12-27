@@ -114,3 +114,4 @@ Write a tilde or line below each vector by hand. |a| is a number, a is a vector:
 4. Are 2i − j + 3k and i + 5j + k perpendicular?
 
 *(1: {1/9}(4i − 4j + 7k). 2: ±4. 3: (5, 5, −1). 4: 2 − 5 + 3 = 0, yes)*
+

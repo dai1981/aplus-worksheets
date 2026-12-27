@@ -40,3 +40,4 @@ Die letzte Zeile lohnt einen zweiten Blick. Das Minus vor einer Variablen bedeut
 
 ## Zahlen verstecken
 Ein Kind denkt sich eine rationale Zahl zwischen −2 und 2 mit höchstens zwei Nachkommastellen. Die anderen fragen nur mit „Ist sie größer als …?“. Wer immer die Mitte nennt, braucht höchstens neun Fragen. Probiert es aus und erklärt, warum diese Halbierungsstrategie so schnell ist.
+

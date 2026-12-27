@@ -93,3 +93,4 @@ For y = x² − 2x − 3: |f(x)| has a W with a hump at (1, 4). f(|x|) has two v
 ## For families
 
 Make a secret code together: number × 3 + 5. Write a word, let the others decode it. Then with × 2 + 5, and wait until someone says: "But this could be two different letters!" At that moment they've discovered *one-to-one* themselves. Then talk about where codes like this protect you: every time you use online banking.
+

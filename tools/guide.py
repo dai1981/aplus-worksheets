@@ -814,9 +814,9 @@ def render(src):
                 if u:
                     x.append("<p class='t'>%s</p>" % inline(u[2:]) if u.startswith("# ") else "<p>%s</p>" % inline(u))
             out.append("<div class='g-tx'>%s</div>" % "".join(x).replace(" /</p><p>", "<br>")); continue   # " /" at the end: the next line follows closely (poems)
-        if t.startswith("|"):
+        if re.match(r"\|(\s|$)", t):   # "| a | b |" ("|x| = 3" is text)
             rows = []
-            while i < len(L) and L[i].strip().startswith("|"):
+            while i < len(L) and re.match(r"\|(\s|$)", L[i].strip()):
                 rows.append([inline(c.strip()) for c in L[i].strip().strip("|").split("|")]); i += 1
             if len({len(r) for r in rows}) != 1:
                 raise ValueError("table rows of different length: %s" % rows[0])
@@ -833,7 +833,7 @@ def render(src):
                 out.append(a + "".join(it) + b); break
         else:
             p = [t]; i += 1
-            while i < len(L) and L[i].strip() and not re.match(r"[#!|]|> |:::|- |\d+\. ", L[i].strip()):
+            while i < len(L) and L[i].strip() and not re.match(r"[#!]|\|\s|> |:::|- |\d+\. ", L[i].strip()):
                 p.append(L[i].strip()); i += 1
             out.append("<p>%s</p>" % inline(" ".join(p)))
     # small table of contents: links to the ## headings

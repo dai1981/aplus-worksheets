@@ -94,3 +94,4 @@ A function with f(f(x)) = x is called **self-inverse**. {1//x} is one, and 7 −
 The German Enigma machine was also one. If you typed A and got Q, then with the same setting Q gave you A. So coding and decoding could be done with the same machine: very practical. But because of the way it was built, it had a side effect: a letter could *never* be turned into itself. No fixed points!
 
 At Bletchley Park they made good use of it. They guessed a word that would certainly be in the message, *Wetterbericht* (weather report), for instance, and pushed it along under the coded text. Wherever a letter stood above the same letter, that position was impossible. So most places dropped out at once, and Alan Turing’s machines tested the rest. A small property of a function helped to shorten a war.
+

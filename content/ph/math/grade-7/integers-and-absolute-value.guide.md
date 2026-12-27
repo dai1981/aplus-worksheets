@@ -50,3 +50,4 @@ Not always! If x = −6, then −x = 6. Read −x as "the opposite of x", not as
 
 ## Dive profile
 Draw a vertical number line from 10 to −30 on the side of a page. Write a story in at least six steps about a boat, a diver, a fish, a bird and an anchor. Give every place an integer. Then write five questions for a classmate: two that ask *which is greater*, two that need absolute value, and one with opposites. Solve each other’s questions and mark on the line how you know. If you live near the mountains, use a well, a rice terrace and the top of a hill instead.
+
