@@ -1,0 +1,275 @@
+# France, informatique. Collège : programmes de mathématiques (algorithmique, Scratch) et de technologie, cadre CRCN / Pix. Seconde : SNT (7 thèmes + Python).
+# Première et terminale : spécialité NSI (BO spécial n° 1 du 22-1-2019 et n° 8 du 25-7-2019).
+[6e]
+algorithmes-du-quotidien | fl | tree
+ order Préparer une pâte à crêpes : remets les étapes dans l’ordre. | verser la farine > creuser un puits > ajouter les œufs > verser le lait peu à peu > laisser reposer
+ pick Quelles consignes sont {g} ? | assez précises pour un robot = avance de 3 cases; verse 250 mL de lait; tourne à droite d’un quart de tour | -trop vagues pour un robot = mets un peu de sel; attends un moment; va par là-bas; range bien
+ line Se laver les mains : quelle étape est <b>mal placée</b> ? => mouiller les mains ¶ *sécher les mains ¶ mettre du savon ¶ frotter 30 secondes ¶ rincer ! On sèche ses mains tout à la fin. | Prendre le bus : quelle étape est <b>mal placée</b> ? => aller à l’arrêt ¶ regarder le numéro du bus ¶ *descendre au collège ¶ monter ¶ valider sa carte ! On ne peut pas descendre avant d’être monté.
+ tree As-tu cours demain ? | As-tu sport ? | Fait-il beau ? | préparer ses baskets; faire son cartable; sortir le vélo; sortir un jeu de société
+se-deplacer-sur-une-grille | rob:go:3 rob:end:4 rob:turn:4 rob:bug:4 | robot
+ sort Cette instruction change-t-elle la case du robot ? | elle change la case = avancer de 1; avancer de 3; reculer de 2 | elle change seulement la direction = tourner à droite; tourner à gauche; faire demi-tour sur place
+ fm Un robot exécute : avancer {a}, tourner à droite, avancer {b}, tourner à gauche, avancer {c}. Combien de cases parcourt-il ? | a = 1..6/1 | b = 2..6/1 | c = 1..5/1 | x = cases; 0; 18; 1; | f = a+b+c | k = {a}; {b}; {c} | e = {a} + {b} + {c} = {x}. Les deux rotations ne comptent pas.
+premiers-pas-avec-scratch | cd:blk:set cd:blk:rep | parts
+ spot scratch_fr
+ sort Dans quelle catégorie de blocs cherches-tu ? | Mouvement = avancer de 10 pas; aller à x : 0 y : 0; tourner de 15 degrés | Apparence = dire Bonjour !; basculer sur le costume 2; se cacher
+ line Le lutin doit dire son score <b>à la toute fin</b>. Quel bloc est celui du départ ? => *quand le drapeau vert est cliqué ¶ mettre score à 0 ¶ répéter 3 fois ¶   ajouter 1 à score ¶ dire score ! Sans bloc événement, rien ne se lance.
+boucles-et-figures | cd:blk:rep cd:blk:rep2 | trace
+ fm Le lutin répète {n} fois : avancer de 50, tourner d’un angle. Quel angle (en degrés) ferme la figure ? | n = 3,4,5,6,8,9,10 | x = degrés; 0; 180; 1; | f = 360/n | k = {n} côtés | e = Un tour complet fait 360° : 360 ÷ {n} = {x}°.
+ fm Répéter {a} fois ( répéter {b} fois ( jouer un son ) ). Combien de sons entend-on ? | a = 2..6/1 | b = 2..6/1 | x = sons; 0; 40; 1; | f = a*b | k = boucle : {a}; dedans : {b} | e = {a} × {b} = {x}.
+ sort Une boucle simplifie-t-elle le programme ? | oui, ça se répète = tracer les 8 côtés d’un octogone; faire 20 pas de danse identiques; planter 12 fleurs en ligne | non, une fois suffit = dire bonjour; aller au point de départ; afficher le score final
+materiel-et-logiciels | | parts
+ spot poste_fr
+ spot interieur_fr
+ sort Matériel ou logiciel ? | matériel = clavier; carte mère; casque audio | logiciel = navigateur; tableur; système d’exploitation
+ pick Touche les périphériques {g}. | d’entrée = souris; webcam; microphone; scanner | de sortie = imprimante; vidéoprojecteur; haut-parleur
+fichiers-et-dossiers | | parts
+ spot dossiers_fr
+ pick Quels fichiers contiennent {g} ? | une image = plage.png; affiche.jpg; dessin.svg | du son = podcast.mp3; cloche.wav | du texte à lire = exposé.odt; règlement.pdf
+ order Du plus grand contenant au plus petit : reconstitue le chemin. | espace de l’élève > 6e A > Histoire > Égypte > pyramides.odp
+ tree Le fichier est-il à toi ? | En as-tu encore besoin ? | Est-il partagé avec la classe ? | le ranger et le sauvegarder; le supprimer; y toucher à plusieurs, avec soin; ne pas y toucher
+mots-de-passe-et-securite | | parts
+ spot hameconnage_fr
+ cv passe_fr
+ sort Bonne ou mauvaise habitude ? | bonne = un mot de passe différent par compte; se déconnecter du poste du CDI; un gestionnaire de mots de passe | mauvaise = sa date de naissance; le noter sur le carnet; le prêter à un copain
+ fm Un code n’utilise que des chiffres (0 à 9). Combien de codes différents avec {n} chiffres ? | n = 2..4/1 | x = codes; 0; 10000; 100; | f = Math.pow(10,n) | k = {n} chiffres; 10 choix à chaque fois | e = Chaque chiffre multiplie par 10 : {x} codes.
+[5e]
+coordonnees-et-deplacements | cd:blk:set cd:blk:rep | trace
+ fm Le lutin est en x = {a}. Il répète {n} fois : ajouter {p} à x. Où arrive-t-il ? | a = -60,-40,-20,0,20 | n = 2..5/1 | p = 10,20,30 | x = x; -60; 170; 10; | f = a+n*p | k = départ {a}; {n} fois; + {p} | e = {a} + {n} × {p} = {x}.
+ sort Le lutin est au centre de la scène. Où va-t-il ? | vers le haut ou la droite = ajouter 30 à y; ajouter 50 à x; aller à (80 ; 60) | vers le bas ou la gauche = ajouter −30 à y; ajouter −50 à x; aller à (−80 ; −60)
+ ud Le lutin exécute « ajouter −20 à y » => son ordonnée d; son abscisse s ! Seul y change : le lutin descend. | Le lutin exécute « ajouter 15 à x » => son abscisse u; son ordonnée s ! Seul x change : le lutin va à droite.
+boucles-et-polygones | cd:blk:rep2 cd:blk:rep | trace
+ fm À chaque tour, le lutin tourne de {d}°. Combien de côtés aura le polygone régulier ? | d = 120,90,72,60,45,40,36,30 | x = côtés; 0; 14; 1; | f = 360/d | k = {d}° à chaque côté | e = 360 ÷ {d} = {x} côtés.
+ fm Un polygone régulier à {n} côtés, avec des côtés de {p} pas. Quelle longueur de trait ? | n = 3..8/1 | p = 20,30,40,50 | x = pas; 0; 420; 10; | f = n*p | k = {n} côtés; {p} pas | e = {n} × {p} = {x} pas.
+ line Le script doit tracer un carré, mais il trace un triangle. Quelle ligne corriger ? => stylo en position d’écriture ¶ répéter 4 fois ¶   avancer de 60 ¶   *tourner à droite de 120 degrés ! Pour 4 côtés, il faut tourner de 90°.
+conditions-si-alors-sinon | cd:blk:bif fl | trace
+ fm Si n > 10 alors ajouter 5 à n, sinon mettre n à 2 × n. On part de n = {n}. Que vaut n ? | n = 3..18/1 | x = n; 0; 25; 1; | f = n>10?n+5:2*n | k = n = {n} | e = On teste {n} > 10, puis une seule branche s’exécute : on trouve {x}.
+ tree La batterie est-elle sous 20 % ? | Y a-t-il une prise ? | Le robot a-t-il fini ? | se brancher; s’arrêter sur place; rentrer à la base; continuer
+ sort n vaut 10. La condition est-elle vraie ? | vraie = n = 10; n < 11; n > 9 | fausse = n > 10; n < 10; n = 9
+variables | cd:blk:set cd:blk:rep cd:blk:repi | trace
+ spot scratch_fr
+ order Le jeu compte les pièces ramassées. Range les étapes. | mettre pièces à 0 > attendre que le lutin touche une pièce > ajouter 1 à pièces > afficher pièces | !Sans la mise à 0, la partie suivante commencerait avec l’ancien score.
+ sort Remplacer ou modifier ? | remplace la valeur = mettre vies à 3; mettre score à 0; mettre n à réponse | modifie la valeur = ajouter 1 à vies; ajouter −5 à score; ajouter n à total
+evenements-et-messages | | tree
+ pick Quels blocs {g} ? | lancent un script = quand le drapeau vert est cliqué; quand la touche espace est pressée; quand je reçois « bravo » | -ne lancent rien tout seuls = répéter 10 fois; ajouter 1 à score; dire Bonjour; attendre 2 secondes
+ order Le chien doit parler après le chat. Remets la scène dans l’ordre. | on clique sur le drapeau vert > le chat dit « Salut » > le chat envoie « à toi » > le chien reçoit « à toi » > le chien répond
+ tree Le lutin touche-t-il le bord ? | A-t-il encore des vies ? | Touche-t-il l’étoile ? | perdre une vie; fin de partie; gagner un point; continuer d’avancer
+ sort Le lutin capte-t-il quelque chose, ou agit-il ? | il capte = touche le bord ?; distance de la souris; la touche flèche haut est-elle pressée ? | il agit = avancer de 10; jouer un son; envoyer un message
+rechercher-et-verifier-l-information | | parts
+ spot navigateur_fr
+ sort Bon signe ou signal d’alerte ? | bon signe = un auteur identifié; une date récente; des sources citées | alerte = un titre tout en majuscules; aucune mention légale; une photo sans origine
+ order Tu tombes sur une nouvelle étonnante. Quelle démarche suis-tu ? | lire l’article en entier > chercher l’auteur et la date > comparer avec d’autres sources > décider si on la partage
+ tree L’auteur est-il connu ? | D’autres sources disent-elles la même chose ? | Le site explique-t-il qui il est ? | plutôt fiable; à vérifier encore; prudence, chercher ailleurs; ne pas utiliser
+donnees-personnelles-et-identite-numerique | | tree
+ tree Reconnaît-on quelqu’un sur la photo ? | Est-il d’accord pour la publication ? | As-tu pris la photo toi-même ? | tu peux publier; ne publie pas; tu peux publier; cherche d’abord la licence
+ pick Touche les {g}. | données personnelles = numéro de téléphone; adresse du domicile; photo de ton visage; empreinte digitale | -informations qui ne visent personne = altitude du mont Blanc; recette du gratin; horaires de la piscine
+ sort Trace laissée exprès ou sans y penser ? | laissée exprès = un commentaire; une photo publiée; un profil rempli | sans y penser = l’historique de recherche; la position du téléphone; les cookies
+[4e]
+boucles-conditionnelles | cd:blk:un | trace
+ fm n = 0. Répéter jusqu’à n > {s} : ajouter {p} à n. Que vaut n à la fin ? | s = 11,17,20,23,26 | p = 3,4,5,6,7 | x = n; 10; 36; 1; | f = (Math.floor(s/p)+1)*p | k = arrêt : n > {s}; pas de {p} | e = On avance de {p} en {p}. Le premier nombre plus grand que {s} est {x}.
+ sort Connaît-on à l’avance le nombre de tours ? | oui : répéter n fois = tracer un hexagone; distribuer 7 cartes; jouer 3 manches | non : répéter jusqu’à = avancer jusqu’au mur; relancer jusqu’à obtenir 6; demander jusqu’à la bonne réponse
+ line Ce script ne s’arrête jamais. Quelle ligne est <b>en cause</b> ? => mettre n à 10 ¶ répéter jusqu’à n = 0 ¶   dire n ¶   *ajouter 1 à n ! Il faut ajouter −1 : ici, n s’éloigne de 0.
+operateurs-logiques | gt:1 gt:2 tt:g:1 tt:g:2 | logic:gate
+ sort L’accès au manège : <b>avoir 12 ans et mesurer plus de 1,40 m</b>. Qui monte ? | monte = Aya, 13 ans, 1,52 m; Tom, 12 ans, 1,45 m; Lina, 14 ans, 1,60 m | ne monte pas = Malo, 11 ans, 1,50 m; Zoé, 13 ans, 1,38 m; Noé, 10 ans, 1,30 m
+ pick a = 6 et b = 15. Quelles conditions sont {g} ? | vraies = (a > 5) et (b > 5); (a > 10) ou (b > 10); non (a = b) | fausses = (a > 5) et (b < 5); (a > 10) ou (b < 10); non (b > a)
+listes | ix:csp cd:py:list | list:one
+ order courses contient seulement « pain ». On ajoute « œufs », on insère « miel » en position 1, on ajoute « lait ». Range la liste obtenue. | miel > pain > œufs > lait | !Ajouter place à la fin ; insérer en 1 décale tous les autres.
+ fm Une liste contient {n} éléments. On en ajoute {a}, puis on en supprime {b}. Quelle longueur maintenant ? | n = 3..9/1 | a = 1..5/1 | b = 1..3/1 | x = éléments; 0; 15; 1; | f = n+a-b | k = {n}; + {a}; − {b} | e = {n} + {a} − {b} = {x}.
+ line scores = [8, 3, 9]. Quel bloc lit le <b>dernier</b> élément, quelle que soit la longueur ? => élément 1 de scores ¶ élément 3 de scores ¶ *élément (longueur de scores) de scores ¶ élément 0 de scores ! La longueur donne toujours le numéro du dernier élément.
+binaire-et-codage | bin:5 bin:6 px:5 | bits:five
+ fm Combien de messages différents avec {n} bits ? | n = 1..7/1 | x = messages; 0; 130; 2; | f = Math.pow(2,n) | k = {n} bits | e = Chaque bit double le nombre de messages : {x}.
+ order Range ces tailles de la plus petite à la plus grande. | 1 bit > 1 octet > 1 ko > 1 Mo > 1 Go > 1 To
+ fm Un texte de {n} caractères simples occupe un octet par caractère. Combien de <b>bits</b> ? | n = 5,10,20,25,50 | x = bits; 0; 420; 10; | f = n*8 | k = {n} octets; 1 octet = 8 bits | e = {n} × 8 = {x} bits.
+reseaux-et-internet | pk nw:reach | network:send
+ spot box_fr
+ spot collegenet_fr
+ fm Combien de secondes pour télécharger {m} Mo à {d} Mbit/s ? | m = 5,10,15,20,25 | d = 4,5,8,10 | x = s; 0; 52; 0.5; s | f = m*8/d | k = {m} Mo; {d} Mbit/s | e = {m} Mo = {8*m} Mbit, et {8*m} ÷ {d} = {x} s.
+tableur-et-formules | sh:cell sh:range sh:max sh:rel | cells:edit
+ spot tableur_fr
+ pick Quel résultat vient d’une formule {g} ? | juste = =A1+A2; =SOMME(B1:B9); =MOYENNE(C2:C5) | -mal écrite = SOMME(B1:B9); =1A+2A; =MOYENNE C2:C5
+ fm B1 contient {a} et B2 contient {b}. Que donne =2*B1+B2 ? | a = 3..12/1 | b = 1..9/1 | x = résultat; 0; 35; 1; | f = 2*a+b | k = B1 : {a}; B2 : {b} | e = 2 × {a} + {b} = {x}.
+cybersecurite | cz:s | tree
+ spot hameconnage_fr
+ tree Connais-tu l’expéditeur ? | Attendais-tu ce fichier ? | Le message te presse-t-il d’agir ? | tu peux l’ouvrir; demande-lui par un autre moyen; supprime et signale; ne clique pas, vérifie d’abord
+ sort Avant ou après une attaque ? | pour l’éviter = installer les mises à jour; activer la double authentification; sauvegarder chaque semaine | pour réagir = débrancher le réseau; prévenir un adulte ou l’administrateur; restaurer la sauvegarde
+ order Ton compte a été piraté. Que fais-tu ? | prévenir un adulte > changer le mot de passe > déconnecter les autres appareils > vérifier les messages envoyés > avertir ses contacts
+[3e]
+programmes-de-calcul | cd:blk:set cd:py:seq | trace
+ fm Choisir un nombre, ajouter {a}, multiplier par {b}, soustraire {c}. On choisit {n}. Résultat ? | n = -3,-1,0,2,4,5 | a = 1..5/1 | b = 2,3 | c = 1..4/1 | x = résultat; -12; 30; 1; | f = (n+a)*b-c | k = {n}; + {a}; × {b}; − {c} | e = ({n} + {a}) × {b} − {c} = {x}.
+ line Le programme doit calculer 3x + 5. Quelle ligne est <b>fausse</b> ? => demander un nombre et attendre ¶ mettre x à réponse ¶ *mettre x à x + 3 ¶ mettre x à x + 5 ¶ dire x ! Il faut multiplier par 3 : mettre x à 3 × x.
+ order Retrouver le nombre de départ : « on multiplie par 4, puis on ajoute 7 ; on obtient 31 ». | partir de 31 > soustraire 7 > obtenir 24 > diviser par 4 > obtenir 6
+blocs-personnalises | cd:py:fn cd:blk:rep2 | trace
+ fm Le bloc <b>polygone (côtés) (longueur)</b> est appelé avec {n} et {p}. Quelle longueur totale trace-t-il ? | n = 3..8/1 | p = 20,30,40,60 | x = pas; 0; 500; 10; | f = n*p | k = polygone {n} {p} | e = {n} × {p} = {x} pas.
+ line Quelle ligne est l’<b>appel</b> du bloc, et non sa définition ? => définir carré (c) ¶   répéter 4 fois ¶     avancer de c ¶     tourner de 90 degrés ¶ quand le drapeau vert est cliqué ¶ *carré 50 ! La définition décrit ; l’appel exécute, ici avec c = 50.
+ sort Faut-il un paramètre ? | oui, ça change à chaque appel = la longueur du côté; le nombre de côtés; la couleur choisie | non, toujours pareil = 360 degrés pour un tour; lever le stylo à la fin; un carré a 4 côtés
+simulation-et-hasard | vl:rnd:py | random:bars
+ cv freq_fr
+ fm On simule {n} lancers d’un dé équilibré. Environ combien de 6 attend-on ? | n = 60,120,300,600,1200 | x = fois; 0; 220; 5; | f = n/6 | k = {n} lancers; probabilité 1/6 | e = {n} ÷ 6 = {x}. C’est un ordre de grandeur, pas une promesse.
+ order Écris une simulation du jeu « pile ou face ». | mettre piles à 0 > répéter 1 000 fois > tirer un nombre entre 1 et 2 > si c’est 1, ajouter 1 à piles > à la fin, calculer piles ÷ 1 000
+premiers-programmes-en-python | cd:py:seq cd:py:if cd:py:for cd:py:div | trace
+ spot editeur_fr
+ line Ce programme ne démarre pas. Quelle ligne contient l’<b>erreur de syntaxe</b> ? => age = 15 ¶ *if age >= 18 ¶     print("majeur") ¶ else: ¶     print("mineur") ! Il manque les deux-points à la fin du if.
+ sort De Scratch à Python : boucle ou test ? | boucle = répéter 10 fois; for i in range(10):; while n < 5: | test = si … alors; if n > 3:; else:
+objets-connectes | fl | parts
+ spot chaine_fr
+ spot robot_fr
+ sort Capteur ou actionneur ? | capteur = détecteur de fumée; sonde de température; bouton-poussoir | actionneur = moteur de volet; sirène; électrovanne
+ order Arrosage automatique : remets la boucle dans l’ordre. | mesurer l’humidité du sol > comparer avec le seuil > ouvrir l’électrovanne > attendre 10 minutes > mesurer de nouveau
+le-numerique-et-l-environnement | | tree
+ cv vie_fr
+ sort Quel geste pèse le plus lourd dans la balance ? | gros effet = garder son téléphone plus longtemps; réparer au lieu de remplacer; acheter reconditionné | petit effet = supprimer dix courriels; baisser la luminosité; fermer un onglet
+ order Ton téléphone est en panne. Du meilleur choix au pire : | le faire réparer > le donner pour pièces > le déposer en point de collecte > l’oublier dans un tiroir
+ tree L’appareil fonctionne-t-il encore ? | Te sert-il encore ? | Est-il réparable ? | le garder; le donner ou le revendre; le faire réparer; le déposer en point de collecte
+[seconde]
+internet | nw:route nw:cut pk | network:cut
+ spot couches_fr
+ spot paquet_fr
+ fm Combien de secondes faut-il pour envoyer {m} Mo avec un débit de {d} Mbit/s ? | m = 10,20,30,50,100 | d = 10,20,40,50 | x = s; 0; 85; 1; s | f = m*8/d | k = {m} Mo = {8*m} Mbit; {d} Mbit/s | e = {8*m} ÷ {d} = {x} s.
+ order Que se passe-t-il quand tu ouvres www.lycee.example ? | le navigateur interroge le DNS > le DNS renvoie une adresse IP > la requête part en paquets > les routeurs l’acheminent > le serveur répond
+ sort TCP ou IP : qui s’en occupe ? | TCP = numéroter les paquets; redemander un paquet perdu; remettre dans l’ordre | IP = donner une adresse à chaque machine; acheminer de routeur en routeur; lire l’adresse de destination
+le-web | | parts
+ spot page_fr
+ spot url_fr
+ spot http_fr
+ sort HTML ou CSS ? | HTML : le contenu = la balise h1; l’attribut href; la balise img; un paragraphe | CSS : l’apparence = color: navy; font-size: 18px; text-align: center; margin: 1em
+reseaux-sociaux | gr:bfs nw:reach | graph:bfs
+ fm Dans un groupe de {n} personnes, chacun est ami avec tous les autres. Combien d’arêtes a le graphe ? | n = 3..10/1 | x = arêtes; 0; 46; 1; | f = n*(n-1)/2 | k = {n} sommets; chaque lien compté une fois | e = {n} × {n-1} ÷ 2 = {x}.
+ line Arêtes : A–B, B–C, C–D, A–C. Quelle ligne donne la <b>distance</b> de A à D ? => A–D : 1 ¶ *A–C–D : 2 ¶ A–B–C–D : 3 ¶ aucun chemin ! La distance est la longueur du plus court chemin.
+ sort Donnée fournie ou donnée déduite par le réseau ? | fournie par l’utilisateur = la date de naissance saisie; une photo publiée; la ville du profil | déduite de l’activité = les centres d’intérêt supposés; l’heure de connexion habituelle; les amis suggérés
+donnees-structurees | db:w:1 db:w:and db:w:or | parts
+ spot stockage_fr
+ line Voici un fichier CSV. Quelle ligne contient les <b>descripteurs</b> ? => *titre;annee;duree ¶ Marée haute;2019;94 ¶ Le col;2021;108 ¶ Minuit;2016;87 ! La première ligne nomme les colonnes.
+ pick Lesquels sont des {g} ? | formats de données structurées = CSV; JSON; vCard | -formats d’image ou de son = JPEG; MP3; PNG
+ sort Donnée ou métadonnée d’une photo ? | la donnée = la couleur du pixel (12 ; 40); le contenu visible; la grille de pixels | une métadonnée = la date de prise de vue; la position GPS; le modèle de l’appareil
+localisation-et-cartographie | nw:route | network:cut
+ spot gps_fr
+ fm Un signal voyage à 300 000 km/s. Il met {t} ms pour arriver. À quelle distance (en milliers de km) est le satellite ? | t = 66,67,68,70,72,75,80 | x = milliers de km; 18; 25; 0.1; | f = 0.3*t | k = {t} ms = 0,0{t} s; 300 000 km/s | e = 300 km par milliseconde : 300 × {t} = {300*t} km, soit {x} milliers de km.
+ order Range le calcul d’un itinéraire. | recevoir les signaux des satellites > calculer sa position > placer le point sur la carte > calculer le plus court chemin > guider à chaque carrefour
+ sort Un tracteur, un cycliste, un drone : qu’apporte la géolocalisation ? | un service = guider un bateau; retrouver un téléphone; suivre un bus en direct | un risque = révéler son domicile; pister quelqu’un sans accord; montrer que la maison est vide
+objets-connectes | fl | parts
+ spot chaine_fr
+ spot microbit_fr
+ line Le ventilateur doit démarrer au-dessus de 26 °C. Quelle ligne corriger ? => t = lire_capteur() ¶ *if t < 26: ¶     allumer_ventilateur() ¶ else: ¶     eteindre_ventilateur() ! La comparaison est à l’envers : il faut t > 26.
+ sort Dans quel objet est-ce indispensable ? | sécurité des personnes = frein ABS; pacemaker; alarme incendie | confort = lampe à variateur; enceinte connectée; volet programmé
+photographie-numerique | px:6 | pixels:depth
+ spot pixel_fr
+ fm Une image de {w} × {h} pixels est codée en RVB sur 3 octets. Quel poids, en <b>Mo</b>, sans compression ? | w = 1000,2000,3000,4000 | h = 1000,2000,3000 | x = Mo; 0; 40; 0.5; Mo | f = w*h*3/1000000 | k = {w} × {h}; 3 octets par pixel | e = {w} × {h} × 3 octets = {x} Mo.
+ order Du capteur au fichier : range les étapes. | la lumière frappe les photosites > le capteur mesure des tensions > l’appareil calcule les couleurs > il corrige le contraste > il compresse en JPEG
+ pick Quels codes RVB donnent {g} ? | du gris = (90, 90, 90); (200, 200, 200) | du rouge vif = (255, 0, 0); (240, 10, 10) | -une autre couleur = (0, 200, 40); (30, 60, 250)
+programmation-python | cd:py:if cd:py:for cd:py:fn cd:py:list vl:rng:py | trace
+ spot fonction_fr
+ line Ce programme doit afficher la somme de 1 à 10, mais il affiche 45. Quelle ligne corriger ? => total = 0 ¶ *for i in range(1, 10): ¶     total = total + i ¶ print(total) ! range(1, 10) s’arrête à 9. Il faut range(1, 11).
+[premiere]
+entiers-et-bases | bin:8 hx:dec hx:bin badd:8 | bits:hex
+ fm Quel est le plus grand entier naturel codé sur {n} bits ? | n = 2..8/1 | x = entier; 0; 260; 1; | f = Math.pow(2,n)-1 | k = {n} bits, tous à 1 | e = 2 à la puissance {n}, moins 1 : {x}.
+ order Convertir 26 en binaire par divisions successives. | 26 = 2 × 13 + 0 > 13 = 2 × 6 + 1 > 6 = 2 × 3 + 0 > 3 = 2 × 1 + 1 > 1 = 2 × 0 + 1 | !On lit les restes du dernier au premier : 11010.
+entiers-relatifs-et-flottants | bin:8:tc badd:8:of | bits:neg
+ order Écrire −20 en complément à 2 sur 8 bits. | écrire 20 : 00010100 > inverser tous les bits : 11101011 > ajouter 1 > obtenir 11101100
+ fm Sur {n} bits en complément à 2, quel est le plus grand entier ? | n = 4..9/1 | x = entier; 0; 260; 1; | f = Math.pow(2,n-1)-1 | k = {n} bits; 1 bit pour le signe | e = 2 à la puissance {n-1}, moins 1 : {x}.
+ sort Ce nombre a-t-il une écriture finie en binaire ? | oui = 0,5; 0,75; 3,125 | non = 0,1; 0,2; 1/3
+booleens-et-texte | tt:g:2 tt:g:x gt:2 gt:x | logic:two
+ spot demi_fr
+ fm Combien d’octets occupe en UTF-8 un mot de {n} caractères dont {a} lettres accentuées (é, è, à…) ? | n = 5..12/1 | a = 1,2,3 | x = octets; 5; 16; 1; | f = n+a | k = {n} caractères; {a} accentués | e = Un octet par lettre simple, deux par lettre accentuée : {n} + {a} = {x}.
+ sort x = 7. Python évalue-t-il la seconde condition ? | non, le résultat est déjà connu = x > 10 and x < 20; x > 5 or x == 0; x == 0 and 1 / x > 2 | oui = x > 5 and x < 20; x > 10 or x == 7; not (x == 0) and x < 9
+tableaux-et-p-uplets | ix:py ix:py:neg ix:py:sl cd:py:list | list:grid
+ line t = [4, 9, 2, 7]. Quelle ligne provoque une <b>IndexError</b> ? => print(t[0]) ¶ print(t[-1]) ¶ *print(t[len(t)]) ¶ print(t[3]) ! len(t) vaut 4, mais le dernier indice est 3.
+ sort Peut-on modifier l’objet sur place ? | oui, c’est un tableau (list) = [3, 5, 8]; [0] * 10; [x * x for x in range(5)] | non = (3, 5, 8); "bonjour"; ("Lyon", 69)
+dictionnaires | | list:zero
+ line stock = {"pomme": 12, "kiwi": 5}. Quelle ligne provoque une <b>KeyError</b> ? => stock["kiwi"] = 6 ¶ stock["poire"] = 3 ¶ print("melon" in stock) ¶ *print(stock["melon"]) ! Lire une clé absente échoue ; écrire une nouvelle clé l’ajoute.
+ pick d = {"a": 1, "b": 2, "c": 3}. Que parcourt {g} ? | for x in d.keys() = "a"; "b"; "c" | for x in d.values() = 1; 2; 3
+ order Compter les lettres d’un mot avec un dictionnaire. | créer un dictionnaire vide > prendre une lettre du mot > si elle est absente, mettre 1 > sinon ajouter 1 > passer à la lettre suivante
+ sort Tableau ou dictionnaire ? | tableau = les 24 températures d’une journée; un classement par rang; une file de tâches | dictionnaire = le prix de chaque article; la capitale de chaque pays; les notes par nom d’élève
+traitement-de-donnees-en-tables | db:w:and db:w:or db:w:1 | parts
+ order Trouver la ville la plus peuplée à partir d’un fichier CSV. | ouvrir le fichier > lire chaque ligne comme un dictionnaire > convertir les habitants en entiers > trier par ordre décroissant > lire la première ligne
+ line On veut les villes de plus de 100 000 habitants. Quelle ligne est <b>fautive</b> ? => import csv ¶ villes = list(csv.DictReader(f)) ¶ *g = [v for v in villes if v["h"] > 100000] ¶ print(len(g)) ! csv lit du texte : il faut int(v["h"]).
+ sort Quelle opération ? | sélection (des lignes) = les élèves de 1re B; les films après 2015; les stations sous 10 °C | projection (des colonnes) = seulement les noms; titre et durée; uniquement les prix
+ spot relations_fr - pk,fk
+web-et-interactions | | parts
+ spot http_fr
+ sort Où cela s’exécute-t-il ? | dans le navigateur = réagir à un clic; appliquer le CSS; vérifier un champ en JavaScript | sur le serveur = chercher dans la base de données; vérifier le mot de passe; générer la page HTML
+ pick Pour {g}, touche les bons exemples. | GET = chercher un livre; afficher la page 3; filtrer par prix | POST = envoyer un mot de passe; publier un commentaire; déposer un fichier
+ line L’alerte doit s’ouvrir au clic. Quelle ligne contient l’<b>événement</b> ? => <p id="msg">Bonjour</p> ¶ *<button onclick="saluer()"> ¶   Saluer ¶ </button> ! onclick associe le clic à la fonction saluer.
+architecture-et-systeme-d-exploitation | gt:x lmc badd:4 | lmc
+ spot neumann_fr
+ sort Quelle commande Linux ? | se déplacer ou regarder = ls; cd; pwd | modifier les fichiers = mkdir; rm; cp; mv
+ order Le cycle d’une instruction : remets-le dans l’ordre. | lire l’adresse de l’instruction > aller la chercher en mémoire > la décoder > l’exécuter > passer à la suivante
+ line -rw-r--r-- notes.txt : quelle ligne décrit <b>correctement</b> les droits ? => tout le monde peut écrire ¶ *propriétaire : lit, écrit ; autres : lisent ¶ personne ne peut lire ¶ le groupe peut exécuter ! Trois blocs de trois : propriétaire rw-, groupe r--, autres r--.
+reseaux-et-protocoles | mask:AND pk nw:cut | network:send
+ spot poupees_fr
+ fm Combien de machines peut-on adresser dans un réseau /{p} ? | p = 24,25,26,27,28,29 | x = machines; 0; 260; 2; | f = Math.pow(2,32-p)-2 | k = {32-p} bits pour les machines | e = 2 à la puissance {32-p}, moins 2 (réseau et diffusion) : {x}.
+ order Le protocole du bit alterné quand un accusé se perd : | A envoie la trame 0 > B la reçoit et accuse réception > l’accusé se perd > A renvoie la trame 0 après un délai > B reconnaît un doublon et l’ignore
+programmation-et-fonctions | cd:py:fn cd:py:fl | trace
+ spot fonction_fr
+ line Quelle ligne teste un <b>cas limite</b> de maximum(t) ? => assert maximum([3, 8, 5]) == 8 ¶ assert maximum([1, 2, 3, 4]) == 4 ¶ *assert maximum([7]) == 7 ¶ assert maximum([9, 6, 2]) == 9 ! Un tableau d’un seul élément est un cas limite classique.
+ sort Précondition ou postcondition de moyenne(t) ? | précondition : à vérifier avant = t est un tableau de nombres; t n’est pas vide; len(t) > 0 | postcondition : garantie après = le résultat est entre min(t) et max(t); t n’est pas modifié; la valeur renvoyée est un nombre
+tris-par-insertion-et-par-selection | srt:ins:6 srt:sel:6 srt:ins:5 srt:sel:5 | sorting:ins
+ cv tris_fr
+ fm Le tri par sélection compare toutes les paires. Combien de comparaisons pour {n} éléments ? | n = 4..12/1 | x = comparaisons; 0; 70; 1; | f = n*(n-1)/2 | k = {n-1} + … + 1 | e = {n} × {n-1} ÷ 2 = {x}.
+ line Quelle propriété est l’<b>invariant</b> du tri par sélection, après l’étape i ? => tout le tableau est trié ¶ *au début : les i plus petits, triés ¶ le minimum est à la fin ¶ rien n’a encore bougé ! C’est vrai avant et après chaque tour : à la fin, tout est trié.
+dichotomie-et-algorithmes-gloutons | bs:15 bs:7 | search
+ cv cherche_fr
+ fm Au pire, combien de valeurs la dichotomie examine-t-elle dans un tableau trié de {n} éléments ? | n = 1,3,7,15,31,63,127,255 | x = valeurs; 0; 12; 1; | f = Math.round(Math.log(n+1)/Math.log(2)) | k = {n} éléments; on divise par 2 | e = Il faut {x} découpages pour ne plus rien avoir à examiner.
+ order Rendre 86 c avec l’algorithme glouton (50, 20, 10, 5, 2, 1). | une pièce de 50 > une pièce de 20 > une pièce de 10 > une pièce de 5 > une pièce de 1
+k-plus-proches-voisins | | parts
+ spot knn_fr
+ order Classer un nouveau point : remets l’algorithme dans l’ordre. | calculer la distance à chaque point connu > trier par distance croissante > garder les k premiers > compter les classes > choisir la plus fréquente
+ fm Point A ({a} ; {b}), point B ({c} ; {d}). Quel est le <b>carré</b> de leur distance euclidienne ? | a = 0..4/1 | b = 0..4/1 | c = 1..6/1 | d = 1..6/1 | x = carré; 0; 75; 1; | f = (a-c)*(a-c)+(b-d)*(b-d) | k = A({a}, {b}); B({c}, {d}) | e = On additionne les carrés des deux écarts : {x}. | no = a==c&&b==d
+ line Les 5 voisins : pomme, poire, pomme, poire, poire. Que répond k = 5 ? => pomme ¶ *poire ¶ égalité ¶ on ne sait pas ! Poire obtient 3 voix, pomme 2.
+histoire-de-l-informatique | | parts
+ order Du plus ancien au plus récent : | l’algorithme d’Euclide > la note d’Ada Lovelace > la machine de Turing > l’ARPANET > le Web
+ pick Que doit-on à {g} ? | des femmes = la note G d’Ada Lovelace; le compilateur A-0 de Grace Hopper; le logiciel de vol d’Apollo par Margaret Hamilton | -des hommes = le Web de Tim Berners-Lee; la Pascaline de Blaise Pascal; le chiffre de Jules César
+ sort Matériel ou logiciel ? | une machine = la Pascaline; le métier Jacquard; l’ENIAC | un langage ou un système = Python; FORTRAN; Unix
+ spot neumann_fr
+[terminale]
+programmation-orientee-objet | cd:py:fn | parts
+ spot classe_fr
+ line c = Compte(50). Quelle ligne <b>modifie</b> le solde ? => print(c.solde) ¶ d = Compte(20) ¶ *c.depot(30) ¶ s = c.solde ! La méthode depot agit sur l’attribut solde de c.
+ line a et b sont deux noms. Après quelle ligne <b>b.nom change aussi</b> ? => a = Chat("Moka") ¶ b = a ¶ *a.nom = "Réglisse" ¶ print(b.nom) ! b = a ne copie pas l’objet : les deux noms désignent le même.
+ sort Attribut ou méthode d’une classe Lampe ? | attribut : un état = couleur; puissance; est_allumee | méthode : une action = allumer(); changer_couleur(c); eteindre()
+piles-files-et-listes | stk:st stk:q | stack
+ spot chainee_fr
+ sort Pile ou file ? | pile = le bouton Annuler; les appels de fonctions; vérifier des parenthèses | file = les documents à imprimer; un standard téléphonique; les messages en attente
+ line Quelle ligne provoque une <b>erreur</b> ? La pile est vide au départ. => empiler(p, 4) ¶ empiler(p, 9) ¶ depiler(p) ¶ depiler(p) ¶ *depiler(p) ! Après deux dépilements, la pile est vide.
+recursivite | cd:py:rec | trace
+ line Quelle ligne est le <b>cas de base</b> ? => def puissance(x, n): ¶     *if n == 0: ¶         return 1 ¶     return x * puissance(x, n - 1) ! Sans lui, les appels ne s’arrêtent pas.
+ fm def f(n): si n vaut 0, renvoyer {b} ; sinon renvoyer f(n − 1) + {p}. Que vaut f({n}) ? | b = 0..5/1 | p = 2..5/1 | n = 2..6/1 | x = valeur; 0; 40; 1; | f = b+n*p | k = cas de base : {b}; + {p} à chaque remontée | e = {n} remontées de {p}, à partir de {b} : {x}.
+ order Les appels de fact(3) : dans quel ordre obtient-on les résultats ? | fact(0) renvoie 1 > fact(1) renvoie 1 > fact(2) renvoie 2 > fact(3) renvoie 6
+arbres-binaires | bt:in bt:pre bt:post bt:add | bst
+ spot arbre_fr
+ fm Un arbre réduit à sa racine a une hauteur de 1. Combien de nœuds <b>au maximum</b> pour une hauteur de {h} ? | h = 1..7/1 | x = nœuds; 0; 130; 1; | f = Math.pow(2,h)-1 | k = niveaux pleins : 1, 2, 4… | e = 2 à la puissance {h}, moins 1 : {x}.
+ line Dans quel ordre insérer 1 à 7 pour obtenir l’arbre <b>le moins haut</b> ? => 1, 2, 3, 4, 5, 6, 7 ¶ 7, 6, 5, 4, 3, 2, 1 ¶ *4, 2, 6, 1, 3, 5, 7 ¶ 1, 7, 2, 6, 3, 5, 4 ! En commençant par le milieu, chaque côté reçoit la moitié des valeurs.
+graphes | gr:bfs gr:dfs nw:route | graph
+ fm Un graphe non orienté a {s} sommets et {a} arêtes. Combien de 1 dans sa matrice d’adjacence ? | s = 4,5,6 | a = 3..9/1 | x = nombre de 1; 0; 20; 1; | f = 2*a | k = {s} × {s} cases; {a} arêtes | e = Chaque arête apparaît deux fois : 2 × {a} = {x}. | no = a>s*(s-1)/2
+ sort Matrice ou listes de successeurs ? | matrice d’adjacence = beaucoup d’arêtes; tester une arête en un accès; petit graphe presque complet | listes de successeurs = peu d’arêtes; économiser la mémoire; énumérer vite les voisins
+ order Parcours en largeur : que fait la boucle ? | défiler un sommet > le traiter > regarder ses voisins > marquer ceux qui sont nouveaux > les enfiler
+bases-de-donnees-et-sql | db:sql:1 db:sql:and db:sql:or | parts
+ spot relations_fr
+ line Quelle ligne réalise la <b>jointure</b> ? => SELECT titre, nom ¶ FROM Livre ¶ *JOIN Auteur ON Livre.id_aut = Auteur.id ¶ WHERE nom = 'Diallo'; ! Elle associe chaque clé étrangère à la clé primaire correspondante.
+ sort Le SGBD accepte-t-il ? L’auteur 9 existe, l’auteur 12 n’existe pas ; le livre 3 existe déjà. | accepté = ajouter le livre 4 de l’auteur 9; supprimer le livre 3; changer un titre | refusé = ajouter un second livre 3; ajouter un livre de l’auteur 12; donner NULL comme clé primaire
+ order Écris la requête dans le bon ordre. | SELECT nom, note > FROM Eleve > WHERE note >= 12 > ORDER BY note DESC
+processus-et-ordonnancement | pa | parallel
+ spot etats_fr
+ order P1 détient A et attend B ; P2 détient B et attend A. Comment en arrive-t-on là ? | P1 prend la ressource A > P2 prend la ressource B > P1 demande B : bloqué > P2 demande A : bloqué > plus personne n’avance | !C’est un interblocage. Prendre les ressources toujours dans le même ordre l’évite.
+ fm Tourniquet avec un quantum de {q} : un processus a besoin de {t} unités de temps. Combien de fois sera-t-il élu ? | q = 2,3,4,5 | t = 4..16/1 | x = élections; 0; 9; 1; | f = Math.ceil(t/q) | k = durée {t}; quantum {q} | e = On arrondit {t} ÷ {q} au-dessus : {x}.
+ sort Sur un système sur puce (SoC) ou sur une carte mère classique ? | SoC = tout sur un seul circuit; faible consommation; téléphone | composants séparés = mémoire ajoutable; carte graphique remplaçable; PC fixe
+routage | nw:route nw:cut | network:cut
+ fm OSPF : coût = 10⁸ ÷ débit (en bit/s). Quel est le coût d’une liaison à {d} Mbit/s ? | d = 1,2,4,5,10,20,50,100 | x = coût; 0; 105; 1; | f = 100/d | k = {d} Mbit/s; 10⁸ = 100 millions | e = 100 ÷ {d} = {x}.
+ sort RIP ou OSPF ? | RIP = compte les sauts; 15 sauts au maximum; échange sa table avec ses voisins | OSPF = additionne des coûts; tient compte du débit; connaît la carte de la zone
+ line Table du routeur R2. Quelle ligne sert pour une adresse <b>qui ne figure nulle part ailleurs</b> ? => 10.0.1.0/24 → R1 ¶ 10.0.2.0/24 → direct ¶ 10.0.7.0/24 → R5 ¶ *0.0.0.0/0 → R4 ! C’est la route par défaut.
+securisation-des-communications | mask:XOR cz:crack | tree
+ spot https_fr
+ tree Veut-on aller vite ? | A-t-on déjà une clé commune ? | Veut-on prouver son identité ? | chiffrement symétrique; échanger une clé d’abord; signer avec sa clé privée; chiffrer avec la clé publique du destinataire
+ sort Alice écrit à Bob en chiffrement asymétrique. Quelle clé sert à quoi ? | clé publique de Bob = chiffrer le message pour Bob; peut être envoyée en clair; figure dans un certificat | clé privée de Bob = déchiffrer le message; ne quitte jamais son ordinateur; signer au nom de Bob
+diviser-pour-regner-et-tri-fusion | bs:15 | parts
+ spot fusion_fr
+ cv tris_fr
+ fm Une liste de {n} éléments est coupée en deux, encore et encore. Combien de niveaux de découpe jusqu’aux listes d’un élément ? | n = 2,4,8,16,32,64,128 | x = niveaux; 0; 9; 1; | f = Math.round(Math.log(n)/Math.log(2)) | k = {n} éléments | e = On divise {x} fois par 2 pour arriver à 1.
+ line On fusionne [2, 7] et [3, 5]. Quelle ligne montre le résultat après <b>trois</b> comparaisons ? => [2] ¶ [2, 3] ¶ *[2, 3, 5] ¶ [2, 7, 3] ! On compare les têtes et on prend la plus petite : 2, puis 3, puis 5.
+programmation-dynamique-et-recherche-textuelle | cd:py:fl | trace
+ fm On monte un escalier par 1 ou 2 marches. Nombre de façons : f(n) = f(n − 1) + f(n − 2). On sait que f(n − 1) = {a} et f(n − 2) = {b}. Que vaut f(n) ? | a = 5,8,13,21 | b = 3,5,8,13 | x = façons; 0; 40; 1; | f = a+b | k = {a}; {b} | e = {a} + {b} = {x}. On réutilise deux résultats déjà rangés. | no = b>=a||a-b>8||(a==13&&b==5)||(a==8&&b==3)
+ line Boyer-Moore : motif <b>TIF</b>, on compare d’abord la dernière lettre du motif. Quelle position du texte examine-t-on en premier ? => M (indice 0) ¶ O (indice 1) ¶ *T (indice 2) ¶ I (indice 3) ! On aligne TIF sous MOT : la dernière lettre F est comparée au T d’indice 2.
+ order Rendre la monnaie par programmation dynamique, du plus petit problème au plus grand. | rendre 0 : 0 pièce > noter le minimum pour 1 > noter le minimum pour 2 > noter le minimum pour 3 > lire le minimum pour la somme voulue
+ sort Glouton ou programmation dynamique ? | glouton = décide sans revenir en arrière; très rapide; peut rater l’optimum | programmation dynamique = remplit un tableau; compare toutes les options utiles; garantit l’optimum
+paradigmes-et-calculabilite | fsm:4 | machine
+ pick Quelles lignes montrent un style {g} ? | fonctionnel = map(carre, t); f = lambda x: x + 1; tri(t, cle=longueur) | objet = c.depot(20); class Chien(Animal): | -impératif = i = i + 1; while i < 10:
+ sort Un programme peut-il toujours répondre ? | oui, décidable = ce nombre est-il premier ?; ce tableau est-il trié ?; ce texte contient-il « NSI » ? | non, en général indécidable = ce programme s’arrête-t-il ?; ces deux programmes font-ils la même chose ?; ce programme affichera-t-il un jour 42 ?
+ order Le raisonnement de Turing sur l’arrêt : remets-le dans l’ordre. | supposer qu’un programme « arret » existe > construire un programme qui fait le contraire de sa réponse > lui donner son propre code > obtenir une contradiction > conclure que « arret » n’existe pas

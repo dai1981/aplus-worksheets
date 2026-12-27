@@ -1,0 +1,1351 @@
+{
+ "w": "fr-cs",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "uk",
+  "cur": "€",
+  "sep": 1000,
+  "th": " ",
+  "dec": ",",
+  "fn": {
+   "SUM": "SOMME",
+   "AVERAGE": "MOYENNE"
+  },
+  "gw": {
+   "NOT": "NON",
+   "AND": "ET",
+   "OR": "OU"
+  },
+  "vn": {
+   "score": "points",
+   "lives": "vies",
+   "coins": "pieces",
+   "total": "total",
+   "nums": "nombres",
+   "best": "maxi",
+   "count": "compteur",
+   "names": "fruits",
+   "word": "mot",
+   "grid": "grille",
+   "twice": "double",
+   "add": "ajoute"
+  }
+ },
+ "u": {
+  "entiers-et-bases": {
+   "q": [
+    "s:0",
+    "bin:8",
+    "hx:dec",
+    "hx:bin",
+    "badd:8",
+    "s:1"
+   ],
+   "lab": "bits:hex",
+   "d": [
+    {
+     "k": "fm",
+     "q": "Quel est le plus grand entier naturel codé sur {n} bits ?",
+     "v": {
+      "n": [
+       2,
+       8,
+       1
+      ]
+     },
+     "x": [
+      "entier",
+      0,
+      260,
+      1,
+      ""
+     ],
+     "f": "Math.pow(2,n)-1",
+     "k2": [
+      "{n} bits, tous à 1"
+     ],
+     "e": "2 à la puissance {n}, moins 1 : {x}."
+    },
+    {
+     "k": "order",
+     "q": "Convertir 26 en binaire par divisions successives.",
+     "i": [
+      "26 = 2 × 13 + 0",
+      "13 = 2 × 6 + 1",
+      "6 = 2 × 3 + 0",
+      "3 = 2 × 1 + 1",
+      "1 = 2 × 0 + 1"
+     ],
+     "e": "On lit les restes du dernier au premier : 11010."
+    }
+   ]
+  },
+  "entiers-relatifs-et-flottants": {
+   "q": [
+    "s:0",
+    "bin:8:tc",
+    "badd:8:of",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "bits:neg",
+   "d": [
+    {
+     "k": "order",
+     "q": "Écrire −20 en complément à 2 sur 8 bits.",
+     "i": [
+      "écrire 20 : 00010100",
+      "inverser tous les bits : 11101011",
+      "ajouter 1",
+      "obtenir 11101100"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "Sur {n} bits en complément à 2, quel est le plus grand entier ?",
+     "v": {
+      "n": [
+       4,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "entier",
+      0,
+      260,
+      1,
+      ""
+     ],
+     "f": "Math.pow(2,n-1)-1",
+     "k2": [
+      "{n} bits",
+      "1 bit pour le signe"
+     ],
+     "e": "2 à la puissance {n-1}, moins 1 : {x}."
+    },
+    {
+     "k": "sort",
+     "q": "Ce nombre a-t-il une écriture finie en binaire ?",
+     "l": [
+      "oui",
+      [
+       "0,5",
+       "0,75",
+       "3,125"
+      ]
+     ],
+     "r": [
+      "non",
+      [
+       "0,1",
+       "0,2",
+       "1/3"
+      ]
+     ]
+    }
+   ]
+  },
+  "booleens-et-texte": {
+   "q": [
+    "s:0",
+    "tt:g:2",
+    "tt:g:x",
+    "gt:2",
+    "gt:x",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "logic:two",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "demi_fr"
+    },
+    {
+     "k": "fm",
+     "q": "Combien d’octets occupe en UTF-8 un mot de {n} caractères dont {a} lettres accentuées (é, è, à…) ?",
+     "v": {
+      "n": [
+       5,
+       12,
+       1
+      ],
+      "a": [
+       1,
+       2,
+       3,
+       3
+      ]
+     },
+     "x": [
+      "octets",
+      5,
+      16,
+      1,
+      ""
+     ],
+     "f": "n+a",
+     "k2": [
+      "{n} caractères",
+      "{a} accentués"
+     ],
+     "e": "Un octet par lettre simple, deux par lettre accentuée : {n} + {a} = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "x = 7. Python évalue-t-il la seconde condition ?",
+     "l": [
+      "non, le résultat est déjà connu",
+      [
+       "x > 10 and x < 20",
+       "x > 5 or x == 0",
+       "x == 0 and 1 / x > 2"
+      ]
+     ],
+     "r": [
+      "oui",
+      [
+       "x > 5 and x < 20",
+       "x > 10 or x == 7",
+       "not (x == 0) and x < 9"
+      ]
+     ]
+    }
+   ]
+  },
+  "tableaux-et-p-uplets": {
+   "q": [
+    "s:0",
+    "ix:py",
+    "ix:py:neg",
+    "ix:py:sl",
+    "cd:py:list",
+    "s:1"
+   ],
+   "lab": "list:grid",
+   "d": [
+    {
+     "k": "line",
+     "c": [
+      [
+       "t = [4, 9, 2, 7]. Quelle ligne provoque une <b>IndexError</b> ?",
+       [
+        "print(t[0])",
+        "print(t[-1])",
+        "print(t[len(t)])",
+        "print(t[3])"
+       ],
+       2,
+       "len(t) vaut 4, mais le dernier indice est 3."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Peut-on modifier l’objet sur place ?",
+     "l": [
+      "oui, c’est un tableau (list)",
+      [
+       "[3, 5, 8]",
+       "[0] * 10",
+       "[x * x for x in range(5)]"
+      ]
+     ],
+     "r": [
+      "non",
+      [
+       "(3, 5, 8)",
+       "\"bonjour\"",
+       "(\"Lyon\", 69)"
+      ]
+     ]
+    }
+   ]
+  },
+  "dictionnaires": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "list:zero",
+   "d": [
+    {
+     "k": "line",
+     "c": [
+      [
+       "stock = {\"pomme\": 12, \"kiwi\": 5}. Quelle ligne provoque une <b>KeyError</b> ?",
+       [
+        "stock[\"kiwi\"] = 6",
+        "stock[\"poire\"] = 3",
+        "print(\"melon\" in stock)",
+        "print(stock[\"melon\"])"
+       ],
+       3,
+       "Lire une clé absente échoue ; écrire une nouvelle clé l’ajoute."
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "d = {\"a\": 1, \"b\": 2, \"c\": 3}. Que parcourt {g} ?",
+     "g": {
+      "for x in d.keys()": [
+       "\"a\"",
+       "\"b\"",
+       "\"c\""
+      ],
+      "for x in d.values()": [
+       "1",
+       "2",
+       "3"
+      ]
+     }
+    },
+    {
+     "k": "order",
+     "q": "Compter les lettres d’un mot avec un dictionnaire.",
+     "i": [
+      "créer un dictionnaire vide",
+      "prendre une lettre du mot",
+      "si elle est absente, mettre 1",
+      "sinon ajouter 1",
+      "passer à la lettre suivante"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Tableau ou dictionnaire ?",
+     "l": [
+      "tableau",
+      [
+       "les 24 températures d’une journée",
+       "un classement par rang",
+       "une file de tâches"
+      ]
+     ],
+     "r": [
+      "dictionnaire",
+      [
+       "le prix de chaque article",
+       "la capitale de chaque pays",
+       "les notes par nom d’élève"
+      ]
+     ]
+    }
+   ]
+  },
+  "traitement-de-donnees-en-tables": {
+   "q": [
+    "s:0",
+    "db:w:and",
+    "db:w:or",
+    "db:w:1",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "order",
+     "q": "Trouver la ville la plus peuplée à partir d’un fichier CSV.",
+     "i": [
+      "ouvrir le fichier",
+      "lire chaque ligne comme un dictionnaire",
+      "convertir les habitants en entiers",
+      "trier par ordre décroissant",
+      "lire la première ligne"
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "On veut les villes de plus de 100 000 habitants. Quelle ligne est <b>fautive</b> ?",
+       [
+        "import csv",
+        "villes = list(csv.DictReader(f))",
+        "g = [v for v in villes if v[\"h\"] > 100000]",
+        "print(len(g))"
+       ],
+       2,
+       "csv lit du texte : il faut int(v[\"h\"])."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Quelle opération ?",
+     "l": [
+      "sélection (des lignes)",
+      [
+       "les élèves de 1re B",
+       "les films après 2015",
+       "les stations sous 10 °C"
+      ]
+     ],
+     "r": [
+      "projection (des colonnes)",
+      [
+       "seulement les noms",
+       "titre et durée",
+       "uniquement les prix"
+      ]
+     ]
+    },
+    {
+     "k": "spot",
+     "p_": "relations_fr",
+     "no": [
+      "pk",
+      "fk"
+     ]
+    }
+   ]
+  },
+  "web-et-interactions": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "http_fr"
+    },
+    {
+     "k": "sort",
+     "q": "Où cela s’exécute-t-il ?",
+     "l": [
+      "dans le navigateur",
+      [
+       "réagir à un clic",
+       "appliquer le CSS",
+       "vérifier un champ en JavaScript"
+      ]
+     ],
+     "r": [
+      "sur le serveur",
+      [
+       "chercher dans la base de données",
+       "vérifier le mot de passe",
+       "générer la page HTML"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Pour {g}, touche les bons exemples.",
+     "g": {
+      "GET": [
+       "chercher un livre",
+       "afficher la page 3",
+       "filtrer par prix"
+      ],
+      "POST": [
+       "envoyer un mot de passe",
+       "publier un commentaire",
+       "déposer un fichier"
+      ]
+     }
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "L’alerte doit s’ouvrir au clic. Quelle ligne contient l’<b>événement</b> ?",
+       [
+        "<p id=\"msg\">Bonjour</p>",
+        "<button onclick=\"saluer()\">",
+        "  Saluer",
+        "</button>"
+       ],
+       1,
+       "onclick associe le clic à la fonction saluer."
+      ]
+     ]
+    }
+   ]
+  },
+  "architecture-et-systeme-d-exploitation": {
+   "q": [
+    "s:0",
+    "gt:x",
+    "lmc",
+    "badd:4",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "lmc",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "neumann_fr"
+    },
+    {
+     "k": "sort",
+     "q": "Quelle commande Linux ?",
+     "l": [
+      "se déplacer ou regarder",
+      [
+       "ls",
+       "cd",
+       "pwd"
+      ]
+     ],
+     "r": [
+      "modifier les fichiers",
+      [
+       "mkdir",
+       "rm",
+       "cp",
+       "mv"
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Le cycle d’une instruction : remets-le dans l’ordre.",
+     "i": [
+      "lire l’adresse de l’instruction",
+      "aller la chercher en mémoire",
+      "la décoder",
+      "l’exécuter",
+      "passer à la suivante"
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "-rw-r--r-- notes.txt : quelle ligne décrit <b>correctement</b> les droits ?",
+       [
+        "tout le monde peut écrire",
+        "propriétaire : lit, écrit ; autres : lisent",
+        "personne ne peut lire",
+        "le groupe peut exécuter"
+       ],
+       1,
+       "Trois blocs de trois : propriétaire rw-, groupe r--, autres r--."
+      ]
+     ]
+    }
+   ]
+  },
+  "reseaux-et-protocoles": {
+   "q": [
+    "s:0",
+    "mask:AND",
+    "pk",
+    "nw:cut",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "network:send",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "poupees_fr"
+    },
+    {
+     "k": "fm",
+     "q": "Combien de machines peut-on adresser dans un réseau /{p} ?",
+     "v": {
+      "p": [
+       24,
+       25,
+       26,
+       27,
+       28,
+       29
+      ]
+     },
+     "x": [
+      "machines",
+      0,
+      260,
+      2,
+      ""
+     ],
+     "f": "Math.pow(2,32-p)-2",
+     "k2": [
+      "{32-p} bits pour les machines"
+     ],
+     "e": "2 à la puissance {32-p}, moins 2 (réseau et diffusion) : {x}."
+    },
+    {
+     "k": "order",
+     "q": "Le protocole du bit alterné quand un accusé se perd :",
+     "i": [
+      "A envoie la trame 0",
+      "B la reçoit et accuse réception",
+      "l’accusé se perd",
+      "A renvoie la trame 0 après un délai",
+      "B reconnaît un doublon et l’ignore"
+     ]
+    }
+   ]
+  },
+  "programmation-et-fonctions": {
+   "q": [
+    "s:0",
+    "cd:py:fn",
+    "cd:py:fl",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "fonction_fr"
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Quelle ligne teste un <b>cas limite</b> de maximum(t) ?",
+       [
+        "assert maximum([3, 8, 5]) == 8",
+        "assert maximum([1, 2, 3, 4]) == 4",
+        "assert maximum([7]) == 7",
+        "assert maximum([9, 6, 2]) == 9"
+       ],
+       2,
+       "Un tableau d’un seul élément est un cas limite classique."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Précondition ou postcondition de moyenne(t) ?",
+     "l": [
+      "précondition : à vérifier avant",
+      [
+       "t est un tableau de nombres",
+       "t n’est pas vide",
+       "len(t) > 0"
+      ]
+     ],
+     "r": [
+      "postcondition : garantie après",
+      [
+       "le résultat est entre min(t) et max(t)",
+       "t n’est pas modifié",
+       "la valeur renvoyée est un nombre"
+      ]
+     ]
+    }
+   ]
+  },
+  "tris-par-insertion-et-par-selection": {
+   "q": [
+    "s:0",
+    "srt:ins:6",
+    "srt:sel:6",
+    "srt:ins:5",
+    "srt:sel:5",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "sorting:ins",
+   "d": [
+    {
+     "k": "cv",
+     "p_": "tris_fr"
+    },
+    {
+     "k": "fm",
+     "q": "Le tri par sélection compare toutes les paires. Combien de comparaisons pour {n} éléments ?",
+     "v": {
+      "n": [
+       4,
+       12,
+       1
+      ]
+     },
+     "x": [
+      "comparaisons",
+      0,
+      70,
+      1,
+      ""
+     ],
+     "f": "n*(n-1)/2",
+     "k2": [
+      "{n-1} + … + 1"
+     ],
+     "e": "{n} × {n-1} ÷ 2 = {x}."
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Quelle propriété est l’<b>invariant</b> du tri par sélection, après l’étape i ?",
+       [
+        "tout le tableau est trié",
+        "au début : les i plus petits, triés",
+        "le minimum est à la fin",
+        "rien n’a encore bougé"
+       ],
+       1,
+       "C’est vrai avant et après chaque tour : à la fin, tout est trié."
+      ]
+     ]
+    }
+   ]
+  },
+  "dichotomie-et-algorithmes-gloutons": {
+   "q": [
+    "s:0",
+    "bs:15",
+    "bs:7",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "search",
+   "d": [
+    {
+     "k": "cv",
+     "p_": "cherche_fr"
+    },
+    {
+     "k": "fm",
+     "q": "Au pire, combien de valeurs la dichotomie examine-t-elle dans un tableau trié de {n} éléments ?",
+     "v": {
+      "n": [
+       1,
+       3,
+       7,
+       15,
+       31,
+       63,
+       127,
+       255
+      ]
+     },
+     "x": [
+      "valeurs",
+      0,
+      12,
+      1,
+      ""
+     ],
+     "f": "Math.round(Math.log(n+1)/Math.log(2))",
+     "k2": [
+      "{n} éléments",
+      "on divise par 2"
+     ],
+     "e": "Il faut {x} découpages pour ne plus rien avoir à examiner."
+    },
+    {
+     "k": "order",
+     "q": "Rendre 86 c avec l’algorithme glouton (50, 20, 10, 5, 2, 1).",
+     "i": [
+      "une pièce de 50",
+      "une pièce de 20",
+      "une pièce de 10",
+      "une pièce de 5",
+      "une pièce de 1"
+     ]
+    }
+   ]
+  },
+  "k-plus-proches-voisins": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "knn_fr"
+    },
+    {
+     "k": "order",
+     "q": "Classer un nouveau point : remets l’algorithme dans l’ordre.",
+     "i": [
+      "calculer la distance à chaque point connu",
+      "trier par distance croissante",
+      "garder les k premiers",
+      "compter les classes",
+      "choisir la plus fréquente"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "Point A ({a} ; {b}), point B ({c} ; {d}). Quel est le <b>carré</b> de leur distance euclidienne ?",
+     "v": {
+      "a": [
+       0,
+       4,
+       1
+      ],
+      "b": [
+       0,
+       4,
+       1
+      ],
+      "c": [
+       1,
+       6,
+       1
+      ],
+      "d": [
+       1,
+       6,
+       1
+      ]
+     },
+     "x": [
+      "carré",
+      0,
+      75,
+      1,
+      ""
+     ],
+     "f": "(a-c)*(a-c)+(b-d)*(b-d)",
+     "k2": [
+      "A({a}, {b})",
+      "B({c}, {d})"
+     ],
+     "e": "On additionne les carrés des deux écarts : {x}.",
+     "no": "a==c&&b==d"
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Les 5 voisins : pomme, poire, pomme, poire, poire. Que répond k = 5 ?",
+       [
+        "pomme",
+        "poire",
+        "égalité",
+        "on ne sait pas"
+       ],
+       1,
+       "Poire obtient 3 voix, pomme 2."
+      ]
+     ]
+    }
+   ]
+  },
+  "histoire-de-l-informatique": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "order",
+     "q": "Du plus ancien au plus récent :",
+     "i": [
+      "l’algorithme d’Euclide",
+      "la note d’Ada Lovelace",
+      "la machine de Turing",
+      "l’ARPANET",
+      "le Web"
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Que doit-on à {g} ?",
+     "g": {
+      "des femmes": [
+       "la note G d’Ada Lovelace",
+       "le compilateur A-0 de Grace Hopper",
+       "le logiciel de vol d’Apollo par Margaret Hamilton"
+      ],
+      "des hommes": [
+       "le Web de Tim Berners-Lee",
+       "la Pascaline de Blaise Pascal",
+       "le chiffre de Jules César"
+      ]
+     },
+     "ask": [
+      "des femmes"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Matériel ou logiciel ?",
+     "l": [
+      "une machine",
+      [
+       "la Pascaline",
+       "le métier Jacquard",
+       "l’ENIAC"
+      ]
+     ],
+     "r": [
+      "un langage ou un système",
+      [
+       "Python",
+       "FORTRAN",
+       "Unix"
+      ]
+     ]
+    },
+    {
+     "k": "spot",
+     "p_": "neumann_fr"
+    }
+   ]
+  }
+ },
+ "p": {
+  "demi_fr": {
+   "t": "Un demi-additionneur",
+   "b": "<path d='M40,60H150M40,120H88V84H150M70,60V166H150M88,120V190H150M230,72H300M230,178H300' fill='none' stroke='#6b7a84' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='70' cy='60' rx='4' ry='4' fill='#2b3a33' stroke='#2b3a33' stroke-width='0'/><ellipse cx='88' cy='120' rx='4' ry='4' fill='#2b3a33' stroke='#2b3a33' stroke-width='0'/>",
+   "p": [
+    [
+     "a",
+     "entrée a",
+     "est le premier bit",
+     "<rect x='10' y='44' width='34' height='32' rx='6' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/><text x='27.0' y='61.0' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>a</text>",
+     27,
+     30
+    ],
+    [
+     "b",
+     "entrée b",
+     "est le second bit",
+     "<rect x='10' y='104' width='34' height='32' rx='6' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/><text x='27.0' y='121.0' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>b</text>",
+     27,
+     150
+    ],
+    [
+     "x",
+     "porte XOR",
+     "calcule le bit de somme",
+     "<rect x='150' y='44' width='80' height='56' rx='6' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.2'/><text x='190.0' y='73.0' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>XOR</text>",
+     190,
+     30
+    ],
+    [
+     "u",
+     "porte ET",
+     "détecte la retenue",
+     "<rect x='150' y='150' width='80' height='56' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='190.0' y='179.0' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>ET</text>",
+     190,
+     222
+    ],
+    [
+     "s",
+     "somme s",
+     "vaut 1 si les bits sont différents",
+     "<rect x='300' y='56' width='34' height='32' rx='6' fill='#ffe07a' stroke='#2b3a33' stroke-width='2.2'/><text x='317.0' y='73.0' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>s</text>",
+     317,
+     42
+    ],
+    [
+     "c",
+     "retenue r",
+     "vaut 1 seulement pour 1 + 1",
+     "<rect x='300' y='162' width='34' height='32' rx='6' fill='#e58a6f' stroke='#2b3a33' stroke-width='2.2'/><text x='317.0' y='179.0' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>r</text>",
+     317,
+     148
+    ]
+   ]
+  },
+  "relations_fr": {
+   "t": "Deux relations liées",
+   "b": "<path d='M214,76L232,76M222.3,70.7L232,76L222.3,81.3' fill='none' stroke='#c0392b' stroke-width='0' stroke-linejoin='round' stroke-linecap='round' /><path d='M196,132H214V76H232' fill='none' stroke='#c0392b' stroke-width='3.6' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "li",
+     "nom de la relation",
+     "désigne la table",
+     "<text x='100' y='22' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Livre</text><text x='290' y='22' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Auteur</text><ellipse cx='100' cy='22' rx='30' ry='11' fill='transparent'/><ellipse cx='290' cy='22' rx='32' ry='11' fill='transparent'/>",
+     196,
+     22
+    ],
+    [
+     "pk",
+     "clé primaire",
+     "identifie une seule ligne",
+     "<rect x='8' y='62' width='40' height='28' rx='0' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.8'/><text x='28.0' y='77.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>1</text><rect x='8' y='90' width='40' height='28' rx='0' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.8'/><text x='28.0' y='105.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>2</text><rect x='8' y='118' width='40' height='28' rx='0' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.8'/><text x='28.0' y='133.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>3</text><rect x='234' y='62' width='34' height='28' rx='0' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.8'/><text x='251.0' y='77.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>7</text><rect x='234' y='90' width='34' height='28' rx='0' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.8'/><text x='251.0' y='105.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>9</text>",
+     46,
+     164
+    ],
+    [
+     "fk",
+     "clé étrangère",
+     "reprend une clé primaire d’une autre table",
+     "<rect x='146' y='62' width='52' height='28' rx='0' fill='#f4b8a4' stroke='#2b3a33' stroke-width='1.8'/><text x='172.0' y='77.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>9</text><rect x='146' y='90' width='52' height='28' rx='0' fill='#f4b8a4' stroke='#2b3a33' stroke-width='1.8'/><text x='172.0' y='105.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>7</text><rect x='146' y='118' width='52' height='28' rx='0' fill='#f4b8a4' stroke='#2b3a33' stroke-width='1.8'/><text x='172.0' y='133.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>7</text>",
+     172,
+     164
+    ],
+    [
+     "at",
+     "attributs",
+     "nomment les colonnes",
+     "<rect x='8' y='34' width='40' height='28' rx='0' fill='#a9cdf0' stroke='#2b3a33' stroke-width='1.8'/><text x='28.0' y='49.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>id</text><rect x='48' y='34' width='98' height='28' rx='0' fill='#a9cdf0' stroke='#2b3a33' stroke-width='1.8'/><text x='97.0' y='49.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>titre</text><rect x='146' y='34' width='52' height='28' rx='0' fill='#a9cdf0' stroke='#2b3a33' stroke-width='1.8'/><text x='172.0' y='49.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>id_aut</text><rect x='234' y='34' width='34' height='28' rx='0' fill='#a9cdf0' stroke='#2b3a33' stroke-width='1.8'/><text x='251.0' y='49.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>id</text><rect x='268' y='34' width='84' height='28' rx='0' fill='#a9cdf0' stroke='#2b3a33' stroke-width='1.8'/><text x='310.0' y='49.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>nom</text>",
+     314,
+     134
+    ],
+    [
+     "va",
+     "valeurs",
+     "remplissent les lignes",
+     "<rect x='48' y='62' width='98' height='28' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='97.0' y='77.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>L’Orage</text><rect x='48' y='90' width='98' height='28' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='97.0' y='105.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Cap Nord</text><rect x='48' y='118' width='98' height='28' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='97.0' y='133.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Le Phare</text><rect x='268' y='62' width='84' height='28' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='310.0' y='77.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Morel</text><rect x='268' y='90' width='84' height='28' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='310.0' y='105.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Diallo</text>",
+     104,
+     188
+    ]
+   ]
+  },
+  "http_fr": {
+   "t": "Un échange client-serveur",
+   "b": "",
+   "p": [
+    [
+     "cl",
+     "client",
+     "est le navigateur : il pose la question",
+     "<rect x='8' y='60' width='78' height='100' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='47' y='102' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>navi-</text><text x='47' y='120' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>gateur</text>",
+     47,
+     44
+    ],
+    [
+     "se",
+     "serveur",
+     "attend les demandes et y répond",
+     "<rect x='274' y='60' width='78' height='100' rx='6' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/><text x='313.0' y='111.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>serveur</text>",
+     313,
+     44
+    ],
+    [
+     "rq",
+     "requête",
+     "demande une ressource, avec une méthode (GET ou POST)",
+     "<path d='M92,84L266,84M256.3,78.7L266,84L256.3,89.3' fill='none' stroke='#3a7fc4' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><text x='180' y='66' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>GET /recettes.html</text><ellipse cx='180' cy='76' rx='84' ry='18' fill='transparent'/>",
+     180,
+     40
+    ],
+    [
+     "rp",
+     "réponse",
+     "contient un code et, si tout va bien, la page",
+     "<path d='M268,136L94,136M103.7,141.3L94,136L103.7,130.7' fill='none' stroke='#4f9a6d' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><text x='180' y='156' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>200 OK  +  HTML</text><ellipse cx='180' cy='146' rx='84' ry='18' fill='transparent'/>",
+     180,
+     184
+    ]
+   ]
+  },
+  "neumann_fr": {
+   "t": "Le modèle de von Neumann",
+   "b": "<path d='M150,88H196M150,120H196M173,170V196M250,150V196' fill='none' stroke='#2b3a33' stroke-width='0' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "uc",
+     "unité de contrôle",
+     "lit et décode les instructions",
+     "<rect x='24' y='52' width='122' height='38' rx='6' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/><text x='85.0' y='72.0' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>contrôle</text>",
+     84,
+     36
+    ],
+    [
+     "ua",
+     "unité arithmétique et logique",
+     "calcule et compare",
+     "<rect x='24' y='100' width='122' height='38' rx='6' fill='#e58a6f' stroke='#2b3a33' stroke-width='2.2'/><text x='85.0' y='120.0' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>UAL</text>",
+     100,
+     158
+    ],
+    [
+     "me",
+     "mémoire",
+     "contient à la fois le programme et les données",
+     "<rect x='216' y='34' width='130' height='110' rx='4' fill='#d9b8ec' stroke='#2b3a33' stroke-width='2.4'/><text x='281' y='52' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>LOAD 8</text><text x='281' y='76' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>ADD 9</text><text x='281' y='100' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>8 : 24</text><text x='281' y='124' font-size='13' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='middle' dominant-baseline='central' xml:space='preserve'>9 : 18</text>",
+     281,
+     20
+    ],
+    [
+     "bu",
+     "bus",
+     "transporte adresses, données et commandes",
+     "<path d='M150,78L212,78M202.3,72.7L212,78L202.3,83.3' fill='none' stroke='#d9822b' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' /><path d='M212,112L150,112M159.7,117.3L150,112L159.7,106.7' fill='none' stroke='#d9822b' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='181' cy='95' rx='28' ry='28' fill='transparent'/>",
+     181,
+     60
+    ],
+    [
+     "es",
+     "entrées et sorties",
+     "relient la machine à l’extérieur",
+     "<rect x='110' y='178' width='160' height='38' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='190.0' y='198.0' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>clavier, écran</text><path d='M181,122L181,174M186.3,164.3L181,174L175.7,164.3' fill='none' stroke='#d9822b' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />",
+     312,
+     196
+    ]
+   ]
+  },
+  "poupees_fr": {
+   "t": "L’encapsulation",
+   "b": "",
+   "p": [
+    [
+     "tr",
+     "trame Ethernet",
+     "ne vaut que pour un tronçon du trajet",
+     "<rect x='8' y='40' width='344' height='160' rx='6' fill='#d9d3e8' stroke='#2b3a33' stroke-width='2.4'/><text x='54' y='62' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>adresses MAC</text>",
+     60,
+     216
+    ],
+    [
+     "ip",
+     "paquet IP",
+     "porte les adresses des deux machines",
+     "<rect x='50' y='78' width='290' height='106' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.4'/><text x='98' y='98' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>adresses IP</text>",
+     330,
+     216
+    ],
+    [
+     "tc",
+     "segment TCP",
+     "porte le numéro d’ordre",
+     "<rect x='94' y='112' width='234' height='62' rx='6' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.4'/><text x='140' y='144' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>n° de port</text>",
+     200,
+     216
+    ],
+    [
+     "da",
+     "données HTTP",
+     "sont le contenu utile",
+     "<rect x='186' y='122' width='132' height='42' rx='6' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/><text x='252.0' y='144.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>page demandée</text>",
+     252,
+     26
+    ]
+   ]
+  },
+  "fonction_fr": {
+   "t": "Une fonction en Python",
+   "b": "<rect x='6' y='8' width='348' height='224' rx='8' fill='#f6f8fb' stroke='#2b3a33' stroke-width='2'/><text x='20' y='55' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#1a5ca3' text-anchor='start' dominant-baseline='central' xml:space='preserve'>def</text><text x='20' y='175' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#1f3b57' text-anchor='start' dominant-baseline='central' xml:space='preserve'>print(</text><text x='226' y='175' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#1f3b57' text-anchor='start' dominant-baseline='central' xml:space='preserve'>)</text>",
+   "p": [
+    [
+     "nam",
+     "nom de la fonction",
+     "dit ce qu’elle calcule",
+     "<rect x='60' y='42' width='50' height='24' rx='4' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.6'/><text x='65' y='55' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>aire</text>",
+     85,
+     28
+    ],
+    [
+     "par",
+     "paramètres",
+     "attendent les valeurs données à l’appel",
+     "<rect x='114' y='42' width='170' height='24' rx='4' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.6'/><text x='119' y='55' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>(long, larg):</text>",
+     200,
+     28
+    ],
+    [
+     "bod",
+     "corps",
+     "ne s’exécute qu’au moment de l’appel",
+     "<rect x='56' y='76' width='244' height='24' rx='4' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.6'/><text x='61' y='89' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>a = long * larg</text>",
+     330,
+     88
+    ],
+    [
+     "ret",
+     "return",
+     "renvoie le résultat à l’appelant",
+     "<rect x='56' y='110' width='146' height='24' rx='4' fill='#f7b5a6' stroke='#2b3a33' stroke-width='1.6'/><text x='61' y='123' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>return a</text>",
+     276,
+     122
+    ],
+    [
+     "cal",
+     "appel",
+     "lance la fonction",
+     "<rect x='84' y='162' width='60' height='24' rx='4' fill='#d9b8ec' stroke='#2b3a33' stroke-width='1.6'/><text x='89' y='175' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>aire(</text><rect x='202' y='162' width='22' height='24' rx='4' fill='#d9b8ec' stroke='#2b3a33' stroke-width='1.6'/><text x='207' y='175' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>)</text>",
+     116,
+     206
+    ],
+    [
+     "arg",
+     "arguments",
+     "sont les valeurs réellement transmises",
+     "<rect x='146' y='162' width='54' height='24' rx='4' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.6'/><text x='151' y='175' font-size='17' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>6, 4</text>",
+     186,
+     206
+    ]
+   ]
+  },
+  "tris_fr": {
+   "x": "nombre d’éléments",
+   "y": "opérations",
+   "p": [
+    [
+     0,
+     2
+    ],
+    [
+     20,
+     5
+    ],
+    [
+     40,
+     16
+    ],
+    [
+     60,
+     36
+    ],
+    [
+     80,
+     63
+    ],
+    [
+     100,
+     97
+    ]
+   ],
+   "c": [
+    [
+     "Bleu : tri par sélection. Rouge : tri fusion. Place la boule là où le tri fusion <b>est bien plus rapide</b>.",
+     78,
+     100,
+     "Le tri par sélection a un coût quadratique : deux fois plus d’éléments, quatre fois plus de travail."
+    ],
+    [
+     "Bleu : tri par sélection. Rouge : tri fusion. Place la boule là où <b>les deux se valent</b>.",
+     0,
+     24,
+     "Pour une petite liste, un tri simple suffit."
+    ]
+   ],
+   "sm": 1,
+   "p2": [
+    [
+     0,
+     2
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     40,
+     11
+    ],
+    [
+     60,
+     17
+    ],
+    [
+     80,
+     23
+    ],
+    [
+     100,
+     30
+    ]
+   ],
+   "h": "Où les courbes se touchent-elles presque ? Où s’écartent-elles ?"
+  },
+  "cherche_fr": {
+   "x": "nombre d’éléments",
+   "y": "comparaisons (pire cas)",
+   "p": [
+    [
+     0,
+     2
+    ],
+    [
+     100,
+     96
+    ]
+   ],
+   "c": [
+    [
+     "Bleu : recherche séquentielle. Rouge : dichotomie. Place la boule là où les deux coûtent <b>presque pareil</b>.",
+     0,
+     14,
+     "Sur une liste très courte, trier d’abord n’apporte rien."
+    ],
+    [
+     "Bleu : recherche séquentielle. Rouge : dichotomie. Place la boule là où la dichotomie <b>fait gagner le plus</b>.",
+     80,
+     100,
+     "Doubler la liste double le travail de la recherche séquentielle. Pour la dichotomie, c’est une seule comparaison de plus."
+    ]
+   ],
+   "p2": [
+    [
+     0,
+     2
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     50,
+     19
+    ],
+    [
+     100,
+     22
+    ]
+   ],
+   "h": "Compare la hauteur des deux courbes."
+  },
+  "knn_fr": {
+   "t": "Les 3 plus proches voisins",
+   "b": "<path d='M30,16V214H346' fill='none' stroke='#2b3a33' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><text x='330' y='226' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>poids</text><text x='60' y='14' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>taille</text>",
+   "p": [
+    [
+     "no",
+     "point à classer",
+     "n’a pas encore de classe",
+     "<path d='M190,104l5,12 13,1 -10,9 3,13 -11,-7 -11,7 3,-13 -10,-9 13,-1Z' fill='#ffd34d' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' />",
+     190,
+     154
+    ],
+    [
+     "ce",
+     "voisinage",
+     "contient les k points les plus proches (ici k = 3)",
+     "<ellipse cx='190' cy='122' rx='52' ry='52' fill='none' stroke='#6b7a84' stroke-width='3'/>",
+     190,
+     186
+    ],
+    [
+     "bl",
+     "classe bleue",
+     "gagne le vote : 2 voix sur 3",
+     "<ellipse cx='160' cy='98' rx='9' ry='9' fill='#6aa9ee' stroke='#2b3a33' stroke-width='2.2'/><ellipse cx='212' cy='90' rx='9' ry='9' fill='#6aa9ee' stroke='#2b3a33' stroke-width='2.2'/><ellipse cx='120' cy='60' rx='9' ry='9' fill='#6aa9ee' stroke='#2b3a33' stroke-width='2.2'/><ellipse cx='180' cy='44' rx='9' ry='9' fill='#6aa9ee' stroke='#2b3a33' stroke-width='2.2'/><ellipse cx='250' cy='40' rx='9' ry='9' fill='#6aa9ee' stroke='#2b3a33' stroke-width='2.2'/>",
+     296,
+     40
+    ],
+    [
+     "or",
+     "classe orange",
+     "n’a qu’une voix ici",
+     "<rect x='218' y='134' width='16' height='16' rx='0' fill='#f29b38' stroke='#2b3a33' stroke-width='2.2'/><rect x='272' y='142' width='16' height='16' rx='0' fill='#f29b38' stroke='#2b3a33' stroke-width='2.2'/><rect x='292' y='178' width='16' height='16' rx='0' fill='#f29b38' stroke='#2b3a33' stroke-width='2.2'/><rect x='238' y='188' width='16' height='16' rx='0' fill='#f29b38' stroke='#2b3a33' stroke-width='2.2'/><rect x='318' y='132' width='16' height='16' rx='0' fill='#f29b38' stroke='#2b3a33' stroke-width='2.2'/>",
+     300,
+     116
+    ]
+   ]
+  }
+ }
+}

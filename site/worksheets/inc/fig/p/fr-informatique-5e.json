@@ -1,0 +1,654 @@
+{
+ "w": "fr-cs",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "uk",
+  "cur": "€",
+  "sep": 1000,
+  "th": " ",
+  "dec": ",",
+  "fn": {
+   "SUM": "SOMME",
+   "AVERAGE": "MOYENNE"
+  },
+  "gw": {
+   "NOT": "NON",
+   "AND": "ET",
+   "OR": "OU"
+  },
+  "vn": {
+   "score": "points",
+   "lives": "vies",
+   "coins": "pieces",
+   "total": "total",
+   "nums": "nombres",
+   "best": "maxi",
+   "count": "compteur",
+   "names": "fruits",
+   "word": "mot",
+   "grid": "grille",
+   "twice": "double",
+   "add": "ajoute"
+  }
+ },
+ "u": {
+  "coordonnees-et-deplacements": {
+   "q": [
+    "s:0",
+    "cd:blk:set",
+    "cd:blk:rep",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "fm",
+     "q": "Le lutin est en x = {a}. Il répète {n} fois : ajouter {p} à x. Où arrive-t-il ?",
+     "v": {
+      "a": [
+       -60,
+       -40,
+       -20,
+       0,
+       20
+      ],
+      "n": [
+       2,
+       5,
+       1
+      ],
+      "p": [
+       10,
+       20,
+       30,
+       30
+      ]
+     },
+     "x": [
+      "x",
+      -60,
+      170,
+      10,
+      ""
+     ],
+     "f": "a+n*p",
+     "k2": [
+      "départ {a}",
+      "{n} fois",
+      "+ {p}"
+     ],
+     "e": "{a} + {n} × {p} = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "Le lutin est au centre de la scène. Où va-t-il ?",
+     "l": [
+      "vers le haut ou la droite",
+      [
+       "ajouter 30 à y",
+       "ajouter 50 à x",
+       "aller à (80 ; 60)"
+      ]
+     ],
+     "r": [
+      "vers le bas ou la gauche",
+      [
+       "ajouter −30 à y",
+       "ajouter −50 à x",
+       "aller à (−80 ; −60)"
+      ]
+     ]
+    },
+    {
+     "k": "ud",
+     "c": [
+      [
+       "Le lutin exécute « ajouter −20 à y »",
+       [
+        [
+         "son ordonnée",
+         "d"
+        ],
+        [
+         "son abscisse",
+         "s"
+        ]
+       ],
+       "Seul y change : le lutin descend."
+      ],
+      [
+       "Le lutin exécute « ajouter 15 à x »",
+       [
+        [
+         "son abscisse",
+         "u"
+        ],
+        [
+         "son ordonnée",
+         "s"
+        ]
+       ],
+       "Seul x change : le lutin va à droite."
+      ]
+     ]
+    }
+   ]
+  },
+  "boucles-et-polygones": {
+   "q": [
+    "s:0",
+    "cd:blk:rep2",
+    "cd:blk:rep",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "fm",
+     "q": "À chaque tour, le lutin tourne de {d}°. Combien de côtés aura le polygone régulier ?",
+     "v": {
+      "d": [
+       120,
+       90,
+       72,
+       60,
+       45,
+       40,
+       36,
+       30
+      ]
+     },
+     "x": [
+      "côtés",
+      0,
+      14,
+      1,
+      ""
+     ],
+     "f": "360/d",
+     "k2": [
+      "{d}° à chaque côté"
+     ],
+     "e": "360 ÷ {d} = {x} côtés."
+    },
+    {
+     "k": "fm",
+     "q": "Un polygone régulier à {n} côtés, avec des côtés de {p} pas. Quelle longueur de trait ?",
+     "v": {
+      "n": [
+       3,
+       8,
+       1
+      ],
+      "p": [
+       20,
+       30,
+       40,
+       50
+      ]
+     },
+     "x": [
+      "pas",
+      0,
+      420,
+      10,
+      ""
+     ],
+     "f": "n*p",
+     "k2": [
+      "{n} côtés",
+      "{p} pas"
+     ],
+     "e": "{n} × {p} = {x} pas."
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Le script doit tracer un carré, mais il trace un triangle. Quelle ligne corriger ?",
+       [
+        "stylo en position d’écriture",
+        "répéter 4 fois",
+        "  avancer de 60",
+        "  tourner à droite de 120 degrés"
+       ],
+       3,
+       "Pour 4 côtés, il faut tourner de 90°."
+      ]
+     ]
+    }
+   ]
+  },
+  "conditions-si-alors-sinon": {
+   "q": [
+    "s:0",
+    "cd:blk:bif",
+    "fl",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "fm",
+     "q": "Si n > 10 alors ajouter 5 à n, sinon mettre n à 2 × n. On part de n = {n}. Que vaut n ?",
+     "v": {
+      "n": [
+       3,
+       18,
+       1
+      ]
+     },
+     "x": [
+      "n",
+      0,
+      25,
+      1,
+      ""
+     ],
+     "f": "n>10?n+5:2*n",
+     "k2": [
+      "n = {n}"
+     ],
+     "e": "On teste {n} > 10, puis une seule branche s’exécute : on trouve {x}."
+    },
+    {
+     "k": "tree",
+     "t": [
+      "La batterie est-elle sous 20 % ?",
+      "Y a-t-il une prise ?",
+      "Le robot a-t-il fini ?"
+     ],
+     "i": [
+      "se brancher",
+      "s’arrêter sur place",
+      "rentrer à la base",
+      "continuer"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "n vaut 10. La condition est-elle vraie ?",
+     "l": [
+      "vraie",
+      [
+       "n = 10",
+       "n < 11",
+       "n > 9"
+      ]
+     ],
+     "r": [
+      "fausse",
+      [
+       "n > 10",
+       "n < 10",
+       "n = 9"
+      ]
+     ]
+    }
+   ]
+  },
+  "variables": {
+   "q": [
+    "s:0",
+    "cd:blk:set",
+    "cd:blk:rep",
+    "cd:blk:repi",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "scratch_fr"
+    },
+    {
+     "k": "order",
+     "q": "Le jeu compte les pièces ramassées. Range les étapes.",
+     "i": [
+      "mettre pièces à 0",
+      "attendre que le lutin touche une pièce",
+      "ajouter 1 à pièces",
+      "afficher pièces"
+     ],
+     "e": "Sans la mise à 0, la partie suivante commencerait avec l’ancien score."
+    },
+    {
+     "k": "sort",
+     "q": "Remplacer ou modifier ?",
+     "l": [
+      "remplace la valeur",
+      [
+       "mettre vies à 3",
+       "mettre score à 0",
+       "mettre n à réponse"
+      ]
+     ],
+     "r": [
+      "modifie la valeur",
+      [
+       "ajouter 1 à vies",
+       "ajouter −5 à score",
+       "ajouter n à total"
+      ]
+     ]
+    }
+   ]
+  },
+  "evenements-et-messages": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "pick",
+     "q": "Quels blocs {g} ?",
+     "g": {
+      "lancent un script": [
+       "quand le drapeau vert est cliqué",
+       "quand la touche espace est pressée",
+       "quand je reçois « bravo »"
+      ],
+      "ne lancent rien tout seuls": [
+       "répéter 10 fois",
+       "ajouter 1 à score",
+       "dire Bonjour",
+       "attendre 2 secondes"
+      ]
+     },
+     "ask": [
+      "lancent un script"
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Le chien doit parler après le chat. Remets la scène dans l’ordre.",
+     "i": [
+      "on clique sur le drapeau vert",
+      "le chat dit « Salut »",
+      "le chat envoie « à toi »",
+      "le chien reçoit « à toi »",
+      "le chien répond"
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Le lutin touche-t-il le bord ?",
+      "A-t-il encore des vies ?",
+      "Touche-t-il l’étoile ?"
+     ],
+     "i": [
+      "perdre une vie",
+      "fin de partie",
+      "gagner un point",
+      "continuer d’avancer"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Le lutin capte-t-il quelque chose, ou agit-il ?",
+     "l": [
+      "il capte",
+      [
+       "touche le bord ?",
+       "distance de la souris",
+       "la touche flèche haut est-elle pressée ?"
+      ]
+     ],
+     "r": [
+      "il agit",
+      [
+       "avancer de 10",
+       "jouer un son",
+       "envoyer un message"
+      ]
+     ]
+    }
+   ]
+  },
+  "rechercher-et-verifier-l-information": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "navigateur_fr"
+    },
+    {
+     "k": "sort",
+     "q": "Bon signe ou signal d’alerte ?",
+     "l": [
+      "bon signe",
+      [
+       "un auteur identifié",
+       "une date récente",
+       "des sources citées"
+      ]
+     ],
+     "r": [
+      "alerte",
+      [
+       "un titre tout en majuscules",
+       "aucune mention légale",
+       "une photo sans origine"
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Tu tombes sur une nouvelle étonnante. Quelle démarche suis-tu ?",
+     "i": [
+      "lire l’article en entier",
+      "chercher l’auteur et la date",
+      "comparer avec d’autres sources",
+      "décider si on la partage"
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "L’auteur est-il connu ?",
+      "D’autres sources disent-elles la même chose ?",
+      "Le site explique-t-il qui il est ?"
+     ],
+     "i": [
+      "plutôt fiable",
+      "à vérifier encore",
+      "prudence, chercher ailleurs",
+      "ne pas utiliser"
+     ]
+    }
+   ]
+  },
+  "donnees-personnelles-et-identite-numerique": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "tree",
+     "t": [
+      "Reconnaît-on quelqu’un sur la photo ?",
+      "Est-il d’accord pour la publication ?",
+      "As-tu pris la photo toi-même ?"
+     ],
+     "i": [
+      "tu peux publier",
+      "ne publie pas",
+      "tu peux publier",
+      "cherche d’abord la licence"
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Touche les {g}.",
+     "g": {
+      "données personnelles": [
+       "numéro de téléphone",
+       "adresse du domicile",
+       "photo de ton visage",
+       "empreinte digitale"
+      ],
+      "informations qui ne visent personne": [
+       "altitude du mont Blanc",
+       "recette du gratin",
+       "horaires de la piscine"
+      ]
+     },
+     "ask": [
+      "données personnelles"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Trace laissée exprès ou sans y penser ?",
+     "l": [
+      "laissée exprès",
+      [
+       "un commentaire",
+       "une photo publiée",
+       "un profil rempli"
+      ]
+     ],
+     "r": [
+      "sans y penser",
+      [
+       "l’historique de recherche",
+       "la position du téléphone",
+       "les cookies"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "p": {
+  "scratch_fr": {
+   "t": "Un script Scratch",
+   "b": "",
+   "p": [
+    [
+     "ev",
+     "bloc événement",
+     "lance le script",
+     "<path d='M60,30q30,-20 60,0h170v30H60Z' fill='#ffd34d' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><text x='175' y='46' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>quand le drapeau est cliqué</text>",
+     318,
+     42
+    ],
+    [
+     "va",
+     "initialisation",
+     "donne sa première valeur à la variable",
+     "<rect x='60' y='60' width='230' height='30' rx='3' fill='#ff9a3d' stroke='#2b3a33' stroke-width='2.2'/><text x='175.0' y='76.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>mettre score à 0</text>",
+     318,
+     75
+    ],
+    [
+     "bo",
+     "boucle",
+     "entoure les blocs à répéter",
+     "<path d='M60,90H290V120H78V188H290V206H60Z' fill='#ffb84d' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><text x='150' y='106' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>répéter 5 fois</text>",
+     34,
+     150
+    ],
+    [
+     "co",
+     "corps de la boucle",
+     "est exécuté à chaque tour",
+     "<rect x='78' y='120' width='212' height='34' rx='3' fill='#6aa9ee' stroke='#2b3a33' stroke-width='2.2'/><text x='184.0' y='138.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>avancer de 40 pas</text><rect x='78' y='154' width='212' height='34' rx='3' fill='#ff9a3d' stroke='#2b3a33' stroke-width='2.2'/><text x='184.0' y='172.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>ajouter 2 à score</text>",
+     320,
+     154
+    ],
+    [
+     "fi",
+     "bloc après la boucle",
+     "n’est exécuté qu’une fois",
+     "<rect x='60' y='206' width='230' height='28' rx='3' fill='#b58ae6' stroke='#2b3a33' stroke-width='2.2'/><text x='175.0' y='221.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>dire score</text>",
+     318,
+     220
+    ]
+   ]
+  },
+  "navigateur_fr": {
+   "t": "La fenêtre d’un navigateur",
+   "b": "<rect x='8' y='10' width='344' height='222' rx='8' fill='#fff' stroke='#2b3a33' stroke-width='2.6'/><path d='M8,40V18Q8,10 16,10H344Q352,10 352,18V40Z' fill='#d5dce0' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "tab",
+     "onglet",
+     "garde une page ouverte",
+     "<path d='M54,40V24Q54,17 61,17H146Q153,17 153,24V40Z' fill='#fff' stroke='#2b3a33' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><text x='104' y='29' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Zoo</text>",
+     190,
+     28
+    ],
+    [
+     "back",
+     "bouton Retour",
+     "ramène à la page précédente",
+     "<ellipse cx='28' cy='58' rx='13' ry='13' fill='#eef2f4' stroke='#2b3a33' stroke-width='2'/><path d='M34,58H22M27,52L21,58L27,64' fill='none' stroke='#2b3a33' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' />",
+     28,
+     82
+    ],
+    [
+     "url",
+     "barre d’adresse",
+     "affiche l’URL de la page",
+     "<rect x='50' y='46' width='250' height='25' rx='12' fill='#f3f6f8' stroke='#2b3a33' stroke-width='2'/><text x='76' y='59' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>https://www.zoo.example</text>",
+     190,
+     84
+    ],
+    [
+     "lock",
+     "cadenas",
+     "indique que l’échange est chiffré, pas que le site est honnête",
+     "<rect x='57' y='57' width='11' height='9' rx='2' fill='#4f9a6d' stroke='#2b3a33' stroke-width='1.4'/><path d='M59,57V53A3.500,3.500 0 0 1 66,53V57' fill='none' stroke='#2b3a33' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='62' cy='58' rx='10' ry='12' fill='transparent'/>",
+     94,
+     98
+    ],
+    [
+     "link",
+     "lien hypertexte",
+     "mène à une autre page d’un clic",
+     "<text x='82' y='128' font-size='17' font-weight='700' fill='#1a5ca3' text-anchor='middle' dominant-baseline='central'>Nos tigres</text><path d='M46,138H119' fill='none' stroke='#1a5ca3' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><rect x='38' y='114' width='90' height='28' fill='transparent'/>",
+     82,
+     156
+    ],
+    [
+     "img",
+     "image",
+     "est un fichier chargé à part",
+     "<rect x='206' y='100' width='126' height='84' rx='3' fill='#cfe8bf' stroke='#2b3a33' stroke-width='2'/><ellipse cx='269' cy='146' rx='30' ry='24' fill='#f0a34b' stroke='#2b3a33' stroke-width='2'/><ellipse cx='250' cy='126' rx='7' ry='7' fill='#f0a34b' stroke='#2b3a33' stroke-width='2'/><ellipse cx='288' cy='126' rx='7' ry='7' fill='#f0a34b' stroke='#2b3a33' stroke-width='2'/><path d='M256,152Q269,164 282,152M258,142v2M280,142v2M269,122v10M258,124l4,8M280,124l-4,8' fill='none' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' />",
+     269,
+     196
+    ],
+    [
+     "scr",
+     "barre de défilement",
+     "fait monter ou descendre la page",
+     "<rect x='336' y='78' width='11' height='148' rx='5' fill='#e6eaec' stroke='#2b3a33' stroke-width='1'/><rect x='336' y='84' width='11' height='46' rx='5' fill='#8b98a0' stroke='#2b3a33' stroke-width='1'/>",
+     306,
+     220
+    ]
+   ]
+  }
+ }
+}
