@@ -19,6 +19,9 @@ def parse(lang):
     if lang[:2] == "fr":        # French: no-break space inside « » and before : ; ? ! %
         z = lambda x: re.sub(r"(?<=\S) (?=[:;?!»%€])", "\u00a0", x).replace("« ", "«\u00a0")
         for c in d: d[c] = {k: [z(x) for x in v] if isinstance(v, list) else v if k == "pt" else z(v) for k, v in d[c].items()}
+    if lang[:2] == "pt":        # Brazil: write thousands as 1_000 in the source (1.000 on the page; 1.5 is a decimal)
+        z = lambda x: re.sub(r"(?<=\d)_(?=\d{3})", ".\u2060", x)
+        for c in d: d[c] = {k: [z(x) for x in v] if isinstance(v, list) else z(v) for k, v in d[c].items()}
     if not base: return d
     b = parse(base)
     for s in d:

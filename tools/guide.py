@@ -52,6 +52,7 @@ Format
   !zwanzig !tafel !mauer !haus !karo !zerlege !stellen = German classroom, see guide_eu.py; in de/ fr/ es/ write 0,5 and 12 345, in de/ also 3 · 4 and 12 : 3
   !posee !potence !barres !compar !file !graine !tableau = French classroom, see guide_fr.py; in fr/ write 1 000, 2,5, « … », a space before : ; ? !
   !suma !resta !por !caja !panel !regletas !escalera !tramos !valor !barras !compara = Spanish classroom, see guide_es.py; in es/ write 4536, 12 345, 2,5, 12 : 3, « … »
+  !armada !chave !dourado !qvl !reais !folhinha !malha !linha !barrinhas !lado = Brazilian classroom, see guide_br.py; in br/ write 4.536, 2,5, 12 ÷ 3, R$ 3,50, 25%, « … »
   !mark !steps, "> text to read" with ==highlight== ~~second highlight~~: for language, see guide_ela.py
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
 """
@@ -755,8 +756,9 @@ FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_in.FIG.ite
 import guide_ph
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_ph.FIG.items()})
 import guide_eu
-import guide_fr, guide_es
+import guide_fr, guide_es, guide_br
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_es.FIG.items()})
+FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_br.FIG.items()})
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_fr.FIG.items()})
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_eu.FIG.items()})
 import guide_za
@@ -937,7 +939,7 @@ def check():
         if rel.startswith("za/"):
             src = guide_za.join(src)
         if rel.startswith(guide_eu.EU):
-            src = guide_eu.join(src)
+            src = guide_eu.join(guide_br.join(src) if rel[:3] == "br/" else src)
         try:
             h = render(src)
         except Exception as e:
