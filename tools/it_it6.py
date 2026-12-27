@@ -234,7 +234,7 @@ def prima():
           "Scrivere correttamente le parole e le forme che creano più dubbi: qual è, un po’, perché, ce l’ho, ce n’è, scienza, aeroporto, soprattutto.",
           "qual è, un po’, perché, ce l’ho, ce n’è e le parole più difficili da scrivere",
           "Qual è senza apostrofo, un po’ con l’apostrofo.", "Perché con l’accento acuto. Aeroporto, non areoporto. Proprio, non propio.",
-          ["Qual è non vuole l’apostrofo (troncamento); un po’ vuole l’apostrofo (elisione di «poco»).",
+          ["Qual è non vuole l’apostrofo (troncamento); un po’ vuole l’apostrofo (è «poco» accorciato).",
            "Perché, poiché, affinché, né, sé vogliono l’accento acuto (é); è, caffè, cioè l’accento grave (è).",
            "Alcune parole si sbagliano spesso: aeroporto, meteorologico, proprio, efficienza, sufficiente, coscienza."],
           [("qual è o qual’è?", ["Troncamento: niente apostrofo."], "qual è"), ("aeroporto o areoporto?", ["Viene da aero-."], "aeroporto")],
