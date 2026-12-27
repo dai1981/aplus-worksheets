@@ -15,7 +15,7 @@ N = """cuerpo Tu cuerpo por fuera|head=cabeza~aquí están tus ojos, oídos, nar
 planta Las partes de una planta|root=raíz~toma agua y minerales de la tierra|stem=tallo~lleva el agua hasta las hojas|leaf=hoja~fabrica alimento con la luz|flower=flor~se convierte en fruto con semillas
 arbol Las partes de un árbol|ro=raíces~lo sostienen cuando hay viento|tr=tronco~es un tallo duro, de madera|br=ramas~sostienen hojas, flores y nidos|le=hojas~toman la luz del Sol
 ave Un ave|tail=cola~funciona como timón|leg=pata~se agarra de las ramas|bod=plumas~abrigan el cuerpo|wing=ala~empuja el aire para volar|head=cabeza~lleva los ojos a los lados|beak=pico~su forma dice qué come
-pez Un pez|tail=aleta de la cola~lo impulsa hacia adelante|dor=aleta del lomo~evita que se voltee|bod=escamas~cubren y protegen la piel|gill=branquias~toman el oxígeno del agua|eye=ojo~está a un lado de la cabeza|mo=boca~deja entrar el agua
+pez Un pez|tail=cola~lo impulsa hacia adelante|dor=aleta del lomo~evita que se voltee|bod=escamas~cubren y protegen la piel|gill=branquias~toman el oxígeno del agua|eye=ojo~está a un lado de la cabeza|mo=boca~deja entrar el agua
 insecto Un insecto|ant=antenas~huelen y tocan|leg=seis patas~salen todas del tórax|abd=abdomen~es la parte de atrás|tho=tórax~sostiene patas y alas|head=cabeza~lleva las antenas y los ojos|wing=alas~sirven para volar
 diente Un diente por dentro|en=esmalte~es la parte más dura del cuerpo|den=dentina~está debajo del esmalte|pulp=pulpa~tiene nervios y vasos sanguíneos|gum=encía~se inflama si no te cepillas
 semilla Un frijol por dentro|coat=cáscara~protege la semilla|food=cotiledones~guardan alimento para empezar a crecer|shoot=tallito~saldrá de la tierra buscando la luz|root=raicita~es lo primero que sale
