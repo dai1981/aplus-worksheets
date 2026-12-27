@@ -13,7 +13,7 @@ Internet è la rete stradale. Il Web, la posta elettronica, le videochiamate e i
 | ?lingua=it | parametri | quali opzioni |
 | #orari | frammento | quale punto della pagina |
 
-Il nome del sito si legge **da destra**: la parte decisiva è quella subito prima della prima barra. In `banca.example.premi-veri.net` il vero padrone è premi-veri.net. Chi inventa truffe conta proprio su chi legge da sinistra.
+Il nome del sito si legge **da destra**: la parte decisiva è quella subito prima della prima barra. In `banca.it.premi-veri.example` il vero padrone è premi-veri.example. Chi inventa truffe conta proprio su chi legge da sinistra.
 
 ## Il DNS, una rubrica divisa in uffici
 
