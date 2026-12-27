@@ -11,6 +11,8 @@ n = 0
 for f in glob.glob("content/mx/espanol/*/*.json"):
     s = o = open(f, encoding="utf-8").read()
     for a, b in R: s = s.replace(a, b)
+    if "la-formacion-de-palabras" in f: s = s.replace("DNI", "ADN")
+    if "los-textos-periodisticos" in f: s = s.replace("entradilla", "entrada").replace("Entradilla", "Entrada").replace("el «entrada»", "la «entrada»").replace("el <b>entrada", "la <b>entrada")
     if "4-primaria/adverbios" in f: s = s.replace('"deberes"', '"tarea"').replace("autobús", "camión")
     if "4-primaria/sujeto" in f: s = s.replace("Zaragoza", "Guerrero")
     s = s.replace("Zaragoza", "Zacatecas").replace("Málaga", "Mérida").replace("málaga", "mérida").replace("zaragoza", "zacatecas")
