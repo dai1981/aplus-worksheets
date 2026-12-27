@@ -14,7 +14,7 @@ for a, b in (("sin rozamiento", "sin fricción"), ("del rozamiento", "de la fric
              ("los focos lucen", "los focos brillan"), ("foco luce", "foco brilla"), ("todas lucen", "todos brillan"),
              ("una judía seca", "un frijol seco"), ("judía seca", "frijol seco"), ("una judía", "un frijol"), ("la judía", "el frijol"), ("judías", "frijoles"), ("judía", "frijol"),
              ("Quercus ilex", "Quercus rugosa"), ("la encina", "el encino"), ("una encina", "un encino"), ("encinas", "encinos"), ("encina", "encino"), ("una vagoneta", "un carrito"), ("la vagoneta", "el carrito"), ("vagoneta", "carrito"),
-             ("las setas", "los hongos"), ("los hongos son hongos", "las setas son hongos"),
+             ("las setas", "los hongos"), ("los hongos son hongos", "las setas son hongos"), ("los hongos, como los hongos,", "los hongos, como el champiñón,"), ("protoctistas", "protistas"), ("protoctista", "protista"), ("se pone marrón", "se pone café"), ("marrones", "cafés"), ("marrón", "café"),
              # --- palabras
              ("muelles", "resortes"), ("muelle", "resorte"), ("legumbres", "leguminosas"), ("legumbre", "leguminosa"), ("guisantes", "chícharos"), ("guisante", "chícharo"), ("pipa de girasol", "semilla de girasol"), ("lejía", "cloro para limpiar"),
              ("balancín", "sube y baja"), ("noria", "rueda de la fortuna"), ("tiovivo", "carrusel"), ("cubito de hielo", "cubo de hielo"), ("cubitos de hielo", "cubos de hielo"), ("cubo de playa", "cubeta de playa"), ("cinc", "zinc"), ("en una valoración", "en una titulación"), ("valoración ácido", "titulación ácido"),
