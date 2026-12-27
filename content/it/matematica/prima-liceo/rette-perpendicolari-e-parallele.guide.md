@@ -1,10 +1,10 @@
 ## Il quinto postulato
 Per un punto fuori da una retta passa **una sola** parallela. Sembra ovvio, eppure per duemila anni i matematici tentarono di dimostrarlo partendo dagli altri assiomi. Il gesuita Saccheri, nel Settecento, provò a negarlo sperando in una contraddizione. Non la trovò: più tardi Lobačevskij, Bolyai e Riemann capirono che esistono altre geometrie, coerenti. Sulla superficie di una sfera, per esempio, le parallele non ci sono.
 ## Due direzioni di uno stesso teorema
-| Verso | Ipotesi | Tesi | Per |
-| criterio | alterni congruenti | rette parallele | **dimostrarlo** |
-| inverso | rette parallele | alterni congruenti | **usarlo** |
-Chiediti sempre: il parallelismo lo so già o lo devo provare?
+| Verso | Ipotesi | Tesi |
+| criterio | alterni congruenti | rette parallele |
+| inverso | rette parallele | alterni congruenti |
+Il criterio serve per **dimostrare** il parallelismo, l’inverso per **usarlo**. Chiediti sempre: il parallelismo lo so già o lo devo provare?
 ## I nomi in una figura
 !draw 330 160 ; - 30,45 300,45 B 3 ; - 30,115 300,115 B 3 ; - 141,150 206,11 O 3 ; t 214 38 "1" 15 K ; t 172 38 "2" 15 K ; t 168 63 "3" 15 R ; t 206 63 "4" 15 G ; t 182 108 "5" 15 R ; t 140 108 "6" 15 G ; t 136 133 "7" 15 K ; t 174 133 "8" 15 K ; t 314 49 "r" 15 B ; t 314 119 "s" 15 B | 3 e 5: alterni interni. 3 e 6: coniugati interni. 1 e 5: corrispondenti.
 ## 180° da dimostrare
