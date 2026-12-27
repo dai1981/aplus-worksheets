@@ -212,7 +212,7 @@ UNITS = [
     U("vocabulary-work-and-society", "W", "Vocabulario: trabajo y sociedad", "Trabajo y sociedad",
       "Inglés 4.º de ESO: vocabulario del trabajo y la sociedad – job application, interview, salary, election, rights, volunteer. 100 preguntas con respuestas.",
       "interview, salary, election, rights …", "Palabras para hablar de empleo y vida en comunidad",
-      ["Trabajo: job application (solicitud), interview (entrevista), salary (sueldo), skills (habilidades), part-time job (medio tiempo)",
+      ["Trabajo: job application (solicitud), interview (entrevista), salary (sueldo), skills (habilidades), part-time job (trabajo a tiempo parcial)",
        "Sociedad: government (gobierno), election (elecciones), law (ley), rights (derechos), equality (igualdad)",
        "Participación: volunteer (voluntario), community (comunidad), charity (organización benéfica)"],
       [("el sueldo", ["trabajo"], "salary"), ("¿Qué significa rights?", ["sociedad"], "los derechos")],

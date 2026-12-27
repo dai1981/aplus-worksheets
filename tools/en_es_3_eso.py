@@ -114,7 +114,7 @@ UNITS = [
     U("vocabulary-travel-health-and-feelings", "W", "Vocabulario: viajes, salud y emociones", "Viajes, salud y emociones",
       "Inglés 3.º de ESO: vocabulario de viajes, salud y emociones – passport, suitcase, headache, fever, worried, proud. 100 preguntas con respuestas.",
       "passport, headache, worried …", "Para decir qué te duele: I’ve got a headache.",
-      ["Viajes: passport (pasaporte), suitcase (maleta), ticket (billete), map (mapa), campsite (campamento), souvenir (recuerdo)",
+      ["Viajes: passport (pasaporte), suitcase (maleta), ticket (billete), map (mapa), campsite (camping), souvenir (recuerdo)",
        "Salud: headache (dolor de cabeza), fever (fiebre), cough (tos), sore throat (dolor de garganta), medicine (medicina)",
        "Emociones: worried (preocupado), proud (orgulloso), nervous (nervioso), excited (emocionado), lonely (solo)"],
       [("la maleta", ["viajes"], "suitcase"), ("¿Qué significa proud?", ["emoción"], "orgulloso")],
