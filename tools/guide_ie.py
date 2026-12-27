@@ -123,7 +123,7 @@ def _sets():
     import pics_sci, pics_sci_ie, pics_mth_sg, pics_sci_sg, pics_sci_ca, pics_mth_in, pics_mth_za, pics_mth_fr, pics_mth_br, pics_mth_es, pics_mth_it, guide_za
     pics_sci.PIC.update(pics_sci_ca.PIC); pics_sci.PIC.update(pics_mth_sg.PIC); pics_sci.PIC.update(pics_sci_sg.PIC)
     for k, v in list(pics_mth_it.PIC.items()) + list(pics_mth_br.PIC.items()) + list(pics_mth_es.PIC.items()) + list(pics_mth_fr.PIC.items()) + list(pics_mth_in.PIC.items()) + list(pics_mth_za.PIC.items()): pics_sci.PIC.setdefault(k, v)
-    import pics_sci_fr, pics_sci_es, pics_sci_br, pics_cs_br; pics_sci.PIC.update(pics_cs_br.PIC); pics_sci.PIC.update(pics_sci_fr.PIC); pics_sci.PIC.update(pics_sci_es.PIC); pics_sci.PIC.update(pics_sci_br.PIC)
+    import pics_sci_fr, pics_sci_es, pics_sci_br, pics_cs_br, pics_sci_it; pics_sci.PIC.update(pics_sci_it.PIC); pics_sci.PIC.update(pics_cs_br.PIC); pics_sci.PIC.update(pics_sci_fr.PIC); pics_sci.PIC.update(pics_sci_es.PIC); pics_sci.PIC.update(pics_sci_br.PIC)
     for k in guide_za.PIC: pics_sci.IC.setdefault("za-" + k, guide_za.pic(k, 0, 0, 1.4))
     return pics_sci, pics_sci_ie
 
