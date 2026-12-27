@@ -96,7 +96,7 @@ PIC["br_vistas"] = ("Uma pilha de 5 cubos e suas vistas", W0 + cu(56, 112) + cu(
 SHORT = {"br_praca": {"dentro": "dentro", "embaixo": "embaixo", "encima": "em cima", "direita": "à direita", "frente": "na frente"},
          "br_bairro": {"escola": "escola", "feira": "feira", "ubs": "posto de saúde", "campo": "campinho", "perp": "perpendiculares", "obl": "não é ângulo reto"},
          "br_ladrilho": {"triangulo": "triângulo", "circulo": "círculo", "quadrado": "quadrado", "retangulo": "retângulo", "paralelogramo": "paralelogramo", "trapezio": "trapézio", "hexagono": "hexágono"},
-         "br_mesa": {"esfera": "esfera", "cilindro": "cilindro", "cubo": "cubo", "cone": "cone", "bloco": "bloco retangular", "piramide": "pirâmide"},
+         "br_mesa": {"esfera": "esfera", "cilindro": "cilindro", "cubo": "cubo", "cone": "cone", "bloco": "bloco", "piramide": "pirâmide"},
          "br_prisma": {"base": "base", "lateral": "face lateral", "aresta": "aresta", "vertice": "vértice"},
          "br_compasso": {"seg": "segmento AB", "med": "mediatriz", "cruz": "mesma distância", "medio": "ponto médio"},
          "br_triret": {"c": "c", "b": "b", "h": "h", "m": "m", "n": "n"}, "br_triangulo": {"a": "a", "b": "b", "c": "c", "ang": "Â"},
