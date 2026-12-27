@@ -17,6 +17,7 @@ CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", 
       "es": {"lang": "es", "subject": "matematicas", "o": {"cur": "eur", "csuf": "c", "x10": 1, "sep": 10000, "th": "\u00a0", "dec": ",", "ov": 1}},
       "it": {"lang": "it", "subject": "matematica", "o": {"cur": "eur", "csuf": "c", "x10": 1, "sep": 10000, "th": "\u00a0", "dec": ",", "ov": 1}},
       "mx": {"lang": "es-mx", "subject": "matematicas", "o": {"cur": "mxn", "sep": 1000, "th": "\u00a0", "ov": 1}},
+      "ar": {"lang": "es-ar", "subject": "matematica", "o": {"sep": 10000, "th": ".\u2060", "dec": ",", "ov": 1}},
       "br": {"lang": "pt", "subject": "matematica", "o": {"cur": "brl", "sep": 1000, "th": ".\u2060", "dec": ","}}}      # 1.000: the word joiner keeps loc() from reading the dot as a decimal point
 UNITS = {}
 UNITS["us"] = """
@@ -2469,4 +2470,162 @@ composicion-y-sistemas-dinamicos|expo nl:seq:geo|graph=exp
 sucesiones-y-series|nl:seq:geo nl:nth nl:seq|line=hop
 sumas-de-riemann|integ|calc=area
 integral-definida-y-teorema-fundamental|integ|calc=area
+"""
+UNITS["ar"] = """
+[1-grado]
+numeros-hasta-99|ten:ex nl:int:100 ten:2|ten=b10
+comparar-y-ordenar-numeros|nl:cmp:100 nl:cmp:20 nl:near:100|line=add100
+sumas-y-restas-hasta-20|frame:sub:20 bond frame:add:20|ten=fr10
+sumas-y-restas-hasta-99|nl:more:10 ten:2 nl:more:1|line=add100
+problemas|nl:add:20 bar:rest:20 bond|bond
+dobles-y-mitades|frame:dbl:20 frame:half:20|ten=fr10
+patrones-y-series|pat:3 nl:hop:10 pat:2|line=hop
+medir-y-comparar|conv:mm:w|
+el-reloj|clock:half clock:h|clock=read
+recuento-y-graficos|data:tally data:bar:1|
+[2-grado]
+numeros-hasta-999|ten:3 disc:3 nl:int:1000|disc=three
+comparar-y-ordenar-numeros|nl:near:1000 nl:cmp:1000|line=add100
+suma-y-resta-con-llevadas|disc:3:ren nl:add:100 frame:over:20|disc=three
+calculo-mental|nl:more:10 nl:more:100 frame:make10|line=add100
+la-multiplicacion|arr:add arr:mul:lo nl:hop:lo|array=mul
+repartos|arr:div:lo|array=mul
+problemas|bar:rest bar:more bar:fewer|bar=cmp
+mitad-tercio-y-cuarto|shade:part shade:part:lo|frac=one
+patrones-y-series|pat:3 pat:4 nl:seq|line=hop
+longitud-masa-y-capacidad|conv:kg:e conv:mm:w conv:cm:w|units=cm,kg
+el-reloj-y-el-calendario|clock:half clock:q|clock=read
+graficos-y-tablas|data:bar:1 data:bar:2 data:pic|
+seguro-posible-o-imposible|nl:likely:3|chance
+[3-grado]
+numeros-hasta-9999|disc:4 nl:int:1000|disc=four
+comparar-ordenar-y-redondear|nl:round:100 nl:near:1000 nl:round:10|line=round
+suma-y-resta|disc:4:ren bar:fewer:1000 disc:4|disc=four
+calculo-mental|nl:more:100 bal:eq nl:add:1000|line=add100
+tablas-de-multiplicar|arr:mul nl:hop|array=mul
+multiplicacion|shift:mul:w arr:mul|array=big
+division|arr:div nl:hop|array=mul
+problemas|bar:rest:1000 bar:times bar:more:1000|bar=cmp,unit
+fracciones|shade:part nl:frac shade:part:mid|frac=one
+patrones-e-igualdades|nl:seq pat:4 bal:eq|line=hop
+medidas-de-longitud|conv:km+cm:e conv:mm:w conv:cm:r|units=km,cm,mm
+masa-y-capacidad|conv:kg:e conv:kg+cL:r|units=kg,L
+el-reloj-y-el-calendario|clock:five clock:q clock:el|clock
+graficos-y-tablas|data:pic data:bar:2|
+probabilidad|nl:likely:3 nl:likely:w|chance
+[4-grado]
+numeros-de-hasta-seis-cifras|disc:5 shift:mul:w|disc=four
+comparar-y-redondear-numeros|nl:round:10000 nl:round:100 nl:round:1000|line=round
+suma-y-resta|bar:fewer:1000 disc:4:ren bar:more:1000|disc=four
+calculo-mental-y-estimacion|nl:add:1000 nl:round:100 shift:mul:w|slide
+multiplicacion|arr:mul shift:mul:w|array=big
+division|nl:hop arr:div|array=mul
+multiplos-y-divisores|arr:fac nl:hop|array=mul
+problemas-de-dos-operaciones|bar:rest:1000 bar:more:1000 bar:times|bar=unit,cmp
+fracciones|shade:part nl:frac nl:ofn|frac=one
+fracciones-equivalentes|shade:eq|frac=cmp
+numeros-decimales|nl:dec disc:dec nl:dec:2|disc=dec
+suma-y-resta-de-decimales|nl:dec:2 disc:dec:ren|disc=dec
+medidas-de-longitud|conv:km+cm+mm:c shift:convS+convB:cm:w|units=km,cm,mm
+masa-y-capacidad|conv:kg+cL:r conv:kg+t+cL+dL:c|units=kg,t,cL,dL
+el-tiempo-y-el-reloj|clock:el clock:24 clock:five|clock
+patrones-e-igualdades|bal:eq nl:seq|bar=cmp
+graficos-y-tablas|data:bar:2 data:pic data:bar|
+probabilidad|nl:likely:3 nl:likely:w|chance
+[5-grado]
+numeros-grandes|shift:mul+div:w nl:round:10000 disc:5|slide
+numeros-enteros|nl:temp nl:neg|line=neg
+potencias|arr:sq|array=mul
+multiplos-divisores-y-primos|arr:fac nl:hop nl:lcm|array=mul
+fracciones|nl:mixed nl:frac shade:eq|frac=one,cmp
+operaciones-con-fracciones|shade:add shade:sub shade:mulw nl:ofn|frac=add
+numeros-decimales|nl:dec:2 disc:dec nl:roundd:1|disc=dec
+operaciones-con-decimales|shift:mul+div disc:dec:ren|slide
+porcentajes|ratio:pct pct:f pct:p|pct=grid,of
+proporcionalidad|ratio:rec ratio:rate bar:times|ratio=line
+expresiones-y-ecuaciones|bal:eq bal:one|bal
+medidas-de-longitud-masa-y-capacidad|shift:convS+convB:cl:w shift:convS+convB:t:w conv:kg+t+cL+dL:c|units=km,kg,t,cL,dL
+estadistica|data:bar data:mean|data=mean
+probabilidad|shade:prob nl:likely:w|chance
+medida-del-tiempo|clock:24 conv:h clock:el|clock=dur
+[6-grado]
+numeros-grandes|disc:5 shift:mul+div|slide
+numeros-enteros|nl:neg nl:opp nl:temp|line=neg
+potencias-y-raiz-cuadrada|nl:root arr:sq|array=mul
+multiplos-divisores-mcm-y-mcd|nl:lcm arr:fac|line=hop
+fracciones|nl:mixed nl:frac shade:eq|frac=cmp
+operaciones-con-fracciones|shade:addu shade:subu fxf shade:divu|frac=add,mul
+numeros-decimales|nl:roundd:01 nl:fdp disc:dec3|disc=dec
+operaciones-con-decimales|shift:mul+div nl:roundd:1|slide
+porcentajes|pct:p+d+f ratio:whole ratio:pct|pct
+proporcionalidad|ratio:rec ratio:scale ratio:rate|ratio=line
+expresiones-y-ecuaciones|bal:one bal:two|bal
+medidas-de-longitud-masa-y-capacidad|shift:convS+convB:cl shift:convS+convB:t conv:kg+t+cL|units=t,kg,cL,L
+estadistica|data:median data:pie data:mean|data=mean
+probabilidad|shade:prob nl:likely shade:prob:pct|chance
+[1-ano]
+divisibilidad|arr:fac nl:lcm|array=mul
+numeros-enteros|nl:opp nl:mulneg nl:abs nl:add:neg|line=neg
+potencias-y-raices|arr:sq nl:root|array=mul
+fracciones|shade:subu fxf shade:divu nl:nfrac shade:addu|frac=add,mul
+numeros-decimales|nl:roundd:01 shift:mul+div nl:fdp|slide
+proporcionalidad-y-porcentajes|ratio:pct ratio:whole ratio:rec|pct=of,chg
+lenguaje-algebraico|nl:nth tiles:exp|tiles=exp
+ecuaciones-de-primer-grado|bal:two bal:both|bal
+estadistica|data:mean data:median data:pie|data=mean
+probabilidad|shade:prob:pct shade:prob|chance
+[2-ano]
+fracciones-y-decimales|shade:addu fxf nl:fdp|frac=add,mul
+potencias-y-notacion-cientifica|shift:sci|slide
+proporcionalidad-directa-e-inversa|ratio:rate rate:prop+dt+water|graph=line
+porcentajes|ratio:pct ratio:whole pct:p+d+f|pct=chg
+polinomios-e-identidades-notables|tiles:exp tiles:sq|tiles=exp
+ecuaciones-de-primer-y-segundo-grado|bal:both tiles:fac|bal
+sistemas-de-ecuaciones|sys sys:show|graph=sys
+estadistica|data:median data:mean data:pie|data=mean
+probabilidad|nl:likely shade:prob|chance
+[3-ano]
+numeros-racionales-e-irracionales|nl:fdp nl:err nl:irr|
+potencias-y-radicales|shift:sci nl:root|slide
+sucesiones-y-progresiones|nl:seq nl:seq:geo nl:nth|line=hop
+polinomios-y-ruffini|tiles:exp tiles:sq|tiles=exp
+ecuaciones-de-segundo-grado|tiles:sq tiles:fac|tiles=sq
+sistemas-de-ecuaciones|sys|graph=sys
+funciones-y-sus-propiedades|line:si rate:dt+vt+water|graph=line
+funciones-lineales-y-cuadraticas|line:si line:par shiftg:sq|graph=line,par
+estadistica|data:q1 data:mean data:median|data=dots
+probabilidad|venn shade:prob|chance
+[4-ano]
+numeros-reales-e-intervalos|ineq nl:irr nl:abs|
+radicales-y-logaritmos|nl:root nl:log|
+polinomios-y-fracciones-algebraicas|tiles:fac tiles:sq|tiles=exp
+ecuaciones-y-sistemas|tiles:fac sys|graph=sys
+inecuaciones|ineq:solve ineq|bal
+trigonometria|uc:deg uc:val|uc
+geometria-analitica|vec:tip line:par vec:add|vec
+funciones-elementales|expo shiftg:sq shiftg:rec+exp|graph=shift,exp
+porcentajes-e-interes-compuesto|expo ratio:pct|pct=chg
+estadistica-bidimensional|data:fit|data=fit
+probabilidad|venn shade:prob|chance
+[5-ano]
+numeros-reales-y-logaritmos|nl:log ineq nl:irr|
+numeros-complejos|vec:cpx|vec
+ecuaciones-e-inecuaciones|ineq:solve tiles:fac|bal
+trigonometria|uc:val sine uc:rad|uc
+vectores-en-el-plano|vec:add+sub+scal vec:tip|vec
+geometria-analitica|line:si line:par|graph=line
+lugares-geometricos-y-conicas|circ shiftg:sq|graph=circ
+funciones|expo shiftg:sq+rec+exp|graph=shift
+limites-y-continuidad|shiftg:rec|graph=shift
+derivadas|tan|calc=tan
+aplicaciones-de-las-derivadas|tan shiftg:cub|calc=tan
+estadistica-bidimensional|data:fit|data=fit
+[6-ano]
+limites-y-continuidad|shiftg:rec+exp|graph=shift
+derivadas|tan|calc=tan
+aplicaciones-de-las-derivadas|tan|calc=tan
+integrales-definidas-y-areas|integ|calc=area
+probabilidad|venn|chance
+distribucion-binomial|shade:prob|chance
+distribucion-normal|data:norm|data=norm
 """
