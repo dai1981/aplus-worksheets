@@ -60,8 +60,8 @@ def fence(head, lines, fig):
 # ---------------------------------------------------------------- blocks
 def kind(t):
     w = t.lower()
-    for rx, c in ((r"when |define |wenn |definiere |quand |définir |cuando |definir |al empezar|quando ", "#d99a00"), (r"repeat|forever|if |else|wait|stop|create|wiederhole|falls |sonst|warte|fortlaufend|répéter|si |sinon|attendre|stop|tant que|repetir|por siempre|si no|esperar|detener|mientras|repita|sempre|se |senão|espere|pare|enquanto", "#d9822b"), (r"mover|avanzar|girar|ir a|deslizar|apuntar|mova|avance|gire|vá para|move|turn|go to|glide|point|change x|change y|set x|set y|forward|bounce|gehe|drehe|gleite|setze [xy]\b|ändere [xy]\b|avancer|reculer|tourner|aller|glisser|mettre [xy]\b|ajouter .* à [xy]\b|s’orienter", "#3b7dd8"),
-                  (r"say|think|show|hide|switch|next cost|next back|print|sage|zeige|dire|penser|montrer|cacher|afficher|decir|pensar|mostrar|esconder|escribir|diga|pense|mostre|esconda|escreva", "#7a5bc7"), (r"play|start sound|jouer|tocar|toque", "#b84fb0"), (r"set |change |add |delete |replace|insert|setze |ändere |mettre |ajouter |dar a |sumar a|cambiar |añadir |poner |mude |adicione |defina |supprimer ", "#d0651c"), (r"ask|frage|demander", "#2e8fb0")):
+    for rx, c in ((r"when |define |wenn |definiere |quand |définir |cuando |definir |al empezar|quando ", "#d99a00"), (r"repeat|forever|if |else|wait|stop|create|wiederhole|falls |sonst|warte|fortlaufend|répéter|si |sinon|attendre|stop|tant que|repetir|por siempre|si no|esperar|detener|mientras|repita|sempre|se |senão|espere|pare|enquanto", "#d9822b"), (r"mover|avanzar|girar|ir a|deslizar|apuntar|mova|avance|gire|ande|vire|pule|vá para|move|turn|go to|glide|point|change x|change y|set x|set y|forward|bounce|gehe|drehe|gleite|setze [xy]\b|ändere [xy]\b|avancer|reculer|tourner|aller|glisser|mettre [xy]\b|ajouter .* à [xy]\b|s’orienter", "#3b7dd8"),
+                  (r"say|think|show|hide|switch|next cost|next back|print|sage|zeige|dire|penser|montrer|cacher|afficher|decir|pensar|mostrar|esconder|escribir|diga|pense|mostre|esconda|escreva", "#7a5bc7"), (r"play|start sound|jouer|tocar|toque", "#b84fb0"), (r"set |change |add |delete |replace|insert|setze |ändere |mettre |ajouter |dar a |sumar a|cambiar |añadir |poner |mude |some |adicione |defina |supprimer ", "#d0651c"), (r"ask|frage|demander", "#2e8fb0")):
         if re.match(rx, w): return c
     return "#c2456b"
 
@@ -87,7 +87,7 @@ def blocks(lines, cap, fig):
         if hat: s.append("<path d='M%d %.1fq34 -16 70 0z' fill='%s'/>" % (x, y + 9, c)); y += 4
         s.append("<rect x='%d' y='%.1f' width='%.1f' height='%d' rx='6' fill='%s' stroke='#fff' stroke-width='1.2'/>" % (x, y, w, H, c))
         s.append("<text x='%d' y='%.1f' font-size='14' font-weight='700' fill='#fff'>%s</text>" % (x + 13, y + 20, S.esc(t)))
-        if not is_else and re.match(r"(repeat|forever|if |wiederhole|falls |fortlaufend|répéter|si |tant que)", t.lower()): stack.append((d, y, c, w))
+        if not is_else and re.match(r"(repeat|forever|if |wiederhole|falls |fortlaufend|répéter|si |tant que|repetir|por siempre|mientras|repita|sempre|se |enquanto)", t.lower()): stack.append((d, y, c, w))
         y += H
     close(0)
     return fig("".join(s), max(wmax + 8, 150), y + 6, "program: " + "; ".join(t for d, t in items), cap)
