@@ -64,3 +64,14 @@ PIC["es_region"] = ("La región factible", W0 + P("M50 210V20M50 210H340", "none
     ("vertice", "un vértice de la región", "ahí se cortan dos de las rectas frontera; el óptimo se busca en puntos así", E(181.7, 158.8, 8, 8, RD, 2), 200, 144),
     ("recta", "una recta frontera", "sale al cambiar la desigualdad por un igual", L(50, 60, 250, 210, BLU, 4), 98, 80),
     ("fuera", "un punto que no vale", "incumple alguna restricción", E(272, 92, 7, 7, OR, 2), 272, 72)])
+
+# short names for the labelled picture in the guides (!pic)
+SHORT = {"es_plaza": {"arriba": "encima del tejado", "entre": "entre la casa y la fuente", "encima": "encima", "debajo": "debajo", "derecha": "a la derecha"},
+         "es_plano": {"panaderia": "panadería", "cole": "colegio", "parque": "parque", "biblio": "biblioteca", "cruce": "cruce"},
+         "es_azulejos": {"cuadrado": "cuadrado", "hexagono": "hexágono", "triangulo": "triángulo", "rectangulo": "rectángulo", "circulo": "círculo", "rombo": "rombo"},
+         "es_mercado": {"esfera": "esfera", "cilindro": "cilindro", "cubo": "cubo", "prisma": "prisma", "cono": "cono", "piramide": "pirámide"},
+         "es_prisma": {"cara": "cara", "arista": "arista", "vertice": "vértice", "oculta": "arista oculta"},
+         "es_circulo": {"circ": "circunferencia", "centro": "centro", "radio": "radio", "diametro": "diámetro", "cuerda": "cuerda", "arco": "arco"},
+         "es_cubo": {"diag": "diagonal del cubo", "cara": "diagonal de una cara", "para": "paralela a AB", "cruza": "se cruza con AB", "base": "base"},
+         "es_triangulo": {"a": "a", "b": "b", "c": "c", "ang": "ángulo A", "h": "altura"},
+         "es_region": {"region": "región factible", "vertice": "vértice", "recta": "recta frontera", "fuera": "no vale"}}

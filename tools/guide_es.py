@@ -100,6 +100,11 @@ def valor(a, cap, fig):
     return fig(s, 8 + n * w, 8 + len(L) * 34, cap, cap)
 
 
-FIG = {"suma": suma, "resta": resta, "por": por, "caja": caja, "panel": panel, "regletas": regletas, "escalera": escalera, "tramos": tramos, "valor": valor, "barras": F.barres, "compara": F.compar}
+def compara(a, cap, fig):
+    h = F.compar(a, cap, fig); m = re.search(r"<text x='([\d.]+)'[^>]*>écart<", h)
+    return h.replace(">écart<", ">¿?<") if m and 338 - float(m[1]) < 40 else h
+
+
+FIG = {"suma": suma, "resta": resta, "por": por, "caja": caja, "panel": panel, "regletas": regletas, "escalera": escalera, "tramos": tramos, "valor": valor, "barras": F.barres, "compara": compara}
 WORD = {"Yes": "Sí", "No": "No", "AND": "Y", "OR": "O", "NOT": "NO", "hundreds": "C", "tens": "D", "ones": "U", "thousands": "UM", "écart": "diferencia", "triangular prism": "prisma triangular", "half of the circumference": "media circunferencia", "impossible": "imposible", "unlikely": "poco probable", "equal": "igual", "likely": "probable", "certain": "seguro",
-        "cube": "cubo", "cuboid": "ortoedro", "sphere": "esfera", "cylinder": "cilindro", "cone": "cono", "pyramid": "pirámide", "prism": "prisma", "hour": "horas", "minute": "minutos"}
+        "cube": "cubo", "cuboid": "ortoedro", "sphere": "esfera", "cylinder": "cilindro", "cone": "cono", "pyramid": "pirámide", "prism": "prisma", "Key": "Clave", "Group": "Grupo", "Tally": "Marcas", "Frequency": "Total", "hour": "horas", "minute": "minutos"}
