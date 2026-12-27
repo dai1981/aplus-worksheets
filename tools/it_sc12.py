@@ -184,7 +184,7 @@ def f_eq(R):
                   "Kc = [HI]² : ([H₂] [I₂]) = %s² : (%s × %s) = %s." % (num(c), num(a), num(b), num(kc)))
     if k == "ph":
         e = R.choice([1, 2, 3, 4, 5, 6])
-        return nq("Una soluzione di acido forte ha [H⁺] = 10⁻%d M. Quanto vale il pH?" % e, e, [14 - e, -e if False else e + 1, e * 10, 7], "", "pH = −log [H⁺] = %d." % e)
+        return nq("Una soluzione di acido forte ha [H⁺] = 10⁻%s M. Quanto vale il pH?" % str(e).translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")), e, [14 - e, -e if False else e + 1, e * 10, 7], "", "pH = −log [H⁺] = %d." % e)
     if k == "ph2":
         c, e = R.choice([(0.01, 2), (0.001, 3), (0.1, 1), (0.0001, 4)])
         return nq("Qual è il pH di una soluzione %s M di NaOH (base forte)?" % num(c), 14 - e, [e, 7 + e, 14 + e, 7], "", "pOH = %d, quindi pH = 14 − %d = %d." % (e, e, 14 - e))
