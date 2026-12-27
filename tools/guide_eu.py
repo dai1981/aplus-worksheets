@@ -245,16 +245,17 @@ def tidy(h, cc):
     h = re.sub(r"(?<=>)[^<]+", lambda m: re.sub(r"(?<=\d) (?=(?:°C|%|€|k?m/h|m/s|[ckmdnµ]?m[²³]?|[kmµ]?g|[mc]?l|m?s|min|h|[kM]?[JWNV]|Hz|m?A|Pa|bar|dB|Ω)(?![\w/]))", "\u00a0", m.group(0)), h)   # a number stays with its unit
     h = re.sub(r"(<p class='sn-ex-a'>)(?!%s)" % ANS[cc], lambda m: m.group(1) + ANS[cc] + " ", h)
     h = re.sub(r"(?<=>)[^<]+", lambda m: re.sub(r"(?<![\d,.] )(?<![\d,.])(\d{1,4}|\?)[ \u00a0]([+−·:×÷])[ \u00a0](\d{1,4}|\?)[ \u00a0]=[ \u00a0](\d{1,4}|\?)(?!\d)", "\\1\u00a0\\2\u00a0\\3\u00a0=\u00a0\\4", m.group(0)), h)
-    w = WORD.get(cc, {})
+    w = WORD.get(cc, {}); px = [False]      # px: a bit pattern (10001) is not the number 10 001
     def f(t):
         t = re.sub(r"(?<![\d,.])\d{1,3}(?:,\d{3})+(?![\d,])", lambda m: m.group(0).replace(",", "") if len(m.group(0)) < 6 and cc not in ("br", "fr") else m.group(0).replace(",", "." if cc == "br" else "\u00a0"), t)
         t = re.sub(r"(?<![\d.])(\d+)\.(\d+)(?![\d.]*\.?\d)", r"\1,\2", t)
         if cc in ("de", "at", "ch"): t = t.replace("×", "·").replace(" ÷ ", " : ")
-        if cc == "fr" and re.fullmatch(r"\d{4,}", t) and not 1400 < int(t) < 2100: t = "{:,}".format(int(t)).replace(",", "\u00a0")
+        if cc == "fr" and re.fullmatch(r"\d{4,}", t) and not (re.fullmatch(r"[01]+", t) and (px[0] or not re.fullmatch(r"10+", t))) and not 1400 < int(t) < 2100: t = "{:,}".format(int(t)).replace(",", "\u00a0")
         if cc == "fr": t = re.sub(r"^(\d{1,2}):(\d\d)$", lambda m: m[1] + "\u00a0h" + ("" if m[2] == "00" else "\u00a0" + m[2]), t)
         t = re.sub(r"^€(\d+)$", "\\1\u00a0€", t); t = re.sub(r"^(\d+)c$", "\\1\u00a0" + ("ct" if cc in ("de", "at") else "c"), t)
         return w.get(t.strip(), t)
     def svg(v):
+        px[0] = "picture made of pixels" in v.group(1)
         x = re.sub(r"(<text[^>]*>)([^<]*)", lambda m: m.group(1) + f(m.group(2)), v.group(1))
         c = re.sub(r"<[^>]+>", "", v.group(2)).replace("'", "’").strip()      # the picture is read out with its caption, in the language of the page
         return re.sub(r"aria-label='[^']*'", lambda m: "aria-label='%s'" % c if c else m.group(0), x, count=1) + "<figcaption>" + v.group(2)

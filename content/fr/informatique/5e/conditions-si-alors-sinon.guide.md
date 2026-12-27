@@ -49,7 +49,7 @@ Demande-toi : « et si c’est faux, que veut-on voir ? » La réponse te dit qu
 
 Pour trois cas, on emboîte un second test dans la branche **sinon**.
 
-!chart ?note_>_15 => Très_bien => Voir_la_suite ; ?note_>_9 => Acquis => À_revoir | Le second test ne sert que si le premier est faux.
+!tree note_>_15_?(Très_bien,note_>_9_?(Acquis,À_revoir)) yn | Le second test ne sert que si le premier est faux.
 
 Avec une note de 17, on s’arrête au premier test. Inutile de vérifier ensuite que 17 > 9. L’ordre compte : si l’on commençait par « note > 9 », un 17 serait seulement « Acquis ».
 
