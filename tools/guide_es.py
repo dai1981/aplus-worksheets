@@ -85,10 +85,10 @@ def escalera(a, cap, fig):
 
 
 def tramos(a, cap, fig):
-    lo, hi = int(a[0]), int(a[1]); C = {int(x) for x in a[2:]}; s = ""; w = 31
+    lo, hi = int(a[0]), int(a[1]); C = {int(x) for x in a[2:]}; s = ""; w, p = (31, 11) if hi < 1000 else (43, 8)
     for i, v in enumerate(range(lo, hi + 1)):
-        x, y = 4 + i % 11 * w, 4 + i // 11 * 40; s += rc(x, y, w, 32, "#ffd98a" if v in C else "#eef4ea", INK, 1.6, 4) + T(x + w / 2, y + 22, str(v), 15, R if v in C else INK)
-    n = hi - lo; return fig(s, 8 + min(n + 1, 11) * w, 4 + (n // 11 + 1) * 40, cap, cap)
+        x, y = 4 + i % p * w, 4 + i // p * 40; s += rc(x, y, w, 32, "#ffd98a" if v in C else "#eef4ea", INK, 1.6, 4) + T(x + w / 2, y + 22, str(v), 15, R if v in C else INK)
+    n = hi - lo; return fig(s, 8 + min(n + 1, p) * w, 4 + (n // p + 1) * 40, cap, cap)
 
 
 HEAD = {"UMM": "#d9c9ee", "CM": "#cfe9d6", "DM": "#fbd9d1", "UM": "#cfe0f4", "C": "#cfe9d6", "D": "#fbd9d1", "U": "#cfe0f4", "d": "#fbe6b0", "c": "#efd3ea", "m": "#d9e2e6"}
@@ -106,5 +106,5 @@ def compara(a, cap, fig):
 
 
 FIG = {"suma": suma, "resta": resta, "por": por, "caja": caja, "panel": panel, "regletas": regletas, "escalera": escalera, "tramos": tramos, "valor": valor, "barras": F.barres, "compara": compara}
-WORD = {"Yes": "Sí", "No": "No", "AND": "Y", "OR": "O", "NOT": "NO", "hundreds": "C", "tens": "D", "ones": "U", "thousands": "UM", "écart": "diferencia", "triangular prism": "prisma triangular", "half of the circumference": "media circunferencia", "impossible": "imposible", "unlikely": "poco probable", "equal": "igual", "likely": "probable", "certain": "seguro",
+WORD = {"Yes": "Sí", "No": "No", "AND": "Y", "OR": "O", "NOT": "NO", "hundreds": "C", "tens": "D", "ones": "U", "thousands": "UM", "écart": "diferencia", "triangular prism": "prisma", "half of the circumference": "media circunferencia", "impossible": "imposible", "unlikely": "poco probable", "equal": "igual", "likely": "probable", "certain": "seguro",
         "cube": "cubo", "cuboid": "ortoedro", "sphere": "esfera", "cylinder": "cilindro", "cone": "cono", "pyramid": "pirámide", "prism": "prisma", "Key": "Clave", "Group": "Grupo", "Tally": "Marcas", "Frequency": "Total", "hour": "horas", "minute": "minutos"}

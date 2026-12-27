@@ -168,8 +168,8 @@ def s5_problema():
 def main():
     seen = set()
     sets = [
-        ("Sumas en vertical", mix(R, seen, [(s1_suma, 15), (s1_tres, 5)])),
-        ("Restas en vertical", mix(R, seen, [(s2_resta, 14), (s2_ceros, 6)])),
+        ("Sumas y restas en vertical", mix(R, seen, [(s1_suma, 15), (s1_tres, 5)])),
+        ("Más sumas y restas en vertical", mix(R, seen, [(s2_resta, 14), (s2_ceros, 6)])),
         ("Términos y el número que falta", mix(R, seen, [(s3_terminos, 6), (s3_falta, 14)])),
         ("Prueba de la resta y repaso", mix(R, seen, [(s4_prueba, 8), (s1_suma, 6), (s2_resta, 6)])),
         ("Problemas", mix(R, seen, [(s5_problema, 20)])),

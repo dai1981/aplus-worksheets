@@ -145,7 +145,7 @@ def build(lv):
         sets = [("Sumar y restar con dibujos", mix(R, seen, [(s1_dibujos, 20)])), ("Sumas y restas hasta 20", mix(R, seen, [(s2_calcular, 20)])),
                 ("El número que falta", mix(R, seen, [(s3_falta, 20)])), ("Sumas que dan lo mismo", mix(R, seen, [(s4_terminos, 8), (s2_calcular, 12)])), ("Problemas", mix(R, seen, [(s5_problema, 20)]))]
     else:
-        sets = [("Sumas en vertical", mix(R, seen, [(s2_calcular, 20)])), ("Restas en vertical", mix(R, seen, [(s2_calcular, 20)])),
+        sets = [("Sumas y restas en vertical", mix(R, seen, [(s2_calcular, 20)])), ("Más sumas y restas en vertical", mix(R, seen, [(s2_calcular, 20)])),
                 ("El número que falta", mix(R, seen, [(s3_falta, 20)])), ("Términos y prueba de la resta", mix(R, seen, [(s4_terminos, 20)])), ("Problemas", mix(R, seen, [(s5_problema, 20)]))]
     if lv == 1:
         think = ["<b>Sumar</b> es juntar: 5 + 3 = 8. <b>Restar</b> es quitar: 8 − 3 = 5.", "Para sumar, empieza por el número mayor y cuenta hacia delante. Para restar, cuenta hacia atrás.", "Con 10 + 4 = 14, una decena y 4 unidades."]

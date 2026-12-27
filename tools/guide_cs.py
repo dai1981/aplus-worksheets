@@ -60,8 +60,8 @@ def fence(head, lines, fig):
 # ---------------------------------------------------------------- blocks
 def kind(t):
     w = t.lower()
-    for rx, c in ((r"when |define |wenn |definiere |quand |définir ", "#d99a00"), (r"repeat|forever|if |else|wait|stop|create|wiederhole|falls |sonst|warte|fortlaufend|répéter|si |sinon|attendre|stop|tant que", "#d9822b"), (r"move|turn|go to|glide|point|change x|change y|set x|set y|forward|bounce|gehe|drehe|gleite|setze [xy]\b|ändere [xy]\b|avancer|reculer|tourner|aller|glisser|mettre [xy]\b|ajouter .* à [xy]\b|s’orienter", "#3b7dd8"),
-                  (r"say|think|show|hide|switch|next cost|next back|print|sage|zeige|dire|penser|montrer|cacher|afficher", "#7a5bc7"), (r"play|start sound|jouer", "#b84fb0"), (r"set |change |add |delete |replace|insert|setze |ändere |mettre |ajouter |supprimer ", "#d0651c"), (r"ask|frage|demander", "#2e8fb0")):
+    for rx, c in ((r"when |define |wenn |definiere |quand |définir |cuando |definir |al empezar|quando ", "#d99a00"), (r"repeat|forever|if |else|wait|stop|create|wiederhole|falls |sonst|warte|fortlaufend|répéter|si |sinon|attendre|stop|tant que|repetir|por siempre|si no|esperar|detener|mientras|repita|sempre|se |senão|espere|pare|enquanto", "#d9822b"), (r"mover|avanzar|girar|ir a|deslizar|apuntar|mova|avance|gire|vá para|move|turn|go to|glide|point|change x|change y|set x|set y|forward|bounce|gehe|drehe|gleite|setze [xy]\b|ändere [xy]\b|avancer|reculer|tourner|aller|glisser|mettre [xy]\b|ajouter .* à [xy]\b|s’orienter", "#3b7dd8"),
+                  (r"say|think|show|hide|switch|next cost|next back|print|sage|zeige|dire|penser|montrer|cacher|afficher|decir|pensar|mostrar|esconder|escribir|diga|pense|mostre|esconda|escreva", "#7a5bc7"), (r"play|start sound|jouer|tocar|toque", "#b84fb0"), (r"set |change |add |delete |replace|insert|setze |ändere |mettre |ajouter |dar a |sumar a|cambiar |añadir |poner |mude |adicione |defina |supprimer ", "#d0651c"), (r"ask|frage|demander", "#2e8fb0")):
         if re.match(rx, w): return c
     return "#c2456b"
 
@@ -79,11 +79,11 @@ def blocks(lines, cap, fig):
             s.insert(0, "<path d='M%d %.1fV%.1f' stroke='%s' stroke-width='14'/>" % (x + 7, y0 + 10, y + 8, c))
             s.append("<rect x='%d' y='%.1f' width='%.1f' height='13' rx='5' fill='%s'/>" % (x, y, w, c)); y += 15
     for d, t in items:
-        c = kind(t); is_else = t.startswith(("else", "sonst", "sinon"))
+        c = kind(t); is_else = t.startswith(("else", "sonst", "sinon", "si no", "senão"))
         if is_else:
             while stack and stack[-1][0] > d: close(stack[-1][0])
         else: close(d)
-        x, w = 8 + d * 16, W(t); wmax = max(wmax, x + w); hat = t.lower().startswith(("when ", "define ", "wenn ", "definiere ", "quand ", "définir "))
+        x, w = 8 + d * 16, W(t); wmax = max(wmax, x + w); hat = t.lower().startswith(("when ", "define ", "wenn ", "definiere ", "quand ", "définir ", "cuando ", "definir ", "quando ", "defina "))
         if hat: s.append("<path d='M%d %.1fq34 -16 70 0z' fill='%s'/>" % (x, y + 9, c)); y += 4
         s.append("<rect x='%d' y='%.1f' width='%.1f' height='%d' rx='6' fill='%s' stroke='#fff' stroke-width='1.2'/>" % (x, y, w, H, c))
         s.append("<text x='%d' y='%.1f' font-size='14' font-weight='700' fill='#fff'>%s</text>" % (x + 13, y + 20, S.esc(t)))
