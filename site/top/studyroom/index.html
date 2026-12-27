@@ -81,6 +81,12 @@ body{color:var(--ink);}
 .js-chip small{color:var(--mu);}
 .js-tip{font-size:0.8rem;color:var(--mu);margin:8px 0 0;}
 .js-h2{font-size:1.05rem;font-weight:800;margin:0 0 8px;display:flex;align-items:center;gap:6px;}
+.js-trq{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:0 0 8px;padding:7px 8px 7px 12px;background:#eef4ff;border:1px solid #c9d9f5;border-radius:10px;font-size:0.84rem;font-weight:700;color:#23407a;}
+.js-trq[hidden]{display:none;}
+.js-trq button{border:0;border-radius:999px;background:#2b5ea8;color:#fff;font:inherit;font-weight:800;padding:7px 18px;margin-left:auto;cursor:pointer;}
+.js-trq button:hover{background:#1f4a88;}
+.js-trq button:disabled{opacity:.6;cursor:default;}
+.js-m p.js-tr{margin:5px 0 0;padding:4px 0 0;border-top:1px dashed #b7c8e6;color:#23407a;line-height:1.5;white-space:pre-wrap;}
 .js-chat{height:300px;overflow-y:auto;background:#f6f9f7;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;}
 .js-m{max-width:85%;align-self:flex-start;}
 .js-m.me{align-self:flex-end;text-align:right;}
@@ -528,6 +534,7 @@ body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI","No
       <button type="button" role="tab" id="js-tab-ask" aria-selected="false" hidden><span class="js-badge" id="js-ask-badge" hidden>0</span></button>
     </div>
     <div id="js-pane-chat">
+    <div class="js-trq" id="js-trq" hidden><span id="js-trq-t"></span><button type="button" id="js-trq-b"></button></div>
     <div class="js-chat" id="js-chat"><p class="js-empty" data-t="chat_empty"></p></div>
     <div class="js-rbar" id="js-rbar" hidden><span id="js-rbar-t"></span><button type="button" id="js-rbar-x">×</button></div>
     <div class="js-cform">
@@ -2150,6 +2157,126 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   }
   document.addEventListener('fullscreenchange', function(){ if(!document.fullscreenElement && scr) scrClose(); });
   tDraw();
+})();
+</script>
+<script>
+// チャットの翻訳：「訳す」を押すと、ほかの言語の書き込みをまとめて訳す（元の文の下に出す）。押すまで何もしない
+// ブラウザに入っている無料の翻訳（パソコンの Chrome・Edge など）を使い、文章は外に送らない。使えないブラウザでは出さない
+(function(){
+  if(!('Translator' in self)) return;
+  var box = document.getElementById('js-chat'), bar = document.getElementById('js-trq'), btn = document.getElementById('js-trq-b'), txt = document.getElementById('js-trq-t');
+  // [聞く文, ボタン, 訳している間, 使えないとき]
+  var W = {
+    ja:['チャットを{l}に訳しますか？','訳す','訳しています…（初めての言語は少し時間がかかります）','このパソコンでは翻訳を使えませんでした'],
+    en:['Translate this chat into {l}?','Translate','Translating… (a new language takes a little longer the first time)','Translation is not available on this device'],
+    zh:['要把聊天翻译成{l}吗？','翻译','正在翻译…（第一次使用某种语言时需要稍等）','此设备无法使用翻译'],
+    tw:['要把聊天翻譯成{l}嗎？','翻譯','正在翻譯…（第一次使用某種語言時需要稍等）','此裝置無法使用翻譯'],
+    ko:['채팅을 {l}로 번역할까요?','번역하기','번역하고 있어요… (처음 쓰는 언어는 조금 걸려요)','이 기기에서는 번역을 쓸 수 없어요'],
+    vi:['Dịch cuộc trò chuyện sang {l}?','Dịch','Đang dịch… (ngôn ngữ mới sẽ mất thêm chút thời gian)','Thiết bị này không dùng được tính năng dịch'],
+    id:['Terjemahkan chat ke bahasa {l}?','Terjemahkan','Menerjemahkan… (bahasa baru perlu waktu sedikit lebih lama)','Terjemahan tidak tersedia di perangkat ini']
+  };
+  var tr = {}, det = null, seen = {}, busy = false;   // seen：書き込みの言語（分かったもの）
+
+  // 訳す先：ページの言語。ページにない言語の国の人（自動で英語になった人）は、ブラウザの言語
+  function target(){
+    var me = {zh:'zh', tw:'zh-Hant'}[LANG] || LANG, b = (navigator.language || '').split('-')[0].toLowerCase(), set = null;
+    try{ set = localStorage.getItem('aplus_lang'); }catch(e){}
+    return me === 'en' && !set && b && b !== 'en' && !/^(ja|zh|ko|vi|id|in)$/.test(b) ? b : me;
+  }
+  function langName(c){
+    try{ var n = new Intl.DisplayNames([{zh:'zh-Hans', tw:'zh-Hant'}[LANG] || LANG], {type:'language'}).of(c === 'zh' ? 'zh-Hans' : c); return LANG === 'vi' ? n.charAt(0).toLowerCase() + n.slice(1) : n; }catch(e){ return c; }
+  }
+  function base(l){ return String(l).split('-')[0]; }
+  // 文字の種類で分かる言語（分からなければ ''）
+  function guess(t){
+    if(/[\u3040-\u30ff]/.test(t)) return 'ja';
+    if(/[\uac00-\ud7af]/.test(t)) return 'ko';
+    if(/[\u0e00-\u0e7f]/.test(t)) return 'th';
+    if(/[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(t)) return 'vi';
+    return '';
+  }
+  function textOf(m){
+    var d = m.querySelector(':scope > div'); if(!d) return '';
+    var c = d.cloneNode(true); [].forEach.call(c.querySelectorAll('.js-tr,video'), function(x){ x.remove(); });
+    return c.textContent.replace(/https?:\/\/\S+/g, '').trim();
+  }
+  // まだ訳していない、ほかの言語かもしれない書き込み
+  function todo(){
+    var me = target();
+    return [].filter.call(box.querySelectorAll('.js-m:not(.me):not([data-tr])'), function(m){
+      var t = textOf(m), g = guess(t) || seen[t] || '';
+      return /\p{L}{2}/u.test(t) && !(g && base(g) === base(me));
+    });
+  }
+  // 英語のページで、言語がまだ分からない英字だけの文は、聞く理由にしない
+  function sure(m){ var t = textOf(m); return !!(guess(t) || seen[t]) || !(target() === 'en' && !/[^\u0000-\u024f\u2000-\u206f]/.test(t)); }
+  function ask(){
+    if(busy) return;
+    bar.hidden = !todo().some(sure);
+    txt.textContent = W[LANG][0].replace('{l}', langName(target())); btn.textContent = W[LANG][1]; btn.hidden = false;
+  }
+  function detector(){
+    if(!('LanguageDetector' in self)) return Promise.reject(new Error('no detector'));
+    if(!det){ det = LanguageDetector.create(); det.catch(function(){ det = null; }); }
+    return det;
+  }
+  function langOf(t){
+    var g = guess(t) || seen[t]; if(g) return Promise.resolve(g);
+    return detector().then(function(d){ return d.detect(t); }, function(){ return []; }).then(function(r){
+      var x = r && r[0], l = x && x.detectedLanguage;
+      if(l && l !== 'und' && x.confidence > .5) return seen[t] = l;
+      return /[a-z]/i.test(t) && !/[\u3400-\u9fff]/.test(t) && !/^(en|vi|id)$/.test(target()) ? 'en' : '';   // 短い英語は判定が弱い
+    });
+  }
+  function translator(a, b){
+    var k = a + '>' + b;
+    if(!tr[k]){ tr[k] = Translator.create({sourceLanguage: a, targetLanguage: b}); tr[k].catch(function(){ delete tr[k]; }); }
+    return tr[k];
+  }
+  function one(m, me, st){
+    var t = textOf(m);
+    return langOf(t).then(function(l){
+      if(!l || base(l) === base(me)){ m.setAttribute('data-tr', '1'); return; }
+      return translator(l, me).then(function(x){ return x.translate(t); }).then(function(r){
+        if(me !== target() || m.hasAttribute('data-tr')) return;   // 訳している間に、ページの言語が変わった
+        m.setAttribute('data-tr', '1'); st.ok++;
+        if(!r || r.trim() === t) return;
+        var end = box.scrollHeight - box.scrollTop - box.clientHeight < 40, p = document.createElement('p');
+        p.className = 'js-tr'; p.lang = me; p.textContent = r;
+        m.querySelector(':scope > div').appendChild(p);
+        if(end) box.scrollTop = box.scrollHeight;
+      });
+    }).catch(function(e){
+      if(e && e.name === 'NotAllowedError'){ st.again++; return; }   // 準備に時間がかかったとき：もう一度押してもらう
+      st.ng++; m.setAttribute('data-tr', '1');
+    });
+  }
+  btn.addEventListener('click', function(){
+    var ms = todo(), me = target(), st = {ok:0, ng:0, again:0};
+    busy = true; btn.disabled = true; txt.textContent = W[LANG][2];
+    // 押した直後だけ翻訳データを準備できるので、分かっている言語は先に始める
+    ms.forEach(function(m){ var g = guess(textOf(m)); if(g) translator(g, me).catch(function(){}); });
+    Promise.all(ms.map(function(m){ return one(m, me, st); })).then(function(){
+      busy = false; btn.disabled = false;
+      if(st.ng && !st.ok && !st.again){ txt.textContent = W[LANG][3]; btn.hidden = true; return; }
+      ask();
+    });
+  });
+  // 言語の判定がもう使えるブラウザでは、英語のページでもスペイン語などを見分ける
+  function look(){
+    if(!('LanguageDetector' in self) || !LanguageDetector.availability) return ask();
+    LanguageDetector.availability().then(function(a){
+      if(a !== 'available') return;
+      return Promise.all(todo().map(function(m){ return langOf(textOf(m)); }));
+    }).catch(function(){}).then(ask);
+  }
+  new MutationObserver(look).observe(box, {childList: true});
+  document.getElementById('ap-lang').addEventListener('change', function(){
+    [].forEach.call(box.querySelectorAll('.js-tr'), function(x){ x.remove(); });
+    [].forEach.call(box.querySelectorAll('.js-m[data-tr]'), function(m){ m.removeAttribute('data-tr'); });
+    look();
+  });
+  look();
 })();
 </script>
 </body>
