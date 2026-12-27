@@ -112,7 +112,8 @@ PIC["it_piano"] = ("Un piano, il suo vettore normale e un punto", W0 + P("M20 20
     ("r", "una retta contenuta nel piano", "è perpendicolare al vettore normale", L(80, 172, 236, 134, BLU, 5), 200, 128),
     ("p", "il punto P", "non soddisfa l’equazione del piano", E(270, 38, 8, 8, PU, 0), 252, 28)])
 # short names for the labelled picture in the guides (guide_ie.pic)
-SHORT = {"it_fili": {"retta": "retta", "spezzata": "spezzata aperta", "curva": "curva aperta", "chiusa": "curva chiusa", "spchiusa": "spezzata chiusa"},
+SHORT = {"it_lapide": {'m': '1000', 'cm': '900', 'xl': '40', 'viii': '8'},
+    "it_fili": {"retta": "retta", "spezzata": "spezzata aperta", "curva": "curva aperta", "chiusa": "curva chiusa", "spchiusa": "spezzata chiusa"},
     "it_camera": {"sopra": "sopra", "sotto": "sotto", "dentro": "dentro", "cuscino": "sul letto", "tra": "tra", "finestra": "a destra"},
     "it_maschera": {"asse": "asse", "occhi": "occhi", "rombo": "", "nastro": "fiocco", "piume": "piume"},
     "it_quadri": {"trap": "trapezio", "par": "parallelogramma", "rett": "rettangolo", "quad": "quadrato", "rombo": "rombo", "scal": "altro"},
