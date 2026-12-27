@@ -33,7 +33,7 @@ _SP = [("colour", "color"), ("grey", "gray"), ("metre", "meter"), ("litre", "lit
        # Philippine wording (tools/ph_eng_own.py)
        ("in the spring", "in may"), ("in the fall", "in the dry season"), ("cold in the snow", "cold in the stream"), ("food in winter", "food in the rainy season"), ("hoping for snow", "hoping for sunshine"),
        # Mexican wording (tools/mx_sci_own.py)
-       ("come saltamontes", "come chapulín"), ("noria que gira", "rueda de la fortuna que gira"), ("coche antiguo", "auto antiguo"), ("carro antiguo", "auto antiguo"),
+       ("es llana y las llanas", "es grave y las graves"), ("come saltamontes", "come chapulín"), ("noria que gira", "rueda de la fortuna que gira"), ("coche antiguo", "auto antiguo"), ("carro antiguo", "auto antiguo"),
        ("del rozamiento", "de la fricción"), ("kilovatio", "kilowatt"), ("de un muelle", "de un resorte")]
 
 

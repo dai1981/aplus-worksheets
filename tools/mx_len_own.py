@@ -1,0 +1,15 @@
+# -*- coding: utf-8 -*-
+"""México / Español: palabras y lugares de España que quedaban en las unidades. «Llana» → «grave», como en los libros de la SEP. Idempotente.
+   Ejecutar después de mx_len.py; luego python3 tools/apply_distractors.py."""
+import glob, re
+R = [("El río Ebro", "El río Balsas"), ("el río Ebro", "el río Balsas"), ("Ebro", "Balsas"), ("por Zaragoza", "por Guerrero"), ("una cometa azul", "un papalote azul"), ("una cometa", "un papalote"), ("un cubo amarillo", "una cubeta amarilla"),
+     ("bombill", "ventanill"), ("bombiy", "ventaniy"), ("La b tiene la barriga", "La b tiene la panza"), ("llevamos un cubo", "llevamos una cubeta")]
+n = 0
+for f in glob.glob("content/mx/espanol/*/*.json"):
+    s = o = open(f, encoding="utf-8").read()
+    for a, b in R: s = s.replace(a, b)
+    if "4-primaria/sujeto" in f: s = s.replace("Zaragoza", "Guerrero")
+    s = s.replace("Zaragoza", "Zacatecas").replace("Málaga", "Mérida").replace("málaga", "mérida").replace("zaragoza", "zacatecas")
+    s = re.sub(r"\bllana(s?)\b", lambda m: "graves" if m[1] else "grave", s); s = re.sub(r"\bLlana(s?)\b", lambda m: "Graves" if m[1] else "Grave", s)
+    if s != o: open(f, "w", encoding="utf-8").write(s); n += 1
+print("changed", n)
