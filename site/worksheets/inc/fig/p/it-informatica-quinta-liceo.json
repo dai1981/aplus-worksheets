@@ -1,0 +1,985 @@
+{
+ "w": "it-cs",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "uk",
+  "cur": "€",
+  "sep": 10000,
+  "th": " ",
+  "dec": ",",
+  "wb": [
+   "B",
+   "N"
+  ],
+  "fn": {
+   "SUM": "SOMMA",
+   "AVERAGE": "MEDIA"
+  },
+  "vn": {
+   "score": "punti",
+   "lives": "vite",
+   "coins": "monete",
+   "total": "totale",
+   "nums": "numeri",
+   "best": "massimo",
+   "count": "conta",
+   "names": "frutti",
+   "word": "parola",
+   "grid": "griglia",
+   "twice": "doppio",
+   "add": "somma"
+  }
+ },
+ "u": {
+  "calcolo-numerico": {
+   "q": [
+    "s:0",
+    "cd:py:fl",
+    "cd:py:div",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "bisez_it"
+    },
+    {
+     "k": "cv",
+     "p_": "newton_it"
+    },
+    {
+     "k": "fm",
+     "q": "Bisezione su un intervallo lungo {l}. Quanto è lungo dopo {n} passi?",
+     "v": {
+      "l": [
+       1,
+       2,
+       4,
+       8
+      ],
+      "n": [
+       1,
+       4,
+       1
+      ]
+     },
+     "x": [
+      "lunghezza",
+      0,
+      4,
+      0.0625,
+      ""
+     ],
+     "f": "l/Math.pow(2,n)",
+     "k2": [
+      "{l}",
+      "si dimezza {n} volte"
+     ],
+     "e": "{l} diviso 2 alla {n}: {x}."
+    },
+    {
+     "k": "fm",
+     "q": "Newton per radice di {a}: x₁ = (x₀ + {a} : x₀) : 2. Con x₀ = {b}, quanto vale x₁?",
+     "v": {
+      "a": [
+       4,
+       8,
+       12,
+       16,
+       20
+      ],
+      "b": [
+       2,
+       4
+      ]
+     },
+     "x": [
+      "x₁",
+      0,
+      7,
+      0.5,
+      ""
+     ],
+     "f": "(b+a/b)/2",
+     "k2": [
+      "x₀ = {b}",
+      "{a} : {b} = {a/b}"
+     ],
+     "e": "({b} + {a/b}) : 2 = {x}.",
+     "no": "b*b==a"
+    },
+    {
+     "k": "sort",
+     "q": "Errore di arrotondamento o di troncamento?",
+     "l": [
+      "arrotondamento: cifre finite",
+      [
+       "0,1 + 0,2 non dà 0,3",
+       "sottrarre due numeri quasi uguali",
+       "salvare 1/3 in un float"
+      ]
+     ],
+     "r": [
+      "troncamento: metodo interrotto",
+      [
+       "fermare Newton dopo 5 passi",
+       "sommare solo 10 termini di una serie",
+       "usare pochi trapezi"
+      ]
+     ]
+    }
+   ]
+  },
+  "integrazione-numerica-e-simulazione": {
+   "q": [
+    "s:0",
+    "vl:rnd:py",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "random",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "trapezi_it"
+    },
+    {
+     "k": "cv",
+     "p_": "monte_it"
+    },
+    {
+     "k": "fm",
+     "q": "Monte Carlo per π: su 1000 punti nel quadrato, {d} cadono nel cerchio inscritto. Quale stima si ottiene (4 · dentro : totale)?",
+     "v": {
+      "d": [
+       760,
+       775,
+       780,
+       785,
+       790,
+       800
+      ]
+     },
+     "x": [
+      "stima di π",
+      3,
+      3.3,
+      0.02,
+      ""
+     ],
+     "f": "4*d/1000",
+     "k2": [
+      "{d} dentro",
+      "1000 in tutto"
+     ],
+     "e": "4 × {d} : 1000 = {x}."
+    },
+    {
+     "k": "order",
+     "q": "Stimare un’area con il metodo Monte Carlo:",
+     "i": [
+      "scegliere un rettangolo di area nota",
+      "generare un punto a caso nel rettangolo",
+      "controllare se cade sotto la curva",
+      "ripetere migliaia di volte",
+      "moltiplicare l’area per la frazione dei punti dentro"
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "I trapezi danno un risultato troppo grande. Quale riga è <b>sbagliata</b>?",
+       [
+        "h = (b - a) / n",
+        "s = f(a) + f(b)",
+        "for i in range(1, n):",
+        "    s = s + f(a + i * h)",
+        "print(s * h)"
+       ],
+       1,
+       "Gli estremi contano la metà: (f(a) + f(b)) / 2."
+      ]
+     ]
+    }
+   ]
+  },
+  "complessita-computazionale": {
+   "q": [
+    "s:0",
+    "bs:15",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "search:grow",
+   "d": [
+    {
+     "k": "cv",
+     "p_": "esplode_it"
+    },
+    {
+     "k": "fm",
+     "q": "Un algoritmo O(n²) impiega 1 s con 1000 dati. Quanti secondi con {q} volte i dati?",
+     "v": {
+      "q": [
+       2,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "s",
+      0,
+      85,
+      1,
+      "s"
+     ],
+     "f": "q*q",
+     "k2": [
+      "dati × {q}"
+     ],
+     "e": "{q} × {q} = {x} s."
+    },
+    {
+     "k": "sort",
+     "q": "Trattabile o intrattabile per n grande?",
+     "l": [
+      "tempo polinomiale",
+      [
+       "ordinare una lista",
+       "cammino minimo in un grafo",
+       "moltiplicare due matrici"
+      ]
+     ],
+     "r": [
+      "solo algoritmi esponenziali noti",
+      [
+       "visitare tutte le città col percorso più breve",
+       "colorare una mappa qualsiasi con 3 colori",
+       "provare tutti i sottoinsiemi"
+      ]
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Quanto costa questo codice?",
+       [
+        "for i in range(n):",
+        "    for j in range(n):",
+        "        conta += 1",
+        "print(conta)"
+       ],
+       2,
+       "Tocca la riga che si esegue <b>più volte</b>: n × n volte, quindi O(n²)."
+      ]
+     ]
+    }
+   ]
+  },
+  "teoria-della-computazione": {
+   "q": [
+    "s:0",
+    "fsm:3",
+    "fsm:4",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "machine",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "turing_it"
+    },
+    {
+     "k": "order",
+     "q": "La dimostrazione di Turing sulla fermata:",
+     "i": [
+      "supporre che esista un programma «si_ferma»",
+      "costruire un programma che fa il contrario della sua risposta",
+      "dargli in pasto il proprio codice",
+      "ottenere una contraddizione",
+      "concludere che «si_ferma» non può esistere"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Un algoritmo può sempre rispondere?",
+     "l": [
+      "sì, decidibile",
+      [
+       "questo numero è primo?",
+       "questa lista è ordinata?",
+       "questa parola ha un numero pari di 1?"
+      ]
+     ],
+     "r": [
+      "no, indecidibile",
+      [
+       "questo programma si fermerà?",
+       "questi due programmi fanno la stessa cosa?",
+       "questo programma stamperà mai 42?"
+      ]
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Regola: su 0 scrivi 1 e vai a destra; su 1 scrivi 0 e vai a destra. Quale nastro resta partendo da 1001?",
+       [
+        "1001",
+        "0110",
+        "0000",
+        "1110"
+       ],
+       1,
+       "Ogni simbolo viene invertito."
+      ]
+     ]
+    }
+   ]
+  },
+  "servizi-di-rete": {
+   "q": [
+    "s:0",
+    "nw:route",
+    "nw:reach",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "network",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "nat_it"
+    },
+    {
+     "k": "spot",
+     "p_": "http_it"
+    },
+    {
+     "k": "sort",
+     "q": "Quale servizio risolve il problema?",
+     "l": [
+      "DNS",
+      [
+       "conosco il nome ma non l’indirizzo",
+       "www.liceo.test non si apre ma l’IP sì",
+       "il sito ha cambiato server"
+      ]
+     ],
+     "r": [
+      "DHCP",
+      [
+       "il portatile nuovo non ha un indirizzo",
+       "due computer hanno lo stesso IP assegnato a mano",
+       "ogni ospite va configurato a mano"
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Un portatile entra nella rete con il DHCP:",
+     "i": [
+      "chiede «c’è un server DHCP?» in broadcast",
+      "il server offre un indirizzo libero",
+      "il portatile lo richiede",
+      "il server conferma e segna la scadenza"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Si può raggiungere direttamente da Internet?",
+     "l": [
+      "sì, indirizzo pubblico",
+      [
+       "8.8.8.8",
+       "151.3.20.7",
+       "93.62.1.4"
+      ]
+     ],
+     "r": [
+      "no, indirizzo privato",
+      [
+       "192.168.0.12",
+       "10.4.0.9",
+       "172.16.5.1"
+      ]
+     ]
+    }
+   ]
+  },
+  "sicurezza-delle-reti": {
+   "q": [
+    "s:0",
+    "cz:crack",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4",
+    "s:5"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "triade_it"
+    },
+    {
+     "k": "spot",
+     "p_": "phishing_it"
+    },
+    {
+     "k": "cv",
+     "p_": "forza_it"
+    },
+    {
+     "k": "sort",
+     "q": "Che cosa viene colpito?",
+     "l": [
+      "riservatezza",
+      [
+       "un’e-mail letta da estranei",
+       "un archivio di password pubblicato",
+       "una chat copiata da uno spyware"
+      ]
+     ],
+     "r": [
+      "disponibilità",
+      [
+       "un sito bloccato da un attacco DoS",
+       "file cifrati da un ransomware",
+       "un server spento da un allagamento"
+      ]
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Hai cliccato sul link?",
+      "Hai scritto la password?",
+      "L’e-mail è arrivata sulla posta della scuola?"
+     ],
+     "i": [
+      "cambia subito la password e avvisa la banca",
+      "chiudi la pagina e fai una scansione",
+      "segnalala a chi gestisce la rete",
+      "cancellala"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "Un PIN ha {n} cifre. Quante combinazioni deve provare al massimo un attacco a forza bruta?",
+     "v": {
+      "n": [
+       2,
+       3,
+       4,
+       4
+      ]
+     },
+     "x": [
+      "combinazioni",
+      0,
+      10000,
+      100,
+      ""
+     ],
+     "f": "Math.pow(10,n)",
+     "k2": [
+      "{n} cifre",
+      "10 scelte ciascuna"
+     ],
+     "e": "10 alla {n} = {x}."
+    }
+   ]
+  }
+ },
+ "p": {
+  "bisez_it": {
+   "t": "Un passo di bisezione",
+   "b": "<path d='M20,130H344' fill='none' stroke='#2b3a33' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M40,196Q150,176 200,110T316,30' fill='none' stroke='#3a7fc4' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "a",
+     "estremo a",
+     "qui f è negativa",
+     "<path d='M46,130V194' fill='none' stroke='#6b7a84' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' stroke-dasharray='5 4'/><ellipse cx='46' cy='130' rx='6' ry='6' fill='#e0523f' stroke='#2b3a33' stroke-width='2'/><text x='46' y='112' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>a</text>",
+     46,
+     216
+    ],
+    [
+     "b",
+     "estremo b",
+     "qui f è positiva",
+     "<path d='M306,130V38' fill='none' stroke='#6b7a84' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' stroke-dasharray='5 4'/><ellipse cx='306' cy='130' rx='6' ry='6' fill='#e0523f' stroke='#2b3a33' stroke-width='2'/><text x='306' y='150' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>b</text>",
+     306,
+     170
+    ],
+    [
+     "m",
+     "punto medio",
+     "vale (a + b) : 2 e diventa il nuovo estremo",
+     "<path d='M176,130V142' fill='none' stroke='#6b7a84' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='176' cy='130' rx='7' ry='7' fill='#ffd34d' stroke='#2b3a33' stroke-width='2.2'/><text x='176' y='160' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>m</text><ellipse cx='176' cy='150' rx='14' ry='24' fill='transparent'/>",
+     176,
+     184
+    ],
+    [
+     "z",
+     "zero",
+     "è la soluzione cercata: f vale 0",
+     "<ellipse cx='187' cy='130' rx='0' ry='0' fill='none' stroke='#2b3a33' stroke-width='0'/><path d='M214,92L193,122M202.9,117.1L193,122L194.2,111.1' fill='none' stroke='#4f9a6d' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='206' cy='104' rx='16' ry='20' fill='transparent'/>",
+     240,
+     84
+    ],
+    [
+     "n",
+     "nuovo intervallo",
+     "è la metà in cui il segno cambia",
+     "<path d='M184,130H300' fill='none' stroke='#8cd49a' stroke-width='8' stroke-linejoin='round' stroke-linecap='round' />",
+     250,
+     116
+    ]
+   ]
+  },
+  "newton_it": {
+   "x": "numero di passi",
+   "y": "errore",
+   "p": [
+    [
+     0,
+     98
+    ],
+    [
+     20,
+     50
+    ],
+    [
+     40,
+     25
+    ],
+    [
+     60,
+     13
+    ],
+    [
+     80,
+     7
+    ],
+    [
+     100,
+     4
+    ]
+   ],
+   "c": [
+    [
+     "Bisezione: porta la pallina dove l’errore è <b>la metà</b> di quello iniziale.",
+     14,
+     26,
+     "Ogni passo dimezza l’intervallo: qui l’errore massimo è passato dal valore iniziale alla sua metà."
+    ],
+    [
+     "Porta la pallina dove l’errore è <b>il più piccolo</b>.",
+     84,
+     100,
+     "Con dieci dimezzamenti si divide per 1024, con venti per più di un milione."
+    ]
+   ],
+   "sm": 1,
+   "h": "Leggi l’asse verticale: metà altezza vuol dire metà errore."
+  },
+  "trapezi_it": {
+   "t": "Il metodo dei trapezi",
+   "b": "<path d='M40,210H340M52,222V14' fill='none' stroke='#2b3a33' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><text x='346' y='200' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>x</text>",
+   "p": [
+    [
+     "cu",
+     "funzione",
+     "è la curva di cui si vuole l’area",
+     "<path d='M70,180Q160,160 230,100T320,30' fill='none' stroke='#3a7fc4' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round' />",
+     262,
+     40
+    ],
+    [
+     "tr",
+     "trapezi",
+     "approssimano l’area sotto la curva",
+     "<path d='M70,210V180L153,150V210ZM153,210V150L236,95V210ZM236,210V95L320,30V210Z' fill='#bfe6cb' stroke='#4f9a6d' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' />",
+     196,
+     182
+    ],
+    [
+     "h",
+     "ampiezza h",
+     "vale (b − a) : n",
+     "<path d='M178,226L155,226M164.7,231.3L155,226L164.7,220.7' fill='none' stroke='#c0392b' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><path d='M212,226L234,226M224.3,220.7L234,226L224.3,231.3' fill='none' stroke='#c0392b' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><text x='195' y='226' font-size='15' font-weight='700' fill='#c0392b' text-anchor='middle' dominant-baseline='central'>h</text>",
+     195,
+     200
+    ],
+    [
+     "es",
+     "estremi a e b",
+     "nella formula i loro valori contano la metà",
+     "<text x='70' y='224' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>a</text><text x='320' y='224' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>b</text><ellipse cx='70' cy='224' rx='12' ry='11' fill='transparent'/><ellipse cx='312' cy='224' rx='14' ry='11' fill='transparent'/>",
+     104,
+     150
+    ]
+   ]
+  },
+  "monte_it": {
+   "x": "numero di prove casuali",
+   "y": "errore medio della stima",
+   "p": [
+    [
+     0,
+     96
+    ],
+    [
+     10,
+     62
+    ],
+    [
+     25,
+     40
+    ],
+    [
+     45,
+     28
+    ],
+    [
+     70,
+     21
+    ],
+    [
+     100,
+     17
+    ]
+   ],
+   "c": [
+    [
+     "Porta la pallina dove <b>qualche prova in più</b> riduce molto l’errore.",
+     0,
+     18,
+     "All’inizio si guadagna in fretta."
+    ],
+    [
+     "Porta la pallina dove servono <b>tantissime prove</b> per guadagnare poco.",
+     62,
+     100,
+     "Per dimezzare l’errore servono quattro volte le prove: scende come 1 su radice di n."
+    ]
+   ],
+   "sm": 1,
+   "h": "Guarda la pendenza: quanto scende la curva a ogni passo?"
+  },
+  "esplode_it": {
+   "x": "dimensione n dei dati",
+   "y": "numero di operazioni",
+   "p": [
+    [
+     0,
+     1
+    ],
+    [
+     40,
+     3
+    ],
+    [
+     60,
+     8
+    ],
+    [
+     75,
+     20
+    ],
+    [
+     88,
+     52
+    ],
+    [
+     100,
+     98
+    ]
+   ],
+   "c": [
+    [
+     "Algoritmo O(2ⁿ). Porta la pallina dove il costo è <b>ancora trascurabile</b>.",
+     0,
+     45,
+     "Con n piccolo anche un algoritmo esponenziale sembra veloce: è un’illusione."
+    ],
+    [
+     "Porta la pallina dove <b>aggiungere un solo dato</b> raddoppia un costo già enorme.",
+     80,
+     100,
+     "Un computer due volte più veloce qui guadagna un solo elemento."
+    ]
+   ],
+   "sm": 1,
+   "h": "Esponenziale vuol dire: a ogni passo il doppio."
+  },
+  "turing_it": {
+   "t": "Una macchina di Turing",
+   "b": "",
+   "p": [
+    [
+     "na",
+     "nastro",
+     "è illimitato e diviso in celle",
+     "<rect x='12' y='40' width='42' height='40' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='33.0' y='61.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'></text><rect x='54' y='40' width='42' height='40' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='75.0' y='61.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>1</text><rect x='96' y='40' width='42' height='40' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='117.0' y='61.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>0</text><rect x='138' y='40' width='42' height='40' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='159.0' y='61.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>1</text><rect x='180' y='40' width='42' height='40' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='201.0' y='61.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>1</text><rect x='222' y='40' width='42' height='40' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='243.0' y='61.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'></text><rect x='264' y='40' width='42' height='40' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='285.0' y='61.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'></text><rect x='306' y='40' width='42' height='40' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='327.0' y='61.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'></text>",
+     60,
+     22
+    ],
+    [
+     "te",
+     "testina",
+     "legge e scrive un simbolo alla volta",
+     "<path d='M159,86l16,20h-32Z' fill='#e0523f' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><rect x='143' y='106' width='32' height='16' rx='0' fill='#e0523f' stroke='#2b3a33' stroke-width='2.2'/>",
+     116,
+     104
+    ],
+    [
+     "st",
+     "stato",
+     "è la memoria finita della macchina",
+     "<ellipse cx='159' cy='152' rx='22' ry='22' fill='#ffe07a' stroke='#2b3a33' stroke-width='2.4'/><text x='159' y='153' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>q1</text><path d='M159,122V130' fill='none' stroke='#6b7a84' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />",
+     112,
+     152
+    ],
+    [
+     "re",
+     "tabella delle regole",
+     "dice che cosa scrivere, dove muoversi e in quale stato passare",
+     "<rect x='206' y='104' width='144' height='96' rx='6' fill='#f7f9fa' stroke='#2b3a33' stroke-width='2.2'/><text x='278' y='122' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>leggo → scrivo</text><text x='278' y='146' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>q1, 0 → 1, D, q1</text><text x='278' y='166' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>q1, 1 → 0, D, q1</text><text x='278' y='186' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>q1, _ → fine</text>",
+     278,
+     216
+    ]
+   ]
+  },
+  "nat_it": {
+   "t": "Dalla LAN a Internet con il NAT",
+   "b": "<path d='M94,62H140M94,120H140M94,178H140M216,120H262' fill='none' stroke='#6b7a84' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "pr",
+     "indirizzi privati",
+     "valgono solo dentro la LAN",
+     "<rect x='6' y='44' width='88' height='36' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='50.0' y='63.0' font-size='11' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>192.168.1.10</text><rect x='6' y='102' width='88' height='36' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='50.0' y='121.0' font-size='11' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>192.168.1.11</text><rect x='6' y='160' width='88' height='36' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='50.0' y='179.0' font-size='11' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>192.168.1.12</text>",
+     65.9,
+     214
+    ],
+    [
+     "ro",
+     "router con NAT",
+     "sostituisce l’indirizzo privato con quello pubblico",
+     "<rect x='140' y='44' width='76' height='152' rx='6' fill='#ffe07a' stroke='#2b3a33' stroke-width='2.2'/><text x='178.0' y='121.0' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>router</text>",
+     178,
+     214
+    ],
+    [
+     "pu",
+     "indirizzo pubblico",
+     "è l’unico che si vede da fuori",
+     "<rect x='222' y='78' width='78' height='26' rx='6' fill='#ffb27a' stroke='#2b3a33' stroke-width='2.2'/><text x='261.0' y='92.0' font-size='11' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>203.0.113.9</text>",
+     262,
+     60
+    ],
+    [
+     "in",
+     "Internet",
+     "non conosce i computer della LAN",
+     "<path d='M284,150q-26,0 -22,-20q2,-18 22,-14q8,-18 30,-10q16,4 16,18q20,0 18,14q-2,12 -18,12Z' fill='#fff' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><text x='306' y='134' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Internet</text>",
+     306,
+     172
+    ]
+   ]
+  },
+  "http_it": {
+   "t": "Una richiesta HTTP",
+   "b": "",
+   "p": [
+    [
+     "cl",
+     "client",
+     "chiede la pagina",
+     "<rect x='8' y='60' width='78' height='100' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='47' y='102' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>brow-</text><text x='47' y='120' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>ser</text>",
+     47,
+     44
+    ],
+    [
+     "se",
+     "server",
+     "cerca la pagina e la invia",
+     "<rect x='274' y='60' width='78' height='100' rx='6' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/><text x='313.0' y='111.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>server</text>",
+     313,
+     44
+    ],
+    [
+     "rq",
+     "richiesta",
+     "contiene il metodo e il percorso",
+     "<path d='M92,84L266,84M256.3,78.7L266,84L256.3,89.3' fill='none' stroke='#3a7fc4' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><text x='180' y='66' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>GET /ricette.html</text><ellipse cx='180' cy='76' rx='84' ry='18' fill='transparent'/>",
+     180,
+     40
+    ],
+    [
+     "rp",
+     "risposta",
+     "contiene un codice di stato e il contenuto",
+     "<path d='M268,136L94,136M103.7,141.3L94,136L103.7,130.7' fill='none' stroke='#4f9a6d' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><text x='180' y='156' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>200 OK  +  HTML</text><ellipse cx='180' cy='146' rx='84' ry='18' fill='transparent'/>",
+     180,
+     184
+    ]
+   ]
+  },
+  "triade_it": {
+   "t": "I tre obiettivi della sicurezza",
+   "b": "<path d='M180,40L80,190H280Z' fill='none' stroke='#6b7a84' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "r",
+     "riservatezza",
+     "legge solo chi è autorizzato",
+     "<ellipse cx='180' cy='44' rx='34' ry='34' fill='#a9cdf0' stroke='#2b3a33' stroke-width='2.6'/><path d='M170,42v-8q0,-10 10,-10t10,10v8' fill='none' stroke='#2b3a33' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round' /><rect x='165' y='42' width='30' height='22' rx='3' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/>",
+     272,
+     44
+    ],
+    [
+     "i",
+     "integrità",
+     "nessuno modifica i dati di nascosto",
+     "<ellipse cx='80' cy='186' rx='34' ry='34' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.6'/><path d='M64,186l12,13 22,-26' fill='none' stroke='#2b3a33' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />",
+     80,
+     140
+    ],
+    [
+     "d",
+     "disponibilità",
+     "i dati ci sono quando servono",
+     "<ellipse cx='280' cy='186' rx='34' ry='34' fill='#ffe07a' stroke='#2b3a33' stroke-width='2.6'/><ellipse cx='280' cy='186' rx='18' ry='18' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/><path d='M280,174V186L289,192' fill='none' stroke='#2b3a33' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />",
+     280,
+     140
+    ]
+   ]
+  },
+  "phishing_it": {
+   "t": "Un’e-mail di phishing",
+   "b": "<rect x='10' y='8' width='340' height='224' rx='8' fill='#fff' stroke='#2b3a33' stroke-width='2.6'/>",
+   "p": [
+    [
+     "sen",
+     "mittente sospetto",
+     "non usa il dominio della vera banca",
+     "<rect x='18' y='16' width='324' height='28' rx='5' fill='#eef2f4' stroke='#2b3a33' stroke-width='1.6'/><text x='26' y='31' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>Da: TuaBanca &lt;aiuto@tuabnca-88.biz&gt;</text>",
+     294.1,
+     54
+    ],
+    [
+     "hey",
+     "saluto generico",
+     "va bene per migliaia di persone",
+     "<text x='28' y='70' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='start' dominant-baseline='central'>Gentile cliente,</text><rect x='20' y='58' width='140' height='24' fill='transparent'/>",
+     200,
+     72
+    ],
+    [
+     "urg",
+     "falsa urgenza",
+     "vuole farti agire senza pensare",
+     "<rect x='20' y='88' width='320' height='32' rx='5' fill='#fbe0da' stroke='#c94b2f' stroke-width='2'/><text x='180' y='105' font-size='17' font-weight='700' fill='#a3341c' text-anchor='middle' dominant-baseline='central'>Agisci ORA o chiudiamo il conto!</text>",
+     304,
+     82
+    ],
+    [
+     "lin",
+     "link ingannevole",
+     "porta a una copia del sito",
+     "<text x='28' y='142' font-size='17' font-weight='700' fill='#1a5ca3' text-anchor='start' dominant-baseline='central'>Clicca qui per accedere</text><path d='M28,152H176' fill='none' stroke='#1a5ca3' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><rect x='20' y='128' width='164' height='28' fill='transparent'/>",
+     256,
+     144
+    ],
+    [
+     "ask",
+     "richiesta della password",
+     "una banca non la fa mai per e-mail",
+     "<rect x='20' y='162' width='206' height='26' rx='5' fill='#fff1d9' stroke='#d1800f' stroke-width='1.8'/><text x='28' y='176' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='start' dominant-baseline='central'>Inviaci la tua password</text>",
+     268.2,
+     176
+    ],
+    [
+     "att",
+     "doppia estensione",
+     "nasconde un programma dietro una fattura",
+     "<rect x='20' y='196' width='150' height='28' rx='5' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2'/><text x='30' y='211' font-size='14' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>fattura.pdf.exe</text>",
+     216,
+     212
+    ]
+   ]
+  },
+  "forza_it": {
+   "x": "lunghezza della password",
+   "y": "tempo per provarle tutte",
+   "p": [
+    [
+     0,
+     2
+    ],
+    [
+     30,
+     3
+    ],
+    [
+     50,
+     6
+    ],
+    [
+     65,
+     14
+    ],
+    [
+     78,
+     32
+    ],
+    [
+     90,
+     66
+    ],
+    [
+     100,
+     98
+    ]
+   ],
+   "c": [
+    [
+     "Porta la pallina dove un carattere in più <b>non cambia quasi niente</b>.",
+     0,
+     45,
+     "Le password corte si provano tutte in un attimo."
+    ],
+    [
+     "Porta la pallina dove un carattere in più <b>allunga moltissimo</b> l’attacco.",
+     72,
+     100,
+     "Ogni carattere moltiplica le combinazioni: conta più la lunghezza di un simbolo strano."
+    ]
+   ],
+   "sm": 1,
+   "h": "Dove la curva è quasi piatta? Dove s’impenna?"
+  }
+ }
+}

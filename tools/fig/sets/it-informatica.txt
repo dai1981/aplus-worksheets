@@ -1,0 +1,173 @@
+# Italia, informatica: liceo scientifico opzione scienze applicate (Indicazioni nazionali, DM 211/2010: AC, SO, DE, RC, IS, CS, BD, AL). Python come linguaggio.
+[prima-liceo]
+architettura-del-computer | | lmc
+ spot neumann_it
+ spot interno_it
+ order Il ciclo della CPU, un’istruzione dopo l’altra: | leggere nel PC l’indirizzo > prelevare l’istruzione (fetch) > decodificarla (decode) > eseguirla (execute) > passare alla successiva
+ sort Che cosa resta dopo aver spento il computer? | resta = i file sull’SSD; il BIOS nella ROM; le foto sulla chiavetta | sparisce = il testo non ancora salvato; i programmi aperti nella RAM; il contenuto dei registri
+ fm Una CPU ha un clock di {g} GHz. Quanti miliardi di cicli fa in {t} secondi? | g = 2,2.5,3,3.5,4 | t = 2..5/1 | x = miliardi di cicli; 0; 22; 0.5; | f = g*t | k = {g} GHz = {g} miliardi al secondo; {t} s | e = {g} × {t} = {x} miliardi.
+sistema-operativo-e-file | | parts
+ spot cartelle_it
+ spot processi_it
+ order Dal contenitore più grande al più piccolo: ricostruisci il percorso. | C: > Utenti > marta > Documenti > relazione.odt
+ sort Sistema operativo o applicazione? | sistema operativo = Linux; Android; Windows; macOS | applicazione = un browser; LibreOffice Writer; un editor di foto
+ pick Quali compiti {g}? | svolge il sistema operativo = dividere la CPU tra i programmi; gestire i permessi dei file; parlare con le periferiche tramite i driver | -svolge un’applicazione = ritagliare una foto; calcolare una media in tabella; correggere l’ortografia
+ tree Il codice sorgente è pubblico? | Puoi modificarlo e ridistribuirlo? | Lo puoi usare gratis? | software libero o open source; codice visibile ma con limiti; freeware; software proprietario a pagamento
+sistema-binario-ed-esadecimale | bin:5 bin:8 hx:dec hx:bin | bits
+ order Convertire 26 in binario con le divisioni. | 26 : 2 = 13 resto 0 > 13 : 2 = 6 resto 1 > 6 : 2 = 3 resto 0 > 3 : 2 = 1 resto 1 > 1 : 2 = 0 resto 1 | !Si leggono i resti dall’ultimo al primo: 11010.
+ fm Qual è il numero più grande che si scrive con {n} bit? | n = 2..8/1 | x = numero; 0; 260; 1; | f = Math.pow(2,n)-1 | k = {n} bit, tutti a 1 | e = 2 alla {n}, meno 1: {x}.
+codifica-di-testo-immagini-e-suoni | px:5 px:6:r | pixels
+ spot utf_it
+ spot bitmap_it
+ fm Una foto di {w} × {a} pixel usa 3 byte per pixel. Quanti <b>MB</b> occupa senza compressione? | w = 1000,2000,3000,4000 | a = 1000,2000,3000 | x = MB; 0; 40; 0.5; MB | f = w*a*3/1000000 | k = {w} × {a}; 3 byte | e = {w} × {a} × 3 byte = {x} MB.
+ fm Audio stereo: 44 100 campioni al secondo, 2 byte, 2 canali: circa 176 kB al secondo. Quanti <b>MB</b> per {s} secondi? | s = 10,20,30,60,120,180 | x = MB; 0; 36; 0.2; MB | f = Math.round(s*0.1764*5)/5 | k = {s} s; 0,176 MB al secondo | e = {s} × 0,176: circa {x} MB.
+ sort La compressione perde dettagli? | no, lossless = PNG; ZIP; FLAC | sì, lossy = JPEG; MP3; il video H.264
+foglio-elettronico | sh:cell sh:range sh:max sh:rel sh:abs | cells
+ spot foglio_it
+ pick Quali celle contengono una formula {g}? | corretta = =A1+A2; =SOMMA(B1:B9); =MEDIA(C2:C5) | -sbagliata = SOMMA(B1:B9); =1A+2A; =MEDIA C2:C5
+ sort Quale grafico scegli? | a linee = la temperatura ora per ora; il prezzo del gas in un anno; il peso di un cucciolo | a torta = i voti di un’elezione in percentuale; come dividi la paghetta; le lingue parlate in classe
+ fm In C2 c’è =B2*(1+$D$1). B2 vale {b} e D1 vale {p} %. Che cosa mostra C2? | b = 50,100,200,300 | p = 4,10,22 | x = euro; 0; 380; 1; € | f = b*(100+p)/100 | k = {b}; + {p} % | e = {b} + {b*p/100} = {x}. Il $ tiene fermo D1 quando copi.
+algoritmi-e-diagrammi-di-flusso | fl rob:end:4 rob:bug:4 | tree
+ spot flusso_it
+ line Cambiare una lampadina: quale passo è <b>fuori posto</b>? => prendere la lampadina nuova ¶ *svitare quella vecchia ¶ spegnere l’interruttore ¶ avvitare quella nuova ¶ accendere e controllare ! Prima si toglie la corrente, poi si svita. | Algoritmo di Euclide per il MCD: quale riga è <b>sbagliata</b>? => leggi a e b ¶ finché b è diverso da 0 ¶   r = resto di a : b ¶   *a = r ¶   b = r ¶ scrivi a ! Deve essere a = b, e poi b = r.
+ tree Il numero è divisibile per 3? | È divisibile anche per 5? | È divisibile per 5? | scrivi FizzBuzz; scrivi Fizz; scrivi Buzz; scrivi il numero
+ sort Istruzione adatta a un algoritmo? | sì, è precisa = somma 1 a n; se n > 10 fermati; leggi un numero intero | no, è ambigua = aspetta un po’; scegli un numero bello; aggiungi quanto basta
+ order Algoritmo di Euclide per MCD(48; 18): | 48 : 18, resto 12 > 18 : 12, resto 6 > 12 : 6, resto 0 > il MCD è 6
+primi-programmi-in-python | cd:py:seq cd:py:if cd:py:div | trace
+ spot editor_it
+ line Questo programma non parte. In quale riga c’è l’<b>errore di sintassi</b>? => eta = int(input()) ¶ *if eta >= 18 ¶     print("maggiorenne") ¶ else: ¶     print("minorenne") ! Mancano i due punti alla fine dell’if. | L’utente scrive 7 e il programma stampa 77. Quale riga va corretta? => *n = input() ¶ doppio = n + n ¶ print(doppio) ! input() dà una stringa e + le unisce. Serve int(input()).
+ sort Di che tipo è il valore? | str = "12"; input(); "3" + "4" | int = 7 // 2; len("casa"); int("5") | !input() è sempre una stringa, anche se scrivi un numero.
+ fm Che cosa stampa print({a} % {b})? | a = 11..40/1 | b = 3..9/1 | x = resto; 0; 8; 1; | f = a%b | k = {a}; {b} | e = {a} diviso {b} dà quoziente {(a-a%b)/b} e resto {x}.
+[seconda-liceo]
+cicli-in-python | cd:py:for cd:py:fl vl:rng:py | trace
+ line Il programma non finisce mai. Quale riga è <b>sbagliata</b>? => n = 10 ¶ while n > 0: ¶     print(n) ¶     *n = n + 1 ¶ print("via!") ! n si allontana da 0. Serve n = n − 1.
+ sort for o while? | for: so quante volte = stampare la tabellina del 7; sommare 20 voti; disegnare un esagono | while: finché serve = chiedere la password finché è giusta; dividere per 2 finché si arriva a 1; giocare finché ci sono vite
+ fm Il ciclo esterno fa {a} giri, quello interno {b}. Quante volte si esegue l’istruzione interna? | a = 2..9/1 | b = 2..9/1 | x = volte; 0; 85; 1; | f = a*b | k = {a} giri esterni; {b} interni | e = {a} × {b} = {x}.
+liste-e-stringhe | ix:py ix:py:neg ix:py:sl cd:py:list | list
+ line t = [6, 2, 9]. Quale riga provoca un <b>IndexError</b>? => print(t[0]) ¶ print(t[-1]) ¶ *print(t[3]) ¶ print(t[len(t) - 1]) ! Gli indici arrivano a 2: t[3] non esiste.
+ order t parte vuota. In che ordine sono gli elementi dopo append("b"), append("d"), insert(0, "a"), insert(2, "c")? | "a" > "b" > "c" > "d"
+ sort Funziona su una stringa s = "roma"? | sì = s[0]; len(s); s[1:3]; "om" in s | no, dà errore = s[0] = "R"; s.append("!"); s[4]
+funzioni-in-python | cd:py:fn cd:py:fl | trace
+ spot funzione_it
+ line Il programma stampa None. Quale riga va cambiata? => def doppio(x): ¶     *print(2 * x) ¶ r = doppio(5) ¶ print(r) ! La funzione deve <b>restituire</b> il valore: return 2 * x.
+ fm f(x) = {a}·x + {b}. Quanto vale f(f({n}))? | a = 2,3 | b = 0..5/1 | n = 0..4/1 | x = valore; 0; 60; 1; | f = a*(a*n+b)+b | k = {a}x + {b}; due volte | e = f({n}) = {a*n+b}, poi {a} × {a*n+b} + {b} = {x}.
+ sort Dove esiste la variabile? | solo dentro la funzione (locale) = un parametro; una variabile creata nel corpo; il contatore di un for interno | in tutto il programma (globale) = una costante scritta in cima al file; una lista creata fuori da ogni def; una variabile letta all’inizio con input()
+logica-booleana-e-porte-logiche | gt:1 gt:2 gt:x tt:g:2 tt:g:x | logic
+ spot semisom_it
+ fm Quante righe ha la tabella di verità di un’espressione con {n} ingressi? | n = 2..7/1 | x = righe; 0; 130; 2; | f = Math.pow(2,n) | k = {n} ingressi; ognuno vale 0 o 1 | e = 2 alla {n} = {x}.
+ sort Per De Morgan, a che cosa equivale not (piove and tira vento)? | equivalente = non piove or non tira vento; almeno una delle due non succede; not piove or not tira vento | diverso = non piove and non tira vento; piove or tira vento; non succede nessuna delle due
+ pick x = 6. Quali condizioni sono {g}? | vere = x > 5 and x < 10; x == 6 or x == 0; not x > 7 | false = x > 5 and x > 10; x < 5 or x > 7; not x == 6
+internet-e-il-web | pk nw:reach | network:send
+ spot http_it
+ spot pagina_it
+ spot url_it
+ order Digiti www.lago.test e premi Invio: | il browser chiede l’indirizzo al DNS > il DNS risponde con l’IP > il browser manda la richiesta HTTP > il server risponde con l’HTML > il browser disegna la pagina
+ sort HTML o CSS? | HTML: il contenuto = il titolo h1; l’attributo href; un elenco ul; il tag img | CSS: l’aspetto = color: navy; margin: 1em; font-size: 18px
+problemi-e-algoritmi-con-python | cd:py:list cd:py:fl vl:rnd:py | trace
+ order Trovare il massimo di una lista: | prendere il primo elemento come massimo > passare all’elemento seguente > se è maggiore, sostituire il massimo > ripetere fino alla fine > restituire il massimo
+ line La funzione deve trovare il massimo, ma con [−4, −9, −2] risponde 0. Quale riga è <b>sbagliata</b>? => def massimo(t): ¶     *m = 0 ¶     for x in t: ¶         if x > m: ¶             m = x ¶     return m ! Con numeri tutti negativi 0 è più grande di tutti. Serve m = t[0].
+ sort Che tipo di prova è per una funzione media(voti)? | caso normale = [6, 7, 8]; [5.5, 9]; [4, 10, 6, 8] | caso limite o errato = []; [10]; ["sette", 8]
+ tree Il problema ripete lo stesso passo? | Sai quante volte? | Ci sono casi diversi? | ciclo for; ciclo while; if / elif / else; semplice sequenza
+[terza-liceo]
+algoritmi-di-ordinamento | srt:bub:5 srt:ins:6 srt:sel:6 | sorting
+ cv ordina_it
+ fm L’ordinamento per selezione confronta tutte le coppie. Quanti confronti per {n} elementi? | n = 3..12/1 | x = confronti; 0; 70; 1; | f = n*(n-1)/2 | k = {n-1} + … + 1 | e = {n} × {n-1} : 2 = {x}.
+ line Dopo ogni passata del bubble sort, che cosa è <b>sicuramente</b> vero? => la lista è ordinata ¶ il minimo è in testa ¶ *il massimo rimasto è al suo posto ¶ metà lista è a posto ! Il massimo viene spinto in fondo, scambio dopo scambio.
+ sort Lista già ordinata di 1000 elementi: chi se ne accorge? | finisce subito, circa 1000 confronti = inserimento; bubble sort con controllo degli scambi; un ciclo che controlla solo le coppie vicine | fa comunque tutto il lavoro = selezione; bubble sort senza controllo; selezione del massimo
+ricerca-e-complessita | bs:7 bs:15 | search
+ cv cerca_it
+ fm Al massimo quanti valori guarda la ricerca binaria in una lista ordinata di {n} elementi? | n = 1,3,7,15,31,63,127,255 | x = valori; 0; 10; 1; | f = Math.round(Math.log(n+1)/Math.log(2)) | k = {n} elementi; ogni volta metà | e = Servono {x} dimezzamenti per esaurire la lista.
+ sort Raddoppiando n, il tempo… | cresce pochissimo o niente = leggere t[0]; ricerca binaria; guardare la lunghezza di una lista | raddoppia o più = sommare tutti gli elementi; confrontare tutte le coppie; ricerca sequenziale
+ order Dal più veloce al più lento per n grande: | O(1) > O(log n) > O(n) > O(n log n) > O(n²)
+dizionari-tuple-e-matrici | ix:py:2 | list:grid
+ line scorte = {"viti": 40, "dadi": 25}. Quale riga provoca un <b>KeyError</b>? => scorte["viti"] = 38 ¶ scorte["bulloni"] = 10 ¶ print(scorte.get("chiodi", 0)) ¶ *print(scorte["chiodi"]) ! Leggere con [ ] una chiave assente dà errore; get restituisce il valore di riserva.
+ sort Può essere la chiave di un dizionario? | sì, è immutabile = "Roma"; 42; (45.4, 9.2) | no, è modificabile = [1, 2]; {"a": 1}; un set
+ pick Quali dati stanno meglio in {g}? | un dizionario = il prezzo di ogni prodotto; il voto di ogni studente; la capitale di ogni Stato | -una lista = le temperature in ordine d’ora; i giri di pista di un pilota; le parole di una frase
+ fm Una matrice ha {r} righe e {c} colonne. Quanti elementi visitano due cicli annidati? | r = 2..9/1 | c = 2..9/1 | x = elementi; 0; 85; 1; | f = r*c | k = {r} righe; {c} colonne | e = {r} × {c} = {x}.
+ricorsione | cd:py:rec | trace
+ spot pilachiamate_it
+ line Questa funzione non si ferma mai. Quale riga è <b>sbagliata</b>? => def conta(n): ¶     if n == 0: ¶         return 0 ¶     *return 1 + conta(n) ! L’argomento deve avvicinarsi al caso base: conta(n − 1).
+ fm Torri di Hanoi con {n} dischi. Quante mosse servono come minimo? | n = 1..7/1 | x = mosse; 0; 130; 1; | f = Math.pow(2,n)-1 | k = {n} dischi; mosse(n) = 2 · mosse(n − 1) + 1 | e = 2 alla {n}, meno 1: {x}.
+ order In che ordine arrivano i risultati di fatt(3)? | fatt(0) restituisce 1 > fatt(1) restituisce 1 > fatt(2) restituisce 2 > fatt(3) restituisce 6
+reti-e-protocolli | mask:AND nw:cut pk | network
+ spot livelli_it
+ spot pacchetto_it
+ spot lanscuola_it
+ fm Quanti host si possono indirizzare in una rete /{p}? | p = 24,25,26,27,28,29,30 | x = host; 0; 260; 2; | f = Math.pow(2,32-p)-2 | k = {32-p} bit per gli host | e = 2 alla {32-p}, meno 2 (rete e broadcast): {x}.
+ fm Quanti secondi servono per scaricare {m} MB a {d} Mbit/s? | m = 10,20,25,50,100 | d = 10,20,40,50,100 | x = s; 0; 85; 1; s | f = m*8/d | k = {m} MB = {8*m} Mbit | e = {8*m} : {d} = {x} s. Attenzione: 1 byte = 8 bit.
+ sort TCP o UDP? | TCP: niente deve andare perso = una pagina web; un’e-mail; il download di un file | UDP: conta la rapidità = una videochiamata; un videogioco online; la richiesta al DNS
+numeri-con-segno-e-virgola-mobile | bin:8:tc badd:8:of | bits:neg
+ spot ieee_it
+ order Scrivere −20 in complemento a 2 su 8 bit. | scrivere 20: 00010100 > invertire i bit: 11101011 > aggiungere 1 > si ottiene 11101100
+ fm Con {n} bit in complemento a 2, qual è il numero più grande? | n = 4..9/1 | x = numero; 0; 260; 1; | f = Math.pow(2,n-1)-1 | k = {n} bit; uno è il segno | e = 2 alla {n-1}, meno 1: {x}.
+ sort Ha una scrittura binaria finita? | sì = 0,5; 0,75; 3,125 | no, solo approssimata = 0,1; 0,2; 1/3
+[quarta-liceo]
+programmazione-a-oggetti | cd:py:fn | parts
+ spot conto_it
+ spot eredita_it
+ line c = Conto(80). Quale riga <b>modifica</b> il saldo? => print(c.saldo) ¶ d = Conto(20) ¶ *c.versa(30) ¶ x = c.saldo ! Il metodo versa agisce sull’attributo di c. | Quale riga del metodo è <b>sbagliata</b>? => class Conto: ¶     def __init__(self, s): ¶         *saldo = s ¶     def leggi(self): ¶         return self.saldo ! Senza self. si crea una variabile locale che sparisce subito.
+ sort Attributo o metodo di una classe Lampada? | attributo: uno stato = colore; potenza; accesa | metodo: un’azione = accendi(); spegni(); cambia_colore(c)
+pile-code-e-alberi | stk:st stk:q bt:in bt:pre bt:post bt:add | stack
+ spot albero_it
+ spot concatenata_it
+ sort Pila o coda? | pila (LIFO) = il tasto Annulla; le chiamate di funzione; il pulsante Indietro del browser | coda (FIFO) = i documenti da stampare; i clienti al telefono; i pacchetti in un router
+ fm Un albero con la sola radice ha altezza 1. Quanti nodi al massimo ha un albero binario di altezza {a}? | a = 1..7/1 | x = nodi; 0; 130; 1; | f = Math.pow(2,a)-1 | k = livelli pieni: 1, 2, 4… | e = 2 alla {a}, meno 1: {x}.
+basi-di-dati-e-modello-e-r | db:w:1 db:w:and db:w:or | parts
+ spot er_it
+ spot relazioni_it
+ sort Uno a molti o molti a molti? | uno a molti = madre – figli; classe – studenti; regione – comuni | molti a molti = attori – film; studenti – corsi; ricette – ingredienti
+ order Dal problema alla base di dati: | intervistare chi userà i dati > disegnare lo schema E-R > tradurlo in tabelle > creare le tabelle nel DBMS > inserire i dati
+ line Il DBMS rifiuta una di queste operazioni. Quale? L’autore 9 esiste, il 12 no. => aggiungere il libro 4 dell’autore 9 ¶ cambiare il titolo del libro 2 ¶ *aggiungere il libro 5 dell’autore 12 ¶ cancellare il libro 3 ! La chiave esterna deve puntare a una riga che esiste: è l’integrità referenziale.
+linguaggio-sql | db:sql:1 db:sql:and db:sql:or | parts
+ spot relazioni_it
+ order Metti in ordine le clausole. | SELECT classe, COUNT(*) > FROM Studente > WHERE anno = 2025 > GROUP BY classe > HAVING COUNT(*) >= 20 > ORDER BY classe
+ line Quale riga realizza il <b>join</b>? => SELECT titolo, nome ¶ FROM Libro ¶ *JOIN Autore ON Libro.id_aut = Autore.id ¶ WHERE nome = 'Ferri'; ! Collega ogni chiave esterna alla chiave primaria corrispondente. | Vuoi alzare di 1 il prezzo del solo prodotto 7. Quale riga <b>manca o è pericolosa</b>? => UPDATE Prodotto ¶ SET prezzo = prezzo + 1 ¶ *; ! Senza WHERE id = 7 cambiano tutti i prodotti.
+ sort Quale funzione? | COUNT = quanti studenti ha la 4B?; quante prenotazioni oggi?; quanti film senza voto? | AVG = qual è l’età media?; quanto si spende in media?; il voto medio di Fisica? | !COUNT conta le righe, AVG fa la media dei valori.
+sicurezza-e-crittografia | cz:s cz:crack mask:XOR | wheel
+ spot firma_it
+ cv forza_it
+ sort Anna scrive a Bruno con la crittografia asimmetrica. Quale chiave di Bruno? | la chiave pubblica = cifra il messaggio per Bruno; si può mettere sul sito; la conoscono tutti | la chiave privata = decifra il messaggio; non esce mai dal suo computer; serve a Bruno per firmare
+ fm Una password usa {q} simboli possibili ed è lunga 2. Quante password diverse esistono? | q = 10,26,36,52,62 | x = password; 0; 4000; 1; | f = q*q | k = {q} scelte; due posti | e = {q} × {q} = {x}.
+ order Come nasce la connessione HTTPS: | il browser chiede un collegamento sicuro > il server manda il certificato con la chiave pubblica > il browser controlla il certificato > i due concordano una chiave simmetrica > i dati viaggiano cifrati
+merge-sort-e-divide-et-impera | bs:15 | parts
+ spot fusione_it
+ cv ordina_it
+ fm Una lista di {n} elementi si divide a metà più volte. Quanti livelli di divisione servono per arrivare a liste di un elemento? | n = 2,4,8,16,32,64,128 | x = livelli; 0; 9; 1; | f = Math.round(Math.log(n)/Math.log(2)) | k = {n} elementi | e = {n} si dimezza {x} volte prima di arrivare a 1.
+ line Si fondono [1, 6] e [4, 5]. Quale riga mostra il risultato dopo <b>due</b> confronti? => [1] ¶ *[1, 4] ¶ [1, 6, 4] ¶ [1, 4, 5, 6] ! 1 < 4: esce 1. Poi 4 < 6: esce 4.
+ sort È divide et impera? | sì = merge sort; quicksort; ricerca binaria | no = selezione; ricerca sequenziale; bubble sort
+[quinta-liceo]
+calcolo-numerico | cd:py:fl cd:py:div | trace
+ spot bisez_it
+ cv newton_it
+ fm Bisezione su un intervallo lungo {l}. Quanto è lungo dopo {n} passi? | l = 1,2,4,8 | n = 1..4/1 | x = lunghezza; 0; 4; 0.0625; | f = l/Math.pow(2,n) | k = {l}; si dimezza {n} volte | e = {l} diviso 2 alla {n}: {x}.
+ fm Newton per radice di {a}: x₁ = (x₀ + {a} : x₀) : 2. Con x₀ = {b}, quanto vale x₁? | a = 4,8,12,16,20 | b = 2,4 | x = x₁; 0; 7; 0.5; | f = (b+a/b)/2 | k = x₀ = {b}; {a} : {b} = {a/b} | e = ({b} + {a/b}) : 2 = {x}. | no = b*b==a
+ sort Errore di arrotondamento o di troncamento? | arrotondamento: cifre finite = 0,1 + 0,2 non dà 0,3; sottrarre due numeri quasi uguali; salvare 1/3 in un float | troncamento: metodo interrotto = fermare Newton dopo 5 passi; sommare solo 10 termini di una serie; usare pochi trapezi
+integrazione-numerica-e-simulazione | vl:rnd:py | random
+ spot trapezi_it
+ cv monte_it
+ fm Monte Carlo per π: su 1000 punti nel quadrato, {d} cadono nel cerchio inscritto. Quale stima si ottiene (4 · dentro : totale)? | d = 760,775,780,785,790,800 | x = stima di π; 3; 3.3; 0.02; | f = 4*d/1000 | k = {d} dentro; 1000 in tutto | e = 4 × {d} : 1000 = {x}.
+ order Stimare un’area con il metodo Monte Carlo: | scegliere un rettangolo di area nota > generare un punto a caso nel rettangolo > controllare se cade sotto la curva > ripetere migliaia di volte > moltiplicare l’area per la frazione dei punti dentro
+ line I trapezi danno un risultato troppo grande. Quale riga è <b>sbagliata</b>? => h = (b - a) / n ¶ *s = f(a) + f(b) ¶ for i in range(1, n): ¶     s = s + f(a + i * h) ¶ print(s * h) ! Gli estremi contano la metà: (f(a) + f(b)) / 2.
+complessita-computazionale | bs:15 | search:grow
+ cv esplode_it
+ fm Un algoritmo O(n²) impiega 1 s con 1000 dati. Quanti secondi con {q} volte i dati? | q = 2..9/1 | x = s; 0; 85; 1; s | f = q*q | k = dati × {q} | e = {q} × {q} = {x} s.
+ sort Trattabile o intrattabile per n grande? | tempo polinomiale = ordinare una lista; cammino minimo in un grafo; moltiplicare due matrici | solo algoritmi esponenziali noti = visitare tutte le città col percorso più breve; colorare una mappa qualsiasi con 3 colori; provare tutti i sottoinsiemi
+ line Quanto costa questo codice? => for i in range(n): ¶     for j in range(n): ¶         *conta += 1 ¶ print(conta) ! Tocca la riga che si esegue <b>più volte</b>: n × n volte, quindi O(n²).
+teoria-della-computazione | fsm:3 fsm:4 | machine
+ spot turing_it
+ order La dimostrazione di Turing sulla fermata: | supporre che esista un programma «si_ferma» > costruire un programma che fa il contrario della sua risposta > dargli in pasto il proprio codice > ottenere una contraddizione > concludere che «si_ferma» non può esistere
+ sort Un algoritmo può sempre rispondere? | sì, decidibile = questo numero è primo?; questa lista è ordinata?; questa parola ha un numero pari di 1? | no, indecidibile = questo programma si fermerà?; questi due programmi fanno la stessa cosa?; questo programma stamperà mai 42?
+ line Regola: su 0 scrivi 1 e vai a destra; su 1 scrivi 0 e vai a destra. Quale nastro resta partendo da 1001? => 1001 ¶ *0110 ¶ 0000 ¶ 1110 ! Ogni simbolo viene invertito.
+servizi-di-rete | nw:route nw:reach | network
+ spot nat_it
+ spot http_it
+ sort Quale servizio risolve il problema? | DNS = conosco il nome ma non l’indirizzo; www.liceo.test non si apre ma l’IP sì; il sito ha cambiato server | DHCP = il portatile nuovo non ha un indirizzo; due computer hanno lo stesso IP assegnato a mano; ogni ospite va configurato a mano
+ order Un portatile entra nella rete con il DHCP: | chiede «c’è un server DHCP?» in broadcast > il server offre un indirizzo libero > il portatile lo richiede > il server conferma e segna la scadenza
+ sort Si può raggiungere direttamente da Internet? | sì, indirizzo pubblico = 8.8.8.8; 151.3.20.7; 93.62.1.4 | no, indirizzo privato = 192.168.0.12; 10.4.0.9; 172.16.5.1
+sicurezza-delle-reti | cz:crack | tree
+ spot triade_it
+ spot phishing_it
+ cv forza_it
+ sort Che cosa viene colpito? | riservatezza = un’e-mail letta da estranei; un archivio di password pubblicato; una chat copiata da uno spyware | disponibilità = un sito bloccato da un attacco DoS; file cifrati da un ransomware; un server spento da un allagamento
+ tree Hai cliccato sul link? | Hai scritto la password? | L’e-mail è arrivata sulla posta della scuola? | cambia subito la password e avvisa la banca; chiudi la pagina e fai una scansione; segnalala a chi gestisce la rete; cancellala
+ fm Un PIN ha {n} cifre. Quante combinazioni deve provare al massimo un attacco a forza bruta? | n = 2,3,4 | x = combinazioni; 0; 10000; 100; | f = Math.pow(10,n) | k = {n} cifre; 10 scelte ciascuna | e = 10 alla {n} = {x}.
