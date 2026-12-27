@@ -53,6 +53,7 @@ Format
   !posee !potence !barres !compar !file !graine !tableau = French classroom, see guide_fr.py; in fr/ write 1 000, 2,5, « … », a space before : ; ? !
   !suma !resta !por !caja !panel !regletas !escalera !tramos !valor !barras !compara = Spanish classroom, see guide_es.py; in es/ write 4536, 12 345, 2,5, 12 : 3, « … »
   !armada !chave !dourado !qvl !reais !folhinha !malha !linha !barrinhas !lado = Brazilian classroom, see guide_br.py; in br/ write 4.536, 2,5, 12 ÷ 3, R$ 3,50, 25%, « … »
+  !cuenta !galera !pesos !maya !papel !mes !canastas !tira !lugar = Mexican classroom, see guide_mx.py; in mx/ write 4 536, 2.5, 12 ÷ 3, $3.50, “ … ”
   !colonna !divisione !abaco !scala !regoli !linea !tabella !barre !confronta = Italian classroom, see guide_it.py; in it/ write 4536, 12 000, 2,5, 12 : 3, 3,50 €, P(3; 5), « … »
   !mark !steps, "> text to read" with ==highlight== ~~second highlight~~: for language, see guide_ela.py
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
@@ -759,6 +760,8 @@ FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_ph.FIG.ite
 import guide_eu
 import guide_fr, guide_es, guide_br, guide_it
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_it.FIG.items()})
+import guide_mx
+FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_mx.FIG.items()})
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_es.FIG.items()})
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_br.FIG.items()})
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_fr.FIG.items()})
@@ -858,7 +861,7 @@ def apply(u, unit_json):
     p = path_of(unit_json)
     if os.path.exists(p):
         src = open(p, encoding="utf-8").read()
-        h = guide_au.tidy(render(src), u.get("country")) if u.get("country", "")[:3] in ("au", "ca-", "nz", "sg") else guide_za.tidy(render(src)) if u.get("country") == "za" else guide_eu.tidy(render(src), u["country"]) if u.get("country", "") + "/" in guide_eu.EU else render(src)
+        h = guide_au.tidy(render(src), u.get("country")) if u.get("country", "")[:3] in ("au", "ca-", "nz", "sg") else guide_za.tidy(render(src)) if u.get("country") == "za" else guide_mx.tidy(render(src)) if u.get("country") == "mx" else guide_eu.tidy(render(src), u["country"]) if u.get("country", "") + "/" in guide_eu.EU else render(src)
         u["body_html"] = h if src.startswith("!replace") else u.get("body_html", "") + h
     return u
 
@@ -940,6 +943,8 @@ def check():
             src = guide_au.join(src)
         if rel.startswith("za/"):
             src = guide_za.join(src)
+        if rel.startswith("mx/"):
+            src = guide_mx.join(src)
         if rel.startswith(guide_eu.EU):
             src = guide_eu.join(guide_br.join(src) if rel[:3] == "br/" else src)
         try:
