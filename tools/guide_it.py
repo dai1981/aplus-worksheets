@@ -70,5 +70,5 @@ def piatti(a, cap, fig):
 
 
 FIG = {"mese": mese, "piatti": piatti, "colonna": colonna, "divisione": S.caja, "abaco": abaco, "scala": S.escalera, "regoli": S.regletas, "linea": S.tramos, "tabella": tabella, "barre": F.barres, "confronta": S.compara}
-WORD = {"Yes": "Sì", "No": "No", "AND": "E", "OR": "O", "NOT": "NON", "hundreds": "h", "tens": "da", "ones": "u", "thousands": "uk", "écart": "differenza", "triangular prism": "prisma", "half of the circumference": "metà circonferenza", "impossible": "impossibile", "unlikely": "poco probabile", "equal": "uguale", "likely": "molto probabile", "certain": "certo",
+WORD = {"Yes": "Sì", "No": "No", "hundreds": "h", "tens": "da", "ones": "u", "thousands": "uk", "écart": "differenza", "triangular prism": "prisma", "half of the circumference": "metà circonferenza", "impossible": "impossibile", "unlikely": "poco probabile", "equal": "uguale", "likely": "molto probabile", "certain": "certo",
         "cube": "cubo", "cuboid": "parallelepipedo", "sphere": "sfera", "cylinder": "cilindro", "cone": "cono", "pyramid": "piramide", "prism": "prisma", "Key": "Legenda", "Group": "Gruppo", "Tally": "Crocette", "Frequency": "Totale", "hour": "ore", "minute": "minuti"}
