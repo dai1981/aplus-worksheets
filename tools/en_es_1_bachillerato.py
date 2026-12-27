@@ -9,7 +9,7 @@ UNITS = [
       ["Presente: every day → present simple; now → present continuous",
        "Pasado: yesterday, ago → simple past; when + acción en curso → past continuous; antes de otro pasado → past perfect",
        "Hasta ahora: since, for, ever, yet → present perfect; futuro: will, going to, present continuous para planes"],
-      [("She ____ (live) in Querétaro since 2020.", ["since → present perfect"], "has lived"), ("While I ____ (cook), the lights went out.", ["acción en curso"], "was cooking")],
+      [("She ____ (live) in Zaragoza since 2020.", ["since → present perfect"], "has lived"), ("While I ____ (cook), the lights went out.", ["acción en curso"], "was cooking")],
       [("I am living here since 2020.", "I have lived here since 2020."), ("I have seen him last week.", "I saw him last week."), ("When I arrived, she left already.", "When I arrived, she had already left.")],
       [("¿Cómo elijo el tiempo?", "Busca la palabra señal y piensa si la acción está terminada, en curso o sigue hasta ahora."),
        ("¿Qué tiempos se confunden más?", "Present perfect y simple past."), ("¿Por qué repasar?", "En los exámenes aparecen todos los tiempos mezclados.")],
