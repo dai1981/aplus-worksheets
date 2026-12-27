@@ -12,7 +12,7 @@ En la primera pelea el 98 no sirvió de nada. Los nueves grandes de atrás no le
 83 contra 308. El 83 ni siquiera tiene centenas. Un número de dos cifras **siempre** es menor que uno de tres. No te dejes impresionar por el 8.
 
 ## Lugares en la recta
-!line 300 500 50 330 456 465 | 456 y 465 viven muy cerca; 330 está lejos, a la izquierda
+!line 440 480 10 456 465 | Entre 450 y 460 está el 456; el 465 queda un poco más a la derecha
 
 Con la recta puedes contestar *¿de quién está más cerca 456, de 400 o de 500?* Faltan 44 para el 500 y sobran 56 desde el 400. Está más cerca del 500.
 
@@ -43,5 +43,5 @@ Queda 83, 308, 330, 380, 803. Cuenta: ¿siguen siendo cinco?
 ## Entre dos números
 ¿Qué número va **entre** 599 y 601? Solo uno: 600. ¿Y entre 420 y 430? Hay nueve. Escoge tres y escríbelos con signos: 420 < 423 < 430. Se lee “423 está entre 420 y 430”.
 
-## Adivina en siete intentos
-Alguien piensa un número del 1 al 1 000. Tú propones y solo te dicen “mayor” o “menor”. Empieza en medio: 500. Luego, en medio de lo que queda: 250 o 750. Cada respuesta borra la mitad de los números posibles. Anota tus intentos. Con esa estrategia muchas veces se logra en diez o menos. ¿Quién necesitó menos?
+## Adivina en diez intentos
+Alguien piensa un número del 1 al 1 000. Tú propones y solo te dicen “mayor” o “menor”. Empieza en medio: 500. Luego, en medio de lo que queda: 250 o 750. Cada respuesta borra la mitad de los números posibles. Anota tus intentos. Con esa estrategia bastan diez intentos. ¿Quién necesitó menos?
