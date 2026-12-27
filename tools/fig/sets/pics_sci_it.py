@@ -573,7 +573,7 @@ def _at(pic, **pos):
 _at("it-eclissi", e=(176, 224), m2=(304, 216))
 _at("it-potabile", fil=(208, 62), dis=(296, 62))
 _at("it-circuito", sw=(306, 100))
-_at("it-cuore", lv=(296, 218))
+_at("it-cuore", lv=(296, 212))
 _at("it-bilancia", plat1=(62, 122), plat2=(296, 122))
 _at("it-suolo", top=(290, 86))
 _at("it-foglia", up=(76, 42))
