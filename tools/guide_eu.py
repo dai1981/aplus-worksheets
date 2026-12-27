@@ -18,7 +18,7 @@ In the figure lines (!line, !plot ...) before the | write 0.5; the page shows 0,
 import re
 from guide_ca import T
 INK, G, O, R, B, GR = "#2b2b2b", "#006633", "#d98a1f", "#d9483b", "#2f7fc4", "#8a938f"
-EU = ("de/", "at/", "ch/", "fr/", "es/", "br/")
+EU = ("de/", "at/", "ch/", "fr/", "es/", "br/", "it/")
 _G = re.compile(r"(?<![\d,.])\d{1,3}(?: \d{3})+(?![\d])")
 
 
@@ -204,13 +204,13 @@ def rects(a, cap, fig):
 
 
 FIG = {"rects": rects, "feld": feld, "reihe": reihe, "strich": strich, "zwanzig": zwanzig, "tafel": tafel, "mauer": mauer, "haus": haus, "zerlege": zerlege, "stellen": stellen, "karo": karo}
-ANS = {"de": "Lösung:", "at": "Lösung:", "ch": "Lösung:", "fr": "Réponse\u00a0:", "es": "Respuesta:", "br": "Resposta:"}
-OUT = {"de": "Ausgabe", "at": "Ausgabe", "ch": "Ausgabe", "fr": "Affichage", "es": "Salida", "br": "Saída"}      # what a program shows (guide_cs.py)
+ANS = {"de": "Lösung:", "at": "Lösung:", "ch": "Lösung:", "fr": "Réponse\u00a0:", "es": "Respuesta:", "br": "Resposta:", "it": "Risposta:"}
+OUT = {"de": "Ausgabe", "at": "Ausgabe", "ch": "Ausgabe", "fr": "Affichage", "es": "Salida", "br": "Saída", "it": "Risultato"}      # what a program shows (guide_cs.py)
 WORD = {"de": {"Yes": "Ja", "No": "Nein", "AND": "UND", "OR": "ODER", "NOT": "NICHT", "hundreds": "H", "tens": "Z", "ones": "E", "thousands": "T", "triangular prism": "Dreiecksprisma", "half of the circumference": "halber Umfang", "impossible": "unmöglich", "unlikely": "selten", "equal": "halb/halb", "likely": "oft", "certain": "sicher", "cube": "Würfel", "cuboid": "Quader", "sphere": "Kugel", "cylinder": "Zylinder", "cone": "Kegel", "pyramid": "Pyramide", "prism": "Prisma"}}
 
 
-import guide_fr, guide_es, guide_br
-WORD["fr"] = guide_fr.WORD; WORD["es"] = guide_es.WORD; WORD["br"] = guide_br.WORD
+import guide_fr, guide_es, guide_br, guide_it
+WORD["fr"] = guide_fr.WORD; WORD["es"] = guide_es.WORD; WORD["br"] = guide_br.WORD; WORD["it"] = guide_it.WORD
 _FAM = [{"mm": 1, "cm": 10, "dm": 100, "m": 1000, "km": 10**6}, {"ct": 1, "€": 100}, {"mg": 1, "g": 1000, "kg": 10**6, "t": 10**9}, {"ml": 1, "cl": 10, "l": 1000, "hl": 10**5}, {"s": 1, "min": 60, "h": 3600}]
 
 
@@ -250,6 +250,7 @@ def tidy(h, cc):
         t = re.sub(r"(?<![\d,.])\d{1,3}(?:,\d{3})+(?![\d,])", lambda m: m.group(0).replace(",", "") if len(m.group(0)) < 6 and cc not in ("br", "fr") else m.group(0).replace(",", "\x01" if cc == "br" else "\u00a0"), t)
         t = re.sub(r"(?<![\d.])(\d+)\.(\d+)(?![\d.]*\.?\d)", r"\1,\2", t)
         if cc in ("de", "at", "ch"): t = t.replace("×", "·").replace(" ÷ ", " : ")
+        if cc == "it": t = t.replace(" ÷ ", " : ")
         if cc == "fr" and re.fullmatch(r"\d{4,}", t) and not (re.fullmatch(r"[01]+", t) and (px[0] or not re.fullmatch(r"10+", t))) and not 1400 < int(t) < 2100: t = "{:,}".format(int(t)).replace(",", "\u00a0")
         if cc == "br" and re.fullmatch(r"\d{4,}", t) and not (re.fullmatch(r"[01]+", t) and (px[0] or not re.fullmatch(r"10+", t))) and (not 1400 < int(t) < 2100 or px[0] is None and int(t) % 50 == 0): t = "{:,}".format(int(t)).replace(",", ".")
         if cc == "br": t = t.replace("\x01", "."); t = re.sub(r"^(\d{1,2}):(\d\d)$", lambda m: m[1] + "h" + ("" if m[2] == "00" else m[2]), t)

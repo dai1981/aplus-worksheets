@@ -53,6 +53,7 @@ Format
   !posee !potence !barres !compar !file !graine !tableau = French classroom, see guide_fr.py; in fr/ write 1 000, 2,5, « … », a space before : ; ? !
   !suma !resta !por !caja !panel !regletas !escalera !tramos !valor !barras !compara = Spanish classroom, see guide_es.py; in es/ write 4536, 12 345, 2,5, 12 : 3, « … »
   !armada !chave !dourado !qvl !reais !folhinha !malha !linha !barrinhas !lado = Brazilian classroom, see guide_br.py; in br/ write 4.536, 2,5, 12 ÷ 3, R$ 3,50, 25%, « … »
+  !colonna !divisione !abaco !scala !regoli !linea !tabella !barre !confronta = Italian classroom, see guide_it.py; in it/ write 4536, 12 000, 2,5, 12 : 3, 3,50 €, P(3; 5), « … »
   !mark !steps, "> text to read" with ==highlight== ~~second highlight~~: for language, see guide_ela.py
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
 """
@@ -756,7 +757,8 @@ FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_in.FIG.ite
 import guide_ph
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_ph.FIG.items()})
 import guide_eu
-import guide_fr, guide_es, guide_br
+import guide_fr, guide_es, guide_br, guide_it
+FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_it.FIG.items()})
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_es.FIG.items()})
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_br.FIG.items()})
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_fr.FIG.items()})

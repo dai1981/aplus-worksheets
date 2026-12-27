@@ -15,6 +15,7 @@ CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", 
       "de": {"lang": "de", "subject": "mathe", "o": {"cur": "eur", "csuf": "ct", "x10": 1, "sep": 10000, "th": "\u00a0", "dec": ","}},
       "fr": {"lang": "fr", "subject": "maths", "o": {"cur": "eur", "csuf": "c", "x10": 1, "sep": 1000, "th": "\u00a0", "dec": ",", "br": 1}},
       "es": {"lang": "es", "subject": "matematicas", "o": {"cur": "eur", "csuf": "c", "x10": 1, "sep": 10000, "th": "\u00a0", "dec": ",", "ov": 1}},
+      "it": {"lang": "it", "subject": "matematica", "o": {"cur": "eur", "csuf": "c", "x10": 1, "sep": 10000, "th": "\u00a0", "dec": ",", "ov": 1}},
       "br": {"lang": "pt", "subject": "matematica", "o": {"cur": "brl", "sep": 1000, "th": ".\u2060", "dec": ","}}}      # 1.000: the word joiner keeps loc() from reading the dot as a decimal point
 UNITS = {}
 UNITS["us"] = """
@@ -2134,6 +2135,157 @@ taxas-e-indices|ratio:pct ratio:whole|pct=chg
 modelos-com-funcoes|line:si expo shiftg:sq|graph=line,exp,par
 pesquisa-amostral-e-relatorio|data:norm|data=norm
 correlacao-e-reta-de-ajuste|data:fit|data=fit
+"""
+UNITS["it"] = """
+[classe-prima]
+numeri-fino-a-10|frame:show:10 nl:cmp:10 frame:make10|ten=fr10
+numeri-fino-a-20|frame:show:20 ten:teen nl:int:20|ten=fr10
+confrontare-i-numeri|nl:cmp:20 nl:cmp:10 nl:near:20|line=add20
+amici-del-10|frame:make10 bond|ten=fr10
+addizioni-entro-10|frame:add:10 bond|bond
+sottrazioni-entro-10|frame:sub:10 bond|ten=fr10
+addizioni-e-sottrazioni-entro-20|nl:add:20 frame:over:20 frame:sub:20|line=add20
+problemi|bond bar:rest:20 nl:add:20|bond
+euro|money:e|
+misure|conv:mm:w|
+il-tempo|clock:h clock:half|clock=read
+ritmi-classificazioni-e-dati|pat:2 pat:3 data:tally|
+[classe-seconda]
+numeri-fino-a-100|ten:2 ten:ex nl:int:100|ten=b10
+confrontare-e-ordinare-i-numeri|nl:cmp:100 nl:near:100 ten:2|line=add100
+pari-e-dispari|frame:dbl:20 frame:half:20 nl:hop:lo|ten=fr10
+addizioni-entro-100|nl:add:100:p nl:more:10 frame:over:20|line=add100
+sottrazioni-entro-100|nl:add:100:m nl:more:10|line=add100
+addizioni-e-sottrazioni-in-colonna|disc:3:ren ten:2 disc:3|disc=three
+la-moltiplicazione|arr:add arr:mul:lo nl:hop:lo|array=mul
+tabelline|arr:mul nl:hop arr:mul:lo|array=mul
+la-divisione|arr:div:lo nl:hop:lo|array=mul
+doppio-e-meta|frame:dbl:20 frame:half:20 shade:part:lo|ten=fr10
+problemi|bar:rest bar:more bar:fewer|bar=cmp
+euro|money:mid money:small|
+orologio-e-calendario|clock:half clock:q clock:h|clock=read
+misure|conv:mm:w conv:cm:w|units=cm
+classificazioni-e-dati|data:tally data:bar:1 venn:lo|
+[classe-terza]
+numeri-fino-a-1000|ten:3 disc:3 nl:int:1000|disc=three
+confrontare-e-ordinare-i-numeri|nl:cmp:1000 nl:near:1000 nl:round:100|line=round
+calcolo-mentale|nl:add:100 nl:more:100 bal:eq|line=add100
+addizioni-in-colonna|disc:3:ren bar:more:1000 disc:3|disc=three
+sottrazioni-in-colonna|disc:3 bar:fewer:1000 nl:add:1000|disc=three
+tabelline|arr:mul nl:hop arr:fac|array=mul
+moltiplicazioni-in-colonna|arr:mul shift:mul:w|array=big
+divisioni|arr:div nl:hop|array=mul
+moltiplicare-e-dividere-per-10-100-1000|shift:mul:w shift:mul+div:w|slide
+frazioni|shade:part shade:part:mid nl:frac|frac=one
+numeri-decimali|nl:dec disc:dec|disc=dec
+problemi|bar:more:1000 bar:rest:1000 bar:times|bar=cmp,unit
+misure-di-lunghezza|conv:km+cm:e conv:mm:w conv:dm:w|units=km,cm,dm,mm
+peso-e-capacita|conv:kg:e conv:kg+cL:r|units=kg,L,cL,dL
+euro|money:big money:change|
+orologio-e-tempo|clock:five clock:q clock:el|clock
+dati-e-probabilita|data:bar:2 data:pic nl:likely:3|chance
+[classe-quarta]
+numeri-entro-il-milione|disc:5 nl:round:10000 nl:round:1000|disc=four
+addizioni-e-sottrazioni|disc:4:ren bar:fewer:1000 bar:more:1000|disc=four
+moltiplicazioni|arr:mul shift:mul:w|array=big
+divisioni|arr:div nl:hop shift:mul+div:w|array=mul
+multipli-e-divisori|arr:fac nl:hop|array=mul
+frazioni|shade:eq shade:part nl:frac shade:add|frac=one,cmp
+frazione-di-un-numero|nl:ofn bar:frac|bar=frac
+numeri-decimali|nl:dec:2 disc:dec nl:dec|disc=dec
+operazioni-con-i-decimali|disc:dec:ren shift:mul+div|disc=dec
+problemi|bar:times bar:rest:1000 bar:more:1000|bar=unit,cmp
+misure|conv:kg+t+cL+dL:c shift:convS+convB:cm:w conv:km+cm+mm:c|units=km,cm,kg,t,cL,dL
+compravendita|money:change bar:rest:1000|
+misure-di-tempo|clock:el clock:24 conv:h|clock=dur
+statistica-e-probabilita|data:mean data:bar:2 nl:likely:w|data=mean
+[classe-quinta]
+grandi-numeri|disc:5 shift:mul+div:w nl:round:10000|slide
+numeri-relativi|nl:temp nl:neg nl:opp|line=neg
+numeri-decimali|disc:dec3 nl:dec:2 nl:roundd:1|disc=dec
+addizioni-e-sottrazioni-con-i-decimali|disc:dec:ren nl:dec:2|disc=dec
+moltiplicazioni-e-divisioni-con-i-decimali|shift:mul+div|slide
+divisioni-con-due-cifre-al-divisore|arr:div nl:hop shift:mul+div:w|array=big
+multipli-divisori-e-numeri-primi|arr:fac nl:lcm nl:hop|array=mul
+potenze|arr:sq shift:mul:w|array=mul
+espressioni|bal:eq bal:one|bal
+frazioni|shade:eq nl:mixed nl:frac|frac=one,cmp
+operazioni-con-le-frazioni|shade:add shade:sub shade:mulw nl:ofn|frac=add
+percentuali|pct:p ratio:pct pct:f|pct=grid,of
+compravendita|money:change ratio:pct bar:fewer:1000|pct=chg
+problemi|ratio:rate ratio:rec bar:times|ratio=line
+misure-ed-equivalenze|shift:convS+convB:cl:w shift:convS+convB:t:w conv:kg+t+cL+dL:c|units=km,kg,t,cL,dL
+statistica-e-probabilita|data:mean data:median shade:prob data:pie|data=mean
+[prima-media]
+insiemi|venn:lo venn|
+numeri-naturali-e-operazioni|disc:5 nl:round:1000 bal:eq|line=round
+potenze|arr:sq shift:sci|array=mul
+divisibilita-e-numeri-primi|arr:fac nl:hop|array=mul
+mcd-e-mcm|nl:lcm arr:fac|line=hop
+frazioni|shade:eq nl:mixed nl:frac bar:frac|frac=cmp
+operazioni-con-le-frazioni|shade:addu shade:subu fxf shade:divu|frac=add,mul
+statistica|data:mean data:median data:pie|data=mean
+[seconda-media]
+numeri-decimali-e-frazioni|nl:fdp nl:roundd:01 pct:p+d+f|pct=grid
+radice-quadrata|nl:root arr:sq|array=mul
+rapporti-e-proporzioni|ratio:rec ratio:scale bar:ratio|ratio
+proporzionalita-diretta-e-inversa|rate:prop+dt+water ratio:rate|graph=line
+percentuali|ratio:pct ratio:whole pct:p+d+f|pct=of,chg
+piano-cartesiano-e-grafici|q1:pt q1:slide rate:dt|q1
+probabilita|shade:prob shade:prob:pct nl:likely|chance
+[terza-media]
+numeri-relativi|nl:neg nl:opp nl:abs nl:nfrac|line=neg
+operazioni-con-i-numeri-relativi|nl:add:neg nl:mulneg|line=neg
+calcolo-letterale-monomi|nl:nth bal:eq|
+polinomi-e-prodotti-notevoli|tiles:sq tiles:exp|tiles=exp
+equazioni-di-primo-grado|bal:both bal:two bal:one|bal
+problemi-con-le-equazioni|bar:times bar:ratio bal:two|bar=unit
+statistica-e-indici-di-posizione|data:median data:mean data:pie|data=mean
+probabilita-di-eventi-composti|venn shade:prob|chance
+[prima-liceo]
+insiemi-e-logica|venn|
+numeri-naturali-interi-e-razionali|nl:add:neg nl:nfrac nl:lcm|line=neg
+monomi-e-polinomi|tiles:exp|tiles=exp
+prodotti-notevoli|tiles:sq tiles:exp|tiles
+scomposizione-in-fattori|tiles:fac tiles:sq|tiles=exp
+equazioni-lineari|bal:both bal:two|bal
+disequazioni-lineari|ineq:solve ineq|bal
+funzioni|line:si rate:prop+dt+water shiftg:sq|graph=line,par
+statistica|data:mean data:median data:q1|data=dots
+[seconda-liceo]
+frazioni-algebriche|tiles:fac|tiles=exp
+sistemi-lineari|sys sys:show|graph=sys
+radicali|nl:root nl:irr|
+equazioni-di-secondo-grado|tiles:fac tiles:sq|tiles=sq
+disequazioni-di-secondo-grado|ineq shiftg:sq|graph=par
+probabilita|venn shade:prob|chance
+[terza-liceo]
+equazioni-e-disequazioni-con-valore-assoluto-e-irrazionali|nl:abs ineq|graph=shift
+funzioni-e-loro-proprieta|shiftg:sq+rec+exp line:si|graph=shift
+successioni-e-progressioni|nl:nth nl:seq nl:seq:geo|line=hop
+retta-e-fasci-di-rette|line:par line:si|graph=line,sys
+parabola|shiftg:sq|graph=par
+circonferenza-nel-piano-cartesiano|circ|graph=circ
+statistica-bivariata|data:fit|data=fit
+[quarta-liceo]
+funzione-esponenziale|expo shiftg:exp|graph=exp
+logaritmi|nl:log|
+equazioni-esponenziali-e-logaritmiche|nl:log expo|graph=exp
+goniometria|uc:rad uc:val sine|uc
+formule-goniometriche|uc:val uc:deg|uc
+equazioni-goniometriche|uc:val|uc
+numeri-complessi|vec:cpx|vec
+probabilita-condizionata-e-bayes|venn shade:prob|chance
+[quinta-liceo]
+dominio-e-segno-di-una-funzione|ineq shiftg:rec+exp|graph=shift
+limiti|shiftg:rec+exp|graph=shift
+continuita-e-asintoti|shiftg:rec|graph=shift
+derivate|tan|calc=tan
+teoremi-del-calcolo-differenziale|tan|calc=tan
+massimi-minimi-e-flessi|tan shiftg:cub|calc=tan
+studio-di-funzione|shiftg:cub+rec tan|graph=shift
+integrali-definiti-e-aree|integ|calc=area
+distribuzioni-di-probabilita|data:norm|data=norm
 """
 def for_country(cc):
     sub = CC[cc]["subject"]; out = {}; g = None
