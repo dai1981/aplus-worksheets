@@ -247,7 +247,7 @@ def tidy(h, cc):
     h = re.sub(r"(?<=>)[^<]+", lambda m: re.sub(r"(?<![\d,.] )(?<![\d,.])(\d{1,4}|\?)[ \u00a0]([+−·:×÷])[ \u00a0](\d{1,4}|\?)[ \u00a0]=[ \u00a0](\d{1,4}|\?)(?!\d)", "\\1\u00a0\\2\u00a0\\3\u00a0=\u00a0\\4", m.group(0)), h)
     w = WORD.get(cc, {}); px = [False]      # px: a bit pattern (10001) is not the number 10 001
     def f(t):
-        t = re.sub(r"(?<![\d,.])\d{1,3}(?:,\d{3})+(?![\d,])", lambda m: m.group(0).replace(",", "") if len(m.group(0)) < 6 and cc not in ("br", "fr") else m.group(0).replace(",", "\x01" if cc == "br" else "\u00a0"), t)
+        t = re.sub(r"(?<![\d,.])[1-9]\d{0,2}(?:,\d{3})+(?![\d,])", lambda m: m.group(0).replace(",", "") if len(m.group(0)) < 6 and cc not in ("br", "fr") else m.group(0).replace(",", "\x01" if cc == "br" else "\u00a0"), t)
         t = re.sub(r"(?<![\d.])(\d+)\.(\d+)(?![\d.]*\.?\d)", r"\1,\2", t)
         if cc in ("de", "at", "ch"): t = t.replace("×", "·").replace(" ÷ ", " : ")
         if cc == "it": t = t.replace(" ÷ ", " : ")
