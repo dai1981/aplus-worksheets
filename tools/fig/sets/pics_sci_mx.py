@@ -5,7 +5,7 @@ el árbol de la mariposa monarca, la nixtamalización, el filtro de arena. PIC /
 import copy, re
 import pics_sci, pics_sci_es as ES, pics_sci_it as IT
 from pics_sci import P, E, R, T as TX, HIT, K
-W = [(r"\bbombillas\b", "focos"), (r"\bbombilla\b", "foco"), (r"\bjudía\b", "frijol"), (r"\bdeprisa\b", "rápido"), (r"\bdespacio\b", "lento"), (r"\borgánulos\b", "organelos"), (r"\bembalse\b", "embalse"), (r"\bcolegio\b", "escuela"),
+W = [(r"\bmuelle\b", "resorte"), (r"\bmuelles\b", "resortes"), (r"\bbombillas\b", "focos"), (r"\bbombilla\b", "foco"), (r"\bjudía\b", "frijol"), (r"\bdeprisa\b", "rápido"), (r"\bdespacio\b", "lento"), (r"\borgánulos\b", "organelos"), (r"\bembalse\b", "embalse"), (r"\bcolegio\b", "escuela"),
      (r"\bgasóleo y fueloil\b", "diésel y combustóleo"), (r"\bqueroseno\b", "turbosina"), (r"\bcinc\b", "zinc"), (r"\bmechero\b", "mechero"), (r"\bpalas\b", "aspas"), (r"\baerogenerador\b", "aerogenerador"), (r"\bcristalino\b", "cristalino"), (r"\bel ordenador\b", "la computadora"), (r"\bSe valora\b", "Se titula"), (r"\bcon sosa\b", "con hidróxido de sodio"), (r"\bcorteza electrónica\b", "nube de electrones"), (r"\bCobrear\b", "Recubrir de cobre"), (r"\bparénquima\b", "parénquima"),
      (r"\bintensidad\b", "corriente"), (r"\bcoches\b", "autos"), (r"\bcoche\b", "auto"), (r"\bmatraz\b", "matraz"), (r"\bcolector\b", "conmutador"), (r"\bterremotos\b", "sismos"), (r"\bterremoto\b", "sismo"), (r" · ", " × "), (r"\bsaca fotos\b", "toma fotos"), (r"\bdos focos\b(?= ?$)", "dos fuentes de luz"), (r"\brotura\b", "ruptura")]
 def w(s):
