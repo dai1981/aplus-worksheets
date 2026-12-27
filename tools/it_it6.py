@@ -439,7 +439,7 @@ def seconda():
            "Nel Trecento scrivono Dante (Divina Commedia), Petrarca (Canzoniere) e Boccaccio (Decameron).",
            "Nel Cinquecento Ariosto scrive l’Orlando furioso, Machiavelli Il Principe, Tasso la Gerusalemme liberata. Nel Settecento Goldoni rinnova il teatro."],
           [("Chi scrisse il Decameron?", ["Trecento, cento novelle."], "Giovanni Boccaccio"), ("In che secolo fu scritto il Cantico delle creature?", ["Le origini."], "Duecento")],
-          [("Pensare che il Trecento sia il XIV secolo sbagliato.", "Il Trecento è il XIV secolo: anni 1300-1399."), ("Attribuire l’Orlando furioso a Tasso.", "È di Ariosto; Tasso scrisse la Gerusalemme liberata.")],
+          [("Scambiare il Trecento con il XIII secolo.", "Il Trecento è il XIV secolo: anni 1300-1399."), ("Attribuire l’Orlando furioso a Tasso.", "È di Ariosto; Tasso scrisse la Gerusalemme liberata.")],
           [("Quali sono le tre corone?", "Dante, Petrarca e Boccaccio, i grandi autori del Trecento."),
            ("Che cosa fece Goldoni?", "Riformò la commedia sostituendo le maschere improvvisate con testi scritti e personaggi realistici.")],
           lambda K: std5(K, [("Autori e opere", OPERE_ANT, "Chi è l’autore di {k}?", "Quale opera scrisse {v}?"), ("In quale secolo?", LETT_ANT, "In quale secolo fu scritto {k}?", None, dict(match=False)),
