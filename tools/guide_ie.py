@@ -123,7 +123,7 @@ def _sets():
     import pics_sci, pics_sci_ie, pics_mth_sg, pics_sci_sg, pics_sci_ca, pics_mth_in, pics_mth_za, pics_mth_fr, pics_mth_es, guide_za
     pics_sci.PIC.update(pics_sci_ca.PIC); pics_sci.PIC.update(pics_mth_sg.PIC); pics_sci.PIC.update(pics_sci_sg.PIC)
     for k, v in list(pics_mth_es.PIC.items()) + list(pics_mth_fr.PIC.items()) + list(pics_mth_in.PIC.items()) + list(pics_mth_za.PIC.items()): pics_sci.PIC.setdefault(k, v)
-    import pics_sci_fr; pics_sci.PIC.update(pics_sci_fr.PIC)
+    import pics_sci_fr, pics_sci_es; pics_sci.PIC.update(pics_sci_fr.PIC); pics_sci.PIC.update(pics_sci_es.PIC)
     for k in guide_za.PIC: pics_sci.IC.setdefault("za-" + k, guide_za.pic(k, 0, 0, 1.4))
     return pics_sci, pics_sci_ie
 
@@ -133,7 +133,7 @@ def pic(a, cap, fig):
     A, B = _sets(); t, base, parts = (B.PIC.get(a[0]) or A.PIC[a[0]]); only = a[1].split(",") if len(a) > 1 else None; s = base + "".join(p[3] for p in parts)
     if a[0][:3] in ("fr_", "es_"):
         import pics_mth_fr, pics_mth_es; sh = {**pics_mth_fr.SHORT, **pics_mth_es.SHORT}.get(a[0], {}); parts = [(p[0], sh.get(p[0], p[1])) + tuple(p[2:]) for p in parts]
-    if a[0][:3] == "fr-": parts = [tuple(p[:4]) + (min(max(p[4], len(p[1]) * 3.7 + 4), 356 - len(p[1]) * 3.7), p[5]) for p in parts]   # keep long French names inside
+    if a[0][:3] in ("fr-", "es-"): parts = [tuple(p[:4]) + (min(max(p[4], len(p[1]) * 3.7 + 4), 356 - len(p[1]) * 3.7), p[5]) for p in parts]   # keep long French names inside
     for p in parts:
         if p[1] and (only is None or p[0] in only):
             s += "<text x='%s' y='%s' text-anchor='middle' font-size='13' font-weight='700' fill='#1d2b25' stroke='#fff' stroke-width='3.4' stroke-linejoin='round' style='paint-order:stroke' dominant-baseline='middle'>%s</text>" % (p[4], p[5], p[1].replace("'", "’").replace("esophagus", "oesophagus"))
