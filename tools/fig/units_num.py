@@ -19,6 +19,7 @@ CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", 
       "kr": {"lang": "ko", "subject": "math", "o": {"x10": 9, "sep": 10000, "cset": 1}},
       "mx": {"lang": "es-mx", "subject": "matematicas", "o": {"cur": "mxn", "sep": 1000, "th": "\u00a0", "ov": 1}},
       "ar": {"lang": "es-ar", "subject": "matematica", "o": {"sep": 10000, "th": ".\u2060", "dec": ",", "ov": 1}},
+      "id": {"lang": "id", "subject": "matematika", "o": {"cur": "idr", "x10": 1, "sep": 1000, "th": ".\u2060", "dec": ","}},
       "br": {"lang": "pt", "subject": "matematica", "o": {"cur": "brl", "sep": 1000, "th": ".\u2060", "dec": ","}}}      # 1.000: the word joiner keeps loc() from reading the dot as a decimal point
 UNITS = {}
 UNITS["us"] = """
@@ -2629,6 +2630,151 @@ integrales-definidas-y-areas|integ|calc=area
 probabilidad|venn|chance
 distribucion-binomial|shade:prob|chance
 distribucion-normal|data:norm|data=norm
+"""
+UNITS["id"] = """
+[tk]
+membilang-sampai-10|frame:show:10 data:tally|ten=fr10
+bilangan-sampai-20|frame:show:20 ten:teen|ten=fr10
+membandingkan-banyak-benda|nl:cmp:10 frame:show:10|ten=fr10
+urutan-bilangan|nl:more:1 nl:int:10|line=add20
+menambah-benda|frame:add:10 frame:make10|ten=fr10
+mengurangi-benda|frame:sub:10 frame:sub:5|ten=fr10
+membagi-sama-banyak|frame:half:20 frame:dbl:20|bond
+pola|pat:2 pat:3|line=hop
+mengelompokkan-dan-data|data:tally|
+[kelas-1]
+bilangan-sampai-10|frame:show:10 nl:more:1 bond:10|ten=fr10
+penjumlahan-sampai-10|frame:add:10 bond:10 frame:make10|bond
+pengurangan-sampai-10|frame:sub:10 bond:10|bond
+bilangan-11-sampai-20|frame:show:20 ten:teen ten:ex|ten=b10
+membandingkan-dan-mengurutkan-bilangan|nl:cmp:10 nl:near:100 nl:more:1|ten=fr10
+penjumlahan-dan-pengurangan-sampai-20|frame:over:20 frame:back:20 nl:add:20|ten=fr10
+soal-cerita|nl:add:20 bond:20 frame:add:20|line=add20
+pola-gambar-dan-bilangan|pat:2 pat:3|line=hop
+turus-dan-piktogram|data:tally data:bar:1|
+[kelas-2]
+bilangan-sampai-100|ten:2 nl:more:1 nl:int:100|ten=b10
+puluhan-dan-satuan|ten:2 ten:ex disc:2|ten=b10
+membandingkan-dan-mengurutkan-bilangan|nl:cmp:100 nl:near:100 ten:2|ten=b10
+lompat-hitung-dan-bilangan-genap-ganjil|nl:hop:lo nl:hop:10 frame:half:20|line=hop
+penjumlahan-dan-pengurangan-sampai-20|frame:over:20 frame:back:20 nl:add:20|ten=fr10
+kesamaan-dan-tanda-sama-dengan|bal:eq bond:20|line=add20
+soal-cerita|nl:add:20 bond:20|line=add20
+setengah-dan-seperempat|shade:part:lo frame:half:20|frac=one
+pola|pat:3 pat:4 nl:hop:lo|line=hop
+turus-dan-piktogram|data:tally data:pic data:bar:1|
+[kelas-3]
+membandingkan-dan-mengurutkan-bilangan|nl:cmp:1000 nl:near:1000 disc:3|disc=three
+penjumlahan|nl:add:1000 disc:3:ren bar:more:1000|disc=three
+pengurangan|nl:add:1000 bar:fewer:1000 bar:rest:1000|line=add100
+perkalian|arr:mul arr:add nl:hop|array=mul
+pembagian|arr:div nl:hop arr:div:lo|array=mul
+pecahan|shade:part nl:frac shade:part:mid|frac=one,cmp
+uang|money:small money:mid money:change|
+pola-bilangan-dan-gambar|nl:seq nl:hop pat:4|line=hop
+kalimat-matematika|bal:eq bar:rest:100 bond|bond
+pengukuran-panjang-dan-berat|conv:cm:c conv:cm:w conv:kg:r|units=cm,kg
+piktogram-dan-diagram-batang|data:pic data:bar:1 data:bar:2|
+[kelas-4]
+bilangan-cacah-sampai-10000|disc:4 nl:int:10000|disc=four
+membandingkan-dan-mengurutkan-bilangan|disc:4 nl:near:10000|disc=four
+menyusun-dan-menguraikan-bilangan|disc:4 disc:3:ren|disc=four
+penjumlahan-dan-pengurangan|disc:3:ren nl:add:1000 bar:rest:1000|disc=three
+perkalian-dan-pembagian|arr:mul arr:div bar:times|array=mul
+faktor-dan-kelipatan|arr:fac nl:hop nl:lcm|array=mul
+soal-cerita|money:big money:change bar:times|bar=unit
+pecahan|shade:part nl:frac shade:add|frac=cmp
+pecahan-senilai|shade:eq nl:frac|frac=cmp
+desimal-dan-persen|pct:p+d+f nl:dec disc:dec|pct=grid
+kalimat-matematika|bal:eq bar:rest:100 bar:more:100|bar=cmp
+pola-gambar-dan-pola-bilangan|nl:seq pat:4 nl:hop|line=hop
+pengukuran-panjang-dan-berat|conv:kg:c conv:cm:c conv:kg:r|units=cm,kg
+piktogram-dan-diagram-batang|data:bar:1 data:pic data:bar:2|
+[kelas-5]
+bilangan-cacah-sampai-1000000|disc:5 shift:mul:w nl:round:10000|slide
+penjumlahan-dan-pengurangan|disc:4:ren bar:rest:1000 nl:round:1000|disc=four
+perkalian|shift:mul:w arr:mul bar:times|array=big
+pembagian|arr:div shift:mul+div:w bar:times|slide
+kpk-dan-fpb|nl:lcm arr:fac|line=hop
+pecahan-campuran|nl:mixed shade:eq shade:mulw|frac=cmp
+penjumlahan-dan-pengurangan-pecahan|shade:addu shade:subu shade:add|frac=add
+perkalian-dan-pembagian-pecahan|shade:mulw shade:share nl:ofn|frac=mul
+desimal|nl:dec nl:fdp disc:dec|disc=dec
+soal-cerita-uang|money:big money:change ratio:rate|
+kalimat-matematika|bal:eq bal:one bar:times|bar=unit
+pola-bilangan|nl:seq:geo nl:seq nl:hop|line=hop
+rasio-dan-proporsi|ratio:rec ratio:rate ratio:scale|ratio
+durasi-waktu|clock:el conv:h:c clock:24|clock=dur
+peta-berpetak|q1:pt q1:slide|q1
+tabel-frekuensi-dan-diagram|data:tally data:bar:2 data:pic|
+peluang|nl:likely:3 nl:likely:w|chance
+[kelas-6]
+operasi-hitung-campuran|bal:eq arr:mul bar:times|
+pembulatan-dan-taksiran|nl:round:100 nl:round:1000 nl:roundd:1|line=round
+kpk-dan-fpb-dalam-soal-cerita|nl:lcm arr:fac|line=hop
+pecahan-desimal-dan-persen|pct:p+d+f nl:fdp nl:mixed|pct
+operasi-hitung-pecahan|shade:addu shade:mulw shade:share|frac=add
+operasi-hitung-desimal|disc:dec:ren shift:mul+div conv:km:r|slide
+persen|ratio:pct pct:p ratio:whole|pct=of
+soal-cerita-pecahan|bar:frac:part bar:frac:whole nl:ofn|bar=frac
+perbandingan-dan-skala|conv:map ratio:scale bar:ratio|ratio=line
+pola-bilangan-dan-pola-titik|nl:nth nl:seq arr:sq|line=hop
+persamaan-sederhana|bal:one bal:eq bar:rest:100|bar=cmp
+lokasi-dan-arah-mata-angin|q1:slide q1:pt|q1
+waktu-jadwal-dan-kalender|clock:el clock:24 conv:h:c|clock=dur
+modus-dan-penyajian-data|data:bar:2 data:tally data:pic|
+peluang|nl:likely:5 shade:prob nl:likely:w|chance
+[kelas-7]
+bilangan-bulat|nl:neg nl:abs nl:opp nl:temp|line=neg
+operasi-bilangan-bulat|nl:add:neg nl:subn nl:mulneg|line=neg
+bilangan-rasional|nl:nfrac nl:fdp nl:mixed|pct=grid
+operasi-bilangan-rasional|shade:addu fxf shade:divu nl:add:neg|frac=mul
+rasio-dan-proporsi|ratio:rec ratio:rate bar:ratio|ratio
+bentuk-aljabar|nl:nth bal:eq tiles:exp|tiles=exp
+persamaan-linear-satu-variabel|bal:two bal:both bal:one|bal
+pertidaksamaan-linear-satu-variabel|ineq:solve ineq|
+aritmetika-sosial|ratio:pct ratio:whole pct:p|pct=of,chg
+penyajian-data|data:pie data:bar:2 rate:dt|pct=of
+peluang|shade:prob nl:likely|chance
+[kelas-8]
+bilangan-berpangkat|arr:sq nl:seq:geo|graph=exp
+notasi-ilmiah|shift:sci|
+relasi-dan-fungsi|line:si nl:nth rate:prop|graph=line
+sistem-persamaan-linear-dua-variabel|sys sys:show bar:times|graph=sys
+faktorisasi-bentuk-aljabar|tiles:fac tiles:exp tiles:sq|tiles
+statistika|data:mean data:median|data=mean
+peluang-empirik-dan-teoretik|shade:prob shade:prob:pct nl:likely|chance
+[kelas-9]
+bentuk-akar|nl:root nl:irr arr:sq|
+persamaan-kuadrat|tiles:fac tiles:sq|tiles
+fungsi-kuadrat|shiftg:sq|graph=par
+ukuran-penyebaran-data|data:q1 data:q3 data:median|data=dots
+peluang-kejadian-majemuk|shade:prob venn:lo|chance
+pola-bilangan-dan-barisan|nl:nth nl:seq nl:seq:geo|line=hop
+[kelas-10]
+eksponen|expo shift:sci|graph=exp
+logaritma|nl:log|graph=exp
+barisan-dan-deret|nl:nth nl:seq nl:seq:geo|line=hop
+bunga-majemuk-pertumbuhan-dan-peluruhan|expo ratio:pct|graph=exp
+vektor|vec:add+sub+scal vec:tip|vec
+perbandingan-trigonometri|uc:val uc:deg|uc
+sistem-pertidaksamaan-linear-dua-variabel|line:si sys|graph=sys
+persamaan-dan-fungsi-kuadrat|shiftg:sq tiles:sq|graph=par
+peluang-kejadian-saling-lepas-dan-saling-bebas|venn shade:prob|chance
+[kelas-11]
+komposisi-fungsi-dan-fungsi-invers|line:si shiftg:sq|graph=shift
+persamaan-lingkaran|circ circ:o|graph=circ
+korelasi-dan-regresi-linear|data:fit|data=fit
+peluang-bersyarat|venn shade:prob|chance
+polinomial|tiles:exp shiftg:cub|tiles=exp
+fungsi-trigonometri|sine uc:rad|graph=sine
+bilangan-kompleks|vec:cpx|
+ragam-dan-simpangan-baku|data:mean data:norm|data=norm
+[kelas-12]
+limit-fungsi-aljabar|shiftg:rec|graph=shift
+turunan-fungsi-aljabar|tan|calc=tan
+aplikasi-turunan|tan shiftg:cub|calc=tan
+integral-tentu-dan-luas-daerah|integ|calc=area
 """
 UNITS["kr"] = """
 [kindergarten]
