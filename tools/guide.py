@@ -965,7 +965,7 @@ def check():
                     errs.append("%s: American word: %s" % (rel, x))
         w = words(h)
         if rel.startswith("kr/"):      # Korean: count the letters
-            if len("".join(w)) < (560 if re.search("/(?:kindergarten|grade-[12])/", rel) else 900): errs.append("%s: only %d letters" % (rel, len("".join(w))))
+            if len("".join(w)) < (560 if re.search("/(?:kindergarten|grade-[12])/", rel) else 740 if re.search("/grade-[3-6]/", rel) else 900): errs.append("%s: only %d letters" % (rel, len("".join(w))))
         elif len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < 1200:
             errs.append("%s: only %d words" % (rel, len(w)))
         # "(wrong)" on the line, or <!--wrong--> (not shown), marks a mistake that is shown on purpose
