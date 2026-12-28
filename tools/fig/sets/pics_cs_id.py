@@ -53,17 +53,17 @@ again("id_sawah", "huerto_es", "Sawah dengan sensor", {"dr": ("drone", "memotret
 # ---- gambar sendiri
 def bub(x, y, w, h, f="#fff"): return R(x, y, w, h, f, 1.8, 8)
 PIC["id_hoaks"] = ("Pesan di grup keluarga", R(56, 6, 248, 228, "#e6efe2", 2.6, 14) + R(56, 6, 248, 28, "#3d7a68", 2.6, 12) + T(180, 21, "Keluarga Besar Eyang", 13, "#fff"), [
- ("te", "“diteruskan berkali-kali”", "tanda bahwa penulis aslinya tidak diketahui", bub(68, 42, 168, 24, "#f3f6f4") + T(152, 55, "diteruskan berkali-kali", 12, G), 286, 74),
- ("ju", "huruf besar dan tanda seru", "mau membuatmu panik, bukan berpikir", bub(68, 70, 214, 30) + T(175, 86, "AWAS!!! BESOK GEMPA BESAR!", 13, "#c0392b"), 180, 110),
- ("su", "sumber kabur", "tidak ada nama, tempat, atau tautan resmi", bub(68, 118, 190, 26) + T(163, 132, "kata teman saya di sana", 12), 208, 154),
- ("fo", "foto lama", "bisa dicari asal-usulnya dengan pencarian gambar", bub(68, 160, 92, 62) + P("M76,214L98,180L112,198L126,172L152,214Z", "#b9a58c", 1.8) + E(140, 176, 7, 7, "#ffd34d", 1.4), 198, 176),
- ("aj", "ajakan menyebarkan", "cara hoaks berkembang biak", bub(168, 190, 126, 32, "#ffe9a8") + T(231, 207, "sebar ke 10 grup", 12), 258, 180)])
+ ("te", "diteruskan", "tanda bahwa penulis aslinya tidak diketahui", bub(68, 42, 168, 24, "#f3f6f4") + T(152, 55, "diteruskan berkali-kali", 12, G), 332, 54),
+ ("ju", "teriakan", "mau membuatmu panik, bukan berpikir", bub(68, 70, 214, 30) + T(175, 86, "AWAS!!! BESOK GEMPA BESAR!", 13, "#c0392b"), 28, 86),
+ ("su", "sumber", "tidak ada nama, tempat, atau tautan resmi", bub(68, 118, 190, 26) + T(163, 132, "kata teman saya di sana", 12), 28, 132),
+ ("fo", "foto lama", "bisa dicari asal-usulnya dengan pencarian gambar", bub(68, 160, 92, 62) + P("M76,214L98,180L112,198L126,172L152,214Z", "#b9a58c", 1.8) + E(140, 176, 7, 7, "#ffd34d", 1.4), 28, 192),
+ ("aj", "ajakan", "cara hoaks berkembang biak", bub(168, 190, 126, 32, "#ffe9a8") + T(231, 207, "sebar ke 10 grup", 12), 332, 207)])
 PIC["id_apk"] = ("Pesan penipuan di ponsel", R(86, 6, 188, 228, "#3b4650", 2.6, 16) + R(94, 20, 172, 200, "#eef3f1", 1.6, 4), [
- ("no", "nomor tak dikenal", "bukan akun resmi berlogo centang", T(180, 34, "+62 8xx-0000-1234", 13) + HIT(180, 34, 70, 9), 318, 34),
+ ("no", "nomor asing", "bukan akun resmi berlogo centang", T(180, 34, "+62 8xx-0000-1234", 13) + HIT(180, 34, 70, 9), 318, 34),
  ("ke", "mengaku kurir", "penipu suka memakai nama yang sering kamu tunggu", bub(102, 48, 156, 34) + T(180, 60, "Kami dari ekspedisi.", 12) + T(180, 74, "Paket Anda tertahan.", 12), 42, 64),
  ("ap", "file APK", "bukan foto paket, melainkan aplikasi yang membaca SMS", bub(102, 90, 156, 36, "#ffd2c2") + T(180, 109, "foto_paket.apk", 14, "#c0392b"), 320, 108),
- ("ot", "permintaan OTP", "kunci akunmu: petugas resmi tidak pernah memintanya", bub(102, 134, 156, 34) + T(180, 146, "Kirim kode 6 angka", 12) + T(180, 160, "yang Anda terima.", 12), 38, 152),
- ("bu", "batas waktu palsu", "membuatmu terburu-buru", bub(102, 176, 156, 34, "#ffe9a8") + T(180, 194, "10 menit lagi HANGUS!", 12), 320, 194)])
+ ("ot", "minta OTP", "kunci akunmu: petugas resmi tidak pernah memintanya", bub(102, 134, 156, 34) + T(180, 146, "Kirim kode 6 angka", 12) + T(180, 160, "yang Anda terima.", 12), 38, 152),
+ ("bu", "desakan", "membuatmu terburu-buru", bub(102, 176, 156, 34, "#ffe9a8") + T(180, 194, "10 menit lagi HANGUS!", 12), 320, 194)])
 PIC["id_banjir"] = ("Pos pantau banjir", R(0, 150, 360, 90, "#cfe0b0", 0) + P("M96,150L120,190H250L276,150Z", "#eef6fb", 0, "none") + P("M0,150H96L120,190H250L276,150H360", "none", 3, "#8a6b48") + R(0, 0, 0, 0, "none", 0), [
  ("se", "sensor ketinggian air", "mengukur jarak ke permukaan sungai", R(168, 96, 34, 18, "#ffb27a", 2.2, 3) + P("M176,118l-6,18M185,118v20M194,118l6,18", "none", 2, "#c0392b") + P("M60,90H170", "none", 3, G), 236, 122),
  ("mi", "mikrokontroler", "membandingkan angkanya dengan batas siaga", R(30, 74, 52, 34, "#6aa873", 2.4, 3) + R(44, 82, 22, 16, "#2f3d45", 1.4), 58, 122),
@@ -81,7 +81,7 @@ def halte(x, y, n, f="#fff"): return E(x, y, 7, 7, f, 2.4) + T(x, y - 17, n, 12)
 PIC["id_halte"] = ("Jalur bus kota sebagai graf", "", [
  ("si", "simpul", "setiap halte adalah satu titik", halte(40, 60, "Pasar"), 40, 84),
  ("sd", "sisi", "ruas jalan di antara dua halte", P("M50,60H140", "none", 4, "#3a7fc4"), 95, 76),
- ("de", "simpul berderajat 4", "halte transit: paling banyak sambungannya", P("M157,68L122,134M163,68L206,134", "none", 4, "#3a7fc4") + halte(150, 60, "Alun-alun", "#ffd34d"), 214, 40),
+ ("de", "derajat 4", "halte transit: paling banyak sambungannya", P("M157,68L122,134M163,68L206,134", "none", 4, "#3a7fc4") + halte(150, 60, "Alun-alun", "#ffd34d"), 226, 82),
  ("li", "lintasan", "urutan sisi dari Alun-alun sampai Stasiun lewat Taman", P("M160,60H270", "none", 6, "#e0523f") + P("M280,68V134", "none", 6, "#e0523f") + halte(280, 60, "Taman") + halte(280, 142, "", "#bfe6cb") + T(316, 142, "Stasiun", 12), 322, 100),
  ("da", "ujung jalur", "hanya punya satu sisi: derajat 1", P("M120,150L70,196", "none", 4, "#3a7fc4") + halte(116, 142, "", "#fff") + T(82, 134, "Masjid", 12) + halte(66, 200, "", "#f4b8a4") + T(106, 204, "Pantai", 12), 66, 226),
  ("te", "simpul terpencil", "belum ada jalurnya: derajat 0", halte(330, 208, "Bandara"), 270, 222), ("sk", "siklus", "bisa kembali ke tempat semula tanpa berbalik", P("M126,142H200M216,142H272", "none", 4, "#8cd49a") + halte(208, 142, "", "#fff") + T(208, 160, "Sekolah", 12), 170, 178)])
@@ -147,5 +147,7 @@ CV["id_sebar"] = dict(cv("jam setelah dikirim", "orang yang sudah membaca", [[0,
 CV["id_wabah"] = dict(cv("minggu", "orang yang pernah sakit", [[0, 4], [20, 12], [35, 30], [50, 58], [65, 80], [80, 90], [100, 94]], [["Letakkan bola di tempat pasien bertambah <b>paling cepat</b>.", 38, 60, "Yang sakit sudah banyak dan yang bisa tertular juga masih banyak."], ["Letakkan bola di tempat wabahnya <b>mereda</b>.", 76, 100, "Tinggal sedikit orang yang masih bisa tertular. Model tanpa batas ini akan meramal terlalu besar."]]), sm=1, h="Cepat bertambah berarti curam, bukan tinggi.")
 CV["id_overfit"] = dict(cv("lama latihan", "kesalahan pada data uji", [[0, 92], [15, 60], [30, 36], [45, 25], [60, 27], [80, 42], [100, 60]], [["Letakkan bola di tempat latihan sebaiknya <b>dihentikan</b>.", 38, 58, "Di sini kesalahannya pada data baru paling kecil."], ["Letakkan bola di tempat model mulai <b>menghafal</b> (overfitting).", 74, 100, "Pada data latih ia makin sempurna, tetapi pada data baru justru makin buruk."]]), sm=1, h="Yang dicari titik terendah, bukan yang paling kanan.")
 CV["id_ledak"] = dict(cv("banyak data n", "banyak kemungkinan", [[0, 1], [40, 3], [60, 8], [75, 20], [88, 52], [100, 98]], [["Brute force O(2ⁿ). Letakkan bola di tempat ia <b>masih masuk akal</b>.", 0, 45, "Untuk n kecil, mencoba semuanya justru paling mudah ditulis dan pasti benar."], ["Letakkan bola di tempat <b>satu data tambahan</b> melipatduakan pekerjaan yang sudah raksasa.", 80, 100, "Komputer dua kali lebih cepat hanya menolong satu data lagi."]]), sm=1, h="Setiap langkah ke kanan: dua kali lipat.")
+def pindah(n, **w): PIC[n] = PIC[n][:2] + ([q[:4] + w.get(q[0], q[4:6]) + tuple(q[6:]) for q in PIC[n][2]],)
+pindah("id_kabellaut", ro=(122, 108)); pindah("id_fungsi", bod=(318, 62))
 for _k, _v in list(PIC.items()):
     PIC[_k] = (_v[0], _v[1], [q[:4] + (max(len(q[1]) * 3.7 + 3, min(357 - len(q[1]) * 3.7, q[4])),) + tuple(q[5:]) if "&" not in q[1] else q for q in _v[2]])

@@ -141,6 +141,6 @@ def susun(a, cap, fig):
 
 FIG = {"rupiah": rupiah, "congklak": congklak, "batik": batik, "kalender": kalender, "kelereng": kelereng, "anyam": anyam, "gambar": gambar, "timbang": timbang, "peta": peta, "susun": susun, "porogapit": guide_kr.nanum, "lidi": guide_in.FIG["tilli"],
        "nilai": guide_es.FIG["valor"], "turus": guide_eu.strich, "petak": guide_br.FIG["linha"], "bagian": guide_br.FIG["barrinhas"], "banding": guide_br.FIG["lado"], "piring": guide_it.FIG["piatti"]}
-WORD = {"Yes": "Ya", "No": "Tidak", "AND": "DAN", "OR": "ATAU", "NOT": "BUKAN", "hundreds": "R", "tens": "P", "ones": "S", "thousands": "Rb", "écart": "selisih", "diferença": "selisih", "Differenz": "selisih", "differenza": "selisih", "diferencia": "selisih",
+WORD = {"Yes": "Ya", "No": "Tidak", "hundreds": "R", "tens": "P", "ones": "S", "thousands": "Rb", "écart": "selisih", "diferença": "selisih", "Differenz": "selisih", "differenza": "selisih", "diferencia": "selisih",
         "triangular prism": "prisma segitiga", "half of the circumference": "setengah keliling", "impossible": "mustahil", "unlikely": "kecil", "equal": "sama besar", "even chance": "sama besar", "likely": "besar", "certain": "pasti",
         "cube": "kubus", "cuboid": "balok", "sphere": "bola", "cylinder": "tabung", "cone": "kerucut", "pyramid": "limas", "prism": "prisma", "Key": "Keterangan", "Group": "Kelompok", "Tally": "Turus", "Frequency": "Banyak", "hour": "jam", "minute": "menit"}
