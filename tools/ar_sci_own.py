@@ -14,10 +14,12 @@ for a, b in (("bombilla fundida", "lamparita quemada"), ("todas lucen menos", "t
     ("cloro y sosa", "cloro y soda cáustica"), ("píldoras", "pastillas anticonceptivas"), ("píldora", "pastilla anticonceptiva"), ("guisantes", "arvejas"), ("guisante", "arveja"), ("gambas", "langostinos"), ("gamba", "langostino"), ("césped", "pasto"), ("norias", "vueltas al mundo"), ("noria", "vuelta al mundo"), ("tiovivo", "calesita"),
     ("calefacción que calienta", "estufa que calienta"), ("con la calefacción", "con la estufa"), ("julios", "joules"), ("julio o kWh", "joule o kWh"), ("julio", "joule"), ("kilovatios", "kilowatts"), ("kilovatio", "kilowatt"), ("vatios", "watts"), ("vatio", "watt"), ("ohmios", "ohms"), ("ohmio", "ohm"), ("voltios", "volts"), ("voltio", "volt"),
     ("amperios", "amperes"), ("amperio", "ampere"), ("culombios", "coulombs"), ("culombio", "coulomb"), ("hercios", "hertz"), ("hercio", "hertz"), ("decibelios", "decibeles"), ("decibelio", "decibel"), ("protoctistas", "protistas"), ("protoctista", "protista"),
-    ("botella de cristal", "botella de vidrio blanco"), ("brik de leche", "envase larga vida"), ("brik", "envase larga vida"), ("tarro", "frasco"), ("tarros", "frascos"), ("lejía", "lavandina"), ("mantequilla", "manteca"), ("grifo", "canilla"), ("coche", "auto"), ("resfriado", "resfrío"), ("cinc", "zinc"), ("en una valoración", "en una titulación"), ("indicadores, valoración", "indicadores, titulación"),
+    ("botella de cristal", "botella de vidrio blanco"), ("brik de leche", "envase larga vida"), ("brik", "envase larga vida"), ("tarro", "frasco"), ("tarros", "frascos"), ("lejía", "lavandina"), ("mantequilla", "manteca"), ("el grifo abierto", "la canilla abierta"), ("el canilla abierto", "la canilla abierta"), ("grifo", "canilla"), ("coche", "auto"), ("resfriado", "resfrío"), ("cinc", "zinc"), ("en una valoración", "en una titulación"), ("indicadores, valoración", "indicadores, titulación"),
     ("gasolinas", "naftas"), ("gasolina", "nafta"), ("tuberías", "cañerías"), ("carreteras", "rutas"), ("carretera", "ruta"), ("escayola", "yeso para techos"), ("pulsar", "apretar"), ("ajustar se cambian", "balancear se cambian"), ("ajustar una ecuación", "balancear una ecuación"), ("ecuación ajustada", "ecuación balanceada"), ("ecuaciones ajustadas", "ecuaciones balanceadas"),
     ("Quercus ilex", "Prosopis alba"), ("Quercus", "Prosopis"), ("pelota quieta: lo", "pelota quieta: la"), ("hamaca quieta: lo", "hamaca quieta: la"), ("quieta – lo", "quieta – la"),
     ("la serpiente anda", "la serpiente camina"), ("factura eléctrica", "factura de luz")): w(a, b)
+ALT = {"cuerpo blando protegido por un caparazón y pie musculoso": ["seis patas y tres partes del cuerpo"], "dejar la canilla abierta mientras te enjabonas": ["llenar la bañadera hasta el borde"],
+       "obtención de cloro y soda cáustica a partir de salmuera": ["obtención de aluminio a partir de bauxita"], "vuelta al mundo que gira en la feria": ["calesita que gira en la plaza"]}
 def main():
     nf = 0
     for f in sorted(glob.glob("content/ar/science/*/*.json")):
@@ -33,6 +35,10 @@ def main():
         e = walk(d)
         for st in e["sets"]:
             for i in st["items"]:
+                seen = set()
+                for j, x in enumerate(i["c"]):      # el mismo distractor dos veces → otro
+                    if x.lower() in seen and j != i["a"]: i["c"][j] = next(v for v in ALT.get(x, ()) if v not in i["c"])
+                    seen.add(i["c"][j].lower())
                 if len(set(x.lower() for x in i["c"])) < 4: print("DUP", f, i["q"], i["c"])
         if e != d:
             open(f, "w", encoding="utf-8").write(json.dumps(e, ensure_ascii=False, indent=1 if s0.startswith("{\n ") else None) + ("\n" if s0.endswith("\n") else "")); nf += 1
