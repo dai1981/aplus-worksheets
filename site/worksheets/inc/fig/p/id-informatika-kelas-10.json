@@ -1,0 +1,1158 @@
+{
+ "w": "id-cs",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "uk",
+  "cur": "Rp",
+  "sep": 1000,
+  "th": ".⁠",
+  "dec": ",",
+  "wb": [
+   "P",
+   "H"
+  ],
+  "vn": {
+   "score": "skor",
+   "lives": "nyawa",
+   "coins": "koin",
+   "total": "total",
+   "nums": "nilai",
+   "best": "terbesar",
+   "count": "banyak",
+   "names": "nama",
+   "word": "kata",
+   "grid": "tabel",
+   "twice": "dua_kali",
+   "add": "tambah"
+  }
+ },
+ "u": {
+  "basis-data-dan-sql": {
+   "q": [
+    "s:0",
+    "db:w:1",
+    "db:w:and",
+    "db:sql:1",
+    "db:sql:or",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "id_tabel"
+    },
+    {
+     "k": "order",
+     "q": "Susun kuerinya.",
+     "i": [
+      "SELECT nama, nilai",
+      "FROM Siswa",
+      "WHERE kelas = '10A'",
+      "ORDER BY nilai DESC"
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Kolom mana yang {g}?",
+     "g": {
+      "cocok menjadi kunci primer": [
+       "NISN",
+       "nomor resi",
+       "nomor rangka motor"
+      ],
+      "bisa kembar": [
+       "nama",
+       "tanggal lahir",
+       "kelas"
+      ]
+     },
+     "ask": [
+      "cocok menjadi kunci primer"
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Kamu ingin tahu banyaknya siswa kelas 10B. Kueri mana yang tepat?",
+       [
+        "SELECT nama FROM Siswa",
+        "SELECT SUM(kelas) FROM Siswa",
+        "SELECT COUNT(*) FROM Siswa WHERE kelas='10B'",
+        "SELECT MAX(kelas) FROM Siswa"
+       ],
+       2,
+       "COUNT menghitung baris, WHERE menyaring dulu."
+      ]
+     ]
+    }
+   ]
+  },
+  "keamanan-siber-dan-malware": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "id_apk"
+    },
+    {
+     "k": "cv",
+     "p_": "id_sandi"
+    },
+    {
+     "k": "pick",
+     "q": "Gejala mana yang menunjuk ke {g}?",
+     "g": {
+      "ransomware": [
+       "semua dokumen terkunci",
+       "muncul permintaan tebusan"
+      ],
+      "spyware": [
+       "kata sandimu bocor tanpa kamu beri tahu",
+       "kamera menyala sendiri"
+      ],
+      "bukan malware": [
+       "layar retak"
+      ]
+     },
+     "ask": [
+      "ransomware",
+      "spyware"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Mencegah atau memulihkan?",
+     "l": [
+      "mencegah",
+      [
+       "memperbarui sistem",
+       "memakai autentikasi dua faktor",
+       "tidak memasang APK dari obrolan"
+      ]
+     ],
+     "r": [
+      "memulihkan",
+      [
+       "mengembalikan cadangan",
+       "mengganti semua kata sandi",
+       "memasang ulang sistem"
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "Penyerang mencoba {k1} kata sandi per detik. Berapa detik untuk {n} juta kemungkinan?",
+     "v": {
+      "k1": [
+       1000000,
+       2000000,
+       5000000,
+       5000000
+      ],
+      "n": [
+       10,
+       20,
+       50,
+       100
+      ]
+     },
+     "x": [
+      "detik",
+      0,
+      100,
+      1,
+      ""
+     ],
+     "f": "n*1000000/k1",
+     "k2": [
+      "{n} juta",
+      "{k1/1000000} juta per detik"
+     ],
+     "e": "{n} : {k1/1000000} = {x} detik saja."
+    }
+   ]
+  },
+  "kriptografi": {
+   "q": [
+    "s:0",
+    "cz:s",
+    "cz:crack",
+    "mask:XOR",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "wheel",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "id_kunci"
+    },
+    {
+     "k": "sort",
+     "q": "Rani mengirim pesan rahasia untuk Tegar. Kunci Tegar yang mana?",
+     "l": [
+      "kunci publik",
+      [
+       "dipakai Rani untuk mengunci",
+       "boleh dipasang di situs",
+       "semua orang tahu"
+      ]
+     ],
+     "r": [
+      "kunci privat",
+      [
+       "dipakai Tegar untuk membuka",
+       "tidak pernah dikirim",
+       "dipakai Tegar untuk menandatangani"
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "Sandi Caesar dengan kunci {k1}. Untuk membukanya, maju berapa tempat (26 huruf)?",
+     "v": {
+      "k1": [
+       1,
+       25,
+       1
+      ]
+     },
+     "x": [
+      "tempat",
+      0,
+      26,
+      1,
+      ""
+     ],
+     "f": "26-k1",
+     "k2": [
+      "mundur {k1}",
+      "alfabet melingkar 26"
+     ],
+     "e": "26 − {k1} = {x}."
+    }
+   ]
+  },
+  "kompleksitas-algoritma": {
+   "q": [
+    "s:0",
+    "bs:15",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "search:grow",
+   "d": [
+    {
+     "k": "cv",
+     "p_": "id_urut"
+    },
+    {
+     "k": "fm",
+     "q": "Algoritma O(n²) memerlukan 2 detik untuk 1.000 data. Berapa detik untuk {q}.000 data?",
+     "v": {
+      "q": [
+       2,
+       7,
+       1
+      ]
+     },
+     "x": [
+      "detik",
+      0,
+      100,
+      2,
+      ""
+     ],
+     "f": "2*q*q",
+     "k2": [
+      "data {q} kali lipat",
+      "kuadratnya {q*q}"
+     ],
+     "e": "2 × {q*q} = {x} detik."
+    },
+    {
+     "k": "order",
+     "q": "Dari yang paling lambat bertambah.",
+     "i": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)",
+      "O(n²)"
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Berapa kompleksitas kode ini? Ketuk baris yang paling sering dijalankan.",
+       [
+        "for a in nama:",
+        "    for b in nama:",
+        "        if a == b: hitung += 1",
+        "print(hitung)"
+       ],
+       2,
+       "Dua perulangan bersarang: n × n kali, jadi O(n²)."
+      ]
+     ]
+    }
+   ]
+  },
+  "bilangan-biner-dan-komplemen-dua": {
+   "q": [
+    "s:0",
+    "bin:8:tc",
+    "badd:8",
+    "badd:8:of",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "bits:neg",
+   "d": [
+    {
+     "k": "order",
+     "q": "Menulis −13 dalam 8 bit.",
+     "i": [
+      "tulis 13: 00001101",
+      "balik semua bit: 11110010",
+      "tambah 1",
+      "hasilnya 11110011"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "Dengan {n} bit komplemen dua, berapa bilangan terkecilnya? (tanpa tanda minus)",
+     "v": {
+      "n": [
+       3,
+       8,
+       1
+      ]
+     },
+     "x": [
+      "minus",
+      0,
+      130,
+      1,
+      ""
+     ],
+     "f": "Math.pow(2,n-1)",
+     "k2": [
+      "{n} bit",
+      "bit tanda bernilai negatif"
+     ],
+     "e": "Bit pertama bernilai −{x}, jadi yang terkecil −{x}."
+    },
+    {
+     "k": "sort",
+     "q": "Muat dalam 8 bit komplemen dua?",
+     "l": [
+      "muat",
+      [
+       "127",
+       "−128",
+       "60 + 60"
+      ]
+     ],
+     "r": [
+      "overflow",
+      [
+       "128",
+       "−129",
+       "100 + 100"
+      ]
+     ]
+    }
+   ]
+  },
+  "automata-dan-logika": {
+   "q": [
+    "s:0",
+    "fsm:3",
+    "fsm:4",
+    "tt:g:2",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "machine",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "id_gerbang"
+    },
+    {
+     "k": "sort",
+     "q": "Diterima automata “banyaknya angka 1 genap”?",
+     "l": [
+      "diterima",
+      [
+       "1100",
+       "0000",
+       "1010"
+      ]
+     ],
+     "r": [
+      "ditolak",
+      [
+       "1000",
+       "111",
+       "0100"
+      ]
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "Lampu lalu lintas: merah → hijau → kuning → merah. Setelah lima perubahan dari merah, lampunya apa?",
+       [
+        "merah",
+        "hijau",
+        "kuning"
+       ],
+       2,
+       "Setiap tiga perubahan kembali ke merah. Lima bersisa dua: hijau, lalu kuning."
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Gerbang stasiun, dari awal sampai satu orang lewat.",
+     "i": [
+      "terkunci",
+      "kartu ditempel",
+      "terbuka",
+      "didorong",
+      "terkunci lagi"
+     ]
+    }
+   ]
+  },
+  "kecerdasan-artifisial": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "id_tetangga"
+    },
+    {
+     "k": "spot",
+     "p_": "id_latihuji"
+    },
+    {
+     "k": "fm",
+     "q": "Dari {n} foto daun, model menebak {b} dengan benar. Berapa persen akurasinya?",
+     "v": {
+      "n": [
+       20,
+       25,
+       50,
+       50
+      ],
+      "b": [
+       10,
+       15,
+       18,
+       20
+      ]
+     },
+     "x": [
+      "%",
+      0,
+      100,
+      1,
+      ""
+     ],
+     "f": "b*100/n",
+     "k2": [
+      "{b} benar",
+      "{n} foto"
+     ],
+     "e": "{b} : {n} = {x}%.",
+     "no": "b>n"
+    },
+    {
+     "k": "sort",
+     "q": "Mana yang membuat model tidak adil?",
+     "l": [
+      "menimbulkan bias",
+      [
+       "data wajah dari satu daerah saja",
+       "contoh suara hanya orang dewasa",
+       "label dibuat asal-asalan"
+      ]
+     ],
+     "r": [
+      "menolong",
+      [
+       "menambah contoh yang jarang",
+       "menguji setiap kelompok",
+       "memeriksa ulang labelnya"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Untuk tugas mana jawaban AI {g}?",
+     "g": {
+      "harus kamu periksa dulu": [
+       "dosis obat",
+       "tanggal peristiwa sejarah",
+       "kutipan undang-undang"
+      ],
+      "aman dicoba langsung": [
+       "ide nama kelompok",
+       "variasi pantun",
+       "daftar permainan kemah"
+      ]
+     },
+     "ask": [
+      "harus kamu periksa dulu"
+     ]
+    }
+   ]
+  },
+  "hukum-dan-etika-digital": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "id_cc"
+    },
+    {
+     "k": "pick",
+     "q": "Kasus mana yang berkaitan dengan {g}?",
+     "g": {
+      "UU PDP": [
+       "toko membocorkan nomor pelanggan",
+       "foto KTP dijual"
+      ],
+      "UU Hak Cipta": [
+       "film diunggah tanpa izin",
+       "lagu dipakai untuk iklan"
+      ],
+      "UU ITE": [
+       "menyebarkan hoaks",
+       "menipu lewat situs palsu"
+      ]
+     }
+    },
+    {
+     "k": "sort",
+     "q": "Boleh menurut lisensi CC BY-NC?",
+     "l": [
+      "boleh",
+      [
+       "poster kelas dengan nama pembuatnya",
+       "majalah dinding",
+       "video tugas dengan sumber"
+      ]
+     ],
+     "r": [
+      "tidak boleh",
+      [
+       "mencetak kaus untuk dijual",
+       "memakai tanpa menyebut nama",
+       "iklan kafe"
+      ]
+     ]
+    }
+   ]
+  },
+  "proyek-dan-karier-informatika": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "id_papan"
+    },
+    {
+     "k": "spot",
+     "p_": "id_form"
+    },
+    {
+     "k": "order",
+     "q": "Membuat aplikasi jadwal piket.",
+     "i": [
+      "bertanya kepada calon pengguna",
+      "menggambar rancangan di kertas",
+      "menulis programnya",
+      "mencoba bersama lima teman",
+      "memperbaiki"
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Suka menggambar tampilan?",
+      "Juga suka menulis kode?",
+      "Suka mencari pola dalam angka?"
+     ],
+     "i": [
+      "pengembang web",
+      "desainer UI/UX",
+      "ilmuwan data",
+      "administrator jaringan"
+     ]
+    }
+   ]
+  }
+ },
+ "p": {
+  "id_tabel": {
+   "t": "Dua tabel yang berhubungan",
+   "b": "<path d='M214,76L232,76M222.3,70.7L232,76L222.3,81.3' fill='none' stroke='#c0392b' stroke-width='0' stroke-linejoin='round' stroke-linecap='round' /><path d='M196,132H214V76H232' fill='none' stroke='#c0392b' stroke-width='3.6' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "li",
+     "nama tabel",
+     "menjelaskan isi barisnya",
+     "<text x='100' y='22' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Buku</text><text x='290' y='22' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Penulis</text><ellipse cx='100' cy='22' rx='30' ry='11' fill='transparent'/><ellipse cx='290' cy='22' rx='32' ry='11' fill='transparent'/>",
+     196,
+     22
+    ],
+    [
+     "pk",
+     "kunci primer",
+     "menunjuk tepat satu baris",
+     "<rect x='8' y='62' width='40' height='28' rx='0' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.8'/><text x='28.0' y='77.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>1</text><rect x='8' y='90' width='40' height='28' rx='0' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.8'/><text x='28.0' y='105.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>2</text><rect x='8' y='118' width='40' height='28' rx='0' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.8'/><text x='28.0' y='133.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>3</text><rect x='234' y='62' width='34' height='28' rx='0' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.8'/><text x='251.0' y='77.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>7</text><rect x='234' y='90' width='34' height='28' rx='0' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.8'/><text x='251.0' y='105.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>9</text>",
+     47.400000000000006,
+     164
+    ],
+    [
+     "fk",
+     "kunci tamu",
+     "mengulang kunci primer tabel lain",
+     "<rect x='146' y='62' width='52' height='28' rx='0' fill='#f4b8a4' stroke='#2b3a33' stroke-width='1.8'/><text x='172.0' y='77.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>9</text><rect x='146' y='90' width='52' height='28' rx='0' fill='#f4b8a4' stroke='#2b3a33' stroke-width='1.8'/><text x='172.0' y='105.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>7</text><rect x='146' y='118' width='52' height='28' rx='0' fill='#f4b8a4' stroke='#2b3a33' stroke-width='1.8'/><text x='172.0' y='133.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>7</text>",
+     172,
+     164
+    ],
+    [
+     "at",
+     "atribut",
+     "nama kolomnya",
+     "<rect x='8' y='34' width='40' height='28' rx='0' fill='#a9cdf0' stroke='#2b3a33' stroke-width='1.8'/><text x='28.0' y='49.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>id</text><rect x='48' y='34' width='98' height='28' rx='0' fill='#a9cdf0' stroke='#2b3a33' stroke-width='1.8'/><text x='97.0' y='49.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>judul</text><rect x='146' y='34' width='52' height='28' rx='0' fill='#a9cdf0' stroke='#2b3a33' stroke-width='1.8'/><text x='172.0' y='49.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>id_pen</text><rect x='234' y='34' width='34' height='28' rx='0' fill='#a9cdf0' stroke='#2b3a33' stroke-width='1.8'/><text x='251.0' y='49.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>id</text><rect x='268' y='34' width='84' height='28' rx='0' fill='#a9cdf0' stroke='#2b3a33' stroke-width='1.8'/><text x='310.0' y='49.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>nama</text>",
+     314,
+     134
+    ],
+    [
+     "va",
+     "record",
+     "satu baris: data satu benda",
+     "<rect x='48' y='62' width='98' height='28' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='97.0' y='77.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Badai</text><rect x='48' y='90' width='98' height='28' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='97.0' y='105.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Rantau</text><rect x='48' y='118' width='98' height='28' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='97.0' y='133.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Suar</text><rect x='268' y='62' width='84' height='28' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='310.0' y='77.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Laras</text><rect x='268' y='90' width='84' height='28' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='310.0' y='105.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Togar</text>",
+     104,
+     188
+    ]
+   ]
+  },
+  "id_apk": {
+   "t": "Pesan penipuan di ponsel",
+   "b": "<rect x='86' y='6' width='188' height='228' rx='16' fill='#3b4650' stroke='#2b3a33' stroke-width='2.6'/><rect x='94' y='20' width='172' height='200' rx='4' fill='#eef3f1' stroke='#2b3a33' stroke-width='1.6'/>",
+   "p": [
+    [
+     "no",
+     "nomor tak dikenal",
+     "bukan akun resmi berlogo centang",
+     "<text x='180' y='34' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>+62 8xx-0000-1234</text><ellipse cx='180' cy='34' rx='70' ry='9' fill='transparent'/>",
+     294.1,
+     34
+    ],
+    [
+     "ke",
+     "mengaku kurir",
+     "penipu suka memakai nama yang sering kamu tunggu",
+     "<rect x='102' y='48' width='156' height='34' rx='8' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='180' y='60' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Kami dari ekspedisi.</text><text x='180' y='74' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Paket Anda tertahan.</text>",
+     51.1,
+     64
+    ],
+    [
+     "ap",
+     "file APK",
+     "bukan foto paket, melainkan aplikasi yang membaca SMS",
+     "<rect x='102' y='90' width='156' height='36' rx='8' fill='#ffd2c2' stroke='#2b3a33' stroke-width='1.8'/><text x='180' y='109' font-size='14' font-weight='700' fill='#c0392b' text-anchor='middle' dominant-baseline='central'>foto_paket.apk</text>",
+     320,
+     108
+    ],
+    [
+     "ot",
+     "permintaan OTP",
+     "kunci akunmu: petugas resmi tidak pernah memintanya",
+     "<rect x='102' y='134' width='156' height='34' rx='8' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='180' y='146' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Kirim kode 6 angka</text><text x='180' y='160' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>yang Anda terima.</text>",
+     54.800000000000004,
+     152
+    ],
+    [
+     "bu",
+     "batas waktu palsu",
+     "membuatmu terburu-buru",
+     "<rect x='102' y='176' width='156' height='34' rx='8' fill='#ffe9a8' stroke='#2b3a33' stroke-width='1.8'/><text x='180' y='194' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>10 menit lagi HANGUS!</text>",
+     294.1,
+     194
+    ]
+   ]
+  },
+  "id_sandi": {
+   "x": "panjang kata sandi",
+   "y": "waktu untuk mencoba semuanya",
+   "p": [
+    [
+     0,
+     2
+    ],
+    [
+     30,
+     3
+    ],
+    [
+     50,
+     6
+    ],
+    [
+     65,
+     14
+    ],
+    [
+     78,
+     32
+    ],
+    [
+     90,
+     66
+    ],
+    [
+     100,
+     98
+    ]
+   ],
+   "c": [
+    [
+     "Letakkan bola di tempat satu karakter tambahan <b>hampir tidak berarti</b>.",
+     0,
+     45,
+     "Kata sandi pendek habis dicoba dalam sekejap."
+    ],
+    [
+     "Letakkan bola di tempat satu karakter tambahan <b>sangat memperlama</b> serangan.",
+     72,
+     100,
+     "Setiap karakter mengalikan banyaknya kemungkinan. Panjang lebih penting daripada tanda aneh."
+    ]
+   ],
+   "sm": 1,
+   "h": "Di mana kurvanya datar? Di mana melonjak?"
+  },
+  "id_kunci": {
+   "t": "Enkripsi dengan dua kunci",
+   "b": "<rect x='6' y='84' width='80' height='60' rx='6' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/><text x='46.0' y='115.0' font-size='18' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>HALO</text><rect x='140' y='84' width='80' height='60' rx='6' fill='#2b3036' stroke='#2b3a33' stroke-width='2.2'/><text x='180' y='115' font-size='16' font-weight='700' fill='#8fe3a1' text-anchor='middle' dominant-baseline='central'>x9#k2</text><rect x='274' y='84' width='80' height='60' rx='6' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/><text x='314.0' y='115.0' font-size='18' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>HALO</text>",
+   "p": [
+    [
+     "tc",
+     "teks asli",
+     "siapa pun bisa membacanya",
+     "<ellipse cx='46' cy='114' rx='40' ry='30' fill='transparent'/><path d='M20,132H72' fill='none' stroke='#6b7a84' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round' />",
+     46,
+     164
+    ],
+    [
+     "pu",
+     "kunci publik",
+     "boleh dimiliki semua orang: untuk mengunci",
+     "<path d='M90,114L134,114M124.3,108.7L134,114L124.3,119.3' fill='none' stroke='#4f9a6d' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='96' cy='82' rx='9' ry='9' fill='none' stroke='#4f9a6d' stroke-width='4'/><path d='M105,82h24v8M120,82v6' fill='none' stroke='#4f9a6d' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' />",
+     112,
+     52
+    ],
+    [
+     "ci",
+     "teks sandi",
+     "lewat di jaringan tanpa bisa dibaca",
+     "<ellipse cx='180' cy='114' rx='40' ry='30' fill='transparent'/><path d='M150,136H210' fill='none' stroke='#8fe3a1' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round' />",
+     180,
+     164
+    ],
+    [
+     "pv",
+     "kunci privat",
+     "hanya dimiliki penerima: untuk membuka",
+     "<path d='M224,114L268,114M258.3,108.7L268,114L258.3,119.3' fill='none' stroke='#c0392b' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='230' cy='82' rx='9' ry='9' fill='none' stroke='#c0392b' stroke-width='4'/><path d='M239,82h24v8M254,82v6' fill='none' stroke='#c0392b' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' />",
+     246,
+     52
+    ]
+   ]
+  },
+  "id_urut": {
+   "x": "banyak data",
+   "y": "langkah",
+   "p": [
+    [
+     0,
+     2
+    ],
+    [
+     20,
+     5
+    ],
+    [
+     40,
+     16
+    ],
+    [
+     60,
+     36
+    ],
+    [
+     80,
+     63
+    ],
+    [
+     100,
+     97
+    ]
+   ],
+   "c": [
+    [
+     "Biru: selection sort. Merah: merge sort. Letakkan bola di tempat merge sort <b>jauh lebih cepat</b>.",
+     78,
+     100,
+     "Selection sort membandingkan hampir semua pasangan: data dua kali lipat, kerjanya empat kali."
+    ],
+    [
+     "Biru: selection sort. Merah: merge sort. Letakkan bola di tempat keduanya <b>hampir sama</b>.",
+     0,
+     24,
+     "Pada data sedikit bedanya tidak terasa."
+    ]
+   ],
+   "sm": 1,
+   "p2": [
+    [
+     0,
+     2
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     40,
+     11
+    ],
+    [
+     60,
+     17
+    ],
+    [
+     80,
+     23
+    ],
+    [
+     100,
+     30
+    ]
+   ],
+   "h": "Bandingkan tinggi kedua kurva."
+  },
+  "id_gerbang": {
+   "t": "Gerbang stasiun sebagai automata",
+   "b": "",
+   "p": [
+    [
+     "ku",
+     "keadaan TERKUNCI",
+     "keadaan awal: palangnya tidak bisa didorong",
+     "<ellipse cx='90' cy='110' rx='52' ry='40' fill='#f4b8a4' stroke='#2b3a33' stroke-width='2.6'/><text x='90' y='104' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>TER-</text><text x='90' y='120' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>KUNCI</text>",
+     90,
+     168
+    ],
+    [
+     "bu",
+     "keadaan TERBUKA",
+     "satu orang boleh lewat",
+     "<ellipse cx='270' cy='110' rx='52' ry='40' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.6'/><text x='270' y='104' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>TER-</text><text x='270' y='120' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>BUKA</text>",
+     270,
+     168
+    ],
+    [
+     "ka",
+     "transisi: tempel kartu",
+     "membuka palang jika saldonya cukup",
+     "<path d='M124,80Q180,40 232,74' fill='none' stroke='#3a7fc4' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><path d='M238,80l-14,-2 7,-11Z' fill='#3a7fc4' stroke='#3a7fc4' stroke-width='1' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='180' cy='58' rx='40' ry='12' fill='transparent'/>",
+     180,
+     34
+    ],
+    [
+     "do",
+     "transisi: dorong",
+     "setelah lewat, palang mengunci lagi",
+     "<path d='M236,142Q180,184 128,148' fill='none' stroke='#d9822b' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><path d='M121,142l14,1 -6,12Z' fill='#d9822b' stroke='#d9822b' stroke-width='1' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='180' cy='164' rx='40' ry='12' fill='transparent'/>",
+     180,
+     190
+    ],
+    [
+     "aw",
+     "panah tanpa asal",
+     "menunjuk keadaan awal",
+     "<path d='M6,110L34,110M24.3,104.7L34,110L24.3,115.3' fill='none' stroke='#2b3a33' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='18' cy='110' rx='16' ry='12' fill='transparent'/>",
+     62.2,
+     60
+    ]
+   ]
+  },
+  "id_tetangga": {
+   "t": "Tiga tetangga terdekat",
+   "b": "<path d='M34,14V212H350' fill='none' stroke='#2b3a33' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><text x='324' y='226' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>manis</text><text x='66' y='12' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>asam</text>",
+   "p": [
+    [
+     "nu",
+     "buah baru",
+     "belum punya label",
+     "<path d='M192,102l5,12 13,1 -10,9 3,13 -11,-7 -11,7 3,-13 -10,-9 13,-1Z' fill='#ffd34d' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' />",
+     192,
+     152
+    ],
+    [
+     "ci",
+     "daerah tetangga",
+     "melingkari k contoh yang paling mirip (k = 3)",
+     "<ellipse cx='192' cy='120' rx='50' ry='50' fill='none' stroke='#6b7a84' stroke-width='3'/>",
+     192,
+     184
+    ],
+    [
+     "li",
+     "jeruk nipis",
+     "menang suara 2 lawan 1",
+     "<path d='M152,100q12,-10 24,0q-12,10 -24,0Z' fill='#ffe34d' stroke='#2b3a33' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><path d='M202,88q12,-10 24,0q-12,10 -24,0Z' fill='#ffe34d' stroke='#2b3a33' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><path d='M72,50q12,-10 24,0q-12,10 -24,0Z' fill='#ffe34d' stroke='#2b3a33' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><path d='M116,66q12,-10 24,0q-12,10 -24,0Z' fill='#ffe34d' stroke='#2b3a33' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' /><path d='M94,96q12,-10 24,0q-12,10 -24,0Z' fill='#ffe34d' stroke='#2b3a33' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' />",
+     60,
+     80
+    ],
+    [
+     "na",
+     "jeruk manis",
+     "hanya punya satu suara di daerah ini",
+     "<ellipse cx='224' cy='138' rx='9' ry='9' fill='#f29b38' stroke='#2b3a33' stroke-width='2'/><ellipse cx='276' cy='158' rx='9' ry='9' fill='#f29b38' stroke='#2b3a33' stroke-width='2'/><ellipse cx='306' cy='186' rx='9' ry='9' fill='#f29b38' stroke='#2b3a33' stroke-width='2'/><ellipse cx='258' cy='190' rx='9' ry='9' fill='#f29b38' stroke='#2b3a33' stroke-width='2'/><ellipse cx='324' cy='144' rx='9' ry='9' fill='#f29b38' stroke='#2b3a33' stroke-width='2'/>",
+     316.3,
+     118
+    ]
+   ]
+  },
+  "id_latihuji": {
+   "t": "Data latih dan data uji",
+   "b": "",
+   "p": [
+    [
+     "la",
+     "data latih",
+     "contoh berlabel tempat model belajar",
+     "<rect x='14' y='40' width='170' height='60' rx='4' fill='#a9cdf0' stroke='#2b3a33' stroke-width='2.4'/><text x='99' y='70' font-size='18' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>80%</text>",
+     99,
+     24
+    ],
+    [
+     "uj",
+     "data uji",
+     "belum pernah dilihat model",
+     "<rect x='190' y='40' width='46' height='60' rx='4' fill='#ffe07a' stroke='#2b3a33' stroke-width='2.4'/><text x='213' y='70' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>20%</text>",
+     214,
+     24
+    ],
+    [
+     "mo",
+     "model",
+     "aturan yang ditemukan dari contoh",
+     "<path d='M99,104L99,142M104.3,132.3L99,142L93.7,132.3' fill='none' stroke='#6b7a84' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round' /><rect x='50' y='146' width='98' height='46' rx='8' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.4'/><text x='99' y='170' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>model</text>",
+     99,
+     210
+    ],
+    [
+     "ak",
+     "akurasi",
+     "dihitung dari jawaban pada data uji",
+     "<path d='M213,104L213,168M218.3,158.3L213,168L207.7,158.3' fill='none' stroke='#6b7a84' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round' /><path d='M152,170L208,170M198.3,164.7L208,170L198.3,175.3' fill='none' stroke='#6b7a84' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round' /><rect x='216' y='148' width='126' height='44' rx='6' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/><text x='279.0' y='171.0' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>17 dari 20 benar</text>",
+     280,
+     210
+    ]
+   ]
+  },
+  "id_cc": {
+   "t": "Lambang Creative Commons",
+   "b": "",
+   "p": [
+    [
+     "by",
+     "BY: atribusi",
+     "wajib menyebut penciptanya",
+     "<ellipse cx='60' cy='66' rx='24' ry='24' fill='#fff' stroke='#2b3a33' stroke-width='3.4'/><text x='60' y='67' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>BY</text>",
+     60,
+     108
+    ],
+    [
+     "nc",
+     "NC: nonkomersial",
+     "tidak boleh dipakai mencari uang",
+     "<ellipse cx='180' cy='66' rx='24' ry='24' fill='#fff' stroke='#2b3a33' stroke-width='3.4'/><text x='180' y='67' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>NC</text>",
+     180,
+     108
+    ],
+    [
+     "nd",
+     "ND: tanpa turunan",
+     "tidak boleh menyebarkan versi yang diubah",
+     "<ellipse cx='300' cy='66' rx='24' ry='24' fill='#fff' stroke='#2b3a33' stroke-width='3.4'/><text x='300' y='67' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>ND</text>",
+     294.1,
+     108
+    ],
+    [
+     "sa",
+     "SA: berbagi serupa",
+     "hasil ubahan harus berlisensi sama",
+     "<ellipse cx='110' cy='172' rx='24' ry='24' fill='#fff' stroke='#2b3a33' stroke-width='3.4'/><text x='110' y='173' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>SA</text>",
+     110,
+     214
+    ],
+    [
+     "pd",
+     "CC0",
+     "penciptanya melepaskan semua hak yang bisa dilepas",
+     "<ellipse cx='250' cy='172' rx='24' ry='24' fill='#fff' stroke='#2b3a33' stroke-width='3.4'/><text x='250' y='173' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>0</text>",
+     250,
+     214
+    ]
+   ]
+  },
+  "id_papan": {
+   "t": "Papan tugas tim",
+   "b": "<rect x='8' y='14' width='112' height='176' rx='6' fill='#eef2f4' stroke='#2b3a33' stroke-width='1.8'/><rect x='124' y='14' width='112' height='176' rx='6' fill='#eef2f4' stroke='#2b3a33' stroke-width='1.8'/><rect x='240' y='14' width='112' height='176' rx='6' fill='#eef2f4' stroke='#2b3a33' stroke-width='1.8'/>",
+   "p": [
+    [
+     "pe",
+     "akan dikerjakan",
+     "belum ada yang memulai",
+     "<text x='64' y='30' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Akan</text><rect x='20' y='46' width='88' height='30' rx='4' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.6'/><text x='64' y='62' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>cari foto</text><rect x='20' y='84' width='88' height='30' rx='4' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.6'/><text x='64' y='100' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>sunting</text><rect x='20' y='122' width='88' height='30' rx='4' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.6'/><text x='64' y='138' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>latihan</text>",
+     64,
+     206
+    ],
+    [
+     "cu",
+     "sedang dikerjakan",
+     "sebaiknya sedikit saja sekaligus",
+     "<text x='180' y='30' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Sedang</text><rect x='136' y='46' width='88' height='30' rx='4' fill='#a9cdf0' stroke='#2b3a33' stroke-width='1.6'/><text x='180' y='62' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>naskah</text>",
+     180,
+     206
+    ],
+    [
+     "he",
+     "selesai",
+     "menunjukkan kemajuan tim",
+     "<text x='296' y='30' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Selesai</text><rect x='252' y='46' width='88' height='30' rx='4' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.6'/><text x='296' y='62' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>angket</text><rect x='252' y='84' width='88' height='30' rx='4' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.6'/><text x='296' y='100' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>grafik</text>",
+     296,
+     206
+    ],
+    [
+     "re",
+     "penanggung jawab",
+     "orang yang mengurus tugasnya",
+     "<ellipse cx='222' cy='78' rx='13' ry='13' fill='#ffb27a' stroke='#2b3a33' stroke-width='2'/><text x='222' y='79' font-size='11' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>NR</text>",
+     222,
+     106
+    ],
+    [
+     "fe",
+     "tenggat",
+     "mengingatkan kapan harus jadi",
+     "<rect x='142' y='128' width='76' height='26' rx='4' fill='#fff' stroke='#2b3a33' stroke-width='1.6'/><text x='180' y='142' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>14 Mei</text>",
+     180,
+     168
+    ]
+   ]
+  },
+  "id_form": {
+   "t": "Formulir yang ramah pengguna",
+   "b": "<rect x='70' y='8' width='220' height='224' rx='12' fill='#fff' stroke='#2b3a33' stroke-width='2.4'/><rect x='70' y='8' width='220' height='30' rx='10' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.4'/><text x='180' y='24' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Pinjam lapangan</text>",
+   "p": [
+    [
+     "et",
+     "label",
+     "memberi tahu apa yang harus diisi",
+     "<text x='116' y='54' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Surel</text><ellipse cx='116' cy='54' rx='34' ry='10' fill='transparent'/>",
+     36,
+     54
+    ],
+    [
+     "ej",
+     "teks contoh",
+     "menunjukkan bentuk yang diharapkan",
+     "<rect x='86' y='64' width='188' height='26' rx='4' fill='#fff' stroke='#2b3a33' stroke-width='1.6'/><text x='150' y='78' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>nama@sekolah.id</text>",
+     314,
+     78
+    ],
+    [
+     "er",
+     "pesan kesalahan",
+     "menjelaskan yang salah dan cara memperbaikinya",
+     "<rect x='86' y='98' width='188' height='26' rx='4' fill='#fff' stroke='#c0392b' stroke-width='2.4'/><text x='112' y='112' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>32/13</text><text x='180' y='136' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Bulan salah: isi 01–12</text>",
+     58.5,
+     126
+    ],
+    [
+     "se",
+     "tombol sekunder",
+     "sengaja dibuat tidak menonjol",
+     "<rect x='86' y='188' width='78' height='30' rx='6' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='125' y='204' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>Batal</text>",
+     58.5,
+     204
+    ],
+    [
+     "pr",
+     "tombol utama",
+     "menonjol karena itulah yang dicari kebanyakan orang",
+     "<rect x='176' y='188' width='98' height='30' rx='6' fill='#1f8a5b' stroke='#2b3a33' stroke-width='1.8'/><text x='225' y='204' font-size='15' font-weight='700' fill='#fff' text-anchor='middle' dominant-baseline='central'>Pinjam</text>",
+     312.6,
+     204
+    ],
+    [
+     "pa",
+     "penunjuk kemajuan",
+     "memberi tahu berapa langkah lagi",
+     "<rect x='86' y='156' width='188' height='12' rx='6' fill='#e3e8eb' stroke='#2b3a33' stroke-width='1.4'/><rect x='86' y='156' width='126' height='12' rx='6' fill='#6aa9ee' stroke='#2b3a33' stroke-width='1.4'/><text x='180' y='178' font-size='12' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>langkah 2 dari 3</text>",
+     294.1,
+     160
+    ]
+   ]
+  }
+ }
+}
