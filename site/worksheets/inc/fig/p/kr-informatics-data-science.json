@@ -1,0 +1,917 @@
+{
+ "w": "ko-cs",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "us",
+  "num": "ko",
+  "sep": 10000
+ },
+ "u": {
+  "data-collection-and-types": {
+   "q": [
+    "s:0",
+    "db:w:1",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "random:bars",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "krd-pyo"
+    },
+    {
+     "k": "sort",
+     "q": "수치형인가요, 범주형인가요?",
+     "l": [
+      "수치형",
+      [
+       "통학 시간",
+       "하루에 마신 물의 양",
+       "형제자매의 수"
+      ]
+     ],
+     "r": [
+      "범주형",
+      [
+       "학번",
+       "좋아하는 계절",
+       "우편 번호"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "전교생의 수면 시간을 알고 싶어요. {g}[을/를] 찾으세요.",
+     "g": {
+      "고르게 뽑는 방법": [
+       "모든 학번에서 난수로 뽑기",
+       "반마다 네 명씩 추첨하기"
+      ],
+      "치우친 방법": [
+       "아침 자습에 온 학생만",
+       "우리 동아리만",
+       "누리 소통망에서 답한 사람만"
+      ]
+     },
+     "ask": [
+      "고르게 뽑는 방법"
+     ]
+    },
+    {
+     "k": "order",
+     "q": "조사를 계획하는 순서:",
+     "i": [
+      "알고 싶은 질문 쓰기",
+      "모집단 정하기",
+      "표본 뽑는 방법 정하기",
+      "동의를 받고 모으기",
+      "언제 어떻게 모았는지 적기"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "전교생 {n}명에서 {s}명을 뽑았어요. 표본은 전체의 몇 %인가요?",
+     "v": {
+      "n": [
+       400,
+       500,
+       800,
+       1000
+      ],
+      "s": [
+       40,
+       80,
+       100,
+       200
+      ]
+     },
+     "x": [
+      "비율",
+      0,
+      52,
+      1,
+      "%"
+     ],
+     "f": "100*s/n",
+     "k2": [
+      "모집단 {n}명",
+      "표본 {s}명"
+     ],
+     "e": "{s} ÷ {n} × 100 = {x}%."
+    }
+   ]
+  },
+  "data-cleaning": {
+   "q": [
+    "s:0",
+    "sh:max",
+    "db:sql:or",
+    "cd:py:list",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "cells",
+   "d": [
+    {
+     "k": "sort",
+     "q": "어떻게 처리할까요?",
+     "l": [
+      "고칠 수 있어요",
+      [
+       "‘서울 ’처럼 끝에 빈칸이 있음",
+       "3월 5일과 03-05가 섞임",
+       "cm와 m가 섞임"
+      ]
+     ],
+     "r": [
+      "확인이 먼저예요",
+      [
+       "혼자만 아주 큰 매출",
+       "갑자기 0이 된 센서",
+       "비어 있는 나이"
+      ]
+     ]
+    },
+    {
+     "k": "ud",
+     "c": [
+      [
+       "비어 있는 시험 점수를 모두 0으로 채웠어요. (다른 점수는 40점 이상)",
+       [
+        [
+         "평균",
+         "d"
+        ],
+        [
+         "최댓값",
+         "s"
+        ],
+        [
+         "최솟값",
+         "d"
+        ]
+       ],
+       "0은 ‘없음’이 아니라 ‘0점’이라는 값이라 결과를 왜곡해요."
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "다섯 값의 합은 {s}, 그중 이상값이 {z}예요. 이상값을 뺀 평균은?",
+     "v": {
+      "s": [
+       140,
+       160,
+       180,
+       200
+      ],
+      "z": [
+       80,
+       100,
+       120,
+       120
+      ]
+     },
+     "x": [
+      "평균",
+      0,
+      32,
+      1,
+      ""
+     ],
+     "f": "(s-z)/4",
+     "k2": [
+      "남은 합 {s-z}",
+      "남은 개수 4"
+     ],
+     "e": "{s-z} ÷ 4 = {x}."
+    },
+    {
+     "k": "order",
+     "q": "지저분한 표를 다듬는 순서:",
+     "i": [
+      "원본을 따로 보관하기",
+      "중복된 행 지우기",
+      "표기와 단위 맞추기",
+      "결측값과 이상값 살피기",
+      "무엇을 고쳤는지 적기"
+     ]
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "빈칸(None)을 뺀 평균을 구하려는데 오류가 나요. 고칠 줄은?",
+       [
+        "s = 0; n = 0",
+        "for x in t:",
+        "  if x == None:",
+        "    s += x; n += 1",
+        "print(s / n)"
+       ],
+       2,
+       "빈칸만 더하고 있어요. ‘빈칸이 아니면’으로 바꿔요: if x != None:"
+      ]
+     ]
+    }
+   ]
+  },
+  "descriptive-statistics": {
+   "q": [
+    "s:0",
+    "cd:py:list",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "random:bars",
+   "d": [
+    {
+     "k": "fm",
+     "q": "9, 2, {c}, {d}, 1의 중앙값은?",
+     "v": {
+      "c": [
+       3,
+       8,
+       1
+      ],
+      "d": [
+       10,
+       12,
+       15,
+       15
+      ]
+     },
+     "x": [
+      "중앙값",
+      0,
+      16,
+      1,
+      ""
+     ],
+     "f": "c",
+     "k2": [
+      "먼저 작은 것부터 늘어놓아요",
+      "다섯 개의 가운데는 세 번째"
+     ],
+     "e": "1, 2, {c}, 9, {d}의 가운데는 {x}."
+    },
+    {
+     "k": "fm",
+     "q": "네 값이 {m-3}, {m-1}, {m+1}, {m+3}이에요. 분산은? 평균은 {m}이에요.",
+     "v": {
+      "m": [
+       5,
+       20,
+       1
+      ]
+     },
+     "x": [
+      "분산",
+      0,
+      10,
+      1,
+      ""
+     ],
+     "f": "5",
+     "k2": [
+      "편차 −3, −1, 1, 3",
+      "제곱 9, 1, 1, 9"
+     ],
+     "e": "20 ÷ 4 = {x}. 평균이 달라도 퍼진 정도가 같으면 분산도 같아요."
+    },
+    {
+     "k": "ud",
+     "c": [
+      [
+       "모든 학생에게 5점씩 더해 주었어요.",
+       [
+        [
+         "평균",
+         "u"
+        ],
+        [
+         "중앙값",
+         "u"
+        ],
+        [
+         "표준편차",
+         "s"
+        ],
+        [
+         "범위",
+         "s"
+        ]
+       ],
+       "모두 똑같이 옮겨져 퍼진 정도는 그대로예요."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "중심을 나타내나요, 퍼진 정도를 나타내나요?",
+     "l": [
+      "중심",
+      [
+       "평균",
+       "중앙값",
+       "최빈값"
+      ]
+     ],
+     "r": [
+      "퍼진 정도",
+      [
+       "범위",
+       "분산",
+       "표준편차"
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "표준편차를 구하는 순서:",
+     "i": [
+      "평균 구하기",
+      "편차 구하기",
+      "편차를 제곱하기",
+      "제곱의 평균(분산) 구하기",
+      "제곱근 구하기"
+     ]
+    }
+   ]
+  },
+  "data-visualization": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "tree",
+     "t": [
+      "시간에 따른 변화인가요?",
+      "여러 무리를 함께 보나요?",
+      "두 수의 관계인가요?"
+     ],
+     "i": [
+      "선이 여러 개인 꺾은선그래프",
+      "꺾은선그래프",
+      "산점도",
+      "막대그래프나 히스토그램"
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "{g}[을/를] 찾으세요.",
+     "g": {
+      "히스토그램이 알맞은 자료": [
+       "200명의 기록을 구간으로 나눈 것",
+       "등교 시간의 분포",
+       "키를 5 cm마다 나누어 센 것"
+      ],
+      "막대그래프가 알맞은 자료": [
+       "동아리별 인원",
+       "과일별 판매량",
+       "나라별 메달 수"
+      ]
+     }
+    },
+    {
+     "k": "sort",
+     "q": "읽는 사람을 돕나요, 속이나요?",
+     "l": [
+      "도와요",
+      [
+       "단위를 축에 쓰기",
+       "자료의 출처 적기",
+       "범례를 선 가까이에 두기"
+      ]
+     ],
+     "r": [
+      "속여요",
+      [
+       "세로축을 95부터 시작하기",
+       "3차원 원그래프로 앞쪽을 크게 보이기",
+       "불리한 해를 빼기"
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "세로축이 {s}에서 시작해요. 실제 값 {a}[은/는] 막대가 몇 칸 높이로 보이나요? (한 칸에 1)",
+     "v": {
+      "s": [
+       90
+      ],
+      "a": [
+       92,
+       99,
+       1
+      ]
+     },
+     "x": [
+      "칸",
+      0,
+      10,
+      1,
+      "칸"
+     ],
+     "f": "a-s",
+     "k2": [
+      "0이 아니라 {s}부터 그렸어요"
+     ],
+     "e": "{a} − {s} = {x}칸. 91이면 1칸이라 {x}배나 차이 나 보여요."
+    },
+    {
+     "k": "order",
+     "q": "그래프를 만드는 순서:",
+     "i": [
+      "무엇을 보여 줄지 정하기",
+      "그래프의 종류 고르기",
+      "축과 단위 정하기",
+      "그리기",
+      "다른 사람이 바르게 읽는지 확인하기"
+     ]
+    }
+   ]
+  },
+  "correlation-and-regression": {
+   "q": [
+    "s:0",
+    "cd:py:seq",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "krd-sanjeom"
+    },
+    {
+     "k": "fm",
+     "q": "회귀식 y = {a}x + {b}예요. x = {n}일 때 실제 값이 {a*n+b+r0}이면 잔차는?",
+     "v": {
+      "a": [
+       2,
+       6,
+       1
+      ],
+      "b": [
+       3,
+       9,
+       1
+      ],
+      "n": [
+       2,
+       6,
+       1
+      ],
+      "r0": [
+       1,
+       7,
+       1
+      ]
+     },
+     "x": [
+      "잔차",
+      0,
+      8,
+      1,
+      ""
+     ],
+     "f": "r0",
+     "k2": [
+      "예측값 {a*n+b}",
+      "실제 값 − 예측값"
+     ],
+     "e": "{a*n+b+r0} − {a*n+b} = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "어떤 상관관계인가요?",
+     "l": [
+      "양의 상관관계",
+      [
+       "키와 신발 크기",
+       "기온과 냉면 판매량",
+       "공부 시간과 점수"
+      ]
+     ],
+     "r": [
+      "음의 상관관계",
+      [
+       "기온과 난방비",
+       "해발 고도와 기온",
+       "차의 나이와 중고 값"
+      ]
+     ]
+    },
+    {
+     "k": "zone",
+     "z": [
+      [
+       "−1에 가까움",
+       20
+      ],
+      [
+       "−0.5 부근",
+       20
+      ],
+      [
+       "0에 가까움",
+       20
+      ],
+      [
+       "0.5 부근",
+       20
+      ],
+      [
+       "1에 가까움",
+       20
+      ]
+     ],
+     "c": [
+      [
+       "점들이 <b>오른쪽 위로 거의 곧은 선</b>을 이뤄요. 상관계수는?",
+       "1에 가까움",
+       "함께 커지고 선에 가까울수록 1에 가까워요."
+      ],
+      [
+       "점들이 <b>아무 흐름 없이</b> 흩어져 있어요. 상관계수는?",
+       "0에 가까움",
+       "한쪽을 알아도 다른 쪽을 짐작할 수 없어요."
+      ],
+      [
+       "점들이 <b>오른쪽 아래로 거의 곧은 선</b>을 이뤄요. 상관계수는?",
+       "−1에 가까움",
+       "한쪽이 커지면 다른 쪽이 작아지고 관계가 강해요."
+      ]
+     ],
+     "ends": [
+      "−1",
+      "1"
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "상관관계가 있어도 {g}[을/를] 찾으세요.",
+     "g": {
+      "다른 원인을 의심할 것": [
+       "황새의 수와 태어난 아기의 수",
+       "우산 판매량과 지각",
+       "초콜릿 소비량과 노벨상 수"
+      ],
+      "원인으로 볼 만한 것": [
+       "켜 둔 시간과 전기 사용량",
+       "물을 준 양과 화분의 무게",
+       "산 개수와 내는 값"
+      ]
+     },
+     "ask": [
+      "다른 원인을 의심할 것"
+     ]
+    }
+   ]
+  },
+  "data-analysis-with-tables": {
+   "q": [
+    "s:0",
+    "sh:abs",
+    "sh:rel",
+    "sh:range",
+    "db:sql:and",
+    "db:sql:1",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "cells:copy",
+   "d": [
+    {
+     "k": "fm",
+     "q": "B2:B{r}의 셀은 모두 몇 개인가요?",
+     "v": {
+      "r": [
+       6,
+       21,
+       1
+      ]
+     },
+     "x": [
+      "셀",
+      0,
+      22,
+      1,
+      "개"
+     ],
+     "f": "r-1",
+     "k2": [
+      "2행부터 {r}행까지",
+      "양 끝을 모두 세요"
+     ],
+     "e": "{r} − 2 + 1 = {x}개."
+    },
+    {
+     "k": "sort",
+     "q": "수식을 아래로 복사하면 행 번호는?",
+     "l": [
+      "행이 그대로",
+      [
+       "B$1",
+       "$B$1",
+       "C$4"
+      ]
+     ],
+     "r": [
+      "행이 바뀌어요",
+      [
+       "B1",
+       "$B1",
+       "C4"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "A1:A5가 12, 7, 30, 18, 9예요. {g}[이/가] 되는 수식을 찾으세요.",
+     "g": {
+      "3": [
+       "=COUNTIF(A1:A5,\">10\")",
+       "=COUNTIF(A1:A5,\">=12\")"
+      ],
+      "30": [
+       "=MAX(A1:A5)",
+       "=A3"
+      ],
+      "76": [
+       "=SUM(A1:A5)"
+      ]
+     },
+     "ask": [
+      "3",
+      "30"
+     ]
+    },
+    {
+     "k": "order",
+     "q": "‘2학년 가운데 가장 많이 읽은 학생’을 찾는 순서:",
+     "i": [
+      "2학년 행만 필터링하기",
+      "권수로 내림차순 정렬하기",
+      "맨 위의 행 읽기",
+      "같은 권수가 더 있는지 확인하기"
+     ]
+    }
+   ]
+  },
+  "data-ethics-and-privacy": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "krd-gamyeong"
+    },
+    {
+     "k": "sort",
+     "q": "개인을 알아볼 수 있나요?",
+     "l": [
+      "알아볼 수 있어요",
+      [
+       "이름은 없지만 주소와 생일이 있음",
+       "얼굴이 나온 사진",
+       "학번이 적힌 성적"
+      ]
+     ],
+     "r": [
+      "알아보기 어려워요",
+      [
+       "지역별 평균 나이",
+       "1000명의 응답 비율",
+       "시간대별 이용객 수"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "설문 첫머리에 {g}[을/를] 찾으세요.",
+     "g": {
+      "꼭 알려야 할 것": [
+       "모으는 목적",
+       "보관하는 기간",
+       "거절할 수 있다는 점",
+       "모으는 항목"
+      ],
+      "알릴 필요가 없는 것": [
+       "내가 바라는 결과",
+       "다른 응답자의 이름",
+       "모둠원의 성적"
+      ]
+     },
+     "ask": [
+      "꼭 알려야 할 것"
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "처음 동의받은 목적인가요?",
+      "필요한 항목만 있나요?",
+      "다시 동의를 받을 수 있나요?"
+     ],
+     "i": [
+      "분석해도 돼요",
+      "필요 없는 항목 지우기",
+      "새 목적을 알리고 동의받기",
+      "쓰지 않기"
+     ]
+    },
+    {
+     "k": "ud",
+     "c": [
+      [
+       "생년월일을 ‘10대, 20대’로 바꿨어요.",
+       [
+        [
+         "개인을 알아낼 위험",
+         "d"
+        ],
+        [
+         "자료의 자세한 정도",
+         "d"
+        ],
+        [
+         "응답자의 수",
+         "s"
+        ]
+       ],
+       "안전해지는 대신 자세한 분석은 어려워져요. 목적에 맞는 균형이 필요해요."
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "p": {
+  "krd-pyo": {
+   "t": "표로 정리한 데이터",
+   "b": "",
+   "p": [
+    [
+     "ke",
+     "열 이름",
+     "어떤 값인지 알려 줘요",
+     "<rect x='20' y='30' width='320' height='36' rx='0' fill='#33607f' stroke='#2b3a33' stroke-width='2'/><text x='62' y='49' font-size='15' font-weight='700' fill='#fff' text-anchor='middle' dominant-baseline='central'>번호</text><text x='164' y='49' font-size='15' font-weight='700' fill='#fff' text-anchor='middle' dominant-baseline='central'>이름</text><text x='280' y='49' font-size='15' font-weight='700' fill='#fff' text-anchor='middle' dominant-baseline='central'>종목</text>",
+     180,
+     16
+    ],
+    [
+     "ps",
+     "구별하는 번호",
+     "한 사람을 하나로 가려내요",
+     "<rect x='20' y='66' width='84' height='132' rx='0' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.8'/><text x='62' y='83' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>17</text><text x='62' y='116' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>18</text><text x='62' y='149' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>19</text><text x='62' y='182' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>20</text>",
+     62,
+     214
+    ],
+    [
+     "da",
+     "행",
+     "한 사람의 자료를 모두 담아요",
+     "<rect x='104' y='99' width='236' height='33' rx='0' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/><text x='164' y='116' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>하린</text><text x='280' y='116' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>유도</text>",
+     350,
+     88
+    ],
+    [
+     "we",
+     "값 하나",
+     "행과 열이 만나는 칸이에요",
+     "<rect x='224' y='165' width='116' height='33' rx='0' fill='#d9b8ec' stroke='#2b3a33' stroke-width='1.8'/><text x='280' y='182' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>조정</text>",
+     280,
+     214
+    ],
+    [
+     "re",
+     "다른 행들",
+     "같은 순서로 값이 들어 있어요",
+     "<rect x='104' y='66' width='236' height='33' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><rect x='104' y='132' width='236' height='33' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><rect x='104' y='165' width='120' height='33' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='164' y='83' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>도윤</text><text x='280' y='83' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>탁구</text><text x='164' y='149' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>서아</text><text x='280' y='149' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>유도</text><text x='164' y='182' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>시우</text>",
+     164,
+     214
+    ]
+   ]
+  },
+  "krd-sanjeom": {
+   "t": "산점도와 회귀 직선",
+   "b": "<text x='200' y='232' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>공부 시간</text><text x='34' y='16' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>점수</text>",
+   "p": [
+    [
+     "ch",
+     "축",
+     "이름과 단위가 있어야 읽을 수 있어요",
+     "<path d='M44,24V210H340' fill='none' stroke='#2b3a33' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='44' cy='120' rx='8' ry='80' fill='transparent'/>",
+     80,
+     196
+    ],
+    [
+     "ji",
+     "데이터 점",
+     "한 사람의 두 값을 함께 나타내요",
+     "<ellipse cx='74' cy='178' rx='6.5' ry='6.5' fill='#5b9bd5' stroke='#2b3a33' stroke-width='2'/><ellipse cx='102' cy='150' rx='6.5' ry='6.5' fill='#5b9bd5' stroke='#2b3a33' stroke-width='2'/><ellipse cx='130' cy='156' rx='6.5' ry='6.5' fill='#5b9bd5' stroke='#2b3a33' stroke-width='2'/><ellipse cx='160' cy='122' rx='6.5' ry='6.5' fill='#5b9bd5' stroke='#2b3a33' stroke-width='2'/><ellipse cx='194' cy='118' rx='6.5' ry='6.5' fill='#5b9bd5' stroke='#2b3a33' stroke-width='2'/><ellipse cx='226' cy='84' rx='6.5' ry='6.5' fill='#5b9bd5' stroke='#2b3a33' stroke-width='2'/><ellipse cx='258' cy='80' rx='6.5' ry='6.5' fill='#5b9bd5' stroke='#2b3a33' stroke-width='2'/>",
+     74,
+     134
+    ],
+    [
+     "hoe",
+     "회귀 직선",
+     "점들의 흐름을 식 하나로 나타내요",
+     "<path d='M56,184L312,40' fill='none' stroke='#c0392b' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round' />",
+     262,
+     40
+    ],
+    [
+     "ja",
+     "잔차",
+     "실제 값과 예측값의 차이예요",
+     "<path d='M300,128V48' fill='none' stroke='#d9822b' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='300' cy='90' rx='10' ry='34' fill='transparent'/>",
+     326,
+     90
+    ],
+    [
+     "is",
+     "이상값",
+     "흐름에서 멀리 떨어져 있어요",
+     "<ellipse cx='300' cy='136' rx='7.5' ry='7.5' fill='#ffb27a' stroke='#2b3a33' stroke-width='2.4'/>",
+     300,
+     162
+    ]
+   ]
+  },
+  "krd-gamyeong": {
+   "t": "공개하기 전에 바꾸기",
+   "b": "<text x='84' y='22' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>모은 그대로</text><text x='278' y='22' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>공개할 때</text><path d='M166,116L192,116M182.3,110.7L192,116L182.3,121.3' fill='none' stroke='#6b7a84' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "ir",
+     "이름",
+     "누구인지 바로 알 수 있어요. 기호로 바꿔요",
+     "<rect x='10' y='40' width='146' height='34' rx='6' fill='#f4b8a4' stroke='#2b3a33' stroke-width='2.2'/><text x='83.0' y='58.0' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>김하린</text>",
+     30,
+     86
+    ],
+    [
+     "ga",
+     "가명",
+     "이름을 대신하는 기호예요",
+     "<rect x='204' y='40' width='146' height='34' rx='6' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.2'/><text x='277.0' y='58.0' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>응답자 7</text>",
+     318,
+     86
+    ],
+    [
+     "sa",
+     "생년월일",
+     "다른 자료와 합치면 알아낼 수 있어요",
+     "<rect x='10' y='100' width='146' height='34' rx='6' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.2'/><text x='83.0' y='118.0' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>2009. 5. 3.</text>",
+     40,
+     146
+    ],
+    [
+     "na",
+     "나이대",
+     "자세한 값을 넓은 범위로 바꿨어요",
+     "<rect x='204' y='100' width='146' height='34' rx='6' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.2'/><text x='277.0' y='118.0' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>10대</text>",
+     318,
+     146
+    ],
+    [
+     "jy",
+     "답",
+     "분석에 필요한 값이라 남겨 둬요",
+     "<rect x='10' y='160' width='146' height='34' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='83.0' y='178.0' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>버스로 25분</text><rect x='204' y='160' width='146' height='34' rx='6' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.2'/><text x='277.0' y='178.0' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>버스로 25분</text>",
+     180,
+     214
+    ]
+   ]
+  }
+ }
+}

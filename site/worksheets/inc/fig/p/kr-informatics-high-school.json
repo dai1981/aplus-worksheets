@@ -1,0 +1,1981 @@
+{
+ "w": "ko-cs",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "us",
+  "num": "ko",
+  "sep": 10000
+ },
+ "u": {
+  "networks-and-iot": {
+   "q": [
+    "s:0",
+    "nw:route",
+    "nw:cut",
+    "mask:AND",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "network:cut",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "krd-subnet"
+    },
+    {
+     "k": "fm",
+     "q": "/{p} 네트워크에서 기기에 줄 수 있는 주소는 몇 개인가요?",
+     "v": {
+      "p": [
+       26,
+       27,
+       28,
+       29
+      ]
+     },
+     "x": [
+      "주소",
+      0,
+      65,
+      1,
+      "개"
+     ],
+     "f": "Math.pow(2,32-p)-2",
+     "k2": [
+      "호스트 {32-p}비트",
+      "네트워크 주소와 브로드캐스트 주소는 빼요"
+     ],
+     "e": "{Math.pow(2,32-p)} − 2 = {x}개."
+    },
+    {
+     "k": "pick",
+     "q": "192.168.4.20/24와 {g}[을/를] 찾으세요.",
+     "g": {
+      "같은 네트워크": [
+       "192.168.4.1",
+       "192.168.4.254",
+       "192.168.4.99"
+      ],
+      "다른 네트워크": [
+       "192.168.5.20",
+       "192.168.40.2",
+       "10.0.4.20"
+      ]
+     }
+    },
+    {
+     "k": "order",
+     "q": "스마트팜의 데이터가 가는 길:",
+     "i": [
+      "습도 센서가 재기",
+      "마이크로컨트롤러가 읽기",
+      "무선으로 서버에 보내기",
+      "서버가 기준값과 견주기",
+      "환기창 모터를 움직이기"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "공유기에서 두 기기로 {m} MB를 보내요. 전송 속도는 {s} Mbps예요. 몇 초 걸리나요?",
+     "v": {
+      "m": [
+       15,
+       25,
+       45,
+       60
+      ],
+      "s": [
+       40,
+       60,
+       120,
+       120
+      ]
+     },
+     "x": [
+      "시간",
+      0,
+      13,
+      0.5,
+      "초"
+     ],
+     "f": "m*8/s",
+     "k2": [
+      "{m*8} Mb",
+      "초마다 {s} Mb"
+     ],
+     "e": "{m*8} ÷ {s} = {x}초."
+    }
+   ]
+  },
+  "data-compression": {
+   "q": [
+    "s:0",
+    "px:7:rle",
+    "px:6:rle",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "pixels:paint",
+   "d": [
+    {
+     "k": "fm",
+     "q": "{a} KB가 {b} KB로 줄었어요. 압축률(줄어든 비율)은?",
+     "v": {
+      "a": [
+       200,
+       400,
+       500,
+       500
+      ],
+      "b": [
+       50,
+       100,
+       20,
+       40
+      ]
+     },
+     "x": [
+      "압축률",
+      40,
+      100,
+      1,
+      "%"
+     ],
+     "f": "100*(a-b)/a",
+     "k2": [
+      "줄어든 크기 {a-b} KB",
+      "원래 {a} KB"
+     ],
+     "e": "{a-b} ÷ {a} × 100 = {x}%."
+    },
+    {
+     "k": "sort",
+     "q": "런 렝스 부호화를 하면?",
+     "l": [
+      "짧아져요",
+      [
+       "AAAAAAAA",
+       "흰 바탕의 도면",
+       "0이 길게 이어진 신호"
+      ]
+     ],
+     "r": [
+      "길어질 수 있어요",
+      [
+       "ABABABAB",
+       "꽃밭 사진",
+       "뒤섞인 글자"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "{g} 압축해야 하는 것을 찾으세요.",
+     "g": {
+      "무손실로": [
+       "프로그램의 실행 파일",
+       "계약서",
+       "성적표 자료"
+      ],
+      "손실로 해도 좋은 것": [
+       "배경 음악 스트리밍",
+       "누리집의 풍경 사진",
+       "화상 회의 영상"
+      ]
+     }
+    },
+    {
+     "k": "fm",
+     "q": "표본화 {r} kHz, 8비트, 한 채널로 {t}초 녹음해요. 압축 전 크기는? (1 KB = 1000바이트)",
+     "v": {
+      "r": [
+       8,
+       16,
+       22,
+       22
+      ],
+      "t": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     "x": [
+      "크기",
+      0,
+      112,
+      1,
+      "KB"
+     ],
+     "f": "r*t",
+     "k2": [
+      "1초에 {r}천 개",
+      "하나에 1바이트"
+     ],
+     "e": "{r} × {t} = {x} KB."
+    }
+   ]
+  },
+  "data-encryption": {
+   "q": [
+    "s:0",
+    "mask:XOR",
+    "cz:crack",
+    "tt:g:x",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "wheel",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "krd-gonggae"
+    },
+    {
+     "k": "sort",
+     "q": "어느 방식인가요?",
+     "l": [
+      "대칭키",
+      [
+       "잠그고 푸는 키가 같아요",
+       "많은 데이터를 빠르게 암호화해요",
+       "키를 몰래 전해야 해요"
+      ]
+     ],
+     "r": [
+      "공개키",
+      [
+       "잠그는 키를 누구에게나 알려요",
+       "전자 서명에 쓰여요",
+       "키가 한 쌍이에요"
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "HTTPS로 접속할 때:",
+     "i": [
+      "서버가 인증서와 공개키를 보내기",
+      "브라우저가 인증서를 확인하기",
+      "대칭키를 공개키로 잠가 보내기",
+      "서버가 개인키로 풀기",
+      "대칭키로 빠르게 주고받기"
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "민지가 준호에게 보내요. {g}[을/를] 찾으세요.",
+     "g": {
+      "비밀을 지키는 방법": [
+       "준호의 공개키로 암호화하기",
+       "준호가 자기 개인키로 풀기"
+      ],
+      "서명하는 방법": [
+       "민지의 개인키로 서명하기",
+       "민지의 공개키로 서명 확인하기"
+      ],
+      "잘못된 방법": [
+       "준호의 개인키를 민지에게 보내기"
+      ]
+     },
+     "ask": [
+      "비밀을 지키는 방법",
+      "서명하는 방법"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "{n}명이 둘씩 서로 다른 대칭키를 쓰려면 키가 모두 몇 개 필요한가요?",
+     "v": {
+      "n": [
+       3,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "키",
+      0,
+      38,
+      1,
+      "개"
+     ],
+     "f": "n*(n-1)/2",
+     "k2": [
+      "{n}명",
+      "두 명마다 하나"
+     ],
+     "e": "{n} × {n-1} ÷ 2 = {x}개."
+    }
+   ]
+  },
+  "big-data-analysis": {
+   "q": [
+    "s:0",
+    "sh:range",
+    "db:sql:and",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "krd-sanjeom"
+    },
+    {
+     "k": "sort",
+     "q": "어떤 문제인가요? 분석 전에 정리해요.",
+     "l": [
+      "결측값",
+      [
+       "나이 칸이 비었어요",
+       "센서가 꺼져 값이 없어요",
+       "‘무응답’이라고 적혔어요"
+      ]
+     ],
+     "r": [
+      "이상값",
+      [
+       "키가 1720 cm예요",
+       "5월의 기온이 95°C예요",
+       "하루에 27시간 잤어요"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "{g} 그래프가 알맞은 것을 찾으세요.",
+     "g": {
+      "산점도": [
+       "기온과 전력 사용량의 관계",
+       "키와 보폭의 관계"
+      ],
+      "꺾은선": [
+       "시간대별 지하철 승객 변화",
+       "십 년 동안의 쌀 소비량"
+      ],
+      "원": [
+       "쓰레기 종류의 비율",
+       "하루를 쓴 시간의 비율"
+      ]
+     }
+    },
+    {
+     "k": "order",
+     "q": "공공 자전거 데이터 분석:",
+     "i": [
+      "대여 기록 모으기",
+      "빈 값과 잘못된 값 고치기",
+      "시간대별로 묶어 세기",
+      "그래프로 나타내기",
+      "대여소를 늘릴 곳 제안하기"
+     ]
+    },
+    {
+     "k": "ud",
+     "c": [
+      [
+       "상자 5개의 값 2, 3, 3, 4, 3에서 마지막 3을 300으로 잘못 적었어요.",
+       [
+        [
+         "평균",
+         "u"
+        ],
+        [
+         "중앙값",
+         "s"
+        ],
+        [
+         "최솟값",
+         "s"
+        ]
+       ],
+       "이상값은 평균을 크게 끌어올리지만 가운데 값과 가장 작은 값은 그대로예요."
+      ]
+     ]
+    }
+   ]
+  },
+  "problem-decomposition-and-modeling": {
+   "q": [
+    "s:0",
+    "nw:route",
+    "cd:py:fl",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "graph:bfs",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "krd-graph"
+    },
+    {
+     "k": "sort",
+     "q": "‘급식 줄 줄이기’ 모델에 넣을까요?",
+     "l": [
+      "핵심 요소",
+      [
+       "1분에 도착하는 학생 수",
+       "배식대의 수",
+       "한 명에게 걸리는 시간"
+      ]
+     ],
+     "r": [
+      "빼도 되는 것",
+      [
+       "식판의 색",
+       "학생의 혈액형",
+       "벽에 걸린 그림"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "그래프로 나타낼 때 {g}[이/가] 되는 것을 찾으세요.",
+     "g": {
+      "노드": [
+       "도시",
+       "사람",
+       "웹 페이지"
+      ],
+      "간선": [
+       "도로",
+       "친구 관계",
+       "링크"
+      ]
+     }
+    },
+    {
+     "k": "fm",
+     "q": "{n}개의 도시를 모두 서로 직접 잇는 도로는 몇 개인가요?",
+     "v": {
+      "n": [
+       3,
+       8,
+       1
+      ]
+     },
+     "x": [
+      "도로",
+      0,
+      30,
+      1,
+      "개"
+     ],
+     "f": "n*(n-1)/2",
+     "k2": [
+      "도시마다 {n-1}개",
+      "두 번씩 세었으니 절반"
+     ],
+     "e": "{n} × {n-1} ÷ 2 = {x}개."
+    },
+    {
+     "k": "order",
+     "q": "문제를 프로그램으로 만들기까지:",
+     "i": [
+      "현재 상태와 목표 상태 정하기",
+      "핵심 요소만 남기기",
+      "작은 문제로 나누기",
+      "순서도로 알고리즘 설계하기",
+      "함수로 구현하고 시험하기"
+     ]
+    }
+   ]
+  },
+  "sorting-algorithms": {
+   "q": [
+    "s:0",
+    "srt:sel:6",
+    "srt:bub:5",
+    "srt:ins:6",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "sorting",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "krd-byeonghap"
+    },
+    {
+     "k": "cv",
+     "p_": "krd-jeongryeol"
+    },
+    {
+     "k": "fm",
+     "q": "선택 정렬은 자료 {n}개를 정렬할 때 모두 몇 번 비교하나요?",
+     "v": {
+      "n": [
+       4,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "비교",
+      0,
+      38,
+      1,
+      "번"
+     ],
+     "f": "n*(n-1)/2",
+     "k2": [
+      "첫 단계 {n-1}번",
+      "하나씩 줄어요"
+     ],
+     "e": "{n} × {n-1} ÷ 2 = {x}번."
+    },
+    {
+     "k": "sort",
+     "q": "삽입 정렬이 빨리 끝나는 자료인가요?",
+     "l": [
+      "빨리 끝나요",
+      [
+       "[1, 2, 4, 3, 5]",
+       "이미 정렬된 명단",
+       "새 카드 한 장만 뒤에 붙은 패"
+      ]
+     ],
+     "r": [
+      "오래 걸려요",
+      [
+       "[5, 4, 3, 2, 1]",
+       "거꾸로 늘어선 번호표",
+       "[9, 8, 6, 7, 1]"
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "[1, 6]과 [2, 5]를 병합할 때 꺼내는 순서:",
+     "i": [
+      "1",
+      "2",
+      "5",
+      "6"
+     ],
+     "e": "두 묶음의 맨 앞을 견주어 작은 것을 꺼내요."
+    }
+   ]
+  },
+  "search-algorithms": {
+   "q": [
+    "s:0",
+    "bs:15",
+    "bs:7",
+    "bt:add",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "search:grow",
+   "d": [
+    {
+     "k": "cv",
+     "p_": "krd-tamsaek"
+    },
+    {
+     "k": "fm",
+     "q": "start = {a}, end = {b}일 때 가운데 인덱스 (start + end) // 2는?",
+     "v": {
+      "a": [
+       0,
+       4,
+       8,
+       9
+      ],
+      "b": [
+       10,
+       17,
+       1
+      ]
+     },
+     "x": [
+      "인덱스",
+      0,
+      18,
+      1,
+      ""
+     ],
+     "f": "Math.floor((a+b)/2)",
+     "k2": [
+      "합 {a+b}",
+      "몫만 써요"
+     ],
+     "e": "{a+b} // 2 = {x}."
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "찾는 값이 가운데보다 클 때 끝나지 않는 이진 탐색이에요. 고칠 줄은?",
+       [
+        "mid = (s + e) // 2",
+        "if t[mid] < x:",
+        "  s = mid",
+        "else:",
+        "  e = mid - 1"
+       ],
+       2,
+       "mid는 이미 확인했으니 s = mid + 1로 넘어가야 범위가 줄어요."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "어느 방법이 이득인가요?",
+     "l": [
+      "정렬하고 이진 탐색",
+      [
+       "100만 개에서 하루에 수천 번 찾기",
+       "바뀌지 않는 우편 번호 자료",
+       "큰 사전에서 되풀이해 찾기"
+      ]
+     ],
+     "r": [
+      "그냥 순차 탐색",
+      [
+       "뒤섞인 20개에서 한 번 찾기",
+       "늘 바뀌는 짧은 목록",
+       "맨 앞에 자주 있는 값"
+      ]
+     ]
+    }
+   ]
+  },
+  "data-types-and-input-output": {
+   "q": [
+    "s:0",
+    "cd:py:seq",
+    "ix:py:sl",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "list:slice",
+   "d": [
+    {
+     "k": "sort",
+     "q": "결과의 자료형은?",
+     "l": [
+      "문자열",
+      [
+       "'3' + '4'",
+       "str(10)",
+       "input()"
+      ]
+     ],
+     "r": [
+      "숫자",
+      [
+       "int('3') + 4",
+       "len('정보')",
+       "float('2.5')"
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "s = '{a}'일 때 int(s * 2)의 값은 얼마인가요? s는 한 자리 문자열이에요.",
+     "v": {
+      "a": [
+       1,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "결과",
+      0,
+      100,
+      1,
+      ""
+     ],
+     "f": "a*11",
+     "k2": [
+      "문자열 × 2는 두 번 이어 붙이기"
+     ],
+     "e": "'{a}'를 두 번 이으면 '{a}{a}', 정수로 {x}."
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "두 수의 합 30이 나와야 하는데 1020이 나와요. 가장 먼저 고칠 줄은?",
+       [
+        "a = input()",
+        "b = input()",
+        "print(a + b)"
+       ],
+       0,
+       "문자열끼리 더하면 이어 붙어요. a = int(input()), b도 같은 방법으로 바꿔요."
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "open()으로 연 파일이에요. {g}[을/를] 찾으세요.",
+     "g": {
+      "내용이 바뀌는 것": [
+       "'w'로 열어 새로 쓰기",
+       "'a'로 열어 덧붙이기"
+      ],
+      "내용이 그대로인 것": [
+       "'r'로 열어 읽기",
+       "모드를 쓰지 않고 열기",
+       "read()로 모두 읽기"
+      ]
+     },
+     "ask": [
+      "내용이 바뀌는 것"
+     ]
+    },
+    {
+     "k": "order",
+     "q": "점수 파일을 읽어 평균을 내는 순서:",
+     "i": [
+      "파일 열기",
+      "한 줄씩 읽기",
+      "int로 바꾸기",
+      "합과 개수에 더하기",
+      "파일 닫기",
+      "평균 출력하기"
+     ]
+    }
+   ]
+  },
+  "multidimensional-data-structures": {
+   "q": [
+    "s:0",
+    "ix:py:2d",
+    "stk:st",
+    "stk:q",
+    "hash",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "list:grid",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "krd-icha"
+    },
+    {
+     "k": "fm",
+     "q": "m이 {r}행 {c}열이에요. 원소는 모두 몇 개인가요?",
+     "v": {
+      "r": [
+       2,
+       6,
+       1
+      ],
+      "c": [
+       3,
+       7,
+       1
+      ]
+     },
+     "x": [
+      "원소",
+      0,
+      44,
+      1,
+      "개"
+     ],
+     "f": "r*c",
+     "k2": [
+      "len(m) = {r}",
+      "len(m[0]) = {c}"
+     ],
+     "e": "{r} × {c} = {x}개."
+    },
+    {
+     "k": "sort",
+     "q": "스택인가요, 큐인가요?",
+     "l": [
+      "스택",
+      [
+       "되돌리기(Ctrl+Z)",
+       "뒤로 가기 버튼",
+       "쌓아 둔 접시"
+      ]
+     ],
+     "r": [
+      "큐",
+      [
+       "프린터의 인쇄 대기",
+       "고객 센터의 전화 대기",
+       "공연장의 입장 줄"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "{g}[이/가] 알맞은 자료를 찾으세요.",
+     "g": {
+      "딕셔너리": [
+       "학번으로 이름 찾기",
+       "낱말과 뜻",
+       "나라와 수도"
+      ],
+      "2차원 리스트": [
+       "바둑판의 돌",
+       "영화관의 좌석",
+       "흑백 사진의 밝기"
+      ]
+     }
+    },
+    {
+     "k": "fm",
+     "q": "m[i][j]에 i × {c} + j + 1을 넣었어요. 열이 {c}개일 때 m[{i}][{j}]은?",
+     "v": {
+      "c": [
+       4,
+       5
+      ],
+      "i": [
+       0,
+       3,
+       1
+      ],
+      "j": [
+       0,
+       3,
+       1
+      ]
+     },
+     "x": [
+      "값",
+      0,
+      21,
+      1,
+      ""
+     ],
+     "f": "i*c+j+1",
+     "k2": [
+      "{i}행 {j}열",
+      "0부터 세요"
+     ],
+     "e": "{i} × {c} + {j} + 1 = {x}."
+    }
+   ]
+  },
+  "control-structures": {
+   "q": [
+    "s:0",
+    "cd:py:nest",
+    "cd:py:for:wh:if",
+    "tt:py:2",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "trace:t_nest",
+   "d": [
+    {
+     "k": "fm",
+     "q": "1부터 {n}까지에서 3의 배수를 세면 몇 개인가요?",
+     "v": {
+      "n": [
+       9,
+       32,
+       1
+      ]
+     },
+     "x": [
+      "개수",
+      0,
+      11,
+      1,
+      "개"
+     ],
+     "f": "Math.floor(n/3)",
+     "k2": [
+      "i % 3 == 0인 i를 세요"
+     ],
+     "e": "{n} // 3 = {x}개."
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "최댓값을 구해야 하는데 언제나 마지막 수가 나와요. 고칠 줄은?",
+       [
+        "big = t[0]",
+        "for x in t:",
+        "  if x != big:",
+        "    big = x",
+        "print(big)"
+       ],
+       2,
+       "다르기만 하면 바꿔 버려요. x > big일 때만 바꿔야 해요."
+      ]
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "A = True, B = False예요. 결과는?",
+     "l": [
+      "True",
+      [
+       "A or B",
+       "not B",
+       "A and not B"
+      ]
+     ],
+     "r": [
+      "False",
+      [
+       "A and B",
+       "not A",
+       "not (A or B)"
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "not, and, or, 비교가 섞인 식을 계산하는 순서:",
+     "i": [
+      "괄호 안",
+      "비교 연산",
+      "not",
+      "and",
+      "or"
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "{g}[을/를] 찾으세요.",
+     "g": {
+      "무한 반복이 되는 것": [
+       "while True: 안에 break가 없음",
+       "n = 1에서 while n > 0: n = n + 1"
+      ],
+      "언젠가 끝나는 것": [
+       "for i in range(100):",
+       "n = 9에서 while n > 0: n = n - 2",
+       "while True: 안에서 첫 바퀴에 break"
+      ]
+     },
+     "ask": [
+      "무한 반복이 되는 것"
+     ]
+    }
+   ]
+  },
+  "classes-and-instances": {
+   "q": [
+    "s:0",
+    "cd:py:fn",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4",
+    "s:5"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "krd-class"
+    },
+    {
+     "k": "sort",
+     "q": "‘교통 카드’ 클래스를 만들어요. 속성인가요, 메서드인가요?",
+     "l": [
+      "속성",
+      [
+       "잔액",
+       "카드 번호",
+       "청소년용인지 여부"
+      ]
+     ],
+     "r": [
+      "메서드",
+      [
+       "충전하기",
+       "요금 내기",
+       "잔액 보여 주기"
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "c = Card({a})로 만들고 c.charge({b})를 두 번 불러요. c.money는?",
+     "v": {
+      "a": [
+       5,
+       10,
+       15,
+       20
+      ],
+      "b": [
+       2,
+       9,
+       1
+      ]
+     },
+     "x": [
+      "잔액",
+      0,
+      42,
+      1,
+      "천 원"
+     ],
+     "f": "a+2*b",
+     "k2": [
+      "처음 {a}",
+      "charge마다 {b}씩"
+     ],
+     "e": "{a} + {b} × 2 = {x}."
+    },
+    {
+     "k": "pick",
+     "q": "{g}[을/를] 찾으세요.",
+     "g": {
+      "클래스": [
+       "붕어빵 틀",
+       "집의 설계도",
+       "학생증 양식"
+      ],
+      "인스턴스": [
+       "방금 구운 붕어빵",
+       "우리 집",
+       "내 학생증"
+      ]
+     }
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "TypeError가 나요. 빠진 것이 있는 줄은?",
+       [
+        "class Dog:",
+        "  def __init__(self, name):",
+        "    self.name = name",
+        "  def bark():",
+        "    print(\"멍멍\")",
+        "Dog(\"보리\").bark()"
+       ],
+       3,
+       "메서드의 첫 번째 매개변수로 self가 필요해요: def bark(self):"
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Dog(\"보리\")가 실행되면:",
+     "i": [
+      "새 인스턴스가 만들어지기",
+      "__init__이 불리기",
+      "\"보리\"가 name에 들어가기",
+      "self.name에 저장되기",
+      "완성된 인스턴스를 돌려주기"
+     ]
+    }
+   ]
+  },
+  "intelligent-agents-and-machine-learning": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "krd-agent"
+    },
+    {
+     "k": "cv",
+     "p_": "krd-hakseup"
+    },
+    {
+     "k": "sort",
+     "q": "분류인가요, 회귀인가요?",
+     "l": [
+      "분류",
+      [
+       "메일이 스팸인지",
+       "엑스레이가 정상인지",
+       "새의 종류"
+      ]
+     ],
+     "r": [
+      "회귀",
+      [
+       "내일의 최고 기온",
+       "배달에 걸리는 시간",
+       "중고차의 값"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "자율 주행차의 {g}[을/를] 찾으세요.",
+     "g": {
+      "감지": [
+       "카메라",
+       "라이다",
+       "위성 위치 수신기"
+      ],
+      "행동": [
+       "핸들 돌리기",
+       "브레이크 밟기",
+       "방향 지시등 켜기"
+      ]
+     }
+    },
+    {
+     "k": "fm",
+     "q": "테스트 데이터 {n}개에서 {w}개를 틀렸어요. 정확도는?",
+     "v": {
+      "n": [
+       50,
+       100,
+       200,
+       200
+      ],
+      "w": [
+       4,
+       6,
+       10,
+       12
+      ]
+     },
+     "x": [
+      "정확도",
+      70,
+      100,
+      1,
+      "%"
+     ],
+     "f": "100*(n-w)/n",
+     "k2": [
+      "맞힌 것 {n-w}개",
+      "전체 {n}개"
+     ],
+     "e": "{n-w} ÷ {n} × 100 = {x}%."
+    }
+   ]
+  },
+  "information-protection-and-security": {
+   "q": [
+    "s:0",
+    "cz:s",
+    "hx:dec",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "wheel",
+   "d": [
+    {
+     "k": "cv",
+     "p_": "krd-bimil"
+    },
+    {
+     "k": "sort",
+     "q": "정보 보안의 어느 요소를 깨뜨렸나요?",
+     "l": [
+      "기밀성",
+      [
+       "남의 메일을 몰래 읽었어요",
+       "회원 명단이 유출됐어요",
+       "통신을 엿들었어요"
+      ]
+     ],
+     "r": [
+      "무결성",
+      [
+       "성적을 몰래 고쳤어요",
+       "송금 금액을 바꿨어요",
+       "누리집의 공지를 바꿔 놓았어요"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "랜섬웨어에 {g}[을/를] 찾으세요.",
+     "g": {
+      "대비하는 방법": [
+       "따로 떼어 둔 백업",
+       "보안 업데이트",
+       "모르는 첨부 열지 않기"
+      ],
+      "도움이 되지 않는 것": [
+       "돈을 바로 보내기",
+       "백신을 꺼 두기",
+       "백업을 같은 디스크에만 두기"
+      ]
+     },
+     "ask": [
+      "대비하는 방법"
+     ]
+    },
+    {
+     "k": "order",
+     "q": "랜섬웨어가 의심될 때:",
+     "i": [
+      "네트워크에서 바로 분리하기",
+      "관리자에게 알리기",
+      "감염된 기기 확인하기",
+      "깨끗하게 다시 설치하기",
+      "백업으로 되살리기"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "문자 {c}가지로 {n}자리 비밀번호를 만들어요. 한 자리를 늘리면 경우의 수는 몇 배가 되나요?",
+     "v": {
+      "c": [
+       10,
+       26,
+       36,
+       52,
+       62
+      ],
+      "n": [
+       6,
+       10,
+       1
+      ]
+     },
+     "x": [
+      "배",
+      0,
+      70,
+      1,
+      "배"
+     ],
+     "f": "c",
+     "k2": [
+      "새 자리에 {c}가지"
+     ],
+     "e": "새 자리마다 {c}가지라 {x}배예요. 길이와는 상관없어요."
+    }
+   ]
+  },
+  "digital-society-and-careers": {
+   "q": [
+    "s:0",
+    "pa",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "parallel",
+   "d": [
+    {
+     "k": "sort",
+     "q": "자동화하기 쉬운 일인가요?",
+     "l": [
+      "쉬운 일",
+      [
+       "영수증 숫자 옮겨 적기",
+       "같은 부품 조이기",
+       "정해진 양식 분류하기"
+      ]
+     ],
+     "r": [
+      "어려운 일",
+      [
+       "다친 아이 달래기",
+       "새로운 문제의 뜻 정하기",
+       "서로 다른 의견 조정하기"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "오픈 소스 프로젝트에서 {g}[을/를] 찾으세요.",
+     "g": {
+      "할 수 있는 일": [
+       "코드를 읽고 배우기",
+       "오류를 찾아 알리기",
+       "조건을 지켜 고쳐 쓰기"
+      ],
+      "하면 안 되는 일": [
+       "라이선스 표시를 지우기",
+       "내가 다 만들었다고 하기",
+       "이용 조건을 읽지 않고 팔기"
+      ]
+     },
+     "ask": [
+      "할 수 있는 일"
+     ]
+    },
+    {
+     "k": "order",
+     "q": "의료 영상 인공지능을 함께 만드는 순서:",
+     "i": [
+      "의사가 필요한 문제를 설명하기",
+      "환자를 알아볼 수 없게 자료 처리하기",
+      "데이터 과학자가 자료 다듬기",
+      "엔지니어가 모델 학습시키기",
+      "의료진이 결과를 검증하기"
+     ]
+    },
+    {
+     "k": "ud",
+     "c": [
+      [
+       "번역 인공지능을 회사에 들였어요.",
+       [
+        [
+         "초벌 번역에 걸리는 시간",
+         "d"
+        ],
+        [
+         "결과를 검토하는 일의 중요성",
+         "u"
+        ],
+        [
+         "틀린 번역에 대한 사람의 책임",
+         "s"
+        ]
+       ],
+       "기계가 초안을 써도 책임은 그대로 사람에게 있어요."
+      ]
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "혼자 {h0}시간 걸리는 일을 {n}명이 똑같이 나누고, 합치는 데 1시간을 더 썼어요. 모두 몇 시간인가요?",
+     "v": {
+      "h0": [
+       12,
+       24
+      ],
+      "n": [
+       2,
+       3,
+       4,
+       6
+      ]
+     },
+     "x": [
+      "시간",
+      0,
+      14,
+      1,
+      "시간"
+     ],
+     "f": "h0/n+1",
+     "k2": [
+      "한 사람 몫 {h0/n}시간",
+      "합치기 1시간"
+     ],
+     "e": "{h0} ÷ {n} + 1 = {x}시간."
+    }
+   ]
+  }
+ },
+ "p": {
+  "krd-subnet": {
+   "t": "같은 네트워크, 다른 네트워크",
+   "b": "",
+   "p": [
+    [
+     "ne",
+     "네트워크 부분",
+     "마스크가 255인 자리예요. 여기까지 같으면 같은 네트워크예요",
+     "<rect x='20' y='22' width='218' height='40' rx='5' fill='#a9cdf0' stroke='#2b3a33' stroke-width='2.4'/><text x='129' y='43' font-size='20' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>192 . 168 . 10 .</text>",
+     129,
+     76
+    ],
+    [
+     "ho",
+     "호스트 부분",
+     "네트워크 안에서 기기를 구별해요",
+     "<rect x='240' y='22' width='66' height='40' rx='5' fill='#ffe07a' stroke='#2b3a33' stroke-width='2.4'/><text x='273' y='43' font-size='20' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>37</text>",
+     273,
+     76
+    ],
+    [
+     "ma",
+     "/24",
+     "앞의 24비트가 네트워크라는 뜻이에요",
+     "<text x='328' y='43' font-size='18' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>/24</text><ellipse cx='328' cy='43' rx='20' ry='14' fill='transparent'/>",
+     328,
+     76
+    ],
+    [
+     "ga",
+     "같은 네트워크",
+     "스위치만 거쳐 바로 통신해요",
+     "<path d='M20,100H164V210H20Z' fill='#eef6ec' stroke='#4f9a6d' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><rect x='34' y='114' width='116' height='30' rx='6' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/><text x='92.0' y='130.0' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>…10.5</text><rect x='34' y='162' width='116' height='30' rx='6' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/><text x='92.0' y='178.0' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>…10.90</text>",
+     92,
+     224
+    ],
+    [
+     "ra",
+     "라우터",
+     "두 네트워크 사이에서 길을 정해요",
+     "<path d='M164,154H232' fill='none' stroke='#6b7a84' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='198' cy='154' rx='20' ry='20' fill='#ffb27a' stroke='#2b3a33' stroke-width='2.6'/><text x='198' y='155' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>R</text>",
+     198,
+     122
+    ],
+    [
+     "da",
+     "다른 네트워크",
+     "라우터를 지나야 갈 수 있어요",
+     "<path d='M232,100H346V210H232Z' fill='#fbeee9' stroke='#c0392b' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><rect x='242' y='138' width='94' height='30' rx='6' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/><text x='289.0' y='154.0' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>…20.5</text>",
+     289,
+     224
+    ]
+   ]
+  },
+  "krd-gonggae": {
+   "t": "두 개의 키로 암호화하기",
+   "b": "<rect x='6' y='84' width='80' height='60' rx='6' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/><text x='46.0' y='115.0' font-size='18' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>안녕</text><rect x='140' y='84' width='80' height='60' rx='6' fill='#2b3036' stroke='#2b3a33' stroke-width='2.2'/><text x='180' y='115' font-size='16' font-weight='700' fill='#8fe3a1' text-anchor='middle' dominant-baseline='central'>x9#k2</text><rect x='274' y='84' width='80' height='60' rx='6' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/><text x='314.0' y='115.0' font-size='18' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>안녕</text>",
+   "p": [
+    [
+     "tc",
+     "평문",
+     "누구나 읽을 수 있어요",
+     "<ellipse cx='46' cy='114' rx='40' ry='30' fill='transparent'/><path d='M20,132H72' fill='none' stroke='#6b7a84' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round' />",
+     46,
+     164
+    ],
+    [
+     "pu",
+     "공개키",
+     "누구에게나 알려 줘도 돼요. 잠글 때 써요",
+     "<path d='M90,114L134,114M124.3,108.7L134,114L124.3,119.3' fill='none' stroke='#4f9a6d' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='96' cy='82' rx='9' ry='9' fill='none' stroke='#4f9a6d' stroke-width='4'/><path d='M105,82h24v8M120,82v6' fill='none' stroke='#4f9a6d' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' />",
+     112,
+     52
+    ],
+    [
+     "ci",
+     "암호문",
+     "가로채도 뜻을 알 수 없어요",
+     "<ellipse cx='180' cy='114' rx='40' ry='30' fill='transparent'/><path d='M150,136H210' fill='none' stroke='#8fe3a1' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round' />",
+     180,
+     164
+    ],
+    [
+     "pv",
+     "개인키",
+     "받는 사람만 가지고 있어요. 풀 때 써요",
+     "<path d='M224,114L268,114M258.3,108.7L268,114L258.3,119.3' fill='none' stroke='#c0392b' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='230' cy='82' rx='9' ry='9' fill='none' stroke='#c0392b' stroke-width='4'/><path d='M239,82h24v8M254,82v6' fill='none' stroke='#c0392b' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' />",
+     246,
+     52
+    ]
+   ]
+  },
+  "krd-sanjeom": {
+   "t": "산점도와 회귀 직선",
+   "b": "<text x='200' y='232' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>공부 시간</text><text x='34' y='16' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>점수</text>",
+   "p": [
+    [
+     "ch",
+     "축",
+     "이름과 단위가 있어야 읽을 수 있어요",
+     "<path d='M44,24V210H340' fill='none' stroke='#2b3a33' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='44' cy='120' rx='8' ry='80' fill='transparent'/>",
+     80,
+     196
+    ],
+    [
+     "ji",
+     "데이터 점",
+     "한 사람의 두 값을 함께 나타내요",
+     "<ellipse cx='74' cy='178' rx='6.5' ry='6.5' fill='#5b9bd5' stroke='#2b3a33' stroke-width='2'/><ellipse cx='102' cy='150' rx='6.5' ry='6.5' fill='#5b9bd5' stroke='#2b3a33' stroke-width='2'/><ellipse cx='130' cy='156' rx='6.5' ry='6.5' fill='#5b9bd5' stroke='#2b3a33' stroke-width='2'/><ellipse cx='160' cy='122' rx='6.5' ry='6.5' fill='#5b9bd5' stroke='#2b3a33' stroke-width='2'/><ellipse cx='194' cy='118' rx='6.5' ry='6.5' fill='#5b9bd5' stroke='#2b3a33' stroke-width='2'/><ellipse cx='226' cy='84' rx='6.5' ry='6.5' fill='#5b9bd5' stroke='#2b3a33' stroke-width='2'/><ellipse cx='258' cy='80' rx='6.5' ry='6.5' fill='#5b9bd5' stroke='#2b3a33' stroke-width='2'/>",
+     74,
+     134
+    ],
+    [
+     "hoe",
+     "회귀 직선",
+     "점들의 흐름을 식 하나로 나타내요",
+     "<path d='M56,184L312,40' fill='none' stroke='#c0392b' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round' />",
+     262,
+     40
+    ],
+    [
+     "ja",
+     "잔차",
+     "실제 값과 예측값의 차이예요",
+     "<path d='M300,128V48' fill='none' stroke='#d9822b' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='300' cy='90' rx='10' ry='34' fill='transparent'/>",
+     326,
+     90
+    ],
+    [
+     "is",
+     "이상값",
+     "흐름에서 멀리 떨어져 있어요",
+     "<ellipse cx='300' cy='136' rx='7.5' ry='7.5' fill='#ffb27a' stroke='#2b3a33' stroke-width='2.4'/>",
+     300,
+     162
+    ]
+   ]
+  },
+  "krd-graph": {
+   "t": "지하철을 그래프로",
+   "b": "<path d='M60,120H300' fill='none' stroke='#2b3a33' stroke-width='0' stroke-linejoin='round' stroke-linecap='round' />",
+   "p": [
+    [
+     "gn",
+     "간선",
+     "바로 이어진 두 역을 나타내요",
+     "<path d='M60,128H296' fill='none' stroke='#3aa6d8' stroke-width='7' stroke-linejoin='round' stroke-linecap='round' /><path d='M176,48V206' fill='none' stroke='#d9822b' stroke-width='7' stroke-linejoin='round' stroke-linecap='round' />",
+     118,
+     108
+    ],
+    [
+     "no",
+     "노드",
+     "역 하나예요",
+     "<ellipse cx='60' cy='128' rx='18' ry='18' fill='#fff' stroke='#2b3a33' stroke-width='2.4'/><text x='60' y='129' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>가</text><ellipse cx='296' cy='128' rx='18' ry='18' fill='#fff' stroke='#2b3a33' stroke-width='2.4'/><text x='296' y='129' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>라</text><ellipse cx='176' cy='206' rx='18' ry='18' fill='#fff' stroke='#2b3a33' stroke-width='2.4'/><text x='176' y='207' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>바</text>",
+     60,
+     164
+    ],
+    [
+     "hw",
+     "환승역",
+     "간선이 네 개로 가장 많아요",
+     "<ellipse cx='176' cy='128' rx='21' ry='21' fill='#ffe07a' stroke='#2b3a33' stroke-width='2.4'/><text x='176' y='129' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>나</text>",
+     222,
+     156
+    ],
+    [
+     "ki",
+     "끝 역",
+     "간선이 하나뿐이에요",
+     "<ellipse cx='176' cy='48' rx='18' ry='18' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.4'/><text x='176' y='49' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>마</text>",
+     222,
+     40
+    ]
+   ]
+  },
+  "krd-byeonghap": {
+   "t": "병합 정렬",
+   "b": "",
+   "p": [
+    [
+     "de",
+     "나누기",
+     "반씩 나누어요",
+     "<rect x='108' y='10' width='36' height='28' rx='0' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.8'/><text x='126.0' y='25.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>6</text><rect x='144' y='10' width='36' height='28' rx='0' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.8'/><text x='162.0' y='25.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>2</text><rect x='180' y='10' width='36' height='28' rx='0' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.8'/><text x='198.0' y='25.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>8</text><rect x='216' y='10' width='36' height='28' rx='0' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.8'/><text x='234.0' y='25.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>3</text><rect x='62' y='56' width='36' height='28' rx='0' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.8'/><text x='80.0' y='71.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>6</text><rect x='98' y='56' width='36' height='28' rx='0' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.8'/><text x='116.0' y='71.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>2</text><rect x='226' y='56' width='36' height='28' rx='0' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.8'/><text x='244.0' y='71.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>8</text><rect x='262' y='56' width='36' height='28' rx='0' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.8'/><text x='280.0' y='71.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>3</text><path d='M140,40L104,54M114.9,55.4L104,54L111.1,45.6' fill='none' stroke='#6b7a84' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round' /><path d='M220,40L256,54M248.9,45.6L256,54L245.1,55.4' fill='none' stroke='#6b7a84' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round' />",
+     312,
+     24
+    ],
+    [
+     "un",
+     "한 개짜리",
+     "원소가 하나면 이미 정렬된 거예요",
+     "<rect x='40' y='102' width='36' height='28' rx='0' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.8'/><text x='58.0' y='117.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>6</text><rect x='120' y='102' width='36' height='28' rx='0' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.8'/><text x='138.0' y='117.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>2</text><rect x='204' y='102' width='36' height='28' rx='0' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.8'/><text x='222.0' y='117.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>8</text><rect x='284' y='102' width='36' height='28' rx='0' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.8'/><text x='302.0' y='117.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>3</text><path d='M82,86L62,100M72.9,98.8L62,100L66.9,90.1' fill='none' stroke='#6b7a84' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round' /><path d='M114,86L134,100M129.1,90.1L134,100L123.1,98.8' fill='none' stroke='#6b7a84' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round' /><path d='M246,86L226,100M236.9,98.8L226,100L230.9,90.1' fill='none' stroke='#6b7a84' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round' /><path d='M278,86L298,100M293.1,90.1L298,100L287.1,98.8' fill='none' stroke='#6b7a84' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round' />",
+     182,
+     116
+    ],
+    [
+     "fu",
+     "병합",
+     "두 묶음의 앞을 견주어 작은 것부터 꺼내요",
+     "<rect x='62' y='150' width='36' height='28' rx='0' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/><text x='80.0' y='165.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>2</text><rect x='98' y='150' width='36' height='28' rx='0' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/><text x='116.0' y='165.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>6</text><rect x='226' y='150' width='36' height='28' rx='0' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/><text x='244.0' y='165.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>3</text><rect x='262' y='150' width='36' height='28' rx='0' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.8'/><text x='280.0' y='165.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>8</text><path d='M62,132L82,148M77.8,137.9L82,148L71.2,146.1' fill='none' stroke='#6b7a84' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round' /><path d='M134,132L114,148M124.8,146.1L114,148L118.2,137.9' fill='none' stroke='#6b7a84' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round' /><path d='M226,132L246,148M241.8,137.9L246,148L235.2,146.1' fill='none' stroke='#6b7a84' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round' /><path d='M298,132L278,148M288.8,146.1L278,148L282.2,137.9' fill='none' stroke='#6b7a84' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round' />",
+     180,
+     164
+    ],
+    [
+     "re",
+     "결과",
+     "모두 합쳐 정렬이 끝났어요",
+     "<rect x='108' y='200' width='36' height='28' rx='0' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.8'/><text x='126.0' y='215.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>2</text><rect x='144' y='200' width='36' height='28' rx='0' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.8'/><text x='162.0' y='215.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>3</text><rect x='180' y='200' width='36' height='28' rx='0' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.8'/><text x='198.0' y='215.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>6</text><rect x='216' y='200' width='36' height='28' rx='0' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.8'/><text x='234.0' y='215.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>8</text><path d='M104,180L140,198M133.7,189.0L140,198L129.0,198.4' fill='none' stroke='#6b7a84' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round' /><path d='M256,180L220,198M231.0,198.4L220,198L226.3,189.0' fill='none' stroke='#6b7a84' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round' />",
+     316,
+     214
+    ]
+   ]
+  },
+  "krd-jeongryeol": {
+   "x": "자료의 개수",
+   "y": "비교 횟수",
+   "p": [
+    [
+     0,
+     0
+    ],
+    [
+     25,
+     7
+    ],
+    [
+     50,
+     25
+    ],
+    [
+     75,
+     56
+    ],
+    [
+     100,
+     98
+    ]
+   ],
+   "p2": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     11
+    ],
+    [
+     100,
+     25
+    ]
+   ],
+   "sm": 1,
+   "h": "파랑은 점점 더 가팔라져요.",
+   "c": [
+    [
+     "파랑은 선택 정렬, 빨강은 병합 정렬이에요. 두 방법이 <b>비슷한</b> 곳에 공을 놓으세요.",
+     0,
+     25,
+     "자료가 적을 때는 간단한 방법으로도 충분해요."
+    ],
+    [
+     "자료가 많아서 병합 정렬이 <b>훨씬 유리한</b> 곳에 공을 놓으세요.",
+     78,
+     100,
+     "선택 정렬은 자료가 두 배이면 비교가 약 네 배가 돼요."
+    ]
+   ]
+  },
+  "krd-tamsaek": {
+   "x": "자료의 개수",
+   "y": "최악의 비교 횟수",
+   "p": [
+    [
+     0,
+     2
+    ],
+    [
+     100,
+     96
+    ]
+   ],
+   "p2": [
+    [
+     0,
+     2
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     50,
+     19
+    ],
+    [
+     100,
+     22
+    ]
+   ],
+   "h": "두 선 사이의 간격을 보세요.",
+   "c": [
+    [
+     "파랑은 순차 탐색, 빨강은 이진 탐색이에요. 두 방법의 차이가 <b>거의 없는</b> 곳에 공을 놓으세요.",
+     0,
+     14,
+     "자료가 아주 적으면 정렬하는 수고가 더 클 수 있어요."
+    ],
+    [
+     "이진 탐색이 <b>가장 많이 절약하는</b> 곳에 공을 놓으세요.",
+     80,
+     100,
+     "자료가 두 배가 되어도 이진 탐색은 한 번만 더 비교해요."
+    ]
+   ]
+  },
+  "krd-icha": {
+   "t": "2차원 리스트",
+   "b": "<rect x='108' y='74' width='58' height='44' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='137.0' y='97.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>7</text><rect x='166' y='74' width='58' height='44' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='195.0' y='97.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>2</text><rect x='224' y='74' width='58' height='44' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='253.0' y='97.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>9</text><rect x='108' y='162' width='58' height='44' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='137.0' y='185.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>3</text><rect x='166' y='162' width='58' height='44' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='195.0' y='185.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>6</text><rect x='224' y='162' width='58' height='44' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='253.0' y='185.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>5</text><rect x='166' y='118' width='58' height='44' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='195.0' y='141.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>8</text><rect x='224' y='118' width='58' height='44' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.8'/><text x='253.0' y='141.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>1</text>",
+   "p": [
+    [
+     "ye",
+     "열 인덱스",
+     "대괄호의 두 번째 수예요",
+     "<text x='137' y='58' font-size='17' font-weight='700' fill='#2f6fb5' text-anchor='middle' dominant-baseline='central'>0</text><text x='195' y='58' font-size='17' font-weight='700' fill='#2f6fb5' text-anchor='middle' dominant-baseline='central'>1</text><text x='253' y='58' font-size='17' font-weight='700' fill='#2f6fb5' text-anchor='middle' dominant-baseline='central'>2</text><ellipse cx='195' cy='58' rx='86' ry='10' fill='transparent'/>",
+     320,
+     58
+    ],
+    [
+     "he",
+     "행 인덱스",
+     "대괄호의 첫 번째 수예요",
+     "<text x='92' y='96' font-size='17' font-weight='700' fill='#c0392b' text-anchor='middle' dominant-baseline='central'>0</text><text x='92' y='140' font-size='17' font-weight='700' fill='#c0392b' text-anchor='middle' dominant-baseline='central'>1</text><text x='92' y='184' font-size='17' font-weight='700' fill='#c0392b' text-anchor='middle' dominant-baseline='central'>2</text><ellipse cx='92' cy='140' rx='12' ry='60' fill='transparent'/>",
+     48,
+     96
+    ],
+    [
+     "wo",
+     "m[1][0]",
+     "1행 0열의 값이에요",
+     "<rect x='108' y='118' width='58' height='44' rx='0' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.8'/><text x='137.0' y='141.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>4</text>",
+     48,
+     144
+    ],
+    [
+     "ha",
+     "m[2]",
+     "행 하나를 통째로 꺼내요",
+     "<rect x='105' y='159' width='180' height='50' rx='6' fill='none' stroke='#4f9a6d' stroke-width='4'/><ellipse cx='224' cy='184' rx='60' ry='22' fill='transparent'/>",
+     320,
+     184
+    ],
+    [
+     "mo",
+     "모서리 m[2][2]",
+     "마지막 행의 마지막 열이에요. m[-1][-1]과 같아요",
+     "<ellipse cx='253' cy='184' rx='26' ry='20' fill='transparent'/>",
+     262,
+     226
+    ]
+   ]
+  },
+  "krd-class": {
+   "t": "파이썬 클래스",
+   "b": "<rect x='14' y='10' width='332' height='160' rx='6' fill='#f7f9fa' stroke='#2b3a33' stroke-width='1.6'/>",
+   "p": [
+    [
+     "cl",
+     "클래스 이름",
+     "객체를 만드는 설계도예요",
+     "<rect x='24' y='18' width='160' height='26' rx='4' fill='#ffd89a' stroke='#2b3a33' stroke-width='1.4'/><text x='32' y='32' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>class Card:</text>",
+     252,
+     31
+    ],
+    [
+     "co",
+     "생성자",
+     "인스턴스를 만들 때 저절로 실행돼요",
+     "<rect x='48' y='48' width='254' height='26' rx='4' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1.4'/><text x='56' y='62' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>def __init__(self, m):</text>",
+     324,
+     61
+    ],
+    [
+     "at",
+     "속성",
+     "인스턴스마다 따로 가지는 값이에요",
+     "<rect x='80' y='78' width='150' height='26' rx='4' fill='#d9e8f7' stroke='#2b3a33' stroke-width='1.4'/><text x='88' y='92' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>self.money = m</text>",
+     282,
+     91
+    ],
+    [
+     "me",
+     "메서드",
+     "객체가 할 수 있는 일이에요",
+     "<rect x='48' y='108' width='254' height='26' rx='4' fill='#d9b8ec' stroke='#2b3a33' stroke-width='1.4'/><text x='56' y='122' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>def charge(self, x):</text><text x='88' y='150' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>self.money += x</text>",
+     324,
+     122
+    ],
+    [
+     "in",
+     "인스턴스",
+     "설계도로 만든 진짜 객체예요",
+     "<rect x='24' y='186' width='160' height='28' rx='4' fill='#ffe07a' stroke='#2b3a33' stroke-width='1.6'/><text x='32' y='201' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#2b3a33' text-anchor='start' dominant-baseline='central' xml:space='preserve'>c = Card(50)</text>",
+     240,
+     200
+    ]
+   ]
+  },
+  "krd-agent": {
+   "t": "지능 에이전트와 환경",
+   "b": "",
+   "p": [
+    [
+     "hw",
+     "환경",
+     "에이전트를 둘러싼 세계예요",
+     "<rect x='20' y='176' width='320' height='48' rx='10' fill='#dfeed8' stroke='#2b3a33' stroke-width='2.6'/><ellipse cx='80' cy='200' rx='14' ry='10' fill='#b9b2a4' stroke='#2b3a33' stroke-width='2'/><rect x='262' y='188' width='30' height='24' rx='3' fill='#c98a5a' stroke='#2b3a33' stroke-width='2'/>",
+     180,
+     200
+    ],
+    [
+     "se",
+     "센서",
+     "먼지와 벽을 감지해요",
+     "<path d='M80,174L80,118M74.7,127.7L80,118L85.3,127.7' fill='none' stroke='#2f6fb5' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' /><rect x='32' y='78' width='96' height='36' rx='6' fill='#a9cdf0' stroke='#2b3a33' stroke-width='2.2'/><text x='80.0' y='97.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>거리 9 cm</text>",
+     80,
+     64
+    ],
+    [
+     "pa",
+     "판단",
+     "규칙이나 학습한 모델로 행동을 골라요",
+     "<path d='M130,96L144,96M134.3,90.7L144,96L134.3,101.3' fill='none' stroke='#6b7a84' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><rect x='148' y='64' width='74' height='64' rx='6' fill='#ffe07a' stroke='#2b3a33' stroke-width='2.2'/><text x='185.0' y='97.0' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>돌까?</text>",
+     185,
+     50
+    ],
+    [
+     "ac",
+     "액추에이터",
+     "바퀴와 솔을 움직여요",
+     "<path d='M224,96L238,96M228.3,90.7L238,96L228.3,101.3' fill='none' stroke='#6b7a84' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' /><rect x='242' y='78' width='96' height='36' rx='6' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.2'/><text x='290.0' y='97.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>바퀴 모터</text><path d='M290,118L290,174M295.3,164.3L290,174L284.7,164.3' fill='none' stroke='#4f9a6d' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />",
+     290,
+     64
+    ],
+    [
+     "mo",
+     "목표",
+     "무엇을 잘해야 하는지 알려 줘요",
+     "<rect x='110' y='8' width='150' height='28' rx='6' fill='#fff' stroke='#2b3a33' stroke-width='2.2'/><text x='185.0' y='23.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>바닥을 깨끗이</text>",
+     296,
+     22
+    ]
+   ]
+  },
+  "krd-hakseup": {
+   "x": "학습을 되풀이한 횟수",
+   "y": "틀린 정도",
+   "p": [
+    [
+     0,
+     92
+    ],
+    [
+     20,
+     52
+    ],
+    [
+     45,
+     26
+    ],
+    [
+     70,
+     14
+    ],
+    [
+     100,
+     6
+    ]
+   ],
+   "p2": [
+    [
+     0,
+     96
+    ],
+    [
+     20,
+     60
+    ],
+    [
+     45,
+     38
+    ],
+    [
+     58,
+     35
+    ],
+    [
+     78,
+     46
+    ],
+    [
+     100,
+     66
+    ]
+   ],
+   "sm": 1,
+   "h": "빨강은 처음 보는 테스트 데이터의 오차예요.",
+   "c": [
+    [
+     "파랑은 학습 데이터, 빨강은 테스트 데이터예요. 학습을 <b>멈추기 가장 좋은</b> 곳에 공을 놓으세요.",
+     48,
+     68,
+     "처음 보는 데이터에서 가장 적게 틀리는 곳이에요."
+    ],
+    [
+     "모델이 학습 데이터를 외우기만 하는 <b>과적합</b> 구간에 공을 놓으세요.",
+     80,
+     100,
+     "학습 데이터는 잘 맞히는데 새 데이터는 점점 더 틀려요."
+    ]
+   ]
+  },
+  "krd-bimil": {
+   "x": "비밀번호의 길이",
+   "y": "모두 시도하는 데 걸리는 시간",
+   "p": [
+    [
+     0,
+     2
+    ],
+    [
+     30,
+     3
+    ],
+    [
+     50,
+     6
+    ],
+    [
+     65,
+     14
+    ],
+    [
+     78,
+     32
+    ],
+    [
+     90,
+     66
+    ],
+    [
+     100,
+     98
+    ]
+   ],
+   "sm": 1,
+   "h": "곡선이 거의 평평한 곳과 갑자기 솟는 곳을 찾아보세요.",
+   "c": [
+    [
+     "글자를 하나 늘려도 시간이 <b>거의 늘지 않는</b> 구간에 공을 놓으세요.",
+     0,
+     45,
+     "짧은 비밀번호는 컴퓨터가 순식간에 모두 시도해요."
+    ],
+    [
+     "글자 하나가 시간을 <b>크게 늘리는</b> 구간에 공을 놓으세요.",
+     72,
+     100,
+     "한 글자마다 쓸 수 있는 문자의 수만큼 곱해지기 때문이에요."
+    ]
+   ]
+  }
+ }
+}
