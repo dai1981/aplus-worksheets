@@ -16,10 +16,14 @@ for a, b in (("bombilla fundida", "lamparita quemada"), ("todas lucen menos", "t
     ("amperios", "amperes"), ("amperio", "ampere"), ("culombios", "coulombs"), ("culombio", "coulomb"), ("hercios", "hertz"), ("hercio", "hertz"), ("decibelios", "decibeles"), ("decibelio", "decibel"), ("protoctistas", "protistas"), ("protoctista", "protista"),
     ("botella de cristal", "botella de vidrio blanco"), ("brik de leche", "envase larga vida"), ("brik", "envase larga vida"), ("tarro", "frasco"), ("tarros", "frascos"), ("lejía", "lavandina"), ("mantequilla", "manteca"), ("el grifo abierto", "la canilla abierta"), ("el canilla abierto", "la canilla abierta"), ("grifo", "canilla"), ("coche", "auto"), ("resfriado", "resfrío"), ("cinc", "zinc"), ("en una valoración", "en una titulación"), ("indicadores, valoración", "indicadores, titulación"),
     ("gasolinas", "naftas"), ("gasolina", "nafta"), ("tuberías", "cañerías"), ("carreteras", "rutas"), ("carretera", "ruta"), ("escayola", "yeso para techos"), ("pulsar", "apretar"), ("ajustar se cambian", "balancear se cambian"), ("ajustar una ecuación", "balancear una ecuación"), ("ecuación ajustada", "ecuación balanceada"), ("ecuaciones ajustadas", "ecuaciones balanceadas"),
+    ("empujás o tiras", "empujás o tirás"), ("respuesta: tiras.", "respuesta: tirás."), ("Respuesta: Tiras.", "Respuesta: Tirás."), ("cómo te sientes", "cómo te sentís"), ("si te alejas al", "si te alejás al"), ("alejas el objeto", "alejás el objeto"), ("llevas una bolsa", "llevás una bolsa"), ("abres un cajón", "abrís un cajón"), ("hacia ti", "hacia vos"),
+    ("notas el calor", "notás el calor"), ("subes una carga", "subís una carga"), ("y retiras la mano", "y sacás la mano"), ("carrito de la compra", "carrito del súper"),
+    ("el plástico al amarillo, el papel al azul y el vidrio al verde", "el plástico, el papel, el vidrio y las latas van limpios y secos al contenedor verde, y la basura, al negro"),
+    ("la hierba", "el pasto"), ("de el pasto", "del pasto"), ("hierba", "pasto"), ("frasco de cristal", "frasco de mermelada vacío"), ("cristal esmerilado", "vidrio esmerilado"), ("dentro de tu cuerpo", "adentro de tu cuerpo"),
     ("Quercus ilex", "Prosopis alba"), ("Quercus", "Prosopis"), ("pelota quieta: lo", "pelota quieta: la"), ("hamaca quieta: lo", "hamaca quieta: la"), ("quieta – lo", "quieta – la"),
     ("la serpiente anda", "la serpiente camina"), ("factura eléctrica", "factura de luz")): w(a, b)
-ALT = {"cuerpo blando protegido por un caparazón y pie musculoso": ["seis patas y tres partes del cuerpo"], "dejar la canilla abierta mientras te enjabonas": ["llenar la bañadera hasta el borde"],
-       "obtención de cloro y soda cáustica a partir de salmuera": ["obtención de aluminio a partir de bauxita"], "vuelta al mundo que gira en la feria": ["calesita que gira en la plaza"]}
+ALT = {"cuerpo blando protegido por un caparazón y pie musculoso": ["seis patas y tres partes del cuerpo", "ocho patas y cuerpo en dos partes"], "dejar la canilla abierta mientras te enjabonas": ["llenar la bañadera hasta el borde", "regar el patio al mediodía"],
+       "obtención de cloro y soda cáustica a partir de salmuera": ["obtención de aluminio a partir de bauxita", "obtención de hidrógeno a partir de agua"], "vuelta al mundo que gira en la feria": ["calesita que gira en la plaza", "paletas del ventilador"]}
 def main():
     nf = 0
     for f in sorted(glob.glob("content/ar/science/*/*.json")):
@@ -37,7 +41,7 @@ def main():
             for i in st["items"]:
                 seen = set()
                 for j, x in enumerate(i["c"]):      # el mismo distractor dos veces → otro
-                    if x.lower() in seen and j != i["a"]: i["c"][j] = next(v for v in ALT.get(x, ()) if v not in i["c"])
+                    if x.lower() in seen and j != i["a"]: i["c"][j] = next((v for v in ALT.get(x, ()) if v not in i["c"]), x)
                     seen.add(i["c"][j].lower())
                 if len(set(x.lower() for x in i["c"])) < 4: print("DUP", f, i["q"], i["c"])
         if e != d:
