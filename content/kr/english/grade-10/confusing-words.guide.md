@@ -17,7 +17,7 @@
 
 **3. 우리가 만든 말**: 핸드폰 mobile phone, 아이쇼핑 window shopping, 원샷 Bottoms up!, 스킨십 physical affection, 백넘버 player’s number
 
-거꾸로 *skinship*이나 *fighting*은 한류를 타고 영어권의 팬들도 알아듣기 시작했어요. *paiting*은 영어 사전에 오른 적도 있을 만큼 말은 양쪽으로 흘러가요.
+거꾸로 *skinship*이나 *fighting*은 한류를 타고 영어권의 팬들도 알아듣기 시작했어요. 두 단어 모두 2021년 옥스퍼드 영어 사전에 올랐으니, 말은 양쪽으로 흘러가는 셈이에요.
 
 ## 뜻이 겹쳐 헷갈리는 영어 짝
 
