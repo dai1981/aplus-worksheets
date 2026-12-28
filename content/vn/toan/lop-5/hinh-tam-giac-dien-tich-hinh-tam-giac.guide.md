@@ -1,6 +1,6 @@
 ## Cắt đôi tờ giấy
 Vẽ một tam giác trên tờ giấy hình chữ nhật sao cho đáy là một cạnh, đỉnh nằm trên cạnh đối diện. Cắt hai góc thừa ra và ghép lên tam giác: vừa khít!
-!geo A=0,0 B=8,0 C=8,5 D=0,5 E=3,5 [ABE] AB AE BE ~BC ~CD ~AD ~EH H=3,0 AB:8_cm HE:5_cm | Tam giác chiếm đúng một nửa hình chữ nhật 8 × 5.
+!geo A=0,0 B=8,0 C=8,5 D=0,5 E=3,5 [ABE] AB AE BE ~BC ~CD ~AD ~EH H=3,0 AB:8_cm | Tam giác chiếm đúng một nửa hình chữ nhật 8 × 5.
 Hình chữ nhật 40 cm², tam giác 20 cm². Chữ “: 2” trong công thức đến từ đây, không phải tự nhiên mà có.
 ## Đáy nào cũng được, nhưng chiều cao phải đi cặp
 Tam giác có ba cạnh, cạnh nào cũng làm đáy được. Mỗi đáy có một chiều cao riêng, kẻ từ đỉnh đối diện và **vuông góc** với đáy ấy.

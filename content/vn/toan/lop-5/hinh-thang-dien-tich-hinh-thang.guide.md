@@ -1,6 +1,6 @@
 ## Con đê, cái chậu, mái ngói
 Nhìn mặt cắt con đê: trên hẹp, dưới rộng, hai đường ngang song song. Đó là **hình thang**. Hai cạnh song song là hai đáy, hai cạnh kia là cạnh bên.
-!geo A=0,0 B=12,0 C=9,5 D=2,5 [ABCD] BC AD ~DH H=2,0 AB:12_m CD:7_m HD:5_m | Đáy lớn 12 m, đáy bé 7 m, chiều cao 5 m.
+!geo A=0,0 B=12,0 C=9,5 D=2,5 [ABCD] BC AD ~DH H=2,0 AB:12_m CD:7_m | Đáy lớn 12 m, đáy bé 7 m, chiều cao 5 m.
 Chiều cao luôn **vuông góc** với hai đáy. Cạnh bên nghiêng nên dài hơn chiều cao, đừng lấy nhầm.
 ## Úp hai hình vào nhau
 Cắt hai hình thang giống hệt nhau. Xoay ngược một hình rồi ghép cạnh: được hình bình hành có đáy 12 + 7 = 19 m, cao 5 m. Diện tích hình ấy là 19 × 5 = 95 (m²). Một hình thang là một nửa: 47,5 m².
