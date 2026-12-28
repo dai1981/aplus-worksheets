@@ -37,7 +37,7 @@ def get(l, name, tmp):
         err = lftp(["get %s -o %s" % (path, out)], tmp)
         if "failed" not in err and "rror" not in err and os.path.isfile(out):
             return open(out, encoding="utf-8", errors="replace").read()
-        if "550" in err and "No such file" in err:
+        if "550" in err and ("No such file" in err or "そのようなファイルやディレクトリはありません" in err):
             return ""
     print("%s: %s" % (l, err.strip()[:200]))
     return None
@@ -57,7 +57,7 @@ def main():
             elif now.strip() and not any(m in now for m in MARKS):
                 print("::warning::%s: 別の .htaccess があるため上書きしません" % l)
             elif not get(l, "index.html", tmp):
-                print("::warning::%s: フォルダを確認できないため送りません" % l)
+                print("%s: サーバーに辞書のページがないので送りません" % l)   # 2026-12-28 は zh・ru。置かれたら次の反映で送る
             else:
                 lftp(["put %s -o %s/%s/word/.htaccess" % (json.dumps(f), BASE, l)], tmp)
                 (sent if get(l, ".htaccess", tmp) == mine else bad).append(l)
