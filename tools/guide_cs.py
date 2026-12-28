@@ -60,6 +60,11 @@ def fence(head, lines, fig):
 # ---------------------------------------------------------------- blocks
 def kind(t):
     w = t.lower()
+    if re.search("[가-힣]", t) :                                  # Korean blocks: the verb comes last
+        for rx, c in ((r"때$|정의하기$|받았을 때", "#d99a00"), (r"반복하기$|면$|기다리기$|멈추기$", "#d9822b"), (r"움직이기$|돌기$|이동하기$|가기$|향하기$|튕기기$", "#3b7dd8"), (r"말하기$|보이기$|숨기기$|모양.*바꾸기$|출력하기$", "#7a5bc7"),
+                      (r"재생하기$|소리 내기$|박수 치기$", "#b84fb0"), (r"정하기$|바꾸기$|추가하기$|더하기$|삭제하기$", "#d0651c"), (r"묻기$|묻고 기다리기$|입력받기$", "#2e8fb0")):
+            if re.search(rx, w): return c
+        return "#c2456b"
     for rx, c in ((r"when |define |wenn |definiere |quand |définir |cuando |definir |al empezar|quando ", "#d99a00"), (r"repeat|forever|if |else|wait|stop|create|wiederhole|falls |sonst|warte|fortlaufend|répéter|si |sinon|attendre|stop|tant que|repetir|por siempre|si no|esperar|detener|mientras|repita|sempre|se |senão|espere|pare|enquanto", "#d9822b"), (r"mover|avanzar|girar|ir a|deslizar|apuntar|mova|avance|gire|ande|vire|pule|vá para|move|turn|go to|glide|point|change x|change y|set x|set y|forward|bounce|gehe|drehe|gleite|setze [xy]\b|ändere [xy]\b|avancer|reculer|tourner|aller|glisser|mettre [xy]\b|ajouter .* à [xy]\b|s’orienter", "#3b7dd8"),
                   (r"say|think|show|hide|switch|next cost|next back|print|sage|zeige|dire|penser|montrer|cacher|afficher|decir|pensar|mostrar|esconder|escribir|diga|pense|mostre|esconda|escreva", "#7a5bc7"), (r"play|start sound|jouer|tocar|toque", "#b84fb0"), (r"set |change |add |delete |replace|insert|setze |ändere |mettre |ajouter |dar a |sumar a|cambiar |añadir |poner |mude |some |adicione |defina |supprimer ", "#d0651c"), (r"ask|frage|demander", "#2e8fb0")):
         if re.match(rx, w): return c
@@ -71,7 +76,7 @@ def blocks(lines, cap, fig):
     for x in lines:
         if x.strip(): items.append(((len(x) - len(x.lstrip())) // 2, x.strip()))
     s, y, wmax, stack = [], 6, 0, []   # stack of open C blocks: depth, y of top, color, width
-    W = lambda t: 26 + 7.6 * len(t)
+    W = lambda t: 26 + sum(13.6 if "가" <= z <= "힣" else 7.6 if not z.isspace() else 4.6 for z in t) if re.search("[가-힣]", t) else 26 + 7.6 * len(t)
     def close(d):
         nonlocal y
         while stack and stack[-1][0] >= d:
@@ -79,15 +84,15 @@ def blocks(lines, cap, fig):
             s.insert(0, "<path d='M%d %.1fV%.1f' stroke='%s' stroke-width='14'/>" % (x + 7, y0 + 10, y + 8, c))
             s.append("<rect x='%d' y='%.1f' width='%.1f' height='13' rx='5' fill='%s'/>" % (x, y, w, c)); y += 15
     for d, t in items:
-        c = kind(t); is_else = t.startswith(("else", "sonst", "sinon", "si no", "senão"))
+        c = kind(t); is_else = t.startswith(("else", "sonst", "sinon", "si no", "senão", "아니면"))
         if is_else:
             while stack and stack[-1][0] > d: close(stack[-1][0])
         else: close(d)
-        x, w = 8 + d * 16, W(t); wmax = max(wmax, x + w); hat = t.lower().startswith(("when ", "define ", "wenn ", "definiere ", "quand ", "définir ", "cuando ", "definir ", "quando ", "defina "))
+        x, w = 8 + d * 16, W(t); wmax = max(wmax, x + w); hat = t.lower().startswith(("when ", "define ", "wenn ", "definiere ", "quand ", "définir ", "cuando ", "definir ", "quando ", "defina ")) or bool(re.search("[가-힣] 때$|때$", t))
         if hat: s.append("<path d='M%d %.1fq34 -16 70 0z' fill='%s'/>" % (x, y + 9, c)); y += 4
         s.append("<rect x='%d' y='%.1f' width='%.1f' height='%d' rx='6' fill='%s' stroke='#fff' stroke-width='1.2'/>" % (x, y, w, H, c))
         s.append("<text x='%d' y='%.1f' font-size='14' font-weight='700' fill='#fff'>%s</text>" % (x + 13, y + 20, S.esc(t)))
-        if not is_else and re.match(r"(repeat|forever|if |wiederhole|falls |fortlaufend|répéter|si |tant que|repetir|por siempre|mientras|repita|sempre|se |enquanto)", t.lower()): stack.append((d, y, c, w))
+        if not is_else and re.match(r"(repeat|forever|if |wiederhole|falls |fortlaufend|répéter|si |tant que|repetir|por siempre|mientras|repita|sempre|se |enquanto)|.*(반복하기|면)$", t.lower()): stack.append((d, y, c, w))
         y += H
     close(0)
     return fig("".join(s), max(wmax + 8, 150), y + 6, "program: " + "; ".join(t for d, t in items), cap)
