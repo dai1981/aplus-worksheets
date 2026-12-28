@@ -47,6 +47,12 @@
  *              （サイト内のリンクでたどれるページはすべて載る。フォルダや教科を増やしても設定不要）
  *            - フォルダに sitemap.xml があれば、たどらずにそれをインデックスに追加する
  *            - 集めたページも noindex / canonical が別ページのものは載せない。lastmod は中身で判定
+ * 2026-12-19 canonical の判定で http/https と www の有無を区別するように修正
+ *            （canonical が wwwなし・http を指すページを、www 付きで載せてしまっていた）
+ *            初回の作り直しで全ページを読み直す（lastmod は中身が同じなら変わらない）
+ *            リンクをたどって 404 になった URL を cache/sitemap/404-*.txt に書き出す（リンク元つき）
+ *            裏の作り直しでは、PHP のページが無かったフォルダはたどらない（週1回だけたどり直す）
+ *            ?refresh= / php sitemap.php のときは、いつもどおり全フォルダをたどる
  */
 
 $base       = 'https://www.apu2.com';
@@ -55,6 +61,9 @@ $ttl        = 6 * 3600;       // この時間を過ぎたら裏で作り直す�
 $minUrls    = 5;              // これ未満なら設定ミスとみなして更新しない
 // ?refresh= のキーはリポジトリ（公開）に書かない。サーバーの sitemap-key.php（<?php return 'キー';）から読む。無ければ ?refresh= は使えない
 $refreshKey = is_file(__DIR__ . '/sitemap-key.php') ? (string)(include __DIR__ . '/sitemap-key.php') : '';
+
+/** noindex / canonical の判定ルールの版。変えると、次回の作り直しで全ページを読み直す */
+const FLAG_VER = 2;
 
 $excludeNoindex        = true;   // noindex のページを載せない
 $excludeCanonicalOther = true;   // canonical が別ページを指すページを載せない
@@ -103,7 +112,8 @@ $crawlParallel  = 6;         // 同時に読むページ数（サーバーに負
 $crawlTimeout   = 20;        // 1ページを読む時間の上限（秒）
 $crawlUserAgent = 'apu2-sitemap/1.0 (+https://www.apu2.com/sitemap.php)';
 $crawlHtmlDepth = 2;         // .html のページは、フォルダのトップから何回リンクをたどった所まで読むか
-$crawlHtmlMax   = 300;       // 1フォルダで読む .html の上限（.html 自体はファイルから集めている）
+$crawlHtmlMax   = 300;
+$crawlEmptyRecheck = 7 * 86400;   // PHP のページが無かったフォルダを、裏の作り直しでたどり直す間隔（秒）       // 1フォルダで読む .html の上限（.html 自体はファイルから集めている）
 
 /** DB などから作るページだけのフォルダ（.html が無いので、トップからリンクをたどって集める） */
 $crawlDirs = [];   // /worksheets/ は自分のサイトマップ（$extraSitemaps）があるので、たどらない
@@ -172,7 +182,7 @@ $force = !$isCli && $refreshKey !== '' && isset($_GET['refresh']) && hash_equals
 $cfg = compact('excludeDictLangs', 'base', 'extraSitemaps', 'perFile', 'minUrls', 'cacheDir', 'skipRootDirs', 'excludeFiles',
                'backupFilePatterns', 'excludeDirs', 'excludeNoindex', 'excludeCanonicalOther',
                'crawlEnabled', 'crawlMaxPages', 'crawlMaxTime', 'crawlParallel', 'crawlTimeout',
-               'crawlUserAgent', 'crawlDirs', 'crawlSeeds', 'crawlSkipPatterns', 'crawlDropParams', 'crawlHtmlDepth', 'crawlHtmlMax');
+               'crawlUserAgent', 'crawlDirs', 'crawlSeeds', 'crawlSkipPatterns', 'crawlDropParams', 'crawlHtmlDepth', 'crawlHtmlMax', 'crawlEmptyRecheck');
 
 $indexFile = $cacheDir . '/index.xml';
 
@@ -323,7 +333,18 @@ function buildAll(array $cfg, $verbose)
         // .php があるフォルダは、リンクをたどって PHP のページも集める
         $crawled = [];
         $doCrawl = $cfg['crawlEnabled'] && $sec !== '_root' && !isset($ownSitemap[$sec]);
+        if ($doCrawl && !$verbose) {
+            // 裏の作り直しでは、前回 PHP のページが1件も無かったフォルダはたどらない（週1回だけたどり直す）
+            // 自分のサーバーへの無駄なアクセスを減らし、Googlebot への応答を遅くしないため
+            $cf = $dir . '/crawl-' . md5($sec) . '.json';
+            if (is_file($cf) && !loadState($cf) && time() - filemtime($cf) < $cfg['crawlEmptyRecheck']) {
+                $doCrawl = false;
+                $usedStates[basename($cf)] = true;
+                $usedStates['404-' . md5($sec) . '.txt'] = true;
+            }
+        }
         if ($doCrawl) {
+            $usedStates['404-' . md5($sec) . '.txt'] = true;
             $budget  = max(0, $cfg['crawlMaxTime'] - (time() - $crawlStart));
             $crawled = crawlSection($sec, $cfg, $budget, $verbose);
             $usedStates['crawl-' . md5($sec) . '.json'] = true;
@@ -345,8 +366,8 @@ function buildAll(array $cfg, $verbose)
 
             $o = isset($old[$loc]) ? $old[$loc] : null;
 
-            if ($o && $o[0] === $mtime && $o[1] === $size) {
-                // 日付もサイズも同じ → 読まない
+            if ($o && $o[0] === $mtime && $o[1] === $size && isset($o[5]) && $o[5] === FLAG_VER) {
+                // 日付もサイズも同じ → 読まない（判定ルールが変わったときだけ読み直す）
                 $e = $o;
             } else {
                 $html = @file_get_contents($full);
@@ -359,7 +380,7 @@ function buildAll(array $cfg, $verbose)
                     $lastmod = date('Y-m-d', $mtime);    // 新規 or 中身が変わった
                     if ($o) $cnt['changed']++;
                 }
-                $e = [$mtime, $size, $hash, $lastmod, pageFlag($html, $loc)];
+                $e = [$mtime, $size, $hash, $lastmod, pageFlag($html, $loc), FLAG_VER];
                 unset($html);
             }
             $new[$loc] = $e;
@@ -450,6 +471,9 @@ function buildAll(array $cfg, $verbose)
     foreach (glob($dir . '/state-*.json') ?: [] as $f) {
         if (!isset($usedStates[basename($f)])) @unlink($f);
     }
+    foreach (glob($dir . '/404-*.txt') ?: [] as $f) {
+        if (!isset($usedStates[basename($f)])) @unlink($f);
+    }
     return true;
 }
 
@@ -537,35 +561,41 @@ function pageFlag($html, $loc)
     return 0;
 }
 
-/** 比較用に URL をそろえる（http/https・www の有無・index.html・%エンコードの違いを無視） */
+/**
+ * 比較用に URL をそろえる（index.html・%エンコード・ホスト名の大文字小文字の違いは無視）
+ * http/https と www の有無は「別の URL」として扱う（Google も別の URL として扱うため）
+ */
 function normUrl($url, $loc)
 {
     $url = html_entity_decode(trim($url), ENT_QUOTES | ENT_HTML5, 'UTF-8');
     $url = preg_replace('/#.*$/', '', $url);
     if ($url === '') return null;
 
-    if (substr($url, 0, 2) === '//') $url = 'https:' . $url;
+    preg_match('#^(https?)://([^/?]+)(.*)$#i', $loc, $lm);
+    if (substr($url, 0, 2) === '//') $url = $lm[1] . ':' . $url;
 
-    if (preg_match('#^https?://([^/?]+)(.*)$#i', $url, $m)) {
-        $host = $m[1];
-        $path = ($m[2] === '' ? '/' : $m[2]);
+    if (preg_match('#^(https?)://([^/?]+)(.*)$#i', $url, $m)) {
+        $scheme = $m[1];
+        $host   = $m[2];
+        $path   = ($m[3] === '' ? '/' : $m[3]);
     } else {
-        preg_match('#^https?://([^/?]+)(.*)$#i', $loc, $lm);
-        $host = $lm[1];
+        $scheme = $lm[1];
+        $host   = $lm[2];
         if ($url[0] === '/') {
             $path = $url;
         } else {
-            $path = preg_replace('#[^/]*$#', '', $lm[2]) . $url;   // 相対パス
+            $path = preg_replace('#[^/]*$#', '', $lm[3]) . $url;   // 相対パス
         }
     }
 
-    $host = strtolower(preg_replace('/^www\./i', '', $host));
+    $scheme = strtolower($scheme);
+    $host   = strtolower(preg_replace('/:(80|443)$/', '', $host));
     $path = rawurldecode($path);
     $path = preg_replace('#/(\./)+#', '/', $path);
     while (preg_match('#/[^/]+/\.\./#', $path)) $path = preg_replace('#/[^/]+/\.\./#', '/', $path, 1);
     $path = preg_replace('#/index\.html?$#i', '/', $path);
 
-    return $host . $path;
+    return $scheme . '://' . $host . $path;
 }
 
 function chunkFileName($section, $page)
@@ -721,7 +751,9 @@ function crawlSection($sec, array $cfg, $budget, $verbose)
     }
 
     $queue = [];
-    foreach (array_values(array_unique($seeds)) as $u) $queue[] = [$u, 0];
+    $oldSeed = array_flip(array_keys($old));
+    foreach (array_values(array_unique($seeds)) as $u) $queue[] = [$u, 0, isset($oldSeed[$u]) ? '(前回の記録)' : '(出発点)'];
+    $notFound = [];   // 404 になった URL => リンク元
     $seen   = [];
     foreach ($queue as $q) $seen[$q[0]] = true;
     $result = [];
@@ -737,7 +769,7 @@ function crawlSection($sec, array $cfg, $budget, $verbose)
         if (count($result) >= $cfg['crawlMaxPages']) break;
 
         while ($queue && count($active) < $cfg['crawlParallel']) {
-            list($url, $depth) = array_shift($queue);
+            list($url, $depth, $from) = array_shift($queue);
             // ファイルとして存在する .html は、浅い所だけ読む（リンクを見つけるため）
             if (isStaticFile($url, $cfg)) {
                 if ($depth > $cfg['crawlHtmlDepth'] || $stat['html'] >= $cfg['crawlHtmlMax']) continue;
@@ -754,7 +786,7 @@ function crawlSection($sec, array $cfg, $budget, $verbose)
                 CURLOPT_HTTPHEADER     => ['Accept: text/html'],
             ]);
             curl_multi_add_handle($mh, $ch);
-            $active[(int)$ch] = [$ch, $url, $depth];
+            $active[(int)$ch] = [$ch, $url, $depth, $from];
         }
 
         do { $st = curl_multi_exec($mh, $running); } while ($st === CURLM_CALL_MULTI_PERFORM);
@@ -762,7 +794,7 @@ function crawlSection($sec, array $cfg, $budget, $verbose)
 
         while ($info = curl_multi_info_read($mh)) {
             $ch = $info['handle'];
-            list(, $url, $depth) = $active[(int)$ch];
+            list(, $url, $depth, $from) = $active[(int)$ch];
             unset($active[(int)$ch]);
 
             $code  = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -775,13 +807,14 @@ function crawlSection($sec, array $cfg, $budget, $verbose)
             // 転送されたら、転送先を候補にする（転送元は載せない）
             if ($code >= 300 && $code < 400 && $redir !== '') {
                 $u = crawlNorm($redir, $url, $cfg);
-                if ($u !== null && !isset($seen[$u]) && crawlTarget($u, $prefix, $cfg)) { $seen[$u] = true; $queue[] = [$u, $depth]; }
+                if ($u !== null && !isset($seen[$u]) && crawlTarget($u, $prefix, $cfg)) { $seen[$u] = true; $queue[] = [$u, $depth, $from]; }
                 continue;
             }
             $stat['read']++;
             if ($code !== 200 || stripos($type, 'html') === false) {
                 $stat['fail']++;
                 $stat['codes'][$code] = isset($stat['codes'][$code]) ? $stat['codes'][$code] + 1 : 1;
+                if ($code === 404 || $code === 410) $notFound[$url] = $from;
                 continue;
             }
             if (stripos($body, '<title') === false) continue;   // ページの部品（ヘッダーだけ等）は載せない
@@ -792,7 +825,7 @@ function crawlSection($sec, array $cfg, $budget, $verbose)
                     $u = crawlNorm($href, $url, $cfg);
                     if ($u === null || isset($seen[$u])) continue;
                     $seen[$u] = true;
-                    if (crawlTarget($u, $prefix, $cfg)) $queue[] = [$u, $depth + 1];
+                    if (crawlTarget($u, $prefix, $cfg)) $queue[] = [$u, $depth + 1, $url];
                 }
             }
 
@@ -817,17 +850,61 @@ function crawlSection($sec, array $cfg, $budget, $verbose)
         foreach ($old as $u => $o) if (!isset($result[$u])) $result[$u] = $o;
         say($verbose, "  $sec: 時間の上限に達したため、続きは次回たどります");
     }
+    if (!$timedOut && $old && $stat['read'] - $stat['fail'] <= 0) {
+        // 1ページも読めなかった（サーバーが一時的に重い等）→ 前回の結果を使う（ページが消えたように見せない）
+        $result = $old;
+        say($verbose, "  $sec: ページを読めなかったため、前回の結果を使います");
+    }
 
     $codes = [];
     foreach ($stat['codes'] as $c => $n) $codes[] = ($c === 0 ? 'つながらない' : $c) . '×' . $n;
     say($verbose, sprintf('  %s: 読んだページ %d（うちPHP %d）%s', $sec, $stat['read'], count($result),
         $codes ? '　読めなかった: ' . implode(', ', $codes) : ''));
 
+    write404($sec, $notFound, $dir, $verbose);
+
     $tmp = $stateFile . '.tmp';
     if (@file_put_contents($tmp, json_encode($result, JSON_UNESCAPED_SLASHES)) !== false) {
         @rename($tmp, $stateFile);
     }
     return $result;
+}
+
+/**
+ * 404 になった URL の一覧を cache/sitemap/404-{md5(フォルダ名)}.txt に書く（タブ区切り: 404のURL / リンク元）
+ * リンク元が「(前回の記録)」なら、前回あったページが消えただけ（リンク切れではない）
+ * リンク元がページの URL なら、そのページに切れたリンクがある（ページ側を直すと SEO に有利）
+ */
+function write404($sec, array $notFound, $dir, $verbose)
+{
+    $file = $dir . '/404-' . md5($sec) . '.txt';
+    if (!$notFound) { @unlink($file); return; }
+
+    ksort($notFound, SORT_STRING);
+    $byFrom = [];
+    $lines  = ["# フォルダ: $sec", "# 作成: " . date('Y-m-d H:i:s'), "# 404のURL\tリンク元"];
+    foreach ($notFound as $u => $f) {
+        $lines[] = rawurldecode($u) . "\t" . ($f[0] === '(' ? $f : rawurldecode($f));
+        $byFrom[$f] = isset($byFrom[$f]) ? $byFrom[$f] + 1 : 1;
+    }
+    $tmp = $file . '.tmp';
+    if (@file_put_contents($tmp, implode("\n", $lines) . "\n") !== false) @rename($tmp, $file);
+
+    $old = isset($byFrom['(前回の記録)']) ? $byFrom['(前回の記録)'] : 0;
+    say($verbose, sprintf('  %s: 404 %d件（リンク切れ %d件 / 前回の記録の残り %d件）→ cache/sitemap/%s',
+        $sec, count($notFound), count($notFound) - $old, $old, basename($file)));
+    arsort($byFrom);
+    $n = 0;
+    foreach ($byFrom as $f => $c) {
+        if ($f === '(前回の記録)') continue;
+        say($verbose, sprintf('      リンク元 %s … %d件', $f[0] === '(' ? $f : rawurldecode($f), $c));
+        if (++$n >= 5) break;
+    }
+    $n = 0;
+    foreach ($notFound as $u => $f) {
+        say($verbose, '      例: ' . rawurldecode($u));
+        if (++$n >= 5) break;
+    }
 }
 
 /** URL がサーバー上のファイル（.html など）そのものか */

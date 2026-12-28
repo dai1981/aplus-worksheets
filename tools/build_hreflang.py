@@ -28,7 +28,9 @@ LANGS_FL = {"spanish", "french", "german"}       # foreign-language subjects: ne
 
 cat = json.load(open(os.path.join(ROOT, "content", "catalog.json")))
 HL = {c["code"]: c["hreflang"] for c in cat["countries"]}
-SKIP = {"jp"}                                     # noindex
+_NO = json.load(open(os.path.join(ROOT, "site", "worksheets", "inc", "noindex.json")))
+SKIP = set(_NO["countries"])                      # noindex
+SKIP_S = set(_NO["subjects"])
 PREF = ["us", "ca-on"]                            # on a tie of hreflang code these win
 
 try:
@@ -55,7 +57,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(ROOT, "content", "*", "*", "*", "*.json"))):
         u = json.load(open(f))
         c = u["country"]
-        if c in SKIP or c not in HL:
+        if c in SKIP or c not in HL or c + "/" + u["subject"] in SKIP_S:
             continue
         groups[(HL[c][:2], u["slug"])].append((c, u["subject"], u["grade"], u["slug"], f))
 

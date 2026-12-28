@@ -1994,11 +1994,23 @@ function js_text($lang) {
 }
 
 /* ---------------------------------------------------------------- layout */
-/* Japan: the same lessons are on eigo-duke.com, so the apu2 copies stay out of search (app and quizzes only) */
-const NOINDEX_COUNTRIES = array('jp');
+/* Pages kept out of search (they stay usable): inc/noindex.json
+   countries: jp (the same lessons are on eigo-duke.com). subjects: exams whose lesson text is nearly the same as another exam's
+   (state tests other than CA, TX, FL, NY; QCE, WACE; copies of the German exams in other countries).
+   To bring one back to search, take its line out of the file. The sitemap and tools/build_hreflang.py read the same file. */
+function noindex_list() {
+    static $L = null;
+    if ($L === null) {
+        $j = json_decode((string)@file_get_contents(__DIR__ . '/noindex.json'), true);
+        $L = array('c' => array_flip(isset($j['countries']) ? $j['countries'] : array('jp')),
+                   's' => array_flip(isset($j['subjects']) ? $j['subjects'] : array()));
+    }
+    return $L;
+}
 function is_noindex_path($p) {
-    $c = strtok(ltrim((string)$p, '/'), '/');
-    return in_array($c, NOINDEX_COUNTRIES, true);
+    $s = explode('/', trim((string)$p, '/'));
+    $L = noindex_list();
+    return isset($L['c'][$s[0]]) || (isset($s[1]) && isset($L['s'][$s[0] . '/' . $s[1]]));
 }
 /* GA4 content_group = the view that drew the page (unit, grade, print, topic …),
    so quiz_start / quiz_complete can be compared with the people who opened a unit page */

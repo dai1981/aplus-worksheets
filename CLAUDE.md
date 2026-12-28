@@ -2248,7 +2248,7 @@ TH / คณิตศาสตร์ / ป.6: gcf-and-lcm fraction-operations dec
 JP / 国語・算数・数学・理科・社会・保健・家庭（学習指導要領。英語漬け.com の /kokugo/・/sansu/・/sugaku/・/rika/・/shakai/・/hoken/・/katei/ のページを移す）— country `jp`（name「日本」、lang `ja`、hreflang ja-jp）、subject `math`（name「算数・数学」）と `science`（name「理科」）、A4。
 grade は grade-1〜6（小学N年生）・grade-7〜9（中学1〜3年生）、高校は科目：math-1・math-a・math-2・math-b・math-3・math-c（数学I〜C、sort 10〜15）、physics-basic・chemistry-basic・biology-basic・earth-science-basic・physics・chemistry・biology・earth-science（物理基礎〜地学、sort 10〜17）。
 gs() は小学は「算数」、中学は「数学」、高校の科目名（年生がない）はそのまま。grade_standard() は小学校・中学校（平成29年告示）、高等学校（平成30年告示）。unit.php で高校は 15〜18 歳・高等学校。
-英語漬け.com と同じ内容なので、apu2 では検索に出さない：core.php の NOINDEX_COUNTRIES（page_head が noindex にして hreflang を出さない）、sitemap.php も外す。アプリと「みんなでクイズ」用。
+英語漬け.com と同じ内容なので、apu2 では検索に出さない：inc/noindex.json の countries（page_head が noindex にして hreflang を出さない）、sitemap.php も外す。アプリと「みんなでクイズ」用。
 移し方：`python3 tools/jp_import.py <sansu.zip を広げたフォルダ（sansu・sugaku・rika）> [sansu/3nen …]`（省略するとぜんぶ。フォルダと学年の対応は jp_import.FOLDERS。ページの中の JSON の問題、「これだけ おぼえよう」→ key_big・key_sub、その後ろから 100問の見出しの前まで → body_html（ruby はそのまま、属性はシングルクォート、qz-hook は外す）、details → faq、sn-grade の全角空白の後ろ → domain。並びは学年の単元一覧の順）。元の HTML はリポジトリに入れない（ユーザーが zip で送る）。
 英語漬け.com のクラス名はほかの国とぶつかるので置き換える（CLS：mx→jmx（帯分数）、mi→jmi、mt・mt3→jmt・jmt3（行列）、rt・rn→jrt・jrn（ルート）、va→vec）。ws.css・ws-print.css に jmx・jrt・jmt・rk-tbl。app.php は jmt を [a b; c d]、jrn を √(…) にする。meta の sub・sup は ₙ・² の文字に。まとめのセットで同じ問題が出るときは選択肢の順を変える（check.py の repeated）
 UI 文言は core.php の 'ja'（T・js_text・share_tools）、プレビュー画像は Noto Sans JP（build_cjk_font.py の JP）、トピックはまだなし（topic_defs が jp で空）。app.php は rt・rp を外して漢字だけにする
@@ -3644,6 +3644,13 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - jd_word は追加・上書きだけ（INSERT … ON DUPLICATE KEY UPDATE）。DELETE・DROP・ALTER は書かない
 - 移行中: サーバーに単語の .html が残っている間はそちらが優先。削除し終えたら `.htaccess` の `RewriteCond %{REQUEST_FILENAME} !-f` を消す
 
+## 検索に出さない教科（noindex、2026-12-28）
+
+- `site/worksheets/inc/noindex.json` の countries・subjects（「国/教科」）は、教科・学年・トピック・単元・印刷を noindex にし、サイトマップと hreflang（build_hreflang.py）からも外す。ページはそのまま使える
+- 入れたもの（6,158 単元）：本文がほかの試験とほぼ同じもの。州テストは CA・TX・FL・NY だけ残して 48 教科、au の QCE・WACE（HSC・VCE は残す）、DTZ・Goethe B1 の同じ言語の写し（英語は uk・us、スペイン語は es、フランス語は fr、オランダ語は nl を残す）
+- 検索に戻すとき：その試験だけの解説を書いてから、ファイルの1行を消して push
+- 新しい試験・国を足すとき、本文がほかとほぼ同じなら、ここに入れる。学校の教科は入れない（guide で国ごとに書き分ける）
+
 ## 辞書の検索除外（noindex、2026-12-28）
 
 - `/japanese/{言語}/word/` と `/english/{言語}/word/` 以下は全言語 noindex（X-Robots-Tag）。robots.txt では止めない（noindex が読まれなくなるため）。サイトマップにも載せない（site/top/sitemap.php の `$excludeDictLangs`、2026-12-28）
@@ -3685,7 +3692,7 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 - 「解説を進めて」と言われたら：`python3 tools/guide.py next us/math 5` で次の単元 → 今のレッスン・FAQ・問題を読む → 1つずつ手で書く → `python3 tools/guide.py check`（計算の間違い・短すぎ・ほかの解説やレッスンとの重複を調べる）→ `python3 tools/check.py` → main に push
 - 中身：学習者がつまずく所を先に。別の解き方・見直しの方法・文章題の読み方・間違いの理由・家での練習。その単元にしか書けない例と数字で。600〜900語（低学年はもっと短い文・図を多く）。水増し・同じ型の使い回し・機械的な量産はしない
 - 国違いの同じ単元には同じ guide を写さない。その国の教え方・用語・お金・場面で書き直す
-- 順番：学校の教科（US 算数 Grade 3 → 4・5・2・6… → 表示回数の多い国と教科）→ 州テスト（州ごとの試験の形・配点・レベルの説明を足す。noindex にはしない）
+- 順番：学校の教科（US 算数 Grade 3 → 4・5・2・6… → 表示回数の多い国と教科）→ 州テスト（州ごとの試験の形・配点・レベルの説明を足す。検索に出している州だけ。下の「検索に出さない教科」）
 - 基準（standard_text）に derive・prove・explain why とあるときは、結果だけでなく導出・証明を必ず guide に書く（2026-12-23 に US 算数を見直して足した）。数字版と文字版の例題の箱を並べると分かりやすい。表に長い式を入れるとスマホで折れるので使わない
 - 済み：US / Science 全学年（Kindergarten〜Grade 8、Biology・Chemistry・Physics・Earth and Space Science。比較用の 2 単元は除く）
 - 済み：US / ELA 全学年（Kindergarten〜Grades 11–12。比較用の grade-3/sequence は除く）。K〜2 は短い文・絵（!pics）・親子で読む形で

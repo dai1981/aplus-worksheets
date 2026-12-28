@@ -1,7 +1,7 @@
 <?php
 /* /worksheets/sitemap.xml : sitemap index -> sitemap-pages.xml (home, ranking) and one sitemap per country (sitemap-us.xml …)
    One file per country lets Search Console show how many pages of each country are indexed.
-   Every page has a lastmod: the newest unit under it. Japan (noindex) is left out.
+   Every page has a lastmod: the newest unit under it. Pages in inc/noindex.json are left out.
    The root /sitemap.php (site/top/sitemap.php) copies the entries of this index into its own index. */
 header('Content-Type: application/xml; charset=UTF-8');
 header('Cache-Control: public, max-age=3600');
@@ -12,6 +12,7 @@ require_once __DIR__ . '/../inc/angle3d.php';
 // newest unit per country / subject / grade
 $UP = array();
 foreach (qa('SELECT country, subject, grade, MAX(updated) AS up FROM ws_unit GROUP BY country, subject, grade') as $r) {
+    if (is_noindex_path($r['country'] . '/' . $r['subject'])) continue;
     foreach (array($r['country'], $r['country'] . '/' . $r['subject'], $r['country'] . '/' . $r['subject'] . '/' . $r['grade']) as $k)
         if (!isset($UP[$k]) || $r['up'] > $UP[$k]) $UP[$k] = $r['up'];
 }
@@ -87,10 +88,11 @@ foreach (qa('SELECT slug FROM ws_subject WHERE country=? ORDER BY sort', array($
 }
 foreach (qa('SELECT subject, slug FROM ws_grade WHERE country=? ORDER BY subject, sort', array($cc)) as $g) {
     $k = $cc . '/' . $g['subject'] . '/' . $g['slug'];
-    if (isset($UP[$k])) $urls[] = array($k . '/', $UP[$k]);
+    if (isset($UP[$k])) $urls[] = array($k . '/', $UP[$k]);   // no entry in $UP: noindex or no units
 }
 foreach (qa('SELECT subject, grade, slug, updated FROM ws_unit WHERE country=? ORDER BY subject, grade, sort', array($cc)) as $u) {
     $p = $cc . '/' . $u['subject'] . '/' . $u['grade'] . '/' . $u['slug'] . '/';
+    if (is_noindex_path($p)) continue;
     $alt = unit_alternates($cc, $u['subject'], $u['grade'], $u['slug']);
     if ($alt) $alt = array($country_hl => $p) + $alt;     // the same unit in other countries, and this page
     $urls[] = array($p, unit_updated($cc, $u['subject'], $u['grade'], $u['slug'], $u['updated']), preview_path($p), $alt);

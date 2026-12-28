@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 英語漬け.com の算数・数学・理科のページ（問題がページの中にあるHTML）を、apu2 の単元JSONに移す。
-日本のページは英語漬け.com と同じ内容なので、apu2 では検索に出さない（noindex。core.php の NOINDEX_COUNTRIES）。
+日本のページは英語漬け.com と同じ内容なので、apu2 では検索に出さない（noindex。inc/noindex.json）。
 
   python3 tools/jp_import.py <zip を広げたフォルダ（sansu・sugaku・rika・shakai が入っている）> [フォルダ …]
   フォルダは sansu/3nen・sugaku/su1・rika/sho3 などの形（省略するとぜんぶ）
