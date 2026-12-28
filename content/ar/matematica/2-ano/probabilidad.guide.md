@@ -44,7 +44,7 @@ Calculá lo contrario: que sean **todos distintos**. La segunda persona tiene {3
 La intuición falla porque pensamos en *nuestro* cumpleaños. Pero cualquier par sirve, y entre 30 personas hay 435 pares.
 
 ## Ley de los grandes números
-!trend 0 0.25 1 10:0.7 50:0.58 100:0.54 500:0.51 1000:0503 | Proporción de caras según la cantidad de tiros
+!trend 0 0.25 1 10:0.7 50:0.58 100:0.54 500:0.51 1000:0.5 | Proporción de caras según la cantidad de tiros
 
 Al principio salta mucho. Después se estabiliza. Es una tendencia, no una garantía de un tiro en particular.
 
