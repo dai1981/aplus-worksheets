@@ -1280,7 +1280,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
       $('js-body').placeholder = inRoom ? 'ひとこと（80文字まで）' : '入室すると書き込めます';
       // ログインした番号で入室（ゲストで入っていたら入り直す）
       setIn(inRoom); autoEnter();
-      lastChat = 0; loadChat();
+      lastChat = 0; chatGen++; loadChat();
     });
   };
 
@@ -2265,14 +2265,18 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     $('js-bc-more').hidden = !(bx.scrollHeight > bx.clientHeight + 1);
   }
   var newApi = false;
+  // 読み込みが重なっても（8秒ごと・送った直後・画面に戻ったとき）同じ書き込みを2回足さない
+  var chatGen = 0, posting = false;
   function loadChat(){
-    api('chat', {since: lastChat}, function(d){
-      if(!d.ok) return;
+    var from = lastChat, gen = chatGen;
+    api('chat', {since: from}, function(d){
+      if(!d.ok || gen !== chatGen) return;
       // 先生が消した書き込みは、開いている画面からも消す
 (d.hid || []).forEach(dropMsg); chatMine = true;
+      if(from) d.msgs = d.msgs.filter(function(m){ return !document.querySelector('.js-m[data-id="' + m.id + '"]'); });
       if(!d.msgs.length) return;
       var box = $('js-chat'), atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 40 || !lastChat;
-      if(!lastChat) box.innerHTML = '';
+      if(!from) box.innerHTML = '';
       box.insertAdjacentHTML('beforeend', d.msgs.map(function(m){
         chatMsgs[m.id] = m;
         return '<div class="js-m' + (m.me ? ' me' : '') + (m.tc ? ' tc' : '') + (m.rme ? ' tome' : '') + '" data-id="' + m.id + '"><span>' + (m.tc ? '<b>' + esc(TCN) + '</b>' : esc(m.n) + '・') + m.t
@@ -2282,7 +2286,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
           + (m.mi ? '<a href="' + cmUrl(m.mi) + '" target="_blank" rel="noopener"><img class="js-mi" src="' + cmUrl(m.mi) + '" alt="" loading="lazy"></a>' : '')
           + (m.mv ? '<video class="js-mv" src="' + cmUrl(m.mv) + '#t=0.1" controls playsinline preload="none"></video>' : '') + '</div>' + rxBox('c' + m.id, m.me ? 'view' : 'pick') + '</div>';
       }).join(''));
-      lastChat = d.msgs[d.msgs.length-1].id; rxLoad();
+      lastChat = Math.max(from ? lastChat : 0, d.msgs[d.msgs.length-1].id); rxLoad();
       if(atEnd) box.scrollTop = box.scrollHeight;
       // 黒板に最新のひとことを黄色で（2行まで。押すと下のチャットへ）
       boardLast(d.msgs[d.msgs.length-1]); joyChat(d.msgs);
@@ -2294,16 +2298,17 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     setTimeout(function(){ if(!$('js-body').disabled) $('js-body').focus({preventScroll: true}); }, 500);
   });
   function send(){
-    var b = $('js-body').value.trim(); if(!b) return;
-    $('js-send').disabled = true;
+    var b = $('js-body').value.trim(); if(!b || posting) return;
+    posting = true; $('js-send').disabled = true;
     api('post', replyTo ? {body: b, re: replyTo.id} : {body: b}, function(d){
+      posting = false;
       $('js-send').disabled = !inRoom;
       $('js-cmsg').textContent = d.ok ? '' : (ERR[d.err] || '');
       if(d.ok){ $('js-body').value = ''; setReply(null); loadChat(); }
     });
   }
   $('js-send').addEventListener('click', send);
-  $('js-body').addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); send(); } });
+  $('js-body').addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); send(); } });
 
   // 画面を閉じたら退室（同じ日に戻れば自動で入り直し、時間は続きから）
   window.addEventListener('pagehide', function(){
