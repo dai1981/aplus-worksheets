@@ -85,7 +85,7 @@ def inline(s):
     s = re.sub(r"(?<![\w>])−(\{[^{}]+\})", r"<span style='white-space:nowrap'>−\1</span>", s)
     s = re.sub(r"\{([\w.^]+)/([\w.^]+)\}", r"<span class='fr'><span class='fn'>\1</span><span class='fd'>\2</span></span>", s)
     s = re.sub(r"\{([^{}]+?)//([^{}]+)\}", r"<span class='fr'><span class='fn' style='align-self:stretch;text-align:center;border-bottom:.09em solid'>\1</span><span class='fd' style='border:0'>\2</span></span>", s)
-    s = re.sub(r"\blog_(\d+|\w)", r"log<sub>\1</sub>", s)
+    s = re.sub(r"\blog_(\d+|\w|\([^()]+\))", lambda m: "log<sub>%s</sub>" % m.group(1).strip("()"), s)
     s = re.sub(r"(?<![A-Za-z])([A-Za-z])_(\d+|[A-Za-z])\^(\d+|[A-Za-z]|\([^()]+\))", lambda m: "%s<sub>%s</sub><sup>%s</sup>" % (m.group(1), m.group(2), m.group(3).strip("()")), s)   # C_10^3
     s = re.sub(r"(?<![A-Za-z])([A-Za-z])_([a-z]{2,}(?![\w])|\d+|\w|\([^()]+\))", lambda m: m.group(1) + "<sub>%s</sub>" % m.group(2).strip("()"), s)
     s = re.sub(r"([\w)])\^\(([^()]+)\)", r"\1<sup>\2</sup>", s)
