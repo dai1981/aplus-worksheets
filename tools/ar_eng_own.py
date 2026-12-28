@@ -5,7 +5,12 @@
 """
 import glob, json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
-FIX = [("¿Dónde vives?", "¿Dónde vivís?"), ("¿Qué dices?", "¿Qué decís?"), ("los calcetines", "las medias"), ("calcetines verdes", "medias verdes"), ("calcetines", "medias"), ("calcetín", "media"),
+FIX = [("tienda de campaña", "TNT"), ("la TNT", "la carpa"), ("una tienda", "un negocio"), ("la tienda", "el negocio"),
+       ("da vuelta a la izquierda", "doblá a la izquierda"), ("da vuelta a la derecha", "doblá a la derecha"), ("palacio municipal", "municipalidad"), ("el municipalidad", "la municipalidad"),
+       ("la estación de policía", "la comisaría"), ("(estación de policía)", "(comisaría)"), ("(correos)", "(correo)"), ("centro deportivo", "polideportivo"),
+       ("(talla)", "(talle)"), ("la talla", "el talle"), ("(sigue derecho)", "(seguí derecho)"), ("y escríbelas bien", "y escribilas bien"), ("Aprende las palabras", "Aprendé las palabras"),
+       ("y subraya la palabra", "y subrayá la palabra"), ("Contesta solo con", "Contestá solo con"), ("matemática maths = matemáticas", "matemática"),
+       ("¿Dónde vives?", "¿Dónde vivís?"), ("¿Qué dices?", "¿Qué decís?"), ("los calcetines", "las medias"), ("calcetines verdes", "medias verdes"), ("calcetines", "medias"), ("calcetín", "media"),
        ("Primero lee la", "Primero leé la"), ("lee en silencio", "leé en silencio"), ("aprende las palabras", "aprendé las palabras"),
        ("información buscas", "información buscás"), ("'>busca la ", "'>buscá la "), ("di la palabra", "decí la palabra"),
        ("pencil case (estuche)", "pencil case (cartuchera)"), ("pen (bolígrafo)", "pen (birome)"), ("ticket (billete)", "ticket (pasaje)"),
