@@ -1,0 +1,217 @@
+# Argentina, Educación Digital, Programación y Robótica (NAP EDPR, Res. CFE 343/18): 1.º a 3.er año ciclo básico, 4.º ciclo orientado. Python con nombres en español, situaciones argentinas.
+[1-ano]
+tipos-de-datos-entradas-y-salidas | cd:py:seq vl:rng:py | trace
+ spot ard-sube
+ sort Kiosco escolar con programa propio. ¿Entrada o salida? | entrada = el código del alfajor; cuántos llevás; el billete que entregás | salida = el total; el vuelto; el aviso “sin stock”
+ pick ¿Qué dato conviene guardar como {g}? | número entero = goles de un partido; hermanos que tenés; páginas de un libro | número real = tu altura en metros; el precio de 350 g de pan; la temperatura | texto = el DNI con sus puntos; la patente de un auto; un apodo | valor lógico = si pagó la cuota; si trajo la autorización
+ line Se escriben 7 y 3 y aparece 73. ¿Qué línea hay que cambiar? => a = int(input()) ¶ *b = input() ¶ print(str(a) + b) ! input entrega un texto: "7" + "3" es "73". Hay que convertir con int y sumar números.
+ fm Un programa pasa horas a minutos. Entra {a}. ¿Qué sale? | a = 0.5,1,1.5,2,2.5,3,4 | x = minutos; 0; 250; 5; min | f = 60*a | k = entrada: {a} h; proceso: × 60 | e = 60 × {a} = {x} min.
+algoritmos-secuencia-seleccion-y-repeticion | fl cd:blk:rep cd:py:if rob:end:3 | robot:loop
+ spot ard-diagrama
+ order Un robot ceba mate. Ordená los pasos. | poner la yerba hasta tres cuartos > inclinar el mate > mojar con agua tibia > clavar la bombilla > cebar con agua a 75 °C
+ sort ¿Selección o repetición? | selección = si está nublado, llevá piloto; si el agua hierve, dejala enfriar; si hay luz roja, frená | repetición = dá cinco vueltas a la plaza; revolvé hasta que espese; saludá a cada invitado
+ line Tiene que decir “¡vamos!” tres veces y “gol” <b>una sola vez</b>. ¿Qué línea está mal ubicada? => for i in range(3): ¶   print("¡vamos!") ¶   *print("gol") ¶ print("fin") ! Con sangría queda dentro del for y se repite. Sin esos espacios, se dice una sola vez.
+ fm Un for repite {n} veces un bloque que dibuja {b} líneas. ¿Cuántas líneas hay al final? | n = 3..9/1 | b = 2,3,4,5 | x = líneas; 0; 50; 1; | f = n*b | k = {n} vueltas; {b} en cada una | e = {n} × {b} = {x}.
+descomposicion-y-generalizacion | cd:blk:rep2 cd:py:fn | trace
+ order Armar la peña de la escuela: ordená los subproblemas. | elegir la fecha > pedir el permiso > repartir los puestos > calcular los precios > contar lo recaudado
+ pick Función para {g}. ¿Qué tiene que ser un parámetro? | dibujar un polígono cualquiera = la cantidad de lados; el largo del lado | calcular cuánto asado comprar = cuántos invitados hay; cuántos gramos come cada uno | -lo que nunca cambia = 360 grados por vuelta completa; 1000 gramos en un kilo
+ sort ¿Ayuda a generalizar? | sí = usar la variable lado en lugar de 5; buscar lo que se repite; darle nombre a lo que cambia | no = copiar y pegar el código; hacer un programa por caso; escribir los números a mano
+ line ¿Qué línea <b>llama</b> a la función? => def perimetro(a, b): ¶   return 2 * (a + b) ¶ *print(perimetro(9, 4)) ! def solamente la define. La cuenta se hace cuando se la llama con 9 y 4.
+ fm La función envio(kg) devuelve 3 + 2 × kg, en miles de pesos. ¿Qué da envio({n})? | n = 1..15/1 | x = miles; 3; 35; 1; | f = 3+2*n | k = fijo: 3 mil; 2 mil por kilo | e = 3 + 2 × {n} = {x} mil pesos.
+almacenamiento-y-compresion-de-datos | px:6:rle bin:5 px:5 | pixels:paint
+ spot ard-archivo
+ spot ard-almacen
+ order De menor a mayor: | 1 bit > 1 byte > 1 kB > 1 MB > 1 GB > 1 TB
+ sort ¿Con pérdida o sin pérdida? | con pérdida = JPEG; MP3; una película por streaming | sin pérdida = ZIP; PNG; un documento comprimido
+ fm Un audio gasta {m} MB por minuto. ¿Cuántos minutos entran en {g} GB? | m = 1,2,4,5,10 | g = 1,2 | x = minutos; 0; 2050; 25; | f = g*1000/m | k = {g} GB = {1000*g} MB; {m} MB por minuto | e = {1000*g} : {m} = {x} min.
+transmision-de-datos-en-paquetes | pk nw:reach nw:route | network:send
+ spot ard-paquete
+ fm Un mensaje de {t} bytes viaja en paquetes de hasta 400 bytes. ¿Cuántos hacen falta? | t = 500,900,1000,1500,2100,2600,3000 | x = paquetes; 0; 9; 1; | f = Math.ceil(t/400) | k = {t} bytes; 400 por paquete | e = {t} : 400 = {t/400}. Se redondea para arriba: {x}.
+ order El viaje de un sticker: | se convierte en bytes > se reparte en paquetes numerados > los routers eligen el camino > llegan desordenados > se arma y aparece en el chat
+ pick Se perdió el paquete 6. ¿Qué frases son {g}? | verdaderas = se vuelve a pedir solo el 6; los otros se guardan; el número delata el hueco | -falsas = se manda todo de nuevo; el router lo inventa; no pasa nada
+etica-y-sostenibilidad-digital | | tree
+ cv ard-aparato
+ tree ¿Aparece otra persona en la foto? | ¿Te dio permiso para subirla? | ¿La sacaste vos? | podés subirla; no la subas; podés subirla; fijate antes en la licencia
+ sort Grupo del curso: ¿suma o molesta? | suma = avisar que se pasó la prueba; preguntar antes de suponer; corregir a alguien por privado | molesta = mandar 30 stickers seguidos; reenviar la captura de otro; escribir a las 3 de la mañana
+ pick ¿Qué costumbres {g}? | alargan la vida del celular = cambiarle la batería; ponerle funda; borrar lo que no usás | -la acortan = dejarlo al sol en el auto; cambiarlo por moda; cargarlo mojado
+ fm Una netbook gasta {w} W. ¿Cuántos Wh consume en 8 horas? | w = 10,15,20,25,30,40 | x = Wh; 0; 350; 10; Wh | f = w*8 | k = {w} W; 8 h | e = {w} × 8 = {x} Wh.
+[2-ano]
+listas-y-diccionarios | ix:py ix:py:neg cd:py:list | list:zero
+ line t = [8, 3, 5, 1]. ¿Qué línea da <b>error</b>? => print(t[0]) ¶ print(t[-1]) ¶ *print(t[4]) ¶ print(len(t)) ! Hay cuatro elementos, pero los índices llegan hasta 3.
+ pick provincia = {"nombre": "Chubut", "capital": "Rawson", "deptos": 15}. ¿Cuáles son {g}? | claves = "nombre"; "capital"; "deptos" | valores = "Chubut"; "Rawson"; 15
+ order Lista vacía. Se agrega “yerba”, se agrega “azúcar”, se inserta “pan” en la posición 0 y se agrega “leche”. ¿Cómo queda? | pan > yerba > azúcar > leche | !append pone al final; insert(0, …) pone adelante y corre a los demás.
+ sort ¿Lista o diccionario? | lista = las temperaturas de la semana; los puntos de cada fecha; la fila del comedor | diccionario = el teléfono de cada amiga; el precio de cada factura; la capital de cada provincia
+ fm t = [{a}, {b}, {c}]. ¿Cuánto vale t[1] − t[0] + t[-1]? | a = 1..5/1 | b = 6..9/1 | c = 1..9/1 | x = resultado; 0; 20; 1; | f = b-a+c | k = t[1] = {b}; t[0] = {a}; t[-1] = {c} | e = {b} − {a} + {c} = {x}.
+depuracion-de-programas | rob:bug:4 cd:py:for rob:bug:5 | trace
+ spot ard-editor
+ line El programa no arranca. ¿Dónde está el error de <b>sintaxis</b>? => temp = 38 ¶ *if temp > 37 ¶   print("quedate en casa") ¶ else: ¶   print("a la escuela") ! Faltan los dos puntos al final del if.
+ sort ¿Cuándo aparece el error? | antes de arrancar (sintaxis) = falta un paréntesis; falta la comilla final; un if sin dos puntos | mientras corre (ejecución) = dividir por cero; pedir el índice 9 de una lista de 3; convertir "chau" con int
+ pick La función dice si un año es bisiesto. ¿Qué casos de prueba son {g}? | buenos: prueban situaciones distintas = 2024; 2023; 1900; 2000 | -repetidos: no descubren nada nuevo = 2021; 2022; 2025
+ order Depurar con calma: | leer el mensaje de error > ir a la línea que señala > hacer la traza con un caso chico > corregir una sola cosa > volver a probar
+grafos | gr:bfs nw:route | graph:bfs
+ spot ard-subte
+ fm Un grafo tiene {a} aristas. ¿Cuánto suman los grados de todos los vértices? | a = 3..14/1 | x = suma; 0; 30; 1; | f = 2*a | k = {a} aristas; 2 puntas cada una | e = 2 × {a} = {x}.
+ fm En una liga barrial juegan {n} equipos, todos contra todos, una vez. ¿Cuántos partidos (aristas) hay? | n = 3..9/1 | x = partidos; 0; 38; 1; | f = n*(n-1)/2 | k = {n} vértices; cada partido se cuenta una vez | e = {n} × {n-1} : 2 = {x}.
+ pick Aristas: OB–PM, OB–AM, PM–AM, AM–IN, PM–IN. ¿Qué recorridos {g}? | son caminos = OB–AM–IN; PM–IN–AM; OB–PM–IN | -no lo son = OB–IN; IN–OB–PM; AM–OB–IN
+ sort ¿Qué es cada cosa en el grafo de una red social? | vértice = una alumna; el perfil del club; una banda | arista = ser amigos; seguir a alguien; haberse escrito
+funciones-y-reutilizacion | cd:py:fn cd:py:fl | trace
+ spot ard-funcion
+ fm def f(x): return {a} * x − {b}. ¿Qué devuelve f({n})? | a = 3..6/1 | b = 1..3/1 | n = 1..6/1 | x = f(x); 0; 38; 1; | f = a*n-b | k = x vale {n} | e = {a} × {n} − {b} = {x}.
+ line El programa muestra <b>None</b> en vez de 25. ¿Qué línea hay que cambiar? => def cuadrado(x): ¶   *print(x * x) ¶ r = cuadrado(5) ¶ print(r) ! print muestra, pero no devuelve. Hay que escribir return x * x.
+ sort ¿Dónde existe la variable? | solo adentro de la función = un parámetro; la variable creada después del def; el contador de su bucle | en todo el programa = la lista creada al principio; el nombre leído con input; una constante escrita arriba
+ pick ¿Para qué sirve {g}? | math = sacar una raíz; usar el valor de π | random = tirar un dado; mezclar las cartas del truco | -ninguna de las dos = escribir tu programa; decidir qué problema resolver
+protocolos-de-red | nw:reach pk bin:8 | network:send
+ spot ard-capas
+ pick ¿De qué se ocupa {g}? | IP = darle una dirección a cada equipo; llevar paquetes de red en red | TCP = volver a pedir un pedazo perdido; ordenar los pedazos | DNS = cambiar un nombre por una IP; ser la agenda de internet
+ order Escribís planetario.example y tocás Enter. ¿Qué pasa? | se consulta al DNS > llega la dirección IP > se abre la conexión con el servidor > se pide la página con HTTPS > el navegador la dibuja
+ sort ¿Puede ser una dirección IPv4? | sí = 192.168.0.14; 10.0.0.7; 200.45.0.255 | no = 192.168.1; 10.0.0.300; 172.16.254.1.9
+ tree ¿Hay candado? | ¿El dominio es el que esperabas? | ¿Vas a escribir una contraseña? | seguí; salí: el candado no alcanza; no escribas nada; podés leer, con cuidado
+ciudadania-en-las-redes-sociales | | parts
+ spot ard-noticia
+ cv ard-bulo
+ order Llega un audio: “cortan el agua tres días, pasalo”. ¿Qué hacés? | frenar y no reenviar > buscar el aviso en la página de la empresa > fijarse en la fecha > contestar en el grupo con el enlace
+ sort ¿Hecho u opinión? | hecho: se puede comprobar = el Aconcagua supera los 6900 metros; ayer llovió en Posadas; el partido terminó 2 a 1 | opinión: depende de quién habla = el dulce de batata es mejor; esa camiseta es fea; el lunes es el peor día
+ pick Cargan a un compañero en un grupo. ¿Qué acciones {g}? | lo ayudan = guardar capturas; escribirle para acompañarlo; avisar a un adulto | -lo empeoran = contestar con insultos; reenviar la burla; borrar las pruebas
+residuos-electronicos-y-creacion-digital | | tree
+ cv ard-aparato
+ tree ¿Todavía funciona? | ¿Lo vas a usar? | ¿Conviene arreglarlo? | quedátelo; donalo o vendelo; llevalo a reparar; al punto verde
+ sort ¿Punto verde de electrónicos o reciclables comunes? | electrónicos = una impresora; un celular roto; un cargador viejo | reciclables comunes = una caja de cartón; una botella de vidrio; una lata de arvejas
+ order Un podcast del curso, de principio a fin: | elegir el tema > escribir el guion > grabar > editar el sonido > publicar con los créditos
+ pick ¿Qué música podés usar {g}? | sin pedir permiso = la que compusiste vos; una pieza de dominio público; una con licencia CC BY, citándola | -solo con permiso = el hit del verano; el tema de una serie; la canción de una amiga
+[3-ano]
+recursividad | cd:py:rec | trace
+ order f(4) con f(n) = n + f(n − 1) y f(0) = 0. ¿En qué orden se <b>resuelven</b>? | f(0) = 0 > f(1) = 1 > f(2) = 3 > f(3) = 6 > f(4) = 10 | !Primero se baja hasta el caso base; las cuentas se hacen a la vuelta.
+ line Esta función nunca termina. ¿Qué línea tiene la <b>culpa</b>? => def bajar(n): ¶   if n == 0: ¶     return 0 ¶   *return 1 + bajar(n + 1) ! Cada llamada se aleja del caso base. Tiene que ser bajar(n − 1).
+ fm Una hoja se dobla {n} veces por la mitad. ¿Cuántas capas quedan? capas(n) = 2 × capas(n − 1), capas(0) = 1 | n = 1..6/1 | x = capas; 0; 66; 1; | f = Math.pow(2,n) | k = capas(0) = 1; se duplica {n} veces | e = 1 por 2, {n} veces: {x}.
+ sort ¿Caso base o paso recursivo? | caso base = la lista está vacía; quedan 0 escalones; la muñeca no se abre más | paso recursivo = sumo el primero y llamo con el resto; subo un escalón y pregunto por los demás; abro la muñeca y sigo con la de adentro
+busqueda-y-ordenacion | bs:15 srt:bub:5 srt:sel:5 srt:ins:5 | search
+ cv ard-buscar
+ fm Un padrón ordenado tiene {n} nombres. ¿Cuántas comparaciones hace, como mucho, la búsqueda binaria? | n = 7,15,31,63,127,255,511,1023 | x = comparaciones; 0; 12; 1; | f = Math.round(Math.log(n+1)/Math.log(2)) | k = {n} elementos; se parte al medio | e = Después de partir {x} veces no queda ninguno.
+ sort ¿Sirve la búsqueda binaria? | sí = un diccionario de papel; el padrón por apellido; las páginas de un libro | no = las cartas mezcladas; una foto entre las del celular; los puestos de una feria
+ order Buscar 52 en [6, 11, 18, 27, 40, 52, 63] con la búsqueda binaria: | mirar el 27 > quedarse con [40, 52, 63] > mirar el 52 > ¡encontrado!
+estructuras-de-datos | stk:st stk:q cd:py:list | stack
+ spot ard-pilacola
+ sort ¿Pila o cola? | pila = el botón deshacer; unos platos apilados; el botón Atrás del navegador | cola = los trabajos de la impresora; la fila de la panadería; los pedidos de una rotisería
+ line m = [[1, 2, 3], [4, 5, 6]]. ¿Qué línea muestra el <b>4</b>? => print(m[0][3]) ¶ print(m[2][1]) ¶ *print(m[1][0]) ¶ print(m[0][1]) ! Fila 1, columna 0, contando desde 0.
+ pick ¿Cuándo conviene {g}? | un diccionario = buscar el precio por el nombre; guardar los votos de cada lista; anotar el dorsal de cada atleta | una matriz = un tablero de ta-te-ti; las butacas de un cine; los píxeles de una foto
+ order Proyecto “turnos de la salita”: | definir qué problema se resuelve > elegir la estructura: una cola > hacer un prototipo > probarlo con diez personas > mejorar lo que falle
+arboles-y-grafos | bt:add bt:in gr:bfs | bst
+ order Se insertan 50, 30, 70 y 60. Escribí el recorrido en orden. | 30 > 50 > 60 > 70 | !En orden, un árbol de búsqueda da los valores ordenados.
+ fm ¿Cuántos nodos entran, como mucho, en un árbol binario de {n} niveles? | n = 2..6/1 | x = nodos; 0; 65; 1; | f = Math.pow(2,n)-1 | k = 1 + 2 + 4 + …; {n} niveles | e = 2 elevado a {n}, menos 1: {x}.
+ sort ¿Es un árbol? | sí = las carpetas de la computadora; las llaves de un torneo; el índice de un libro | no: tiene ciclos o varias entradas = el mapa del subte; las amistades del curso; las calles de un barrio
+ pick La carpeta “3.er año” tiene “Historia” y “Robótica”; “Robótica” tiene “auto.py”, “foto.png” y la carpeta “Planos”, con “rueda.pdf”. ¿Quién es {g}? | nodo con hijos = 3.er año; Robótica; Planos | -hoja = Historia; auto.py; rueda.pdf
+modelizacion-y-simulacion | cd:py:for vl:rnd:py | random:bars
+ spot ard-modelo
+ cv ard-conejos
+ fm Un dique tiene {a} hm³. Por semana entran {b} y salen {s}. ¿Cuánto queda después de {n} semanas? | a = 40,50,60 | b = 2,3,4 | s = 5,6,7 | n = 2,3,4,5 | x = hm³; 0; 65; 1; hm³ | f = a+n*(b-s) | k = arranca: {a}; por semana: {b} − {s} | e = {a} + {n} × ({b} − {s}) = {x} hm³.
+ sort ¿Parámetro o variable de estado? | parámetro: fijo en cada prueba = la tasa de contagio; la gravedad; la probabilidad de lluvia | variable de estado: cambia en cada paso = cuántos enfermos hay hoy; la altura del cohete; el agua del dique
+ order Hacer una simulación que sirva: | plantear una pregunta > elegir qué se simplifica > programar un paso > repetirlo muchas veces > comparar con datos reales
+robotica | rob:turn:4 fl | parts
+ spot ard-placa
+ spot ard-robot
+ line El auto tiene que frenar a menos de 15 cm de la pared, pero choca. ¿Qué línea hay que cambiar? => d = leer_distancia() ¶ *if d > 15: ¶   frenar() ¶ else: ¶   avanzar() ! La comparación está al revés: tiene que ser d < 15.
+ sort ¿Sensor o actuador? | sensor = ultrasonido; fotorresistencia; botón | actuador = servomotor; buzzer; LED
+ fm Un robot va a {v} cm/s y ve la pared a {d} cm. Tarda 0,5 s en detenerse, sin dejar de avanzar. ¿A qué distancia queda? | v = 10,20,30,40 | d = 25,30,40,50 | x = cm; 0; 50; 1; cm | f = d-v*0.5 | k = {v} cm/s durante 0,5 s | e = Recorre {v*0.5} cm: {d} − {v*0.5} = {x} cm.
+paralelismo-y-sistemas-distribuidos | pa nw:cut | parallel
+ spot ard-crecida
+ cv ard-nucleos
+ fm La crecida baja a {v} m/s y el sensor está a {d} km del balneario. ¿Cuántos minutos hay para salir? | v = 2,4,5 | d = 3,6,9,12 | x = min; 0; 105; 5; min | f = d*1000/v/60 | k = {d} km = {1000*d} m; {v} m por segundo | e = {1000*d} : {v} = {1000*d/v} s, que son {x} min.
+ sort ¿Se puede repartir entre varias personas? | sí, a la vez = corregir 60 pruebas; pintar cuatro paredes; armar empanadas | no, una cosa detrás de la otra = hervir un huevo; abrir, leer y contestar una carta; subir tres pisos
+ fm Un video necesita {s} s en serie y {p} s que se pueden repartir. ¿Cuánto tarda con {n} procesadores? | s = 5,10,20 | p = 24,48,60,120 | n = 2,3,4,6 | x = s; 0; 82; 1; s | f = s+p/n | k = en serie: {s} s; {p} s entre {n} | e = {s} + {p} : {n} = {x} s.
+como-funciona-internet | nw:route nw:cut | network:cut
+ spot ard-viaje
+ spot ard-url
+ spot ard-navegador
+ sort ¿Internet o la web? | internet: la red = los cables que salen de Las Toninas; los routers; las direcciones IP | la web: un servicio de la red = las páginas; los enlaces; el navegador
+ fm Por la fibra, los datos hacen unos 200 km por milisegundo. ¿Cuánto tardan en <b>ir y volver</b> a {d} km? | d = 400,700,1000,2000,3000,8000 | x = ms; 0; 85; 1; ms | f = 2*d/200 | k = {d} km de ida; {d} km de vuelta | e = {2*d} : 200 = {x} ms.
+datos-personales-y-seguridad | | parts
+ spot ard-cuenta
+ fm Un PIN usa solo números y tiene {n} dígitos. ¿Cuántos PIN distintos hay? | n = 1..4/1 | x = PIN; 0; 10000; 10; | f = Math.pow(10,n) | k = 10 opciones por lugar; {n} lugares | e = 10 multiplicado {n} veces: {x}.
+ pick Una app de linterna pide permisos. ¿Cuáles {g}? | tienen sentido = prender la luz de la cámara; seguir encendida con la pantalla apagada | -son sospechosos = leer tus contactos; saber dónde estás; usar el micrófono
+ sort ¿Buena o mala contraseña? | buena = cuatro palabras al azar; una distinta para cada cuenta; la que inventa un gestor | mala = tu fecha de nacimiento; la misma en todos lados; Messi10
+ order Le pasaste el código de seis dígitos a un desconocido. ¿Qué hacés? | volver a registrar tu número para echarlo > activar la verificación en dos pasos > avisar a tus contactos > denunciar con las capturas
+uso-critico-de-los-medios-digitales | | tree
+ spot ard-noticia
+ tree ¿Dice quién lo escribió? | ¿Enlaza a sus pruebas? | ¿Lo publican otros medios serios? | bastante confiable; buscá vos las pruebas; puede ser cierto, seguí el rastro; no lo uses
+ sort ¿Fuente primaria o secundaria? | primaria = una carta de San Martín; los datos del censo; la grabación de la entrevista | secundaria = un manual de Historia; un video que lo resume; una nota que lo comenta
+ pick ¿Qué titulares son {g}? | ganchos (clickbait) = “No vas a creer lo que hizo”; “El truco que los médicos ocultan”; “Diez fotos que te harán llorar” | -informativos = “Cortan la Ruta 3 por nieve”; “Bajó la inflación en marzo”; “Hallan un dinosaurio en Neuquén”
+ order Comprobar una foto “de la tormenta de hoy”: | sacar una captura > buscarla por imagen > ordenar por fecha > ver dónde apareció primero > leer el epígrafe original
+[4-ano]
+redes-de-computadoras | nw:reach bin:8 mask:AND | network:cut
+ spot ard-redinstituto
+ spot ard-redcasa
+ fm En una red /{p}, ¿cuántas direcciones quedan para equipos? (Se sacan la de red y la de difusión.) | p = 24..30/1 | x = equipos; 0; 256; 2; | f = Math.pow(2,32-p)-2 | k = quedan {32-p} bits; menos 2 | e = 2 elevado a {32-p}, menos 2: {x}.
+ fm ¿Cuántos segundos tarda en bajar un archivo de {m} MB a {v} Mbit/s? | m = 10,25,50,100 | v = 20,40,50,100 | x = s; 0; 42; 0.5; s | f = 8*m/v | k = {m} MB = {8*m} Mbit; {v} Mbit/s | e = {8*m} : {v} = {x} s.
+ sort En una videollamada, ¿falla el ancho de banda o la latencia? | ancho de banda = la imagen se ve borrosa; el video baja de calidad; tarda en mandarse un archivo | latencia = hablan los dos a la vez sin querer; te contestan con demora; la risa llega tarde
+experiencia-de-usuario | fl | parts
+ spot ard-formulario
+ order Diseño centrado en el usuario: | observar a personas reales > describir para quién es > dibujar un prototipo en papel > verlas usarlo sin ayudar > corregir y volver a probar
+ sort ¿Buena o mala decisión de diseño? | buena = un botón que dice “Guardar cambios”; texto oscuro sobre fondo claro; permitir deshacer | mala = un aviso que dice “Error 0x3F”; gris claro sobre blanco; borrar sin preguntar
+ pick ¿Qué ayuda a {g}? | quien no ve la pantalla = describir las imágenes; poder usar solo el teclado | quien no oye = subtítulos; un recuadro en Lengua de Señas Argentina; un aviso que además se ve | -nadie en particular = una animación al entrar; música automática
+ fm En una prueba, {a} de {t} personas encuentran el botón. ¿Qué porcentaje es? | a = 5,10,15,20,25 | t = 25 | x = %; 0; 100; 5; % | f = 100*a/t | k = {a} de {t} | e = {a} : {t} × 100 = {x} %.
+bases-de-datos-y-hojas-de-calculo | db:sql:1 db:sql:and db:sql:or sh:abs sh:max sh:range | cells
+ spot ard-tablas
+ spot ard-hoja
+ fm Notas: {a}, {b}, {c}, 5 y 10. ¿Cuál es el promedio? | a = 6,8 | b = 5,7,9 | c = 6,8,10 | x = promedio; 0; 10; 0.2; | f = (a+b+c+15)/5 | k = suma; 5 notas | e = ({a} + {b} + {c} + 5 + 10) : 5 = {x}.
+ line ¿Qué línea <b>filtra las filas</b>? => SELECT nombre, altura ¶ FROM cerro ¶ *WHERE altura > 5000 ¶ ORDER BY nombre ! SELECT elige columnas; WHERE elige filas.
+ sort ¿Qué gráfico conviene? | líneas = la temperatura de un mes; tu altura año a año; las visitas de cada día | barras = las medallas de cada país; el sabor de helado favorito del curso; la población de cinco provincias
+autoria-y-calidad-de-la-informacion | | tree
+ spot ard-licencias
+ tree ¿La obra tiene una licencia abierta? | ¿Vas a cumplir sus condiciones? | ¿Está en el dominio público? | usala y citá a su autor; buscá otra obra; usala: citar es de buena educación; pedí permiso
+ sort ¿Cita correcta o plagio? | bien hecho = copiar una frase entre comillas y con autor; contarlo con tus palabras y decir la fuente; enlazar el estudio | plagio = cambiar tres palabras y no decir nada; entregar el texto de otro; traducir sin citar
+ pick Una foto tiene licencia <b>CC BY-ND</b>. ¿Qué usos {g}? | están permitidos = ponerla entera en un trabajo, citando; imprimirla tal cual en un afiche, con el nombre | -no lo están = recortarla y publicarla; cambiarle los colores y subirla; sacar el nombre del autor
+ order De menos a más confiable para un trabajo sobre el Lanín: | un comentario sin nombre > el blog de un aficionado > una nota firmada > un informe del SEGEMAR
+proyectos-colaborativos-y-comunicacion-digital | | parts
+ spot ard-tablero
+ fm Cuatro tareas <b>seguidas</b> llevan {a}, {b}, {c} y 2 días. ¿Cuántos días hacen falta? | a = 1..5/1 | b = 2..4/1 | c = 1..4/1 | x = días; 0; 16; 1; días | f = a+b+c+2 | k = una detrás de la otra | e = {a} + {b} + {c} + 2 = {x} días.
+ sort ¿Qué formato conviene? | infografía = los pasos para separar la basura; cinco datos del dengue; cómo se teje en telar | texto largo = un contrato; el acta de una asamblea; un cuento
+ pick ¿Qué ventajas da {g}? | un documento compartido = todos ven la misma versión; se comenta al margen; queda el historial | -lo que no evita = que alguien no trabaje; las faltas de ortografía; tener que ponerse de acuerdo
+ order Preparar una exposición de cinco minutos: | decidir la idea principal > ordenar tres argumentos > hacer pocas diapositivas > ensayar con reloj > pedir una opinión
+ciberseguridad-y-malware | | parts
+ cv ard-claves
+ spot ard-phishing
+ pick ¿Qué señal deja {g}? | un ransomware = los archivos no se abren; piden un rescate | un programa espía = alguien conoce tus claves; la batería dura poco | un gusano = pasa de equipo en equipo sin que lo abran; satura la red
+ fm Un ataque prueba {v} claves por segundo. ¿Cuántos segundos tarda en probar todas las de 4 dígitos? | v = 100,200,250,500,1000 | x = s; 0; 105; 1; s | f = 10000/v | k = 10.000 claves; {v} por segundo | e = 10.000 : {v} = {x} s.
+ order Entró un ransomware en la computadora de la cooperadora. | desconectarla de la red > no pagar > hacer la denuncia > limpiar el equipo > recuperar los archivos de la copia
+criptografia | cz:s cz:crack mask:XOR | wheel
+ spot ard-publica
+ sort ¿Clave simétrica o asimétrica? | simétrica = la misma clave cierra y abre; es muy rápida; hay que pasarse la clave en secreto | asimétrica = hay una pública y una privada; sirve para firmar; es más lenta
+ fm Con un cifrado César se usa la clave {a} y después, sobre el resultado, la clave {b}. ¿A qué clave única equivale? (26 letras) | a = 5..20/1 | b = 6..18/1 | x = clave; 0; 25; 1; | f = (a+b)%26 | k = {a} + {b}; al pasar de 26 se empieza de nuevo | e = {a} + {b} = {a+b}, y en un alfabeto de 26 queda {x}.
+ pick ¿Qué es cierto sobre {g}? | un hash = no se puede deshacer; el mismo texto da siempre lo mismo; guarda contraseñas sin conocerlas | un cifrado = con la clave se recupera el texto; sin la clave no se entiende; protege un mensaje en el camino
+seguridad-y-privacidad | gt:1 tt:g:1 | tree
+ pick Un ataque rompe {g}. ¿Cuál es? | la confidencialidad = alguien lee tus mensajes; se filtra una lista de pacientes | la integridad = cambian una nota en el sistema; modifican un archivo en el camino | la disponibilidad = la página se cae por miles de pedidos; un corte deja sin servidor
+ sort La verificación en dos pasos pide dos cosas <b>distintas</b>. ¿Qué es cada una? | algo que sabés = una contraseña; un PIN; la respuesta secreta | algo que tenés = el celular; una llave USB; la tarjeta del banco
+ order De autenticar a autorizar: | escribís tu usuario > demostrás que sos vos > el sistema mira tus permisos > entrás solo donde podés
+ tree ¿Perdiste plata? | ¿Salió de tu cuenta o tarjeta? | ¿Hay amenazas o acoso? | avisá al banco enseguida y denunciá; denunciá en una fiscalía o comisaría; guardá pruebas y contale a un adulto; bloqueá y denunciá en la plataforma
+ spot ard-cuenta
+bienestar-digital-y-comunidades-en-linea | | tree
+ cv ard-pantalla
+ tree ¿Agarraste el celu para algo puntual? | ¿Ya lo hiciste? | ¿De verdad querés seguir? | guardalo y seguí con lo tuyo; hacelo y no abras nada más; poné un temporizador; levantate y salí un rato
+ pick ¿Qué recursos {g}? | quieren que no sueltes la app = videos que arrancan solos; una racha de días; desplazamiento sin fin | -te devuelven el control = un temporizador; la pantalla en gris; apagar los avisos
+ fm Usás el celular {n} horas por día. ¿Cuántos <b>días completos</b> son en 360 días? | n = 1..6/1 | x = días; 0; 95; 5; días | f = n*360/24 | k = {n} h × 360; 24 h por día | e = {n} × 360 : 24 = {x} días.
+ sort ¿Uso activo o pasivo? | activo: hacés algo = aprender un acorde; arreglar un partido con amigas; editar un corto | pasivo: solo pasa = ver videos sin elegirlos; refrescar por refrescar; leer peleas de desconocidos
+inteligencia-artificial | | parts
+ spot ard-vecinos
+ fm Un filtro revisa {t} mensajes y acierta en {a}. ¿Cuál es su exactitud? | t = 50 | a = 30,35,40,42,45,48 | x = %; 0; 100; 1; % | f = 100*a/t | k = {a} aciertos de {t} | e = {a} : {t} × 100 = {x} %.
+ order Entrenar un clasificador de cantos de aves de los Esteros: | grabar muchos cantos > ponerles la etiqueta > apartar algunos para la prueba > entrenar con el resto > medir los aciertos con los apartados
+ sort ¿Aprende de ejemplos o sigue reglas escritas? | aprende de ejemplos = reconocer una cara; traducir del guaraní; recomendar canciones | sigue reglas escritas = un termostato; una calculadora; un semáforo con temporizador
+ pick ¿Qué provoca {g}? | un sesgo = entrenar solo con voces de una ciudad; usar datos de un solo país | una alucinación = completar con algo que suena bien; inventar una cita | -un buen resultado = datos variados; revisión humana
+tecnologia-digital-y-sociedad | | tree
+ cv ard-aparato
+ sort ¿Achica o agranda la brecha digital? | la achica = wifi libre en la plaza; un taller para jubilados; prestar netbooks | la agranda = un trámite solo por internet; una página que no lee el lector de pantalla; un paraje sin señal
+ fm En un pueblo de {t} hogares, {s} no tienen internet. ¿Qué porcentaje es? | t = 200,400 | s = 20,40,60,80,100 | x = %; 0; 55; 5; % | f = 100*s/t | k = {s} de {t} | e = {s} : {t} × 100 = {x} %.
+ tree ¿Tiene conexión en su casa? | ¿Sabe usarla para sus trámites? | ¿Hay wifi libre cerca? | puede ayudar a otros; le sirve un taller; que use la plaza o la biblioteca; hace falta llevar la red al paraje
+ order Un proyecto para tu barrio con datos abiertos: | elegir una pregunta > bajar los datos > limpiarlos en una planilla > hacer un mapa o un gráfico > presentarlo en la junta vecinal
+ pick ¿Qué se puede hacer con {g}? | los datos abiertos de un municipio = ver en qué esquinas hay más choques; hacer un mapa del arbolado; comparar el gasto de dos años | una firma digital = firmar un trámite desde lejos; probar que un documento no se cambió; mandar un título por correo
+derechos-digitales-y-legislacion | | tree
+ spot ard-habeas
+ pick ¿Qué ley mira {g}? | tus datos personales (Ley 25.326) = un gimnasio vende tu teléfono; una base tiene mal tu domicilio | las obras (Ley 11.723) = copian tu canción; suben tu historieta sin tu nombre | los delitos informáticos (Ley 26.388) = entran a tu correo sin permiso; destruyen archivos a propósito
+ sort Pedís algo sobre tus datos. ¿Acceder o corregir? | acceder = quiero una copia de lo que guardan; ¿para qué usan mi correo?; ¿a quién se lo pasaron? | rectificar o suprimir = mi apellido está mal escrito; esa deuda ya la pagué; borren mi número
+ tree ¿Publicaron algo íntimo sin permiso? | ¿Es tuyo o de alguien que conocés? | ¿Un adulto te pide fotos por internet? | guardá pruebas y denunciá: hay leyes que te protegen; no lo mires ni lo compartas, reportalo; es grooming: no borres nada y contale a un adulto; fijate si usaron tus datos
+ order Una empresa no contesta tu pedido de datos. ¿Qué camino seguís? | hacer el pedido por escrito > guardar el acuse de recibo > esperar 10 días corridos > reclamar en la AAIP > iniciar un hábeas data ante la justicia
+tecnologias-digitales-y-mundo-laboral | fl | parts
+ spot ard-huerto
+ sort ¿Qué parte del trabajo se automatiza mejor? | fácil de automatizar = contar cajones; cargar facturas; soldar piezas iguales | difícil de automatizar = consolar a un paciente; negociar un conflicto; inventar un plato
+ fm Regar una hilera “a ojo” gasta {a} L por planta. Con sensores se ahorra {p} %. ¿Cuánto se gasta ahora? | a = 10,20,40,50 | p = 20,25,30,40 | x = L; 0; 42; 0.5; L | f = a*(1-p/100) | k = {a} L; menos {p} % | e = {p} % de {a} es {a*p/100}: quedan {x} L.
+ pick ¿Qué hace {g}? | una analista de datos = buscar patrones en las ventas; preparar gráficos para decidir | un experto en ciberseguridad = probar si la red resiste; investigar un ataque | una diseñadora de interfaces = dibujar pantallas; observar a usuarios
+ order Un equipo hace una app para una veterinaria: | hablar con veterinarias y clientes > diseñar las pantallas > programar > probar con pocos usuarios > corregir y publicar
