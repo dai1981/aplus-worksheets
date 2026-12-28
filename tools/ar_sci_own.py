@@ -1,0 +1,40 @@
+# -*- coding: utf-8 -*-
+"""Argentina / Ciencias Naturales: palabras de España que quedaban en las unidades → español rioplatense (con su género). Idempotente.
+   Ejecutar después de ar_run.py sci; luego python3 tools/apply_distractors.py."""
+import glob, json, re
+B, N = r"(?<![\wáéíóúñÁÉÍÓÚÑ])", r"(?![\wáéíóúñ])"
+R = []
+def w(a, b): R.extend((re.compile(B + re.escape(x) + N), y) for x, y in ((a, b), (a[0].upper() + a[1:], b[0].upper() + b[1:])))
+for a, b in (("bombilla fundida", "lamparita quemada"), ("todas lucen menos", "todas brillan menos"), ("bombillas lucen", "lamparitas brillan"), ("se añaden bombillas", "se agregan lamparitas"), ("bombilla encendida", "lamparita prendida"), ("bombillas LED", "lámparas led"), ("bombillas", "lamparitas"), ("bombilla", "lamparita"),
+    ("muelles", "resortes"), ("muelle", "resorte"), ("forma de seta", "forma de hongo"), ("setas", "gírgolas"), ("seta", "gírgola"),
+    ("empujar un columpio parado – lo", "empujar una hamaca quieta – la"), ("un columpio parado", "una hamaca quieta"), ("un columpio", "una hamaca"), ("columpio", "hamaca"),
+    ("chutar un balón parado – lo", "patear una pelota quieta – la"), ("chutar un balón parado", "patear una pelota quieta"), ("lanzar un balón a canasta", "lanzar una pelota al aro"), ("para chutar un balón lo empujamos", "para patear una pelota la empujamos"), ("chutar a portería", "patear al arco"), ("chutar", "patear"), ("un balón", "una pelota"), ("el balón", "la pelota"), ("balón", "pelota"),
+    ("encinas", "algarrobos"), ("la encina", "el algarrobo"), ("encina", "algarrobo"), ("abeto", "alerce"), ("jara", "jarilla"), ("por una concha y pie", "por un caparazón y pie"), ("sin concha externa", "sin caparazón externo"), ("conchas", "caparazones"), ("concha", "caparazón"),
+    ("balancín", "subibaja"), ("una judía", "un poroto"), ("judía seca", "poroto seco"), ("judías", "porotos"), ("judía", "poroto"), ("una peonza", "un trompo"), ("peonza", "trompo"), ("una vagoneta", "un carrito"), ("vagoneta", "carrito"),
+    ("cloro y sosa", "cloro y soda cáustica"), ("píldoras", "pastillas anticonceptivas"), ("píldora", "pastilla anticonceptiva"), ("guisantes", "arvejas"), ("guisante", "arveja"), ("gambas", "langostinos"), ("gamba", "langostino"), ("césped", "pasto"), ("norias", "vueltas al mundo"), ("noria", "vuelta al mundo"), ("tiovivo", "calesita"),
+    ("calefacción que calienta", "estufa que calienta"), ("con la calefacción", "con la estufa"), ("julios", "joules"), ("julio o kWh", "joule o kWh"), ("julio", "joule"), ("kilovatios", "kilowatts"), ("kilovatio", "kilowatt"), ("vatios", "watts"), ("vatio", "watt"), ("ohmios", "ohms"), ("ohmio", "ohm"), ("voltios", "volts"), ("voltio", "volt"),
+    ("amperios", "amperes"), ("amperio", "ampere"), ("culombios", "coulombs"), ("culombio", "coulomb"), ("hercios", "hertz"), ("hercio", "hertz"), ("decibelios", "decibeles"), ("decibelio", "decibel"), ("protoctistas", "protistas"), ("protoctista", "protista"),
+    ("botella de cristal", "botella de vidrio blanco"), ("brik de leche", "envase larga vida"), ("brik", "envase larga vida"), ("tarro", "frasco"), ("tarros", "frascos"), ("lejía", "lavandina"), ("mantequilla", "manteca"), ("grifo", "canilla"), ("coche", "auto"), ("resfriado", "resfrío"), ("cinc", "zinc"), ("en una valoración", "en una titulación"), ("indicadores, valoración", "indicadores, titulación"),
+    ("gasolinas", "naftas"), ("gasolina", "nafta"), ("tuberías", "cañerías"), ("carreteras", "rutas"), ("carretera", "ruta"), ("escayola", "yeso para techos"), ("pulsar", "apretar"), ("ajustar se cambian", "balancear se cambian"), ("ajustar una ecuación", "balancear una ecuación"), ("ecuación ajustada", "ecuación balanceada"), ("ecuaciones ajustadas", "ecuaciones balanceadas"),
+    ("Quercus ilex", "Prosopis alba"), ("Quercus", "Prosopis"), ("pelota quieta: lo", "pelota quieta: la"), ("hamaca quieta: lo", "hamaca quieta: la"), ("quieta – lo", "quieta – la"),
+    ("la serpiente anda", "la serpiente camina"), ("factura eléctrica", "factura de luz")): w(a, b)
+def main():
+    nf = 0
+    for f in sorted(glob.glob("content/ar/science/*/*.json")):
+        s0 = open(f, encoding="utf-8").read(); d = json.loads(s0)
+        def t(x):
+            for r, b in R: x = r.sub(b, x)
+            return x
+        def walk(o, k=None):
+            if k in ("slug", "country", "subject", "grade", "standard_url", "pdf_url", "updated"): return o
+            if isinstance(o, dict): return {a: walk(b, a) for a, b in o.items()}
+            if isinstance(o, list): return [walk(b) for b in o]
+            return t(o) if isinstance(o, str) else o
+        e = walk(d)
+        for st in e["sets"]:
+            for i in st["items"]:
+                if len(set(x.lower() for x in i["c"])) < 4: print("DUP", f, i["q"], i["c"])
+        if e != d:
+            open(f, "w", encoding="utf-8").write(json.dumps(e, ensure_ascii=False, indent=1 if s0.startswith("{\n ") else None) + ("\n" if s0.endswith("\n") else "")); nf += 1
+    print("changed", nf)
+main()
