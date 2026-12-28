@@ -248,11 +248,11 @@ def tidy(h, cc):
     w = WORD.get(cc, {}); px = [False]      # px: a bit pattern (10001) is not the number 10 001
     def f(t):
         t = re.sub(r"(?<![\d,.])[1-9]\d{0,2}(?:,\d{3})+(?![\d,])", lambda m: m.group(0).replace(",", "") if len(m.group(0)) < 6 and cc not in ("br", "fr", "id") else m.group(0).replace(",", "\x01" if cc in ("br", "ar", "id") else "\u00a0"), t)
-        if cc == "ar": t = re.sub(r"(?<![\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?![\d.])", lambda m: m.group(0).replace(".", "\x03"), t)      # 12.500 is a number with thousands
+        if cc in ("ar", "id"): t = re.sub(r"(?<![\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?![\d.])", lambda m: m.group(0).replace(".", "\x03"), t)      # 12.500 is a number with thousands
         t = re.sub(r"(?<![\d.])(\d+)\.(\d+)(?![\d.]*\.?\d)", r"\1,\2", t)
         if cc in ("de", "at", "ch"): t = t.replace("×", "·").replace(" ÷ ", " : ")
         if cc in ("it", "ar", "id"): t = t.replace(" ÷ ", " : ")
-        if cc == "ar": t = t.replace("\x01", ".").replace("\x03", ".")
+        if cc in ("ar", "id"): t = t.replace("\x01", ".").replace("\x03", ".")
         if cc == "fr" and re.fullmatch(r"\d{4,}", t) and not (re.fullmatch(r"[01]+", t) and (px[0] or not re.fullmatch(r"10+", t))) and not 1400 < int(t) < 2100: t = "{:,}".format(int(t)).replace(",", "\u00a0")
         if cc in ("br", "id") and re.fullmatch(r"\d{4,}", t) and not (re.fullmatch(r"[01]+", t) and (px[0] or not re.fullmatch(r"10+", t))) and (not 1400 < int(t) < 2100 or px[0] is None and int(t) % 50 == 0): t = "{:,}".format(int(t)).replace(",", ".")
         if cc == "id": t = re.sub(r"^(\d{1,2}):(\d\d)$", r"\1.\2", t.replace("\x01", "."))
