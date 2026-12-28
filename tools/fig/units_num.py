@@ -16,10 +16,11 @@ CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", 
       "fr": {"lang": "fr", "subject": "maths", "o": {"cur": "eur", "csuf": "c", "x10": 1, "sep": 1000, "th": "\u00a0", "dec": ",", "br": 1}},
       "es": {"lang": "es", "subject": "matematicas", "o": {"cur": "eur", "csuf": "c", "x10": 1, "sep": 10000, "th": "\u00a0", "dec": ",", "ov": 1}},
       "it": {"lang": "it", "subject": "matematica", "o": {"cur": "eur", "csuf": "c", "x10": 1, "sep": 10000, "th": "\u00a0", "dec": ",", "ov": 1}},
-      "kr": {"lang": "ko", "subject": "math", "o": {"x10": 9, "sep": 10000, "cset": 1}},
+      "kr": {"lang": "ko", "subject": "math", "o": {"x10": 9, "sep": 10000, "cset": 1, "mr": 1}},
       "mx": {"lang": "es-mx", "subject": "matematicas", "o": {"cur": "mxn", "sep": 1000, "th": "\u00a0", "ov": 1}},
       "ar": {"lang": "es-ar", "subject": "matematica", "o": {"sep": 10000, "th": ".\u2060", "dec": ",", "ov": 1}},
       "id": {"lang": "id", "subject": "matematika", "o": {"cur": "idr", "x10": 1, "sep": 1000, "th": ".\u2060", "dec": ","}},
+      "vn": {"lang": "vi", "subject": "toan", "o": {"cur": "vnd", "x10": 1, "mr": 1, "ov": 1, "sep": 10000, "th": "\u00a0", "dec": ","}},
       "br": {"lang": "pt", "subject": "matematica", "o": {"cur": "brl", "sep": 1000, "th": ".\u2060", "dec": ","}}}      # 1.000: the word joiner keeps loc() from reading the dot as a decimal point
 UNITS = {}
 UNITS["us"] = """
@@ -2630,6 +2631,150 @@ integrales-definidas-y-areas|integ|calc=area
 probabilidad|venn|chance
 distribucion-binomial|shade:prob|chance
 distribucion-normal|data:norm|data=norm
+"""
+UNITS["vn"] = """
+[lop-1]
+cac-so-tu-0-den-10|frame:show:10 nl:int:10 pat:2|ten=fr10
+nhieu-hon-it-hon-bang-nhau|frame:show:10 nl:cmp:10 data:tally|ten=fr10
+so-sanh-so|nl:cmp:10 nl:more:1 frame:show:10|ten=fr10
+may-va-may|bond:10 frame:make10|bond
+phep-cong-trong-pham-vi-10|frame:add:10 bond:10 frame:make10|ten=fr10
+phep-tru-trong-pham-vi-10|frame:sub:10 bond:10 frame:sub:5|ten=fr10
+luyen-tap-cong-tru-trong-pham-vi-10|frame:add:10 frame:sub:10 bond:10|ten=fr10
+cac-so-co-hai-chu-so|ten:2 nl:int:100 nl:more:10|ten=b10
+so-sanh-so-co-hai-chu-so|nl:cmp:100 nl:near:100 ten:2|ten=b10
+phep-cong-phep-tru-khong-nho-trong-pham-vi-100|ten:2 nl:more:10 nl:more:1|line=add100
+xem-gio-dung-va-cac-ngay-trong-tuan|clock:h:w|clock=read
+[lop-2]
+so-hang-tong-so-bi-tru-so-tru-hieu|bond:20 nl:add:20|bond
+bai-toan-ve-nhieu-hon-it-hon|bar:more:20 bar:fewer:20 bar:more:100|bar=cmp
+phep-cong-qua-10-trong-pham-vi-20|frame:over:20 frame:make10 nl:add:20:p|ten=fr10
+phep-tru-qua-10-trong-pham-vi-20|frame:back:20 frame:sub:20 bond:20|ten=fr10
+phep-cong-co-nho-trong-pham-vi-100|nl:add:100:p ten:ex bar:more:100|line=add100
+phep-tru-co-nho-trong-pham-vi-100|nl:add:100:m bar:fewer:100 bond:100|line=add100
+ngay-gio-gio-phut-ngay-thang|clock:q:w clock:half:w clock:h:w|clock=read
+phep-nhan-bang-nhan-2-bang-nhan-5|arr:mul:lo arr:add nl:hop:lo|array=mul
+phep-chia-bang-chia-2-bang-chia-5|arr:div:lo frame:half:20 nl:hop:lo|array=mul
+cac-so-trong-pham-vi-1000|ten:3 disc:3 nl:near:1000|ten=b10
+phep-cong-phep-tru-trong-pham-vi-1000|nl:add:1000 disc:3 bar:more:1000|disc=three
+bieu-do-tranh-va-kha-nang-xay-ra|data:pic data:tally nl:likely:3|
+tien-viet-nam|money:small|
+[lop-3]
+tim-thanh-phan-trong-phep-cong-phep-tru|bar:rest:100 bal:eq bond:100|bar=cmp
+bang-nhan-3-4-bang-chia-3-4|arr:mul arr:add arr:div:lo|array=mul
+bang-nhan-6-7-8-9-bang-chia-6-7-8-9|arr:mul arr:div nl:hop|array=mul
+tim-thanh-phan-trong-phep-nhan-phep-chia|arr:div arr:mul bar:times|array=mul
+mot-phan-may|shade:part:lo nl:frac:lo|frac=one
+nhan-so-co-hai-chu-so-voi-so-co-mot-chu-so|arr:mul bar:times nl:hop|array=big
+gap-len-giam-di-mot-so-lan|bar:times arr:mul nl:hop|bar=unit
+phep-chia-het-phep-chia-co-du|arr:div arr:div:lo nl:hop|array=mul
+bai-toan-giai-bang-hai-buoc-tinh|bar:more:100 bar:fewer:100 bar:times|bar=cmp,unit
+mi-li-met-gam-mi-li-lit-nhiet-do|conv:mm+kg+L:w conv:cm+mm+kg+L:e|units=mm,kg,L
+nhan-chia-so-co-ba-chu-so-voi-so-co-mot-chu-so|bar:times disc:3:ren arr:div|disc=three
+bieu-thuc-so|bal:eq arr:mul bar:rest:100|
+so-sanh-so-lon-gap-may-lan-so-be|bar:times arr:div|bar=unit
+cac-so-den-10-000|disc:4 nl:near:10000 nl:round:100|disc=four
+cong-tru-nhan-chia-trong-pham-vi-10-000|disc:4:ren bar:rest:1000 disc:4|disc=four
+cac-so-den-100-000|disc:5 nl:round:1000|disc=four
+cong-tru-trong-pham-vi-100-000|disc:5:ren disc:5 bar:rest:1000|disc=four
+xem-dong-ho-thang-nam|clock:one clock:five:w clock:el|clock
+tien-viet-nam-den-100-000-dong|money:mid money:big money:change|
+nhan-chia-trong-pham-vi-100-000|disc:5:ren bar:times disc:5|disc=four
+bang-so-lieu-kha-nang-xay-ra|data:tally data:pic nl:likely:3|
+[lop-4]
+so-co-nhieu-chu-so-hang-va-lop|disc:5 shift:mul:w nl:near:10000|slide
+so-sanh-va-lam-tron-so-co-nhieu-chu-so|nl:round:10000 nl:round:1000 nl:near:10000|line=round
+yen-ta-tan|conv:t:w conv:kg+t:e|units=t,kg
+giay-the-ki|conv:h:c clock:el|clock=dur
+tinh-chat-phep-cong-phep-nhan-tinh-thuan-tien|arr:mul bal:eq bond:100|array=mul,big
+tim-hai-so-khi-biet-tong-va-hieu|bar:fewer:100 bar:more:100 bar:rest:100|bar=cmp
+nhan-voi-so-co-mot-chu-so-va-nhan-voi-10-100-1000|shift:mul:w bar:times disc:4:ren|slide
+nhan-voi-so-co-hai-chu-so|arr:mul shift:mul:w bar:times|array=big
+chia-cho-so-co-mot-chu-so-va-hai-chu-so|arr:div shift:div:w bar:times|array=big
+so-trung-binh-cong|data:mean bar:rest:100|data=mean
+day-so-lieu-bieu-do-cot|data:bar:2 data:bar:1 data:tally|
+phan-so-tinh-chat-co-ban-rut-gon|shade:part shade:eq nl:frac|frac=one,cmp
+quy-dong-mau-so-so-sanh-phan-so|shade:eq nl:frac shade:part|frac=cmp
+phep-cong-phep-tru-phan-so|shade:add shade:addu shade:subu|frac=add
+phep-nhan-phep-chia-phan-so|fxf shade:mulw shade:divu nl:ofn|frac=mul
+[lop-5]
+phan-so-thap-phan-hon-so|nl:mixed pct:f nl:frac|frac=one
+so-thap-phan|nl:dec disc:dec pct:d|disc=dec
+so-sanh-lam-tron-so-thap-phan|nl:roundd:1 nl:dec disc:dec3|disc=dec
+viet-so-do-duoi-dang-so-thap-phan-hec-ta|conv:km+cm+kg:r shift:convS+convB conv:cm:c|units=km,cm,kg
+cong-tru-so-thap-phan|disc:dec:ren disc:dec nl:dec|disc=dec
+nhan-so-thap-phan|shift:mul pct:d|slide
+chia-so-thap-phan|shift:div shift:mul+div|slide
+ti-so-ti-le-ban-do|conv:map ratio:scale bar:ratio|ratio=line
+tim-hai-so-biet-tong-hieu-va-ti-so|bar:ratio bar:times|bar=unit
+ti-so-phan-tram|pct:p ratio:pct ratio:whole|pct=grid,of
+so-do-thoi-gian-cong-tru-nhan-chia|conv:h:c clock:el clock:24|clock=dur
+van-toc-quang-duong-thoi-gian|rate:dt ratio:rate conv:h:c|graph=line
+bieu-do-hinh-quat-tron-ti-so-xuat-hien|data:pie shade:prob data:tally|chance
+[lop-6]
+phep-tinh-voi-so-tu-nhien-luy-thua|arr:sq nl:seq:geo shift:mul:w|slide
+so-nguyen-to-uoc-va-boi|arr:fac nl:hop|array=mul
+uoc-chung-lon-nhat-boi-chung-nho-nhat|nl:lcm arr:fac|line=hop
+so-nguyen|nl:neg nl:opp nl:temp|line=neg
+phep-tinh-voi-so-nguyen|nl:add:neg nl:subn nl:mulneg|line=neg
+phan-so|nl:nfrac shade:eq nl:mixed|frac=cmp
+phep-tinh-voi-phan-so|shade:addu fxf shade:divu nl:ofn|frac=add,mul
+so-thap-phan-ti-so-phan-tram|nl:fdp ratio:pct ratio:whole|pct=of,grid
+du-lieu-va-bieu-do|data:bar:2 data:pic data:tally|
+xac-suat-thuc-nghiem|shade:prob data:tally|chance
+[lop-7]
+so-huu-ti|nl:nfrac nl:fdp nl:opp|line=neg
+phep-tinh-voi-so-huu-ti|nl:add:neg shade:addu nl:subn|frac=add
+so-thuc-can-bac-hai|nl:root nl:irr nl:abs|
+bieu-do-hinh-quat-va-bieu-do-doan-thang|data:pie data:bar:2|pct=of
+ti-le-thuc-day-ti-so-bang-nhau|ratio:rec bar:ratio ratio:scale|ratio
+dai-luong-ti-le-thuan-ti-le-nghich|rate:prop ratio:rate rate:water|graph=line
+bieu-thuc-dai-so-da-thuc-mot-bien|nl:nth tiles:exp|tiles=exp
+phep-tinh-voi-da-thuc-mot-bien|tiles:exp tiles:fac|tiles=exp
+bien-co-va-xac-suat-cua-bien-co|nl:likely:w nl:likely shade:prob|chance
+[lop-8]
+don-thuc-va-da-thuc-nhieu-bien|nl:nth nl:seq|
+hang-dang-thuc-dang-nho|tiles:sq tiles:exp|tiles=sq
+phan-tich-da-thuc-thanh-nhan-tu|tiles:fac tiles:sq|tiles=exp
+du-lieu-va-bieu-do|data:pie data:bar:2 data:pic|pct=of
+phuong-trinh-bac-nhat-mot-an|bal:both bal:two bal:one|bal
+xac-suat-cua-bien-co|shade:prob nl:likely shade:prob:pct|chance
+[lop-9]
+he-hai-phuong-trinh-bac-nhat-hai-an|sys sys:show line:si|graph=sys
+bat-phuong-trinh-bac-nhat-mot-an|ineq:solve ineq|
+can-bac-hai-va-can-bac-ba|nl:root arr:sq|
+phuong-trinh-bac-hai-dinh-li-viete|tiles:fac tiles:sq|tiles
+tan-so-va-tan-so-tuong-doi|data:tally data:pie pct:f|pct=of
+xac-suat-cua-bien-co-trong-mot-so-mo-hinh|shade:prob|chance
+[lop-10]
+tap-hop-va-cac-phep-toan-tren-tap-hop|venn ineq|venn
+bat-phuong-trinh-bac-nhat-hai-an|line:si q1:pt|graph=line
+vecto-tong-hieu-tich-voi-mot-so|vec:add+sub+scal|vec
+tich-vo-huong-cua-hai-vecto|vec:tip vec:add|vec
+cac-so-dac-trung-cua-mau-so-lieu|data:median data:q1 data:q3 data:mean|data=dots,mean
+ham-so-bac-hai-va-do-thi|shiftg:sq|graph=par
+dau-tam-thuc-bac-hai-bat-phuong-trinh-bac-hai|tiles:fac shiftg:sq|graph=par
+toa-do-va-phuong-trinh-duong-thang|vec:tip line:si line:par|graph=line
+duong-tron-va-ba-duong-conic|circ circ:o|graph=circ
+[lop-11]
+goc-luong-giac-va-gia-tri-luong-giac|uc:rad uc:deg uc:val|uc
+ham-so-luong-giac-va-phuong-trinh-luong-giac|sine uc:val|graph=sine
+day-so-cap-so-cong|nl:nth nl:seq|line=hop
+cap-so-nhan|nl:seq:geo expo|graph=exp
+ham-so-lien-tuc|shiftg:abs+sq+cub|graph=shift
+luy-thua-va-logarit|nl:log shift:sci|
+ham-so-mu-ham-so-logarit-phuong-trinh-mu|expo nl:log shiftg:exp|graph=exp
+quy-tac-cong-va-quy-tac-nhan-xac-suat|venn shade:prob|chance
+dao-ham|tan|calc=tan
+[lop-12]
+tinh-don-dieu-va-cuc-tri-cua-ham-so|shiftg:cub tan|calc=tan
+gia-tri-lon-nhat-gia-tri-nho-nhat-cua-ham-so|tan shiftg:sq|calc=tan
+duong-tiem-can-cua-do-thi-ham-so|shiftg:rec|graph=shift
+khao-sat-su-bien-thien-va-ve-do-thi-ham-so|shiftg:cub+rec|graph=shift
+khoang-bien-thien-khoang-tu-phan-vi-do-lech-chuan|data:q1 data:q3 data:median|data=dots
+tich-phan|integ|calc=area
+ung-dung-hinh-hoc-cua-tich-phan|integ|calc=area
+xac-suat-co-dieu-kien|venn shade:prob|chance
 """
 UNITS["id"] = """
 [tk]
