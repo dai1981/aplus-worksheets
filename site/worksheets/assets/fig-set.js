@@ -7,8 +7,10 @@ var F=window.FIGT,N=window.FIGN,X=window.FIGNT;if(!F||!N||!X)return;
 var H=F.H,U=X.U,T=X.T,m=U.m,n=U.n,rnd=U.rnd,pick=U.pick,shuf=U.shuf,rc=U.rc,ci=U.ci,tag=U.tag,path=U.path,arr=U.arr,ln=H.ln,tx=H.tx,pg=H.pg,clamp=H.clamp,r2=H.r2,RED=H.RED,BLU=H.BLU,GRN=H.GRN,ORG=H.ORG,INK=H.INK,GRY=U.GRY,D=N.d||{};
 function es(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 /* words on several lines */
-function lines(s,w,z){var k=w/((z||14)*.56),o=[""];String(s).split(" ").forEach(function(t){var l=o[o.length-1];if(l&&(l+" "+t).length>k)o.push(t);else o[o.length-1]=l?l+" "+t:t});return o}
-function fit(s,w,h,z){z=z||16;for(;z>10;z--){var l=lines(s,w,z);if(l.length*z*1.12<=h&&Math.max.apply(null,l.map(function(t){return t.length}))*z*.56<=w+2)break}return[lines(s,w,z),z]}
+/* Hangul is wider than Latin letters */
+function wd(t){return t.length+.72*(t.match(/[가-힣]/g)||[]).length}
+function lines(s,w,z){var k=w/((z||14)*.56),o=[""];String(s).split(" ").forEach(function(t){var l=o[o.length-1];if(l&&wd(l+" "+t)>k)o.push(t);else o[o.length-1]=l?l+" "+t:t});return o}
+function fit(s,w,h,z){z=z||16;for(;z>10;z--){var l=lines(s,w,z);if(l.length*z*1.12<=h&&Math.max.apply(null,l.map(wd))*z*.56<=w+2)break}return[lines(s,w,z),z]}
 function wt(x,y,s,w,h,c,z){var f=fit(s,w,h,z),L=f[1]*1.12;return f[0].map(function(t,i){return'<text x="'+r2(x)+'" y="'+r2(y+(i-(f[0].length-1)/2)*L)+'" text-anchor="middle" dominant-baseline="central" font-size="'+f[1]+'" font-weight="700" fill="'+(c||INK)+'">'+es(t)+"</text>"}).join("")}
 function wl(x,y,s,w,h,c,z){return wt(x,y,s,w,h,c,z).replace(/text-anchor="middle"/g,'text-anchor="start"')}
 function tap(k,o,l,on){return'<g class="tap" data-f="'+k+'" tabindex="0" role="button" aria-label="'+es(l)+'"'+(on==null?"":' aria-pressed="'+(on?"true":"false")+'"')+">"+o+"</g>"}
@@ -91,11 +93,11 @@ function ev(f,v){var k=Object.keys(v);return Function.apply(null,k.concat("retur
 function fill(s,v,x){return s.replace(/\{([^{}]+)\}/g,function(_,k){var z=v[k],w,q;if(k==="x")z=x;else if(!/^\w+$/.test(k)){/* a small formula like {2*a} */w={x:x};for(q in v)w[q]=v[q];try{z=ev(k,w)}catch(e){return _}if(typeof z==="number")z=Math.round(z*1e6)/1e6}return typeof z==="number"?n(z):z})}
 B.fm=function(d){var v,t,x=d.x,g=0;do{v=fval(d);t=ev(d.f,v);if(g++>300)return null}while(!(t>=x[1]&&t<=x[2])||Math.abs(t/x[3]-Math.round(t/x[3]))>1e-6||(d.no&&ev(d.no,v)));t=Math.round(t/x[3])*x[3];
  var L=x[2]-x[1],c=Math.round(L/x[3]),X=function(z){return 26+(z-x[1])/L*308},s0=t-x[1]>L/2?x[1]+Math.round(c*.1)*x[3]:x[1]+Math.round(c*.9)*x[3],ks=(d.k2||[]).map(function(z){return fill(z,v,t)}),mj=d.mj||[1,2,5,10,20,25,50,100].map(function(z){return z*x[3]}).filter(function(z){return L/z<=6&&Math.abs(L/z-Math.round(L/z))<1e-6})[0]||[1,2,5,10,20,25,50,100].map(function(z){return z*x[3]}).filter(function(z){return L/z<=6})[0]||L;
- return{q:fill(d.q,v,t),a:n(t)+(x[4]?(/^(:|p$)/.test(x[4])?"":" ")+x[4]:""),s:{v:s0},ans:{v:t},ok:function(s){return Math.abs(s.v-t)<x[3]*.4},ex:fill(d.e,v,t),hint:d.h?fill(d.h,v,"?"):m("hiFm"),
+ return{q:fill(d.q,v,t),a:n(t)+(x[4]?(/^(:|p$|°$|[가-힣])/.test(x[4])?"":" ")+x[4]:""),s:{v:s0},ans:{v:t},ok:function(s){return Math.abs(s.v-t)<x[3]*.4},ex:fill(d.e,v,t),hint:d.h?fill(d.h,v,"?"):m("hiFm"),
   h:function(s){return[[X(s.v),166,function(p){s.v=clamp(x[1]+Math.round((p[0]-26)/308*c)*x[3],x[1],x[2]);s.v=Math.round(s.v*1e6)/1e6}]]},
   draw:function(s,e){var o="",i,w=ks.length?Math.min(170,(348-(ks.length-1)*8)/ks.length):0,x0=180-(ks.length*w+(ks.length-1)*8)/2;ks.forEach(function(k,j){o+=rc(x0+j*(w+8),12,w,62,"#e9f3fb","#9cc3e6",2,12)+wt(x0+j*(w+8)+w/2,43,k,w-10,54,"#1a5ca3",17)});
    o+=wt(180,104,x[0],340,24,INK,17)+rc(26,161,308,10,"#e6e0d4","none",0,5)+rc(26,161,X(s.v)-26,10,e?GRN:ORG,"none",0,5);if(c<=60)for(i=0;i<=c;i++)o+=ln([X(x[1]+i*x[3]),174],[X(x[1]+i*x[3]),178],GRY,1);for(i=x[1];i<=x[2]+1e-9;i+=mj)o+=ln([X(i),174],[X(i),183],INK,2)+tx([X(i),196],n(i),INK,13);
-   return o+tag(X(s.v),134,n(Math.round(s.v/x[3])*x[3])+(x[4]?(/^(:|p$)/.test(x[4])?"":" ")+x[4]:""),e?GRN:ORG)}}};
+   return o+tag(X(s.v),134,n(Math.round(s.v/x[3])*x[3])+(x[4]?(/^(:|p$|°$|[가-힣])/.test(x[4])?"":" ")+x[4]:""),e?GRN:ORG)}}};
 
 /* ---- food web: d.n {key: [name, x, y, picture]}, d.e "a>b c>d" (from the food to the eater) */
 function web(d,s,e){var o="",N0=d.n;d.e.split(" ").forEach(function(l){var a=N0[l.split(">")[0]],b=N0[l.split(">")[1]],x=b[1]-a[1],y=b[2]-a[2],q=Math.hypot(x,y),u=x/q,v=y/q,c1=Math.min(34/Math.max(.01,Math.abs(u)),24/Math.max(.01,Math.abs(v))),hi=e&&e.indexOf(l)>=0;o+=arr([a[1]+u*c1,a[2]+v*c1],[b[1]-u*(c1+3),b[2]-v*(c1+3)],hi?GRN:"#9aa39c",hi?4:2.6)});
@@ -108,7 +110,7 @@ B.web=function(d){var E=d.e.split(" ").map(function(l){return l.split(">")}),K=O
 
 /* pictures used by more than one unit are stored once: d.p_ is the name */
 Object.keys(D).forEach(function(k){var d=D[k],p=d.p_&&(N.p||{})[d.p_];if(p)for(var i in p)if(d[i]==null)d[i]=p[i]});
-T.s=function(a){var d=D[a[0]];return B[d.k](d,a)};
+T.s=function(a){var d=D[a[0]],r=B[d.k](d,a);if(r&&H.ko&&/[가-힣]/.test(r.q))["q","ex","hint"].forEach(function(k){if(r[k])r[k]=H.ko(String(r[k]))});return r};
 X.S={B:B,D:D,wt:wt,wl:wl,tap:tap,ic:ic,es:es,web:web,curve:curve,cbase:cbase,CX:CX,CY:CY,tick:tick,pic:pic,lines:lines};
 
 /* ---- free play: pictures whose parts explain themselves, curves with notes */

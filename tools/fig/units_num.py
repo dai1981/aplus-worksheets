@@ -16,6 +16,7 @@ CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", 
       "fr": {"lang": "fr", "subject": "maths", "o": {"cur": "eur", "csuf": "c", "x10": 1, "sep": 1000, "th": "\u00a0", "dec": ",", "br": 1}},
       "es": {"lang": "es", "subject": "matematicas", "o": {"cur": "eur", "csuf": "c", "x10": 1, "sep": 10000, "th": "\u00a0", "dec": ",", "ov": 1}},
       "it": {"lang": "it", "subject": "matematica", "o": {"cur": "eur", "csuf": "c", "x10": 1, "sep": 10000, "th": "\u00a0", "dec": ",", "ov": 1}},
+      "kr": {"lang": "ko", "subject": "math", "o": {"x10": 9, "sep": 10000, "cset": 1}},
       "mx": {"lang": "es-mx", "subject": "matematicas", "o": {"cur": "mxn", "sep": 1000, "th": "\u00a0", "ov": 1}},
       "ar": {"lang": "es-ar", "subject": "matematica", "o": {"sep": 10000, "th": ".\u2060", "dec": ",", "ov": 1}},
       "br": {"lang": "pt", "subject": "matematica", "o": {"cur": "brl", "sep": 1000, "th": ".\u2060", "dec": ","}}}      # 1.000: the word joiner keeps loc() from reading the dot as a decimal point
@@ -2628,4 +2629,190 @@ integrales-definidas-y-areas|integ|calc=area
 probabilidad|venn|chance
 distribucion-binomial|shade:prob|chance
 distribucion-normal|data:norm|data=norm
+"""
+UNITS["kr"] = """
+[kindergarten]
+counting-to-10|frame:show:10 data:tally|ten=fr10
+numbers-to-20|frame:show:20 ten:teen|ten=fr10
+comparing-quantities|nl:cmp:10 frame:show:10|ten=fr10
+putting-together-and-taking-apart|bond:10 frame:make10|bond
+adding-and-taking-away|frame:add:10 frame:sub:10|ten=fr10
+sharing-and-grouping|frame:half:20 frame:dbl:20|bond
+patterns|pat:2 pat:3|line=hop
+sorting-and-classifying|data:tally|
+[grade-1]
+numbers-to-9|frame:show:10 nl:more:1 nl:int:10|ten=fr10
+addition-and-subtraction-within-9|bond:10 frame:add:10 frame:sub:10|bond
+numbers-to-50|ten:2 ten:teen ten:ex|ten=b10
+numbers-to-100|ten:2 nl:cmp:100 nl:near:100 nl:more:1|ten=b10
+two-digit-addition-and-subtraction|nl:add:100 nl:more:10 ten:2|line=add100
+adding-three-numbers-and-making-10|frame:make10 bond:10 frame:over:20|ten=fr10
+addition-and-subtraction-within-20|frame:over:20 frame:back:20 nl:add:20|ten=fr10
+telling-time-hours-and-half-hours|clock:h clock:half|clock=read
+patterns|pat:3 pat:2 nl:hop:lo nl:hop:10|line=hop
+[grade-2]
+three-digit-numbers|ten:3 disc:3 nl:int:1000|disc=three
+adding-two-digit-numbers|nl:add:100:p disc:3:ren bar:more|line=add100
+subtracting-two-digit-numbers|nl:add:100:m bar:fewer nl:more:10|line=add100
+adding-and-subtracting-three-numbers|frame:over:20 nl:add:100 frame:back:20|line=add100
+addition-subtraction-relationship-and-missing-numbers|bond bar:rest bal:eq|bond
+measuring-length-in-cm|conv:mm:w|
+sorting|data:tally data:bar:1|
+meaning-of-multiplication|arr:add nl:hop:lo arr:mul:lo|array=mul
+four-digit-numbers|disc:4 nl:round:1000 disc:3|disc=four
+multiplication-tables|arr:mul nl:hop arr:add|array=mul
+length-in-meters-and-centimeters|conv:cm:c conv:cm:w|units=cm
+telling-time-to-the-minute|clock:five clock:one clock:el|clock
+tables-and-graphs|data:tally data:bar:1 data:bar:2|
+patterns|nl:hop pat:4 pat:3 nl:seq|line=hop
+[grade-3]
+add-and-subtract-three-digit-numbers|nl:add:1000 disc:3:ren bar:rest:1000|disc=three
+meaning-of-division|arr:div nl:hop:lo arr:div:lo|array=mul
+multiply-two-digit-by-one-digit|arr:mul nl:hop:10 bar:times|array=big
+length-mm-and-km|conv:km+mm:c conv:mm:r|units=km,mm
+time-in-seconds|clock:el clock:one conv:h:c|clock=dur
+fractions|shade:part nl:frac shade:part:mid|frac=one,cmp
+decimals|nl:dec disc:dec pct:d|disc=dec
+multiply-three-digit-by-one-digit|shift:mul10:w arr:mul bar:times|array=big
+multiply-two-digit-by-two-digit|shift:mul:w arr:mul|array=big
+division-with-remainders|arr:div nl:hop|array=mul
+divide-three-digit-by-one-digit|arr:div shift:mul+div:w bar:times|array=mul
+fraction-of-a-number|nl:ofn bar:frac:part bar:frac:whole|bar=frac
+proper-improper-and-mixed-fractions|nl:mixed shade:mulw nl:frac|frac=one
+comparing-fractions|nl:frac shade:part nl:mixed|frac=cmp
+capacity-liters-and-milliliters|conv:L:c conv:L:e conv:L:r|units=L
+weight-kilograms-and-grams|conv:kg:r conv:kg+t:c conv:kg:c|units=kg,t
+picture-graphs|data:pic data:bar:2|
+estimation|nl:round:100 nl:round:10 nl:near:1000|line=round
+[grade-4]
+large-numbers|disc:5 shift:mul:w nl:round:10000|disc=four
+comparing-large-numbers|disc:5 nl:near:1000 nl:round:10000|disc=four
+multiply-three-digit-by-two-digit|shift:mul:w arr:mul|array=big
+divide-by-two-digit-numbers|shift:mul+div:w bar:times arr:div|slide
+position-and-direction|q1:slide|q1
+bar-graphs|data:bar data:bar:2|
+number-patterns|nl:seq nl:seq:geo nl:hop pat:4|line=hop
+equal-sign-and-equations|bal:eq bar:rest:100|line=add100
+adding-and-subtracting-fractions|shade:add shade:sub nl:mixed|frac=add
+decimals-hundredths-and-thousandths|nl:dec:2 disc:dec3 shift:mul+div|disc=dec
+adding-and-subtracting-decimals|disc:dec:ren nl:dec:2|disc=dec
+line-graphs|nl:temp rate:dt data:bar:2|
+[grade-5]
+order-of-operations|bal:eq arr:mul|
+factors-and-multiples|arr:fac nl:hop|array=mul
+gcf-and-lcm|nl:lcm arr:fac|line=hop
+rules-and-correspondence|nl:nth nl:seq rate:prop|line=hop
+simplifying-and-common-denominators|shade:eq nl:frac|frac=cmp
+comparing-fractions-and-decimals|nl:fdp nl:dec:2 shade:eq|frac=cmp
+adding-and-subtracting-fractions|shade:addu shade:subu nl:mixed|frac=add
+range-of-numbers|ineq|
+rounding-up-down-and-off|nl:round:100 nl:roundd:1 nl:round:1000|line=round
+multiplying-fractions|fxf shade:mulw nl:ofn|frac=mul
+multiplying-decimals|shift:mul+div disc:dec|slide
+averages|data:mean|data=mean
+likelihood|nl:likely:5 shade:prob nl:likely|chance
+[grade-6]
+dividing-fractions-by-whole-numbers|shade:share shade:part|frac=mul
+dividing-decimals-by-whole-numbers|shift:mul+div disc:dec|slide
+ratios-and-rates|ratio:rec ratio:rate shade:prob|ratio
+percentages|pct:p+d+f ratio:pct ratio:whole|pct
+strip-and-circle-graphs|data:pie ratio:pct pct:p|pct=of
+dividing-fractions|shade:divu shade:mulw|frac=mul
+dividing-decimals|shift:mul+div nl:dec:2|slide
+ratios-and-proportions|ratio:rec ratio:scale bar:ratio|ratio=line
+proportional-distribution|bar:ratio ratio:rec|bar=unit
+[grade-7]
+prime-factorization|arr:fac arr:sq nl:lcm|array=mul
+integers-and-rational-numbers|nl:neg nl:abs nl:nfrac nl:opp|line=neg
+adding-and-subtracting-integers-and-rational-numbers|nl:add:neg nl:subn nl:temp|line=neg
+multiplying-and-dividing-integers-and-rational-numbers|nl:mulneg nl:add:neg|line=neg
+algebraic-expressions|nl:nth bal:eq|
+linear-equations|bal:two bal:both bal:one|bal
+linear-equation-word-problems|bar:times bar:ratio bal:two|bar=unit
+direct-and-inverse-proportion|rate:prop+dt+water ratio:rate|graph=line
+representative-values|data:mean data:median|data=mean
+frequency-distributions-and-histograms|data:bar:2 data:tally|
+relative-frequency|pct:p+d+f shade:prob|pct=grid
+[grade-8]
+repeating-decimals|nl:fdp nl:roundd:01|pct=grid
+exponent-laws-and-monomials|arr:sq shift:sci|
+polynomial-operations|tiles:exp|tiles=exp
+linear-inequalities|ineq:solve ineq|bal
+systems-of-linear-equations|sys sys:show|graph=sys
+systems-of-equations-word-problems|bar:times bar:ratio sys|bar=unit
+linear-functions-and-equations|line:par sys line:si|graph=line,sys
+counting|arr:mul|chance
+probability|shade:prob nl:likely shade:prob:pct|chance
+[grade-9]
+square-roots|nl:root arr:sq|array=mul
+irrational-and-real-numbers|nl:irr nl:root|
+operations-with-radicals|nl:irr nl:root|
+multiplying-polynomials|tiles:exp tiles:sq|tiles=exp
+factoring|tiles:fac tiles:sq|tiles
+quadratic-equations|tiles:fac tiles:sq|tiles=sq
+quadratic-functions|shiftg:sq|graph=par
+graphs-of-quadratic-functions|shiftg:sq|graph=par,shift
+variance-and-standard-deviation|data:mean|data=mean
+box-plots|data:q1 data:q3 data:median|data=dots
+scatter-plots-and-correlation|data:fit|data=fit
+[common-math-1]
+polynomial-operations|tiles:exp|tiles=exp
+factoring|tiles:fac tiles:sq|tiles
+complex-numbers|vec:cpx|
+discriminant|shiftg:sq|graph=par
+roots-and-coefficients|tiles:fac|tiles=exp
+quadratic-equations-and-functions|shiftg:sq|graph=par
+maximum-and-minimum-of-quadratic-functions|shiftg:sq|graph=par
+linear-inequalities-and-absolute-values|ineq:solve nl:abs ineq|
+quadratic-inequalities|ineq shiftg:sq|graph=par
+[common-math-2]
+equations-of-lines|line:par line:si|graph=line,sys
+equations-of-circles|circ circ:o|graph=circ
+sets|venn:lo|
+set-operations|venn|
+propositions-and-conditions|ineq venn:lo|
+functions|line:si shiftg:sq|graph=shift
+rational-functions|shiftg:rec|graph=shift
+irrational-functions|shiftg:root|graph=shift
+[algebra]
+radicals-and-roots|nl:root nl:irr|
+exponents|shift:sci expo|graph=exp
+logarithms|nl:log|
+common-logarithms|nl:log shift:sci|
+exponential-and-logarithmic-functions|expo shiftg:exp nl:log|graph=exp
+exponential-and-logarithmic-equations|nl:log expo|graph=exp
+radians-and-general-angles|uc:rad uc:deg|uc
+trigonometric-functions|uc:val uc:rad|uc
+graphs-of-trigonometric-functions|sine|graph=sine
+arithmetic-sequences|nl:nth nl:seq|line=hop
+geometric-sequences|nl:seq:geo|graph=exp
+recursive-sequences-and-induction|nl:seq nl:seq:geo|
+[calculus-1]
+limits-of-functions|shiftg:rec|graph=shift
+derivatives|tan|calc=tan
+rules-of-differentiation|tan|calc=tan
+tangent-lines-and-mean-value-theorem|tan|calc=tan
+increasing-decreasing-and-extrema|shiftg:cub tan|calc=tan
+graphs-and-maximum-minimum|shiftg:cub tan|graph=shift
+definite-integrals|integ|calc=area
+area-between-curves|integ|calc=area
+velocity-and-distance|rate:vt+dt integ|calc=area
+[probability-and-statistics]
+probability-and-addition-rule|venn shade:prob|chance
+conditional-probability|venn shade:prob|chance
+independence-and-multiplication-rule|shade:prob venn|chance
+discrete-random-variables|shade:prob data:mean|chance
+normal-distribution|data:norm|data=norm
+sampling-and-estimation|data:norm data:mean|data=norm
+[calculus-2]
+limits-of-sequences|nl:seq:geo nl:nth|graph=exp
+derivatives-of-exponential-and-logarithmic-functions|expo nl:log|graph=exp
+derivatives-of-trigonometric-functions|uc:val sine|uc
+applications-of-derivatives|tan shiftg:cub|calc=tan
+applications-of-integrals|integ|calc=area
+[geometry]
+parabolas|shiftg:sq|graph=par
+vector-operations|vec:add+sub+scal|vec
+dot-product|vec:tip vec:add+sub|vec
+vector-equations-of-lines-and-circles|circ vec:tip|graph=circ
 """
