@@ -7,6 +7,10 @@
 
 require __DIR__ . '/inc/jd.php';
 
+// 検索結果に出さない（noindex）言語。検索に戻すときは、その言語をこの一覧から消す（全部戻すなら array() にする）。
+// 一覧ページ（index.html・row-*.html）は /japanese/{L}/word/.htaccess で同じ設定をしているので、そちらも削除する。
+$JD_NOINDEX = array('en', 'vi', 'zh', 'tw', 'ko', 'id', 'es', 'pt', 'fr', 'de', 'ru', 'th', 'ar');
+
 $L = isset($_GET['l']) ? (string)$_GET['l'] : '';
 $S = isset($_GET['s']) ? (string)$_GET['s'] : '';
 if (!isset($JU[$L]) || !preg_match('/^[a-z0-9-]{1,100}$/', $S)) jd_not_found($L ?: 'en');
@@ -23,7 +27,9 @@ $w = json_decode($row['data'], true);
 if (!is_array($w)) jd_not_found($L);
 
 // --- キャッシュ（中身・型枠・言語が同じなら 304）
-$etag = '"jd-' . md5($row['hash'] . '|' . $L . '|' . JD_TEMPLATE) . '"';
+$noindex = in_array($L, $JD_NOINDEX, true);
+if ($noindex) header('X-Robots-Tag: noindex, follow');
+$etag = '"jd-' . md5($row['hash'] . '|' . $L . '|' . JD_TEMPLATE . ($noindex ? '|noindex' : '')) . '"';
 header('ETag: ' . $etag);
 header('Cache-Control: public, max-age=86400');
 // ロリポップ（LiteSpeed）のサーバー側キャッシュ：同じページは1日 PHP・DB を通さずに返す
