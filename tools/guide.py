@@ -55,6 +55,7 @@ Format
   !armada !chave !dourado !qvl !reais !folhinha !malha !linha !barrinhas !lado = Brazilian classroom, see guide_br.py; in br/ write 4.536, 2,5, 12 ÷ 3, R$ 3,50, 25%, « … »
   !cuenta !galera !pesos !maya !papel !mes !canastas !tira !lugar = Mexican classroom, see guide_mx.py; in mx/ write 4 536, 2.5, 12 ÷ 3, $3.50, “ … ”
   !casita !billetes !truco !rayuela !guarda !bandejas = Argentine classroom, see guide_ar.py; in ar/ write 4536, 12.000, 2,5, 12 : 3, $2.500, « … » (voseo)
+  !won !yut !sero !nanum !gareu !dal !muk !gonggi = Korean classroom, see guide_kr.py; in kr/ write 4536, 12,345, 2.5, 17 ÷ 5 = 3…2, 3500원, ‘ … ’
   !colonna !divisione !abaco !scala !regoli !linea !tabella !barre !confronta = Italian classroom, see guide_it.py; in it/ write 4536, 12 000, 2,5, 12 : 3, 3,50 €, P(3; 5), « … »
   !mark !steps, "> text to read" with ==highlight== ~~second highlight~~: for language, see guide_ela.py
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)
@@ -769,6 +770,8 @@ FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_es.FIG.ite
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_br.FIG.items()})
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_fr.FIG.items()})
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_eu.FIG.items()})
+import guide_kr
+FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_kr.FIG.items()})
 import guide_za
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_za.FIG.items()})
 import guide_ela   # !mark !steps and "> " text boxes for language
@@ -864,7 +867,7 @@ def apply(u, unit_json):
     p = path_of(unit_json)
     if os.path.exists(p):
         src = open(p, encoding="utf-8").read()
-        h = guide_au.tidy(render(src), u.get("country")) if u.get("country", "")[:3] in ("au", "ca-", "nz", "sg") else guide_za.tidy(render(src)) if u.get("country") == "za" else guide_mx.tidy(render(src)) if u.get("country") == "mx" else guide_eu.tidy(render(src), u["country"]) if u.get("country", "") + "/" in guide_eu.EU else render(src)
+        h = guide_au.tidy(render(src), u.get("country")) if u.get("country", "")[:3] in ("au", "ca-", "nz", "sg") else guide_za.tidy(render(src)) if u.get("country") == "za" else guide_mx.tidy(render(src)) if u.get("country") == "mx" else guide_kr.tidy(render(src)) if u.get("country") == "kr" else guide_eu.tidy(render(src), u["country"]) if u.get("country", "") + "/" in guide_eu.EU else render(src)
         u["body_html"] = h if src.startswith("!replace") else u.get("body_html", "") + h
     return u
 
@@ -948,6 +951,8 @@ def check():
             src = guide_za.join(src)
         if rel.startswith("mx/"):
             src = guide_mx.join(src)
+        if rel.startswith("kr/"):
+            src = "\n".join(l if l[:1] == "!" else re.sub(r"(?<=\d)(?=[가-힣])", " ", l) for l in src.split("\n"))
         if rel.startswith(guide_eu.EU):
             src = guide_eu.join(guide_br.join(src) if rel[:3] in ("br/", "ar/") else src)
         try:
@@ -959,7 +964,9 @@ def check():
                 if x != "Gray" and not (rel[:3] == "za/" and x == "Mom") and not (rel.startswith("sg/computer-science/") and x.lower() in ("cookie", "cookies", "math", "center")) and not (rel[:3] == "sg/" and x.lower() == "eraser") and not (rel[:3] in ("au/", "nz/", "sg/", "za/") and x.lower() in ("dollar", "dollars", "recess")) and not ("/spanish/" in rel and x in ("color", "dime")) and not ("/computing/" in rel and x.lower() in ("cookie", "cookies")) and not (re.search("html|web", rel) and x in ("color", "center")):    # a surname (Stephen Gray); web cookies
                     errs.append("%s: American word: %s" % (rel, x))
         w = words(h)
-        if len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < 1200:
+        if rel.startswith("kr/"):      # Korean: count the letters
+            if len("".join(w)) < (560 if re.search("/(?:kindergarten|grade-[12])/", rel) else 900): errs.append("%s: only %d letters" % (rel, len("".join(w))))
+        elif len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < 1200:
             errs.append("%s: only %d words" % (rel, len(w)))
         # "(wrong)" on the line, or <!--wrong--> (not shown), marks a mistake that is shown on purpose
         # inline code, remainders (17 MOD 5 = 2) and binary numbers are not checked as sums
