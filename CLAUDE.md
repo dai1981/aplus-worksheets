@@ -3681,6 +3681,7 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 
 - ページの形は変えない：最初に10問クイズ → 要点 → 今のレッスン → **詳しい解説（guide）** → 100問。今の文・問題は消さず、下に足す
 - 書く場所は `content/{国}/{教科}/{学年}/{単元}.guide.md`（JSON とは別なので、問題を作り直しても消えない）。sync_db.py が反映のときに body_html の後ろに足す（1行目が `!replace` なら入れ替え）。書き方は tools/guide.py の先頭（見出し・表・例題 :::・分数 {3/4}・図 !array !line !bars、関数のグラフは !fn、式のかけ算の表は !mul、自由な図形は !geo。足りない図は FIG に足す）。目次は自動
+- 更新日：反映のたびに `tools/build_guide_dates.py` が git の履歴から guide を直した日を作り（inc/guide-dates/、コミットしない）、サイトマップの lastmod・ページの更新日・dateModified が JSON の updated との新しい方になる（core.php の unit_updated()）。JSON の updated を guide のために直さなくてよい
 - 「解説を進めて」と言われたら：`python3 tools/guide.py next us/math 5` で次の単元 → 今のレッスン・FAQ・問題を読む → 1つずつ手で書く → `python3 tools/guide.py check`（計算の間違い・短すぎ・ほかの解説やレッスンとの重複を調べる）→ `python3 tools/check.py` → main に push
 - 中身：学習者がつまずく所を先に。別の解き方・見直しの方法・文章題の読み方・間違いの理由・家での練習。その単元にしか書けない例と数字で。600〜900語（低学年はもっと短い文・図を多く）。水増し・同じ型の使い回し・機械的な量産はしない
 - 国違いの同じ単元には同じ guide を写さない。その国の教え方・用語・お金・場面で書き直す

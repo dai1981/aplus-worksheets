@@ -15,6 +15,11 @@ foreach (qa('SELECT country, subject, grade, MAX(updated) AS up FROM ws_unit GRO
     foreach (array($r['country'], $r['country'] . '/' . $r['subject'], $r['country'] . '/' . $r['subject'] . '/' . $r['grade']) as $k)
         if (!isset($UP[$k]) || $r['up'] > $UP[$k]) $UP[$k] = $r['up'];
 }
+foreach (qa('SELECT code FROM ws_country') as $c) foreach (guide_dates($c['code']) as $gk => $gd) {   // newer explanations count too
+    $gp = explode('/', $gk);
+    foreach (array($c['code'], $c['code'] . '/' . $gp[0], $c['code'] . '/' . $gp[0] . '/' . $gp[1]) as $k)
+        if (isset($UP[$k]) && $gd > $UP[$k]) $UP[$k] = $gd;
+}
 $ALL = $UP ? max($UP) : null;
 $countries = array();
 foreach (qa('SELECT code FROM ws_country ORDER BY sort') as $c)
@@ -88,7 +93,7 @@ foreach (qa('SELECT subject, grade, slug, updated FROM ws_unit WHERE country=? O
     $p = $cc . '/' . $u['subject'] . '/' . $u['grade'] . '/' . $u['slug'] . '/';
     $alt = unit_alternates($cc, $u['subject'], $u['grade'], $u['slug']);
     if ($alt) $alt = array($country_hl => $p) + $alt;     // the same unit in other countries, and this page
-    $urls[] = array($p, $u['updated'], preview_path($p), $alt);
+    $urls[] = array($p, unit_updated($cc, $u['subject'], $u['grade'], $u['slug'], $u['updated']), preview_path($p), $alt);
     // print pages are not listed: they are reached from each lesson page
 }
 sm_urlset($urls);

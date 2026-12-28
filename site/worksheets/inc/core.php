@@ -2689,6 +2689,22 @@ function unit_alternates($cc, $subject, $grade, $slug) {
     return isset($map[$cc][$k]) ? $map[$cc][$k] : array();
 }
 
+/* date of the last change to the explanations (tools/build_guide_dates.py): array('subject/grade/slug' => 'YYYY-MM-DD') */
+function guide_dates($cc) {
+    static $map = array();
+    if (!isset($map[$cc])) {
+        $f = __DIR__ . '/guide-dates/' . basename($cc) . '.json';
+        $map[$cc] = is_file($f) ? (json_decode((string)file_get_contents($f), true) ?: array()) : array();
+    }
+    return $map[$cc];
+}
+/* the newer of the unit's own date and the date of its explanation */
+function unit_updated($cc, $subject, $grade, $slug, $updated) {
+    $g = guide_dates($cc);
+    $k = $subject . '/' . $grade . '/' . $slug;
+    return isset($g[$k]) && $g[$k] > (string)$updated ? $g[$k] : $updated;
+}
+
 /* path of the preview picture for a page path ('' when this server cannot draw it) */
 function preview_path($page_path) {
     static $ok = null;

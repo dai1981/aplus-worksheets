@@ -4,6 +4,7 @@ $subject = $country ? get_subject($seg[0], $seg[1]) : null;
 $grade = $subject ? get_grade($seg[0], $seg[1], $seg[2]) : null;
 $u = $grade ? get_unit($seg[0], $seg[1], $seg[2], $seg[3]) : null;
 if (!$u) not_found();
+$u['updated'] = unit_updated($seg[0], $seg[1], $seg[2], $u['slug'], $u['updated']);   // the explanation may be newer
 T(array($country['lang']));
 $std_name = ($country['code'] === 'it' && substr($grade['slug'], -6) === '-liceo') ? 'Indicazioni nazionali per i licei' : grade_standard($country, $grade);   // Italy: the licei have their own Indicazioni (DM 211/2010)
 

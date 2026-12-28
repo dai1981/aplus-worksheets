@@ -70,6 +70,9 @@ jobs:
           pip install -q opencc==1.4.2
           python3 tools/build_hreflang.py
 
+      - name: 解説を直した日の一覧を作る（inc/guide-dates/*.json。sitemap の lastmod に使う）
+        run: python3 tools/build_guide_dates.py
+
       # アップロード（上書き）のみ。--delete を付けないので、サーバー上のファイルは1つも削除しない。
       # 送るのは site/worksheets/ の中身だけ。/aplus/worksheets/ の外や inc/secret.php は触らない。
       - name: ロリポップへ FTP アップロード（/aplus/worksheets/ へ上書きのみ・削除なし）
