@@ -91,7 +91,7 @@ def inline(s):
     s = re.sub(r"==(\S.*?)==", r"<mark class='g-h1'>\1</mark>", s)
     s = re.sub(r"~~(\S.*?)~~", r"<mark class='g-h2'>\1</mark>", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
-    return re.sub(r"(?<![\w*])\*((?:[^*<>]|</?b>|</?mark[^>]*>)+?)\*(?![\w*])", r"<i>\1</i>", s)
+    return re.sub(r"(?<![\w*])\*((?:[^*<>]|</?b>|</?mark[^>]*>)+?)\*(?![A-Za-z0-9_*\u00c0-\u024f\u1e00-\u1eff])", r"<i>\1</i>", s)
 
 
 def fig(svg, w, h, label, cap):
