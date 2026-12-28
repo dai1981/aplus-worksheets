@@ -40,6 +40,8 @@
  *            /worksheets/ はたどらない（/worksheets/sitemap.xml が国ごとのサイトマップの一覧を持つ）
  *            別のサイトマップがインデックス（sitemapindex）なら、その中の子サイトマップをこのインデックスに展開する
  *            （インデックスの中にインデックスは入れられないため）。読めなかったときは前回の一覧を使う
+ * 2026-12-28 検索から外した辞書（/japanese/{言語}/word/・/english/{言語}/word/）を載せない（$excludeDictLangs）。
+ *            このファイルを更新したら、6時間を待たずに次のアクセスで作り直す
  * 2026-11-04 PHPで作るページ（各国の算数・理科・社会・世界史など）を自動で載せる
  *            - 各フォルダのトップからリンクをたどり、ファイルとして存在しないページ（PHPで作るページ）を集める
  *              （サイト内のリンクでたどれるページはすべて載る。フォルダや教科を増やしても設定不要）
@@ -73,12 +75,22 @@ $skipRootDirs = [
     'worksheets',   // ページはDBから作る。サイトマップは $extraSitemaps で載せる
 ];
 
+/**
+ * 検索から外した（noindex）辞書の言語。/{japanese|english}/{言語}/word/ 以下を載せない。
+ * 検索に戻すときは、noindex を外して、ここからその言語を消す（全部戻すなら [] にする）
+ */
+$excludeDictLangs = [
+    'japanese' => ['en', 'vi', 'zh', 'tw', 'ko', 'id', 'es', 'pt', 'fr', 'de', 'ru', 'th', 'ar'],
+    'english'  => ['vi', 'zh', 'tw', 'ko', 'id', 'es', 'pt', 'fr', 'de', 'ru', 'th', 'ar'],
+];
+
 /** 別に作っているサイトマップ（インデックスにそのまま追加する） */
 $extraSitemaps = [
     $base . '/worksheets/sitemap.xml',
 ];
 // 日本語辞書の単語ページ（DB から作る）。言語ごとのサイトマップ（/japanese/sitemap-{言語}.xml）
 foreach (['en', 'vi', 'zh', 'tw', 'ko', 'id', 'es', 'pt', 'fr', 'de', 'ru', 'th', 'ar'] as $__l) {
+    if (in_array($__l, $excludeDictLangs['japanese'] ?? [], true)) continue;   // 検索から外した言語
     $extraSitemaps[] = $base . '/japanese/sitemap-' . $__l . '.xml';
 }
 
@@ -106,6 +118,10 @@ $crawlSkipPatterns = [
     '#/(print|download)(/|\.php|$)#i',
     '#\.(jpg|jpeg|png|gif|webp|svg|pdf|zip|mp3|mp4|css|js|json|xml|txt|csv)(\?|$)#i',
 ];
+
+foreach ($excludeDictLangs as $__d => $__ls) {   // 検索から外した辞書はたどらない
+    if ($__ls) $crawlSkipPatterns[] = '#^https?://[^/]+/' . $__d . '/(' . implode('|', $__ls) . ')/word(/|$)#';
+}
 
 /** URL から取り除くパラメータ（並び替え・計測用など。ページの中身は変わらないもの） */
 $crawlDropParams = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
@@ -153,7 +169,7 @@ $excludeDirs = [
 $isCli = (PHP_SAPI === 'cli');
 $force = !$isCli && $refreshKey !== '' && isset($_GET['refresh']) && hash_equals($refreshKey, (string)$_GET['refresh']);
 
-$cfg = compact('base', 'extraSitemaps', 'perFile', 'minUrls', 'cacheDir', 'skipRootDirs', 'excludeFiles',
+$cfg = compact('excludeDictLangs', 'base', 'extraSitemaps', 'perFile', 'minUrls', 'cacheDir', 'skipRootDirs', 'excludeFiles',
                'backupFilePatterns', 'excludeDirs', 'excludeNoindex', 'excludeCanonicalOther',
                'crawlEnabled', 'crawlMaxPages', 'crawlMaxTime', 'crawlParallel', 'crawlTimeout',
                'crawlUserAgent', 'crawlDirs', 'crawlSeeds', 'crawlSkipPatterns', 'crawlDropParams', 'crawlHtmlDepth', 'crawlHtmlMax');
@@ -180,7 +196,7 @@ if (!is_file($indexFile)) {
     @set_time_limit(0);
     rebuild($cfg, false, true);
     clearstatcache();
-} elseif (time() - filemtime($indexFile) > $ttl) {
+} elseif (time() - filemtime($indexFile) > $ttl || filemtime(__FILE__) > filemtime($indexFile)) {
     // 古いキャッシュを返し終わってから作り直す
     register_shutdown_function(function () use ($cfg) {
         ignore_user_abort(true);
@@ -609,6 +625,7 @@ function collect($dirPath, $recursive, array &$files, array $cfg)
         if (is_dir($full)) {
             if (!$recursive) continue;
             if (!isTargetDir($entry, $cfg['excludeDirs'])) continue;
+            if (isExcludedDict($full, $cfg)) continue;
             collect($full, true, $files, $cfg);
             continue;
         }
@@ -622,6 +639,14 @@ function collect($dirPath, $recursive, array &$files, array $cfg)
         $loc = buildLoc($full, $cfg['base']);
         if ($loc !== null) $files[$loc] = $full;
     }
+}
+
+/** 検索から外した辞書のフォルダ（/japanese/vi/word など）か */
+function isExcludedDict($dirPath, array $cfg)
+{
+    $rel = ltrim(substr(str_replace('\\', '/', $dirPath), strlen(str_replace('\\', '/', __DIR__))), '/');
+    return preg_match('#^(japanese|english)/([a-z]{2})/word$#', $rel, $m)
+        && in_array($m[2], $cfg['excludeDictLangs'][$m[1]] ?? [], true);
 }
 
 function buildLoc($fullPath, $base)
@@ -690,7 +715,10 @@ function crawlSection($sec, array $cfg, $budget, $verbose)
         if ($u !== null && strpos(crawlPath($u), $prefix) === 0) $seeds[] = $u;
     }
     // 前回見つけたページも出発点にする（リンクが一時的に外れても消えない）
-    foreach (array_keys($old) as $u) $seeds[] = $u;
+    foreach (array_keys($old) as $u) {
+        if (!crawlTarget($u, $prefix, $cfg)) { unset($old[$u]); continue; }   // 除外にしたページは引き継がない
+        $seeds[] = $u;
+    }
 
     $queue = [];
     foreach (array_values(array_unique($seeds)) as $u) $queue[] = [$u, 0];

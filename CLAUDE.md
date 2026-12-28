@@ -3646,9 +3646,9 @@ standard_code は「中学校学習指導要領 外国語（英語） · 文法�
 
 ## 辞書の検索除外（noindex、2026-12-28）
 
-- `/japanese/{言語}/word/` と `/english/{言語}/word/` 以下は全言語 noindex（X-Robots-Tag）。robots.txt では止めない（noindex が読まれなくなるため）。サイトマップには 2027年2月ごろまで残し、「noindex により除外」が増えたら外す
+- `/japanese/{言語}/word/` と `/english/{言語}/word/` 以下は全言語 noindex（X-Robots-Tag）。robots.txt では止めない（noindex が読まれなくなるため）。サイトマップにも載せない（site/top/sitemap.php の `$excludeDictLangs`、2026-12-28）
 - 日本語辞書：一覧は `site/japanese/{言語}/word/.htaccess`、単語は `_dict/word.php` の `$JD_NOINDEX`。英語辞書：`site/english/{言語}/word/.htaccess`（送るのはこれだけ。tools/put_english_htaccess.py。別の .htaccess があれば上書きしない）
-- 戻すとき：その言語の .htaccess の中身を `# 検索に出す（noindex なし）` の1行にし、`$JD_NOINDEX` から言語を消して push（ファイルを消すだけではサーバーに残る）
+- 戻すとき：その言語の .htaccess の中身を `# 検索に出す（noindex なし）` の1行にし、`$JD_NOINDEX` と sitemap.php の `$excludeDictLangs` から言語を消して push（ファイルを消すだけではサーバーに残る）
 
 ## apu2.com のトップ・About・プライバシーポリシー・会社紹介（site/top/。push で /aplus/ へ）
 
