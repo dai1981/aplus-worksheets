@@ -219,7 +219,7 @@ def tree(a, cap, fig):
     def order(n):   # binary search trees: every node has its own column
         name, ch = n[0], n[1]
         return (order(ch[0]) if ch else []) + [n] + sum((order(c) for c in ch[1:]), [])
-    lay(root, 0); bst = not yn and all(re.fullmatch(r"\S{0,3}", z[0]) for z in N)
+    lay(root, 0); bst = not yn and all(re.fullmatch(r"[^\s가-힣]{0,3}|[가-힣]{0,2}", z[0]) for z in N)
     if bst:
         L = [n for n in order(root) if n[0]]
         for i, n in enumerate(L): n[2][1] = i
@@ -238,7 +238,7 @@ def tree(a, cap, fig):
         t = z[0]; hi = t.endswith("*"); t = t.rstrip("*")
         if bst: s += "<circle cx='%.1f' cy='%.1f' r='17' fill='%s' stroke='#006633' stroke-width='2'/>" % (X(z), Y(z), "#fbd9a8" if hi else "#eaf4ec") + S.txt(X(z), Y(z) + 5, t, 14)
         else:
-            L = S.wrap(t, 14 if n[1] else max(8, int(C / 8))); w = 16 + 7.6 * max(map(len, L)); h = 12 + 16 * len(L)
+            ko = 1.75 if re.search("[가-힣]", t) else 1; L = S.wrap(t, int(14 / ko) if n[1] else max(int(8 / ko), int(C / 8 / ko))); w = 16 + 7.6 * ko * max(map(len, L)); h = 12 + 16 * len(L)
             s += "<rect x='%.1f' y='%.1f' width='%.1f' height='%.1f' rx='6' fill='%s' stroke='%s' stroke-width='2'/>" % (min(max(X(z) - w / 2, 2), W - w - 2), Y(z) - h / 2, w, h, "#fbe3b5" if n[1] else "#eaf4ec", "#d98a1f" if n[1] else "#006633")
             s += "".join(S.txt(min(max(X(z), 2 + w / 2), W - 2 - w / 2), Y(z) + 5 + 16 * (i - (len(L) - 1) / 2), l, 13) for i, l in enumerate(L))
     draw(root)
