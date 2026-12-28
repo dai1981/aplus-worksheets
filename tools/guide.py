@@ -970,7 +970,7 @@ def check():
             errs.append("%s: only %d words" % (rel, len(w)))
         # "(wrong)" on the line, or <!--wrong--> (not shown), marks a mistake that is shown on purpose
         # inline code, remainders (17 MOD 5 = 2) and binary numbers are not checked as sums
-        num = lambda x: re.sub(r"\b[01]{4,}\b", "x", re.sub(r"[\w.]+ (?:MOD|DIV|mod|//|%) [\w.]+", "x", re.sub(r"`[^`]*`", "x", x)))
+        num = lambda x: re.sub(r"\b[01]{4,}\b", "x", re.sub(r"[\w.]+ (?:MOD|DIV|mod|//|%) [\w.]+", "x", re.sub(r"`[^`]*`", "x", re.sub(r"′\(", "y(", x))))
         # mixed numbers 1{3/5} are read as {8/5}; 11 ÷ 4 = 2 r 3 is checked as 2 × 4 + 3 = 11
         mixed = lambda x: re.sub(r"(?<![\d/.,}])(\d+)\{(\d+)/(\d+)\}", lambda m: "{%d/%s}" % (int(m[1]) * int(m[3]) + int(m[2]), m[3]), x)
         rem = lambda x: re.sub(r"([\d,]+) ÷ (\d+) = ([\d,]+) r (\d+)", r"\3 × \2 + \4 = \1", x)
