@@ -29,7 +29,7 @@ En 25 + 48 + 75 empezá por 25 y 75, que hacen 100. Después sumá 48. **148**. 
 
 ## Estimar: ni adivinar ni calcular
 ::: ¿Me alcanza?
-? Quiero comprar algo de $498, algo de $307 y algo de $189. Tengo $1000.
+? Quiero comprar algo de $498, algo de $307 y algo de $189. Tengo $1.000.
 498 es casi 500. 307 es casi 300. 189 es casi 200.
 500 + 300 + 200 = 1000
 Redondeé dos para arriba (gané 13) y uno para abajo (perdí 7).

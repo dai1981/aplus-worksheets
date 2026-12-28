@@ -20,11 +20,11 @@ Cuando al doble de una cosa le corresponde el doble de la otra, al triple el tri
 Antes de multiplicar, preguntate si la relación es de verdad proporcional. Suponerlo siempre es el error más grave de este tema. <!--wrong-->
 
 ## Pasar por la unidad
-::: Cinco figuritas cuestan $2000
+::: Cinco figuritas cuestan $2.000
 ? ¿Cuánto cuestan 8?
 1 figurita: 2000 : 5 = 400
 8 figuritas: 8 × 400
-= $3200
+= $3.200
 :::
 
 Saber cuánto vale **uno** resuelve cualquier pregunta. Ese número se llama *constante de proporcionalidad*.
@@ -35,7 +35,7 @@ Saber cuánto vale **uno** resuelve cualquier pregunta. Ese número se llama *co
 Si compro 0 kg, pago $0. Por eso la línea pasa por el origen. Un viaje en remís con bajada de bandera no pasa por ahí: aunque hagas 0 km ya pagás algo.
 
 ## Comparar ofertas
-3 alfajores por $3600 o 5 por $5500. Por unidad: 1200 y 1100. Conviene la segunda, si de verdad querés cinco.
+3 alfajores por $3.600 o 5 por $5.500. Por unidad: 1200 y 1100. Conviene la segunda, si de verdad querés cinco.
 
 ## Escalas
 En un plano a escala 1 : 100, cada centímetro dibujado son 100 cm reales: 1 metro. Una pared de 4,5 cm en el plano mide 4,5 m. En un mapa 1 : 1.000.000, 1 cm son 10 km. Si dos ciudades están a 7 cm, hay **70 km** en línea recta.

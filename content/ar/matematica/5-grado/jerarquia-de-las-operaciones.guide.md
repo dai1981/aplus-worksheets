@@ -43,7 +43,7 @@ Los mismos números, cuatro resultados. Los paréntesis dicen: «esto es un solo
 Cuidado: hay que repartir a **todos** los de adentro. 4 × (10 + 3) no es 40 + 3.
 
 ## De la historia al cálculo
-«Compré 3 entradas de $4500 y pagué con $20.000. ¿Cuánto me dieron?» En una sola línea: 20.000 − 3 × 4500 = 6500. ¿Hacen falta paréntesis? No, porque la multiplicación ya va primero. Ponerlos igual no está mal: 20.000 − (3 × 4500).
+«Compré 3 entradas de $4.500 y pagué con $20.000. ¿Cuánto me dieron?» En una sola línea: 20.000 − 3 × 4500 = 6500. ¿Hacen falta paréntesis? No, porque la multiplicación ya va primero. Ponerlos igual no está mal: 20.000 − (3 × 4500).
 
 ## Cuatro cuatros
 Usando exactamente cuatro números 4 y las operaciones que quieras, armá los números del 0 al 9. Por ejemplo, 4 + 4 − 4 − 4 = 0 y 4 : 4 + 4 − 4 = 1. Es un juego famoso y todos se pueden. El 7 suele costar: pensá en 4 + 4 menos algo.

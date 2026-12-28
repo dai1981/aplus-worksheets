@@ -1,5 +1,5 @@
 ## La cooperadora hace cuentas
-La cooperadora de la escuela juntó $4567 en monedas un mes y $2385 al siguiente. Antes de sumar, pensemos: 4500 y 2400 son casi 7000. Si la cuenta da 700 o 60.000, algo salió mal.
+La cooperadora de la escuela juntó $4.567 en monedas un mes y $2.385 al siguiente. Antes de sumar, pensemos: 4500 y 2400 son casi 7000. Si la cuenta da 700 o 60.000, algo salió mal.
 
 !cuenta 4567 + 2385 | Cada diez de una columna pasa como 1 a la siguiente
 
@@ -48,4 +48,4 @@ En 6352 − 1748, alguien hizo 8 − 2 en las unidades «porque se puede». <!--
 Descubrí el número tapado: 3▢5 + 248 da 623. Unidades: 5 + 8 = 13, queda 3 y pasa 1. Decenas: ▢ + 4 + 1 tiene que terminar en 2. Entonces ▢ es **7**. Inventá una cuenta con un agujero y dásela a alguien. ¿Tiene una sola respuesta?
 
 ## Presupuesto imaginario
-Tenés $9000 de mentira para una merienda con amigos. Mirá precios en un folleto de supermercado viejo, anotalos y sumá. ¿Te pasaste? ¿Cuánto te sobra? Primero estimá, después calculá.
+Tenés $9.000 de mentira para una merienda con amigos. Mirá precios en un folleto de supermercado viejo, anotalos y sumá. ¿Te pasaste? ¿Cuánto te sobra? Primero estimá, después calculá.

@@ -49,7 +49,7 @@ Con esa frase resolvés preguntas raras. ¿Qué número dividido por 8 da 25 y s
 ¿Y cuántos números dan cociente 25 al dividir por 8? Los restos posibles son 0, 1, 2, 3, 4, 5, 6 y 7. ¡Ocho números!
 
 ## Responder lo que se pregunta
-130 personas viajan en micros de 45 asientos. 130 : 45 da 2 y sobran 40. La respuesta no es 2: hacen falta **3** micros. En cambio, si con $1300 comprás alfajores de $450, te llevás 2.
+130 personas viajan en micros de 45 asientos. 130 : 45 da 2 y sobran 40. La respuesta no es 2: hacen falta **3** micros. En cambio, si con $1.300 comprás alfajores de $450, te llevás 2.
 
 ## Cuando no hay resto
 Si sobra 0, la división es exacta y el divisor entra justo. Buscá los números entre 60 y 80 que se dividen exactamente por 7. Son 63, 70 y 77. ¿Cuál es el próximo número que deja resto 1? Armá una regla.

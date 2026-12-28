@@ -15,7 +15,7 @@
 Con esta tabla en la cabeza, casi no hace falta papel.
 
 ## Armar cualquier porcentaje
-El 10 % es la llave: se divide por 10. De ahí salen los demás. Sobre $8000:
+El 10 % es la llave: se divide por 10. De ahí salen los demás. Sobre $8.000:
 
 - 10 % → 800
 - 5 % → la mitad, 400
@@ -42,10 +42,10 @@ De 25 penales, una jugadora convirtió 20. ¿Qué porcentaje? {20/25} = {80/100}
 En 5.º A, el 50 % va caminando. En 5.º B, el 40 %. ¿Seguro que en A caminan más chicos? No. Si en A hay 20 y en B hay 30, son 10 y 12. Un porcentaje sin su total no alcanza para comparar cantidades.
 
 ## Subir y bajar
-Un precio de $1000 aumenta 10 %: $1100. Después baja 10 %. ¿Vuelve a $1000? No. El 10 % de 1100 es 110, y queda en **$990**. La segunda vez se calcula sobre otro número.
+Un precio de $1.000 aumenta 10 %: $1.100. Después baja 10 %. ¿Vuelve a $1.000? No. El 10 % de 1100 es 110, y queda en **$990**. La segunda vez se calcula sobre otro número.
 
 ## IVA en el ticket
-En la Argentina la mayoría de los productos incluye un 21 % de IVA. Si algo cuesta $10.000 *sin* el impuesto, se le agregan $2100. Buscá un ticket en el que figure y fijate qué porcentaje aparece. Otros productos tienen una alícuota menor.
+En la Argentina la mayoría de los productos incluye un 21 % de IVA. Si algo cuesta $10.000 *sin* el impuesto, se le agregan $2.100. Buscá un ticket en el que figure y fijate qué porcentaje aparece. Otros productos tienen una alícuota menor.
 
 ## Batería en vivo
 Durante una tarde, anotá cada hora el porcentaje de batería de un celular o una tablet. Hacé un gráfico. ¿Baja siempre lo mismo? Con esos datos, predecí a qué hora llegaría al 20 %. Después controlá si acertaste.

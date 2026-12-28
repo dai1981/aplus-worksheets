@@ -26,7 +26,7 @@ En un producto podés duplicar un factor y partir el otro. El resultado no se mu
 
 ## Estimar para decidir
 ::: ¿Me alcanzan $20.000?
-? Quiero dos cosas de $4850 y una de $9200.
+? Quiero dos cosas de $4.850 y una de $9.200.
 4850 es casi 5000. Dos veces: 10.000.
 9200 es menos que 9500.
 10.000 + 9500 = 19.500

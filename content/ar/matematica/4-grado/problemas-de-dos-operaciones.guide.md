@@ -30,7 +30,7 @@ Las dos últimas tienen los mismos números. Inventá una historia para cada una
 ? Ocho amigos compran una pelota de $36.000 y una red de $12.000. ¿Cuánto pone cada uno?
 Total: 36.000 + 12.000 = 48.000
 Cada uno: 48.000 : 8
-= $6000
+= $6.000
 :::
 
 También podías calcular cuánto pone cada uno para la pelota (4500) y para la red (1500), y sumar. Dos planes, la misma respuesta.

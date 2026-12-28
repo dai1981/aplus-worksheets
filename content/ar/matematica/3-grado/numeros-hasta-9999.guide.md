@@ -35,9 +35,9 @@ Cuarenta y cinco: 45.
 El oído engaña. Algunos escriben 700045, tal como suena. <!--wrong--> Un número que empieza en «mil» y no llega a diez mil tiene cuatro cifras, ni una más.
 
 ## Cuántos cienes hay
-¿Cuántos billetes de $100 necesitás para juntar $2300? Tapá las dos últimas cifras: quedan **23**. Porque 2 miles son 20 cienes, y 3 cienes más.
+¿Cuántos billetes de $100 necesitás para juntar $2.300? Tapá las dos últimas cifras: quedan **23**. Porque 2 miles son 20 cienes, y 3 cienes más.
 
-!billetes 1000 1000 100 100 100 | $2300 con la menor cantidad de billetes de $1000 y $100
+!billetes 1000 1000 100 100 100 | $2.300 con la menor cantidad de billetes de $1.000 y $100
 
 La misma cantidad se puede pagar con 23 billetes de $100. El valor no cambia; cambia cómo está armado.
 
