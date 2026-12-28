@@ -46,7 +46,7 @@ N = {
  "Situs kami dipakai lebih dari 3 juta orang setiap tahun.",
  "pelajar per tahun", "Dibangun dari pengalaman bertahun-tahun",
  "Selama bertahun-tahun, tim kami membantu pelajar dengan kuis kosakata, tata bahasa, membaca, latihan menulis dan berbicara dengan AI, serta alat untuk sekolah. Situs kami dipakai lebih dari 3 juta orang setiap tahun, dan desain belajarnya berdasarkan lebih dari 100 juta jawaban. aplus membawa metode yang sama untukmu."),
-"zh": ("符合课程标准的数学、科学、语文、英语和信息科技，以及用中文学习的日语（JLPT N5–N1）和英语（IELTS、TOEFL）。还有词典（日语 13 种语言、{jw}词；英语 12 种语言、{ew}词）和免费的学习游戏、学习工具。",
+"zh": ("符合课程标准的数学、科学、语文、英语和信息科技，以及用中文学习的日语（JLPT N5–N1）和英语（IELTS、TOEFL）。还有日语词典（{jw}词，13 种语言）和免费的学习游戏、学习工具。",
  "日本的 Aplus Inc.。我们的学习网站每年有 300 多万人使用。",
  "我们的网站每年有 300 多万人使用。",
  "年度学习者", "源自多年的经验",

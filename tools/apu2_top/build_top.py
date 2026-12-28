@@ -218,7 +218,9 @@ def jdict(L):
 
 def edict(L):
     L = base(L)
-    if L in ("vi", "zh", "tw", "ko", "id"):
+    if L == "zh":   # 中国語（簡体字）は英語辞書がない。コースのページへ
+        return "/english/zh/"
+    if L in ("vi", "tw", "ko", "id"):
         return "/english/%s/word/" % L
     return "/english/%s/word/" % L if L in DICT_E else "/english/"
 
@@ -406,7 +408,7 @@ def build_about(L):
     if not links:  # その言語の国がないときは 国の一覧を出さない
         mw = (mw[0], mw[1].rstrip(":： "), mw[2])
     li = ['<li><b><a href="%s">%s</a></b>%s%s</li>' % (jdict(L) if L not in ("en", "ja") else "/japanese/", jd[0], sep, jd[1]),
-          '<li><b><a href="%s">%s</a></b>%s%s</li>' % (edict(L) if L != "en" else "/english/", ed[0], sep, ed[1]),
+          '<li><b><a href="%s">%s</a></b>%s%s</li>' % (edict(L) if L != "en" else "/english/", ed[0], sep, ed[1]) if ed[0] else "",
           '<li><b>%s</b>%s%s</li>' % (co[0], sep, co[1]),
           ('<li><b><a href="/worksheets/">%s</a></b>%s%s%s。%s</li>' % (mw[0], sep, mw[1], "（%s）" % links if links else "", mw[2])) if cjk else
           '<li><b><a href="/worksheets/">%s</a></b>%s%s%s. %s</li>' % (mw[0], sep, mw[1], " " + links if links else "", mw[2]),
