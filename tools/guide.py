@@ -56,6 +56,7 @@ Format
   !cuenta !galera !pesos !maya !papel !mes !canastas !tira !lugar = Mexican classroom, see guide_mx.py; in mx/ write 4 536, 2.5, 12 ÷ 3, $3.50, “ … ”
   !casita !billetes !truco !rayuela !guarda !bandejas = Argentine classroom, see guide_ar.py; in ar/ write 4536, 12.000, 2,5, 12 : 3, $2.500, « … » (voseo)
   !won !yut !sero !nanum !gareu !dal !muk !gonggi = Korean classroom, see guide_kr.py; in kr/ write 4536, 12,345, 2.5, 17 ÷ 5 = 3…2, 3500원, ‘ … ’
+  !tien !dattinh !chia !sodo !oanquan !gachbong !lich !quetinh !bi !luoi !tranh !canthang !bando !hang !kiemdem !daso !tachgop !sosanh !dia = Vietnamese classroom, see guide_vn.py
   !rupiah !peta !gambar !timbang !susun !porogapit !congklak !batik !kalender !lidi !kelereng !anyam !nilai !turus !petak !bagian !banding !piring = Indonesian classroom, see guide_id.py; in id/ write 4.536, 2,5, 12 : 3, Rp3.500
   !colonna !divisione !abaco !scala !regoli !linea !tabella !barre !confronta = Italian classroom, see guide_it.py; in it/ write 4536, 12 000, 2,5, 12 : 3, 3,50 €, P(3; 5), « … »
   !mark !steps, "> text to read" with ==highlight== ~~second highlight~~: for language, see guide_ela.py
@@ -772,7 +773,9 @@ FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_br.FIG.ite
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_fr.FIG.items()})
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_eu.FIG.items()})
 import guide_id
+import guide_vn
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_id.FIG.items()})
+FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_vn.FIG.items()})
 import guide_kr
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_kr.FIG.items()})
 import guide_za
@@ -969,7 +972,7 @@ def check():
         w = words(h)
         if rel.startswith("kr/"):      # Korean: count the letters
             if len("".join(w)) < (560 if re.search("/(?:kindergarten|grade-[12])/", rel) else 740 if re.search("/grade-[3-6]/", rel) else 900): errs.append("%s: only %d letters" % (rel, len("".join(w))))
-        elif len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < (1000 if re.match("id/[^/]+/(?:tk|kelas-[12])/", rel) else 1200):
+        elif len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < (1000 if re.match("id/[^/]+/(?:tk|kelas-[12])/|vn/[^/]+/lop-[12]/", rel) else 1200):
             errs.append("%s: only %d words" % (rel, len(w)))
         # "(wrong)" on the line, or <!--wrong--> (not shown), marks a mistake that is shown on purpose
         # inline code, remainders (17 MOD 5 = 2) and binary numbers are not checked as sums
