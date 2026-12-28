@@ -34,7 +34,16 @@ INI = [(re.compile(r"(^|[.:;>¿¡!?] ?)" + a), b) for a, b in (
     (r"Saca(?= factor)", r"\1Sacá"), (r"Cambia(?= el signo)", r"\1Cambiá"), (r"Sumá y resta\b", r"\1Suma y resta"), (r"Trunca ", r"\1Truncá "), (r"Introduce ", r"\1Introducí "), (r"Alinea ", r"\1Alineá "), (r"Coloca ", r"\1Colocá "), (r"Continúa ", r"\1Continuá "), (r"Separa ", r"\1Separá "),
     (r"Tacha ", r"\1Tachá "), (r"Subraya ", r"\1Subrayá "), (r"Lleva (?=el valor)", r"\1Llevá "), (r"Resta (?=términos)", r"\1Restá "), (r"Traslada ", r"\1Trasladá "), (r"Amplía ", r"\1Ampliá "), (r"Quita (?=el par)", r"\1Sacá "), (r"Marca (?=d[oó]nde)", r"\1Marcá "), (r"Repasa ", r"\1Repasá "), (r"Desplaza ", r"\1Desplazá "),
     (r"Amplifica ", r"\1Amplificá "), (r"Escalona ", r"\1Escaloná "), (r"Estudia (?=aparte)", r"\1Estudiá "), (r"Lee (?=la|el|los|todo)", r"\1Leé "))] + [(re.compile(r"\bllévate\b"), "llevate"), (re.compile(r"menor, pide una"), "menor, pedí una"), (re.compile(r"\bestampas una"), "estampás una")]
+# «entre» → «por» al dividir; bolitas; romboide (en la Argentina es otra figura: la cometa) → paralelogramo; ascensor: pisos
+X = [(re.compile(a), b) for a, b in (
+    (r"\b([Dd]ivisibles?) entre\b", r"\1 por"), (r"\b([Dd]ivid(?:ir|imos|ís|í|e|iendo|ida|ido|en)) entre\b", r"\1 por"), (r"\b(dividir|se divide|dividimos|dividís) (\S{1,14}|un polinomio|cada \w+|el producto|la suma) entre\b", r"\1 \2 por"),
+    (r"(dividir|[Ss]e divide) ([^<.?:]{2,45}?) entre (?=x|otra|un natural|el denominador)", r"\1 \2 por "), (r"\(divide el numerador entre", "(dividí el numerador por"),
+    (r"\bbolas\b", "bolitas"), (r"\bbola\b", "bolita"), (r"\bUn pastel cuesta(.*?)rebajado", r"Una torta cuesta\1rebajada"), (r"\bte llevas 3\b", "te llevás 3"), (r"\bañade (?=1, 2)", "agregá "), (r"\blo que te llevas\b", "lo que te llevás"), (r"\bLo que te llevas\b", "Lo que te llevás"),
+    (r"(?<=resta, si la cifra de arriba es menor, )pide", "pedí"), (r"\bDivisión entre una cifra", "División por una cifra"), (r"\bplantas de sótano", "pisos de subsuelo"), (r"\bqué planta está", "qué piso está"), (r"\ben la planta (?=−?\d)", "en el piso "), (r"\b([Ss]ube|[Bb]aja|está) 1 planta\b", r"\1 1 piso"), (r"\b([Ss]ube|[Bb]aja|está) (\d+) plantas\b", r"\1 \2 pisos"))]
+COM = False
 def t(x):
+    x = x.replace("Romboide", "Paralelogramo" + (" común" if COM else "")).replace("romboide", "paralelogramo" + (" común" if COM else ""))
+    for r, b in X: x = r.sub(b, x)
     for r, b in R + INI: x = r.sub(b, x)
     return x
 def walk(o, k=None):
@@ -45,7 +54,7 @@ def walk(o, k=None):
 def main():
     nf = 0
     for f in sorted(glob.glob("content/ar/matematica/*/*.json")):
-        s = open(f, encoding="utf-8").read(); d = json.loads(s); e = walk(d)
+        global COM; COM = "area" not in f; s = open(f, encoding="utf-8").read(); d = json.loads(s); e = walk(d)
         for k in ("body_html", "key_big", "key_sub"):
             for r, b in VOS: e[k] = r.sub(b, e[k])
         for q in e["faq"]:
