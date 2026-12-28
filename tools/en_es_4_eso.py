@@ -167,7 +167,7 @@ UNITS = [
       ["Activo: The man who is talking → The man talking",
        "Pasivo: The car which was stolen → The car stolen yesterday",
        "Para acortar: Walking home, I saw an accident. Having finished, she left."],
-      [("The girl who is reading → The girl ____", ["activo"], "reading"), ("a song which was written by Juan Gabriel → a song ____ by Juan Gabriel", ["pasivo"], "written")],
+      [("The girl who is reading → The girl ____", ["activo"], "reading"), ("a song which was written by Joan Manuel Serrat → a song ____ by Joan Manuel Serrat", ["pasivo"], "written")],
       [("the boy played football (= who plays)", "the boy playing football"), ("a book writing in 1990", "a book written in 1990"), ("Having finish, she left.", "Having finished, she left.")],
       [("¿Cuándo uso -ing?", "Cuando la persona o cosa hace la acción."), ("¿Y el participio pasado?", "Cuando recibe la acción."),
        ("¿Para qué sirven?", "Para escribir oraciones más cortas y formales.")],

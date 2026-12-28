@@ -5,7 +5,9 @@
 """
 import glob, json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
-FIX = [("tienda de campaña", "TNT"), ("la TNT", "la carpa"), ("una tienda", "un negocio"), ("la tienda", "el negocio"),
+FIX = [("Querétaro", "Neuquén"), ("Estrategia: lee toda", "Estrategia: leé toda"), ("Varía las estructuras", "Variá las estructuras"), ("Revisa concordancia", "Revisá concordancia"), ("Planea, escribí con estructura clara y revisa", "Planeá, escribí con estructura clara y revisá"), ("Mediación: explica en", "Mediación: explicá en"), ("Resume lo esencial", "Resumí lo esencial"), ("Contesta según", "Contestá según"),
+       ("Mérida", "Mendoza"), ("I live in León", "I live in Salta"), ("by Juan Gabriel", "by Charly García"), ("(aceptas)", "(aceptás)"), ("la maleta", "la valija"), ("(maleta)", "(valija)"), ("Distingue ", "Distinguí "), ("vos opinas", "vos opinás"), ("Contesta con el texto", "Contestá con el texto"),
+       ("tienda de campaña", "TNT"), ("la TNT", "la carpa"), ("una tienda", "un negocio"), ("la tienda", "el negocio"),
        ("da vuelta a la izquierda", "doblá a la izquierda"), ("da vuelta a la derecha", "doblá a la derecha"), ("palacio municipal", "municipalidad"), ("el municipalidad", "la municipalidad"),
        ("la estación de policía", "la comisaría"), ("(estación de policía)", "(comisaría)"), ("(correos)", "(correo)"), ("centro deportivo", "polideportivo"),
        ("(talla)", "(talle)"), ("la talla", "el talle"), ("(sigue derecho)", "(seguí derecho)"), ("y escríbelas bien", "y escribilas bien"), ("Aprende las palabras", "Aprendé las palabras"),
