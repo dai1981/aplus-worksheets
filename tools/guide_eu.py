@@ -18,7 +18,7 @@ In the figure lines (!line, !plot ...) before the | write 0.5; the page shows 0,
 import re
 from guide_ca import T
 INK, G, O, R, B, GR = "#2b2b2b", "#006633", "#d98a1f", "#d9483b", "#2f7fc4", "#8a938f"
-EU = ("de/", "at/", "ch/", "fr/", "es/", "br/", "it/", "ar/", "id/")
+EU = ("de/", "at/", "ch/", "fr/", "es/", "br/", "it/", "ar/", "id/", "vn/")
 _G = re.compile(r"(?<![\d,.])\d{1,3}(?: \d{3})+(?![\d])")
 
 
@@ -245,7 +245,7 @@ def tidy(h, cc):
     h = re.sub(r"(?<=>)[^<]+", lambda m: re.sub(r"(?<=\d) (?=(?:°C|%|€|k?m/h|m/s|[ckmdnµ]?m[²³]?|[kmµ]?g|[mc]?l|m?s|min|h|[kM]?[JWNV]|Hz|m?A|Pa|bar|dB|Ω)(?![\w/]))", "\u00a0", m.group(0)), h)   # a number stays with its unit
     h = re.sub(r"(<p class='sn-ex-a'>)(?!%s)" % ANS[cc], lambda m: m.group(1) + ANS[cc] + " ", h)
     h = re.sub(r"(?<=>)[^<]+", lambda m: re.sub(r"(?<![\d,.] )(?<![\d,.])(\d{1,4}|\?)[ \u00a0]([+−·:×÷])[ \u00a0](\d{1,4}|\?)[ \u00a0]=[ \u00a0](\d{1,4}|\?)(?!\d)", "\\1\u00a0\\2\u00a0\\3\u00a0=\u00a0\\4", m.group(0)), h)
-    w = WORD.get(cc, {}); px = [False]      # px: a bit pattern (10001) is not the number 10 001
+    w = WORD.get(cc, {}); px = [False]; clk = [False]      # px: a bit pattern (10001) is not the number 10 001
     def f(t):
         t = re.sub(r"(?<![\d,.])[1-9]\d{0,2}(?:,\d{3})+(?![\d,])", lambda m: m.group(0).replace(",", "") if len(m.group(0)) < 6 and cc not in ("br", "fr", "id") else m.group(0).replace(",", "\x01" if cc in ("br", "ar", "id") else "\u00a0"), t)
         if cc in ("ar", "id"): t = re.sub(r"(?<![\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?![\d.])", lambda m: m.group(0).replace(".", "\x03"), t)      # 12.500 is a number with thousands
@@ -258,11 +258,13 @@ def tidy(h, cc):
         if cc in ("br", "id") and re.fullmatch(r"\d{4,}", t) and not (re.fullmatch(r"[01]+", t) and (px[0] or not re.fullmatch(r"10+", t))) and (not 1400 < int(t) < 2100 or px[0] is None and int(t) % 50 == 0): t = "{:,}".format(int(t)).replace(",", ".")
         if cc == "id": t = re.sub(r"^(\d{1,2}):(\d\d)$", r"\1.\2", t.replace("\x01", "."))
         if cc == "br": t = t.replace("\x01", "."); t = re.sub(r"^(\d{1,2}):(\d\d)$", lambda m: m[1] + "h" + ("" if m[2] == "00" else m[2]), t)
-        if cc == "vn": t = re.sub(r"^(\d{1,2}):(\d\d)$", lambda m: m[1] + " giờ" + ("" if m[2] == "00" else " " + m[2] + " phút"), t)
+        if cc == "vn": t = re.sub(r"^(\d{1,2}):(\d\d)$", lambda m: m[1] + " giờ" + ("" if m[2] == "00" else " " + m[2] + (" phút" if clk[0] else "")), t)
+        if cc == "vn" and re.fullmatch(r"[+−]?\d{5,}", t) and not re.fullmatch(r"[01]+", t.strip("+−").replace("10000", "2")): t = (t[0] if t[0] in "+−" else "") + "{:,}".format(int(t.strip("+−"))).replace(",", "\u00a0")
         if cc == "fr": t = re.sub(r"^(\d{1,2}):(\d\d)$", lambda m: m[1] + "\u00a0h" + ("" if m[2] == "00" else "\u00a0" + m[2]), t)
         t = re.sub(r"^€(\d+)$", "\\1\u00a0€", t); t = re.sub(r"^(\d+)c$", "\\1\u00a0" + ("ct" if cc in ("de", "at") else "c"), t)
         return w.get(t.strip(), t)
     def svg(v):
+        clk[0] = "<circle" in v.group(1)      # a clock face
         px[0] = "picture made of pixels" in v.group(1) or (None if cc in ("br", "id") and re.search(r">[1-9]?0?00<|>0</text>", v.group(1)) else False)      # br, None: an axis with 0, so 1500 is a number and not a year
         x = re.sub(r"(<text[^>]*>)([^<]*)", lambda m: m.group(1) + f(m.group(2)), v.group(1))
         c = re.sub(r"<[^>]+>", "", v.group(2)).replace("'", "’").strip()      # the picture is read out with its caption, in the language of the page

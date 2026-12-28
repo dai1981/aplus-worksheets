@@ -8,6 +8,7 @@ Pictures of the Vietnamese classroom (used by guide.py). In vn/ write 4536, 12 3
   !oanquan 5 5 5 5 5 / 5 3 0 7 5 | c              the ô ăn quan board: 2 rows of 5 squares (? = unknown), two quan
   !gachbong l s l ? | c              cement tiles: l leaf, s star, h flower, x cross, ? = still empty
   !lich 9/2027 5 | c                 one month of the calendar, Thứ Hai first
+  !thuoc 6 0 2,5 | c                 ruler with millimetres, a strip from 0 to 2,5 cm
   !quetinh 34 | c                    sticks: bundles of ten and loose sticks;  !bi 5+3 / 4 | c = marbles
   !luoi 4x6 | c                      a mat of 4 rows of 6 squares;  !tranh 5 apple=An:20 apple=Bình:15 | c = biểu đồ tranh
   !canthang bông > sắt | c           a balance (> = the left side is heavier);  !bando 6x5 Trường:B2 A1>C1 | c = map
@@ -113,7 +114,15 @@ def dattinh(a, cap, fig):
     return h.replace("\x02", "")
 
 
-FIG = {"tien": tien, "chia": chia, "sodo": sodo, "oanquan": oanquan, "gachbong": gachbong, "lich": lich, "dattinh": dattinh, "quetinh": guide_in.FIG["tilli"], "bi": guide_id.kelereng, "luoi": guide_id.anyam, "tranh": guide_id.gambar, "canthang": guide_id.timbang, "bando": guide_id.peta,
+def thuoc(a, cap, fig):
+    """!thuoc 6 0 2,5 : a ruler of 6 cm with millimetres, a strip from 0 to 2,5"""
+    n = int(a[0]); u = min(56, 330 // n); f = [float(x.replace(",", ".")) for x in a[1:]]; X = lambda v: 12 + u * v
+    s = rc(X(f[0]), 6, u * (f[1] - f[0]), 14, O, INK, 1.6, 2) + rc(2, 24, u * n + 20, 50, "#fdf0cd", INK, 2.2, 4)
+    for i in range(10 * n + 1): s += ln(X(i / 10), 25, X(i / 10), 25 + (20 if i % 10 == 0 else 14 if i % 5 == 0 else 8), INK, 1.6 if i % 10 == 0 else 1)
+    return fig(s + "".join(T(X(i), 65, str(i), 14, INK) for i in range(n + 1)), u * n + 24, 78, cap, cap)
+
+
+FIG = {"thuoc": thuoc, "tien": tien, "chia": chia, "sodo": sodo, "oanquan": oanquan, "gachbong": gachbong, "lich": lich, "dattinh": dattinh, "quetinh": guide_in.FIG["tilli"], "bi": guide_id.kelereng, "luoi": guide_id.anyam, "tranh": guide_id.gambar, "canthang": guide_id.timbang, "bando": guide_id.peta,
        "hang": guide_es.FIG["valor"], "kiemdem": guide_eu.strich, "daso": guide_br.FIG["linha"], "tachgop": guide_br.FIG["barrinhas"], "sosanh": guide_br.FIG["lado"], "dia": guide_it.FIG["piatti"]}
 WORD = {"Yes": "Có", "No": "Không", "AND": "AND", "hundreds": "Tr", "tens": "Ch", "ones": "ĐV", "thousands": "N", "écart": "hiệu", "diferença": "hiệu", "Differenz": "hiệu", "differenza": "hiệu", "diferencia": "hiệu", "selisih": "hiệu",
         "triangular prism": "lăng trụ tam giác", "half of the circumference": "nửa chu vi", "impossible": "không thể", "unlikely": "khó xảy ra", "equal": "như nhau", "even chance": "như nhau", "likely": "dễ xảy ra", "certain": "chắc chắn",
