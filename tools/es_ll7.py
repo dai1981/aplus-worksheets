@@ -355,7 +355,7 @@ def UNITS(grade):
               "identificar la categoría de cualquier palabra en una oración",
               "Nueve clases de palabras.", "Variables: sustantivo, adjetivo, determinante, pronombre, verbo. Invariables: adverbio, preposición, conjunción, interjección.",
               ["Las palabras variables cambian de forma: sustantivo, adjetivo, determinante, pronombre y verbo.", "Las invariables no cambian: adverbio, preposición, conjunción e interjección.",
-               "Una misma palabra puede cambiar de clase según la oración: «míos» es determinante en «mis libros» y pronombre en «son míos»."],
+               "Una misma palabra puede cambiar de clase según la oración: «nuestros» es determinante en «nuestros libros» y pronombre en «son nuestros»."],
               [("«Esos zapatos son <u>míos</u>»", ["Sustituye a un nombre."], "pronombre"), ("«Habla <u>muy</u> bajo»", ["Modifica a otro adverbio."], "adverbio")],
               [("Confundir determinante y pronombre.", "El determinante acompaña al nombre; el pronombre lo sustituye."), ("Pensar que «rápido» siempre es adjetivo.", "«Corre rápido»: adverbio.")],
               [("¿Qué es una palabra invariable?", "La que no cambia de género, número ni persona: hoy, con, pero."), ("¿La interjección es una oración?", "Expresa una emoción por sí sola: ¡ay!, ¡bravo!")],

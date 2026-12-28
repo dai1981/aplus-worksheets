@@ -36,7 +36,9 @@ _SP = [("colour", "color"), ("grey", "gray"), ("metre", "meter"), ("litre", "lit
        ("es llana y las llanas", "es grave y las graves"), ("come saltamontes", "come chapulín"), ("noria que gira", "rueda de la fortuna que gira"), ("coche antiguo", "auto antiguo"), ("carro antiguo", "auto antiguo"),
        # Rioplatense wording (tools/ar_sci_own.py)
        ("vuelta al mundo que gira", "rueda de la fortuna que gira"), ("la canilla abierta mientras", "el grifo abierto mientras"), ("un caparazón y pie", "una concha y pie"), ("cloro y soda cáustica", "cloro y sosa"),
-       ("del rozamiento", "de la fricción"), ("kilovatio", "kilowatt"), ("de un muelle", "de un resorte")]
+       ("del rozamiento", "de la fricción"), ("kilovatio", "kilowatt"), ("de un muelle", "de un resorte"),
+       # términos de la escuela argentina (tools/ar_len_own.py)
+       ("objeto directo", "complemento directo"), ("objeto indirecto", "complemento indirecto")]
 
 
 def _norm(c):
