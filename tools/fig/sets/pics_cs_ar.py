@@ -7,7 +7,7 @@ from pics_sci import P, E, R, T, HIT, K
 from pics_cs_fr import box, ar, dot
 W = [(r"\bordenador\b", "computadora"), (r"\bel computadora\b", "la computadora"), (r"\bun computadora\b", "una computadora"), (r"cuando no hay computadora", "sin computadora"), (r"\bmóvil\b", "celular"), (r"\berrata\b", "error de tipeo"), (r"\btrozos\b", "pedazos"), (r"\btrozo\b", "pedazo"), (r"\baltavoz\b", "parlante"),
      (r"\binstituto\b", "escuela"), (r"\bhonrada\b", "honesta"), (r"\bdeprisa\b", "rápido"), (r"\bEl bulo\b", "La noticia falsa"), (r"\bel bulo\b", "la noticia falsa"), (r"\bhabitación\b", "pieza"), (r"\benseña\b", "muestra"), (r"\bsuma de comprobación\b", "suma de verificación"), (r"\bclave ajena\b", "clave foránea"),
-     (r"\breconocimiento\b", "atribución"), (r"36,72 N  4,42 O", "34,60 S  58,38 O"), (r"usa 01–12", "usá 01–12"), (r"Pulsa aquí", "Hacé clic acá"), (r"Envíanos", "Mandanos"), (r"¡Hazlo YA", "¡Hacelo YA"), (r"\bbolis\b", "biromes"), (r">cola<", ">goma<"), (r"\bvídeo\b", "video"), (r"Reserva de pista", "Reserva de cancha"), (r"nombre@centro\.es", "ana@escuela.test"),
+     (r"\breconocimiento\b", "atribución"), (r"36,72 N  4,42 O", "34,60 S  58,38 O"), (r"usa 01–12", "usá 01–12"), (r"«comparte ya»", "«compartilo ya»"), (r"Comparte antes", "Compartilo antes"), (r"Pulsa aquí", "Hacé clic acá"), (r"Envíanos", "Mandanos"), (r"¡Hazlo YA", "¡Hacelo YA"), (r"\bbolis\b", "biromes"), (r">cola<", ">goma<"), (r"\bvídeo\b", "video"), (r"Reserva de pista", "Reserva de cancha"), (r"nombre@centro\.es", "ana@escuela.test"),
      (r"\bNada\b", "Ñandú"), (r"\bPlatero\b", "Lluvia"), (r"\bIrene\b", "Malena"), (r"\bSamir\b", "Ciro"), (r"\bNR\b", "MB"), (r"entra en el perfil", "entrá al perfil"), (r"míralo antes", "miralo antes"), (r"Lleva la bola", "Llevá la bola"), (r"Lee el eje", "Leé el eje"), (r"te duermes", "te dormís"), (r"Compara la", "Compará la"), (r"Busca primero", "Buscá primero"), (r"\bRojo\b", "Rojo")]
 def w(s):
     for a, b in W: s = re.sub(a, b, s)
@@ -24,7 +24,7 @@ def mv(k, n, x=None, y=None, name=None):
     assert any(z[1] == (name or n) for z in q), (k, n); PIC[k] = (t[0], t[1], q) + tuple(t[3:])
 mv("ard-phishing", "saludo general", 238); mv("ard-phishing", "enlace falso", 270); mv("ard-phishing", "petición de la clave", 290, name="pide la clave"); mv("ard-phishing", "adjunto disfrazado", 250); mv("ard-phishing", "prisa inventada", name="apuro")
 mv("ard-paquete", "dirección de origen", name="origen"); mv("ard-paquete", "dirección de destino", name="destino"); mv("ard-paquete", "suma de verificación", name="verificación")
-mv("ard-noticia", "«comparte ya»", 180, 200)
+mv("ard-noticia", "«compartilo ya»", 180, 200)
 mv("ard-hoja", "letra de la columna", 306, 104, "columna"); mv("ard-hoja", "número de la fila", 26, 232, "fila"); mv("ard-hoja", "celda de texto", 26, 78, "texto")
 for _a, _b, _x in (("texto de ejemplo", "ejemplo", 324), ("mensaje de error", "error", 40), ("botón secundario", "secundario", 34), ("botón principal", "principal", 326), ("indicador de progreso", "progreso", 324)): mv("ard-formulario", _a, _x, name=_b)
 mv("ard-huerto", "programa en la nube", 200, name="programa")
