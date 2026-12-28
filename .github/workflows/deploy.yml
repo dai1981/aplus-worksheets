@@ -178,3 +178,13 @@ jobs:
           else
             python3 tools/sync_jd.py --since "$SINCE"
           fi
+
+      # 英語辞書の検索除外（noindex）。送るのは /aplus/english/{言語}/word/.htaccess だけ。別の .htaccess があれば上書きしない。
+      - name: 英語辞書の .htaccess を FTP アップロード（変わったものだけ・削除なし）
+        env:
+          FTP_SERVER:   ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          git diff --name-only --diff-filter=AM "$SINCE" HEAD -- site/english > /tmp/en_files.txt
+          python3 tools/put_english_htaccess.py /tmp/en_files.txt
