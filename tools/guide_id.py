@@ -12,6 +12,7 @@ Pictures of the Indonesian classroom (used by guide.py). In id/ write 4.536, 12.
   !anyam 4x6 | c                     a woven mat, 4 rows of 6 squares
   !gambar 5 apple=Ana:20 apple=Beni:15 | c      piktogram (first number = what one picture stands for; without it 1; half pictures work)
   !timbang batu > kapas | c          a balance: < = > between the two labels (> = the left side is heavier, it goes down)
+  !peta 6x5 Sekolah:B2 A1>C1>C3 *D4 | c      map with letters below and numbers going up (options of !gmap)
   !nilai R P PU S / 4 5 3 6 | c = place-value table;  !turus Nama Turus Banyak / Apel:7 Jeruk:4 | c = tally table;  !petak 0 10 3 | c = number track
   !bagian 45 / 20 ? | c = whole and parts;  !banding Ana:12 Beni:30 | c = two bars to compare;  !piring apple 3x4 | c = equal groups on plates"""
 import calendar, datetime, re
@@ -115,6 +116,17 @@ def gambar(a, cap, fig):
     return fig(s, W + 6, 46 * len(Q) + 4, cap, cap)
 
 
+def peta(a, cap, fig):
+    import guide_au
+    w, h = map(int, a[0].split("x")); S = min(92, 470 // w); H = min(S, 62); fl = lambda t: re.sub(r"([A-Z])(\d+)", lambda m: m[1] + str(h + 1 - int(m[2])), t)
+    q = [t.split(":")[0] + ":" + fl(t.split(":")[1]) if ":" in t else fl(t) for t in a[1:]]
+    def f(s, W, Hh, alt, c):
+        for i in range(h): s = s.replace(guide_au._t(16, 30 + H * i + H / 2 + 6, str(i + 1), 16, guide_au.G), T(16, 30 + H * i + H / 2 + 6, str(h - i), 16, G))
+        for i in range(w): s = s.replace(guide_au._t(34 + S * i + S / 2, 20, chr(65 + i), 16, guide_au.G), T(34 + S * i + S / 2, 30 + H * h + 20, chr(65 + i), 16, G))
+        return fig("<g transform='translate(0 -24)'>" + s + "</g>", W, Hh, cap, c)
+    return guide_au.gmap([a[0]] + q, cap, f)
+
+
 def timbang(a, cap, fig):
     d = {"<": 16, "=": 0, ">": -16}[a[1]]; L_, Q = a[0].replace("_", " "), a[2].replace("_", " "); s = "<path d='M130 128L160 60L190 128Z' fill='#cfd8d2' stroke='%s' stroke-width='2.5'/>" % INK + ln(60, 54 - d, 260, 54 + d, INK, 6) + circ(160, 54, 7, O)
     for x, y, t, c in ((60, 54 - d, L_, "#cfe8d9"), (260, 54 + d, Q, "#f6d9a8")): s += ln(x, y, x - 34, y + 38, INK, 1.8) + ln(x, y, x + 34, y + 38, INK, 1.8) + rc(x - 52, y + 38, 104, 28, c, INK, 2.2, 10) + T(x, y + 57, t, 14, INK)
@@ -127,7 +139,7 @@ def susun(a, cap, fig):
     return h
 
 
-FIG = {"rupiah": rupiah, "congklak": congklak, "batik": batik, "kalender": kalender, "kelereng": kelereng, "anyam": anyam, "gambar": gambar, "timbang": timbang, "susun": susun, "porogapit": guide_kr.nanum, "lidi": guide_in.FIG["tilli"],
+FIG = {"rupiah": rupiah, "congklak": congklak, "batik": batik, "kalender": kalender, "kelereng": kelereng, "anyam": anyam, "gambar": gambar, "timbang": timbang, "peta": peta, "susun": susun, "porogapit": guide_kr.nanum, "lidi": guide_in.FIG["tilli"],
        "nilai": guide_es.FIG["valor"], "turus": guide_eu.strich, "petak": guide_br.FIG["linha"], "bagian": guide_br.FIG["barrinhas"], "banding": guide_br.FIG["lado"], "piring": guide_it.FIG["piatti"]}
 WORD = {"Yes": "Ya", "No": "Tidak", "AND": "DAN", "OR": "ATAU", "NOT": "BUKAN", "hundreds": "R", "tens": "P", "ones": "S", "thousands": "Rb", "écart": "selisih", "diferença": "selisih", "Differenz": "selisih", "differenza": "selisih", "diferencia": "selisih",
         "triangular prism": "prisma segitiga", "half of the circumference": "setengah keliling", "impossible": "mustahil", "unlikely": "kecil", "equal": "sama besar", "even chance": "sama besar", "likely": "besar", "certain": "pasti",

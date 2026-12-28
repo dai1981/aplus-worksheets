@@ -56,7 +56,7 @@ Format
   !cuenta !galera !pesos !maya !papel !mes !canastas !tira !lugar = Mexican classroom, see guide_mx.py; in mx/ write 4 536, 2.5, 12 ÷ 3, $3.50, “ … ”
   !casita !billetes !truco !rayuela !guarda !bandejas = Argentine classroom, see guide_ar.py; in ar/ write 4536, 12.000, 2,5, 12 : 3, $2.500, « … » (voseo)
   !won !yut !sero !nanum !gareu !dal !muk !gonggi = Korean classroom, see guide_kr.py; in kr/ write 4536, 12,345, 2.5, 17 ÷ 5 = 3…2, 3500원, ‘ … ’
-  !rupiah !gambar !timbang !susun !porogapit !congklak !batik !kalender !lidi !kelereng !anyam !nilai !turus !petak !bagian !banding !piring = Indonesian classroom, see guide_id.py; in id/ write 4.536, 2,5, 12 : 3, Rp3.500
+  !rupiah !peta !gambar !timbang !susun !porogapit !congklak !batik !kalender !lidi !kelereng !anyam !nilai !turus !petak !bagian !banding !piring = Indonesian classroom, see guide_id.py; in id/ write 4.536, 2,5, 12 : 3, Rp3.500
   !colonna !divisione !abaco !scala !regoli !linea !tabella !barre !confronta = Italian classroom, see guide_it.py; in it/ write 4536, 12 000, 2,5, 12 : 3, 3,50 €, P(3; 5), « … »
   !mark !steps, "> text to read" with ==highlight== ~~second highlight~~: for language, see guide_ela.py
   !poly 0,0;4,0;4,2;0,2=A | c              !strip 8:8 8:8 -5:5 / ?:19 | c (bar model; - = taken away, / = next bar)

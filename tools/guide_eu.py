@@ -249,6 +249,7 @@ def tidy(h, cc):
     def f(t):
         t = re.sub(r"(?<![\d,.])[1-9]\d{0,2}(?:,\d{3})+(?![\d,])", lambda m: m.group(0).replace(",", "") if len(m.group(0)) < 6 and cc not in ("br", "fr", "id") else m.group(0).replace(",", "\x01" if cc in ("br", "ar", "id") else "\u00a0"), t)
         if cc in ("ar", "id"): t = re.sub(r"(?<![\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?![\d.])", lambda m: m.group(0).replace(".", "\x03"), t)      # 12.500 is a number with thousands
+        if cc == "id": t = re.sub(r"(?<![\d.,])([012]\d)\.([0-5]\d)(?![\d.])", "\\1\x03\\2", t)      # pukul 08.45
         t = re.sub(r"(?<![\d.])(\d+)\.(\d+)(?![\d.]*\.?\d)", r"\1,\2", t)
         if cc in ("de", "at", "ch"): t = t.replace("×", "·").replace(" ÷ ", " : ")
         if cc in ("it", "ar", "id"): t = t.replace(" ÷ ", " : ")
