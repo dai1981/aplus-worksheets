@@ -186,5 +186,5 @@ jobs:
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
-          git diff --name-only --diff-filter=AM "$SINCE" HEAD -- site/english > /tmp/en_files.txt
+          git ls-files site/english > /tmp/en_files.txt   # サーバーと同じものは送らない
           python3 tools/put_english_htaccess.py /tmp/en_files.txt

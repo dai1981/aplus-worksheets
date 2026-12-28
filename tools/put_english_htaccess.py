@@ -23,53 +23,47 @@ def lftp(cmds, tmp):
         f.write("\n".join(cmds) + "\n")
     os.chmod(p, 0o600)
     try:
-        return subprocess.run(["lftp", "-f", p], capture_output=True, text=True, timeout=600).stdout
+        return subprocess.run(["lftp", "-f", p], capture_output=True, text=True, timeout=600).stderr
     finally:
         os.remove(p)
 
 
-def fetch(langs, tmp, tag):
-    """サーバーの今の様子 {言語: (フォルダの一覧, .htaccess の中身 か None)}"""
-    cmds = []
-    for l in langs:
-        d = "%s/%s/word" % (BASE, l)
-        cmds.append("cls -1a %s/ > %s/%s-%s.ls" % (d, tmp, tag, l))
-        cmds.append("get %s/.htaccess -o %s/%s-%s.ht" % (d, tmp, tag, l))
-    lftp(cmds, tmp)
-    out = {}
-    for l in langs:
-        ls, ht = ("%s/%s-%s.%s" % (tmp, tag, l, x) for x in ("ls", "ht"))
-        listing = open(ls, encoding="utf-8", errors="replace").read() if os.path.isfile(ls) else ""
-        body = open(ht, encoding="utf-8", errors="replace").read() if os.path.isfile(ht) else None
-        out[l] = (listing, body)
-    return out
+def get(l, name, tmp):
+    """サーバーのファイルの中身。無ければ ""、読めなければ None（フォルダの一覧は、語が多いと途中で切れるので使わない）"""
+    path, out = "%s/%s/word/%s" % (BASE, l, name), os.path.join(tmp, "got")
+    for _ in range(3):
+        if os.path.exists(out):
+            os.remove(out)
+        err = lftp(["get %s -o %s" % (path, out)], tmp)
+        if "failed" not in err and "rror" not in err and os.path.isfile(out):
+            return open(out, encoding="utf-8", errors="replace").read()
+        if "550" in err and "No such file" in err:
+            return ""
+    print("%s: %s" % (l, err.strip()[:200]))
+    return None
 
 
 def main():
     files = [x for x in open(sys.argv[1], encoding="utf-8").read().split() if OK.match(x)]
-    if not files:
-        print("no /english/ .htaccess changed")
-        return
-    langs = {OK.match(f).group(1): f for f in files}
+    sent, same, bad = [], [], []
     with tempfile.TemporaryDirectory() as tmp:
-        put = []
-        for l, (listing, body) in sorted(fetch(langs, tmp, "a").items()):
-            if "index.html" not in listing:
-                print("::warning::%s: フォルダを確認できないため送りません" % l)
-            elif body is None and ".htaccess" in listing:
-                print("::warning::%s: 今の .htaccess を読めないため送りません" % l)
-            elif body and body.strip() and not any(m in body for m in MARKS):
+        for f in files:
+            l, mine = OK.match(f).group(1), open(f, encoding="utf-8").read()
+            now = get(l, ".htaccess", tmp)
+            if now == mine:
+                same.append(l)
+            elif now is None:
+                print("::warning::%s: 今の .htaccess を確認できないため送りません" % l)
+            elif now.strip() and not any(m in now for m in MARKS):
                 print("::warning::%s: 別の .htaccess があるため上書きしません" % l)
+            elif not get(l, "index.html", tmp):
+                print("::warning::%s: フォルダを確認できないため送りません" % l)
             else:
-                put.append(l)
-        if put:
-            lftp(["put %s -o %s/%s/word/.htaccess" % (json.dumps(langs[l]), BASE, l) for l in put], tmp)
-        done, bad = [], []
-        for l, (_, body) in fetch(put, tmp, "b").items() if put else []:
-            (done if body == open(langs[l], encoding="utf-8").read() else bad).append(l)
-        print("sent: %d %s" % (len(done), " ".join(sorted(done))))
-        if bad:
-            raise SystemExit("送信を確認できません: " + " ".join(sorted(bad)))
+                lftp(["put %s -o %s/%s/word/.htaccess" % (json.dumps(f), BASE, l)], tmp)
+                (sent if get(l, ".htaccess", tmp) == mine else bad).append(l)
+    print("sent: %d %s / same: %d %s" % (len(sent), " ".join(sent), len(same), " ".join(same)))
+    if bad:
+        raise SystemExit("送信を確認できません: " + " ".join(bad))
 
 
 if __name__ == "__main__":
