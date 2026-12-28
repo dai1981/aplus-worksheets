@@ -114,6 +114,19 @@ def dattinh(a, cap, fig):
     return h.replace("\x02", "")
 
 
+def hang(a, cap, fig):
+    """!hang N Tr Ch ĐV / 4 5 3 6 / 4 0 7 _ : place-value table (_ = empty), widths follow the headers"""
+    R = [r.split() for r in " ".join(a).split("/")] if " / " not in " ".join(a) else [r.split() for r in " ".join(a).split(" / ")]
+    n = len(R[0]); W = [max(46, max(10 * len(r[i]) + 16 for r in R if i < len(r))) for i in range(n)]; s, y = "", 4
+    for k, r in enumerate(R):
+        x = 4
+        for i in range(n):
+            t = r[i].replace("_", " ").strip() if i < len(r) else ""
+            s += rc(x, y, W[i], 34, "#ededed" if k == 0 else "#fff", INK, 2, 0) + (T(x + W[i] / 2, y + 23, t, 16 if k == 0 else 18, INK) if t else ""); x += W[i]
+        y += 34
+    return fig(s, sum(W) + 8, y + 4, cap, cap)
+
+
 def thuoc(a, cap, fig):
     """!thuoc 6 0 2,5 : a ruler of 6 cm with millimetres, a strip from 0 to 2,5"""
     n = int(a[0]); u = min(56, 330 // n); f = [float(x.replace(",", ".")) for x in a[1:]]; X = lambda v: 12 + u * v
@@ -123,7 +136,7 @@ def thuoc(a, cap, fig):
 
 
 FIG = {"thuoc": thuoc, "tien": tien, "chia": chia, "sodo": sodo, "oanquan": oanquan, "gachbong": gachbong, "lich": lich, "dattinh": dattinh, "quetinh": guide_in.FIG["tilli"], "bi": guide_id.kelereng, "luoi": guide_id.anyam, "tranh": guide_id.gambar, "canthang": guide_id.timbang, "bando": guide_id.peta,
-       "hang": guide_es.FIG["valor"], "kiemdem": guide_eu.strich, "daso": guide_br.FIG["linha"], "tachgop": guide_br.FIG["barrinhas"], "sosanh": guide_br.FIG["lado"], "dia": guide_it.FIG["piatti"]}
+       "hang": hang, "kiemdem": guide_eu.strich, "daso": guide_br.FIG["linha"], "tachgop": guide_br.FIG["barrinhas"], "sosanh": guide_br.FIG["lado"], "dia": guide_it.FIG["piatti"]}
 WORD = {"Yes": "Có", "No": "Không", "AND": "AND", "hundreds": "Tr", "tens": "Ch", "ones": "ĐV", "thousands": "N", "écart": "hiệu", "diferença": "hiệu", "Differenz": "hiệu", "differenza": "hiệu", "diferencia": "hiệu", "selisih": "hiệu",
         "triangular prism": "lăng trụ tam giác", "half of the circumference": "nửa chu vi", "impossible": "không thể", "unlikely": "khó xảy ra", "equal": "như nhau", "even chance": "như nhau", "likely": "dễ xảy ra", "certain": "chắc chắn",
         "cube": "khối lập phương", "cuboid": "khối hộp chữ nhật", "sphere": "khối cầu", "cylinder": "khối trụ", "cone": "hình nón", "pyramid": "hình chóp", "prism": "lăng trụ", "Key": "Chú thích", "Group": "Nhóm", "Tally": "Vạch đếm", "Frequency": "Số lượng", "hour": "giờ", "minute": "phút"}
