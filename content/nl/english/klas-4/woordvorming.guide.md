@@ -1,6 +1,6 @@
 ## Eén woord, een hele familie
 Ken je *help*, dan ken je ook *helper, helpful, helpless, helpfulness, unhelpful* en *helplessly*. Woordvorming is de goedkoopste manier om je woordenschat te vergroten. En op toetsen is het vaak een apart onderdeel.
-!tree employ(mens(employer,employee),ding(employment),niet(unemployed)) | Let op het paar links: de baas en de werknemer.
+!tree employ(mens(employer,employee),ding(employment)) | Let op het paar links: de baas en de werknemer.
 
 ## Eerst de plek, dan het woord
 Kijk welk soort woord het gat nodig heeft, voordat je gaat bouwen.
