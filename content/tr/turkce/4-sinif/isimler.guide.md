@@ -38,7 +38,7 @@ Bir tane: tekil.
 
 *Güneş* gökyüzünde parlar, *Güneş* yan sırada oturur. *Pamuk, Çiçek, Yağmur, Barış…* Kişiye ad olunca büyük harf ister.
 
-!mark Barış=özel_isim =herkese barış=cins_isim diledi. | Aynı kelime, iki görev
+!mark Barış=özel_isim herkese barış=cins_isim diledi. | Aynı kelime, iki görev
 
 ## Eş ve küçük adlar
 
