@@ -65,6 +65,8 @@ def kind(t):
                       (r"재생하기$|소리 내기$|박수 치기$", "#b84fb0"), (r"정하기$|바꾸기$|추가하기$|더하기$|삭제하기$", "#d0651c"), (r"묻기$|묻고 기다리기$|입력받기$", "#2e8fb0")):
             if re.search(rx, w): return c
         return "#c2456b"
+    for rx, c in ((r"tıklanınca$|basılınca$|başlayınca$|alınca$|^tanımla ", "#d99a00"), (r"tekrarla$|^eğer |^değilse|bekle$|durdur$", "#d9822b"), (r"adım git$|dön$|konumuna git$|yönüne dön$|sektir$|ilerle$|(^| )[xy] değerini", "#3b7dd8"), (r" söyle$|göster$|gizle$|kılığa geç$|dekor", "#7a5bc7"), (r"çal$|alkışla$", "#b84fb0"), (r" yap$|değiştir$|listesine ekle$|sil$", "#d0651c"), (r" sor$|sor ve", "#2e8fb0")):
+        if re.search(rx, w): return c                              # Turkish blocks: the verb comes last
     if re.search("[ก-๛]", t):                                    # Thai blocks (the order matters: ถ้า … แล้ว before the others)
         for rx, c in ((r"เมื่อ|นิยาม", "#d99a00"), (r"ทำซ้ำ|ถ้า|มิฉะนั้น|รอ |หยุด|ตลอดไป", "#d9822b"), (r"เคลื่อนที่|หมุน|ไปที่|หันไป|เลื่อน|สะท้อน|เปลี่ยนค่า [xy] |กำหนด [xy] |เดินหน้า|เลี้ยว", "#3b7dd8"), (r"พูด|คิด |แสดง|ซ่อน|เปลี่ยนชุด|เปลี่ยนฉาก|ลบทั้งหมด", "#7a5bc7"),
                       (r"เล่นเสียง|เริ่มเสียง|เล่นโน้ต|ปรบมือ|ตีกลอง", "#b84fb0"), (r"ตั้งค่า|เปลี่ยนค่า|เพิ่ม |ลบ |แทรก", "#d0651c"), (r"ถาม|รับ", "#2e8fb0")):
@@ -89,15 +91,15 @@ def blocks(lines, cap, fig):
             s.insert(0, "<path d='M%d %.1fV%.1f' stroke='%s' stroke-width='14'/>" % (x + 7, y0 + 10, y + 8, c))
             s.append("<rect x='%d' y='%.1f' width='%.1f' height='13' rx='5' fill='%s'/>" % (x, y, w, c)); y += 15
     for d, t in items:
-        c = kind(t); is_else = t.startswith(("else", "sonst", "sinon", "si no", "senão", "아니면", "jika tidak", "nếu không", "มิฉะนั้น"))
+        c = kind(t); is_else = t.startswith(("else", "sonst", "sinon", "si no", "senão", "아니면", "jika tidak", "nếu không", "มิฉะนั้น", "değilse"))
         if is_else:
             while stack and stack[-1][0] > d: close(stack[-1][0])
         else: close(d)
-        x, w = 8 + d * 16, W(t); wmax = max(wmax, x + w); hat = t.lower().startswith(("when ", "define ", "wenn ", "definiere ", "quand ", "définir ", "cuando ", "definir ", "quando ", "defina ", "saat ", "khi ", "định nghĩa ", "เมื่อ", "นิยาม")) or bool(re.search("[가-힣] 때$|때$", t))
+        x, w = 8 + d * 16, W(t); wmax = max(wmax, x + w); hat = t.lower().startswith(("when ", "define ", "wenn ", "definiere ", "quand ", "définir ", "cuando ", "definir ", "quando ", "defina ", "saat ", "khi ", "định nghĩa ", "เมื่อ", "นิยาม")) or bool(re.search("[가-힣] 때$|때$|(tıklanınca|basılınca|başlayınca|alınca)$|^tanımla ", t))
         if hat: s.append("<path d='M%d %.1fq34 -16 70 0z' fill='%s'/>" % (x, y + 9, c)); y += 4
         s.append("<rect x='%d' y='%.1f' width='%.1f' height='%d' rx='6' fill='%s' stroke='#fff' stroke-width='1.2'/>" % (x, y, w, H, c))
         s.append("<text x='%d' y='%.1f' font-size='14' font-weight='700' fill='#fff'>%s</text>" % (x + 13, y + 20, S.esc(t)))
-        if not is_else and re.match(r"(repeat|forever|if |wiederhole|falls |fortlaufend|répéter|si |tant que|repetir|por siempre|mientras|repita|sempre|se |enquanto|ulangi|jika |lặp |nếu (?!không)|ทำซ้ำ|ถ้า|ตลอดไป)|.*(반복하기|면)$", t.lower()): stack.append((d, y, c, w))
+        if not is_else and re.match(r"(repeat|forever|if |wiederhole|falls |fortlaufend|répéter|si |tant que|repetir|por siempre|mientras|repita|sempre|se |enquanto|ulangi|jika |lặp |nếu (?!không)|ทำซ้ำ|ถ้า|ตลอดไป|eğer )|.*(반복하기|면|tekrarla)$", t.lower()): stack.append((d, y, c, w))
         y += H
     close(0)
     return fig("".join(s), max(wmax + 8, 150), y + 6, "program: " + "; ".join(t for d, t in items), cap)
