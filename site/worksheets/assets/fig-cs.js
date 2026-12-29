@@ -184,9 +184,9 @@ var TP={
  rec:function(){var a=rnd(3,5);return pick([[["def","f",["n"],[["if","n <= 1",[["ret","1"]]],["ret","n + f(n - 1)"]]],["out","f("+a+")"]],[["def","f",["n"],[["if","n == 0",[["ret","2"]]],["ret","f(n - 1) + "+rnd(3,5)]]],["out","f("+a+")"]],[["def","f",["n"],[["if","n < 10",[["ret","1"]]],["ret","1 + f(n // 10)"]]],["out","f("+pick([347,5081,62,90125])+")"]],[["def","f",["n"],[["if","n == 0",[["ret","1"]]],["ret","2 * f(n - 1)"]]],["out","f("+a+")"]]])}
 };
 /* names of variables and spreadsheet functions in the language of the page (o.vn, o.fn) */
-var VN=(U.O||{}).vn||{},VR=new RegExp("^(total|count|c|n|x|t|score|best|y|a"+["total","count","score","best"].map(function(k){return VN[k]?"|"+VN[k]:""}).join("")+")$");
+var VN=(U.O||{}).vn||{},VB=(U.O||{}).vb||VN,VR=new RegExp("^(total|count|c|n|x|t|score|best|y|a"+["total","count","score","best"].map(function(k){return (VN[k]?"|"+VN[k]:"")+(VB[k]&&VB[k]!==VN[k]?"|"+VB[k]:"")}).join("")+")$");
 function FN(k){return((U.O||{}).fn||{})[k]||k}
-function TPL(t,l){var p=TP[t](l);return U.O&&U.O.vn?JSON.parse(JSON.stringify(p).replace(/\b(score|coins|total|nums|best|count|twice|add)\b/g,function(x){return VN[x]||x})):p}
+function TPL(t,l){var p=TP[t](l);var V=l==="blk"?VB:VN;return U.O&&(U.O.vn||U.O.vb)?JSON.parse(JSON.stringify(p).replace(/\b(score|coins|total|nums|best|count|twice|add)\b/g,function(x){return V[x]||x})):p}
 function pretty(l){return l[1]}
 /* the lines as text or as blocks; cur = the running line */
 function show(L,l,x,y,w,h,cur,e){var k=L.length,g=Math.min(l==="blk"?30:19,h/k),mx=Math.max.apply(null,L.map(function(q){return q[1].length+q[0]*2})),z=Math.min(l==="blk"?14:14,g*.8,(w-14)/mx/.605),o=l==="blk"?"":rc(x,y,w,k*g+10,CODE,"#c9d3df",1.5,7);

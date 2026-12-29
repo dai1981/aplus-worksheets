@@ -1,0 +1,667 @@
+{
+ "w": "th-cs",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "uk",
+  "cur": "บาท",
+  "sep": 1000,
+  "wb": [
+   "ข",
+   "ด"
+  ],
+  "vb": {
+   "score": "คะแนน",
+   "lives": "ชีวิต",
+   "coins": "เหรียญ",
+   "total": "ผลรวม",
+   "count": "ตัวนับ",
+   "best": "สูงสุด"
+  },
+  "vn": {
+   "names": "phonlamai"
+  }
+ },
+ "u": {
+  "logical-reasoning": {
+   "q": [
+    "s:0",
+    "fl",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "thd-phang"
+    },
+    {
+     "k": "sort",
+     "q": "สูง 135 ซม. เงื่อนไขนี้จริงหรือเท็จ",
+     "l": [
+      "จริง",
+      [
+       "สูง > 130",
+       "สูง ≥ 135",
+       "สูง < 140"
+      ]
+     ],
+     "r": [
+      "เท็จ",
+      [
+       "สูง > 135",
+       "สูง < 130",
+       "สูง ≥ 136"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "ในผังงาน รูปใด<b>{g}</b>",
+     "g": {
+      "มีทางออกสองทาง": [
+       "ฝนตกไหม",
+       "คะแนน ≥ 50 ไหม",
+       "เงินพอไหม"
+      ],
+      "มีทางออกทางเดียว": [
+       "หยิบร่ม",
+       "บวกคะแนน 5",
+       "แสดงชื่อ"
+      ]
+     },
+     "ask": [
+      "มีทางออกสองทาง"
+     ]
+    },
+    {
+     "k": "order",
+     "q": "ผังงานซื้อตั๋วเรือข้ามฟาก",
+     "i": [
+      "เริ่มต้น",
+      "รับอายุ",
+      "ถามว่าอายุน้อยกว่า 7 ไหม",
+      "ถ้าใช่ แสดง “ฟรี” ถ้าไม่ใช่ แสดง “5 บาท”",
+      "จบ"
+     ],
+     "e": "พอตอบคำถามแล้ว เดินต่อทางเดียวเท่านั้น"
+    },
+    {
+     "k": "fm",
+     "q": "เครื่องเล่นรับคนสูง<b>มากกว่า</b> {c} ซม. คนเตี้ยที่สุด (จำนวนเต็ม) ที่เล่นได้สูงเท่าไร",
+     "v": {
+      "c": [
+       100,
+       130,
+       5
+      ]
+     },
+     "x": [
+      "ความสูง",
+      95,
+      140,
+      1,
+      "ซม."
+     ],
+     "f": "c+1",
+     "k2": [
+      "เกณฑ์ {c}",
+      "> ไม่รวมตัวที่เท่ากัน"
+     ],
+     "e": "{c} > {c} เป็นเท็จ จึงเริ่มที่ {x} ซม."
+    }
+   ]
+  },
+  "block-programming-with-conditions": {
+   "q": [
+    "s:0",
+    "cd:blk:set",
+    "cd:blk:bif",
+    "fl",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "trace:bif",
+   "d": [
+    {
+     "k": "fm",
+     "q": "บล็อกบอกว่า ถ้า แสง < {c} แล้ว เปิดไฟ ค่าแสง (จำนวนเต็ม) <b>มากที่สุด</b>ที่ไฟยังเปิดคือเท่าไร",
+     "v": {
+      "c": [
+       20,
+       60,
+       10
+      ]
+     },
+     "x": [
+      "ค่าแสง",
+      10,
+      70,
+      1,
+      ""
+     ],
+     "f": "c-1",
+     "k2": [
+      "เกณฑ์ {c}",
+      "< ไม่รวมตัวที่เท่ากัน"
+     ],
+     "e": "{c} < {c} เป็นเท็จ มากที่สุดจึงเป็น {x}"
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "คะแนน 50 ขึ้นไปต้องพูด “ผ่าน” แต่ 50 กลับพูด “ไม่ผ่าน” แก้บรรทัดใด",
+       [
+        "ตั้งค่า คะแนน เป็น 50",
+        "ถ้า คะแนน > 50 แล้ว",
+        "    พูด “ผ่าน”",
+        "มิฉะนั้น",
+        "    พูด “ไม่ผ่าน”"
+       ],
+       1,
+       "50 > 50 เป็นเท็จ ต้องใช้ ≥"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "บล็อกใดเป็น<b>{g}</b>",
+     "g": {
+      "เงื่อนไข": [
+       "ชีวิต = 0",
+       "แตะขอบไหม",
+       "คะแนน > 10"
+      ],
+      "คำสั่ง": [
+       "เคลื่อนที่ 10 ก้าว",
+       "พูด “สวัสดี”",
+       "ตั้งค่า คะแนน เป็น 0"
+      ]
+     }
+    },
+    {
+     "k": "sort",
+     "q": "ตัวเลข mod 2 ได้เท่าไร",
+     "l": [
+      "ได้ 0: เลขคู่",
+      [
+       "8",
+       "14",
+       "30"
+      ]
+     ],
+     "r": [
+      "ได้ 1: เลขคี่",
+      [
+       "7",
+       "15",
+       "21"
+      ]
+     ]
+    }
+   ]
+  },
+  "evaluating-information-online": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "thd-khaoluang"
+    },
+    {
+     "k": "cv",
+     "p_": "thd_share"
+    },
+    {
+     "k": "sort",
+     "q": "ข้อเท็จจริงหรือความคิดเห็น",
+     "l": [
+      "ข้อเท็จจริง: ตรวจได้",
+      [
+       "ดอยอินทนนท์สูง 2,565 เมตร",
+       "วาฬหายใจด้วยปอด",
+       "น้ำเดือดที่ 100 °C ที่ระดับน้ำทะเล"
+      ]
+     ],
+     "r": [
+      "ความคิดเห็น",
+      [
+       "ก๋วยเตี๋ยวอร่อยกว่าข้าวผัด",
+       "ฤดูหนาวดีที่สุด",
+       "เกมนี้น่าเบื่อ"
+      ]
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "มีชื่อผู้เขียนหรือหน่วยงานไหม",
+      "เว็บอื่นที่น่าเชื่อถือบอกตรงกันไหม",
+      "เนื้อหาอวดเกินจริงไหม"
+     ],
+     "i": [
+      "ใช้ได้ จดที่มา",
+      "หาเพิ่มก่อน",
+      "ไม่เชื่อ ไม่แชร์",
+      "ถามครู"
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "หาเรื่องไข้เลือดออก แหล่งใด<b>{g}</b>",
+     "g": {
+      "น่าเชื่อถือ": [
+       "เว็บกระทรวงสาธารณสุข",
+       "หนังสือเรียน",
+       "โรงพยาบาล"
+      ],
+      "ควรสงสัย": [
+       "โฆษณายาวิเศษ",
+       "คอมเมนต์ไม่มีชื่อ",
+       "คลิป “หายใน 1 ชั่วโมง”"
+      ]
+     },
+     "ask": [
+      "น่าเชื่อถือ"
+     ]
+    }
+   ]
+  },
+  "processing-data-with-software": {
+   "q": [
+    "s:0",
+    "sh:cell",
+    "sh:range",
+    "sh:max",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "cells",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "thd-sheet"
+    },
+    {
+     "k": "fm",
+     "q": "A1 ถึง A3 มีค่า {a}, {b}, 5 สูตร =SUM(A1:A3) ได้เท่าใด",
+     "v": {
+      "a": [
+       2,
+       12,
+       1
+      ],
+      "b": [
+       3,
+       12,
+       1
+      ]
+     },
+     "x": [
+      "ผลรวม",
+      5,
+      30,
+      1,
+      ""
+     ],
+     "f": "a+b+5",
+     "k2": [
+      "{a}",
+      "{b}",
+      "5"
+     ],
+     "e": "{a} + {b} + 5 = {x}"
+    },
+    {
+     "k": "sort",
+     "q": "ใช้ซอฟต์แวร์แบบใด",
+     "l": [
+      "ตารางทำงาน",
+      [
+       "รวมเงินออมทั้งเดือน",
+       "ทำแผนภูมิคะแนน",
+       "หาค่าเฉลี่ยส่วนสูง"
+      ]
+     ],
+     "r": [
+      "ประมวลผลคำ",
+      [
+       "พิมพ์เรียงความวันแม่",
+       "ทำใบประกาศชมรม",
+       "เขียนจดหมายลา"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "ข้อใดเป็น<b>{g}</b>",
+     "g": {
+      "สูตรที่ถูก": [
+       "=SUM(B1:B5)",
+       "=A2*3",
+       "=C1+C2"
+      ],
+      "สูตรที่ผิด": [
+       "SUM(B1:B5)",
+       "=A2x3",
+       "B1 ถึง B5"
+      ]
+     },
+     "ask": [
+      "สูตรที่ถูก"
+     ]
+    }
+   ]
+  },
+  "copyright-and-digital-footprint": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "thd-cc"
+    },
+    {
+     "k": "sort",
+     "q": "ทำแบบนี้ถูกไหม",
+     "l": [
+      "เคารพเจ้าของผลงาน",
+      [
+       "ใช้รูปที่ถ่ายเอง",
+       "เขียนชื่อผู้แต่งกลอน",
+       "ขออนุญาตเพื่อนก่อนใช้ภาพวาด"
+      ]
+     ],
+     "r": [
+      "ละเมิด",
+      [
+       "ลอกรายงานแล้วใส่ชื่อเรา",
+       "โหลดเกมเถื่อน",
+       "ลบชื่อคนวาดออกจากรูป"
+      ]
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "เราถ่ายหรือวาดเองไหม",
+      "มีหน้าเพื่อนอยู่ในรูปไหม",
+      "เว็บเขียนว่าให้ใช้ได้ไหม"
+     ],
+     "i": [
+      "ถามเพื่อนก่อน",
+      "ใช้ได้เลย",
+      "ใช้และบอกที่มา",
+      "หารูปอื่น"
+     ]
+    },
+    {
+     "k": "order",
+     "q": "ก่อนกดโพสต์",
+     "i": [
+      "อ่านอีกรอบ",
+      "คิดว่าใครจะเห็น",
+      "คิดว่าโตขึ้นยังโอเคไหม",
+      "ค่อยกดโพสต์"
+     ]
+    }
+   ]
+  }
+ },
+ "p": {
+  "thd-phang": {
+   "t": "รูปต่าง ๆ ในผังงาน",
+   "b": "<path d='M180,42V56M174,50L180,56L186,50' fill='none' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><path d='M180,92V106M174,100L180,106L186,100' fill='none' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><path d='M180,142V156M174,150L180,156L186,150' fill='none' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><path d='M126,184H60V52M54,60L60,52L66,60' fill='none' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><text x='104' y='174' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>ไม่</text>",
+   "p": [
+    [
+     "ter",
+     "เริ่มต้นหรือจบ",
+     "ปลายทั้งสองของอัลกอริทึม",
+     "<rect x='134' y='10' width='92' height='32' rx='16' fill='#bfe6cb' stroke='#2b3a33' stroke-width='2.4'/><text x='180' y='27' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>เริ่ม</text>",
+     262,
+     26
+    ],
+    [
+     "io",
+     "รับเข้าหรือแสดงผล",
+     "สี่เหลี่ยมด้านขนาน",
+     "<path d='M128,58H246L232,92H114Z' fill='#ffd89a' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><text x='180' y='76' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>รับ อายุ</text>",
+     300,
+     76
+    ],
+    [
+     "pro",
+     "ประมวลผล",
+     "สี่เหลี่ยมผืนผ้าที่คำนวณหรือตั้งค่า",
+     "<rect x='116' y='108' width='128' height='34' rx='0' fill='#d9e8f7' stroke='#2b3a33' stroke-width='2.4'/><text x='180' y='126' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>n = 18 − อายุ</text>",
+     300,
+     126
+    ],
+    [
+     "dec",
+     "การตัดสินใจ",
+     "คำถามที่มีทางออกสองทาง",
+     "<path d='M180,158L234,184L180,210L126,184Z' fill='#f7b5a6' stroke='#2b3a33' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' /><text x='180' y='185' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>n &gt; 0 ?</text>",
+     262,
+     198
+    ],
+    [
+     "sub",
+     "ลูกศร",
+     "บอกขั้นตอนถัดไป",
+     "<path d='M234,184H282' fill='none' stroke='#2b3a33' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><path d='M274,178L282,184L274,190' fill='none' stroke='#2b3a33' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round' /><text x='256' y='174' font-size='13' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>ใช่</text><ellipse cx='260' cy='184' rx='26' ry='12' fill='transparent'/>",
+     316,
+     184
+    ]
+   ]
+  },
+  "thd-khaoluang": {
+   "t": "โพสต์ที่ควรตรวจก่อนแชร์",
+   "b": "<rect x='50' y='6' width='260' height='228' rx='10' fill='#fff' stroke='#2b3a33' stroke-width='2.6'/>",
+   "p": [
+    [
+     "tk",
+     "ชื่อบัญชี",
+     "ไม่ใช่สำนักข่าวหรือหน่วยงาน",
+     "<ellipse cx='74' cy='28' rx='13' ry='13' fill='#b9c6ce' stroke='#2b3a33' stroke-width='2'/><text x='156' y='28' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>รู้ก่อนใคร 24 ชม.</text><ellipse cx='110' cy='28' rx='50' ry='13' fill='transparent'/>",
+     268,
+     28
+    ],
+    [
+     "ti",
+     "พาดหัวแรง",
+     "กระตุ้นอารมณ์ให้เลิกคิด",
+     "<text x='180' y='56' font-size='14' font-weight='700' fill='#c0392b' text-anchor='middle' dominant-baseline='central'>ด่วน! กินมะนาวโซดารักษามะเร็ง</text><ellipse cx='180' cy='56' rx='114' ry='11' fill='transparent'/>",
+     34.2,
+     78
+    ],
+    [
+     "an",
+     "รูปประกอบ",
+     "ค้นด้วยภาพ อาจพบว่ามาจากเรื่องอื่น",
+     "<rect x='100' y='72' width='160' height='84' rx='0' fill='#eaf5e4' stroke='#2b3a33' stroke-width='2'/><path d='M150,92h34l-5,54h-24Z' fill='#dff0f7' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='206' cy='128' rx='20' ry='16' fill='#8cc04a' stroke='#2b3a33' stroke-width='2.2'/><ellipse cx='206' cy='128' rx='13' ry='10' fill='#d9eeb0' stroke='#2b3a33' stroke-width='1.4'/><path d='M206,118V138M196,128H216' fill='none' stroke='#6aa030' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' /><path d='M170,96L186,74' fill='none' stroke='#e0523f' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />",
+     300,
+     114
+    ],
+    [
+     "ng",
+     "ที่มา",
+     "ไม่มีชื่อแพทย์ งานวิจัย หรือวันที่",
+     "<text x='180' y='176' font-size='13' font-weight='700' fill='#6b7a84' text-anchor='middle' dominant-baseline='central'>หมอท่านหนึ่งบอกมา</text><ellipse cx='180' cy='176' rx='76' ry='9' fill='transparent'/>",
+     34,
+     176
+    ],
+    [
+     "cs",
+     "คำชวนแชร์",
+     "วิธีที่ข่าวลวงแพร่เร็ว",
+     "<rect x='66' y='192' width='228' height='30' rx='8' fill='#ffe9a8' stroke='#2b3a33' stroke-width='1.8'/><text x='180' y='208' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>แชร์ต่อ ช่วยชีวิตคนได้!</text>",
+     323.8,
+     208
+    ]
+   ]
+  },
+  "thd_share": {
+   "x": "ชั่วโมงหลังโพสต์",
+   "y": "จำนวนคนที่เห็น",
+   "p": [
+    [
+     0,
+     2
+    ],
+    [
+     12,
+     10
+    ],
+    [
+     25,
+     42
+    ],
+    [
+     40,
+     76
+    ],
+    [
+     60,
+     91
+    ],
+    [
+     80,
+     96
+    ],
+    [
+     100,
+     97
+    ]
+   ],
+   "c": [
+    [
+     "วางจุดตอนที่ข่าวลวงแพร่ <b>เร็วที่สุด</b>",
+     14,
+     36,
+     "ทุกคนส่งต่อหลายกลุ่ม คำแก้ข่าวพรุ่งนี้มักตามไม่ทัน"
+    ],
+    [
+     "วางจุดตอนที่ข่าว <b>แทบหยุดแพร่</b>",
+     66,
+     100,
+     "เพราะเห็นกันเกือบหมดแล้ว ไม่ใช่เพราะทุกคนรู้ว่าไม่จริง"
+    ]
+   ],
+   "sm": 1,
+   "h": "เร็วคือชัน ไม่ใช่สูง"
+  },
+  "thd-sheet": {
+   "t": "ตารางทำงานของสหกรณ์โรงเรียน",
+   "b": "<rect x='50' y='78' width='74' height='31' rx='0' fill='#fff' stroke='#a9b4ba' stroke-width='1.4'/><text x='87.0' y='94.5' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>ของ</text><rect x='124' y='78' width='74' height='31' rx='0' fill='#fff' stroke='#a9b4ba' stroke-width='1.4'/><text x='161.0' y='94.5' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>ราคา</text><rect x='198' y='78' width='74' height='31' rx='0' fill='#fff' stroke='#a9b4ba' stroke-width='1.4'/><rect x='272' y='78' width='74' height='31' rx='0' fill='#fff' stroke='#a9b4ba' stroke-width='1.4'/><rect x='50' y='109' width='74' height='31' rx='0' fill='#fff' stroke='#a9b4ba' stroke-width='1.4'/><text x='87.0' y='125.5' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>ดินสอ</text><rect x='124' y='109' width='74' height='31' rx='0' fill='#fff' stroke='#a9b4ba' stroke-width='1.4'/><text x='161.0' y='125.5' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>3</text><rect x='198' y='109' width='74' height='31' rx='0' fill='#fff' stroke='#a9b4ba' stroke-width='1.4'/><rect x='272' y='109' width='74' height='31' rx='0' fill='#fff' stroke='#a9b4ba' stroke-width='1.4'/><rect x='50' y='140' width='74' height='31' rx='0' fill='#fff' stroke='#a9b4ba' stroke-width='1.4'/><text x='87.0' y='156.5' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>กาว</text><rect x='124' y='140' width='74' height='31' rx='0' fill='#fff' stroke='#a9b4ba' stroke-width='1.4'/><text x='161.0' y='156.5' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>2</text><rect x='198' y='140' width='74' height='31' rx='0' fill='#fff' stroke='#a9b4ba' stroke-width='1.4'/><rect x='272' y='140' width='74' height='31' rx='0' fill='#fff' stroke='#a9b4ba' stroke-width='1.4'/><rect x='50' y='171' width='74' height='31' rx='0' fill='#fff' stroke='#a9b4ba' stroke-width='1.4'/><text x='87.0' y='187.5' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>รวม</text><rect x='124' y='171' width='74' height='31' rx='0' fill='#fff' stroke='#a9b4ba' stroke-width='1.4'/><rect x='198' y='171' width='74' height='31' rx='0' fill='#fff' stroke='#a9b4ba' stroke-width='1.4'/><rect x='272' y='171' width='74' height='31' rx='0' fill='#fff' stroke='#a9b4ba' stroke-width='1.4'/><rect x='50' y='202' width='74' height='31' rx='0' fill='#fff' stroke='#a9b4ba' stroke-width='1.4'/><rect x='124' y='202' width='74' height='31' rx='0' fill='#fff' stroke='#a9b4ba' stroke-width='1.4'/><rect x='198' y='202' width='74' height='31' rx='0' fill='#fff' stroke='#a9b4ba' stroke-width='1.4'/><rect x='272' y='202' width='74' height='31' rx='0' fill='#fff' stroke='#a9b4ba' stroke-width='1.4'/>",
+   "p": [
+    [
+     "bar",
+     "แถบสูตร",
+     "บอกว่าตัวเลขนั้นมาจากสูตรใด",
+     "<rect x='50' y='10' width='296' height='28' rx='4' fill='#fff' stroke='#2b3a33' stroke-width='2'/><text x='60' y='25' font-size='15' font-weight='700' font-family='ui-monospace,Consolas,Menlo,monospace' fill='#1d6b40' text-anchor='start' dominant-baseline='central' xml:space='preserve'>=B2+B3</text>",
+     280,
+     25
+    ],
+    [
+     "col",
+     "ชื่อคอลัมน์",
+     "ตัวอักษรในชื่อเซลล์",
+     "<rect x='50' y='50' width='74' height='28' rx='0' fill='#cfe0ec' stroke='#a9b4ba' stroke-width='1.4'/><text x='87.0' y='65.0' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>A</text><rect x='124' y='50' width='74' height='28' rx='0' fill='#cfe0ec' stroke='#a9b4ba' stroke-width='1.4'/><text x='161.0' y='65.0' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>B</text><rect x='198' y='50' width='74' height='28' rx='0' fill='#cfe0ec' stroke='#a9b4ba' stroke-width='1.4'/><text x='235.0' y='65.0' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>C</text><rect x='272' y='50' width='74' height='28' rx='0' fill='#cfe0ec' stroke='#a9b4ba' stroke-width='1.4'/><text x='309.0' y='65.0' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>D</text>",
+     236,
+     46
+    ],
+    [
+     "row",
+     "เลขแถว",
+     "ตัวเลขในชื่อเซลล์",
+     "<rect x='14' y='78' width='36' height='31' rx='0' fill='#dfe6ea' stroke='#a9b4ba' stroke-width='1.4'/><text x='32.0' y='94.5' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>1</text><rect x='14' y='109' width='36' height='31' rx='0' fill='#dfe6ea' stroke='#a9b4ba' stroke-width='1.4'/><text x='32.0' y='125.5' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>2</text><rect x='14' y='140' width='36' height='31' rx='0' fill='#dfe6ea' stroke='#a9b4ba' stroke-width='1.4'/><text x='32.0' y='156.5' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>3</text><rect x='14' y='171' width='36' height='31' rx='0' fill='#dfe6ea' stroke='#a9b4ba' stroke-width='1.4'/><text x='32.0' y='187.5' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>4</text><rect x='14' y='202' width='36' height='31' rx='0' fill='#dfe6ea' stroke='#a9b4ba' stroke-width='1.4'/><text x='32.0' y='218.5' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>5</text>",
+     34,
+     234
+    ],
+    [
+     "act",
+     "เซลล์ที่เลือกอยู่",
+     "แสดงผลของสูตร",
+     "<rect x='124' y='171' width='74' height='31' rx='0' fill='#fff1d9' stroke='#d1800f' stroke-width='3.4'/><text x='161' y='187' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>5</text>",
+     236,
+     187
+    ],
+    [
+     "lab",
+     "เซลล์ข้อความ",
+     "บอกว่าคอลัมน์นั้นเก็บอะไร",
+     "<rect x='50' y='78' width='74' height='31' fill='transparent'/><rect x='52' y='80' width='70' height='27' rx='3' fill='none' stroke='#8a5fae' stroke-width='2'/>",
+     66,
+     80
+    ]
+   ]
+  },
+  "thd-cc": {
+   "t": "สัญลักษณ์ครีเอทีฟคอมมอนส์",
+   "b": "",
+   "p": [
+    [
+     "by",
+     "แสดงที่มา",
+     "ต้องบอกชื่อผู้สร้าง",
+     "<ellipse cx='60' cy='66' rx='24' ry='24' fill='#fff' stroke='#2b3a33' stroke-width='3.4'/><text x='60' y='67' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>BY</text>",
+     60,
+     108
+    ],
+    [
+     "nc",
+     "ไม่ใช้เพื่อการค้า",
+     "ห้ามใช้หาเงิน",
+     "<ellipse cx='180' cy='66' rx='24' ry='24' fill='#fff' stroke='#2b3a33' stroke-width='3.4'/><text x='180' y='67' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>NC</text>",
+     180,
+     108
+    ],
+    [
+     "nd",
+     "ไม่ดัดแปลง",
+     "ห้ามเผยแพร่ฉบับที่แก้แล้ว",
+     "<ellipse cx='300' cy='66' rx='24' ry='24' fill='#fff' stroke='#2b3a33' stroke-width='3.4'/><text x='300' y='67' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>ND</text>",
+     300,
+     108
+    ],
+    [
+     "sa",
+     "อนุญาตแบบเดียวกัน",
+     "ฉบับที่แก้ต้องใช้สัญญาอนุญาตเดิม",
+     "<ellipse cx='110' cy='172' rx='24' ry='24' fill='#fff' stroke='#2b3a33' stroke-width='3.4'/><text x='110' y='173' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>SA</text>",
+     110,
+     214
+    ],
+    [
+     "pd",
+     "CC0",
+     "ผู้สร้างสละสิทธิ์เท่าที่กฎหมายยอมให้สละ",
+     "<ellipse cx='250' cy='172' rx='24' ry='24' fill='#fff' stroke='#2b3a33' stroke-width='3.4'/><text x='250' y='173' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>0</text>",
+     250,
+     214
+    ]
+   ]
+  }
+ }
+}
