@@ -447,6 +447,9 @@ button,select,a{cursor:pointer;}
 .js-tool{min-width:32px;height:32px;padding:0 7px;}
 .js-stay{position:fixed;inset:0;z-index:9998;background:rgba(15,42,29,.55);display:flex;align-items:center;justify-content:center;padding:20px;}
 .js-stay>div{background:#fff;border-radius:16px;padding:22px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);}
+.js-stay>div{animation:jsStayIn .32s cubic-bezier(.2,1.5,.4,1);}
+@keyframes jsStayIn{from{transform:translateY(16px) scale(.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.js-stay>div{animation:none;}}
 .js-stay b{display:block;font-size:1.2rem;margin-bottom:6px;}
 .js-stay p{color:var(--mu);font-size:0.9rem;margin:0 0 16px;}
 .js-stay .js-btn{width:100%;padding:12px;font-size:1rem;cursor:pointer;}
@@ -1507,9 +1510,24 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     clearTimeout(ghostTimer);
     if(Object.keys(ghosts).length) ghostTimer = setTimeout(function(){ drawSeats(lastRoom); }, 1700);
   }
+  // 「もっと見る」：部屋がすっと広がり、みんなが順番にぽんっと現れる
+  function seatOpen(rm, h0){
+    if(!rm.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)) return;
+    var h = rm.getBoundingClientRect().height, d = h - h0; if(d <= 0) return;
+    var mg = getComputedStyle(rm).marginBottom, o = {duration: 480, easing: 'cubic-bezier(.22,1,.36,1)'};
+    rm.animate([{marginBottom: (parseFloat(mg) - d) + 'px', clipPath: 'inset(0 0 ' + d + 'px 0)'}, {marginBottom: mg, clipPath: 'inset(0 0 0 0)'}], o);
+    var els = [].filter.call($('js-seats').querySelectorAll('.seat'), function(g){ return slots.indexOf(+g.dataset.seat) >= 10; });
+    var step = Math.min(38, 900 / Math.max(1, els.length));   // 人数が多くても1秒ぐらいで出そろう
+    els.forEach(function(g, i){
+      g.style.transformBox = 'fill-box'; g.style.transformOrigin = '50% 100%';
+      g.animate([{transform: 'translateY(14px) scale(.4)', opacity: 0}, {transform: 'translateY(-5px) scale(1.1)', opacity: 1, offset: .6}, {transform: 'none', opacity: 1}], {duration: 420, delay: 90 + i * step, easing: 'ease-out', fill: 'backwards'});
+    });
+  }
   $('js-more').addEventListener('click', function(){
     var up = this.classList.contains('up'), y = this.getBoundingClientRect().top;
+    var rm = $('js-room'), h0 = rm.getBoundingClientRect().height;
     seatAll = !up; drawSeats(lastRoom);
+    if(!up) seatOpen(rm, h0);
     if(up) window.scrollBy(0, this.getBoundingClientRect().top - y);   // 閉じたとき、画面の位置が飛ばないように
   });
 
