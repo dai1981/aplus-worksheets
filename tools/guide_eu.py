@@ -18,7 +18,7 @@ In the figure lines (!line, !plot ...) before the | write 0.5; the page shows 0,
 import re
 from guide_ca import T
 INK, G, O, R, B, GR = "#2b2b2b", "#006633", "#d98a1f", "#d9483b", "#2f7fc4", "#8a938f"
-EU = ("de/", "at/", "ch/", "fr/", "es/", "br/", "it/", "ar/", "id/", "vn/", "tr/")
+EU = ("de/", "at/", "ch/", "fr/", "es/", "br/", "it/", "ar/", "id/", "vn/", "tr/", "nl/")
 _G = re.compile(r"(?<![\d,.])\d{1,3}(?: \d{3})+(?![\d])")
 
 
@@ -204,13 +204,13 @@ def rects(a, cap, fig):
 
 
 FIG = {"rects": rects, "feld": feld, "reihe": reihe, "strich": strich, "zwanzig": zwanzig, "tafel": tafel, "mauer": mauer, "haus": haus, "zerlege": zerlege, "stellen": stellen, "karo": karo}
-ANS = {"de": "Lösung:", "at": "Lösung:", "ch": "Lösung:", "fr": "Réponse\u00a0:", "es": "Respuesta:", "br": "Resposta:", "it": "Risposta:", "ar": "Respuesta:", "id": "Jawaban:", "vn": "Đáp án:", "tr": "Cevap:"}
-OUT = {"de": "Ausgabe", "at": "Ausgabe", "ch": "Ausgabe", "fr": "Affichage", "es": "Salida", "br": "Saída", "it": "Risultato", "ar": "Salida", "id": "Keluaran", "vn": "Kết quả", "tr": "Çıktı"}      # what a program shows (guide_cs.py)
+ANS = {"de": "Lösung:", "at": "Lösung:", "ch": "Lösung:", "fr": "Réponse\u00a0:", "es": "Respuesta:", "br": "Resposta:", "it": "Risposta:", "ar": "Respuesta:", "id": "Jawaban:", "vn": "Đáp án:", "tr": "Cevap:", "nl": "Antwoord:"}
+OUT = {"de": "Ausgabe", "at": "Ausgabe", "ch": "Ausgabe", "fr": "Affichage", "es": "Salida", "br": "Saída", "it": "Risultato", "ar": "Salida", "id": "Keluaran", "vn": "Kết quả", "tr": "Çıktı", "nl": "Uitvoer"}      # what a program shows (guide_cs.py)
 WORD = {"de": {"Yes": "Ja", "No": "Nein", "AND": "UND", "OR": "ODER", "NOT": "NICHT", "hundreds": "H", "tens": "Z", "ones": "E", "thousands": "T", "triangular prism": "Dreiecksprisma", "half of the circumference": "halber Umfang", "impossible": "unmöglich", "unlikely": "selten", "equal": "halb/halb", "likely": "oft", "certain": "sicher", "cube": "Würfel", "cuboid": "Quader", "sphere": "Kugel", "cylinder": "Zylinder", "cone": "Kegel", "pyramid": "Pyramide", "prism": "Prisma"}}
 
 
 import guide_fr, guide_es, guide_br, guide_it
-WORD["fr"] = guide_fr.WORD; WORD["es"] = guide_es.WORD; WORD["br"] = guide_br.WORD; WORD["it"] = guide_it.WORD; import guide_ar; WORD["ar"] = guide_ar.WORD; import guide_id; WORD["id"] = guide_id.WORD; import guide_vn; WORD["vn"] = guide_vn.WORD; import guide_tr; WORD["tr"] = guide_tr.WORD
+WORD["fr"] = guide_fr.WORD; WORD["es"] = guide_es.WORD; WORD["br"] = guide_br.WORD; WORD["it"] = guide_it.WORD; import guide_ar; WORD["ar"] = guide_ar.WORD; import guide_id; WORD["id"] = guide_id.WORD; import guide_vn; WORD["vn"] = guide_vn.WORD; import guide_tr; WORD["tr"] = guide_tr.WORD; import guide_nl; WORD["nl"] = guide_nl.WORD
 _FAM = [{"mm": 1, "cm": 10, "dm": 100, "m": 1000, "km": 10**6}, {"ct": 1, "€": 100}, {"mg": 1, "g": 1000, "kg": 10**6, "t": 10**9}, {"ml": 1, "cl": 10, "l": 1000, "hl": 10**5}, {"s": 1, "min": 60, "h": 3600}]
 
 
@@ -232,7 +232,7 @@ def join(src):
     """12 345 -> 12345, 2,5 -> 2.5, 3 · 4 -> 3 × 4, 12 : 3 -> 12 ÷ 3, so that the sums can be checked (points are (3|4))"""
     def j(x):
         x = re.sub(r"(?<=\d),(?=\d)", ".", _G.sub(lambda m: m.group(0).replace(" ", ""), x)).replace(" · ", " × ")
-        x = re.sub(r"(?<=[\d)}]) : (?=[\d({])", " ÷ ", x); x = re.sub(r"(?<=\d) \(dư (\d+)\)", r" R \1", x); x = _units(re.sub(r"(?<=\d) (?:Rest|y resto|con resto|e resto|sisa) (?=\d)", " R ", x))
+        x = re.sub(r"(?<=[\d)}]) : (?=[\d({])", " ÷ ", x); x = re.sub(r"(?<=\d) \(dư (\d+)\)", r" R \1", x); x = _units(re.sub(r"(?<=\d) (?:Rest|rest|y resto|con resto|e resto|sisa) (?=\d)", " R ", x))
         x = re.sub(r"(?<=\d) %", "%", re.sub(r"\b(?:sin|sen|cos|tan|tg|lg|log|ln)[ (]\d[\d.]*[°)]*", "x", re.sub(r"[A-Za-z][′″]\([^()]*\)", "x", x)))
         return re.sub(r"(?<=\d) ?(?:€|đồng|ct|km|cm|mm|dm|m|kg|g|t|ml|l|h|min|s|°)(?![\w²³/])", "", x)
     return "\n".join(l[:l.index("|")] + j(l[l.index("|"):]) if l[:1] == "!" and "|" in l else l if l[:1] == "!" else j(l) for l in src.split("\n"))
@@ -247,23 +247,26 @@ def tidy(h, cc):
     h = re.sub(r"(?<=>)[^<]+", lambda m: re.sub(r"(?<![\d,.] )(?<![\d,.])(\d{1,4}|\?)[ \u00a0]([+−·:×÷])[ \u00a0](\d{1,4}|\?)[ \u00a0]=[ \u00a0](\d{1,4}|\?)(?!\d)", "\\1\u00a0\\2\u00a0\\3\u00a0=\u00a0\\4", m.group(0)), h)
     w = WORD.get(cc, {}); px = [False]; clk = [False]      # px: a bit pattern (10001) is not the number 10 001
     def f(t):
-        t = re.sub(r"(?<![\d,.])[1-9]\d{0,2}(?:,\d{3})+(?![\d,])", lambda m: m.group(0).replace(",", "") if len(m.group(0)) < 6 and cc not in ("br", "fr", "id", "tr") else m.group(0).replace(",", "\x01" if cc in ("br", "ar", "id", "tr") else "\u00a0"), t)
-        if cc in ("ar", "id", "tr"): t = re.sub(r"(?<![\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?![\d.])", lambda m: m.group(0).replace(".", "\x03"), t)      # 12.500 is a number with thousands
+        t = re.sub(r"(?<![\d,.])[1-9]\d{0,2}(?:,\d{3})+(?![\d,])", lambda m: m.group(0).replace(",", "") if len(m.group(0)) < 6 and cc not in ("br", "fr", "id", "tr") else m.group(0).replace(",", "\x01" if cc in ("br", "ar", "id", "tr", "nl") else "\u00a0"), t)
+        if cc in ("ar", "id", "tr", "nl"): t = re.sub(r"(?<![\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?![\d.])", lambda m: m.group(0).replace(".", "\x03"), t)      # 12.500 is a number with thousands
         if cc in ("id", "tr"): t = re.sub(r"(?<![\d.,])([012]\d)\.([0-5]\d)(?![\d.])", "\\1\x03\\2", t)      # pukul 08.45
         t = re.sub(r"(?<![\d.])(\d+)\.(\d+)(?![\d.]*\.?\d)", r"\1,\2", t)
         if cc in ("de", "at", "ch"): t = t.replace("×", "·").replace(" ÷ ", " : ")
-        if cc in ("it", "ar", "id", "vn"): t = t.replace(" ÷ ", " : ")
-        if cc in ("ar", "id", "tr"): t = t.replace("\x01", ".").replace("\x03", ".")
+        if cc in ("it", "ar", "id", "vn", "nl"): t = t.replace(" ÷ ", " : ")
+        if cc in ("ar", "id", "tr", "nl"): t = t.replace("\x01", ".").replace("\x03", ".")
         if cc == "fr" and re.fullmatch(r"\d{4,}", t) and not (re.fullmatch(r"[01]+", t) and (px[0] or not re.fullmatch(r"10+", t))) and not 1400 < int(t) < 2100: t = "{:,}".format(int(t)).replace(",", "\u00a0")
         if cc in ("br", "id", "tr") and re.fullmatch(r"\d{4,}", t) and not (re.fullmatch(r"[01]+", t) and (px[0] or not re.fullmatch(r"10+", t))) and (not 1400 < int(t) < 2100 or px[0] is None and int(t) % 50 == 0): t = "{:,}".format(int(t)).replace(",", ".")
-        if cc in ("id", "tr"): t = re.sub(r"^(\d{1,2}):(\d\d)$", r"\1.\2", t.replace("\x01", "."))
+        if cc == "nl" and re.fullmatch(r"\d{5,}", t) and not re.fullmatch(r"[01]+", t.replace("10000", "2")): t = "{:,}".format(int(t)).replace(",", ".")
+        if cc in ("id", "tr", "nl"): t = re.sub(r"^(\d{1,2}):(\d\d)$", r"\1.\2", t.replace("\x01", "."))
         if cc == "br": t = t.replace("\x01", "."); t = re.sub(r"^(\d{1,2}):(\d\d)$", lambda m: m[1] + "h" + ("" if m[2] == "00" else m[2]), t)
         if cc == "vn": t = re.sub(r"^(\d{1,2}):(\d\d)$", lambda m: m[1] + " giờ" + ("" if m[2] == "00" else " " + m[2] + (" phút" if clk[0] else "")), t)
         if cc == "vn" and re.fullmatch(r"[+−]?\d{5,}", t) and not re.fullmatch(r"[01]+", t.strip("+−").replace("10000", "2")): t = (t[0] if t[0] in "+−" else "") + "{:,}".format(int(t.strip("+−"))).replace(",", "\u00a0")
         if cc == "fr": t = re.sub(r"^(\d{1,2}):(\d\d)$", lambda m: m[1] + "\u00a0h" + ("" if m[2] == "00" else "\u00a0" + m[2]), t)
         if cc == "tr": t = re.sub(r"(?<![\d,.])(\d{1,3})[\u00a0\u202f](?=\d{3}(?!\d))", r"\1.", t)
         if cc == "tr": t = re.sub(r"(?<![\d%])(\d+(?:,\d+)?)[ \u00a0]?%", r"%\1", t)
-        t = re.sub(r"^€(\d+)$", "\\1\u00a0€", t); t = re.sub(r"^(\d+)c$", "\\1\u00a0" + ("ct" if cc in ("de", "at") else "c"), t)
+        if cc == "nl": t = re.sub(r"^€ ?(\d+)$", "€\u00a0\\1", t); t = re.sub(r"(?<![\d,.])(\d{1,3})[\u00a0\u202f](?=\d{3}(?!\d))", r"\1.", t)
+        else: t = re.sub(r"^€(\d+)$", "\\1\u00a0€", t)
+        t = re.sub(r"^(\d+)c$", "\\1\u00a0" + ("ct" if cc in ("de", "at") else "c"), t)
         return w.get(t.strip(), t)
     def svg(v):
         clk[0] = "<circle" in v.group(1)      # a clock face
