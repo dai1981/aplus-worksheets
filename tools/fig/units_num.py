@@ -21,6 +21,7 @@ CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", 
       "ar": {"lang": "es-ar", "subject": "matematica", "o": {"sep": 10000, "th": ".\u2060", "dec": ",", "ov": 1}},
       "id": {"lang": "id", "subject": "matematika", "o": {"cur": "idr", "x10": 1, "sep": 1000, "th": ".\u2060", "dec": ","}},
       "vn": {"lang": "vi", "subject": "toan", "o": {"cur": "vnd", "x10": 1, "mr": 1, "ov": 1, "sep": 10000, "th": "\u00a0", "dec": ","}},
+      "tr": {"lang": "tr", "subject": "matematik", "o": {"cur": "try", "csuf": "kuruş", "x10": 1, "sep": 1000, "th": ".\u2060", "dec": ",", "tsep": ".\u2060", "h24": 1}},
       "th": {"lang": "th", "subject": "math", "o": {"cur": "thb", "sep": 1000, "tsep": ".", "h24": 1}},
       "br": {"lang": "pt", "subject": "matematica", "o": {"cur": "brl", "sep": 1000, "th": ".\u2060", "dec": ","}}}      # 1.000: the word joiner keeps loc() from reading the dot as a decimal point
 UNITS = {}
@@ -3107,6 +3108,185 @@ parabolas|shiftg:sq|graph=par
 vector-operations|vec:add+sub+scal|vec
 dot-product|vec:tip vec:add+sub|vec
 vector-equations-of-lines-and-circles|circ vec:tip|graph=circ
+"""
+UNITS["tr"] = """
+[okul-oncesi]
+ritmik-sayma|nl:hop:lo frame:show:10 nl:int:10|line=hop
+nesne-sayma|frame:show:10 nl:int:10 nl:cmp:10|ten=fr10
+bir-bakista-sayma|frame:show:10 frame:make10 nl:cmp:10|ten=fr10
+butun-ve-parca|bond:10 frame:make10 frame:show:10|bond
+oruntuler|pat:2 pat:3 nl:hop:lo|line=hop
+karsilastirma-ve-siralama|nl:cmp:10 nl:near:10 frame:show:10|ten=fr10
+artma-ve-azalma|frame:add:10 frame:sub:10 bond:10|bond
+paylastirma|arr:div:lo frame:half:20 arr:add|array=mul
+veri-toplama-ve-grafik|data:tally nl:cmp:10 frame:show:10|
+[1-sinif]
+20ye-kadar-sayilar|ten:teen frame:show:20 nl:int:20|ten=b10
+sayilari-karsilastirma|nl:cmp:20 nl:near:20 frame:show:20|ten=b10
+ritmik-sayma|nl:hop:lo nl:hop:10 nl:more:10|line=hop
+oruntuler|pat:2 pat:3 nl:hop:lo|line=hop
+nesne-sayisini-tahmin-etme|nl:near:20 frame:show:20 nl:cmp:20|ten=fr10
+paralarimiz|money:small|
+toplama-islemi|frame:add:10 nl:add:20:p bond:10|ten=fr10
+cikarma-islemi|frame:sub:10 nl:add:20:m bond:20|line=add20
+toplama-ve-cikarma-problemleri|bond:20 frame:sub:10 frame:add:10|bond
+esitlik-ve-islemler-arasi-iliski|bal:eq bond:20|bond
+veri-toplama-ve-nesne-grafigi|data:tally data:pic nl:cmp:20|
+[2-sinif]
+100e-kadar-sayilar|ten:2 nl:cmp:100 nl:near:100|ten=b10
+iki-basamakli-sayilar|ten:2 ten:ex disc:2|ten=b10
+sayilari-karsilastirma-ve-siralama|nl:cmp:100 nl:near:100 ten:2|ten=b10
+ritmik-sayma|nl:hop:lo nl:hop nl:more:10|line=hop
+oruntuler|pat:3 pat:2 nl:hop|line=hop
+nesne-sayisini-tahmin-etme|nl:near:100 nl:round:10 nl:cmp:100|line=round
+butun-yarim-ve-ceyrek|shade:part:lo frame:half:20 shade:share|frac=one
+paralarimiz|money:small money:mid|
+zaman-olcme|clock:h clock:half clock:five|clock
+uzunluk-ve-kutle-olcme|conv:cm:e conv:kg:w nl:cmp:100|units=cm,kg
+toplama-islemi|nl:add:100:p ten:ex disc:3|line=add100
+cikarma-islemi|nl:add:100:m frame:back:20 bar:fewer:100|line=add100
+toplama-ve-cikarma-problemleri|bar:more:100 bar:fewer:100 bar:rest:100|bar=cmp
+carpma-islemi|arr:add arr:mul:lo nl:hop:lo|array=mul
+bolme-islemi|arr:div:lo shade:share nl:hop:lo|array=mul
+esitlik|bal:eq bond:20|bond
+sivi-olcme|conv:L:w nl:cmp:20|
+veri-toplama-ve-grafikler|data:pic data:tally data:bar:1|
+[3-sinif]
+1000e-kadar-sayilar|ten:3 disc:3 nl:near:1000|ten=b10
+sayilari-siralama-ve-yuvarlama|nl:round:10 nl:round:100 nl:cmp:1000|line=round
+ritmik-sayma|nl:hop nl:more:100 nl:seq|line=hop
+tek-ve-cift-sayilar|arr:fac nl:hop:lo frame:dbl|array=mul
+oruntuler|nl:hop pat:3 nl:seq|line=hop
+kesirler|shade:part nl:frac:lo shade:part:lo|frac=one
+saat-okuma|clock:five clock:24 clock:half|clock=read
+zaman-olcu-birimleri|clock:el conv:h:c clock:el|clock=dur
+uzunluk-ve-kutle-olcme|conv:cm:w conv:km+cm+mm:e conv:kg+t:e|units=cm,mm,km,kg,t
+paralarimiz|money:mid money:change money:small|
+toplama-islemi|disc:3:ren nl:add:1000 bar:rest:1000|disc=three
+cikarma-islemi|bar:fewer:1000 nl:add:1000 disc:3|disc=three
+carpma-islemi|arr:mul bar:times nl:hop|array
+bolme-islemi|arr:div nl:hop:lo bar:times|array=mul
+dort-islem-problemleri|bar:times bar:rest:1000 bar:more:1000|bar
+esitlik|bal:eq arr:add|
+sivi-olcme|conv:L:w conv:L:c|units=L
+veri-toplama-ve-nokta-grafigi|data:tally data:pic data:bar:1|
+[4-sinif]
+alti-basamakli-sayilar|disc:5 nl:near:10000 disc:4|disc=four
+basamak-ve-boluk|disc:5 disc:5:ren shift:mul:w|disc=four
+siralama-ve-yuvarlama|nl:round:10 nl:round:100 nl:near:10000|line=round
+ritmik-sayma|nl:more:1000 nl:seq nl:hop|line=hop
+oruntuler|nl:seq nl:hop nl:seq:geo|line=hop
+kesir-cesitleri|nl:mixed shade:part nl:frac|frac=one
+denk-kesirler|shade:eq nl:frac|frac=cmp
+kesirleri-karsilastirma|nl:frac shade:eq shade:part|frac=cmp
+bir-coklugun-kesri|nl:ofn bar:frac:whole bar:frac:part|bar=frac
+kesirlerle-toplama-ve-cikarma|shade:add shade:mulw nl:mixed|frac=add
+uzunluk-ve-kutle-donusumleri|conv:km+cm+mm:c conv:kg+t:c shift:convS+convB|units=km,cm,mm,kg,t
+zihinden-toplama-ve-cikarma|nl:add:1000 nl:more:100 bar:rest:1000|line=add100
+dort-basamakli-toplama-ve-cikarma|disc:4:ren bar:rest:1000 bar:fewer:1000|disc=four
+carpma-ve-bolmede-tahmin|nl:round:10 nl:round:100 shift:mul:w|line=round
+zihinden-carpma-ve-bolme|shift:mul:w shift:div:w arr:mul|slide
+carpma-ve-bolme|arr:mul arr:div bar:times|array=big
+dort-islem-problemleri|bar:times bar:rest:1000 bar:frac:whole|bar
+esitlik-ve-esit-degildir|bal:eq arr:mul|
+imkansiz-olabilir-kesin|nl:likely:3 shade:prob nl:likely:w|chance
+veri-toplama-ve-grafikler|data:bar:2 data:pic data:tally|
+[5-sinif]
+buyuk-sayilar|disc:5 shift:mul:w nl:round:1000|slide
+dogal-sayilarla-problemler|bar:times bar:rest:1000 bar:more:1000|bar
+kesirler|shade:eq nl:mixed nl:frac|frac=one,cmp
+ondalik-gosterim|disc:dec nl:dec disc:dec3|disc=dec
+yuzdeler|pct:p ratio:pct pct:f|pct=grid,of
+farkli-gosterimleri-karsilastirma|pct:f pct:d nl:fdp|pct=grid
+veri-ve-grafikler|data:bar:2 data:pie data:bar:1|
+esitlik-ve-islem-ozellikleri|bal:eq bal:one arr:mul|array=mul
+islem-onceligi|arr:sq bal:eq bar:times|array=mul
+oruntuler|nl:seq nl:nth nl:seq:geo|line=hop
+olasilik|shade:prob nl:likely:w nl:likely|chance
+[6-sinif]
+carpanlar-ve-katlar|arr:fac nl:hop nl:lcm|array=mul
+bolunebilme-kurallari|nl:hop arr:fac arr:div|line=hop
+asal-sayilar-ve-asal-carpanlar|arr:fac nl:hop arr:sq|array=mul
+ortak-bolenler-ve-ortak-katlar|nl:lcm arr:fac nl:hop|line=hop
+ondalik-gosterimde-basamak-degeri|disc:dec3 nl:roundd:1 nl:roundd:01|disc=dec
+kesir-ve-bolme-iliskisi|shade:share nl:mixed nl:fdp|frac=one
+kesirlerle-islemler|fxf shade:addu shade:divu|frac=mul,add
+ondalik-gosterimlerle-islemler|shift:mul+div nl:dec disc:dec:ren|slide
+yuzde-problemleri|ratio:pct ratio:whole pct:p|pct=of,chg
+uzunluk-olcme|conv:km+cm+mm:c shift:convS+convB conv:km+cm+kg:r|units=km,cm,mm
+cebirsel-ifadeler|bal:one nl:nth bar:times|bar=unit
+oruntuler-ve-cebirsel-ifadeler|nl:nth nl:seq|line=hop
+veri-analizi|data:mean data:median data:bar:2|data=mean
+deneysel-olasilik|shade:prob nl:likely shade:prob:pct|chance
+[7-sinif]
+tam-sayilar-ve-rasyonel-sayilar|nl:neg nl:nfrac nl:abs|line=neg
+rasyonel-sayilarin-ondalik-gosterimi|nl:fdp pct:d nl:nfrac|pct=grid
+rasyonel-sayilari-karsilastirma-ve-siralama|nl:nfrac nl:opp nl:frac|line=neg
+rasyonel-sayilarla-toplama-ve-cikarma|nl:add:neg nl:subn shade:addu|line=neg
+rasyonel-sayilarla-carpma-ve-bolme|nl:mulneg fxf shade:divu|frac=mul
+rasyonel-sayi-problemleri|nl:temp nl:ofn nl:add:neg|bar=frac
+oran|ratio:rec bar:ratio ratio:rate|ratio
+oranti|ratio:rec ratio:scale ratio:whole|ratio
+dogru-oranti-problemleri|ratio:rec ratio:pct rate:dt+prop|ratio
+cebirsel-ifadelerle-islemler|tiles:exp nl:nth|tiles=exp
+birinci-dereceden-bir-bilinmeyenli-denklemler|bal:two bal:both bal:one|bal
+birinci-dereceden-bir-bilinmeyenli-esitsizlikler|ineq ineq:solve|
+denklem-ve-esitsizlik-problemleri|bal:two bar:times ineq:solve|bal
+veri-analizi-ve-ortalama-mutlak-sapma|data:mean data:median|data=mean
+teorik-olasilik-ve-tumleyen-olay|shade:prob nl:likely shade:prob:pct|chance
+ayrik-ve-ayrik-olmayan-olaylar|venn:lo shade:prob|venn
+[8-sinif]
+uslu-ifadeler|arr:sq nl:seq:geo shift:mul|slide
+uslu-ifadelerle-islemler|nl:seq:geo arr:sq shift:sci|slide
+bilimsel-gosterim|shift:sci shift:mul+div|slide
+karekoklu-ifadeler|nl:root arr:sq nl:irr|
+rasyonel-ve-irrasyonel-sayilar|nl:irr nl:root nl:fdp|
+gercek-sayilar-ve-sayi-araliklari|ineq nl:irr nl:nfrac|
+dogrusal-iliskiler-ve-fonksiyonlar|rate:prop+dt nl:nth line:si|graph=line
+iki-dogrusal-fonksiyonun-durumu|line:par sys line:si|graph=sys
+dogrusal-fonksiyon-problemleri-ve-algoritma|rate:dt+prop sys line:si|graph=sys,line
+veri-analizi-ve-yorumlama|data:median data:q1 data:mean|data=dots,mean
+olasilik-yaklasimlari|shade:prob nl:likely shade:prob:pct|chance
+[9-sinif]
+uslu-ifadeler|nl:seq:geo arr:sq shift:sci|slide
+koklu-ifadeler|nl:root nl:irr arr:sq|
+gercek-sayi-araliklari|ineq ineq:solve nl:abs|
+sayi-kumeleri|venn:lo venn|venn
+dogrusal-fonksiyonlar|line:si line:par rate:prop|graph=line
+mutlak-deger-fonksiyonu|shiftg:abs nl:abs|graph=shift
+dogrusal-denklem-ve-esitsizlik-problemleri|ineq:solve bal:both sys|bal
+tek-nicel-degiskenli-veri|data:median data:q1 data:q3 data:mean|data=dots,mean
+deneysel-ve-teorik-olasilik|shade:prob nl:likely shade:prob:pct|chance
+[10-sinif]
+asal-carpanlar-ve-bolenler|arr:fac nl:seq:geo arr:sq|array=mul
+ebob-ve-ekok|nl:lcm arr:fac|line=hop
+bolunebilme-ve-kalan|nl:hop arr:div|line=hop
+karesel-fonksiyon|shiftg:sq|graph=par
+karekok-ve-rasyonel-fonksiyonlar|shiftg:root nl:root|graph=shift
+fonksiyonlarla-denklem-ve-esitsizlik-problemleri|tiles:fac shiftg:sq sys|graph=par
+dogrunun-analitik-incelenmesi|line:si line:par sys|graph=line
+kosullu-olasilik|venn shade:prob|venn
+[11-sinif]
+iki-nicel-degiskenli-veri|data:fit|data=fit
+trigonometrik-fonksiyonlar|uc:val uc:rad|uc
+trigonometrik-fonksiyonlarin-grafikleri|sine uc:val|graph=sine
+trigonometrik-denklemler|uc:val sine|uc
+ustel-fonksiyon|expo nl:seq:geo shiftg:exp|graph=exp
+logaritma|nl:log nl:seq:geo|graph=exp
+logaritmik-fonksiyon|nl:log expo|graph=exp
+ustel-ve-logaritmik-denklemler|nl:log expo|graph=exp
+fonksiyonlarda-dort-islem|line:si shiftg:sq|graph=line,par
+[12-sinif]
+aritmetik-diziler|nl:nth nl:seq|line=hop
+geometrik-diziler|nl:seq:geo nl:log|graph=exp
+diziler-ve-fonksiyonlar|nl:nth nl:seq:geo rate:prop|line=hop
+polinomlar|tiles:exp nl:nth|tiles=exp
+polinom-ve-rasyonel-denklemler|tiles:fac tiles:sq|graph=par
+turevin-tanimi|tan|calc=tan
+turev-kurallari|tan|calc=tan
+turevin-geometrik-yorumu|tan line:si|calc=tan
+turevin-uygulamalari|tan shiftg:sq|calc=tan
+hazir-veriler-uzerinde-calisma|data:bar:2 data:pie data:mean|data=mean
 """
 UNITS["th"] = """
 [prathom-1]
