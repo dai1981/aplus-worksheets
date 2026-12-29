@@ -51,7 +51,7 @@ B.order=function(d){var a=d.i.slice(),k=Math.min(d.n||5,a.length),i;if(a.length>
 /* ---- what happens: up, the same or down */
 B.ud=function(d){var c=pick(d.c),r=c[1],k=r.length,v={u:1,s:0,d:-1},ans=r.map(function(x){return v[x[1]]});
  function Y(i){return 240/k*(i+.5)}
- return{q:c[0]+(/[.?!:>]$/.test(c[0])?" ":". ")+(d.q||m("sUd")),a:"✓",s:{v:r.map(function(){return 9})},ans:{v:ans},ok:function(s){return s.v.join()===ans.join()},ex:c[2],h:function(){return[]},hint:d.h||m("hiUd"),
+ return{q:c[0]+(/[.?!:>\u0e00-\u0e7f]$/.test(c[0])?" ":". ")+(d.q||m("sUd")),a:"✓",s:{v:r.map(function(){return 9})},ans:{v:ans},ok:function(s){return s.v.join()===ans.join()},ex:c[2],h:function(){return[]},hint:d.h||m("hiUd"),
   tap:function(s,k){k=k.split("_");s.v[+k[0]]=+k[1]},sol:ans.map(function(x,i){return i+"_"+x}),
   draw:function(s,e){return r.map(function(x,i){var y=Y(i),o=rc(4,y-240/k/2+4,352,240/k-8,"#fff","#d8d0c0",2,12)+wl(16,y,x[0],186,240/k-14,INK,17);[1,0,-1].forEach(function(z,j){var on=s.v[i]===z,c=on?(e?GRN:ORG):"#eee9df",f=on?"#fff":"#5b5249",X0=212+j*48;o+=tap(i+"_"+z,rc(X0,y-21,42,42,c,on?c:"#c9c2b4",2,10)+(z?pg([[X0+21,y-11*z],[X0+10,y+8*z],[X0+32,y+8*z]],f,f,1):ln([X0+11,y-5],[X0+31,y-5],f,4)+ln([X0+11,y+5],[X0+31,y+5],f,4)),x[0]+" "+(z>0?"↑":z<0?"↓":"="),on)});return o}).join("")}}};
 
@@ -109,7 +109,7 @@ B.web=function(d){var E=d.e.split(" ").map(function(l){return l.split(">")}),K=O
  if(w==="eats"){do k=pick(K);while(!eat(k).length);t=eat(k);q=m("wEats",d.n[k][0]);ex=m("wEatsEx",d.n[k][0])}else if(w==="food"){do k=pick(K);while(!prey(k).length);t=prey(k);q=m("wFood",d.n[k][0]);ex=m("wFoodEx",d.n[k][0])}
  else if(w==="prod"){t=K.filter(function(z){return!prey(z).length});q=m("wProd");ex=m("wProdEx")}else{t=K.filter(function(z){return!eat(z).length});q=m("wTop");ex=m("wTopEx")}
  t.sort();var nmz=t.map(function(z){return d.n[z][0]}).join(", "),hl=E.filter(function(l){return w==="eats"?l[0]===k:w==="food"?l[1]===k:0}).map(function(l){return l.join(">")});
- return{q:q,a:"✓",s:{v:[]},ans:{v:t},ok:function(s){return s.v.slice().sort().join()===t.join()},ex:ex+" "+nmz+".",h:function(){return[]},hint:m("hiWeb"),tap:function(s,z){var i=s.v.indexOf(z);if(i<0)s.v.push(z);else s.v.splice(i,1)},sol:t,draw:function(s,e){return web(d,s,e?hl.concat(["-"]):0)}}};
+ return{q:q,a:"✓",s:{v:[]},ans:{v:t},ok:function(s){return s.v.slice().sort().join()===t.join()},ex:ex+" "+nmz+(/[\u0e00-\u0e7f]/.test(nmz)?"":"."),h:function(){return[]},hint:m("hiWeb"),tap:function(s,z){var i=s.v.indexOf(z);if(i<0)s.v.push(z);else s.v.splice(i,1)},sol:t,draw:function(s,e){return web(d,s,e?hl.concat(["-"]):0)}}};
 
 /* pictures used by more than one unit are stored once: d.p_ is the name */
 Object.keys(D).forEach(function(k){var d=D[k],p=d.p_&&(N.p||{})[d.p_];if(p)for(var i in p)if(d[i]==null)d[i]=p[i]});
