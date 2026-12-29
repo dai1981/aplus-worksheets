@@ -1,0 +1,67 @@
+# Polska, matematyka: jednostki bez figury liczbowej ani geometrycznej (podstawa programowa: edukacja matematyczna I-III, matematyka IV-VIII, liceum zakres podstawowy)
+[klasa-1]
+figury-geometryczne | pat:2 pat:3 | parts
+ spot pl_lokomotywa
+ sort Potoczy się po podłodze? | Tak = piłka; rolka papieru; moneta postawiona na sztorc | Nie = klocek; książka; pudełko po butach
+ pick Co ma kształt {g}? | koła = tarcza zegara; plasterek ogórka; denko słoika | prostokąta = drzwi; banknot; ekran telefonu | trójkąta = kawałek pizzy; znak „ustąp pierwszeństwa”; żagiel łódki
+ fm Układasz osobne trójkąty z patyczków. Ile patyczków potrzebujesz na {a} [trójkąt/trójkąty/trójkątów]? | a = 1..5/1 | x = patyczki; 0; 20; 1; | f = 3*a | k = na 1 trójkąt: 3 patyczki | e = Licz co 3: wychodzi {x}.
+ order Od najmniejszej liczby boków do największej. | koło > trójkąt > kwadrat > pięciokąt
+[klasa-2]
+figury-geometryczne | | parts
+ spot pl_polka
+ sort Figura płaska czy bryła? | Płaska = koło; trójkąt; kwadrat | Bryła, można ją wziąć do ręki = kula; walec; sześcian
+ pick Co ma kształt {g}? | walca = puszka kukurydzy; świeca; wałek do ciasta bez rączek | kuli = pomarańcza; szklana kulka; piłka | prostopadłościanu = cegła; pudełko zapałek; szafa
+ fm Kwadratowa serwetka ma bok {a} cm. Ile centymetrów tasiemki obszyje ją dookoła? | a = 5..20/1 | x = obwód; 0; 100; 1; cm | f = 4*a | k = cztery równe boki | e = {a} + {a} + {a} + {a} = {x} cm.
+ fm Prostokątna ramka ma boki {a} cm i {b} cm. Jaki ma obwód? | a = 10..20/2 | b = 5..9/1 | x = obwód; 0; 80; 1; cm | f = 2*(a+b) | k = dwa dłuższe i dwa krótsze boki | e = {a} + {b} + {a} + {b} = {x} cm.
+ tree Czy bryła się toczy? | Czy ma dwa płaskie koła? | Czy wszystkie ściany to kwadraty? | walec; kula; sześcian; pudełko
+[klasa-4]
+system-rzymski | nl:round:100 | tree
+ spot pl_ratusz
+ line W którym wierszu jest błąd? => 9 = IX ¶ 14 = XIV ¶ *40 = XXXX ¶ 90 = XC ! Ten sam znak stoi obok siebie najwyżej trzy razy. 40 to XL, czyli 50 − 10. | W którym wierszu jest błąd? => 6 = VI ¶ *49 = IL ¶ 51 = LI ¶ 60 = LX ! Rozbij liczbę na dziesiątki i jedności: 40 = XL, 9 = IX, razem XLIX. | W którym wierszu jest błąd? => 100 = C ¶ 400 = CD ¶ 900 = CM ¶ *1000 = DD ! Znak D nigdy się nie powtarza. 1000 to M. | W którym wierszu jest błąd? => 19 = XIX ¶ 27 = XXVII ¶ *34 = XXXVI ¶ 45 = XLV ! XXXVI to 36. Liczba 34 to XXXIV.
+ order Ustaw od najmniejszej do największej. | XIX > XL > LX > XC > CD
+ fm Rok {a}. Który to wiek? | a = 1025,1364,1410,1569,1683,1791,1918 | x = wiek; 1; 21; 1; | f = Math.floor((a-1)/100)+1 | k = policz pełne setki i dodaj 1 | e = Odetnij dwie ostatnie cyfry i dodaj 1: wiek numer {x}.
+ pick Które zapisy oznaczają {g}? | liczbę mniejszą niż 10 = IV; IX; VIII | liczbę większą niż 50 = LX; XC; LIV | liczbę między 10 a 50 = XL; XXIX; XLIX
+ tree Czy mniejszy znak stoi przed większym? | Czy to jedna z par IV, IX, XL, XC, CD, CM? | Czy ten sam znak stoi obok siebie więcej niż 3 razy? | odejmij mniejszy od większego; zapis jest błędny; zapis jest błędny; dodaj wartości znaków
+kolejnosc-wykonywania-dzialan | | tree
+ fm Policz: {a} + {b} × {c} | a = 5..30/1 | b = 2..9/1 | c = 2..7/1 | x = wynik; 0; 100; 1; | f = a+b*c | k = najpierw {b} × {c} | e = {b} × {c} = {b*c}, a potem {a} + {b*c} = {x}.
+ fm Policz: ({a} + {b}) × {c} | a = 1..9/1 | b = 2..6/1 | c = 2..6/1 | x = wynik; 0; 100; 1; | f = (a+b)*c | k = nawias ma pierwszeństwo | e = W nawiasie jest {a+b}. Potem {a+b} × {c} = {x}.
+ fm Policz: {a} − {b} + {c} | a = 25..50/1 | b = 5..20/1 | c = 2..15/1 | x = wynik; 0; 70; 1; | f = a-b+c | k = od lewej do prawej | e = Najpierw {a} − {b} = {a-b}, potem {a-b} + {c} = {x}.
+ fm Bilet kosztuje {a} zł, a zeszyt z zadaniami {b} zł. Ile zapłacisz za {c} bilety i jeden zeszyt? | a = 4..12/1 | b = 5..15/1 | c = 2..4/1 | x = razem; 0; 70; 1; zł | f = a*c+b | k = {c} × {a} + {b} | e = Bilety: {a*c} zł. Razem z zeszytem: {x} zł.
+ line W którym wierszu jest błąd? => 8 + 2 · 7 ¶ *= 10 · 7 ¶ = 70 ! Mnożenie wykonujemy przed dodawaniem: 2 · 7 = 14, więc wynik to 22. | W którym wierszu jest błąd? => 36 : 4 · 3 ¶ *= 36 : 12 ¶ = 3 ! Mnożenie i dzielenie są równorzędne, więc od lewej: 9 · 3 = 27. | W którym wierszu jest błąd? => 50 − (20 − 5) ¶ *= 50 − 20 − 5 ¶ = 25 ! Najpierw nawias: 20 − 5 = 15, a 50 − 15 = 35. | W którym wierszu jest błąd? => 3 · (4 + 5) − 7 ¶ = 3 · 9 − 7 ¶ *= 3 · 2 ¶ = 6 ! Najpierw 3 · 9 = 27, potem 27 − 7 = 20.
+ order W tej kolejności liczysz 60 − 2 · (3 + 4). | 3 + 4 w nawiasie > mnożenie przez 2 > odejmowanie od 60
+ tree Czy jest nawias? | Czy w nawiasie jest więcej niż jedno działanie? | Czy jest mnożenie lub dzielenie obok dodawania lub odejmowania? | w nawiasie te same zasady; najpierw policz nawias; najpierw · i :, potem + i −; po prostu od lewej do prawej
+[klasa-8]
+ostroslupy | | parts
+ spot pl_ostroslup
+ fm Ostrosłup ma w podstawie {a}-kąt. Ile ma krawędzi? | a = 4..9/1 | x = krawędzie; 0; 20; 1; | f = 2*a | k = krawędzie podstawy i tyle samo bocznych | e = {a} w podstawie + {a} bocznych = {x}.
+ fm Pole podstawy ostrosłupa wynosi {a} cm², a wysokość {b} cm. Oblicz objętość. | a = 12..36/6 | b = 3..9/3 | x = objętość; 0; 120; 1; cm³ | f = a*b/3 | k = jedna trzecia objętości graniastosłupa | e = ⅓ × {a} × {b} = {x} cm³.
+ fm Graniastosłup i ostrosłup mają tę samą podstawę i tę samą wysokość. Do graniastosłupa wchodzi {a} ml wody. Ile wejdzie do ostrosłupa? | a = 60..300/30 | x = woda; 0; 120; 5; ml | f = a/3 | k = ostrosłup napełniasz trzy razy | e = {a} ÷ 3 = {x} ml.
+ fm Ostrosłup prawidłowy czworokątny: krawędź podstawy 6 cm, wysokość ściany bocznej {b} cm. Ile wynosi pole wszystkich ścian bocznych? | b = 4..10/1 | x = pole; 0; 140; 1; cm² | f = 4*6*b/2 | k = 4 trójkąty o podstawie 6 i wysokości {b} | e = 4 × (6 × {b} ÷ 2) = {x} cm².
+ line W którym wierszu jest błąd? => a = 10 cm, H = 12 cm ¶ połowa boku: 5 cm ¶ h² = 5² + 12² ¶ *h = 17 cm ! 25 + 144 = 169, więc h = 13 cm. Nie dodajemy samych boków. | W którym wierszu jest błąd? => a = 6 cm, H = 5 cm ¶ Pp = 36 cm² ¶ *V = 36 · 5 = 180 cm³ ! W ostrosłupie mnożymy jeszcze przez jedną trzecią: V = 60 cm³.
+ sort Do czego jest potrzebna? | Wysokość ostrosłupa H = objętość; odległość czubka od podstawy | Wysokość ściany h = pole ściany bocznej; pole powierzchni całkowitej
+[liceum-1]
+trygonometria-w-trojkacie-prostokatnym | | parts
+ spot pl_trojkat
+ pick Który ułamek opisuje {g}? | sin α = bok naprzeciw : najdłuższy bok; 3 : 5, gdy boki 3, 4, 5 i α leży naprzeciw 3; cos (90° − α) | cos α = bok przy kącie : najdłuższy bok; 4 : 5, gdy boki 3, 4, 5 i α leży naprzeciw 3; sin (90° − α) | tg α = bok naprzeciw : bok przy kącie; sin α : cos α; 3 : 4, gdy boki 3, 4, 5 i α leży naprzeciw 3
+ tree Czy znasz lub szukasz przeciwprostokątnej? | Czy drugi bok leży naprzeciw kąta? | Czy chodzi o dwie przyprostokątne? | sinus; cosinus; tangens; najpierw policz drugi kąt
+ fm Podjazd dla wózków wznosi się o {a} cm na odcinku {b} cm w poziomie. Ile wynosi tangens kąta nachylenia? | a = 5..15/5 | b = 100,200 | x = tangens; 0; 0.2; 0.005; | f = a/b | k = naprzeciw: {a}; przy kącie: {b} | e = {a} ÷ {b} = {x}.
+ fm Lina kolejki ma {a} m i tworzy z poziomem kąt 30°. O ile metrów wznosi się wagonik? (sin 30° = 0,5) | a = 100..600/50 | x = wysokość; 0; 350; 5; m | f = a/2 | k = wysokość = {a} × sin 30° | e = {a} × 0,5 = {x} m.
+ line W którym wierszu jest błąd? => α ostry, sin α = 3/5 ¶ cos² α = 1 − 9/25 ¶ cos² α = 16/25 ¶ *cos α = 8/5 ! Trzeba wyciągnąć pierwiastek: cos α = 4/5. Cosinus kąta ostrego jest zawsze mniejszy od 1.
+ order Rosnąco: od najmniejszej wartości. | sin 0° > sin 30° > sin 45° > sin 60° > sin 90°
+[liceum-2]
+wielomiany | nl:nth | tree
+ spot pl_wielomian
+ fm Oblicz resztę z dzielenia W(x) = x³ − {a}x + {b} przez x − 2. | a = 1..5/1 | b = 1..9/1 | x = reszta; -5; 20; 1; | f = 8-2*a+b | k = reszta to W(2) | e = W(2) = 8 − {2*a} + {b} = {x}.
+ fm Stopień W(x) wynosi {a}, a stopień P(x) wynosi {b}. Jaki stopień ma iloczyn W(x) · P(x)? | a = 1..6/1 | b = 1..5/1 | x = stopień; 0; 12; 1; | f = a+b | k = przy mnożeniu potęg dodajemy wykładniki | e = {a} + {b} = {x}.
+ line W którym wierszu jest błąd? => x³ = 9x ¶ *x² = 9 ¶ x = 3 lub x = −3 ! Po podzieleniu przez x ginie rozwiązanie x = 0. Lepiej: x³ − 9x = 0, czyli x(x − 3)(x + 3) = 0. | W którym wierszu jest błąd? => x³ − 2x² − 9x + 18 = 0 ¶ x²(x − 2) − 9(x − 2) = 0 ¶ (x − 2)(x² − 9) = 0 ¶ *x = 2 lub x = 9 ! Z x² − 9 = 0 mamy x = 3 lub x = −3. | W którym wierszu jest błąd? => W(x) dzielimy przez x + 1 ¶ *reszta to W(1) ¶ W(1) = 4 ! x + 1 = x − (−1), więc reszta to W(−1).
+ pick Dla których x wyrażenie {g} ma wartość 0? | x(x − 3)(x + 1) = 0; 3; −1 | (x − 2)(x² − 16) = 2; 4; −4 | (x + 5)(x − 1)² = −5; 1
+ tree Czy po jednej stronie jest zero? | Czy każdy wyraz ma czynnik x? | Czy da się wszystko przenieść na lewo? | wyłącz x przed nawias; grupuj wyrazy lub szukaj pierwiastka; przenieś i zacznij od nowa; uprość najpierw obie strony
+[liceum-4]
+kombinatoryka | arr:mul | tree
+ spot pl_obiad
+ fm Kod do roweru ma {a} [cyfrę/cyfry/cyfr], każda od 0 do 9. Ile zer ma liczba wszystkich kodów po jedynce? | a = 2..6/1 | x = zera; 0; 8; 1; | f = a | k = na każdym miejscu 10 możliwości | e = Mnożymy 10 przez siebie {a} [raz/razy/razy], więc zer jest {x}.
+ fm W klasie jest {a} osób. Na ile sposobów można wybrać dwuosobową delegację? | a = 5..12/1 | x = pary; 0; 80; 1; | f = a*(a-1)/2 | k = pierwsza osoba: {a}; druga: {a-1}; kolejność nie gra roli | e = {a} × {a-1} ÷ 2 = {x}.
+ fm Ile liczb dwucyfrowych o różnych cyfrach ułożysz z {a} różnych cyfr, wśród których nie ma zera? | a = 3..9/1 | x = liczby; 0; 80; 1; | f = a*(a-1) | k = dziesiątki: {a} możliwości; jedności: o jedną mniej | e = {a} × {a-1} = {x}.
+ sort Czy kolejność ma znaczenie? | Ma = PIN do telefonu; podium w biegu; przewodniczący i zastępca | Nie ma = trzy smaki w kubku sałatki; para do dyżuru; sześć liczb w Lotto
+ line W którym wierszu jest błąd? => liczby trzycyfrowe z cyfr 0, 1, 2, 3, bez powtórzeń ¶ *setki: 4 możliwości ¶ dziesiątki: 3, jedności: 2 ¶ razem 4 · 3 · 2 = 24 ! Na początku nie może stać 0, więc setki to 3 możliwości. Dobry wynik: 3 · 3 · 2 = 18.
+ tree Czy wybierasz etapami (i jeszcze, i jeszcze)? | Czy kolejność wyboru ma znaczenie? | Czy przypadki się wykluczają (albo, albo)? | mnóż możliwości; pomnóż i podziel przez liczbę ustawień; dodaj możliwości; narysuj drzewko i policz końce

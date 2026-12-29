@@ -1,0 +1,415 @@
+{
+ "w": "pl-mth",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "uk",
+  "num": "pl",
+  "cur": "pln",
+  "csuf": "gr",
+  "x10": 1,
+  "sep": 10000,
+  "th": " ",
+  "dec": ",",
+  "h24": 1
+ },
+ "u": {
+  "system-rzymski": {
+   "q": [
+    "s:0",
+    "nl:round:100",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4",
+    "s:5"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "pl_ratusz"
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "W którym wierszu jest błąd?",
+       [
+        "9 = IX",
+        "14 = XIV",
+        "40 = XXXX",
+        "90 = XC"
+       ],
+       2,
+       "Ten sam znak stoi obok siebie najwyżej trzy razy. 40 to XL, czyli 50 − 10."
+      ],
+      [
+       "W którym wierszu jest błąd?",
+       [
+        "6 = VI",
+        "49 = IL",
+        "51 = LI",
+        "60 = LX"
+       ],
+       1,
+       "Rozbij liczbę na dziesiątki i jedności: 40 = XL, 9 = IX, razem XLIX."
+      ],
+      [
+       "W którym wierszu jest błąd?",
+       [
+        "100 = C",
+        "400 = CD",
+        "900 = CM",
+        "1000 = DD"
+       ],
+       3,
+       "Znak D nigdy się nie powtarza. 1000 to M."
+      ],
+      [
+       "W którym wierszu jest błąd?",
+       [
+        "19 = XIX",
+        "27 = XXVII",
+        "34 = XXXVI",
+        "45 = XLV"
+       ],
+       2,
+       "XXXVI to 36. Liczba 34 to XXXIV."
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Ustaw od najmniejszej do największej.",
+     "i": [
+      "XIX",
+      "XL",
+      "LX",
+      "XC",
+      "CD"
+     ]
+    },
+    {
+     "k": "fm",
+     "q": "Rok {a}. Który to wiek?",
+     "v": {
+      "a": [
+       1025,
+       1364,
+       1410,
+       1569,
+       1683,
+       1791,
+       1918
+      ]
+     },
+     "x": [
+      "wiek",
+      1,
+      21,
+      1,
+      ""
+     ],
+     "f": "Math.floor((a-1)/100)+1",
+     "k2": [
+      "policz pełne setki i dodaj 1"
+     ],
+     "e": "Odetnij dwie ostatnie cyfry i dodaj 1: wiek numer {x}."
+    },
+    {
+     "k": "pick",
+     "q": "Które zapisy oznaczają {g}?",
+     "g": {
+      "liczbę mniejszą niż 10": [
+       "IV",
+       "IX",
+       "VIII"
+      ],
+      "liczbę większą niż 50": [
+       "LX",
+       "XC",
+       "LIV"
+      ],
+      "liczbę między 10 a 50": [
+       "XL",
+       "XXIX",
+       "XLIX"
+      ]
+     }
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Czy mniejszy znak stoi przed większym?",
+      "Czy to jedna z par IV, IX, XL, XC, CD, CM?",
+      "Czy ten sam znak stoi obok siebie więcej niż 3 razy?"
+     ],
+     "i": [
+      "odejmij mniejszy od większego",
+      "zapis jest błędny",
+      "zapis jest błędny",
+      "dodaj wartości znaków"
+     ]
+    }
+   ]
+  },
+  "kolejnosc-wykonywania-dzialan": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3",
+    "s:4",
+    "s:5",
+    "s:6"
+   ],
+   "lab": "tree",
+   "d": [
+    {
+     "k": "fm",
+     "q": "Policz: {a} + {b} × {c}",
+     "v": {
+      "a": [
+       5,
+       30,
+       1
+      ],
+      "b": [
+       2,
+       9,
+       1
+      ],
+      "c": [
+       2,
+       7,
+       1
+      ]
+     },
+     "x": [
+      "wynik",
+      0,
+      100,
+      1,
+      ""
+     ],
+     "f": "a+b*c",
+     "k2": [
+      "najpierw {b} × {c}"
+     ],
+     "e": "{b} × {c} = {b*c}, a potem {a} + {b*c} = {x}."
+    },
+    {
+     "k": "fm",
+     "q": "Policz: ({a} + {b}) × {c}",
+     "v": {
+      "a": [
+       1,
+       9,
+       1
+      ],
+      "b": [
+       2,
+       6,
+       1
+      ],
+      "c": [
+       2,
+       6,
+       1
+      ]
+     },
+     "x": [
+      "wynik",
+      0,
+      100,
+      1,
+      ""
+     ],
+     "f": "(a+b)*c",
+     "k2": [
+      "nawias ma pierwszeństwo"
+     ],
+     "e": "W nawiasie jest {a+b}. Potem {a+b} × {c} = {x}."
+    },
+    {
+     "k": "fm",
+     "q": "Policz: {a} − {b} + {c}",
+     "v": {
+      "a": [
+       25,
+       50,
+       1
+      ],
+      "b": [
+       5,
+       20,
+       1
+      ],
+      "c": [
+       2,
+       15,
+       1
+      ]
+     },
+     "x": [
+      "wynik",
+      0,
+      70,
+      1,
+      ""
+     ],
+     "f": "a-b+c",
+     "k2": [
+      "od lewej do prawej"
+     ],
+     "e": "Najpierw {a} − {b} = {a-b}, potem {a-b} + {c} = {x}."
+    },
+    {
+     "k": "fm",
+     "q": "Bilet kosztuje {a} zł, a zeszyt z zadaniami {b} zł. Ile zapłacisz za {c} bilety i jeden zeszyt?",
+     "v": {
+      "a": [
+       4,
+       12,
+       1
+      ],
+      "b": [
+       5,
+       15,
+       1
+      ],
+      "c": [
+       2,
+       4,
+       1
+      ]
+     },
+     "x": [
+      "razem",
+      0,
+      70,
+      1,
+      "zł"
+     ],
+     "f": "a*c+b",
+     "k2": [
+      "{c} × {a} + {b}"
+     ],
+     "e": "Bilety: {a*c} zł. Razem z zeszytem: {x} zł."
+    },
+    {
+     "k": "line",
+     "c": [
+      [
+       "W którym wierszu jest błąd?",
+       [
+        "8 + 2 · 7",
+        "= 10 · 7",
+        "= 70"
+       ],
+       1,
+       "Mnożenie wykonujemy przed dodawaniem: 2 · 7 = 14, więc wynik to 22."
+      ],
+      [
+       "W którym wierszu jest błąd?",
+       [
+        "36 : 4 · 3",
+        "= 36 : 12",
+        "= 3"
+       ],
+       1,
+       "Mnożenie i dzielenie są równorzędne, więc od lewej: 9 · 3 = 27."
+      ],
+      [
+       "W którym wierszu jest błąd?",
+       [
+        "50 − (20 − 5)",
+        "= 50 − 20 − 5",
+        "= 25"
+       ],
+       1,
+       "Najpierw nawias: 20 − 5 = 15, a 50 − 15 = 35."
+      ],
+      [
+       "W którym wierszu jest błąd?",
+       [
+        "3 · (4 + 5) − 7",
+        "= 3 · 9 − 7",
+        "= 3 · 2",
+        "= 6"
+       ],
+       2,
+       "Najpierw 3 · 9 = 27, potem 27 − 7 = 20."
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "W tej kolejności liczysz 60 − 2 · (3 + 4).",
+     "i": [
+      "3 + 4 w nawiasie",
+      "mnożenie przez 2",
+      "odejmowanie od 60"
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Czy jest nawias?",
+      "Czy w nawiasie jest więcej niż jedno działanie?",
+      "Czy jest mnożenie lub dzielenie obok dodawania lub odejmowania?"
+     ],
+     "i": [
+      "w nawiasie te same zasady",
+      "najpierw policz nawias",
+      "najpierw · i :, potem + i −",
+      "po prostu od lewej do prawej"
+     ]
+    }
+   ]
+  }
+ },
+ "p": {
+  "pl_ratusz": {
+   "t": "Zegar na wieży ratusza",
+   "b": "<rect x='0' y='0' width='360' height='240' rx='0' fill='#e3f0f8' stroke='#2b3a33' stroke-width='0'/><rect x='76' y='22' width='208' height='218' rx='0' fill='#d08a63' stroke='#2b3a33' stroke-width='2.6'/><ellipse cx='180' cy='126' rx='98' ry='98' fill='#fffdf5' stroke='#2b3a33' stroke-width='4'/><text x='180.0' y='48.0' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>XII</text><text x='219.0' y='58.450018504813784' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>I</text><text x='247.54998149518622' y='87.0' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>II</text><text x='258.0' y='126.0' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>III</text><text x='219.0' y='193.54998149518622' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>V</text><text x='141.00000000000003' y='193.54998149518622' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>VII</text><text x='112.45001850481381' y='165.00000000000003' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>VIII</text><text x='112.45001850481378' y='87.0' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>X</text><line x1='180' y1='126' x2='180' y2='74' stroke='#2b3a33' stroke-width='4' stroke-linecap='round' /><line x1='180' y1='126' x2='208' y2='142' stroke='#2b3a33' stroke-width='6' stroke-linecap='round' /><ellipse cx='180' cy='126' rx='6' ry='6' fill='#2b3a33' stroke='#2b3a33' stroke-width='0'/>",
+   "p": [
+    [
+     "iv",
+     "IV = 5 − 1",
+     "I stoi przed V, więc odejmujemy",
+     "<ellipse cx='248' cy='165' rx='19' ry='16' fill='#f4c95d' stroke='#2b3a33' stroke-width='2.4'/><text x='247.54998149518622' y='165.0' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>IV</text>",
+     322,
+     182
+    ],
+    [
+     "vi",
+     "VI = 5 + 1",
+     "I stoi po V, więc dodajemy",
+     "<ellipse cx='180' cy='204' rx='19' ry='15' fill='#9bcf9f' stroke='#2b3a33' stroke-width='2.4'/><text x='180.0' y='204.0' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>VI</text>",
+     322,
+     226
+    ],
+    [
+     "ix",
+     "IX = 10 − 1",
+     "I stoi przed X, więc odejmujemy",
+     "<ellipse cx='102' cy='126' rx='18' ry='15' fill='#f9d3a4' stroke='#2b3a33' stroke-width='2.4'/><text x='102.0' y='126.00000000000001' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>IX</text>",
+     38,
+     126
+    ],
+    [
+     "xi",
+     "XI = 10 + 1",
+     "I stoi po X, więc dodajemy",
+     "<ellipse cx='141' cy='58' rx='18' ry='15' fill='#a9cdec' stroke='#2b3a33' stroke-width='2.4'/><text x='140.99999999999997' y='58.45001850481381' font-size='16' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>XI</text>",
+     38,
+     46
+    ]
+   ]
+  }
+ }
+}

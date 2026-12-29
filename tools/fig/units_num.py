@@ -24,6 +24,7 @@ CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", 
       "tr": {"lang": "tr", "subject": "matematik", "o": {"cur": "try", "csuf": "kuruş", "x10": 1, "sep": 1000, "th": ".\u2060", "dec": ",", "tsep": ".\u2060", "h24": 1}},
       "th": {"lang": "th", "subject": "math", "o": {"cur": "thb", "sep": 1000, "tsep": ".", "h24": 1}},
       "nl": {"lang": "nl", "subject": "rekenen", "o": {"cur": "eur", "csuf": "c", "epre": 1, "x10": 1, "sep": 10000, "th": ".\u2060", "dec": ",", "tsep": ".\u2060", "h24": 1}},
+      "pl": {"lang": "pl", "subject": "matematyka", "o": {"cur": "pln", "csuf": "gr", "x10": 1, "sep": 10000, "th": "\u00a0", "dec": ",", "h24": 1}},
       "br": {"lang": "pt", "subject": "matematica", "o": {"cur": "brl", "sep": 1000, "th": ".\u2060", "dec": ","}}}      # 1.000: the word joiner keeps loc() from reading the dot as a decimal point
 UNITS = {}
 UNITS["us"] = """
@@ -3501,4 +3502,89 @@ goniometrische-functies|uc:rad uc:val sine|graph=sine
 goniometrische-vergelijkingen|uc:val sine|uc
 vectoren-en-hoeken|vec:add+sub+scal vec:tip|vec
 lijnen-en-cirkels|circ circ:o line:par|graph=circ
+"""
+UNITS["pl"] = """
+[klasa-1]
+liczby-do-20|ten:teen frame:show:20 nl:cmp:20|ten=b10,fr10
+dodawanie-i-odejmowanie-do-10|frame:add:10 frame:sub:10 bond:10|bond
+dodawanie-i-odejmowanie-do-20|frame:over:20 frame:back:20 nl:add:20|line=add20
+pieniadze|money:e money:small|
+zegar-i-kalendarz|clock:h clock:h pat:3|clock=read
+mierzenie|conv:cm:e conv:kg:w conv:L:w|units=cm,kg,L
+[klasa-2]
+liczby-do-100|ten:2 nl:near:100 nl:more:10|ten=b10
+dodawanie-i-odejmowanie-do-100|nl:add:100 bar:rest:100 nl:more:10|line=add100
+mnozenie-i-dzielenie|arr:mul:lo arr:add arr:div:lo|array=mul
+zadania-tekstowe|bar:more:100 bar:fewer:100 bar:rest:100|bar=cmp
+pieniadze|money:mid money:e money:change|
+zegar-i-kalendarz|clock:half clock:five clock:el|clock
+mierzenie|conv:cm:w conv:L:w conv:kg:w|units=cm,mm,kg,L
+[klasa-3]
+liczby-do-1000|disc:3 nl:near:1000 ten:3|disc=three
+dodawanie-i-odejmowanie-do-1000|disc:3:ren nl:add:1000 bar:rest:1000|disc=three
+tabliczka-mnozenia|arr:mul nl:hop bar:times|array=mul
+dzielenie|arr:div nl:hop arr:fac|array=mul
+zadania-tekstowe|bar:times bar:more:100 bar:rest:1000|bar=cmp,unit
+pieniadze|money:big money:change money:zl|
+zegar-i-kalendarz|clock:five clock:el clock:24|clock
+mierzenie|nl:temp conv:kg:r conv:km+cm+mm:w|units=km,cm,mm,kg,L
+[klasa-4]
+liczby-naturalne|disc:5 nl:round:1000 nl:near:10000|disc=four
+dzialania-pisemne|disc:4:ren disc:3:ren shift:mul:w|array=big
+ulamki-zwykle|nl:mixed shade:add nl:ofn shade:eq|frac=one,cmp,add
+ulamki-dziesietne|disc:dec nl:dec shift:mul+div|disc=dec
+jednostki-dlugosci-i-masy|shift:convS+convB conv:km+cm+mm:c conv:kg+t:c|units=km,cm,mm,kg
+kalendarz-i-czas|clock:24 clock:el conv:h:c|clock=dur,read
+[klasa-5]
+dzielniki-i-wielokrotnosci|arr:fac nl:lcm nl:hop|array=mul
+dzialania-na-ulamkach-zwyklych|shade:addu shade:subu fxf|frac=add,mul
+ulamki-dziesietne|shift:mul+div disc:dec3 nl:roundd:1|slide
+liczby-calkowite|nl:neg nl:temp nl:add:neg|line=neg
+skala-i-plan|ratio:scale conv:map ratio:rec|ratio=line
+diagramy-i-srednia|data:mean data:bar:2 data:bar:1|data=mean
+[klasa-6]
+dzielenie-ulamkow|shade:divu shade:share nl:ofn|frac=mul
+ulamki-zwykle-i-dziesietne|nl:fdp pct:f nl:frac|pct=grid
+dzialania-na-liczbach-calkowitych|nl:subn nl:mulneg nl:add:neg nl:temp|line=neg
+wyrazenia-algebraiczne|nl:nth tiles:exp bal:one|tiles=exp
+rownania|bal:one bal:two bal:eq|bal
+predkosc-droga-i-czas|rate:dt ratio:rate conv:h:c|ratio=line
+procenty|pct:p ratio:pct pct:f data:pie|pct=grid,of
+[klasa-7]
+potegi|arr:sq nl:seq:geo expo|
+pierwiastki|nl:root arr:sq nl:irr|
+notacja-wykladnicza|shift:sci shift:mul+div|slide
+procenty|ratio:pct ratio:whole pct:p|pct=chg,of
+wyrazenia-algebraiczne|tiles:exp nl:nth tiles:exp|tiles=exp
+rownania|bal:both bal:two bal:one|bal
+proporcjonalnosc|rate:prop+dt ratio:rec bar:ratio|graph=line
+liczby-wymierne-i-rozwiniecia-dziesietne|nl:nfrac nl:fdp nl:roundd:01|line=neg,round
+rownania-w-zadaniach|bar:times bar:ratio bal:two|bar=unit
+[klasa-8]
+prawdopodobienstwo|shade:prob nl:likely shade:prob:pct|chance
+statystyka|data:mean data:median data:pie|data=mean,dots
+procenty-w-praktyce|ratio:whole ratio:pct expo|pct=chg
+przeksztalcanie-wzorow|bal:two rate:dt mom|seesaw
+[liceum-1]
+liczby-rzeczywiste|nl:irr nl:root nl:nfrac|
+logarytmy|nl:log nl:seq:geo expo|graph=exp
+przedzialy-i-wartosc-bezwzgledna|ineq nl:abs ineq:solve nl:opp|line=neg
+wzory-skroconego-mnozenia|tiles:sq tiles:exp|tiles=sq,exp
+rownania-i-nierownosci-liniowe|bal:both ineq:solve ineq|bal
+uklady-rownan|sys sys:show line:si|graph=sys
+wlasnosci-funkcji|shiftg:abs shiftg:root line:si|graph=shift
+[liceum-2]
+przeksztalcenia-wykresow-funkcji|shiftg:abs shiftg:sq shiftg:root|graph=shift
+funkcja-kwadratowa|shiftg:sq tiles:sq|graph=par
+rownania-i-nierownosci-kwadratowe|tiles:fac tiles:sq nl:root|tiles
+wyrazenia-i-rownania-wymierne|shiftg:rec rate:prop|graph=shift
+[liceum-3]
+ciagi-liczbowe|nl:seq nl:nth nl:seq:geo|line=hop
+ciag-arytmetyczny|nl:seq nl:nth line:si|line=hop
+ciag-geometryczny|nl:seq:geo expo ratio:pct|graph=exp
+funkcja-wykladnicza|expo shiftg:exp nl:log|graph=exp
+trygonometria-katy-do-180|uc:val uc:val sine|uc
+[liceum-4]
+statystyka-opisowa|data:mean data:median data:norm|data=mean,dots
+rachunek-prawdopodobienstwa|venn shade:prob nl:likely|chance
 """

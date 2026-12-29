@@ -93,7 +93,8 @@ B.cv=function(d){var c=pick(d.c),p=d.p.slice();p.sm=d.sm;var f=curve(p),mid=(c[1
 /* ---- a value on a scale, found with a formula. d.v: {letter: values or [from, to, step]}, d.x: [name, from, to, step, unit], d.f: formula, d.q / d.e with {letter} and {x} */
 function fval(d){var v={},k;for(k in d.v){var a=d.v[k];v[k]=typeof a[0]==="string"||a.length!==3||a[2]>=a[1]?pick(a):a[0]+rnd(0,Math.round((a[1]-a[0])/a[2]))*a[2];if(typeof v[k]==="number")v[k]=Math.round(v[k]*1e6)/1e6}return v}
 function ev(f,v){var k=Object.keys(v);return Function.apply(null,k.concat("return "+f)).apply(null,k.map(function(q){return v[q]}))}
-function fill(s,v,x){return s.replace(/\{([^{}]+)\}/g,function(_,k){var z=v[k],w,q;if(k==="x")z=x;else if(!/^\w+$/.test(k)){/* a small formula like {2*a} */w={x:x};for(q in v)w[q]=v[q];try{z=ev(k,w)}catch(e){return _}if(typeof z==="number")z=Math.round(z*1e6)/1e6}return typeof z==="number"?n(z):z})}
+function fill(s,v,x){s=fil0(s,v,x);return N.t.pl3?H.pl3(s).replace(/ × /g," · ").replace(/ ÷ /g," : "):s}
+function fil0(s,v,x){return s.replace(/\{([^{}]+)\}/g,function(_,k){var z=v[k],w,q;if(k==="x")z=x;else if(!/^\w+$/.test(k)){/* a small formula like {2*a} */w={x:x};for(q in v)w[q]=v[q];try{z=ev(k,w)}catch(e){return _}if(typeof z==="number")z=Math.round(z*1e6)/1e6}return typeof z==="number"?n(z):z})}
 /* number and unit; Turkish writes the per cent sign first */
 function fu(v,u){return!u?v:u==="%"&&N.t.pctl?"%"+v:v+(/^(:|p$|°$|[가-힣])/.test(u)?"":" ")+u}
 B.fm=function(d){var v,t,x=d.x,g=0;do{v=fval(d);t=ev(d.f,v);if(g++>300)return null}while(!(t>=x[1]&&t<=x[2])||Math.abs(t/x[3]-Math.round(t/x[3]))>1e-6||(d.no&&ev(d.no,v)));t=Math.round(t/x[3])*x[3];
