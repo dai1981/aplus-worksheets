@@ -86,7 +86,7 @@ def khit(a, cap, fig):
     s = "<path d='M70 212L84 190H176L190 212Z' fill='#9aa7ad' stroke='%s' stroke-width='2'/>" % INK + circ(cx, cy, 88, "#d8dee2", INK, 2.4) + circ(cx, cy, 79, "#fff", INK, 1.8)
     for i in range(30): v = i / 2; s += ln(*P(v, 78), *P(v, 66 if i % 2 == 0 else 71), INK, 2.2 if i % 2 == 0 else 1.2)
     for v, t, dx in ((0, "0", 0), (5, "½ กก.", 24), (10, "1 กก.", -22)): x, y = P(v, 98); s += T(x + dx, y + 6, t, 15)
-    s += T(cx, cy + 34, "ช่องใหญ่ละ 1 ขีด", 11, "#555")
+    s += T(cx, cy + (34 if k < 4 or k > 11 else -26), "ช่องใหญ่ละ 1 ขีด", 11, "#555")
     return fig(s + ln(cx, cy, *P(k, 60), R, 4.5) + circ(cx, cy, 6, R, R, 1), 260, 218, cap, cap)
 
 
@@ -121,19 +121,29 @@ def rup(a, cap, fig):
     return fig(s, W + 6, 46 * len(Q) + 4, cap, cap)
 
 
-FIG = {"baht": baht, "tang": tang, "han": guide_kr.nanum, "khit": khit, "patithin": patithin, "thaep": guide_vn.sodo, "lai": lai, "lak": guide_vn.hang, "mat": guide_in.FIG["tilli"], "luk": guide_id.kelereng, "rup": rup, "roi": guide_eu.strich, "tum": guide_id.timbang,
+def thaep(a, cap, fig):
+    return guide_vn.sodo(re.sub(r"(?<=\d),(?=\d{3}(?![\d=*.]))", "‚", " ".join(a)).split(), cap, fig).replace("‚", ",")
+
+
+FIG = {"baht": baht, "tang": tang, "han": guide_kr.nanum, "khit": khit, "patithin": patithin, "thaep": thaep, "lai": lai, "lak": guide_vn.hang, "mat": guide_in.FIG["tilli"], "luk": guide_id.kelereng, "rup": rup, "roi": guide_eu.strich, "tum": guide_id.timbang,
        "sen": guide_br.FIG["linha"], "yaek": guide_br.FIG["barrinhas"], "thiap": guide_br.FIG["lado"], "jan": guide_it.FIG["piatti"], "phaen": guide_id.peta, "maiban": guide_vn.thuoc}
 WORD = {"Yes": "ใช่", "No": "ไม่ใช่", "hundreds": "ร้อย", "tens": "สิบ", "ones": "หน่วย", "thousands": "พัน", "H": "ร้อย", "écart": "ผลต่าง", "diferença": "ผลต่าง", "Differenz": "ผลต่าง", "differenza": "ผลต่าง", "diferencia": "ผลต่าง", "selisih": "ผลต่าง",
         "triangular prism": "ปริซึมสามเหลี่ยม", "half of the circumference": "ครึ่งหนึ่งของเส้นรอบวง", "impossible": "ไม่เกิดขึ้น", "unlikely": "โอกาสน้อย", "equal": "เท่า ๆ กัน", "even chance": "เท่า ๆ กัน", "likely": "โอกาสมาก", "certain": "แน่นอน",
         "cube": "ลูกบาศก์", "cuboid": "ทรงสี่เหลี่ยมมุมฉาก", "sphere": "ทรงกลม", "cylinder": "ทรงกระบอก", "cone": "กรวย", "pyramid": "พีระมิด", "prism": "ปริซึม", "Key": "คำอธิบาย", "Group": "กลุ่ม", "Tally": "รอยขีด", "Frequency": "ความถี่", "hour": "ชั่วโมง", "minute": "นาที"}
 
 
+UNIT = {"กิโลเมตร": "km", "กม.": "km", "เซนติเมตร": "cm", "ซม.": "cm", "มิลลิเมตร": "mm", "มม.": "mm", "เมตร": "m", "ม.": "m", "กิโลกรัม": "kg", "กก.": "kg", "กรัม": "g", "ก.": "g", "ตัน": "t", "มิลลิลิตร": "ml", "มล.": "ml", "ลิตร": "l", "บาท": "€", "สตางค์": "ct", "ชั่วโมง": "h", "ชม.": "h", "วินาที": "s", "นาที": "min"}
+UN = re.compile(r"(?<=\d )(?:%s)(?![ก-๛])" % "|".join(re.escape(k) for k in sorted(UNIT, key=len, reverse=True)))
+
+
 def join(src):
     """17 ÷ 5 = 3 เศษ 2 -> R 2; units and Thai words apart from the numbers, so that the sums can be checked"""
     def j(x):
-        x = re.sub(r"(?<=\d) เศษ (?=\d)", " R ", x); x = re.sub(r"(?<=\d)(?=[ก-๛])", " ", x); x = guide_eu._units(x)
+        x = re.sub(r"(?<=\d) เศษ (?=\d)", " R ", x); x = re.sub(r"(?<=\d)(?=[ก-๛])", " ", re.sub(r"(?<=\d),(?=\d{3})", "", x))
+        x = UN.sub(lambda m: UNIT[m[0]], x)
+        x = re.sub(r"[\d.+−×÷=() a-zขีด]+", lambda r: re.sub(r"(\d+(?:\.\d+)?) ขีด", lambda m: "%g g" % (float(m[1]) * 100) if re.search(r"\d k?g\b", r[0]) else m[1], r[0]), x); x = guide_eu._units(x)
         x = re.sub(r"(?<=\d) %", "%", re.sub(r"\b(?:sin|cos|tan|log|ln)[ (]\d[\d.]*[°)]*", "x", re.sub(r"[A-Za-z][′″]\([^()]*\)", "x", x)))
-        return re.sub(r"(?<=\d) ?(?:บาท|สตางค์|ตร\.?ซม\.|ตร\.?ม\.|ลบ\.?ซม\.|ซม\.|กม\.|มม\.|ม\.|กก\.|ก\.|มล\.|ล\.|กรัม|กิโลกรัม|ลิตร|เมตร|เซนติเมตร|km|cm|mm|m|kg|g|°)(?![\w²³/])", "", x)
+        return re.sub(r"(?<=\d) ?(?:min|h|s|t|ml|l|ct|€|ขีด|บาท|สตางค์|ตร\.?ซม\.|ตร\.?ม\.|ลบ\.?ซม\.|ซม\.|กม\.|มม\.|ม\.|กก\.|ก\.|มล\.|ล\.|กรัม|กิโลกรัม|ลิตร|เมตร|เซนติเมตร|km|cm|mm|m|kg|g|°)(?![\w²³/])", "", x)
     return "\n".join(l[:l.index("|")] + j(l[l.index("|"):]) if l[:1] == "!" and "|" in l else l if l[:1] == "!" else j(l) for l in src.split("\n"))
 
 
