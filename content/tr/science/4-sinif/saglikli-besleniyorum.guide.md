@@ -21,7 +21,7 @@ Yağ kolay kurumaz, kâğıtta yarı saydam iz bırakır.
 :::
 Karbonhidratın bir türü olan nişasta için iyot damlatılır. Renk mavi-siyaha dönerse nişasta vardır. İyodu öğretmenin kullanır, denenen besin yenmez.
 ## Tabağını böl
-!pie sebze_ve_meyve:50 tahıl:25 protein:25 | Yaklaşık bir tabak düzeni
+!pie sebze:25 meyve:25 tahıl:25 protein:25 | Yaklaşık bir tabak düzeni
 Yanına su ya da ayran. Bu bir reçete değil, bakınca kolay hatırlanan bir ölçüdür. Alerjisi ya da hastalığı olan kişinin tabağını doktoru düzenler.
 ## Yanlış bilinenler
 - “Yağ hep zararlıdır.” Hayır, az miktarda gereklidir.
