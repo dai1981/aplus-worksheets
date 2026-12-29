@@ -11,6 +11,8 @@ In a long label a bar ¦ marks a place where the line may break (Thai has no spa
   !lai s d s d ? | c                     woven cloth border: s = สามเหลี่ยม d = ข้าวหลามตัด o = วงกลม x = กากบาท ? = empty
   !lak ร้อย สิบ หน่วย / 3 4 5 | c          place-value table;  !mat 34 | c = bundles of ten sticks;  !luk 5+3 / 4 | c = marbles
   !rup 5 apple=ป.1:20 apple=ป.2:15 | c   pictograph;  !roi ผลไม้ รอยขีด จำนวน / มะม่วง:7 | c = tally table;  !tum นุ่น > เหล็ก | c = balance
+  !tone กา ก่า:1 ก้า:2 ก๊า:3 ก๋า:4 | c   the five tones as lines (0 สามัญ 1 เอก 2 โท 3 ตรี 4 จัตวา)
+  !klon oooooooo oooooooo / oooooooo oooooooo ; สดับ รับ รอง ส่ง ; 1.8-2.3 2.8-3.8 3.8-4.3 | c   verse form: o = syllable, e = ไม้เอก, t = ไม้โท, ( = สร้อย; lines join rhymes (part.word)
   !sen 0 10 3 | c = number track;  !yaek 45 / 20 ? | c = whole and parts;  !thiap มะลิ:12 ต้น:30 | c = two bars;  !jan apple 3x4 | c = plates;  !phaen 6x5 วัด:B2 A1>C1 | c = map;  !maiban 6 0 2.5 | c = ruler"""
 import calendar, re
 import guide_br, guide_kr, guide_in, guide_it, guide_eu, guide_id, guide_vn
@@ -125,7 +127,42 @@ def thaep(a, cap, fig):
     return guide_vn.sodo(re.sub(r"(?<=\d),(?=\d{3}(?![\d=*.]))", "‚", " ".join(a)).split(), cap, fig).replace("‚", ",")
 
 
-FIG = {"baht": baht, "tang": tang, "han": guide_kr.nanum, "khit": khit, "patithin": patithin, "thaep": thaep, "lai": lai, "lak": guide_vn.hang, "mat": guide_in.FIG["tilli"], "luk": guide_id.kelereng, "rup": rup, "roi": guide_eu.strich, "tum": guide_id.timbang,
+def tone(a, cap, fig):
+    N = "สามัญ เอก โท ตรี จัตวา".split(); C = [G, B, O, "#6a3fa0", R]; s = ""; w = 66
+    P = ["M0 26Q24 27 42 31", "M0 38Q20 45 42 48", "M0 13C12 6 22 14 42 46", "M0 20Q24 19 42 5", "M0 38C10 56 24 48 42 8"]
+    for i, t in enumerate(a):
+        k = int(t.split(":")[1]) if ":" in t else 0; x = 4 + i * (w + 4)
+        s += rc(x, 4, w, 62, "#f8fbf7", "#b9c7bd", 1.2, 6) + "".join(ln(x + 6, y, x + w - 6, y, "#e1e8e2", 1) for y in (18, 34, 50))
+        s += "<path transform='translate(%d 7)' d='%s' fill='none' stroke='%s' stroke-width='4' stroke-linecap='round'/>" % (x + 12, P[k], C[k]) + T(x + w / 2, 87, t.split(":")[0].replace("_", " "), 17, C[k]) + T(x + w / 2, 105, "เสียง" + N[k], 10.5)
+    return fig(s, 4 + len(a) * (w + 4), 112, cap, cap)
+
+
+def klon(a, cap, fig):
+    form, lab, rh = [z.split() for z in " ".join(a).split(";")]; rows, cur = [], []
+    for z in form + ["/"]:
+        if z == "/": rows.append(cur); cur = []
+        else: cur.append(z)
+    D, s, pos, y, k, W = 19.5, "", {}, 40, 0, 0
+    gx = max(len(r[0]) for r in rows) * D + 26
+    for r in rows:
+        for j, part in enumerate(r):
+            k += 1; x = 12 + j * gx
+            if k <= len(lab) and lab[k - 1] != "-": s += T(x + len(part) * D / 2 - D / 2, y - 21, lab[k - 1].replace("_", " "), 11, G)
+            for i, c in enumerate(part):
+                pos[k, i + 1] = (x + i * D, y); s += circ(x + i * D, y, 6.8, "#fff" if c == "(" else {"e": "#cfe3f5", "t": "#fbdcae"}.get(c, "#e9f2ea"), "#9aa5a0" if c == "(" else INK, 1.4)
+                if c in "et": s += "<path d='%s' fill='none' stroke='%s' stroke-width='2' stroke-linecap='round'/>" % ("M%.1f %.1fv-6" % (x + i * D, y - 10) if c == "e" else "M%.1f %.1fq-3 -1 -1 -4q3 1 1.500 4q3 -1 4 -5" % (x + i * D - 1, y - 10), B if c == "e" else O)
+            W = max(W, x + len(part) * D)
+        y += 62
+    for n, z in enumerate(rh):
+        c = [R, B, O, "#6a3fa0"][n % 4]; (x1, y1), (x2, y2) = [pos[tuple(map(int, q.split(".")))] for q in z.split("-")]
+        if y1 == y2: d = "M%.1f %.1fV%.1fH%.1fV%.1f" % (x1, y1 + 8, y1 + 15 + n % 2 * 5, x2, y2 + 8)
+        elif y2 - y1 > 70 and x1 != x2: g = gx + 12 - D / 2 - 15 - n % 2 * 5; d = "M%.1f %.1fV%.1fH%.1fV%.1fH%.1fV%.1f" % (x1, y1 + 8, y1 + 15 + n % 3 * 5, g, y2 - 20, x2, y2 - 8)
+        else: d = "M%.1f %.1fV%.1fH%.1fV%.1f" % (x1, y1 + 8, y1 + 15 + n % 3 * 5, x2, y2 - 8)
+        s += "<path d='%s' fill='none' stroke='%s' stroke-width='2.2' stroke-linejoin='round'/>" % (d, c) + "".join(circ(px, py, 6.8, c, INK, 1.2) for px, py in ((x1, y1), (x2, y2)))
+    return fig(s, W + 4, y - 30, cap, cap)
+
+
+FIG = {"tone": tone, "klon": klon, "baht": baht, "tang": tang, "han": guide_kr.nanum, "khit": khit, "patithin": patithin, "thaep": thaep, "lai": lai, "lak": guide_vn.hang, "mat": guide_in.FIG["tilli"], "luk": guide_id.kelereng, "rup": rup, "roi": guide_eu.strich, "tum": guide_id.timbang,
        "sen": guide_br.FIG["linha"], "yaek": guide_br.FIG["barrinhas"], "thiap": guide_br.FIG["lado"], "jan": guide_it.FIG["piatti"], "phaen": guide_id.peta, "maiban": guide_vn.thuoc}
 WORD = {"Yes": "ใช่", "No": "ไม่ใช่", "hundreds": "ร้อย", "tens": "สิบ", "ones": "หน่วย", "thousands": "พัน", "écart": "ผลต่าง", "diferença": "ผลต่าง", "Differenz": "ผลต่าง", "differenza": "ผลต่าง", "diferencia": "ผลต่าง", "selisih": "ผลต่าง",
         "triangular prism": "ปริซึมสามเหลี่ยม", "half of the circumference": "ครึ่งหนึ่งของเส้นรอบวง", "impossible": "ไม่เกิดขึ้น", "unlikely": "โอกาสน้อย", "equal": "เท่า ๆ กัน", "even chance": "เท่า ๆ กัน", "likely": "โอกาสมาก", "certain": "แน่นอน",
