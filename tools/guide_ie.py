@@ -126,7 +126,7 @@ def _sets():
     import pics_mth_th, pics_sci_th, pics_cs_th; pics_sci.PIC.update(pics_cs_th.PIC); pics_sci.PIC.update(pics_mth_th.PIC); pics_sci.PIC.update(pics_sci_th.PIC)
     import pics_cs_tr; pics_sci.PIC.update(pics_cs_tr.PIC); import pics_cs_vn; pics_sci.PIC.update(pics_cs_vn.PIC); import pics_cs_id; pics_sci.PIC.update(pics_cs_id.PIC); import pics_mth_kr, pics_sci_kr; pics_sci.PIC.update(pics_mth_kr.PIC); pics_sci.PIC.update(pics_sci_kr.PIC); import pics_cs_ar, pics_sci_ar, pics_cs_mx, pics_sci_mx, pics_sci_fr, pics_sci_es, pics_sci_br, pics_cs_br, pics_sci_it; pics_sci.PIC.update(pics_sci_ar.PIC); pics_sci.PIC.update(pics_cs_ar.PIC); pics_sci.PIC.update(pics_sci_it.PIC); pics_sci.PIC.update(pics_cs_br.PIC); pics_sci.PIC.update(pics_sci_fr.PIC); pics_sci.PIC.update(pics_sci_es.PIC); pics_sci.PIC.update(pics_sci_br.PIC); pics_sci.PIC.update(pics_sci_mx.PIC); pics_sci.PIC.update(pics_cs_mx.PIC)
     import pics_sci_id, pics_mth_vn, pics_sci_vn; pics_sci.PIC.update(pics_sci_vn.PIC); pics_sci.PIC.update(pics_mth_vn.PIC); pics_sci.PIC.update(pics_sci_id.PIC)
-    import pics_mth_nl; pics_sci.PIC.update(pics_mth_nl.PIC); import pics_sci_nl; pics_sci.PIC.update(pics_sci_nl.PIC)
+    import pics_mth_nl; pics_sci.PIC.update(pics_mth_nl.PIC); import pics_sci_nl; pics_sci.PIC.update(pics_sci_nl.PIC); import pics_cs_nl; pics_sci.PIC.update(pics_cs_nl.PIC)
     import pics_mth_tr, pics_sci_tr; pics_sci.PIC.update(pics_mth_tr.PIC); pics_sci.PIC.update(pics_sci_tr.PIC)
     for k in guide_za.PIC: pics_sci.IC.setdefault("za-" + k, guide_za.pic(k, 0, 0, 1.4))
     return pics_sci, pics_sci_ie
