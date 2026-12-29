@@ -991,7 +991,7 @@ def check():
         rem = lambda x: re.sub(r"([\d,]+) ÷ (\d+) = ([\d,]+) r (\d+)", r"\3 × \2 + \4 = \1", x)
         # ratios (24 : 36 = 2 : 3), "48% of 25 = 12" and rounded decimals (0.333...) are not checked
         skip = lambda x: re.sub(r"[\d.]+\.\.\.", "x", re.sub(r"% of (?:[£$€]?[\d,.]+|a \w+)", "x", re.sub(r"\S+(?: : \S+)+", "x", x)))
-        for b in sums("\n".join(num(rem(mixed(skip(x)))) for x in src.split("\n") if "(wrong)" not in x and "<!--wrong-->" not in x)):
+        for b in sums("\n".join(num(rem(mixed(skip(x)))) for x in (re.sub(r"%(\d[\d.,]*\d|\d)", r"\1%", src) if rel[:3] == "tr/" else src).split("\n") if "(wrong)" not in x and "<!--wrong-->" not in x)):
             errs.append("%s: wrong sum: %s" % (rel, b))
         for x in re.findall(r"\*\*|\{|\}", re.sub(r"\{[^{}]*,[^{}]*\}", "", re.sub(r"<[^>]+>", "", re.sub(r"<span class='code[^']*'>(?:<span[^>]*>[^<]*</span>|[^<]|<br>)*</span>", "", h)))):   # {1, 2} = a set
             errs.append("%s: leftover %s" % (rel, x))
