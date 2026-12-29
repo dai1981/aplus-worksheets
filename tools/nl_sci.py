@@ -46,7 +46,7 @@ def ok_text(s, where):
 
 def esc(t):
     t = t.replace("< ", "&lt; ").replace(" >", " &gt;").replace("...", "…")
-    t = t.replace("Ijzer", "IJzer")
+    t = t.replace("Ijzer", "IJzer").replace("Ijs", "IJs")
     return t
 
 
