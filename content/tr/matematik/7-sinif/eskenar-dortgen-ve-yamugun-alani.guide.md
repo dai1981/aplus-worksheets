@@ -1,7 +1,7 @@
 ## Uçurtmanın çıtaları
 Eşkenar dörtgen biçiminde bir uçurtmanın iki çıtası var: 60 cm ve 80 cm. Dik kesişiyorlar. Kaç cm² kâğıt? Uçurtmayı 60 × 80’lik bir dikdörtgene yerleştir.
 
-!geo A=0,-3 B=4,0 C=0,3 D=-4,0 E=-4,-3 F=4,-3 G=4,3 H=-4,3 [ABCD] AB BC CD DA ~AC ~BD EF:80_cm FG:60_cm GH HE | Dört köşedeki boş üçgenler, uçurtmanın dört üçgenine eş
+!geo A=0,-3 B=4,0 C=0,3 D=-4,0 E=-4,-3 F=4,-3 G=4,3 H=-4,3 [ABCD] AB BC CD DA ~AC ~BD EF FG GH HE | [DB] 80 cm, [AC] 60 cm. Dört köşedeki boş üçgenler, uçurtmanın dört üçgenine eş
 
 Yarısı dolu: 60 × 80 ÷ 2 = 2.400 cm². **Alan = e × f ÷ 2.** Köşegenler dik kesiştiği için çalışıyor.
 
