@@ -762,7 +762,8 @@ import guide_in
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_in.FIG.items()})
 import guide_ph
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_ph.FIG.items()})
-import guide_eu, guide_th
+import guide_eu, guide_th, guide_tr
+FIG_TR = guide_tr.FIG
 import guide_fr, guide_es, guide_br, guide_it
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_it.FIG.items()})
 import guide_ar
@@ -774,6 +775,8 @@ FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_br.FIG.ite
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_fr.FIG.items()})
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_eu.FIG.items()})
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_th.FIG.items()})
+assert not set(FIG_TR) & set(FIG), set(FIG_TR) & set(FIG)
+FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in FIG_TR.items()})
 import guide_id
 import guide_vn
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_id.FIG.items()})
@@ -964,7 +967,7 @@ def check():
         if rel.startswith("th/"):
             src = guide_th.join(src)
         if rel.startswith(guide_eu.EU):
-            src = guide_eu.join(guide_br.join(src) if rel[:3] in ("br/", "ar/", "id/") else src)
+            src = guide_eu.join(guide_br.join(src) if rel[:3] in ("br/", "ar/", "id/", "tr/") else src)
         try:
             h = render(src)
         except Exception as e:
@@ -978,7 +981,7 @@ def check():
             if len("".join(w)) < (560 if re.search("/(?:kindergarten|grade-[12])/", rel) else 740 if re.search("/grade-[3-6]/", rel) else 900): errs.append("%s: only %d letters" % (rel, len("".join(w))))
         elif rel[:3] == "th/":
             if len(w) < (900 if re.search("/prathom-", rel) else 930): errs.append("%s: only %d letters" % (rel, len(w)))
-        elif len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < (1000 if re.match("id/[^/]+/(?:tk|kelas-[12])/|vn/[^/]+/lop-[1-3]/", rel) else 1200):
+        elif len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < (1000 if re.match("id/[^/]+/(?:tk|kelas-[12])/|tr/[^/]+/(?:okul-oncesi|[12]-sinif)/|vn/[^/]+/lop-[1-3]/", rel) else 1200):
             errs.append("%s: only %d words" % (rel, len(w)))
         # "(wrong)" on the line, or <!--wrong--> (not shown), marks a mistake that is shown on purpose
         # inline code, remainders (17 MOD 5 = 2) and binary numbers are not checked as sums
