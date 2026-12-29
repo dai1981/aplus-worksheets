@@ -1,7 +1,7 @@
 ## Market poşetini boşalt
 Poşetten çıkanları iki öbeğe ayır: yuvarlananlar ve yuvarlanmayanlar.
 
-!solids cuboid cube prism | Yalnız düz yüzü olanlar
+!solids cube cuboid prism | Yalnız düz yüzü olanlar
 
 !solids sphere cylinder cone | Eğri yüzeyi olanlar
 

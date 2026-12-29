@@ -261,6 +261,7 @@ def tidy(h, cc):
         if cc == "vn": t = re.sub(r"^(\d{1,2}):(\d\d)$", lambda m: m[1] + " giờ" + ("" if m[2] == "00" else " " + m[2] + (" phút" if clk[0] else "")), t)
         if cc == "vn" and re.fullmatch(r"[+−]?\d{5,}", t) and not re.fullmatch(r"[01]+", t.strip("+−").replace("10000", "2")): t = (t[0] if t[0] in "+−" else "") + "{:,}".format(int(t.strip("+−"))).replace(",", "\u00a0")
         if cc == "fr": t = re.sub(r"^(\d{1,2}):(\d\d)$", lambda m: m[1] + "\u00a0h" + ("" if m[2] == "00" else "\u00a0" + m[2]), t)
+        if cc == "tr": t = re.sub(r"(?<![\d,.])(\d{1,3})[\u00a0\u202f](?=\d{3}(?!\d))", r"\1.", t)
         if cc == "tr": t = re.sub(r"(?<![\d%])(\d+(?:,\d+)?)[ \u00a0]?%", r"%\1", t)
         t = re.sub(r"^€(\d+)$", "\\1\u00a0€", t); t = re.sub(r"^(\d+)c$", "\\1\u00a0" + ("ct" if cc in ("de", "at") else "c"), t)
         return w.get(t.strip(), t)

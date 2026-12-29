@@ -3,7 +3,7 @@ Konserve kutusu, top, külah, küp şeker… Hepsini elimize alıp çevirebiliri
 
 !solids sphere cylinder cone | Eğri yüzeyi olanlar: küre, silindir, koni.
 
-!solids cuboid cube prism | Bütün yüzleri düz olanlar: küp, dikdörtgenler prizması, üçgen prizma.
+!solids cube cuboid prism | Bütün yüzleri düz olanlar: küp, dikdörtgenler prizması, üçgen prizma.
 
 | Cisim | Evden örnek |
 | Küre | portakal, bilye |
