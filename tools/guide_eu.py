@@ -231,6 +231,7 @@ def _units(x):
 def join(src):
     """12 345 -> 12345, 2,5 -> 2.5, 3 · 4 -> 3 × 4, 12 : 3 -> 12 ÷ 3, so that the sums can be checked (points are (3|4))"""
     def j(x):
+        if " godz." in src: x = re.sub(r"\b\d{1,2}:\d\d\b|\d+ godz\.", "x", x)      # 17:30, 3 godz. (Polish)
         x = re.sub(r"(?<=\d),(?=\d)", ".", _G.sub(lambda m: m.group(0).replace(" ", ""), x)).replace(" · ", " × ")
         x = re.sub(r"(?<=[\d)}]) : (?=[\d({])", " ÷ ", x); x = re.sub(r"(?<=\d) \(dư (\d+)\)", r" R \1", x); x = _units(re.sub(r"(?<=\d) (?:r\.|Rest|rest|y resto|con resto|e resto|sisa) (?=\d)", " R ", x))
         x = re.sub(r"(?<=\d) %", "%", re.sub(r"\b(?:sin|sen|cos|tan|tg|lg|log|ln)[ (]\d[\d.]*[°)]*", "x", re.sub(r"[A-Za-z][′″]\([^()]*\)", "x", x)))
