@@ -8,10 +8,13 @@ var H=F.H,U=X.U,T=X.T,m=U.m,n=U.n,rnd=U.rnd,pick=U.pick,shuf=U.shuf,rc=U.rc,ci=U
 function es(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 /* words on several lines */
 /* Hangul is wider than Latin letters */
-function wd(t){return t.length+.72*(t.match(/[가-힣]/g)||[]).length}
-function lines(s,w,z){var k=w/((z||14)*.56),o=[""];String(s).split(" ").forEach(function(t){var l=o[o.length-1];if(l&&wd(l+" "+t)>k)o.push(t);else o[o.length-1]=l?l+" "+t:t});return o}
-function fit(s,w,h,z){z=z||16;for(;z>10;z--){var l=lines(s,w,z);if(l.length*z*1.12<=h&&Math.max.apply(null,l.map(wd))*z*.56<=w+2)break}return[lines(s,w,z),z]}
-function wt(x,y,s,w,h,c,z){var f=fit(s,w,h,z),L=f[1]*1.12;return f[0].map(function(t,i){return'<text x="'+r2(x)+'" y="'+r2(y+(i-(f[0].length-1)/2)*L)+'" text-anchor="middle" dominant-baseline="central" font-size="'+f[1]+'" font-weight="700" fill="'+(c||INK)+'">'+es(t)+"</text>"}).join("")}
+/* Thai: no spaces between words, and the marks above and below take no room */
+var TH=/[ก-๛]/,SEG=null;try{SEG=new Intl.Segmenter("th",{granularity:"word"})}catch(x){}
+function wd(t){return t.length+.72*(t.match(/[가-힣]/g)||[]).length+(TH.test(t)?.1*(t.match(/[ก-ฮ]/g)||[]).length-(t.match(/[ัิ-ฺ็-๎]/g)||[]).length:0)}
+function words(s){var o=[];String(s).split(" ").forEach(function(t,i){var f=i>0;if(!SEG||!TH.test(t)){o.push([t,f]);return}var c="";(t.match(/[ก-๎]+|[^ก-๎]+/g)||[""]).forEach(function(r){var g=TH.test(r)?Array.from(SEG.segment(r),function(x){return x.segment}):[r];g.forEach(function(w,j){if(j&&c){o.push([c,f]);f=false;c=w}else c+=w})});o.push([c,f])});return o}
+function lines(s,w,z){var k=w/((z||14)*.56),o=[""];words(s).forEach(function(q){var t=q[0],l=o[o.length-1],g=q[1]?" ":"";if(l&&wd(l+g+t)>k)o.push(t);else o[o.length-1]=l?l+g+t:t});return o}
+function fit(s,w,h,z){z=z||16;for(;z>10;z--){var l=lines(s,w,z);if(l.length*z*(TH.test(s)?1.32:1.12)<=h+(TH.test(s)?z*.2:0)&&Math.max.apply(null,l.map(wd))*z*.56<=w+2)break}return[lines(s,w,z),z]}
+function wt(x,y,s,w,h,c,z){var f=fit(s,w,h,z),L=f[1]*(TH.test(s)?1.32:1.12);return f[0].map(function(t,i){return'<text x="'+r2(x)+'" y="'+r2(y+(i-(f[0].length-1)/2)*L)+'" text-anchor="middle" dominant-baseline="central" font-size="'+f[1]+'" font-weight="700" fill="'+(c||INK)+'">'+es(t)+"</text>"}).join("")}
 function wl(x,y,s,w,h,c,z){return wt(x,y,s,w,h,c,z).replace(/text-anchor="middle"/g,'text-anchor="start"')}
 function tap(k,o,l,on){return'<g class="tap" data-f="'+k+'" tabindex="0" role="button" aria-label="'+es(l)+'"'+(on==null?"":' aria-pressed="'+(on?"true":"false")+'"')+">"+o+"</g>"}
 function ic(s,x,y,z){return'<g transform="translate('+r2(x)+" "+r2(y)+") scale("+(z||1)+')">'+s+"</g>"}

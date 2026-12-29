@@ -21,6 +21,7 @@ CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", 
       "ar": {"lang": "es-ar", "subject": "matematica", "o": {"sep": 10000, "th": ".\u2060", "dec": ",", "ov": 1}},
       "id": {"lang": "id", "subject": "matematika", "o": {"cur": "idr", "x10": 1, "sep": 1000, "th": ".\u2060", "dec": ","}},
       "vn": {"lang": "vi", "subject": "toan", "o": {"cur": "vnd", "x10": 1, "mr": 1, "ov": 1, "sep": 10000, "th": "\u00a0", "dec": ","}},
+      "th": {"lang": "th", "subject": "math", "o": {"cur": "thb", "sep": 1000, "tsep": ".", "h24": 1}},
       "br": {"lang": "pt", "subject": "matematica", "o": {"cur": "brl", "sep": 1000, "th": ".\u2060", "dec": ","}}}      # 1.000: the word joiner keeps loc() from reading the dot as a decimal point
 UNITS = {}
 UNITS["us"] = """
@@ -3106,4 +3107,102 @@ parabolas|shiftg:sq|graph=par
 vector-operations|vec:add+sub+scal|vec
 dot-product|vec:tip vec:add+sub|vec
 vector-equations-of-lines-and-circles|circ vec:tip|graph=circ
+"""
+UNITS["th"] = """
+[prathom-1]
+numbers-to-10|frame:show:10 nl:int:10 nl:cmp:10|ten=fr10
+addition-and-subtraction-within-10|frame:add:10 frame:sub:10 bond:10|bond
+numbers-11-to-20|ten:teen frame:show:20 nl:cmp:20|ten=b10
+addition-and-subtraction-within-20|frame:over:20 frame:back:20 nl:add:20|ten=fr10
+pictographs|data:tally data:pic nl:cmp:20|
+numbers-to-100|ten:2 nl:cmp:100 nl:more:10|ten=b10
+addition-and-subtraction-within-100|nl:add:100:p ten:ex nl:add:100:m|line=add100
+patterns|pat:2 pat:3 nl:hop:lo|line=hop
+[prathom-2]
+numbers-to-1000|ten:3 disc:3 nl:near:1000|ten=b10
+addition-and-subtraction|disc:3:ren nl:add:1000 bar:rest:100|disc=three
+time|clock:five clock:half clock:el|clock
+measuring-length|conv:cm:e conv:cm:w nl:cmp:100|units=cm
+multiplication|arr:mul arr:add nl:hop:lo|array=mul
+division|arr:div:lo arr:div nl:hop:lo|array=mul
+money|money:small money:mid money:change|
+pictographs|data:pic data:tally nl:hop:lo|
+[prathom-3]
+numbers-to-100000|disc:5 disc:4 nl:near:10000|disc=four
+addition-and-subtraction|disc:5:ren disc:4:ren bar:rest:1000|disc=four
+pictographs-and-tables|data:pic data:tally data:bar:2|
+multiplication|bar:times arr:mul disc:4:ren|array=big
+division|arr:div bar:times nl:hop|array=mul
+time|clock:one clock:24 clock:el|clock
+money|money:mid money:big money:change|
+fractions|shade:part nl:frac:lo shade:add|frac=one,add
+length|conv:km+cm+mm:e conv:km+cm+mm:w conv:cm:c|units=km,cm,mm
+weight|conv:kg:w conv:kg+t:e conv:kg:e|units=kg,t
+volume-and-capacity|conv:L:w conv:L:e conv:L:r|units=L
+[prathom-4]
+numbers-greater-than-100000|disc:5 shift:mul:w nl:near:10000|slide
+comparing-and-rounding|nl:round:10 nl:round:100 nl:round:1000|line=round
+addition-and-subtraction|disc:5:ren bar:rest:1000 bar:more:100|disc=four
+multiplication|arr:mul shift:mul:w bar:times|array=big
+division|arr:div shift:div:w bar:times|array=big
+bar-charts-and-tables|data:bar:2 data:bar:1 data:pic|
+fractions|nl:mixed shade:eq nl:frac|frac=one,cmp
+adding-and-subtracting-fractions|shade:add shade:addu shade:subu|frac=add
+time|conv:h:c clock:el clock:24|clock=dur
+decimals|disc:dec nl:dec disc:dec3|disc=dec
+adding-and-subtracting-decimals|disc:dec:ren disc:dec nl:dec|disc=dec
+[prathom-5]
+fractions|shade:eq nl:mixed nl:frac|frac=cmp
+adding-and-subtracting-fractions|shade:addu shade:subu shade:add|frac=add
+multiplying-and-dividing-fractions|fxf shade:mulw shade:divu nl:ofn|frac=mul
+decimals|nl:roundd:1 disc:dec3 pct:d|disc=dec
+multiplying-decimals|shift:mul pct:d disc:dec:ren|slide
+dividing-decimals|shift:div shift:mul+div nl:dec|slide
+percentages|pct:p ratio:pct pct:f|pct=grid,of
+length-and-weight|conv:km+cm+kg:r shift:convS+convB conv:kg:c|units=km,cm,kg
+[prathom-6]
+gcf-and-lcm|nl:lcm arr:fac nl:hop|line=hop
+fraction-operations|fxf shade:divu shade:addu|frac=mul,add
+decimal-operations|shift:mul+div nl:roundd:1 nl:dec|slide
+ratios|ratio:rec ratio:scale bar:ratio|ratio
+percentages-profit-and-discount|ratio:pct ratio:whole pct:p|pct=chg,of
+pie-charts|data:pie pct:f ratio:pct|pct=of
+patterns|nl:seq nl:nth nl:seq:geo|line=hop
+[matthayom-1]
+integers|nl:add:neg nl:subn nl:mulneg nl:opp|line=neg
+exponents|shift:sci arr:sq nl:seq:geo|slide
+decimals-and-fractions|nl:nfrac nl:fdp shade:addu|frac=add
+linear-equations|bal:two bal:both bal:one|bal
+ratio-proportion-and-percentage|ratio:rec ratio:whole ratio:pct|ratio
+statistics|data:bar:2 data:pie data:mean data:median|data=mean
+[matthayom-2]
+real-numbers|nl:root nl:irr nl:fdp|
+exponent-laws|shift:sci nl:seq:geo nl:log|slide
+polynomials|tiles:exp nl:nth|tiles=exp
+factoring-quadratics|tiles:fac tiles:sq|tiles
+statistics|data:median data:mean data:tally|data=dots,mean
+[matthayom-3]
+linear-inequalities|ineq:solve ineq|
+quadratic-equations|tiles:fac tiles:sq nl:root|tiles=sq
+quadratic-functions|shiftg:sq|graph=par
+box-plots|data:q1 data:median data:q3|data=dots
+systems-of-linear-equations|sys sys:show|graph=sys
+probability|shade:prob nl:likely:w nl:likely|chance
+[matthayom-4]
+sets|venn|venn
+real-numbers-and-absolute-value|ineq nl:abs ineq:solve|
+linear-and-quadratic-functions|line:si shiftg:sq|graph=line,par
+exponential-functions|expo shiftg:exp|graph=exp
+[matthayom-5]
+logarithms|nl:log expo|graph=exp
+trigonometric-functions|uc:rad uc:val sine|uc
+vectors|vec:add+sub+scal vec:tip|vec
+complex-numbers|vec:cpx|vec
+sequences-and-series|nl:nth nl:seq nl:seq:geo|line=hop
+[matthayom-6]
+probability|venn shade:prob|chance
+statistics-measures|data:mean data:median data:q1 data:q3|data=mean,dots
+normal-distribution|data:norm|data=norm
+derivatives|tan|calc=tan
+integrals|integ|calc=area
 """
