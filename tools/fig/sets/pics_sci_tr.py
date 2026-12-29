@@ -535,9 +535,9 @@ _nt = lambda y, a, b, ca, cb: R(112, y, 66, 20, ca, 2, 4) + R(182, y, 66, 20, cb
 PIC["tr-dna"] = ("Açılmış DNA parçası", R(0, 0, 360, 240, "#f6f8fb", 0), [
  ("fos", "fosfat", "nükleotitleri birbirine bağlar", "".join(E(x, y, 11, 11, "#f0b429") for x in (76, 284) for y in (28, 84, 140, 196)), 34, 56),
  ("sek", "deoksiriboz", "beş karbonlu bir şekerdir", "".join(P("M%d,%dl16,-12l16,12l-6,18h-20Z" % (x, y), "#8fc7a5") for x in (74, 254) for y in (56, 112, 168)), 306, 56),
- ("at", "adenin–timin çifti", "iki hidrojen bağıyla tutunur", _nt(54, "A", "T", RD, BL) + P("M178,60h4M178,68h4", "none", 2), 180, 34),
- ("gc", "guanin–sitozin çifti", "üç hidrojen bağıyla tutunur, daha sağlamdır", _nt(110, "G", "C", GN, "#7c5cc4") + P("M178,114h4M178,120h4M178,126h4", "none", 2), 180, 92),
- ("ta", "timin–adenin çifti", "karşılıklı eşleşme kuralı burada da geçerlidir", _nt(166, "T", "A", BL, RD) + P("M178,172h4M178,180h4", "none", 2), 180, 148),
+ ("at", "adenin–timin çifti", "bu ikisi hep birbirine eştir", _nt(54, "A", "T", RD, BL) + P("M178,60h4M178,68h4", "none", 2), 180, 34),
+ ("gc", "guanin–sitozin çifti", "adında g ve s olan çifttir", _nt(110, "G", "C", GN, "#7c5cc4") + P("M178,114h4M178,120h4M178,126h4", "none", 2), 180, 92),
+ ("ta", "timin–adenin çifti", "ilk basamağın ters dönmüş hâlidir", _nt(166, "T", "A", BL, RD) + P("M178,172h4M178,180h4", "none", 2), 180, 148),
  ("isk", "şeker-fosfat omurgası", "zincirin dış iskeletidir", P("M60,16V216M300,16V216", "none", 4, "#8d979e"), 180, 222)])
 # ---- 7. sınıf: a rocket with a satellite
 PIC["tr-roket"] = ("Uydu taşıyan roket", R(0, 0, 360, 240, NIGHT, 0) + "".join(E(x, y, 1.6, 1.6, "#fff", 0) for x, y in ((30, 30), (80, 70), (300, 40), (330, 110), (40, 150), (310, 180))), [
