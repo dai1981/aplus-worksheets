@@ -2,7 +2,7 @@
 
 Zamanı iç içe kutular gibi düşün. En büyüğü **in**, ortadaki **on**, en küçüğü **at**.
 
-!draw 340 170 ; r 20 14 300 146 #e6f1fb B 2 ; r 50 52 240 100 #d8efdd G 2 ; r 110 92 120 50 #ffe6c4 O 2 ; t 170 38 "in: 2027, May, winter" 14 ; t 170 78 "on: Monday, 5 May" 14 ; t 170 122 "at: 8.30" 14 | Büyükten küçüğe
+!draw 340 170 ; r 20 14 300 146 #e6f1fb B 2 ; r 50 52 240 100 #d8efdd G 2 ; r 110 92 120 50 #ffe6c4 O 2 ; t 170 38 "in: 2027, May, winter" 14 ; t 170 78 "on: Monday, 5 May" 14 ; t 170 122 "at: 8:30" 14 | Büyükten küçüğe
 
 Bizde hepsi aynı ekle söylenir: *mayıs**ta**, pazartesi (günü), sekiz**de***. İngilizcede kutunun boyunu seçmen gerekir.
 
