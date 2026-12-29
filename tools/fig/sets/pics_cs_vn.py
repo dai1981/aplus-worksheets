@@ -140,6 +140,7 @@ CV["vnd_quakhop"] = dict(cv("thời gian huấn luyện", "lỗi trên dữ li�
 CV["vnd_dich"] = dict(cv("số tuần", "số người đã mắc", [[0, 4], [20, 12], [35, 30], [50, 58], [65, 80], [80, 90], [100, 94]], [["Đặt quả bóng vào lúc dịch lan <b>nhanh nhất</b>.", 38, 60, "Vừa có nhiều người bệnh, vừa còn nhiều người chưa mắc."], ["Đặt quả bóng vào lúc dịch <b>lắng xuống</b>.", 76, 100, "Còn rất ít người có thể mắc. Mô hình nhân đôi mãi sẽ đoán quá lớn."]]), sm=1, h="Lan nhanh là dốc, không phải là cao.")
 def dich(n, **w): PIC["vnd-" + n] = PIC["vnd-" + n][:2] + ([q[:4] + w.get(q[0], q[4:6]) + tuple(q[6:]) for q in PIC["vnd-" + n][2]],)
 dich("ham", bod=(318, 62)); dich("thumuc", ra=(128, 16), so=(196, 46), ex=(316, 120)); dich("sodokhoi", ter=(302, 26)); dich("soanma", err=(306, 137)); dich("vuonrau", an=(330, 80))
+dich("bangtinh", col=(236, 46), row=(34, 234))
 dich("thulua", hey=(272, 68), urg=(306, 128), lin=(312, 142), att=(276, 208))
 for _k, _v in list(PIC.items()):
     PIC[_k] = (_v[0], _v[1], [q[:4] + (max(len(q[1]) * 3.7 + 3, min(357 - len(q[1]) * 3.7, q[4])),) + tuple(q[5:]) if "&" not in q[1] else q for q in _v[2]])
