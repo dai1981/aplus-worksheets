@@ -478,9 +478,9 @@ PIC["nl-wad"] = ("Eb op de Waddenzee", R(0, 0, 360, 130, SKY, 0) + P("M0,128H360
 # ---- groep 5 / 8: a drainage mill
 PIC["nl-molen"] = ("Een poldermolen", R(0, 0, 360, 240, SKY, 0) + P("M0,186H214V240H0Z", "#9fca74", 0) + P("M300,140H360V240H300Z", "#9fca74", 0), [
  ("kap", "kap", "draait zo dat de wieken naar de wind staan", P("M110,74Q136,40 168,74Z", "#7f4722"), 200, 58),
- ("romp", "romp", "is van hout, riet of baksteen", P("M116,76H162L180,190H98Z", "#c9a26a"), 140, 160),
+ ("romp", "romp", "is van hout, riet of baksteen", P("M116,76H162L180,190H98Z", "#c9a26a"), 92, 206),
  ("wiek", "wieken", "vangen de wind en gaan draaien", P("M136,70L64,14M136,70L212,20M136,70L70,134M136,70L206,128", "none", 6, "#5a4632") + P("M64,14L78,2L122,40L110,50ZM212,20L222,34L170,60L160,52ZM70,134L58,120L104,84L116,92ZM206,128L194,138L156,98L168,90Z", "#f3efe4", 2), 40, 60),
- ("as", "as", "geeft de draaiing door naar beneden", P("M138,84V178", "none", 5, "#4f5b64"), 92, 206),
+ ("as", "as", "geeft de draaiing door naar beneden", P("M138,84V178", "none", 5, "#4f5b64"), 153, 146),
  ("rad", "scheprad", "schept het water omhoog", E(234, 178, 34, 34, "#d9b48a") + P("M234,144V212M200,178H268M210,154L258,202M258,154L210,202", "none", 4, "#6b4a2f"), 246, 130),
  ("laag", "laag water", "komt uit de polder", P("M176,204H232Q240,214 252,208V240H176Z", "#a5d3ee", 2.4), 206, 228),
  ("hoog", "hoog water", "stroomt weg naar de rivier", P("M264,160H360V188H270Z", SEA, 2.4), 324, 178)])
