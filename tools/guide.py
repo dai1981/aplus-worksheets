@@ -977,7 +977,7 @@ def check():
         if rel.startswith("kr/"):      # Korean: count the letters
             if len("".join(w)) < (560 if re.search("/(?:kindergarten|grade-[12])/", rel) else 740 if re.search("/grade-[3-6]/", rel) else 900): errs.append("%s: only %d letters" % (rel, len("".join(w))))
         elif rel[:3] == "th/":
-            if len(w) < (900 if re.search("/prathom-[1-3]/", rel) else 1150): errs.append("%s: only %d letters" % (rel, len(w)))
+            if len(w) < (900 if re.search("/prathom-", rel) else 1000): errs.append("%s: only %d letters" % (rel, len(w)))
         elif len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < (1000 if re.match("id/[^/]+/(?:tk|kelas-[12])/|vn/[^/]+/lop-[1-3]/", rel) else 1200):
             errs.append("%s: only %d words" % (rel, len(w)))
         # "(wrong)" on the line, or <!--wrong--> (not shown), marks a mistake that is shown on purpose

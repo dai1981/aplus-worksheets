@@ -127,7 +127,7 @@ def thaep(a, cap, fig):
 
 FIG = {"baht": baht, "tang": tang, "han": guide_kr.nanum, "khit": khit, "patithin": patithin, "thaep": thaep, "lai": lai, "lak": guide_vn.hang, "mat": guide_in.FIG["tilli"], "luk": guide_id.kelereng, "rup": rup, "roi": guide_eu.strich, "tum": guide_id.timbang,
        "sen": guide_br.FIG["linha"], "yaek": guide_br.FIG["barrinhas"], "thiap": guide_br.FIG["lado"], "jan": guide_it.FIG["piatti"], "phaen": guide_id.peta, "maiban": guide_vn.thuoc}
-WORD = {"Yes": "ใช่", "No": "ไม่ใช่", "hundreds": "ร้อย", "tens": "สิบ", "ones": "หน่วย", "thousands": "พัน", "H": "ร้อย", "écart": "ผลต่าง", "diferença": "ผลต่าง", "Differenz": "ผลต่าง", "differenza": "ผลต่าง", "diferencia": "ผลต่าง", "selisih": "ผลต่าง",
+WORD = {"Yes": "ใช่", "No": "ไม่ใช่", "hundreds": "ร้อย", "tens": "สิบ", "ones": "หน่วย", "thousands": "พัน", "écart": "ผลต่าง", "diferença": "ผลต่าง", "Differenz": "ผลต่าง", "differenza": "ผลต่าง", "diferencia": "ผลต่าง", "selisih": "ผลต่าง",
         "triangular prism": "ปริซึมสามเหลี่ยม", "half of the circumference": "ครึ่งหนึ่งของเส้นรอบวง", "impossible": "ไม่เกิดขึ้น", "unlikely": "โอกาสน้อย", "equal": "เท่า ๆ กัน", "even chance": "เท่า ๆ กัน", "likely": "โอกาสมาก", "certain": "แน่นอน",
         "cube": "ลูกบาศก์", "cuboid": "ทรงสี่เหลี่ยมมุมฉาก", "sphere": "ทรงกลม", "cylinder": "ทรงกระบอก", "cone": "กรวย", "pyramid": "พีระมิด", "prism": "ปริซึม", "Key": "คำอธิบาย", "Group": "กลุ่ม", "Tally": "รอยขีด", "Frequency": "ความถี่", "hour": "ชั่วโมง", "minute": "นาที"}
 
