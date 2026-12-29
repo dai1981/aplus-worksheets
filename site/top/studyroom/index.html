@@ -1486,6 +1486,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   }
 
   function drawSeats(list){
+    if(seatBusy) return;   // 閉じる動きの途中は描き直さない（終わったら最新の人で描く）
     setShow(list.length);
     var L = layout(list), s = '', shown = 0, occ = [];
     for(var i = 0; i < SHOW; i++) if(slots[i] !== null && L.by[slots[i]] && !L.by[slots[i]].brk) occ.push(i);
@@ -1523,12 +1524,31 @@ document.getElementById('ap-lang').addEventListener('change', function(){
       g.animate([{transform: 'translateY(14px) scale(.4)', opacity: 0}, {transform: 'translateY(-5px) scale(1.1)', opacity: 1, offset: .6}, {transform: 'none', opacity: 1}], {duration: 420, delay: 90 + i * step, easing: 'ease-out', fill: 'backwards'});
     });
   }
+  // 「閉じる」：あとの席から順番にぽんっと消えて、部屋がすっと縮む（押したボタンの位置は動かさない）
+  var seatBusy = false;
+  function seatClose(rm, btn, y){
+    var h = rm.getBoundingClientRect().height, d = h * (1 - 222 / (50 + SHOW / 5 * 86));   // 222＝10席の高さ
+    var end = function(){ seatBusy = false; seatAll = false; drawSeats(lastRoom); window.scrollBy({top: btn.getBoundingClientRect().top - y, behavior: 'instant'}); };
+    if(d <= 0 || !rm.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)){ end(); return; }
+    seatBusy = true;
+    var els = [].filter.call($('js-seats').querySelectorAll('.seat'), function(g){ return slots.indexOf(+g.dataset.seat) >= 10; }).reverse();
+    var step = Math.min(26, 420 / Math.max(1, els.length)), wait = Math.max(120, els.length * step * .7);
+    els.forEach(function(g, i){
+      g.style.transformBox = 'fill-box'; g.style.transformOrigin = '50% 100%';
+      g.animate([{transform: 'none', opacity: 1}, {transform: 'translateY(-5px) scale(1.1)', opacity: 1, offset: .35}, {transform: 'translateY(14px) scale(.4)', opacity: 0}], {duration: 300, delay: i * step, easing: 'ease-in', fill: 'both'});
+    });
+    var mg = getComputedStyle(rm).marginBottom, done = false;
+    var an = rm.animate([{marginBottom: mg, clipPath: 'inset(0 0 0 0)'}, {marginBottom: (parseFloat(mg) - d) + 'px', clipPath: 'inset(0 0 ' + d + 'px 0)'}], {duration: 480, delay: wait, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'both'});
+    var fin = function(){ if(done) return; done = true; an.cancel(); end(); };
+    (function keep(){ if(done) return; window.scrollBy({top: btn.getBoundingClientRect().top - y, behavior: 'instant'}); requestAnimationFrame(keep); })();
+    an.onfinish = fin; setTimeout(fin, wait + 700);
+  }
   $('js-more').addEventListener('click', function(){
-    var up = this.classList.contains('up'), y = this.getBoundingClientRect().top;
-    var rm = $('js-room'), h0 = rm.getBoundingClientRect().height;
-    seatAll = !up; drawSeats(lastRoom);
-    if(!up) seatOpen(rm, h0);
-    if(up) window.scrollBy(0, this.getBoundingClientRect().top - y);   // 閉じたとき、画面の位置が飛ばないように
+    if(seatBusy) return;
+    var up = this.classList.contains('up'), rm = $('js-room');
+    if(up){ seatClose(rm, this, this.getBoundingClientRect().top); return; }
+    var h0 = rm.getBoundingClientRect().height;
+    seatAll = true; drawSeats(lastRoom); seatOpen(rm, h0);
   });
 
   // ---- 演出 ----
