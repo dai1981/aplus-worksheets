@@ -49,7 +49,7 @@ Format
   !rupees !mala !tilli !cheez !thali !toran !kolam !lakh !dice !chitra = Indian classroom (money, ganitmala, stick bundles, things, plates, toran, kolam, picture graphs, lakhs and crores), see guide_in.py; in in/ write 1,23,456
   !rand !flard !io !ry !kraal !ubu !taxi !frame !pict = South African classroom (money, Flard cards, flow diagrams, rows of things, kraals, beadwork, taxi seats, counting frame, pictographs), see guide_za.py; in za/ write 1 000, 2,5, R12,50 and (3; 4)
   !piso !hanay !bilao !jeep !banig !sungka !tala !larawan = Philippine classroom (money, rows of things, equal groups on trays, jeepney seats, mat patterns, sungka houses, tally table, pictograph), see guide_ph.py
-  !zwanzig !tafel !mauer !haus !karo !zerlege !stellen = German classroom, see guide_eu.py; in de/ fr/ es/ write 0,5 and 12 345, in de/ also 3 · 4 and 12 : 3
+  !zwanzig !tafel !mauer !haus !karo !zerlege !stellen = German classroom, see guide_eu.py (Thai: !baht !tang !han !khit !patithin !thaep !lai !lak !rup …, guide_th.py); in de/ fr/ es/ write 0,5 and 12 345, in de/ also 3 · 4 and 12 : 3
   !posee !potence !barres !compar !file !graine !tableau = French classroom, see guide_fr.py; in fr/ write 1 000, 2,5, « … », a space before : ; ? !
   !suma !resta !por !caja !panel !regletas !escalera !tramos !valor !barras !compara = Spanish classroom, see guide_es.py; in es/ write 4536, 12 345, 2,5, 12 : 3, « … »
   !armada !chave !dourado !qvl !reais !folhinha !malha !linha !barrinhas !lado = Brazilian classroom, see guide_br.py; in br/ write 4.536, 2,5, 12 ÷ 3, R$ 3,50, 25%, « … »
@@ -762,7 +762,7 @@ import guide_in
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_in.FIG.items()})
 import guide_ph
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_ph.FIG.items()})
-import guide_eu
+import guide_eu, guide_th
 import guide_fr, guide_es, guide_br, guide_it
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_it.FIG.items()})
 import guide_ar
@@ -773,6 +773,7 @@ FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_es.FIG.ite
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_br.FIG.items()})
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_fr.FIG.items()})
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_eu.FIG.items()})
+FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_th.FIG.items()})
 import guide_id
 import guide_vn
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_id.FIG.items()})
@@ -874,7 +875,7 @@ def apply(u, unit_json):
     p = path_of(unit_json)
     if os.path.exists(p):
         src = open(p, encoding="utf-8").read()
-        h = guide_au.tidy(render(src), u.get("country")) if u.get("country", "")[:3] in ("au", "ca-", "nz", "sg") else guide_za.tidy(render(src)) if u.get("country") == "za" else guide_mx.tidy(render(src)) if u.get("country") == "mx" else guide_kr.tidy(render(src)) if u.get("country") == "kr" else guide_eu.tidy(render(src), u["country"]) if u.get("country", "") + "/" in guide_eu.EU else render(src)
+        h = guide_au.tidy(render(src), u.get("country")) if u.get("country", "")[:3] in ("au", "ca-", "nz", "sg") else guide_za.tidy(render(src)) if u.get("country") == "za" else guide_mx.tidy(render(src)) if u.get("country") == "mx" else guide_kr.tidy(render(src)) if u.get("country") == "kr" else guide_th.tidy(render(src)) if u.get("country") == "th" else guide_eu.tidy(render(src), u["country"]) if u.get("country", "") + "/" in guide_eu.EU else render(src)
         u["body_html"] = h if src.startswith("!replace") else u.get("body_html", "") + h
     return u
 
@@ -960,6 +961,8 @@ def check():
             src = guide_mx.join(src)
         if rel.startswith("kr/"):
             src = "\n".join(l if l[:1] == "!" else re.sub(r"(?<=\d)(?=[가-힣])", " ", l) for l in src.split("\n"))
+        if rel.startswith("th/"):
+            src = guide_th.join(src)
         if rel.startswith(guide_eu.EU):
             src = guide_eu.join(guide_br.join(src) if rel[:3] in ("br/", "ar/", "id/") else src)
         try:
@@ -970,9 +973,11 @@ def check():
             for x in set(re.findall(r"\b(?:colors?|centers?|meters|liters?|math|gray|mom|dimes?|nickels|cookies?|candy|sidewalk|favorite|dollars?|graders?|kindergarten|recess|faucet|eraser)\b", re.sub(r"<svg.*?</svg>|<[^>]*>", " ", h, flags=re.S), re.I)):
                 if x != "Gray" and not (rel[:3] == "za/" and x == "Mom") and not (rel.startswith("sg/computer-science/") and x.lower() in ("cookie", "cookies", "math", "center")) and not (rel[:3] == "sg/" and x.lower() == "eraser") and not (rel[:3] in ("au/", "nz/", "sg/", "za/") and x.lower() in ("dollar", "dollars", "recess")) and not ("/spanish/" in rel and x in ("color", "dime")) and not ("/computing/" in rel and x.lower() in ("cookie", "cookies")) and not (re.search("html|web", rel) and x in ("color", "center")):    # a surname (Stephen Gray); web cookies
                     errs.append("%s: American word: %s" % (rel, x))
-        w = words(h)
+        w = words(h) if rel[:3] != "th/" else list(guide_th.MARK.sub("", "".join(re.findall(r"[^\W_]|[ก-๛]", re.sub(r"<svg.*?</svg>|<[^>]+>", " ", h, flags=re.S)))))      # Thai: letters
         if rel.startswith("kr/"):      # Korean: count the letters
             if len("".join(w)) < (560 if re.search("/(?:kindergarten|grade-[12])/", rel) else 740 if re.search("/grade-[3-6]/", rel) else 900): errs.append("%s: only %d letters" % (rel, len("".join(w))))
+        elif rel[:3] == "th/":
+            if len(w) < (900 if re.search("/prathom-[1-3]/", rel) else 1150): errs.append("%s: only %d letters" % (rel, len(w)))
         elif len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < (1000 if re.match("id/[^/]+/(?:tk|kelas-[12])/|vn/[^/]+/lop-[1-3]/", rel) else 1200):
             errs.append("%s: only %d words" % (rel, len(w)))
         # "(wrong)" on the line, or <!--wrong--> (not shown), marks a mistake that is shown on purpose
@@ -987,9 +992,9 @@ def check():
             errs.append("%s: wrong sum: %s" % (rel, b))
         for x in re.findall(r"\*\*|\{|\}", re.sub(r"\{[^{}]*,[^{}]*\}", "", re.sub(r"<[^>]+>", "", re.sub(r"<span class='code[^']*'>(?:<span[^>]*>[^<]*</span>|[^<]|<br>)*</span>", "", h)))):   # {1, 2} = a set
             errs.append("%s: leftover %s" % (rel, x))
-        sh = shingle(w)
+        sh = shingle(w) if rel[:3] != "th/" else {hash("".join(w[i:i + 28])) for i in range(len(w) - 27)}
         if not src.startswith("!replace"):
-            old = shingle(words(json.load(open(j, encoding="utf-8")).get("body_html", "")))
+            old = json.load(open(j, encoding="utf-8")).get("body_html", ""); old = shingle(words(old)) if rel[:3] != "th/" else (lambda t: {hash(t[i:i + 28]) for i in range(len(t) - 27)})(guide_th.MARK.sub("", "".join(re.findall(r"[^\W_]|[ก-๛]", re.sub(r"<svg.*?</svg>|<[^>]+>", " ", old, flags=re.S)))))
             if len(sh & old) > 0.03 * len(sh):
                 errs.append("%s: repeats the lesson above it" % rel)
         for x in sh:

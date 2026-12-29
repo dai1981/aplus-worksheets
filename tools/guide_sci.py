@@ -51,7 +51,19 @@ def txt(x, y, s, size=14, c=INK, bold=True, anchor="middle"):
     return "<text x='%.1f' y='%.1f' text-anchor='%s' font-size='%g'%s fill='%s'>%s</text>" % (x, y, anchor, size, " font-weight='700'" if bold else "", col(c), esc(s))
 
 
+MARK = re.compile("[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]")      # Thai marks above and below take no room
+
+
 def wrap(s, n):
+    """on several lines: at spaces, and at ¦ (Thai: a place between two words, no space is shown)"""
+    if "¦" in s:
+        L = lambda t: len(MARK.sub("", t)); out = [""]
+        for w in s.replace("_", " ").split():
+            for i, k in enumerate(w.split("¦")):
+                g = " " if i == 0 and out[-1] else ""
+                if out[-1] and L(out[-1] + g + k) > n: out.append(k)
+                else: out[-1] += g + k
+        return out
     out = [""]
     for w in s.replace("_", " ").split():
         if out[-1] and len(out[-1]) + 1 + len(w) > n:
@@ -102,7 +114,7 @@ def boxed(x, y, w, h, k, lines, size=14):
 
 def flow(a, cap, fig):
     it = [part(x) for x in " ".join(a).split(";")]; n = len(it); w = {2: 150, 3: 104, 4: 80}[n]; g = 32 if n < 4 else 24
-    if n == 4 and max(len(z) for k, t in it for z in t.replace("_", " ").split()) > 9: return cycle(a, cap, fig, False)      # long words: two rows
+    if n == 4 and max(len(MARK.sub("", z)) for k, t in it for z in t.replace("_", " ").replace("¦", " ").split()) > 9: return cycle(a, cap, fig, False)      # long words: two rows
     L = [wrap(t, int(w / 8.2)) for k, t in it]; ic = any(k for k, t in it)
     h = 17 * max(map(len, L)) + (72 if ic else 22); s = ""
     for i, (k, t) in enumerate(it):
