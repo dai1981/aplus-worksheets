@@ -256,7 +256,7 @@ def tidy(h, cc):
         if cc in ("ar", "id", "tr", "nl"): t = t.replace("\x01", ".").replace("\x03", ".")
         if cc == "fr" and re.fullmatch(r"\d{4,}", t) and not (re.fullmatch(r"[01]+", t) and (px[0] or not re.fullmatch(r"10+", t))) and not 1400 < int(t) < 2100: t = "{:,}".format(int(t)).replace(",", "\u00a0")
         if cc in ("br", "id", "tr") and re.fullmatch(r"\d{4,}", t) and not (re.fullmatch(r"[01]+", t) and (px[0] or not re.fullmatch(r"10+", t))) and (not 1400 < int(t) < 2100 or px[0] is None and int(t) % 50 == 0): t = "{:,}".format(int(t)).replace(",", ".")
-        if cc == "nl" and re.fullmatch(r"\d{5,}", t) and not re.fullmatch(r"[01]+", t.replace("10000", "2")): t = "{:,}".format(int(t)).replace(",", ".")
+        if cc == "nl" and re.fullmatch(r"\d{5,}", t) and not (re.fullmatch(r"[01]+", t.replace("10000", "2")) or t[0] == "0"): t = "{:,}".format(int(t)).replace(",", ".")
         if cc in ("id", "tr", "nl"): t = re.sub(r"^(\d{1,2}):(\d\d)$", r"\1.\2", t.replace("\x01", "."))
         if cc == "br": t = t.replace("\x01", "."); t = re.sub(r"^(\d{1,2}):(\d\d)$", lambda m: m[1] + "h" + ("" if m[2] == "00" else m[2]), t)
         if cc == "vn": t = re.sub(r"^(\d{1,2}):(\d\d)$", lambda m: m[1] + " giờ" + ("" if m[2] == "00" else " " + m[2] + (" phút" if clk[0] else "")), t)

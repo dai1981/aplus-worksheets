@@ -129,6 +129,6 @@ def _eu(k):
 
 FIG = {"rek": rek, "lijn": lambda a, c, f: A.empty(a, c, f).replace(">-", ">−"), "huis": _eu("haus"), "splits": _eu("zerlege"), "kolom": kolom, "cijfer": cijfer, "staart": staart, "hap": hap, "vtab": vtab, "geld": geld, "maand": maand, "lijnbus": bus, "tulp": tulp, "trap": S.escalera, "rij": S.tramos,
        "strook": F.barres, "verschil": S.compara, "bakjes": I.piatti, "turf": _eu("strich"), "beeld": D.gambar, "stip": V.nokta, "weeg": D.timbang, "kaart": D.peta}
-WORD = {"Yes": "Ja", "No": "Nee", "AND": "EN", "OR": "OF", "NOT": "NIET", "hundreds": "H", "tens": "T", "ones": "E", "thousands": "D", "écart": "verschil", "¿?": "verschil", "selisih": "verschil", "diferença": "verschil", "diferencia": "verschil", "differenza": "verschil", "Differenz": "verschil",
+WORD = {"Yes": "Ja", "No": "Nee", "hundreds": "H", "tens": "T", "ones": "E", "thousands": "D", "écart": "verschil", "¿?": "verschil", "selisih": "verschil", "diferença": "verschil", "diferencia": "verschil", "differenza": "verschil", "Differenz": "verschil",
         "triangular prism": "driezijdig prisma", "half of the circumference": "halve omtrek", "impossible": "onmogelijk", "unlikely": "kleine kans", "equal": "half om half", "even chance": "half om half", "likely": "grote kans", "certain": "zeker",
         "cube": "kubus", "cuboid": "balk", "sphere": "bol", "cylinder": "cilinder", "cone": "kegel", "pyramid": "piramide", "prism": "prisma", "Key": "Legenda", "Group": "Groep", "Tally": "Turven", "Frequency": "Aantal", "hour": "uur", "minute": "minuut"}
