@@ -43,10 +43,10 @@ Ngày thứ bảy không thu tiền. Để trống thì AVERAGE **bỏ qua** nó
 
 ## Khi ô kêu cứu
 | Hiện ra | Nghĩa là |
-| \#\#\#\# | cột quá hẹp, kéo rộng ra |
-| \#DIV/0! | chia cho 0 hoặc ô trống |
-| \#NAME? | gõ sai tên hàm |
-| \#VALUE! | tính toán với ô chứa chữ |
+| #### | cột quá hẹp, kéo rộng ra |
+| #DIV/0! | chia cho 0 hoặc ô trống |
+| #NAME? | gõ sai tên hàm |
+| #VALUE! | tính toán với ô chứa chữ |
 
 ## Sổ chi tiêu của một chuyến đi
 Lập bảng cho chuyến tham quan của nhóm: cột tên khoản, cột đơn giá, cột số lượng, cột thành tiền (công thức). Cuối bảng có tổng và số tiền **mỗi người**. Đổi số người từ 6 thành 7: ô nào thay đổi, ô nào đứng yên? Nếu có ô đáng lẽ phải đổi mà đứng yên, bạn đã gõ tay một con số ở đâu đó.

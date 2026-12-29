@@ -15,7 +15,7 @@ h1 {
 | Viết | Chọn | Dùng khi |
 | p | mọi thẻ p | phong cách chung |
 | .noibat | mọi phần tử class="noibat" | nhóm nhiều chỗ |
-| \#menu | phần tử id="menu" | duy nhất trên trang |
+| #menu | phần tử id="menu" | duy nhất trên trang |
 
 Trong HTML viết `class="noibat"`, **không** có dấu chấm. Trong CSS mới có. Đây là lỗi khiến người mới ngồi tìm cả buổi.
 

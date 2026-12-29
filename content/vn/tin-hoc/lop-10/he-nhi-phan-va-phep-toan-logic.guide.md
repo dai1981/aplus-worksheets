@@ -31,7 +31,7 @@ Gộp **bốn bit một** từ phải sang. Mỗi nhóm là một chữ số t�
 = FA
 :::
 
-Mã màu \#FA8000 gồm ba byte: đỏ FA, lục 80, lam 00. Một màu cam.
+Mã màu #FA8000 gồm ba byte: đỏ FA, lục 80, lam 00. Một màu cam.
 
 ## Chữ và ảnh cũng là số
 Chữ **A** có mã 65, **B** là 66. Tiếng Việt có “ế”, “ợ” nên cần bảng mã lớn hơn: **Unicode**. Trong UTF-8, “a” chiếm 1 byte còn “ế” chiếm 3 byte. Tin nhắn có dấu vì thế nặng hơn tin nhắn không dấu.

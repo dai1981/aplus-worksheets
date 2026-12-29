@@ -9,7 +9,7 @@ Câu lạc bộ bóng rổ có 60 bạn đăng kí. Điều kiện: ném trúng 
 | 6 | Tập thêm |
 
 ## Chữ có nháy, số không nháy
-"7" có nháy là **chữ**. So sánh số với chữ cho kết quả lạ mà máy không báo lỗi. Ngược lại, viết Đạt không nháy thì máy tưởng đó là tên hàm và hiện \#NAME?.
+"7" có nháy là **chữ**. So sánh số với chữ cho kết quả lạ mà máy không báo lỗi. Ngược lại, viết Đạt không nháy thì máy tưởng đó là tên hàm và hiện #NAME?.
 
 ## IF trong IF
 Ba mức cần hai câu hỏi. Từ 8: “Tốt”, từ 5: “Đạt”, còn lại: “Chưa đạt”.
