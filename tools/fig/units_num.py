@@ -23,6 +23,7 @@ CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", 
       "vn": {"lang": "vi", "subject": "toan", "o": {"cur": "vnd", "x10": 1, "mr": 1, "ov": 1, "sep": 10000, "th": "\u00a0", "dec": ","}},
       "tr": {"lang": "tr", "subject": "matematik", "o": {"cur": "try", "csuf": "kuruş", "x10": 1, "sep": 1000, "th": ".\u2060", "dec": ",", "tsep": ".\u2060", "h24": 1}},
       "th": {"lang": "th", "subject": "math", "o": {"cur": "thb", "sep": 1000, "tsep": ".", "h24": 1}},
+      "nl": {"lang": "nl", "subject": "rekenen", "o": {"cur": "eur", "csuf": "c", "epre": 1, "x10": 1, "sep": 10000, "th": ".\u2060", "dec": ",", "tsep": ".\u2060", "h24": 1}},
       "br": {"lang": "pt", "subject": "matematica", "o": {"cur": "brl", "sep": 1000, "th": ".\u2060", "dec": ","}}}      # 1.000: the word joiner keeps loc() from reading the dot as a decimal point
 UNITS = {}
 UNITS["us"] = """
@@ -3385,4 +3386,119 @@ statistics-measures|data:mean data:median data:q1 data:q3|data=mean,dots
 normal-distribution|data:norm|data=norm
 derivatives|tan|calc=tan
 integrals|integ|calc=area
+"""
+UNITS["nl"] = """
+[groep-1-2]
+tellen-tot-10|frame:show:10 nl:int:10 nl:cmp:10|ten=fr10
+getallen-tot-20|ten:teen frame:show:20 nl:cmp:20|ten=b10
+meer-minder-evenveel|nl:cmp:10 bal:eq frame:show:10|ten=fr10
+splitsen-tot-10|bond:10 frame:make10 frame:add:10|bond
+erbij-en-eraf|frame:add:10 frame:sub:10 nl:add:20|line=add20
+eerlijk-verdelen|arr:div:lo frame:half:20 frame:dbl|array=mul
+patronen|pat:2 pat:3 nl:hop:lo|line=hop
+sorteren-en-tellen|data:tally frame:show:10 nl:cmp:10|
+[groep-3]
+getallen-tot-100|ten:2 nl:near:100 nl:more:10|ten=b10
+optellen-en-aftrekken-tot-100|frame:over:20 frame:back:20 nl:add:100|line=add20,add100
+geld|money:small money:e|
+klokkijken|clock:h clock:half clock:five|clock=read
+meten|conv:cm:e conv:kg:w conv:L:w|units=cm,kg,L
+[groep-4]
+getallen-tot-1000|ten:3 disc:3 nl:near:1000|ten=b10
+optellen-en-aftrekken-tot-1000|nl:add:1000 bar:more:100 bar:fewer:100 disc:3:ren|line=add100
+tafels|arr:mul:lo arr:add nl:hop:lo|array=mul
+delen|arr:div:lo arr:div shade:share|array=mul
+geld|money:mid money:change money:e|
+klokkijken|clock:five clock:el clock:half|clock
+meten|conv:cm:w conv:kg:w conv:L:r|units=cm,mm,kg,L
+tabellen-en-grafieken|data:bar:1 data:pic data:tally|
+[groep-5]
+getallen-tot-10000|disc:4 nl:near:10000 nl:round:100|disc=four
+cijferend-optellen-en-aftrekken|disc:4:ren disc:3:ren bar:rest:1000|disc=four
+tafels|arr:mul arr:add bar:times|array=mul
+vermenigvuldigen|bar:times shift:mul:w arr:mul|array=big
+delen|arr:div bar:times nl:hop|array=mul
+breuken|shade:part nl:frac:lo shade:eq nl:ofn|frac=one,cmp
+geld|money:big money:change|
+tijd|clock:24 clock:el conv:h:c|clock
+maten-omrekenen|conv:km+cm+mm:c conv:kg:w conv:L:r|units=km,cm,mm,kg,L
+tabellen-en-grafieken|data:bar:2 data:pic data:bar:1|
+schatten-en-afronden|nl:round:10 nl:round:100 nl:near:1000|line=round
+[groep-6]
+getallen-tot-100000|disc:5 nl:near:10000 nl:round:1000|disc=four
+optellen-en-aftrekken-tot-100000|disc:5:ren bar:rest:1000 bar:fewer:1000|disc=four
+vermenigvuldigen|shift:mul:w bar:times arr:mul|array=big
+delen|shift:div:w arr:div bar:times|array=big
+breuken|shade:eq shade:add shade:sub nl:frac|frac=cmp,add
+kommagetallen|disc:dec nl:dec shift:mul+div|disc=dec
+verhoudingen|ratio:rec ratio:rate ratio:scale|ratio
+geld|money:change money:big|
+tijd|clock:el clock:24 conv:h:c|clock=dur,read
+maten-omrekenen|shift:convS+convB conv:km+cm+mm:c conv:kg+t:c|units=km,cm,mm,kg,t,L
+tabellen-en-grafieken|data:mean data:bar:2 data:bar:1|data=mean
+schatten-en-afronden|nl:round:1000 nl:round:100 nl:roundd:1|line=round
+[groep-7]
+getallen-tot-een-miljoen|disc:5 shift:mul:w nl:round:1000|slide
+vermenigvuldigen|bar:times shift:mul:w arr:mul|array=big
+staartdelen|arr:div bar:times shift:div:w|array=big
+breuken|nl:mixed shade:addu shade:subu|frac=add
+kommagetallen|disc:dec3 nl:roundd:1 shift:mul+div|disc=dec
+procenten|pct:p ratio:pct pct:f|pct=grid,of
+verhoudingen|ratio:rec ratio:scale bar:ratio|ratio
+maten-omrekenen|shift:convS+convB conv:km+cm+kg:r conv:L:c|units=km,cm,mm,kg,L
+tabellen-en-grafieken|data:mean data:pie data:bar:2|data=mean
+schatten-en-afronden|nl:round:100 nl:roundd:1 nl:roundd:01|line=round
+[groep-8]
+grote-getallen|shift:sci shift:mul:w disc:5|slide
+vermenigvuldigen|bar:times shift:mul:w nl:round:1000|array=big
+breuken|fxf bar:frac:whole shade:addu nl:fdp|frac=mul,add
+kommagetallen|shift:mul+div disc:dec3 nl:roundd:01|slide
+procenten|ratio:pct ratio:whole pct:p|pct=chg,of
+verhoudingen|bar:ratio ratio:scale ratio:whole|ratio
+maten-omrekenen|shift:convS+convB conv:kg+t:c conv:km+cm+mm:c|units=km,cm,mm,kg,t,L
+tabellen-en-grafieken|data:pie data:mean data:bar:2|data=mean
+negatieve-getallen|nl:neg nl:temp nl:add:neg|line=neg
+[klas-1]
+rekenen-met-negatieve-getallen|nl:add:neg nl:subn nl:mulneg nl:temp|line=neg
+rekenen-met-breuken|shade:addu fxf shade:divu nl:ofn|frac=add,mul
+procenten|ratio:pct ratio:whole pct:p|pct=chg,of
+verhoudingen-en-schaal|ratio:rec ratio:scale bar:ratio rate:dt|ratio
+formules-en-grafieken|nl:nth rate:prop+dt nl:seq|graph=line
+gemiddelde-mediaan-en-modus|data:mean data:median data:tally|data=mean,dots
+[klas-2]
+machten-en-wortels|arr:sq nl:root nl:seq:geo|
+letterrekenen|tiles:exp nl:nth bal:one|tiles=exp
+lineaire-vergelijkingen|bal:two bal:both bal:one|bal
+kansen|shade:prob nl:likely shade:prob:pct|chance
+procentuele-verandering|ratio:whole ratio:pct expo|pct=chg
+evenredigheid|ratio:rec rate:prop+dt ratio:rate|graph=line
+[klas-3]
+wetenschappelijke-notatie|shift:sci shift:mul+div|slide
+merkwaardige-producten|tiles:exp tiles:sq|tiles
+ontbinden-in-factoren|tiles:fac arr:fac tiles:sq|tiles=exp
+kwadratische-vergelijkingen|tiles:fac nl:root tiles:sq|tiles=sq
+parabolen|shiftg:sq|graph=par
+stelsels-van-vergelijkingen|sys line:si sys:show|graph=sys
+ongelijkheden|ineq:solve ineq|
+exponentiele-groei|expo nl:seq:geo|graph=exp
+kwartielen-en-boxplots|data:q1 data:median data:q3|data=dots
+[wiskunde-a]
+formules-herleiden|nl:nth rate:prop+dt bal:two|graph=line
+lineaire-en-exponentiele-verbanden|expo line:si nl:seq:geo|graph=line,exp
+machtsverbanden-en-logaritmen|nl:log nl:seq:geo expo|graph=exp
+veranderingen-en-afgeleide|tan rate:dt+prop|calc=tan
+centrum-en-spreiding|data:mean data:median data:q1 data:q3|data=mean,dots
+kansrekening|venn shade:prob nl:likely|chance
+normale-verdeling|data:norm|data=norm
+[wiskunde-b]
+functies-en-transformaties|shiftg:sq shiftg:root shiftg:abs|graph=shift
+vergelijkingen-en-ongelijkheden|tiles:fac ineq:solve tiles:sq|graph=par
+exponentiele-functies-en-logaritmen|expo nl:log shiftg:exp|graph=exp
+differentieren|tan|calc=tan
+raaklijnen-en-extremen|tan shiftg:sq|calc=tan
+integreren-en-oppervlakte|integ|calc=area
+goniometrische-functies|uc:rad uc:val sine|graph=sine
+goniometrische-vergelijkingen|uc:val sine|uc
+vectoren-en-hoeken|vec:add+sub+scal vec:tip|vec
+lijnen-en-cirkels|circ circ:o line:par|graph=circ
 """
