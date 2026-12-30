@@ -1,5 +1,5 @@
 ## Tre trinn før søppelbøtta
-!flow bruke_mindre ; bruke_om_igjen ; materialgjenvinne | Det beste kommer først.
+!flow bruke_mindre ; bruke_om_igjen ; gjenvinne | Det beste kommer først.
 Den plastposen du *ikke* tok, trenger ingen å gjenvinne. En sykkel som blir reparert, sparer mer enn en som blir smeltet om.
 ## Hvor skal det?
 | Avfall | Vanlig sortering i Norge | Blir til |
