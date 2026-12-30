@@ -2,7 +2,7 @@
 Kaffe har rest från arabiskan via turkiskan. Yoghurt är turkiska. Apelsin betyder kinesiskt äpple och kom via lågtyskan. Till och med fönstret du tittar ut genom är latin. Utan lånord skulle vi stå rätt tysta vid bordet.
 
 ## Fyra stora vågor
-!time 1000-talet=latin_med_kyrkan ; 1200–1400=lågtyska_med_Hansan ; 1700-talet=franska_vid_hovet ; 1900-talet=engelska_överallt | Orden följer med det som är nytt och har makt.
+!time 1000-talet=latin med kyrkan ; 1200–1400=lågtyska med Hansan ; 1700-talet=franska vid hovet ; 1900-talet=engelska överallt | Orden följer med det som är nytt och har makt.
 
 | Våg | Vad kom med? | Ord |
 | latin och grekiska | tro och kunskap | skola, präst, kloster |

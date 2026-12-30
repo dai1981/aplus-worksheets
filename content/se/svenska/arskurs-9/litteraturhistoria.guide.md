@@ -1,7 +1,7 @@
 ## Varje generation protesterar
 Litteraturhistorien är som ett familjegräl i trehundra år. Upplysningen litar på förnuftet. Romantiken svarar: men känslan då? Realisterna tycker att romantikerna drömmer och vill visa smutsen. Sedan blir verkligheten för trång och modernisterna spränger själva formen.
 
-!time 1790=Bellmans_Fredmans_epistlar ; 1825=Tegnérs_Frithiofs_saga ; 1879=Strindbergs_Röda_rummet ; 1906=Lagerlöfs_Nils_Holgersson ; 1916=Södergrans_Dikter ; 1945=Lindgrens_Pippi | Sex hållplatser.
+!time 1790=Bellmans Fredmans epistlar ; 1825=Tegnérs Frithiofs saga ; 1879=Strindbergs Röda rummet ; 1906=Lagerlöfs Nils Holgersson ; 1916=Södergrans Dikter ; 1945=Lindgrens Pippi | Sex hållplatser.
 
 | Epok | Frågan de ställde |
 | upplysningen | vad kan vi veta med förnuftet? |

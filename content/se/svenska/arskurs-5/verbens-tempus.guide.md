@@ -1,5 +1,5 @@
 ## En tidslinje att gå på
-!time pluskvamperfekt=hade_ätit ; preteritum=åt ; perfekt=har_ätit ; presens=äter ; futurum=ska_äta | Ställ dig vid presens och titta bakåt och framåt.
+!time pluskvamperfekt=hade ätit ; preteritum=åt ; perfekt=har ätit ; presens=äter ; futurum=ska äta | Ställ dig vid presens och titta bakåt och framåt.
 Tempus är språkets klocka. Fem lägen räcker för nästan allt.
 
 ## Vad är skillnaden mellan åt och har ätit?

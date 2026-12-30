@@ -1,6 +1,6 @@
 ## Tre storlekar på tid
 Tänk dig ett förstoringsglas. *In* är hela bilden, *on* är en dag och *at* är en punkt.
-!steps in_2026 ; in_May ; on_Monday ; at_7_o’clock | Ju kortare tid, desto kortare ord att välja: in, on, at.
+!steps in 2026 ; in May ; on Monday ; at 7 o’clock | Från ett helt år till en enda punkt: in, on, at.
 
 | Ord | Använd för | Exempel |
 | in | år, månad, årstid, del av dagen | in winter, in the morning |

@@ -23,7 +23,7 @@ Can får aldrig s, och can not skrivs ihop.
 Lägg till ett par ord på slutet: *I can cook very well. I can ski quite well. I can’t sing at all.* Då får den andra veta något på riktigt.
 
 ## Artighetstrappan
-!steps Give_me_that ; Can_I_have_that? ; Can_I_have_that,_please? | Tre sätt att säga samma sak. Det sista fungerar överallt.
+!steps Give me that ; Can I have that? ; Can I have that, please? | Tre sätt att säga samma sak. Det sista fungerar överallt.
 
 ## Språk du kan
 På svenska säger vi Jag kan engelska. På engelska behövs ett verb till: *I can speak English.* Bara *I can English* låter ofärdigt.

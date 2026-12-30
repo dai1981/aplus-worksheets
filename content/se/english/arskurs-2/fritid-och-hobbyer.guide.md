@@ -11,7 +11,7 @@ På svenska spelar vi fotboll men simmar och rider. Engelskan delar upp det i tr
 
 ## Like och -ing
 *I like swimming.* Simma har fått svansen -ing. På svenska säger vi ”jag tycker om att simma”. På engelska slipper du att, men får -ing.
-!steps I_love ; I_like ; I_don’t_like ; I_hate | Från bäst till värst. Alla följs av samma form.
+!steps I love ; I like ; I don’t like ; I hate | Från bäst till värst. Alla följs av samma form.
 
 ::: Bygg meningen
 ? Säg: Min bror tycker om att åka skridskor.

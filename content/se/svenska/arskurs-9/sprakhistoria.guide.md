@@ -1,7 +1,7 @@
 ## Stenen som fortfarande talar
 I Rök i Östergötland står en sten från 800-talet med den längsta runinskrift man känner till, ungefär 760 tecken. Forskarna är fortfarande oense om vad den betyder. Bokstäverna går att läsa, men världen bakom dem är borta.
 
-!time 800=runsvenska ; 1225=fornsvenska ; 1526=äldre_nysvenska ; 1732=yngre_nysvenska ; 1900=nusvenska | Årtalen är hållpunkter. Ingen vaknade en morgon och talade ett nytt språk.
+!time 800-talet=runsvenska ; 1200-talet=fornsvenska ; 1526=äldre nysvenska ; 1732=yngre nysvenska ; 1900-talet=nusvenska | Årtalen är hållpunkter. Ingen vaknade en morgon och talade ett nytt språk.
 
 ## Varför just de årtalen?
 | År | Vad hände |

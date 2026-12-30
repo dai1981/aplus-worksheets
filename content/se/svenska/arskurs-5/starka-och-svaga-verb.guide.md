@@ -10,7 +10,7 @@ Ett svagt verb behöver hjälp av en ändelse för att visa dåtid: hoppade. Ett
 Läs raden som en ramsa: i dag, i går, har. Skriver, skrev, har skrivit.
 
 ## Vokalerna följer spår
-!time i–a–u=dricka,_drack,_druckit ; i–e–i=bita,_bet,_bitit ; y–ö–u=flyga,_flög,_flugit | Tre vanliga spår.
+!time i–a–u=dricka, drack, druckit ; i–e–i=bita, bet, bitit ; y–ö–u=flyga, flög, flugit | Tre vanliga spår.
 Kan du böja dricka klarar du också binda, vinna, hinna och springa, för de går i samma spår. Sjunka har ett eget: sjönk, sjunkit. Var på din vakt.
 
 ::: Vilket är rätt?
