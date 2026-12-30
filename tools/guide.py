@@ -58,6 +58,7 @@ Format
   !won !yut !sero !nanum !gareu !dal !muk !gonggi = Korean classroom, see guide_kr.py; in kr/ write 4536, 12,345, 2.5, 17 ÷ 5 = 3…2, 3500원, ‘ … ’
   !tien !dattinh !chia !sodo !oanquan !gachbong !lich !quetinh !bi !luoi !tranh !canthang !bando !hang !kiemdem !daso !tachgop !sosanh !dia = Vietnamese classroom, see guide_vn.py
   !rupiah !peta !gambar !timbang !susun !porogapit !congklak !batik !kalender !lidi !kelereng !anyam !nilai !turus !petak !bagian !banding !piring = Indonesian classroom, see guide_id.py; in id/ write 4.536, 2,5, 12 : 3, Rp3.500
+  !hopp !talhus !uppst !kortdiv !kronor !almanacka !triangel ... = Swedish classroom, see guide_se.py; in se/ write 4 536, 2,5, 12 : 3, 3 × 4 (from åk 7: 3 · 4)
   !liczydlo !skoki !domek !rozbij !pisemnie !podziel !graf !drzewko !zlote !kartka !patyczki !schody ... = Polish classroom, see guide_pl.py; in pl/ write 4536, 12 500, 2,5, 12 : 3, 3 · 4
   !rek !lijn !huis !splits !kolom !cijfer !staart !hap !vtab !geld !maand !lijnbus !tulp !trap !rij !strook !verschil !bakjes !turf !beeld !stip !weeg !kaart = Dutch classroom, see guide_nl.py; in nl/ write 4536, 12.000, 2,5, 12 : 3, € 3,50, 25%
   !colonna !divisione !abaco !scala !regoli !linea !tabella !barre !confronta = Italian classroom, see guide_it.py; in it/ write 4536, 12 000, 2,5, 12 : 3, 3,50 €, P(3; 5), « … »
@@ -764,8 +765,8 @@ import guide_in
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_in.FIG.items()})
 import guide_ph
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_ph.FIG.items()})
-import guide_eu, guide_th, guide_tr, guide_nl, guide_pl
-FIG_TR = guide_tr.FIG; FIG_NL = guide_nl.FIG; FIG_PL = guide_pl.FIG
+import guide_eu, guide_th, guide_tr, guide_nl, guide_pl, guide_se
+FIG_TR = guide_tr.FIG; FIG_NL = guide_nl.FIG; FIG_PL = guide_pl.FIG; FIG_SE = guide_se.FIG
 import guide_fr, guide_es, guide_br, guide_it
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_it.FIG.items()})
 import guide_ar
@@ -783,6 +784,8 @@ assert not set(FIG_NL) & set(FIG), set(FIG_NL) & set(FIG)
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in FIG_NL.items()})
 assert not set(FIG_PL) & set(FIG), set(FIG_PL) & set(FIG)
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in FIG_PL.items()})
+assert not set(FIG_SE) & set(FIG), set(FIG_SE) & set(FIG)
+FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in FIG_SE.items()})
 import guide_id
 import guide_vn
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_id.FIG.items()})
@@ -884,7 +887,7 @@ def apply(u, unit_json):
     p = path_of(unit_json)
     if os.path.exists(p):
         src = open(p, encoding="utf-8").read()
-        h = guide_au.tidy(render(src), u.get("country")) if u.get("country", "")[:3] in ("au", "ca-", "nz", "sg") else guide_za.tidy(render(src)) if u.get("country") == "za" else guide_mx.tidy(render(src)) if u.get("country") == "mx" else guide_kr.tidy(render(src)) if u.get("country") == "kr" else guide_th.tidy(render(src)) if u.get("country") == "th" else guide_eu.tidy(render(src), u["country"]) if u.get("country", "") + "/" in guide_eu.EU else render(src)
+        h = guide_au.tidy(render(src), u.get("country")) if u.get("country", "")[:3] in ("au", "ca-", "nz", "sg") else guide_za.tidy(render(src)) if u.get("country") == "za" else guide_mx.tidy(render(src)) if u.get("country") == "mx" else guide_kr.tidy(render(src)) if u.get("country") == "kr" else guide_th.tidy(render(src)) if u.get("country") == "th" else guide_eu.tidy(render(src), u["country"], u.get("grade", "")) if u.get("country", "") + "/" in guide_eu.EU else render(src)
         u["body_html"] = h if src.startswith("!replace") else u.get("body_html", "") + h
     return u
 
@@ -987,7 +990,7 @@ def check():
             if len("".join(w)) < (560 if re.search("/(?:kindergarten|grade-[12])/", rel) else 740 if re.search("/grade-[3-6]/", rel) else 900): errs.append("%s: only %d letters" % (rel, len("".join(w))))
         elif rel[:3] == "th/":
             if len(w) < (900 if re.search("/prathom-", rel) else 930): errs.append("%s: only %d letters" % (rel, len(w)))
-        elif len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < (1000 if re.match("id/[^/]+/(?:tk|kelas-[12])/|tr/[^/]+/(?:okul-oncesi|[12]-sinif)/|vn/[^/]+/lop-[1-3]/|nl/[^/]+/groep-(?:1-2|3)/|pl/[^/]+/klasa-[12]/", rel) else 1200):
+        elif len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < (1000 if re.match("id/[^/]+/(?:tk|kelas-[12])/|tr/[^/]+/(?:okul-oncesi|[12]-sinif)/|vn/[^/]+/lop-[1-3]/|nl/[^/]+/groep-(?:1-2|3)/|pl/[^/]+/klasa-[12]/|se/[^/]+/(?:forskoleklass|arskurs-[123])/", rel) else 1200):
             errs.append("%s: only %d words" % (rel, len(w)))
         # "(wrong)" on the line, or <!--wrong--> (not shown), marks a mistake that is shown on purpose
         # inline code, remainders (17 MOD 5 = 2) and binary numbers are not checked as sums

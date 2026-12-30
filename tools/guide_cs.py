@@ -72,6 +72,9 @@ def kind(t):
                       (r"เล่นเสียง|เริ่มเสียง|เล่นโน้ต|ปรบมือ|ตีกลอง", "#b84fb0"), (r"ตั้งค่า|เปลี่ยนค่า|เพิ่ม |ลบ |แทรก", "#d0651c"), (r"ถาม|รับ", "#2e8fb0")):
             if re.match(rx, t): return c
         return "#c2456b"
+    if re.match(r"(när (start|flagg|gröna|jag |mellanslag|tangent|figur)|definiera |upprepa|för alltid|om .+ så$|annars|vänta|stoppa|gå |vänd |sväng|peka |glid |sätt [xy] |ändra [xy] |studsa|hoppa |säg |tänk |visa|göm|byt |nästa klädsel|spela |klappa|stampa|sätt |ändra |lägg till|ta bort |fråga |skriv )", w):   # Swedish blocks
+        for rx, c in ((r"när |definiera ", "#d99a00"), (r"upprepa|för alltid|om |annars|vänta|stoppa", "#d9822b"), (r"gå |vänd |sväng|peka |glid |sätt [xy] |ändra [xy] |studsa|hoppa ", "#3b7dd8"), (r"säg |tänk |visa|göm|byt |nästa|skriv ", "#7a5bc7"), (r"spela |klappa|stampa", "#b84fb0"), (r"sätt |ändra |lägg till|ta bort ", "#d0651c"), (r"fråga ", "#2e8fb0")):
+            if re.match(rx, w): return c
     if re.search("[ąćęłńśźż]", w) or re.match(r"(zawsze|powtórz|zaczekaj|czekaj|w przeciwnym|zatrzymaj|pokaż|ukryj|idź|leć|w prawo|w lewo|powiedz|zagraj|zapytaj|ustaw|zapisz)", w):   # Polish blocks
         for rx, c in ((r"kiedy |definiuj ", "#d99a00"), (r"powtórz|powtarzaj|zawsze|jeżeli|w przeciwnym|zaczekaj|czekaj|zatrzymaj", "#d9822b"), (r"przesuń|obróć|idź|leć|ustaw kierunek|naprzód|w prawo|w lewo|zmień [xy] |ustaw [xy] |jeżeli na brzegu", "#3b7dd8"), (r"powiedz|pomyśl|pokaż|ukryj|zmień kostium|następny kostium|zmień tło", "#7a5bc7"), (r"zagraj|klaśnij|tupnij|podskocz", "#b84fb0"), (r"ustaw|zmień|dodaj|usuń|wstaw", "#d0651c"), (r"zapytaj|podaj", "#2e8fb0")):
             if re.match(rx, w): return c
@@ -94,15 +97,15 @@ def blocks(lines, cap, fig):
             s.insert(0, "<path d='M%d %.1fV%.1f' stroke='%s' stroke-width='14'/>" % (x + 7, y0 + 10, y + 8, c))
             s.append("<rect x='%d' y='%.1f' width='%.1f' height='13' rx='5' fill='%s'/>" % (x, y, w, c)); y += 15
     for d, t in items:
-        c = kind(t); is_else = t.startswith(("else", "sonst", "sinon", "si no", "senão", "아니면", "jika tidak", "nếu không", "มิฉะนั้น", "değilse", "w przeciwnym"))
+        c = kind(t); is_else = t.startswith(("else", "sonst", "sinon", "si no", "senão", "아니면", "jika tidak", "nếu không", "มิฉะนั้น", "değilse", "w przeciwnym", "annars"))
         if is_else:
             while stack and stack[-1][0] > d: close(stack[-1][0])
         else: close(d)
-        x, w = 8 + d * 16, W(t); wmax = max(wmax, x + w); hat = t.lower().startswith(("when ", "define ", "wenn ", "definiere ", "quand ", "définir ", "cuando ", "definir ", "quando ", "defina ", "saat ", "khi ", "định nghĩa ", "เมื่อ", "นิยาม", "kiedy ", "definiuj ")) or bool(re.search("[가-힣] 때$|때$|(tıklanınca|basılınca|başlayınca|alınca)$|^tanımla ", t))
+        x, w = 8 + d * 16, W(t); wmax = max(wmax, x + w); hat = t.lower().startswith(("when ", "define ", "wenn ", "definiere ", "quand ", "définir ", "cuando ", "definir ", "quando ", "defina ", "saat ", "khi ", "định nghĩa ", "เมื่อ", "นิยาม", "kiedy ", "definiuj ", "när ", "definiera ")) or bool(re.search("[가-힣] 때$|때$|(tıklanınca|basılınca|başlayınca|alınca)$|^tanımla ", t))
         if hat: s.append("<path d='M%d %.1fq34 -16 70 0z' fill='%s'/>" % (x, y + 9, c)); y += 4
         s.append("<rect x='%d' y='%.1f' width='%.1f' height='%d' rx='6' fill='%s' stroke='#fff' stroke-width='1.2'/>" % (x, y, w, H, c))
         s.append("<text x='%d' y='%.1f' font-size='14' font-weight='700' fill='#fff'>%s</text>" % (x + 13, y + 20, S.esc(t)))
-        if not is_else and re.match(r"(repeat|forever|if |wiederhole|falls |fortlaufend|répéter|si |tant que|repetir|por siempre|mientras|repita|sempre|se |enquanto|ulangi|jika |lặp |nếu (?!không)|ทำซ้ำ|ถ้า|ตลอดไป|eğer |powtórz|powtarzaj|zawsze$|jeżeli (?!na brzegu))|.*(반복하기|면|tekrarla)$", t.lower()): stack.append((d, y, c, w))
+        if not is_else and re.match(r"(repeat|forever|if |wiederhole|falls |fortlaufend|répéter|si |tant que|repetir|por siempre|mientras|repita|sempre|se |enquanto|ulangi|jika |lặp |nếu (?!không)|ทำซ้ำ|ถ้า|ตลอดไป|eğer |powtórz|powtarzaj|zawsze$|jeżeli (?!na brzegu)|upprepa|för alltid|om .+ så$)|.*(반복하기|면|tekrarla)$", t.lower()): stack.append((d, y, c, w))
         y += H
     close(0)
     return fig("".join(s), max(wmax + 8, 150), y + 6, "program: " + "; ".join(t for d, t in items), cap)
