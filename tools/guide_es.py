@@ -68,6 +68,12 @@ def regletas(a, cap, fig):
     return fig(s, 12 + m * 24, y, cap, cap)
 
 
+def stp(u, v, f):      # the factor of one step (km to m is 1000, m to cm is 100)
+    E = {"km": 3, "m": 0, "dm": -1, "cm": -2, "mm": -3, "l": 0, "dl": -1, "cl": -2, "ml": -3, "kg": 3, "hg": 2, "dag": 1, "g": 0, "dg": -1, "cg": -2, "mg": -3, "hm": 2, "dam": 1}
+    k = 2 if u[-1] == "²" else 3 if u[-1] == "³" else 1; u, v = u.rstrip("²³"), v.rstrip("²³")
+    return 10 ** (k * (E[u] - E[v])) if u in E and v in E and E[u] > E[v] else f
+
+
 def escalera(a, cap, fig):
     U = [u for u in a if ">" not in u]; W = [u.split(">") for u in a if ">" in u]; n = len(U); w, h = 48, 21; f = 100 if U[0][-1] == "²" else 1000 if U[0][-1] == "³" else 10; top = 40; s = ""
     for i, u in enumerate(U):
@@ -80,7 +86,7 @@ def escalera(a, cap, fig):
             s += "<path d='M%g %gQ%g %g %g %g' stroke='%s' stroke-width='2.4' fill='none'/>" % (x1, yy, (x1 + x2) / 2 + 8, yy - 20, x2, yy + h, c)
             ex, ey, sg = (x2, yy + h, 1) if d > 0 else (x1, yy, -1)
             s += "<path d='M%g %gl-7 -6l9 -3Z' fill='%s'/>" % (ex, ey + 2, c) if d > 0 else "<path d='M%g %gl4 -10l5 8Z' fill='%s'/>" % (ex - 2, ey + 1, c)
-            s += T((x1 + x2) / 2 + 20, yy - 6, "%s %d" % ("×" if d > 0 else ":", f), 13, c)
+            s += T((x1 + x2) / 2 + 20, yy - 6, "%s %d" % ("×" if d > 0 else ":", stp(U[l], U[l + 1], f)), 13, c)
     return fig(s, 12 + n * w + (24 if W else 0), top + n * h + 16, cap, cap)
 
 
