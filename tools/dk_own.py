@@ -18,7 +18,17 @@ TXT += [(r"mapper og program\b(?!mer)", "mapper og programmer"), (r"\bbrugergræ
         (r"kildekode til kan køres program", "kildekode til kørende program"), (r"\bKlasser og objekt\b", "Klasser og objekter"), (r"\bHvilken trofisk niveau", "Hvilket trofisk niveau"),
         (r"\b(træerne|løvtræerne|træer|[Gg]rantræet) feller\b", r"\1 taber"), (r"\bfeller (træerne|løvtræerne|løvtræer|de)\b", r"taber \1"), (r"\bfeller (blade)", r"taber \1"), (r"er det lyst længe", "er det længe lyst"), (r"\b([Mm])ikrokontroller", r"\1ikrocontroller")]
 TXT += [tuple(ln.rstrip("\n").split(" => ", 1)) for ln in open(os.path.join(HERE, "dk_fix.txt"), encoding="utf-8") if " => " in ln and ln[0] != "#"]      # rettelser fundet ved gennemlæsning
-TXT = [(re.compile(a), b) for a, b in TXT]
+def _case(a, b):
+    """a rule that begins with [Xx] keeps the capital letter of the text"""
+    if not re.match(r"\\b\[(\w)(\w)\]", a) or a[4].lower() != a[3].lower():
+        return b
+    def f(m):
+        r = m.expand(b)
+        return (r[0].upper() if m.group()[0].isupper() else r[0].lower()) + r[1:] if r else r
+    return f
+
+
+TXT = [(re.compile(a), _case(a, b)) for a, b in TXT]
 KEEP = re.compile(r"(<span class='code'>.*?</span>(?!</span>)|<[^>]*>)", re.S)
 
 
@@ -148,6 +158,11 @@ def unit(u, ng):
         st["title"] = tx(st["title"])
     if u["_su"] == "matematik":
         gym(u, ng, items)
+    if u["_su"] == "science" and ng in ("2g", "3g") and s in FYS:
+        t = json.dumps([u["body_html"], u["sets"]], ensure_ascii=False).lower()
+        if "banefart" in t or not re.search(r"\bhastighed", t):      # once only
+            for k in ("title", "key_big", "key_sub", "meta_desc", "standard_text", "body_html", "short_title", "faq", "sets"):
+                u[k] = walk(u[k], hast)
     if u["_su"] == "science" and s == "genbrug":
         genbrug(u, items)
     if u["_su"] == "science" and ng in ("1-klasse", "2-klasse", "3-klasse", "4-klasse", "5-klasse", "6-klasse"):
@@ -229,6 +244,28 @@ def elek(it):
         it["c"][i] = "R = U · I for hele kredsen"
 
 
+FYS = ("kinematikk", "kraefter-og-impuls", "energi", "oscillatorer", "kastebevaegelse", "bolger", "induktion", "moderne-fysik", "astrofysik", "reaktionshastighed", "ligevaegt")
+
+
+def hast(x):
+    """norsk fart = dansk hastighed (vektor), norsk banefart = dansk fart"""
+    x = re.sub(r"\b([Ff])art(en|s|)\b", lambda m: ("H" if m.group(1) == "F" else "h") + "astighed" + m.group(2), x)
+    return re.sub(r"\b([Bb])anefart(en|)\b", lambda m: ("F" if m.group(1) == "B" else "f") + "art" + m.group(2), x)
+
+
+def dedupe(u):
+    """two wrong choices became the same: take a wrong choice of another question with the same words"""
+    al = [i for st in u["sets"] for i in st["items"]]
+    for it in al:
+        if len(set(it["c"])) == 4:
+            continue
+        right = it["c"][it["a"]]
+        pool = [x for o in al if o is not it and plain(o["q"]) == plain(it["q"]) for j, x in enumerate(o["c"]) if j != o["a"]] + (["I₁ = I₂ + I₃", "R = U + I"] if "modstande" in it["q"] else [])
+        for j, x in enumerate(it["c"]):
+            if j != it["a"] and (x in it["c"][:j] or x == right):
+                it["c"][j] = next((y for y in pool if y not in it["c"]), x)
+
+
 def gym(u, ng, items):
     s = u["slug"]
     if (ng, s) == ("2g", "andengradsligninger"):
@@ -296,6 +333,7 @@ def main():
         u["_su"] = su
         unit(u, ng)
         u.pop("_su")
+        dedupe(u)
         for st in u["sets"]:
             for it in st["items"]:
                 if len(set(it["c"])) != 4:
