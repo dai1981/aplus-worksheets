@@ -142,7 +142,7 @@ def solids(a, cap, fig):
         return ("<path d='M%d %dh%dv%dh%dZ' fill='%s'%s/>" % (x, y, w, h, -w, F1, st) + "<path d='M%d %dl%d %dh%dl%d %dZ' fill='%s'%s/>" % (x, y, d, -d, w, -d, d, F2, st)
                 + "<path d='M%d %dl%d %dv%dl%d %dZ' fill='%s'%s/>" % (x + w, y, d, -d, h, -d, d, F3, st))
     for k, t in enumerate(a):
-        x = 14 + 120 * k; c = x + 46
+        x = 14 + 120 * k; c = x + 46; nm = t; t = {"kub": "cube", "rätblock": "cuboid", "klot": "sphere", "kon": "cone", "prisma": "prism"}.get(t, t)
         if t == "cube": s += bx(x + 12, 36, 52, 52, 18)
         elif t == "cuboid": s += bx(x, 52, 78, 34, 16)
         elif t == "sphere": s += "<circle cx='%d' cy='56' r='34' fill='%s'%s/><ellipse cx='%d' cy='56' rx='34' ry='10' fill='none' stroke='%s' stroke-width='1.3' stroke-dasharray='4 3'/>" % (c, F1, st, c, INK)
@@ -150,7 +150,7 @@ def solids(a, cap, fig):
         elif t == "cone": s += "<path d='M%d 78L%d 18L%d 78A32 11 0 0 1 %d 78' fill='%s'%s/>" % (c - 32, c, c + 32, c - 32, F1, st)
         elif t == "pyramid": s += "<path d='M%d 20L%d 78L%d 90Z' fill='%s'%s/><path d='M%d 20L%d 90L%d 68Z' fill='%s'%s/>" % (c, c - 38, c + 10, F1, st, c, c + 10, c + 38, F3, st)
         elif t == "prism": s += "<path d='M%d 88L%d 42L%d 88Z' fill='%s'%s/><path d='M%d 42L%d 24L%d 70L%d 88Z' fill='%s'%s/>" % (x, x + 26, x + 52, F1, st, x + 26, x + 62, x + 88, x + 52, F3, st)
-        s += T(c, 114, "triangular prism" if t == "prism" else t, 15)
+        s += T(c, 114, nm if nm != t else "triangular prism" if t == "prism" else t, 15)
     return fig(s, 120 * len(a), 122, "3-D shapes: " + ", ".join(a), cap)
 
 
