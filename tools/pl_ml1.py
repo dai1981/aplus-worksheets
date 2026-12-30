@@ -810,7 +810,7 @@ def funkcja_liniowa():
     return unit("funkcja-liniowa", "F", "Funkcja liniowa i jej wykres", "Funkcja liniowa",
                 "Funkcja liniowa y = ax + b, współczynnik kierunkowy i wyraz wolny, wzór prostej przez dwa punkty, monotoniczność, proste równoległe i prostopadłe, punkty przecięcia z osiami, zastosowania.",
                 "Darmowe karty pracy z matematyki dla liceum, klasa 1: funkcja liniowa – współczynnik kierunkowy, wzór przez dwa punkty, proste równoległe i prostopadłe. 100 zadań z odpowiedziami.",
-                "y = ax + b", "a &gt; 0 – rosnąca, a &lt; 0 – malejąca", sets,
+                "y = ax + b", "a > 0 – rosnąca, a < 0 – malejąca", sets,
                 ["W y = ax + b liczba a to współczynnik kierunkowy (nachylenie), a b – punkt przecięcia z osią OY.",
                  "Współczynnik kierunkowy przez dwa punkty: a = (y₂ − y₁) : (x₂ − x₁).",
                  "Proste równoległe mają równe współczynniki a. Proste prostopadłe – współczynniki o iloczynie −1, np. 2 i −1/2.",

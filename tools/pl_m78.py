@@ -182,7 +182,7 @@ def trojkaty_czworokaty():
     return unit("trojkaty-i-czworokaty", "G", "Trójkąty i czworokąty: kąty i pola", "Trójkąty i czworokąty",
                 "Suma kątów trójkąta, kąty w trójkącie równoramiennym i równoległoboku, nierówność trójkąta, pola trójkąta, równoległoboku, rombu i trapezu, obliczanie wysokości z pola.",
                 "Darmowe karty pracy z matematyki dla klasy 7: trójkąty i czworokąty – kąty, nierówność trójkąta, pola trapezu, rombu i równoległoboku. 100 zadań z odpowiedziami.",
-                "Trapez: P = (a + b) · h : 2", "Trójkąt: najdłuższy bok &lt; suma dwóch", sets,
+                "Trapez: P = (a + b) · h : 2", "Trójkąt: najdłuższy bok < suma dwóch", sets,
                 ["Suma kątów w trójkącie wynosi 180°, a w czworokącie 360°. W równoległoboku kąty sąsiednie sumują się do 180°.",
                  "Z trzech odcinków zbudujemy trójkąt, gdy najdłuższy jest krótszy od sumy dwóch pozostałych.",
                  "Pola: trójkąt a · h : 2, równoległobok a · h, romb d₁ · d₂ : 2, trapez (a + b) · h : 2."],

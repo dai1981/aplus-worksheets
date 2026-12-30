@@ -197,7 +197,7 @@ def L2():
         H("CH", "roztwory-kwasy-zasady-i-ph", "Roztwory, kwasy, zasady i pH", "Roztwory i pH",
           "Roztwory i ich rodzaje, rozpuszczalność, stężenie procentowe i molowe, dysocjacja elektrolityczna, kwasy, zasady i sole, odczyn roztworu i skala pH, wskaźniki, reakcja zobojętniania.",
           "stężenia roztworów, dysocjacja, kwasy, zasady i skala pH",
-          "pH &lt; 7 kwaśne, pH &gt; 7 zasadowe", "Kwasy dysocjują z wytworzeniem jonów H⁺.",
+          "pH < 7 kwaśne, pH > 7 zasadowe", "Kwasy dysocjują z wytworzeniem jonów H⁺.",
           ["Stężenie procentowe Cp = ms : mr · 100%, a stężenie molowe c = n : V.",
            "Kwasy w wodzie dysocjują na kationy wodoru H⁺ i aniony reszty kwasowej. Zasady dysocjują z wytworzeniem anionów OH⁻.",
            "Odczyn opisuje skala pH od 0 do 14: pH &lt; 7 – kwaśny, pH = 7 – obojętny, pH &gt; 7 – zasadowy. pH = −log[H⁺]."],
