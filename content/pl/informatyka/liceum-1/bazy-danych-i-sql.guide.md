@@ -21,11 +21,11 @@ ORDER BY punkty DESC;
 Najpierw odpada Dawid (klasa 1c), potem zostają trzy osoby ułożone od 92 do 75. DESC to malejąco; bez niego dostaniesz kolejność rosnącą.
 
 ::: Przewidź wynik
-? Co zwróci zapytanie SELECT COUNT(*) FROM Uczen WHERE klasa = ’1a’ OR punkty = 75?
-Klasa 1a: Ania i Celina.
+? Co zwróci zapytanie SELECT COUNT(*) FROM Uczen WHERE punkty > 90 OR punkty = 75?
+Ponad 90 punktów: Ania.
 75 punktów: Bruno i Dawid.
 Nikt nie spełnia obu warunków naraz, więc nic się nie dubluje.
-= 4
+= 3
 :::
 
 ## LIKE i cudzysłowy

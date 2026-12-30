@@ -500,12 +500,12 @@ BY = [("Chciałbym pojechać nad morze.", ["Chciał bym pojechać nad morze."], 
       ("Zagrałbyś ze mną w szachy?", ["Zagrał byś ze mną w szachy?"], "Cząstkę -byś piszemy z czasownikiem razem.")]
 
 NIE = [("nie lubię", "nielubię", "z czasownikami piszemy osobno"), ("nie wiem", "niewiem", "z czasownikami piszemy osobno"), ("nie biegnij", "niebiegnij", "z czasownikami piszemy osobno"),
-       ("niewysoki", "nie wysoki", "z przymiotnikami w stopniu równym piszemy razem"), ("niemiły", "nie miły", "z przymiotnikami w stopniu równym piszemy razem"),
-       ("nieciekawy", "nie ciekawy", "z przymiotnikami w stopniu równym piszemy razem"), ("nie wyższy", "niewyższy", "z przymiotnikami w stopniu wyższym piszemy osobno"),
-       ("nie lepszy", "nielepszy", "z przymiotnikami w stopniu wyższym piszemy osobno"), ("nie najgorszy", "nienajgorszy", "z przymiotnikami w stopniu najwyższym piszemy osobno"),
+       ("niewysoki", "nie wysoki", "z przymiotnikami piszemy razem"), ("niemiły", "nie miły", "z przymiotnikami piszemy razem"),
+       ("nieciekawy", "nie ciekawy", "z przymiotnikami piszemy razem"), ("niewyższy", "nie wyższy", "z przymiotnikami także w stopniu wyższym piszemy razem (zasada od 2026 roku)"),
+       ("nielepszy", "nie lepszy", "z przymiotnikami także w stopniu wyższym piszemy razem (zasada od 2026 roku)"), ("nienajgorszy", "nie najgorszy", "z przymiotnikami także w stopniu najwyższym piszemy razem (zasada od 2026 roku)"),
        ("nieprawda", "nie prawda", "z rzeczownikami piszemy razem"), ("nieszczęście", "nie szczęście", "z rzeczownikami piszemy razem"), ("nieporządek", "nie porządek", "z rzeczownikami piszemy razem"),
-       ("niełatwo", "nie łatwo", "z przysłówkami od przymiotników w stopniu równym piszemy razem"), ("nieuważnie", "nie uważnie", "z przysłówkami od przymiotników piszemy razem"),
-       ("nie lepiej", "nielepiej", "z przysłówkami w stopniu wyższym piszemy osobno"), ("nie dwa", "niedwa", "z liczebnikami piszemy osobno"),
+       ("niełatwo", "nie łatwo", "z przysłówkami od przymiotników piszemy razem"), ("nieuważnie", "nie uważnie", "z przysłówkami od przymiotników piszemy razem"),
+       ("nielepiej", "nie lepiej", "z przysłówkami od przymiotników także w stopniu wyższym piszemy razem (zasada od 2026 roku)"), ("nie dwa", "niedwa", "z liczebnikami piszemy osobno"),
        ("nie ja", "nieja", "z zaimkami piszemy osobno"), ("nie tu", "nietu", "z przysłówkami niepochodzącymi od przymiotników piszemy osobno"),
        ("nie zawsze", "niezawsze", "z przysłówkami niepochodzącymi od przymiotników piszemy osobno"), ("nienawidzić", "nie nawidzić", "to wyjątek – piszemy razem"),
        ("niedowidzieć", "nie dowidzieć", "czasowniki z przedrostkiem niedo- piszemy razem"), ("nieczytany", "nie czytany", "z imiesłowami przymiotnikowymi piszemy razem"),
@@ -528,8 +528,8 @@ def nie_wrong(R):
     return it("Który zapis jest błędny?", b_, R.sample(others, 3), "Poprawnie: %s – %s." % (g, why))
 
 
-NIE_RULE = {"piszemy razem": ["nie + miły", "nie + prawda", "nie + łatwo", "nie + szczęście", "nie + wysoki", "nie + uważnie", "nie + nawidzić", "nie + czytany"],
-            "piszemy osobno": ["nie + lubię", "nie + lepszy", "nie + dwa", "nie + ja", "nie + zawsze", "nie + czytając", "nie + wiem", "nie + tylko"]}
+NIE_RULE = {"piszemy razem": ["nie + miły", "nie + prawda", "nie + łatwo", "nie + szczęście", "nie + wysoki", "nie + uważnie", "nie + nawidzić", "nie + czytany", "nie + lepszy"],
+            "piszemy osobno": ["nie + lubię", "nie + pięć", "nie + dwa", "nie + ja", "nie + zawsze", "nie + czytając", "nie + wiem", "nie + tylko"]}
 
 
 def K6():
@@ -617,22 +617,22 @@ def K6():
         I("J", "pisownia-nie", "Pisownia nie z różnymi częściami mowy", "Pisownia nie",
           "Pisze poprawnie nie z czasownikami, rzeczownikami, przymiotnikami, przysłówkami, liczebnikami i zaimkami.",
           "nie razem i osobno, wyjątki, stopnie przymiotnika",
-          "Nie z czasownikami – osobno, z przymiotnikami – razem.", "Ze stopniem wyższym i najwyższym, z liczebnikami i zaimkami – osobno.",
+          "Nie z czasownikami – osobno, z przymiotnikami – razem.", "Od 2026 roku razem piszemy też stopień wyższy i najwyższy: nielepszy, nienajgorszy.",
           ["Nie z czasownikami piszemy osobno: nie lubię, nie wiem. Wyjątki: nienawidzić, niedowidzieć.",
-           "Nie z rzeczownikami, przymiotnikami i przysłówkami w stopniu równym piszemy razem: nieprawda, niemiły, niełatwo.",
-           "Nie z przymiotnikami i przysłówkami w stopniu wyższym i najwyższym piszemy osobno: nie lepszy, nie najgorszy.",
+           "Nie z rzeczownikami, przymiotnikami i przysłówkami od przymiotników piszemy razem: nieprawda, niemiły, niełatwo.",
+           "Od 1 stycznia 2026 roku dotyczy to także stopnia wyższego i najwyższego: nielepszy, nienajgorszy, nielepiej. Wcześniej pisano je osobno.",
            "Nie z liczebnikami, zaimkami i imiesłowami przysłówkowymi piszemy osobno: nie dwa, nie ja, nie czytając."],
-          [("Jak napisać: (nie)wysoki?", ["Przymiotnik w stopniu równym."], "niewysoki"),
-           ("Jak napisać: (nie)lepszy?", ["Stopień wyższy."], "nie lepszy")],
+          [("Jak napisać: (nie)wysoki?", ["Przymiotnik."], "niewysoki"),
+           ("Jak napisać: (nie)lepszy?", ["Przymiotnik w stopniu wyższym.", "Od 2026 roku piszemy razem."], "nielepszy")],
           [("nielubię", "nie lubię"), ("nie prawda", "nieprawda")],
-          [("Jak piszemy nie z czasownikami?", "Osobno, poza wyjątkami: nienawidzić, niedowidzieć, niedosłyszeć."), ("Jak piszemy nie z przymiotnikiem w stopniu wyższym?", "Osobno: nie lepszy, nie wyższy.")],
+          [("Jak piszemy nie z czasownikami?", "Osobno, poza wyjątkami: nienawidzić, niedowidzieć, niedosłyszeć."), ("Czy na egzaminie ósmoklasisty można jeszcze pisać po staremu?", "Tak. W latach 2026–2030 CKE uznaje obie pisownie, starą i nową. Od 2031 roku tylko nową."), ("Jak piszemy nie z przymiotnikiem w stopniu wyższym?", "Od 1 stycznia 2026 roku razem: nielepszy, niewyższy. W starszych książkach zobaczysz jeszcze pisownię osobną.")],
           lambda K: S5(K, [("Który zapis jest poprawny?", [(K.F(nie_q), 20)]),
                            ("Który zapis jest błędny?", [(K.F(nie_wrong), 20)]),
                            ("Razem czy osobno?", NIE_RULE, "Które połączenie {g}?", "Które połączenie NIE należy do grupy: {g}?")],
-                       ["Nie z czasownikami piszemy osobno.", "Nieprawda piszemy razem.", "Nie lepszy piszemy osobno.", "Nienawidzić piszemy razem.",
+                       ["Nie z czasownikami piszemy osobno.", "Nieprawda piszemy razem.", "Nielepszy piszemy razem.", "Nienawidzić piszemy razem.",
                         "Nie z liczebnikami piszemy osobno.", "Niemiły piszemy razem."],
                        [("Nie z czasownikami piszemy razem.", "Piszemy osobno: nie lubię."), ("Nie prawda piszemy osobno.", "Piszemy razem: nieprawda."),
-                        ("Nielepszy piszemy razem.", "Ze stopniem wyższym piszemy osobno: nie lepszy."), ("Nie nawidzić piszemy osobno.", "To wyjątek: nienawidzić."),
+                        ("Nie z przymiotnikami w stopniu najwyższym piszemy osobno.", "Od 2026 roku piszemy razem: nienajgorszy."), ("Nie nawidzić piszemy osobno.", "To wyjątek: nienawidzić."),
                         ("Nie z zaimkami piszemy razem.", "Piszemy osobno: nie ja."), ("Nie miły piszemy osobno.", "Piszemy razem: niemiły.")],
                        "pisowni nie")),
     ]

@@ -1855,11 +1855,13 @@ NIE_RAZEM = [("nieduży", "przymiotnik"), ("niewysoki", "przymiotnik"), ("niemi�
              ("nieprawda", "rzeczownik"), ("niepokój", "rzeczownik"), ("nieporządek", "rzeczownik"), ("nieszczęście", "rzeczownik"), ("niepowodzenie", "rzeczownik"),
              ("nieuwaga", "rzeczownik"), ("niepalący", "imiesłów przymiotnikowy"), ("nieprzeczytany", "imiesłów przymiotnikowy"), ("nieumyty", "imiesłów przymiotnikowy"),
              ("niezrobiony", "imiesłów przymiotnikowy"), ("niewidzący", "imiesłów przymiotnikowy"), ("nienawidzić", "czasownik (wyjątek)"), ("niepokoić", "czasownik (wyjątek)"),
-             ("niedomagać", "czasownik (wyjątek)")]
+             ("niedomagać", "czasownik (wyjątek)"),
+             ("nielepszy", "przymiotnik"), ("niegorszy", "przymiotnik"), ("niewiększy", "przymiotnik"), ("niewyższy", "przymiotnik"),      # od 1.01.2026 razem w każdym stopniu (RJP)
+             ("nielepiej", "przysłówek"), ("nieszybciej", "przysłówek"), ("nienajgorszy", "przymiotnik")]
 NIE_OSOBNO = [("nie wiem", "czasownik"), ("nie lubię", "czasownik"), ("nie mogę", "czasownik"), ("nie chcę", "czasownik"), ("nie rozumiem", "czasownik"),
-              ("nie czytał", "czasownik"), ("nie widział", "czasownik"), ("nie było", "czasownik"), ("nie śpię", "czasownik"), ("nie lepszy", "stopień wyższy przymiotnika"),
-              ("nie gorszy", "stopień wyższy przymiotnika"), ("nie większy", "stopień wyższy przymiotnika"), ("nie wyższy", "stopień wyższy przymiotnika"),
-              ("nie lepiej", "stopień wyższy przysłówka"), ("nie szybciej", "stopień wyższy przysłówka"), ("nie więcej", "stopień wyższy przysłówka"),
+              ("nie czytał", "czasownik"), ("nie widział", "czasownik"), ("nie było", "czasownik"), ("nie śpię", "czasownik"), 
+              
+              
               ("nie dwa", "liczebnik"), ("nie pięć", "liczebnik"), ("nie trzeci", "liczebnik"), ("nie wiedząc", "imiesłów przysłówkowy"), ("nie patrząc", "imiesłów przysłówkowy"),
               ("nie czekając", "imiesłów przysłówkowy"), ("nie zawsze", "przysłówek niepochodzący od przymiotnika"), ("nie bardzo", "przysłówek niepochodzący od przymiotnika"),
               ("nie tu", "zaimek przysłówkowy"), ("nie ja", "zaimek"), ("nie ten", "zaimek"), ("nie warto", "wyraz typu warto, można, trzeba"), ("nie można", "wyraz typu warto, można, trzeba"),
@@ -1877,7 +1879,7 @@ def e_nie(R, lv):
 
     def szereg():
         return rows3(R, allw, _flip_nie, "W którym szeregu wszystkie wyrażenia z „nie” zapisano poprawnie?",
-                     "„Nie” piszemy razem z przymiotnikami, przysłówkami od przymiotników, rzeczownikami i imiesłowami przymiotnikowymi, a osobno z czasownikami, liczebnikami, imiesłowami przysłówkowymi i stopniem wyższym.")
+                     "„Nie” piszemy razem z przymiotnikami, przysłówkami od przymiotników, rzeczownikami i imiesłowami przymiotnikowymi, także w stopniu wyższym i najwyższym (od 2026 roku), a osobno z czasownikami, liczebnikami i imiesłowami przysłówkowymi.")
 
     def zasada():
         w = R.choice(allw)
@@ -1903,8 +1905,8 @@ def e_nie(R, lv):
 
 WIELKA = [("Polak", "mała: polski"), ("Niemka", ""), ("Francuz", ""), ("Boże Narodzenie", ""), ("Wielkanoc", ""), ("Nowy Rok", ""), ("Dzień Matki", ""),
           ("Warszawa", ""), ("Wisła", ""), ("Tatry", ""), ("Morze Bałtyckie", ""), ("Europa", ""), ("Ziemia (planeta)", ""), ("Ewa", ""), ("Marcin", ""),
-          ("Pan Tadeusz (tytuł)", ""), ("Szanowny Panie (w liście)", ""), ("Kraków", ""), ("Mazury", ""), ("Japończyk", "")]
-MALA = [("poniedziałek", ""), ("styczeń", ""), ("polski", ""), ("warszawiak", ""), ("krakowianin", ""), ("francuski", ""), ("wiosna", ""), ("katolik", ""),
+          ("Pan Tadeusz (tytuł)", ""), ("Szanowny Panie (w liście)", ""), ("Kraków", ""), ("Mazury", ""), ("Japończyk", ""), ("Warszawiak", ""), ("Krakowianin", "")]      # mieszkańcy miast wielką literą od 2026
+MALA = [("poniedziałek", ""), ("styczeń", ""), ("polski", ""), ("wtorek", ""), ("marzec", ""), ("francuski", ""), ("wiosna", ""), ("katolik", ""),
         ("japońska herbata", ""), ("dzień dobry", ""), ("polonista", ""), ("sierpień", ""), ("niedziela", ""), ("góral", ""), ("chrzest", ""), ("matematyka", ""),
         ("wigilijny", ""), ("niemiecki samochód", ""), ("lato", ""), ("europejski", "")]
 
@@ -1922,7 +1924,7 @@ def e_wielka(R, lv):
 
     def szereg():
         return rows3(R, allw, _flip_case, "W którym szeregu wszystkie wyrazy zapisano poprawnie?",
-                     "Wielką literą piszemy nazwy własne, mieszkańców państw, nazwy świąt i tytuły; małą – dni, miesiące, przymiotniki od nazw własnych i mieszkańców miast.")
+                     "Wielką literą piszemy nazwy własne, mieszkańców państw, a od 2026 roku także miast i wsi, nazwy świąt i tytuły; małą – dni, miesiące i przymiotniki od nazw własnych.")
 
     def blad():
         xs = R.sample(allw, 4)
@@ -1996,11 +1998,11 @@ def e_przecinek(R, lv):
     return pick(R, jedno, lista)
 
 
-tfm("e_pisownia_tf", ["„Nie” z czasownikami piszemy osobno.", "„Nie” z przymiotnikami w stopniu równym piszemy razem.", "Nazwy dni tygodnia piszemy małą literą.",
+tfm("e_pisownia_tf", ["„Nie” z czasownikami piszemy osobno.", "„Nie” z przymiotnikami piszemy razem w każdym stopniu.", "Nazwy dni tygodnia piszemy małą literą.",
                       "Nazwy mieszkańców państw piszemy wielką literą.", "Przed „że” rozpoczynającym zdanie podrzędne stawiamy przecinek.",
                       "Przed pojedynczym „i” łączącym części zdania zwykle nie stawiamy przecinka.", "Ó wymienia się często na o w innych formach wyrazu.",
                       "Rz wymienia się często na r w innych formach wyrazu."],
     [("„Nie” z liczebnikami piszemy razem.", "z liczebnikami „nie” piszemy osobno."), ("Nazwy miesięcy piszemy wielką literą.", "nazwy miesięcy piszemy małą literą."),
      ("Przymiotnik „polski” piszemy wielką literą.", "przymiotniki od nazw państw piszemy małą literą."), ("Przed „ale” nie stawiamy przecinka.", "przed „ale” zawsze stawiamy przecinek."),
      ("„Nie” z imiesłowami przysłówkowymi piszemy razem.", "z imiesłowami przysłówkowymi (nie wiedząc) piszemy osobno."),
-     ("Nazwy mieszkańców miast piszemy wielką literą.", "mieszkańców miast piszemy małą literą (warszawiak).")], "pisowni i interpunkcji")
+     ("Nazwy mieszkańców miast piszemy małą literą.", "od 2026 roku mieszkańców miast piszemy wielką literą (Warszawiak).")], "pisowni i interpunkcji")
