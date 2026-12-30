@@ -35,7 +35,7 @@ powtórz 10 razy
   zaczekaj 0.1 sekundy
 | Zmiana kostiumu w pętli sprawia, że kot przebiera łapami.
 ```
-Ułamek w Scratchu wpisuje się z kropką: 0.1, a nie z przecinkiem.
+Uwaga: w programie zamiast przecinka w ułamku wpisz kropkę.
 
 ## Kwadrat z czterech ruchów
 Po każdym boku duszek musi skręcić o kąt prosty. Cztery takie skręty to pełny obrót, więc na końcu patrzy tak samo jak na początku. To dobry sprawdzian, czy figura się domknęła.
