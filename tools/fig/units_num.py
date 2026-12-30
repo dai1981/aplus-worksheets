@@ -26,6 +26,7 @@ CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", 
       "nl": {"lang": "nl", "subject": "rekenen", "o": {"cur": "eur", "csuf": "c", "epre": 1, "x10": 1, "sep": 10000, "th": ".\u2060", "dec": ",", "tsep": ".\u2060", "h24": 1}},
       "pl": {"lang": "pl", "subject": "matematyka", "o": {"cur": "pln", "csuf": "gr", "x10": 1, "sep": 10000, "th": "\u00a0", "dec": ",", "h24": 1}},
       "se": {"lang": "sv", "subject": "matematik", "o": {"cur": "sek", "csuf": "öre", "x10": 1, "mil": 1, "sep": 1000, "th": "\u00a0", "dec": ",", "tsep": ".\u2060", "h24": 1}},
+      "dk": {"lang": "da", "subject": "matematik", "o": {"cur": "dkk", "csuf": "øre", "x10": 1, "sep": 1000, "th": ".\u2060", "dec": ",", "tsep": ".\u2060", "h24": 1}},
       "no": {"lang": "nb", "subject": "matematikk", "o": {"cur": "nok", "csuf": "øre", "x10": 1, "mil": 1, "sep": 1000, "th": "\u00a0", "dec": ",", "tsep": ".\u2060", "h24": 1}},
       "br": {"lang": "pt", "subject": "matematica", "o": {"cur": "brl", "sep": 1000, "th": ".\u2060", "dec": ","}}}      # 1.000: the word joiner keeps loc() from reading the dot as a decimal point
 UNITS = {}
@@ -4018,4 +4019,218 @@ integral-og-volum|integ|calc=area
 mengdelaere|venn|
 kombinatorikk|arr:mul|array=mul
 tallfolger|nl:seq nl:seq:geo expo|graph=exp
+"""
+UNITS["dk"] = """
+[0-klasse]
+udregn-til-20|frame:show:20 frame:show:10 nl:hop:lo|ten=fr10
+talraekken|nl:hop:lo nl:near:100 nl:cmp:20|line=hop
+sammenligne-antal|nl:cmp:10 bal:eq data:tally|ten=fr10
+talvenner-til-10|bond:10 frame:make10|bond
+laegge-til|frame:add:10 frame:make10 nl:add:20|ten=fr10
+tag-vaek|frame:sub:10|ten=fr10
+dobbelt-og-dele-ligeligt|frame:dbl arr:div:lo frame:half:20|array=mul
+monster|pat:2 pat:3 pat:3|
+laengde-og-vaegt|conv:cm:e conv:kg:w conv:mm:w|units=cm,kg
+penge|money:small|
+uret-og-tid|clock:h pat:3|clock=read
+sortere-og-taelle|data:tally pat:2 frame:show:10|
+[1-klasse]
+tal-til-20|ten:teen nl:cmp:20 frame:half:20|ten=b10,fr10
+talraekken-til-100|nl:hop:lo nl:more:10 nl:near:100|line=hop
+sammenligne-tal|nl:cmp:20 bal:eq nl:near:100|ten=b10
+talvenner|bond:10 frame:make10 bond:20|bond
+addition-til-10|frame:add:10 bond:10 nl:add:20|ten=fr10
+subtraktion-til-10|frame:sub:10 bond:10|ten=fr10
+addition-og-subtraktion-til-20|frame:over:20 frame:back:20 nl:add:20|line=add20
+problemlosning|bar:more:20 bar:fewer:20 frame:add:20|bar=cmp
+dobbelt-og-halvdelen|frame:dbl frame:half:20|array=mul
+monster|pat:3 pat:2 pat:4|
+penge|money:small|
+uret|clock:h clock:half clock:h|clock=read
+laengde-og-vaegt|conv:cm:e conv:mm:w conv:kg:w|units=cm,kg
+tabeller-og-diagrammer|data:tally data:bar:1|
+[2-klasse]
+tal-til-100|ten:2 nl:near:100 nl:more:10|ten=b10
+tiere-og-enere|ten:2 ten:ex disc:3:ren|ten=b10
+sammenligne-og-arrangere-tal|nl:cmp:100 nl:near:100 ten:2|ten=b10
+ulige-tal-og-lige-tal|frame:half:20 nl:hop:lo arr:div:lo|array=mul
+hovedregning|frame:over:20 nl:add:100 frame:back:20|line=add20,add100
+addition-og-subtraktion-til-100|nl:add:100 ten:ex bar:fewer:100|line=add100
+problemlosning|bar:rest:100 bar:more:100 bal:eq|bar=cmp
+multiplikation|arr:add nl:hop:lo arr:mul:lo|array=mul
+deling|arr:div:lo shade:share arr:div|array=mul
+halvdele-og-fjerdedele|frame:half:20 shade:part:lo shade:share|frac=one
+monster|pat:4 nl:hop:lo pat:3|line=hop
+penge|money:mid money:small|
+uret|clock:half clock:q clock:five|clock=read
+laengde|conv:cm:r conv:mm:w conv:cm:w|units=cm,mm,dm
+tabeller-og-diagrammer|data:bar:1 data:pic data:tally|
+tilfaeldighed-og-chance|nl:likely:3 shade:prob|chance
+[3-klasse]
+tal-til-1-000|ten:3 disc:3 nl:near:1000|ten=b10
+sammenligne-og-arrangere-tal|nl:near:1000 disc:3 ten:3|disc=three
+overslagsregning|nl:near:1000 nl:round:10 nl:round:100|line=round
+hovedregning|nl:add:100 nl:more:10 nl:add:1000|line=add100
+addition-med-opstilling|disc:3:ren bar:more:1000 nl:add:1000|disc=three
+subtraktion-med-opstilling|bar:fewer:1000 disc:3:ren bar:rest:1000|disc=three
+multiplikation|arr:mul arr:add nl:hop|array=mul
+division|arr:div bar:times arr:div:lo|array=mul
+problemlosning|bar:times bar:rest:1000 bar:more:100|bar=cmp,unit
+enkle-broker|shade:part nl:frac:lo shade:share|frac=one,cmp
+ligheder|bal:one bal:eq bar:rest:100|bal
+monster-og-talfolger|nl:seq nl:hop pat:4|line=hop
+dobbelt-og-halvdelen|bar:times arr:div:lo frame:dbl|bar=unit
+penge|money:change money:mid|
+uret-og-tid|clock:five clock:el clock:24|clock
+laengde|conv:cm+mm:c conv:dm:r conv:km:r|units=km,cm,dm,mm
+masse-og-volumen|conv:dL:r conv:cL:r conv:kg:w|units=kg,dL,L
+tabeller-og-diagrammer|data:bar:2 data:pic data:bar:1|
+tilfaeldighed-og-sandsynlighed|nl:likely:w shade:prob|chance
+[4-klasse]
+tal-og-positionssystemet|disc:4 disc:5 nl:near:10000|disc=four
+afrunding-og-overslag|nl:round:100 nl:round:1000 nl:round:10|line=round
+addition-og-subtraktion|disc:4:ren bar:rest:1000 bar:fewer:1000|disc=four
+multiplikation|shift:mul:w bar:times arr:mul|array=big
+division|bar:times arr:div shift:div:w|array=mul
+problemlosning|bar:rest:1000 bar:times bar:frac|bar=cmp,unit
+brok|shade:share nl:frac shade:eq nl:ofn|frac=one,cmp,add
+decimaltal|disc:dec nl:dec nl:fdp|disc=dec
+ligninger-og-udtryk|bal:eq bal:one bar:times|bal
+monster-og-talfolger|nl:seq arr:fac nl:hop|line=hop
+laengde-masse-og-volumen|conv:km:r conv:cL:r conv:dL:r|units=km,dL,cL
+tid|clock:24 clock:el conv:h:c|clock=dur,read
+koordinatsystem|q1:pt q1:slide|q1
+tabeller-og-diagrammer|data:bar:2 data:pic data:mean|data=mean
+sandsynlighed|shade:prob nl:likely nl:likely:3|chance
+[5-klasse]
+tal-og-positionssystemet|disc:5 shift:mul:w nl:near:10000|slide
+afrunding-og-overslag|nl:round:1000 nl:roundd:1 nl:round:100|line=round
+addition-og-subtraktion|disc:5:ren bar:fewer:1000 nl:dec|disc=dec
+multiplikation|shift:mul bar:times arr:mul|array=big
+division|shift:div bar:times arr:div|array=big
+negative-tal|nl:temp nl:neg nl:opp|line=neg
+problemlosning|bar:times bar:frac:whole bar:rest:1000|bar=unit,frac
+brok|nl:mixed shade:addu shade:eq nl:ofn|frac=cmp,add
+decimaltal|nl:dec shift:mul+div disc:dec3 nl:roundd:1|slide
+procent|pct:f nl:fdp pct:p|pct=grid,of
+ligninger-og-udtryk|bal:one bal:two bar:frac:whole|bal
+monster-og-talfolger|nl:nth nl:seq arr:sq|line=hop
+proportionalitet|ratio:rec ratio:rate|ratio
+laengde-masse-og-volumen|shift:convS+convB conv:km:r conv:dL:c|units=km,cm,kg,L,dL
+tid|clock:el clock:24 conv:h:c|clock=dur,read
+koordinatsystem|q1:slide q1:pt|q1
+tabeller-og-diagrammer|data:pie data:bar:2 data:mean|data=mean
+gennemsnit-og-median|data:mean data:median data:tally|data=mean,dots
+sandsynlighed|shade:prob nl:likely shade:prob:pct|chance
+kombinatorik|arr:mul|array=mul
+[6-klasse]
+tal-og-positionssystemet|shift:mul+div disc:5 disc:dec3|slide
+afrunding-og-overslag|nl:roundd:01 nl:round:1000 nl:roundd:1|line=round
+addition-og-subtraktion|nl:dec bar:rest:1000 disc:dec|disc=dec
+multiplikation|shift:mul fxf arr:mul|array=big
+division|shift:div shade:divu bar:times|slide
+negative-tal|nl:temp nl:neg nl:add:neg nl:opp|line=neg
+problemlosning|bar:ratio bar:frac:whole bar:times|bar=unit,frac
+brok|shade:addu fxf shade:mulw|frac=add,mul
+decimaltal|shift:mul+div nl:roundd:1 disc:dec3|slide
+procent|pct:p ratio:pct nl:fdp ratio:whole|pct=of,chg
+ligninger-og-udtryk|bal:two ineq bal:both|bal
+monster-og-talfolger|nl:nth nl:seq rate:prop|line=hop
+proportionalitet|ratio:rec rate:prop+dt+water ratio:scale|graph=line
+laengde-masse-og-volumen|shift:convS+convB conv:km:c conv:t:r|units=km,t,kg,L,dL,cL
+malestok|ratio:scale conv:map|ratio
+koordinatsystem|q1:pt rate:prop q1:slide|q1
+tabeller-og-diagrammer|data:pie data:mean data:bar:2|data=mean
+gennemsnit-og-median|data:mean data:median data:tally|data=mean,dots
+sandsynlighed|shade:prob:pct nl:likely shade:prob|chance
+kombinatorik|arr:mul arr:fac|array=mul
+[7-klasse]
+negative-tal|nl:add:neg nl:subn nl:mulneg|line=neg
+delbarhed-og-primtal|nl:lcm arr:fac|array=mul
+brok|shade:addu shade:subu fxf|frac=add,mul
+decimaltal|shift:mul+div nl:roundd:01 nl:fdp|slide
+potenser-og-kvadratrodder|nl:root arr:sq nl:seq:geo|
+procent|ratio:pct ratio:whole pct:p|pct=of,grid
+algebraiske-udtryk|nl:nth tiles:exp bal:one|tiles=exp
+ligninger|bal:both bal:two ineq:solve|bal
+monster-og-formler|nl:nth nl:seq rate:prop|graph=line
+proportionalitet|rate:prop+dt+pay ratio:rec ratio:rate|graph=line
+enheder|shift:convS+convB conv:dL+cL+t:r conv:h:c|units=km,kg,L,dL,cL,h
+deskriptorer|data:mean data:median data:tally|data=mean,dots
+sandsynlighed|nl:likely shade:prob:pct shade:prob|chance
+problemlosning|bar:ratio bar:frac:whole ratio:whole|bar
+[8-klasse]
+potenser|nl:seq:geo shift:sci arr:sq|
+videnskabelig-notation-og-praefiks|shift:sci shift:mul+div|slide
+parenteser-og-faktorisering|tiles:exp tiles:fac|tiles=exp
+ligninger|bal:both bal:two|bal
+formler|rate:dt+water nl:nth bal:two|graph=line
+uligheder|ineq:solve ineq|
+procent-og-fremskrivningsfaktor|ratio:whole expo ratio:pct|pct=chg
+funktioner-og-grafer|line line:si rate:prop+dt|graph=line
+proportionalitet|rate:prop+dt+pay ratio:rec ratio:rate|graph=line
+malestok|ratio:scale conv:map|ratio
+tabeller-og-diagrammer|data:mean data:fit data:pie|data=mean,fit
+kombinatorik|arr:mul|array=mul
+sandsynlighed|venn shade:prob:pct nl:likely|chance
+problemlosning|bar:ratio bal:both ratio:whole|bar
+[9-klasse]
+reelle-tal|nl:irr nl:root ineq|
+kvadratsaetningerne|tiles:exp tiles:sq|tiles
+ligningssystem|sys sys:show|graph=sys
+ligninger-med-x2|nl:root tiles:fac arr:sq|tiles=exp
+rette-linjens-ligning|line line:si line:par|graph=line
+tolk-grafer|rate:dt+vt+water line|graph=line
+rente-og-laenge|expo ratio:whole ratio:pct|pct=chg
+eksponentiel-aendring|expo shiftg:exp nl:seq:geo|graph=exp
+spredningsmal|data:median data:q1 data:q3|data=dots
+sandsynlighed|shade:prob:pct venn|chance
+problemlosning|sys:show ratio:whole bar:ratio|bar
+[1g]
+potenser-og-rod|shift:sci nl:root nl:seq:geo|slide
+algebra-og-faktorisering|tiles:exp tiles:fac|tiles=exp
+ligninger-og-formler|bal:both bal:two nl:nth|bal
+funktioner|line rate:prop+dt+water line:si|graph=line
+lineaere-uligheder|ineq:solve ineq|
+eksponentialfunktioner|expo nl:seq:geo|graph=exp
+potensligninger|nl:root nl:seq:geo arr:sq|
+fremskrivningsfaktor|expo ratio:whole ratio:pct|pct=chg
+trigonometri|uc:val|uc
+vektorer|vec:add+sub+scal vec:tip|vec
+sandsynlighed|venn shade:prob:pct|chance
+statistik-og-kildekritik|data:mean data:median data:pie|data=mean,dots
+rente-og-afdrag|expo ratio:pct ratio:whole|pct=chg
+lineaere-funktioner|line line:si line:par|graph=line
+[2g]
+ligningssystem|sys line:si sys:show|graph=sys
+kvadratsaetningerne-og-konjugatreglen|tiles:exp tiles:sq|tiles
+andengradsligninger|tiles:fac tiles:sq nl:root|tiles=sq
+andengradsfunktioner|shiftg:sq|graph=par
+logaritmer|nl:log nl:seq:geo|graph=exp
+eksponentialligninger|expo nl:log|graph=exp
+rodligninger|nl:root shiftg:root|graph=shift
+standardafvigelser-og-percentiler|data:q1 data:q3 data:norm|data=dots,norm
+normalfordeling|data:norm|data=norm
+regression-og-korrelation|data:fit line:si|data=fit
+rationelle-udtryk|nl:abs shiftg:abs|graph=shift
+polynomium|tiles:exp tiles:fac shiftg:sq|graph=par
+den-aflededes-definition|tan rate:dt+vt|calc=tan
+differentiationsregler|tan|calc=tan
+tangenter|tan line:si|calc=tan
+tallet-e-og-ln|expo nl:log|graph=exp
+ekstrempunkt|shiftg:sq tan|calc=tan
+primitive-funktioner|integ|calc=area
+integral|integ|calc=area
+[3g]
+komplekse-tal|vec:cpx|vec
+komplekse-tal-i-polar-form|vec:cpx uc:rad|uc
+enhedscirklen-og-radianer|uc:rad uc:val|uc
+trigonometriske-formler|uc:val|uc
+trigonometriske-ligninger|uc:val sine|uc
+trigonometriske-grafer|sine|graph=sine
+kaedereglen|tan|calc=tan
+integral-og-volumen|integ|calc=area
+maengdelaere|venn|
+kombinatorik|arr:mul|array=mul
+talfolger|nl:seq nl:seq:geo expo|graph=exp
 """

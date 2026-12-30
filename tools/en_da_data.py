@@ -29,19 +29,38 @@ PHRASAL_L1 = {"look after": "passe på", "give up": "give op", "find out": "find
 
 DIA_FIX = {"I’m from Germany.": "I’m from Denmark."}
 
+import re
+
 TSET = {"v_pic_label": "billede", "time_qtr": "quarter past = kvart over, quarter to = kvart i.", "time_5": "Indtil halv: … past, efter halv: … to.",
         "err_hair": "hair kan ikke tælles (håret): {s}", "fl_unc": "”{w}” kan ikke tælles → (a) little. a little = lidt, little = meget lidt (næsten intet).",
         "wh_how_many": "How many = hvor mange (kan tælles). {s}", "mod_be_able_past": "Erstatningsform for ”kunne, var i stand til”: was/were able to. {s}",
-        "err_job": "Foran et erhverv skal engelsk have a/an (det har dansk ikke): {s}"}
-FIX = [("fra dansk (Hvad hedder du?)", "fra dansk (Hvad hedder du?)"), ("kvart på", "kvart i"), ("befolke", "fylde"), ("Befolke", "Fylde"), ("har fødselsdag i dag.", "har fødselsdag i dag."),
-       ("Du træffer nogen for første gangen", "Du møder nogen for første gang"), ("for første gangen", "for første gang"), ("Hvordan gammel", "Hvor gammel"), ("hvordan gammel", "hvor gammel"),
-       ("hvordan ofte", "hvor ofte"), ("Hvordan ofte", "Hvor ofte"), ("Hvordan mange", "Hvor mange"), ("hvordan mange", "hvor mange"), ("Hvordan meget", "Hvor meget"), ("hvordan meget", "hvor meget"),
-       ("Hvordan lang", "Hvor lang"), ("hvordan lang", "hvor lang"), ("dobbelte konsonanten", "fordobl konsonanten"), ("participium", "perfektum participium")]
+        "err_job": "Foran et erhverv skal engelsk have a/an (det har dansk ikke): {s}", "plural_same": "Ental og flertal er ens: one {sg}, two {pl}.",
+        "mod_mustnt": "mustn’t = må ikke (forbud): {s}", "sit_like_better": "Du siger, at du hellere vil drikke te end kaffe.", "sit_meet": "Du møder nogen for første gang og hilser.",
+        "sit_thanks": "Du takker hjerteligt.", "why_meet": "meet = møde, meat = kød.", "art_river": "Floder har the: {s}", "report": "{n} siger: ”{d}”",
+        "rv_q": "Gengiv med et passende rapporterende verbum: {d}", "pr_q": "Omdan til passiv med et rapporterende verbum: {d}",
+        "part_q": "Hvilken sætning med participium betyder det samme? ”{s}”", "part_pres": "Aktiv betydning (who is … / who …): præsens participium (-ing): {s}",
+        "wish_would": "Irritation over det, som andre gør: I wish + would + infinitiv: {s}", "mperf_must": "must have + perfektum participium = må have … (sikkert gæt om fortiden): {s}",
+        "unreal_rather": "I’d rather + anden person + past simple = jeg vil hellere have, at du …: {s}", "mixed_pn": "Blandet betingelsessætning: betingelse i fortiden (if + past perfect), følge nu (would + infinitiv): {s}",
+        "mixed_np": "Blandet betingelsessætning: varig betingelse nu (if + past simple), følge i fortiden (would have + perfektum participium): {s}",
+        "adv_ly": "Adverbiet fortæller, hvordan nogen gør noget: {w} → {form}.", "ord_short": "Hvordan forkorter man ”{w}”?", "why_become": "Foran et erhverv står a/an: become a vet (på dansk uden artikel: blive dyrlæge).",
+        "why_cola": "Med please bliver spørgsmålet høfligt.", "why_name": "”How are you called?” er oversat ord for ord. På engelsk spørger man What’s your name?",
+        "why_since_years": "i tre år (og stadig) = for + present perfect.", "err_since_for": "since med et tidspunkt, for med en tidsperiode; ”i tre år (og stadig)” → present perfect: {s}",
+        "why_weather": "Det hedder What’s the weather like? (ikke How … like).", "wf_e_adj": "{w} → {form}. Adjektiver dannes ofte med -ful, -ous, -able, -al eller -y.",
+        "wf_e_noun": "{w} → {form}. Substantiver dannes ofte med -tion, -ment, -ness, -ity, -dom, -ship eller -hood.", "sit_mobile": "Du vil låne en vens mobil et øjeblik.",
+        "sit_borrow": "Du vil låne din vens cykel.", "sit_agree": "Du siger, at du er enig med nogen.", "sit_wait": "Du beder høfligt nogen om at vente lidt.", "err_any": "Engelsk har ikke dobbelt nægtelse: don’t … any: {s}",
+        "err_ago": "”for … siden” = … ago, uden for, med past simple: {s}", "inv_nosooner": "No sooner … than / Hardly … when / Scarcely … when + past perfect med omvendt ordstilling (knap … før): {s}",
+        "unreal_better": "had better (’d better) + infinitiv uden to = det er bedst, at du …: {s}", "unreal_rather_self": "I’d rather + infinitiv (uden to), når det gælder en selv: {s}", "formal_q": "Hvilken formulering passer i et formelt brev eller en formel e-mail?",
+        "pop_past": "”{sig}” angiver et afsluttet tidspunkt i fortiden → past simple.", "err_lend": "lend = låne ud, borrow = låne (af nogen): {s}", "why_borrow": "borrow = låne (af nogen), lend = låne ud (til nogen).", "sit_understand": "Du forstår ikke et spørgsmål."}
+FIX = [("vandt til", "vant til"), ("fordobling konsonanten", "fordobl konsonanten"), ("kvart på", "kvart i"), ("perfektum perfektum", "perfektum"), ("hjælpeverber før", "hjælpeverbet før"), ("samme hjælpeverber", "samme hjælpeverbum"),
+       ("Står en benægtende eller begrænsende ord", "Står et benægtende eller begrænsende ord"), ("Rigtig er", "Rigtigt er"), ("er rigtig stavet", "er rigtigt stavet"), ("rigtig på engelsk", "rigtigt på engelsk"),
+       ("regelmæssig →", "regelmæssigt →"), ("høflig og med", "høfligt og med"), ("e-post", "e-mail"), ("Adjektiv dannes", "Adjektiver dannes"), ("Substantiv dannes", "Substantiver dannes")]
+_NO = re.compile(r"\b(til|af|med|for|fra|om) nogle(?=$|[ ,).:;])")
 
 
 def fix_t(k, v):
     if k in TSET:
         return TSET[k]
+    v = _NO.sub(r"\1 nogen", v)
     for a, b in FIX:
         v = v.replace(a, b)
     return v

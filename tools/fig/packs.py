@@ -69,6 +69,11 @@ PACK[("no", "programmering")] = ("nb-cs", ["fig-set", "fig-cs"], {"grp": "uk", "
     "vn": {"score": "poeng", "lives": "liv", "coins": "mynter", "total": "summen", "nums": "tall", "best": "storst", "count": "antall", "names": "navn", "word": "ordet", "grid": "rutenett", "twice": "dobbel", "add": "legg_sammen"}})
 PACK[("no", "science")] = ("nb-sci", ["fig-set", "fig-sci"], {"grp": "au", "cur": "kr", "sep": 1000, "th": "\u00a0", "dec": ","})
 PACK[("no", "matematikk")] = ("nb-mth", ["fig-set", "fig-cs"], {"grp": "uk", "num": "nb", "cur": "nok", "csuf": "øre", "x10": 1, "mil": 1, "sep": 1000, "th": "\u00a0", "dec": ",", "tsep": ".\u2060", "h24": 1})
+PACK[("dk", "matematik")] = ("da-mth", ["fig-set", "fig-cs"], {"grp": "uk", "num": "da", "cur": "dkk", "csuf": "øre", "x10": 1, "sep": 1000, "th": ".\u2060", "dec": ",", "tsep": ".\u2060", "h24": 1})
+PACK[("dk", "science")] = ("da-sci", ["fig-set", "fig-sci"], {"grp": "au", "cur": "kr.", "sep": 1000, "th": ".\u2060", "dec": ","})
+PACK[("dk", "programmering")] = ("da-cs", ["fig-set", "fig-cs"], {"grp": "uk", "cur": "kr.", "sep": 1000, "th": ".\u2060", "dec": ",", "wb": ["H", "S"], "fn": {"SUM": "SUM", "AVERAGE": "MIDDEL", "MAX": "MAKS"},
+    "vb": {"score": "point", "lives": "liv", "coins": "mønter", "total": "sum", "count": "tæller", "best": "rekord"},
+    "vn": {"score": "point", "lives": "liv", "coins": "moenter", "total": "summen", "nums": "tal", "best": "stoerst", "count": "antal", "names": "navne", "word": "ordet", "grid": "gitter", "twice": "dobbelt", "add": "laeg_sammen"}})
 PACK[("nl", "rekenen")] = ("nl-mth", ["fig-set", "fig-cs"], {"grp": "uk", "num": "nl", "cur": "eur", "csuf": "c", "epre": 1, "x10": 1, "sep": 10000, "th": ".\u2060", "dec": ",", "tsep": ".\u2060", "h24": 1})
 PACK[("pl", "informatyka")] = ("pl-cs", ["fig-set", "fig-cs"], {"grp": "uk", "cur": "zł", "sep": 10000, "th": "\u00a0", "dec": ",", "wb": ["B", "C"], "fn": {"SUM": "SUMA", "AVERAGE": "ŚREDNIA"},
     "vb": {"score": "punkty", "lives": "życia", "coins": "monety", "total": "suma", "count": "licznik", "best": "rekord"},
@@ -127,6 +132,7 @@ import pics_mth_se; pics_sci.PIC.update(pics_mth_se.PIC)
 import pics_cs_no; pics_sci.PIC.update(pics_cs_no.PIC); pics_sci.CV.update(pics_cs_no.CV)
 import pics_sci_no; pics_sci.PIC.update(pics_sci_no.PIC); pics_sci.WEB.update(pics_sci_no.WEB); pics_sci.CV.update(pics_sci_no.CV)
 import pics_mth_no; pics_sci.PIC.update(pics_mth_no.PIC)
+import pics_mth_dk; pics_sci.PIC.update(pics_mth_dk.PIC)
 pics_sci.PIC.update(pics_sci_ph.PIC); pics_sci.WEB.update(pics_sci_ph.WEB); pics_sci.CV.update(pics_sci_ph.CV); pics_sci.PIC.update(pics_mth_ph.PIC); pics_sci.CV.update(pics_mth_ph.CV)
 pics_sci.PIC.update(pics_sci_za.PIC); pics_sci.WEB.update(pics_sci_za.WEB); pics_sci.CV.update(pics_sci_za.CV); pics_sci.IC.update(pics_sci_za.IC)
 pics_sci.PIC.update(pics_mth_in.PIC)

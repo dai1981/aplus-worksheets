@@ -18,7 +18,7 @@ CONF = {"no": dict(engine="nordic_sv_no", pair="swe-nob", lang="nordic_nob", pac
                    grade=lambda g: ("%d_trinn" % (int(g[8:]) + 1)) if g.startswith("arskurs") else "vg%s" % g[9:])}
 
 
-CONF["dk"] = dict(pair="nob-dan", lang="nordic_dan", pack="en_da", data="en_da_data", units="en_dk_units", pre="en_dk_", src_lang="nb", src_pack="en_nb", src_pre="en_no_",
+CONF["dk"] = dict(engine="nordic_no_da", pair="nob-dan", lang="nordic_dan", pack="en_da", data="en_da_data", units="en_dk_units", pre="en_dk_", src_lang="nb", src_pack="en_nb", src_pre="en_no_",
                   tda=True, swap=(("norskens", "danskens"), ("Norsk", "Dansk"), ("norsk", "dansk"), ("nordmenn", "danskere"), ("Norwegian crowns", "Danish crowns"), ("Norwegian", "Danish"), ("Norway", "Denmark"), ("Bergen", "Aarhus"), ("Oslo", "Copenhagen"), ("Trondheim", "Odense")),
                   grade=lambda g: ("%d_klasse" % (int(g.split("_")[0]) - 1)) if g.endswith("trinn") else "%sg" % g[2:])
 
@@ -29,6 +29,22 @@ SINGLE = {"no": {'"Kollokationer"': '"Kollokasjoner"', '"Participkonstruktioner:
                  '"undantag"': '"unntak"', '"vokalljud"': '"vokallyd"', '"vit"': '"hvit"', '"Datum"': '"Dato"', '"Hels"': '"Helse"', '"skolan"': '"skolen"', '"hemmet"': '"hjemmet"', '"hylla"': '"hylle"', '"schema"': '"timeplan"', '"stolt"': '"stolt"', '"plats"': '"sted"', '"particip"': '"partisipp"', '"motsats"': '"motsetning"',
                  '"Inversion"': '"Inversjon"', '"Sambandsord"': '"Bindeord"', '"I pennfodralet"': '"I pennalet"', '"sovrum"': '"soverom"', '"ordningen"': '"rekkefølgen"', '"frukost"': '"frokost"', '"ben"': '"bein"', '"flykting"': '"flyktning"', '"kollokation"': '"kollokasjon"', '"omskrivning"': '"omskriving"', '"oregelbundet"': '"uregelmessig"', '"räknebart"': '"tellelig"', '"tellbart"': '"tellelig"', '"Plural"': '"Flertall"', '"ordningstal"': '"ordenstall"', '"get out"': '"get out"', '("3:e",': '("3.",'},
           "dk": {'"pågår"': '"foregår"', '"Partisippkonstruksjoner"': '"Participiumskonstruktioner"', '"Hverdagssamtaler"': '"Hverdagssamtaler"', '"Uregelmessig plural"': '"Uregelmæssig flertal"', '"økonomisk tilvekst"': '"økonomisk vækst"', '"finne på"': '"finde på"'}}
+
+
+def singles(path, eng):
+    """enkeltord (hjælpeord i eksempler) som nordic_src springer over"""
+    from wordfreq import zipf_frequency as z
+    t = open(path, encoding="utf-8").read()
+
+    def r(m):
+        w = m.group(1)
+        d = eng.LEX.get(w.lower())
+        if not d or d == w.lower() or (z(w.lower(), "en") > 2.6 and w.lower() not in ("bein", "hester", "sulten")) or re.search("[-_]", w):
+            return m.group(0)
+        return '"%s"' % (d.capitalize() if w[0].isupper() else d)
+    n = re.sub(r'"([A-Za-zæøåÆØÅ]+)"', r, t)
+    if n != t:
+        open(path, "w", encoding="utf-8").write(n)
 
 
 def main(cc):
@@ -74,6 +90,11 @@ def main(cc):
             for a, b in (("før nasjonale prøver", "før eksamen"), ("på nasjonale prøver i 10. trinn", "på eksamen i 10. trinn"), ("på nasjonale prøver", "på eksamen")):
                 t = t.replace(a, b)
             open(dst, "w").write(t)
+        if cc == "dk" and c.get("engine"):
+            singles(dst, eng)
+            import nordic_en_dk_fix
+            t = nordic_en_dk_fix.fix(open(dst, encoding="utf-8").read())
+            open(dst, "w", encoding="utf-8").write(t)
         print(os.path.basename(dst), n)
     tr.save()
     if c.get("engine"):

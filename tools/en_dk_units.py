@@ -14,7 +14,7 @@ import en_vocab
 import en_read
 import en_da as en_sv
 
-UPDATED = "2026-12-09"
+UPDATED = "2026-12-31"
 GRADES = ["%d-klasse" % i for i in range(1, 10)] + ["%dg" % i for i in range(1, 4)]
 N = {g: (int(g.split("-")[0]) if g.endswith("klasse") else 9 + int(g[0])) for g in GRADES}   # same numbers as the Swedish units (seed)
 LAB = {g: ("%s. klasse" % g.split("-")[0] if g.endswith("klasse") else "%s.g" % g[0]) for g in GRADES}

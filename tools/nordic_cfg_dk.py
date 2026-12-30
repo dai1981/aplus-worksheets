@@ -105,7 +105,7 @@ def SRC(subj, g, ng, gname, dom):
 
 
 CFG = {
-    "PAIR": "nob-dan", "LANG": "nordic_dan", "UPDATED": "2026-12-09", "FROM": "no", "SRC_LANG": "nb",
+    "ENGINE": "nordic_no_da", "PAIR": "nob-dan", "LANG": "nordic_dan", "UPDATED": "2026-12-31", "FROM": "no", "SRC_LANG": "nb",
     "SUBJ": {"matematikk": ("matematik", "Matematik"), "science": ("science", "Naturfag"), "programmering": ("programmering", "Programmering")},
     "GRADES": {"matematikk": MATH_G, "science": SCI_G, "programmering": PRG_G},
     "DOMAIN": DOMAIN, "DOM_FN": lambda u, dom, ng: course("science", ng).replace(" (stx)", "") if u["standard_code"].startswith(("LK20 Biologi", "LK20 Fysikk", "LK20 Kjemi")) else dom,
