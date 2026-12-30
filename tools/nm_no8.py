@@ -390,10 +390,10 @@ FILMX = [("Du ser bare øynene til personen.", "ultranært bilde"), ("Kameraet s
 def _t10():
     return [
         I("T", "litteraturhistorie", "Norsk litteraturhistorie", "Litteraturhistorie", "Viktige perioder og forfattere fra norrøn tid til i dag.", "Snorre, Ibsen, Hamsun, Undset og Fosse",
-          "Fra sagaer til Fosse", "Norrøn tid ga sagaene. Romantikken og realismen ga Wergeland og Ibsen. Tre nordmenn har fått Nobelprisen i litteratur.",
+          "Fra sagaer til Fosse", "Norrøn tid ga sagaene. Romantikken og realismen ga Wergeland og Ibsen. Fire nordmenn har fått Nobelprisen i litteratur.",
           ["I norrøn tid skrev Snorre Sturlason kongesagaene. Folkediktningen levde muntlig og ble samlet av Asbjørnsen og Moe.",
            "Romantikken dyrket natur og nasjon (Wergeland). Realismen satte samfunnsproblemer under debatt (Ibsen, Kielland, Skram).",
-           "Knut Hamsun (1920), Sigrid Undset (1928) og Jon Fosse (2023) har fått Nobelprisen i litteratur."],
+           "Bjørnstjerne Bjørnson (1903), Knut Hamsun (1920), Sigrid Undset (1928) og Jon Fosse (2023) har fått Nobelprisen i litteratur."],
           [("Hvem skrev Et dukkehjem?", ["Et kjent drama fra 1879."], "Henrik Ibsen"), ("Hvilken periode satte problemer under debatt?", ["Ibsen og Kielland."], "realismen")],
           [("Ibsen skrev Sult.", "Hamsun skrev Sult. Ibsen skrev Et dukkehjem."), ("Romantikken handlet om samfunnsproblemer.", "Det gjorde realismen."), ("Snorre levde på 1800-tallet.", "Snorre levde i middelalderen.")],
           [("Hvem har fått Nobelprisen i litteratur?", "Bjørnson (1903), Hamsun (1920), Undset (1928) og Fosse (2023)."), ("Hva er det moderne gjennombrudd?", "Realismen fra 1870-tallet, da litteraturen tok opp samfunnsproblemer.")],

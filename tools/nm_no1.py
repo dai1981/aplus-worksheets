@@ -197,7 +197,7 @@ def _t1():
                        mix=[(K.F(N.abc_first, ABC), 10), (K.F(N.abc_last, ABC), 10)])),
         I("P", "rim-og-stavelser", "Rim og stavelser", "Rim og stavelser", "Ord som rimer, og ord delt i stavelser.", "rimord og antall stavelser i ord",
           "Rimord slutter med samme lyd", "Katt rimer på hatt. Ba-nan har to stavelser, like mange som vokalene.",
-          ["To ord rimer når slutten av ordene høres lik ut: katt – hatt, hus – mus.", "Vi kan klappe ord i stavelser: so-mmer-fugl har tre klapp.",
+          ["To ord rimer når slutten av ordene høres lik ut: katt – hatt, hus – mus.", "Vi kan klappe ord i stavelser: som-mer-fugl har tre klapp.",
            "Hver stavelse har en vokal. Tell vokalene, så finner du antall stavelser."],
           [("Hvilket ord rimer på hus: bil, mus eller sol?", ["Hus slutter på -us.", "Mus slutter også på -us."], "mus"),
            ("Hvor mange stavelser har elefant?", ["Klapp: e-le-fant.", "Tre vokaler: e, e, a."], "3")],
