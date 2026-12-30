@@ -3,7 +3,7 @@
    Units: inc/fig/{country}.json ("u": "subject/grade/slug" => question types), words: inc/fig/t/{language}.json. Both are made by
    tools/fig/build.py (edit tools/fig/units.py and tools/fig/t/{language}.txt, not the JSON). Drawing: assets/fig.js + fig.css.
    A country without a file, or a unit that is not in the list, keeps the page as it was. */
-define('FIG_VER', '20261230d');            // ?v= of fig.js / fig.css: change it when they change
+define('FIG_VER', '20261230e');            // ?v= of fig.js / fig.css: change it when they change
 
 function fig_unit($cc, $subject, $grade, $slug) {
     static $C = array();
@@ -36,7 +36,7 @@ function lab_text($c, $k) {
     $l = explode('=', isset($c['labs'][$k]) ? $c['labs'][$k] : '');      // "lab", "lab:first mode" or "lab=mode,mode" (only these modes)
     $n = explode(':', $l[0]);
     if ($n[0] === '' || !isset($c['lab'][$n[0]])) return null;
-    foreach (array('dec', 'mul', 'div', 'pt') as $x) if (isset($c['t'][$x])) $c['lab']['all'][$x] = $c['t'][$x];
+    foreach (array('dec', 'mul', 'div', 'pt', 'pl3') as $x) if (isset($c['t'][$x])) $c['lab']['all'][$x] = $c['t'][$x];
     return array('name' => $n[0], 'mode' => isset($n[1]) ? $n[1] : '', 'modes' => isset($l[1]) ? explode(',', $l[1]) : null, 't' => $c['lab'][$n[0]] + (isset($c['lab']['all']) ? $c['lab']['all'] : array()));
 }
 function lab_html($f) {
@@ -85,11 +85,11 @@ function pack_unit($c, $slug) {
     foreach ($u['q'] as $q) { $x = explode(':', $q); if ($x[0] !== 's' && isset($w['k'][$x[0]])) $k += array_flip($w['k'][$x[0]]); }
     $x = 'l:' . strtok($u['lab'], ':=');
     if (isset($w['k'][$x])) $k += array_flip($w['k'][$x]);
-    $t = array_intersect_key($w['t'], $k + array('pctl' => 1)); $lt = array();
+    $t = array_intersect_key($w['t'], $k + array('pctl' => 1, 'pl3' => 1)); $lt = array();
     if (isset($c['o']['num'])) {                                     // number figures and labs in a pack of this language (o.num), and its way to write numbers
         $m = json_decode((string)@file_get_contents(__DIR__ . '/fig/n/' . $c['o']['num'] . '.json'), true);
         $x = 0; foreach ($u['q'] as $q) if (strpos($q, 's:') !== 0) $x = 1;
-        $lt = $m['t']; $t += $x ? $lt : array_intersect_key($lt, array_flip(array('dec', 'mul', 'div', 'pt', 'pct', 'pctl', 'col', 'uhr', 'metric')));
+        $lt = $m['t']; $t += $x ? $lt : array_intersect_key($lt, array_flip(array('dec', 'mul', 'div', 'pt', 'pct', 'pctl', 'col', 'uhr', 'metric', 'pl3')));
         $w['lab'] += $m['lab'];
     }
     return array('t' => $t, 'o' => (object)$c['o'], 'q' => $u['q'], 'd' => (object)$u['d'], 'p' => (object)$p, 'js' => $c['js'],
