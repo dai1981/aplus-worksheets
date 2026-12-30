@@ -863,7 +863,7 @@ def render(src):
                 out.append(a + "".join(it) + b); break
         else:
             p = [t]; i += 1
-            while i < len(L) and L[i].strip() and not re.match(r"[#!]|\|\s|> |:::|- |\d+\. ", L[i].strip()):
+            while i < len(L) and L[i].strip() and not re.match(r"[#!]|```|\|\s|> |:::|- |\d+\. ", L[i].strip()):
                 p.append(L[i].strip()); i += 1
             out.append("<p>%s</p>" % inline(" ".join(p)))
     # small table of contents: links to the ## headings

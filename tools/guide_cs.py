@@ -72,6 +72,9 @@ def kind(t):
                       (r"เล่นเสียง|เริ่มเสียง|เล่นโน้ต|ปรบมือ|ตีกลอง", "#b84fb0"), (r"ตั้งค่า|เปลี่ยนค่า|เพิ่ม |ลบ |แทรก", "#d0651c"), (r"ถาม|รับ", "#2e8fb0")):
             if re.match(rx, t): return c
         return "#c2456b"
+    if re.search("[ąćęłńśźż]", w) or re.match(r"(zawsze|pokaż|ukryj|idź|leć|w prawo|w lewo|powiedz|zagraj|zapytaj|ustaw|zapisz)", w):   # Polish blocks
+        for rx, c in ((r"kiedy |definiuj ", "#d99a00"), (r"powtórz|powtarzaj|zawsze|jeżeli|w przeciwnym|zaczekaj|czekaj|zatrzymaj", "#d9822b"), (r"przesuń|obróć|idź|leć|ustaw kierunek|naprzód|w prawo|w lewo|zmień [xy] |ustaw [xy] |jeżeli na brzegu", "#3b7dd8"), (r"powiedz|pomyśl|pokaż|ukryj|zmień kostium|następny kostium|zmień tło", "#7a5bc7"), (r"zagraj|klaśnij|tupnij|podskocz", "#b84fb0"), (r"ustaw|zmień|dodaj|usuń|wstaw", "#d0651c"), (r"zapytaj|podaj", "#2e8fb0")):
+            if re.match(rx, w): return c
     for rx, c in ((r"when |define |wenn |definiere |quand |définir |cuando |definir |al empezar|quando |saat |khi |định nghĩa ", "#d99a00"), (r"repeat|forever|if |else|wait|stop|create|wiederhole|falls |sonst|warte|fortlaufend|répéter|si |sinon|attendre|stop|tant que|repetir|por siempre|si no|esperar|detener|mientras|repita|sempre|se |senão|espere|pare|enquanto|ulangi|jika |tunggu|berhenti|lặp |nếu |đợi|dừng", "#d9822b"), (r"mover|avanzar|girar|ir a|deslizar|apuntar|mova|avance|gire|ande|vire|pule|vá para|move|turn|go to|glide|point|change x|change y|set x|set y|forward|bounce|gehe|drehe|gleite|setze [xy]\b|ändere [xy]\b|avancer|reculer|tourner|aller|glisser|mettre [xy]\b|ajouter .* à [xy]\b|s’orienter|maju|mundur|putar|belok|di chuyển|xoay |quay |đi |lướt |bật lại|đặt [xy]\b|thay đổi [xy]\b", "#3b7dd8"),
                   (r"say|think|show|hide|switch|next cost|next back|print|sage|zeige|dire|penser|montrer|cacher|afficher|decir|pensar|mostrar|esconder|escribir|diga|pense|mostre|esconda|escreva|katakan|tampilkan|sembunyikan|nói |nghĩ |hiện|ẩn|trang phục", "#7a5bc7"), (r"play|start sound|jouer|tocar|toque|phát âm|phát nhạc|bật âm", "#b84fb0"), (r"set |change |add |delete |replace|insert|setze |ändere |mettre |ajouter |dar a |sumar a|cambiar |añadir |poner |mude |some |adicione |defina |supprimer |atur |ubah |tambah |đặt |thay đổi |thêm |xoá ", "#d0651c"), (r"ask|frage|demander|tanyakan|hỏi ", "#2e8fb0")):
         if re.match(rx, w): return c
@@ -91,15 +94,15 @@ def blocks(lines, cap, fig):
             s.insert(0, "<path d='M%d %.1fV%.1f' stroke='%s' stroke-width='14'/>" % (x + 7, y0 + 10, y + 8, c))
             s.append("<rect x='%d' y='%.1f' width='%.1f' height='13' rx='5' fill='%s'/>" % (x, y, w, c)); y += 15
     for d, t in items:
-        c = kind(t); is_else = t.startswith(("else", "sonst", "sinon", "si no", "senão", "아니면", "jika tidak", "nếu không", "มิฉะนั้น", "değilse"))
+        c = kind(t); is_else = t.startswith(("else", "sonst", "sinon", "si no", "senão", "아니면", "jika tidak", "nếu không", "มิฉะนั้น", "değilse", "w przeciwnym"))
         if is_else:
             while stack and stack[-1][0] > d: close(stack[-1][0])
         else: close(d)
-        x, w = 8 + d * 16, W(t); wmax = max(wmax, x + w); hat = t.lower().startswith(("when ", "define ", "wenn ", "definiere ", "quand ", "définir ", "cuando ", "definir ", "quando ", "defina ", "saat ", "khi ", "định nghĩa ", "เมื่อ", "นิยาม")) or bool(re.search("[가-힣] 때$|때$|(tıklanınca|basılınca|başlayınca|alınca)$|^tanımla ", t))
+        x, w = 8 + d * 16, W(t); wmax = max(wmax, x + w); hat = t.lower().startswith(("when ", "define ", "wenn ", "definiere ", "quand ", "définir ", "cuando ", "definir ", "quando ", "defina ", "saat ", "khi ", "định nghĩa ", "เมื่อ", "นิยาม", "kiedy ", "definiuj ")) or bool(re.search("[가-힣] 때$|때$|(tıklanınca|basılınca|başlayınca|alınca)$|^tanımla ", t))
         if hat: s.append("<path d='M%d %.1fq34 -16 70 0z' fill='%s'/>" % (x, y + 9, c)); y += 4
         s.append("<rect x='%d' y='%.1f' width='%.1f' height='%d' rx='6' fill='%s' stroke='#fff' stroke-width='1.2'/>" % (x, y, w, H, c))
         s.append("<text x='%d' y='%.1f' font-size='14' font-weight='700' fill='#fff'>%s</text>" % (x + 13, y + 20, S.esc(t)))
-        if not is_else and re.match(r"(repeat|forever|if |wiederhole|falls |fortlaufend|répéter|si |tant que|repetir|por siempre|mientras|repita|sempre|se |enquanto|ulangi|jika |lặp |nếu (?!không)|ทำซ้ำ|ถ้า|ตลอดไป|eğer )|.*(반복하기|면|tekrarla)$", t.lower()): stack.append((d, y, c, w))
+        if not is_else and re.match(r"(repeat|forever|if |wiederhole|falls |fortlaufend|répéter|si |tant que|repetir|por siempre|mientras|repita|sempre|se |enquanto|ulangi|jika |lặp |nếu (?!không)|ทำซ้ำ|ถ้า|ตลอดไป|eğer |powtórz|powtarzaj|zawsze$|jeżeli (?!na brzegu))|.*(반복하기|면|tekrarla)$", t.lower()): stack.append((d, y, c, w))
         y += H
     close(0)
     return fig("".join(s), max(wmax + 8, 150), y + 6, "program: " + "; ".join(t for d, t in items), cap)
