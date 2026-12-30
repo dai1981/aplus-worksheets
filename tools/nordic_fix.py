@@ -122,6 +122,8 @@ NO_ALL = [      # gjelder alle fag, også engelsk og norsk
     (r"\(UV\)′", "(uv)′"), (r"(?<=′v [+−] )UV′", "uv′"), (r"k₁ · k₂", "a₁ · a₂"), (r"\bAndragrad", "Andregrad"), (r"\bandragrad", "andregrad"), (r"\bPolynomligning", "Polynomlikning"), (r"\bpolynomligning", "polynomlikning"), (r"\bselvmotsigelse", "motsigelse"),
     (r"\bLigning(?=(er|en|ene|ssystem)?\b)", "Likning"), (r"\bligning(?=(er|en|ene|ssystem)?\b)", "likning"), (r"\blikningssystem", "likningssett"), (r"\bLikningssystem", "Likningssett"), (r"(<sup>)-(?=[\dx])", r"\1−"),
     (r"Rett avdrag: like stor avdrag", "Serielån: like stort avdrag"), (r"Ved rett avdrag betaler du like stor del av lånet", "Med et serielån betaler du ned like mye av lånet"), (r"lån, rett avdrag", "lån, serielån"), (r"\brett avdrag\b", "serielån"),
+    (r"Pappemballasje sorteres for seg", "Melkekartonger sorteres sammen med papir og papp"), (r"sammen med pappemballasjen", "sammen med papir og papp"), (r"blant pappemballasje", "blant papir og papp"), (r"er pappemballasje", "sorteres som papir og papp"), (r"\bpappemballasje\b", "papir og papp"), (r"\bmelkpakke\b", "melkekartong"), (r"\bMelkpakke\b", "Melkekartong"), (r"Det er laget av papir", "Den er laget av papp"),
+    (r"\bMateriale har egenskaper", "Materialer har egenskaper"), (r"og Vitamin D", "og vitamin D"),
     (r"\bkm/h\b", "km/t"), (r"(?<=\d) h\b(?=[ .,;:?)<]|$)(?! ?[·+])", " t"), (r"\bbetales av med\b", "betales ned med"), (r"\bpå en kart\b", "på et kart"), (r"\bTell fra venstre\b", "Regn fra venstre"),
     (r"\bANTALL\.OM\b", "ANTALL.HVIS"), (r"=SUM\(", "=SUMMER("), (r"=MAX\(", "=STØRST("), (r"(?<![A-Z.])SUM(?=[, ]+MAX)", "SUMMER"), (r"(?<=SUMMER, )MAX\b", "STØRST"),
 ]
