@@ -38,7 +38,7 @@ W(x) = (x − a) · Q(x) + r. Wstaw x = a, a pierwszy składnik zniknie: W(a) = 
 ::: Dla jakiego m wielomian x³ − 2x² + mx − 6 dzieli się przez x − 3?
 ? W(3) musi być zerem.
 27 − 18 − 6 = 3
-Zostaje równanie 3m + 3 = 0.
+Reszta ma być zerem: 3m to −3.
 3m = −3
 = m = −1
 :::
