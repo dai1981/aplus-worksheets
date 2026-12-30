@@ -25,6 +25,7 @@ CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", 
       "th": {"lang": "th", "subject": "math", "o": {"cur": "thb", "sep": 1000, "tsep": ".", "h24": 1}},
       "nl": {"lang": "nl", "subject": "rekenen", "o": {"cur": "eur", "csuf": "c", "epre": 1, "x10": 1, "sep": 10000, "th": ".\u2060", "dec": ",", "tsep": ".\u2060", "h24": 1}},
       "pl": {"lang": "pl", "subject": "matematyka", "o": {"cur": "pln", "csuf": "gr", "x10": 1, "sep": 10000, "th": "\u00a0", "dec": ",", "h24": 1}},
+      "se": {"lang": "sv", "subject": "matematik", "o": {"cur": "sek", "csuf": "öre", "x10": 1, "mil": 1, "sep": 1000, "th": "\u00a0", "dec": ",", "tsep": ".\u2060", "h24": 1}},
       "br": {"lang": "pt", "subject": "matematica", "o": {"cur": "brl", "sep": 1000, "th": ".\u2060", "dec": ","}}}      # 1.000: the word joiner keeps loc() from reading the dot as a decimal point
 UNITS = {}
 UNITS["us"] = """
@@ -3502,6 +3503,221 @@ goniometrische-functies|uc:rad uc:val sine|graph=sine
 goniometrische-vergelijkingen|uc:val sine|uc
 vectoren-en-hoeken|vec:add+sub+scal vec:tip|vec
 lijnen-en-cirkels|circ circ:o line:par|graph=circ
+"""
+UNITS["se"] = """
+[forskoleklass]
+rakna-till-20|frame:show:10 frame:show:20 nl:int:10|ten=fr10
+talraden|nl:hop:lo nl:near:100 nl:cmp:20|line=hop
+jamfora-antal|nl:cmp:10 bal:eq data:tally|ten=fr10
+talkamrater-till-10|bond:10 frame:make10|bond
+lagga-till|frame:add:10 nl:add:20|ten=fr10
+ta-bort|frame:sub:10|ten=fr10
+dubbelt-och-dela-lika|frame:dbl arr:div:lo frame:half:20|array=mul
+monster|pat:2 pat:3 pat:3|
+langd-och-vikt|conv:cm:e conv:kg:w conv:mm:w|units=cm,kg
+pengar|money:small|
+klockan-och-tid|clock:h|clock=read
+sortera-och-rakna|data:tally frame:show:10|
+[arskurs-1]
+tal-till-20|ten:teen frame:show:20 nl:cmp:20|ten=b10,fr10
+talraden-till-100|nl:hop:10 nl:near:100 nl:more:10|line=hop
+jamfora-tal|nl:cmp:20 bal:eq nl:near:100|ten=b10
+talkamrater|bond:10 frame:make10 bond:20|bond
+addition-till-10|frame:add:10 bond:10 nl:add:20|ten=fr10
+subtraktion-till-10|frame:sub:10 bond:10|ten=fr10
+addition-och-subtraktion-till-20|frame:over:20 frame:back:20 nl:add:20|line=add20
+problemlosning|bar:more:20 bar:fewer:20 frame:add:20|bar=cmp
+dubbelt-och-halften|frame:dbl frame:half:20|array=mul
+monster|pat:3 pat:2 pat:4|
+pengar|money:small|
+klockan|clock:h clock:half|clock=read
+langd-och-vikt|conv:mm:w conv:kg:w conv:cm:e|units=cm,mm,kg
+tabeller-och-diagram|data:tally data:bar:1|
+[arskurs-2]
+tal-till-100|ten:2 nl:near:100 nl:more:10|ten=b10
+tiotal-och-ental|ten:2 ten:ex disc:3:ren|ten=b10
+jamfora-och-ordna-tal|nl:cmp:100 nl:near:100 ten:2|ten=b10
+udda-och-jamna-tal|frame:half:20 nl:hop:lo arr:div:lo|array=mul
+huvudrakning|frame:over:20 nl:more:10 nl:add:100|line=add20,add100
+addition-och-subtraktion-till-100|nl:add:100 ten:ex bar:fewer:100|line=add100
+problemlosning|bar:more:100 bar:rest:100 bar:fewer:100|bar=cmp
+multiplikation|arr:add arr:mul:lo nl:hop:lo|array=mul
+delning|arr:div:lo arr:div|array=mul
+halvor-och-fjardedelar|shade:part:lo shade:share|frac=one
+monster|pat:4 nl:hop:lo pat:3|line=hop
+pengar|money:mid money:small|
+klockan|clock:half clock:q clock:five|clock=read
+langd|conv:cm:r conv:mm:w conv:cm:w|units=cm,mm,dm
+tabeller-och-diagram|data:bar:1 data:pic data:tally|
+slump-och-chans|nl:likely:3 shade:prob|chance
+[arskurs-3]
+tal-till-1000|ten:3 disc:3 nl:near:1000|ten=b10
+jamfora-och-ordna-tal|nl:near:1000 disc:3 ten:3|disc=three
+overslagsrakning-och-rimlighet|nl:round:10 nl:round:100 nl:near:1000|line=round
+huvudrakning|nl:add:100 nl:more:10 nl:add:1000|line=add100
+addition-med-uppstallning|disc:3:ren bar:more:1000 nl:add:1000|disc=three
+subtraktion-med-uppstallning|bar:fewer:1000 disc:3:ren bar:rest:1000|disc=three
+multiplikation-och-tabellerna|arr:mul arr:add nl:hop|array=mul
+division|arr:div bar:times|array=mul
+problemlosning|bar:times bar:rest:1000 bar:more:100|bar=cmp,unit
+enkla-brak|shade:part nl:frac:lo shade:share|frac=one,cmp
+likheter-och-likhetstecknet|bal:eq bal:one bar:rest:100|bond
+monster-och-talfoljder|nl:seq nl:hop pat:4|line=hop
+dubbelt-och-halften|bar:times arr:div:lo frame:dbl|bar=unit
+pengar|money:change money:mid|
+klockan-och-tid|clock:five clock:el clock:24|clock
+langd|conv:cm+mm:c conv:dm:r conv:km:r|units=km,cm,dm,mm
+massa-och-volym|conv:hg:r conv:dL:r conv:kg:w|units=kg,hg,L,dL
+tabeller-och-diagram|data:bar:2 data:pic data:bar:1|
+slump-och-sannolikhet|nl:likely:w shade:prob|chance
+[arskurs-4]
+tal-och-positionssystemet|disc:4 disc:5 nl:near:10000|disc=four
+avrundning-och-overslag|nl:round:100 nl:round:1000 nl:round:10|line=round
+addition-och-subtraktion|disc:4:ren bar:rest:1000 bar:fewer:1000|disc=four
+multiplikation|shift:mul:w bar:times arr:mul|array=big
+division|bar:times arr:div shift:div:w|array=mul
+problemlosning|bar:rest:1000 bar:times bar:frac|bar=cmp,unit
+brak|nl:frac shade:eq nl:ofn|frac=one,cmp
+decimaltal|disc:dec nl:dec|disc=dec
+ekvationer-och-uttryck|bal:one bal:eq|bal
+monster-och-talfoljder|nl:seq arr:fac nl:hop|line=hop
+langd-massa-och-volym|conv:mil:r conv:hg:r conv:dL:r|units=mil,km,hg,dL,cL
+tid|clock:el clock:24 conv:h:c|clock=dur,read
+koordinatsystem|q1:pt q1:slide|q1
+tabeller-och-diagram|data:bar:2 data:pic data:mean|data=mean
+sannolikhet|nl:likely shade:prob|chance
+[arskurs-5]
+tal-och-positionssystemet|disc:5 shift:mul:w nl:near:10000|slide
+avrundning-och-overslag|nl:round:1000 nl:roundd:1 nl:round:100|line=round
+addition-och-subtraktion|disc:5:ren bar:fewer:1000 nl:dec|disc=dec
+multiplikation|shift:mul bar:times arr:mul|array=big
+division|shift:div bar:times arr:div|array=big
+negativa-tal|nl:temp nl:neg nl:opp|line=neg
+problemlosning|bar:times bar:frac:whole bar:rest:1000|bar=unit,frac
+brak|shade:addu shade:subu nl:mixed|frac=cmp,add
+decimaltal|disc:dec3 nl:roundd:1 shift:mul+div|disc=dec
+procent|pct:p pct:f nl:fdp|pct=grid,of
+ekvationer-och-uttryck|bal:two bal:one|bal
+monster-och-talfoljder|nl:nth nl:seq arr:sq|line=hop
+proportionalitet|ratio:rec ratio:rate|ratio
+langd-massa-och-volym|shift:convS+convB conv:mil:r conv:dL:c|units=mil,km,cm,kg,hg,L,dL
+tid|clock:el clock:24 conv:h:c|clock=dur,read
+koordinatsystem|q1:slide q1:pt|q1
+tabeller-och-diagram|data:pie data:bar:2 data:mean|data=mean
+medelvarde-typvarde-och-median|data:mean data:median data:tally|data=mean,dots
+sannolikhet|shade:prob nl:likely shade:prob:pct|chance
+kombinatorik|arr:mul|array=mul
+[arskurs-6]
+tal-och-positionssystemet|shift:mul+div disc:5 disc:dec3|slide
+avrundning-och-overslag|nl:roundd:01 nl:round:1000 nl:roundd:1|line=round
+addition-och-subtraktion|nl:dec bar:rest:1000 disc:dec|disc=dec
+multiplikation|shift:mul fxf arr:mul|array=big
+division|shift:div shade:divu bar:times|slide
+negativa-tal|nl:add:neg nl:temp nl:neg|line=neg
+problemlosning|bar:ratio bar:frac:whole bar:times|bar=unit,frac
+brak|shade:addu fxf shade:mulw|frac=add,mul
+decimaltal|shift:mul+div nl:roundd:1 disc:dec3|slide
+procent|ratio:pct pct:f ratio:whole|pct=of,chg
+ekvationer-och-uttryck|bal:two bal:both|bal
+monster-och-talfoljder|nl:nth nl:seq rate:prop|line=hop
+proportionalitet|ratio:rec rate:prop+dt+water ratio:scale|graph=line
+langd-massa-och-volym|shift:convS+convB conv:mil:c conv:t:r|units=mil,km,t,kg,hg,L,dL,cL
+skala|ratio:scale conv:map|ratio
+koordinatsystem|q1:pt rate:prop q1:slide|q1
+tabeller-och-diagram|data:pie data:mean data:bar:2|data=mean
+medelvarde-typvarde-och-median|data:median data:mean data:tally|data=mean,dots
+sannolikhet|shade:prob:pct nl:likely shade:prob|chance
+kombinatorik|arr:mul arr:fac|array=mul
+[arskurs-7]
+negativa-tal|nl:add:neg nl:subn nl:mulneg|line=neg
+delbarhet-och-primtal|arr:fac nl:lcm|array=mul
+brak|shade:addu shade:subu fxf|frac=add,mul
+decimaltal|shift:mul+div nl:roundd:01 nl:fdp|slide
+potenser-och-kvadratrotter|arr:sq nl:root nl:seq:geo|
+procent|ratio:pct ratio:whole pct:p|pct=of,grid
+algebraiska-uttryck|tiles:exp nl:nth bal:one|tiles=exp
+ekvationer|bal:two bal:both|bal
+monster-och-formler|nl:nth nl:seq rate:prop|graph=line
+proportionalitet|rate:prop+dt+pay ratio:rec ratio:rate|graph=line
+enheter|shift:convS+convB conv:mil+dL+hg:r conv:h:c|units=mil,km,kg,hg,L,dL,cL,h
+lagesmatt|data:mean data:median data:tally|data=mean,dots
+sannolikhet|nl:likely shade:prob:pct shade:prob|chance
+problemlosning|bar:ratio bar:frac:whole ratio:whole|bar
+[arskurs-8]
+potenser|nl:seq:geo shift:sci arr:sq|
+grundpotensform-och-prefix|shift:sci shift:mul+div|slide
+parenteser-och-faktorisering|tiles:exp tiles:fac|tiles=exp
+ekvationer|bal:both bal:two|bal
+formler|rate:dt+water nl:nth bal:two|graph=line
+olikheter|ineq:solve ineq|
+procent-och-forandringsfaktor|ratio:whole expo ratio:pct|pct=chg
+funktioner-och-grafer|line line:si rate:prop+dt|graph=line
+proportionalitet|rate:prop+dt+pay ratio:rec ratio:rate|graph=line
+skala|ratio:scale conv:map|ratio
+tabeller-och-diagram|data:pie data:mean data:fit|data=mean,fit
+kombinatorik|arr:mul|array=mul
+sannolikhet|shade:prob:pct venn nl:likely|chance
+problemlosning|bar:ratio bal:both ratio:whole|bar
+[arskurs-9]
+reella-tal|nl:irr nl:root ineq|
+kvadreringsreglerna|tiles:exp tiles:sq|tiles
+ekvationssystem|sys sys:show|graph=sys
+ekvationer-med-x2|nl:root tiles:fac arr:sq|tiles=exp
+rata-linjens-ekvation|line line:si line:par|graph=line
+tolka-grafer|rate:dt+vt+water line|graph=line
+ranta-och-lan|expo ratio:pct ratio:whole|pct=chg
+exponentiell-forandring|expo nl:seq:geo|graph=exp
+spridningsmatt|data:median data:q1 data:q3|data=dots
+sannolikhet|shade:prob:pct venn|chance
+problemlosning|sys:show bar:ratio bal:both|bar
+[matematik-1c]
+potenser-och-rotter|shift:sci nl:root nl:seq:geo|slide
+algebra-och-faktorisering|tiles:exp tiles:fac|tiles=exp
+ekvationer-och-formler|bal:both bal:two nl:nth|bal
+funktioner|rate:prop+dt+water line|graph=line
+linjara-olikheter|ineq:solve ineq|
+exponentialfunktioner|expo nl:seq:geo|graph=exp
+potensekvationer|nl:root nl:seq:geo arr:sq|
+forandringsfaktor|expo ratio:whole ratio:pct|pct=chg
+trigonometri|uc:val|uc
+vektorer|vec:add+sub+scal vec:tip|vec
+sannolikhet|venn shade:prob:pct|chance
+statistik-och-kallkritik|data:mean data:median data:pie|data=mean,dots
+ranta-och-amortering|expo ratio:pct ratio:whole|pct=chg
+[matematik-2c]
+ekvationssystem|sys sys:show line:si|graph=sys
+kvadreringsreglerna-och-konjugatregeln|tiles:exp tiles:sq|tiles
+andragradsekvationer|tiles:fac tiles:sq nl:root|tiles=sq
+andragradsfunktioner|shiftg:sq|graph=par
+logaritmer|nl:log nl:seq:geo|graph=exp
+exponentialekvationer|expo nl:log|graph=exp
+rotekvationer|nl:root shiftg:root|graph=shift
+standardavvikelse-och-percentiler|data:q1 data:q3 data:norm|data=dots,norm
+normalfordelning|data:norm|data=norm
+regression-och-korrelation|data:fit line:si|data=fit
+[matematik-3c]
+absolutbelopp-och-rationella-uttryck|nl:abs shiftg:abs|graph=shift
+polynom|tiles:exp tiles:fac shiftg:sq|graph=par
+derivatans-definition|tan rate:dt+vt|calc=tan
+deriveringsregler|tan|calc=tan
+tangenter|tan line:si|calc=tan
+talet-e-och-ln|expo nl:log|graph=exp
+extrempunkter-och-andraderivata|shiftg:sq tan|calc=tan
+primitiva-funktioner|integ|calc=area
+integraler|integ|calc=area
+[matematik-4]
+komplexa-tal-i-rektangular-form|vec:cpx|vec
+komplexa-tal-i-polar-form|vec:cpx uc:rad|uc
+enhetscirkeln-och-radianer|uc:rad uc:val|uc
+trigonometriska-formler|uc:val|uc
+trigonometriska-ekvationer|uc:val sine|uc
+trigonometriska-grafer|sine|graph=sine
+kedjeregeln|tan|calc=tan
+integraler-och-volymer|integ|calc=area
+[matematik-5]
+mangdlara|venn|
+kombinatorik|arr:mul|array=mul
+rekursiva-talfoljder|nl:seq:geo nl:seq expo|graph=exp
 """
 UNITS["pl"] = """
 [klasa-1]
