@@ -3,7 +3,7 @@
 Pictures of the Norwegian classroom (used by guide.py). In no/ write 4536 -> 4 536, 12 500, 2,5, 3 · 4, 12 : 3, 17 : 5 = 3 rest 2, 3,50 kr, 25 %, 8.15, «…»
   !tallhopp 38 +20 +4 | c          empty number line: start and jumps;   !tallvenn 10 1+9 _+7 | c = tiervenner in a house;   !splitt 8 + 5 > 2 3 | c = the number after the sign split in two
   !oppstill 348 + 275 / 523 - 187 / 34 x 26 | c      oppstilling (H T E on top, mente, veksling);   !deling 864 6 | c = Norwegian long division, 864 : 6 = 144 with the steps under it
-  !kroner 200kr 50kr 20kr 5kr 1kr | c   Norwegian notes and coins;   !kalender 5/2027 17 | c = page of the calendar with week numbers, Monday first
+  !kroner 200kr 50kr 20kr 5kr 1kr | c   Norwegian notes and coins;   !kalenderark 5/2027 17 | c = page of the calendar with week numbers, Monday first
   !tier 234 | c = hundreds, tens, ones;   !bunter 34 | c = bundles of ten and single sticks;   !gradestokk -8 5 | c = thermometer with one or two marks
   !strikk rhhr/hrrh/hrrh | c = knitting pattern (r red, h white, b blue, g grey, s black);   !enhetstrapp km m cm mm m>cm | c
   !remse 45 / 20 ? | c = whole and parts;   !sammenlikn Ida:8 Noah:13 | c = two bars and the difference;   !like star 3x4 | c = equal groups;   !tellestrek Dyr Strek Antall / hund:5 katt:8 | c
@@ -60,7 +60,7 @@ def kroner(a, cap, fig):
 MAN = "januar februar mars april mai juni juli august september oktober november desember".split()
 def kalender(a, cap, fig):
     m, y = map(int, a[0].split("/")); M = {int(t) for t in a[1:]}; w = 44
-    s = T(8, 24, "%s %d" % (MAN[m - 1], y), 18, R, "start") + T(40 + 7 * w, 24, "uke til venstre", 11, "#6b7680", "end") + ln(4, 32, 40 + 7 * w, 32, INK, 2)
+    s = T(8, 24, "%s %d" % (MAN[m - 1], y), 18, R, a="start") + T(40 + 7 * w, 24, "uke til venstre", 11, "#6b7680", a="end") + ln(4, 32, 40 + 7 * w, 32, INK, 2)
     s += "".join(T(40 + i * w + w / 2, 50, d, 13, R if i == 6 else INK) for i, d in enumerate("ma ti on to fr lø sø".split())); W = calendar.Calendar(0).monthdayscalendar(y, m)
     for r, wk in enumerate(W):
         d0 = next(d for d in wk if d); s += T(18, 78 + r * 30, str(datetime.date(y, m, d0).isocalendar()[1]), 13, B) + ln(36, 58 + r * 30, 36, 88 + r * 30, "#b8c2ca", 1.4)
@@ -74,10 +74,10 @@ def gradestokk(a, cap, fig):
     s = rc(52, 6, 20, 204, "#fff", INK, 2.4, 10) + "<circle cx='62' cy='220' r='15' fill='%s' stroke='%s' stroke-width='2.4'/>" % (R, INK) + rc(57, Y(v[-1]), 10, 214 - Y(v[-1]), R, R, 0, 3)
     for t in range(lo, hi + 1):
         s += ln(74, Y(t), 86 if t % 5 == 0 else 80, Y(t), INK, 1.8 if t % 5 == 0 else 1)
-        if t % 5 == 0: s += T(94, Y(t) + 5, ("−%d" % -t) if t < 0 else str(t), 13, B if t < 0 else INK, "start")
-    for t in v: s += "<path d='M46 %gl-14 -7v14Z' fill='%s'/>" % (Y(t), O) + T(28, Y(t) + 5, ("−%d°" % -t) if t < 0 else "%d°" % t, 14, O, "end")
+        if t % 5 == 0: s += T(94, Y(t) + 5, ("−%d" % -t) if t < 0 else str(t), 13, B if t < 0 else INK, a="start")
+    for t in v: s += "<path d='M46 %gl-14 -7v14Z' fill='%s'/>" % (Y(t), O) + T(28, Y(t) + 5, ("−%d°" % -t) if t < 0 else "%d°" % t, 14, O, a="end")
     if len(v) == 2:
-        y1, y2 = Y(v[0]), Y(v[1]); s += "<path d='M130 %gq26 %g 0 %g' fill='none' stroke='%s' stroke-width='3'/>" % (y1, (y2 - y1) / 2, y2 - y1, G) + "<path d='M130 %gl%s' fill='%s'/>" % (y2, "10 2l-4 8Z" if y2 < y1 else "10 -2l-4 -8Z", G) + T(150, (y1 + y2) / 2 + 5, ("+%d" % (v[1] - v[0])) if v[1] > v[0] else "−%d" % (v[0] - v[1]), 17, G, "start")
+        y1, y2 = Y(v[0]), Y(v[1]); s += "<path d='M130 %gq26 %g 0 %g' fill='none' stroke='%s' stroke-width='3'/>" % (y1, (y2 - y1) / 2, y2 - y1, G) + "<path d='M130 %gl%s' fill='%s'/>" % (y2, "10 2l-4 8Z" if y2 < y1 else "10 -2l-4 -8Z", G) + T(150, (y1 + y2) / 2 + 5, ("+%d" % (v[1] - v[0])) if v[1] > v[0] else "−%d" % (v[0] - v[1]), 17, G, a="start")
     return fig(s, 190, 240, cap, cap)
 
 
@@ -92,7 +92,7 @@ def strikk(a, cap, fig):
 
 
 _eu = N._eu
-FIG = {"tallhopp": lambda a, c, f: A.empty(a, c, f).replace(">-", ">−"), "tallvenn": _eu("haus"), "splitt": _eu("zerlege"), "oppstill": Q.uppst, "deling": deling, "kroner": kroner, "kalender": kalender, "bunter": L.patyczki, "formeltrekant": Q.triangel, "gradestokk": gradestokk, "strikk": strikk,
+FIG = {"tallhopp": lambda a, c, f: A.empty(a, c, f).replace(">-", ">−"), "tallvenn": _eu("haus"), "splitt": _eu("zerlege"), "oppstill": Q.uppst, "deling": deling, "kroner": kroner, "kalenderark": kalender, "bunter": L.patyczki, "formeltrekant": Q.triangel, "gradestokk": gradestokk, "strikk": strikk,
        "tier": A.mab, "enhetstrapp": S.escalera, "tallruter": S.tramos, "remse": F.barres, "sammenlikn": S.compara, "like": I.piatti, "tellestrek": _eu("strich"), "pikto": D.gambar, "prikkdiagram": V.nokta, "skaalvekt": D.timbang, "turkart": D.peta, "forholdstabell": N.vtab}
 WORD = {"Yes": "Ja", "No": "Nei", "End": "Slutt", "hundreds": "H", "tens": "T", "ones": "E", "thousands": "Tu", "écart": "forskjell", "¿?": "forskjell", "selisih": "forskjell", "diferença": "forskjell", "diferencia": "forskjell", "differenza": "forskjell", "Differenz": "forskjell", "verschil": "forskjell", "różnica": "forskjell",
         "triangular prism": "trekantet prisme", "half of the circumference": "halve omkretsen", "impossible": "umulig", "unlikely": "liten sjanse", "equal": "like stor sjanse", "even chance": "like stor sjanse", "likely": "stor sjanse", "certain": "sikkert",

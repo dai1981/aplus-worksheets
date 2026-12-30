@@ -18,7 +18,7 @@ In the figure lines (!line, !plot ...) before the | write 0.5; the page shows 0,
 import re
 from guide_ca import T
 INK, G, O, R, B, GR = "#2b2b2b", "#006633", "#d98a1f", "#d9483b", "#2f7fc4", "#8a938f"
-EU = ("de/", "at/", "ch/", "fr/", "es/", "br/", "it/", "ar/", "id/", "vn/", "tr/", "nl/", "pl/", "se/")
+EU = ("de/", "at/", "ch/", "fr/", "es/", "br/", "it/", "ar/", "id/", "vn/", "tr/", "nl/", "pl/", "se/", "no/")
 _G = re.compile(r"(?<![\d,.])\d{1,3}(?: \d{3})+(?![\d])")
 
 

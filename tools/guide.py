@@ -58,7 +58,7 @@ Format
   !won !yut !sero !nanum !gareu !dal !muk !gonggi = Korean classroom, see guide_kr.py; in kr/ write 4536, 12,345, 2.5, 17 ÷ 5 = 3…2, 3500원, ‘ … ’
   !tien !dattinh !chia !sodo !oanquan !gachbong !lich !quetinh !bi !luoi !tranh !canthang !bando !hang !kiemdem !daso !tachgop !sosanh !dia = Vietnamese classroom, see guide_vn.py
   !rupiah !peta !gambar !timbang !susun !porogapit !congklak !batik !kalender !lidi !kelereng !anyam !nilai !turus !petak !bagian !banding !piring = Indonesian classroom, see guide_id.py; in id/ write 4.536, 2,5, 12 : 3, Rp3.500
-  !tallhopp !tallvenn !oppstill !deling !kroner !kalender !gradestokk !strikk ... = Norwegian classroom, see guide_no.py; in no/ write 4 536, 2,5, 12 : 3, 3 · 4
+  !tallhopp !tallvenn !oppstill !deling !kroner !kalenderark !gradestokk !strikk ... = Norwegian classroom, see guide_no.py; in no/ write 4 536, 2,5, 12 : 3, 3 · 4
   !hopp !talhus !uppst !kortdiv !kronor !almanacka !triangel ... = Swedish classroom, see guide_se.py; in se/ write 4 536, 2,5, 12 : 3, 3 × 4 (from åk 7: 3 · 4)
   !liczydlo !skoki !domek !rozbij !pisemnie !podziel !graf !drzewko !zlote !kartka !patyczki !schody ... = Polish classroom, see guide_pl.py; in pl/ write 4536, 12 500, 2,5, 12 : 3, 3 · 4
   !rek !lijn !huis !splits !kolom !cijfer !staart !hap !vtab !geld !maand !lijnbus !tulp !trap !rij !strook !verschil !bakjes !turf !beeld !stip !weeg !kaart = Dutch classroom, see guide_nl.py; in nl/ write 4536, 12.000, 2,5, 12 : 3, € 3,50, 25%
@@ -960,7 +960,7 @@ def sums(src):
 
 def check():
     errs, seen = [], {}
-    fs = sorted(glob.glob(os.path.join(CONTENT, "**", "*" + EXT), recursive=True))
+    fs = sorted(glob.glob(os.path.join(CONTENT, os.environ.get("GUIDE_CC", ""), "**", "*" + EXT), recursive=True))      # GUIDE_CC=no: one country only (quick)
     for f in fs:
         rel = os.path.relpath(f, CONTENT); j = f[:-len(EXT)] + ".json"
         if not os.path.exists(j):
