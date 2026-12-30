@@ -17,6 +17,7 @@ TXT = [(r"\bNIX\b", "DIX"), (r"\ben dansk organisation som driver\b", "et dansk 
 TXT += [(r"mapper og program\b(?!mer)", "mapper og programmer"), (r"\bbrugergrænseflade\b(?! |, der|\.|\?)", "brugergrænseflader"), (r"\bGrafiske brugergrænseflade\b", "Grafiske brugergrænseflader"),
         (r"kildekode til kan køres program", "kildekode til kørende program"), (r"\bKlasser og objekt\b", "Klasser og objekter"), (r"\bHvilken trofisk niveau", "Hvilket trofisk niveau"),
         (r"\b(træerne|løvtræerne|træer|[Gg]rantræet) feller\b", r"\1 taber"), (r"\bfeller (træerne|løvtræerne|løvtræer|de)\b", r"taber \1"), (r"\bfeller (blade)", r"taber \1"), (r"er det lyst længe", "er det længe lyst"), (r"\b([Mm])ikrokontroller", r"\1ikrocontroller")]
+TXT += [tuple(ln.rstrip("\n").split(" => ", 1)) for ln in open(os.path.join(HERE, "dk_fix.txt"), encoding="utf-8") if " => " in ln and ln[0] != "#"]      # rettelser fundet ved gennemlæsning
 TXT = [(re.compile(a), b) for a, b in TXT]
 KEEP = re.compile(r"(<span class='code'>.*?</span>(?!</span>)|<[^>]*>)", re.S)
 

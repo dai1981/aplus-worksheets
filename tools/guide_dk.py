@@ -53,7 +53,7 @@ def klodser(a, cap, fig):
         for i in range(r):
             y = 8 + i * (q + 5); s += rc(x, y, c * q, q, BR[i % 6], INK, 2, 3)
             s += "".join("<circle cx='%g' cy='%g' r='%g' fill='#ffffff55' stroke='%s' stroke-width='1.5'/>" % (x + j * q + q / 2, y + q / 2, q * .3, INK) for j in range(c))
-        s += T(x + c * q / 2, 8 + r * (q + 5) + 16, "%d · %d" % (r, c), 15); H = max(H, 8 + r * (q + 5) + 26); x += c * q + 28
+        s += T(x + c * q / 2, 8 + r * (q + 5) + 16, "%d · %d" % (r, c) if r > 1 else str(c), 15); H = max(H, 8 + r * (q + 5) + 26); x += c * q + 28
     return fig(s, int(x - 18), int(H), cap, cap)
 
 

@@ -996,7 +996,7 @@ def check():
             if len("".join(w)) < (560 if re.search("/(?:kindergarten|grade-[12])/", rel) else 740 if re.search("/grade-[3-6]/", rel) else 900): errs.append("%s: only %d letters" % (rel, len("".join(w))))
         elif rel[:3] == "th/":
             if len(w) < (900 if re.search("/prathom-", rel) else 930): errs.append("%s: only %d letters" % (rel, len(w)))
-        elif len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < (1000 if re.match("no/[^/]+/[1-3]-trinn/|id/[^/]+/(?:tk|kelas-[12])/|tr/[^/]+/(?:okul-oncesi|[12]-sinif)/|vn/[^/]+/lop-[1-3]/|nl/[^/]+/groep-(?:1-2|3)/|pl/[^/]+/klasa-[12]/|se/[^/]+/(?:forskoleklass|arskurs-[123])/", rel) else 1200):
+        elif len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < (1000 if re.match("dk/[^/]+/[0-3]-klasse/|no/[^/]+/[1-3]-trinn/|id/[^/]+/(?:tk|kelas-[12])/|tr/[^/]+/(?:okul-oncesi|[12]-sinif)/|vn/[^/]+/lop-[1-3]/|nl/[^/]+/groep-(?:1-2|3)/|pl/[^/]+/klasa-[12]/|se/[^/]+/(?:forskoleklass|arskurs-[123])/", rel) else 1200):
             errs.append("%s: only %d words" % (rel, len(w)))
         # "(wrong)" on the line, or <!--wrong--> (not shown), marks a mistake that is shown on purpose
         # inline code, remainders (17 MOD 5 = 2) and binary numbers are not checked as sums
