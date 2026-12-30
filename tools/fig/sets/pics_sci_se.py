@@ -129,7 +129,7 @@ se-symboler = symbols | Symboler i kopplingsscheman
  cell = batteriet ~ ger spänning till kretsen
  batt = flera batterier i rad ~ ger högre spänning
  lamp = lampan ~ ritas som ett kryss i en ring
- so = den öppna strömbrytaren ~ bryter kretsen
+ so = öppen brytare ~ bryter kretsen
  motor = motorn ~ ritas som ett M i en ring
  buz = summern ~ omvandlar elenergi till ljud
 se-symboler2 = symbols2 | Resistorer och mätinstrument
@@ -188,7 +188,7 @@ se-formorkelse = in-eclipse | Två förmörkelser
  m1 = månen vid nymåne ~ kan ge solförmörkelse
  um = månens skugga ~ faller bara på en liten del av jorden
  e = jorden ~ kastar en skugga bort från solen
- m2 = månen vid fullmåne ~ kan gå in i jordens skugga
+ m2 = fullmånen ~ kan gå in i jordens skugga
 se-hjarna = id-otak | Hjärnans delar
  bes = storhjärnan ~ sköter tankar, minne och viljestyrda rörelser
  kec = lillhjärnan ~ samordnar rörelser och balans
@@ -289,7 +289,7 @@ se-lins = sg-lens | Bilden i en samlingslins
  f = brännpunkten F ~ här samlas parallellt ljus
  img = bilden ~ är upp och ner och kan fångas på en skärm
 se-skugga = sg-torch | Så bildas en skugga
- ray = ljusstrålen ~ går rakt fram
+ ray = strålen ~ går rakt fram
  scr = skärmen ~ här syns skuggan
  torch = ficklampan ~ är ljuskällan
  obj = föremålet ~ stoppar ljuset
@@ -620,3 +620,5 @@ for ln in C.split("\n"):
 from pics_sci_de import cv
 CV["se-kiruna"] = cv("Månad", "Dagens längd (timmar)", [[0, 0], [8, 22], [25, 50], [42, 92], [46, 100], [54, 100], [58, 92], [75, 50], [92, 14], [100, 0]], [["Kiruna under ett år. Dra cirkeln dit där solen <b>inte går ner alls</b>.", 45, 55, "Runt midsommar lutar norra halvklotet mot solen. Norr om polcirkeln är solen uppe dygnet runt: midnattssol."], ["Kiruna under ett år. Dra cirkeln till höstdagjämningen, då <b>dag och natt är ungefär lika långa</b> på hösten.", 70, 79, "I slutet av september är dagen ungefär tolv timmar överallt på jorden."]], sm=1, xt=[[0, "jan"], [25, "apr"], [50, "jul"], [75, "okt"], [100, "jan"]])
 WEB = {k + "-nat": v for k, v in WEB.items()}
+_sp = lambda x, y, k=1: P("M%d,%dV%d" % (x, y + 26 * k, y + 36 * k), "none", 5, "#7a5230") + P("M%d,%dl%d,%dh%dz" % (x, y - 30 * k, 18 * k, 58 * k, -36 * k), "#3f7d4a", 2)   # a spruce: no palms on a Swedish shore
+PIC["se-sjobris"] = PIC["se-sjobris"][:2] + ([q[:3] + (P("M0 176Q90 156 190 190V240H0Z", "#e0c184", 2.4) + _sp(26, 134) + _sp(60, 128),) + tuple(q[4:]) if q[0] == "land" else q for q in PIC["se-sjobris"][2]],) + tuple(PIC["se-sjobris"][3:])
