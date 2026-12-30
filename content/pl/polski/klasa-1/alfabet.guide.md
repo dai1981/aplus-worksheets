@@ -2,9 +2,9 @@
 
 W szatni każdy ma swój wieszak. Litery też mają swoje miejsca. Pierwsze stoi **A**, ostatnie stoi **Ż**.
 
-!cells A Ą* B C Ć* D E Ę* | Zielone litery mają ogonek albo kreskę
-!cells F G H I J K L Ł* | Ł stoi tuż za L
-!cells M N Ń* O Ó* P R S | Ń idzie za N, a Ó za O
+!cells A Ą* B C Ć* D E Ę* noidx | Zielone litery mają ogonek albo kreskę
+!cells F G H I J K L Ł* noidx | Ł stoi tuż za L
+!cells M N Ń* O Ó* P R S noidx | Ń idzie za N, a Ó za O
 !cells Ś* T U W Y Z Ź* Ż* | Trzy ostatnie: Z, Ź, Ż
 
 ## Dziewięć liter z ozdobą

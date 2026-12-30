@@ -4,7 +4,7 @@ Dzwoni telefon: „**Idę!**”. Nikt nie powiedział *ja*, a i tak wiadomo. Ko�
 
 ## Kto mówi, do kogo, o kim
 
-!draw 420 130 ; o 70 60 34 G ; t 70 66 "ja, my" 15 K ; o 210 60 34 O ; t 210 66 "ty, wy" 15 K ; o 350 60 34 B ; t 350 66 "on, ona" 14 K ; t 70 118 "mówi" 15 ; t 210 118 "słucha" 15 ; t 350 118 "o nim mowa" 15 | Trzy osoby w każdej rozmowie
+!draw 420 130 ; o 70 60 34 G ; t 70 66 "ja, my" 15 #ffffff ; o 210 60 34 O ; t 210 66 "ty, wy" 15 #ffffff ; o 350 60 34 B ; t 350 66 "on, ona" 14 #ffffff ; t 70 118 "mówi" 15 ; t 210 118 "słucha" 15 ; t 350 118 "o nim mowa" 15 | Trzy osoby w każdej rozmowie
 
 Pierwsza osoba mówi, druga słucha, o trzeciej się opowiada. Nie musi to być człowiek: *Rower skrzypi* to także trzecia osoba.
 

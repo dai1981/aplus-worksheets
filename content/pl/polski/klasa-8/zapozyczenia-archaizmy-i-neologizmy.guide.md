@@ -13,7 +13,7 @@ W jednej leżą słowa **przywiezione z podróży**, w drugiej **odziedziczone p
 
 Zapożyczenia bywają też wschodnie: *herbata* łączy łacińskie *herba* i nazwę *tei*, a *dywan* i *jogurt* mają rodowód turecki.
 
-!time X–XII_w.=czeski_i_łacina ; XIII–XV_w.=niemiecki ; XVI_w.=włoski ; XVII–XVIII_w.=francuski ; XX–XXI_w.=angielski
+!time X–XII=czeski_i_łacina ; XIII–XV=niemiecki ; XVI=włoski ; XVII–XVIII=francuski ; XX–XXI=angielski
 
 ## Oswajanie przybysza
 

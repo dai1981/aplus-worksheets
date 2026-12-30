@@ -23,7 +23,7 @@ Dorób własne karty z nazwiskiem autora na odwrocie. Pięć minut losowania dzi
 Obaj żyli w tym samym czasie i obaj pisali nowele, więc uczniowie ich mylą. Prus patrzy na zwyczajnych ludzi z miasta: urzędnika w za szerokiej kamizelce, adwokata, dziecko z podwórka. Sienkiewicz częściej prowadzi w dal: pod latarnię w Aspinwall, do Rzymu Nerona, na pustynię.
 
 ::: Kto to napisał?
-? Żona wszywa coś ukradkiem w ubranie męża, a on też ma swoją tajemnicę. Oboje chcą oszczędzić sobie zmartwienia.
+? Żona ukradkiem zwęża ubranie męża, a on też ma swoją tajemnicę. Oboje chcą oszczędzić sobie zmartwienia.
 Przedmiot: skracany pasek i kamizelka.
 Miasto, choroba, ciche poświęcenie.
 = „Kamizelka” Bolesława Prusa
