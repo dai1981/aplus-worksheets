@@ -75,7 +75,7 @@ def mil(it, qs=()):
 
 def pick(u, slug, k, reps):
     for a, b in reps:
-        if a in u[k]:
+        if a in u[k] and not (a in b and b in u[k]):
             u[k] = u[k].replace(a, b)
 
 
