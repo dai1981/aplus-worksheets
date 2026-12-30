@@ -119,6 +119,9 @@ NO_ALL = [      # gjelder alle fag, også engelsk og norsk
     (r"«([^«»]*)«", r"«\1»"),
     (r"(\d+) var(?=</)", r"\1 hver"), (r"3 \+ 4 fast tiere", "3 + 4, bare med tiere"), (r"\bpartall tall\b", "partall"), (r"\bflyger\b", "flyr"), (r"om gangen og peke\b", "om gangen og pek"),
     (r"(Begynn [^.<]{3,60}) og telle videre", r"\1 og tell videre"), (r"Tell begge gruppene og sammenligner", "Tell begge gruppene og sammenlign"), (r"fortsett og finne regelen", "fortsett og finn regelen"), (r"sto foran den\.", "sto foran det."),
+    (r"\(UV\)′", "(uv)′"), (r"(?<=′v [+−] )UV′", "uv′"), (r"k₁ · k₂", "a₁ · a₂"), (r"\bAndragrad", "Andregrad"), (r"\bandragrad", "andregrad"), (r"\bPolynomligning", "Polynomlikning"), (r"\bpolynomligning", "polynomlikning"), (r"\bselvmotsigelse", "motsigelse"),
+    (r"\bLigning(?=(er|en|ene|ssystem)?\b)", "Likning"), (r"\bligning(?=(er|en|ene|ssystem)?\b)", "likning"), (r"\blikningssystem", "likningssett"), (r"\bLikningssystem", "Likningssett"), (r"(<sup>)-(?=[\dx])", r"\1−"),
+    (r"Rett avdrag: like stor avdrag", "Serielån: like stort avdrag"), (r"Ved rett avdrag betaler du like stor del av lånet", "Med et serielån betaler du ned like mye av lånet"), (r"lån, rett avdrag", "lån, serielån"), (r"\brett avdrag\b", "serielån"),
     (r"\bkm/h\b", "km/t"), (r"(?<=\d) h\b(?=[ .,;:?)<]|$)(?! ?[·+])", " t"), (r"\bbetales av med\b", "betales ned med"), (r"\bpå en kart\b", "på et kart"), (r"\bTell fra venstre\b", "Regn fra venstre"),
     (r"\bANTALL\.OM\b", "ANTALL.HVIS"), (r"=SUM\(", "=SUMMER("), (r"=MAX\(", "=STØRST("), (r"(?<![A-Z.])SUM(?=[, ]+MAX)", "SUMMER"), (r"(?<=SUMMER, )MAX\b", "STØRST"),
 ]
