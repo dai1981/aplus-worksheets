@@ -1,0 +1,689 @@
+{
+ "w": "pl-cs",
+ "js": [
+  "fig-set",
+  "fig-cs"
+ ],
+ "o": {
+  "grp": "uk",
+  "cur": "zł",
+  "sep": 10000,
+  "th": " ",
+  "dec": ",",
+  "wb": [
+   "B",
+   "C"
+  ],
+  "fn": {
+   "SUM": "SUMA",
+   "AVERAGE": "ŚREDNIA"
+  },
+  "vb": {
+   "score": "punkty",
+   "lives": "życia",
+   "coins": "monety",
+   "total": "suma",
+   "count": "licznik",
+   "best": "rekord"
+  },
+  "vn": {
+   "score": "punkty",
+   "lives": "zycia",
+   "coins": "monety",
+   "total": "suma",
+   "nums": "liczby",
+   "best": "rekord",
+   "count": "licznik",
+   "names": "imiona",
+   "word": "slowo",
+   "grid": "plansza",
+   "twice": "podwoj",
+   "add": "dodaj"
+  }
+ },
+ "u": {
+  "petle-w-scratchu": {
+   "q": [
+    "s:0",
+    "cd:blk:rep",
+    "cd:blk:rep2",
+    "cd:blk:un",
+    "rob:rep",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "pld-skrypt"
+    },
+    {
+     "k": "fm",
+     "q": "Duszek rysuje wielokąt foremny o {n} bokach. O ile stopni obraca się po każdym boku?",
+     "v": {
+      "n": [
+       3,
+       4,
+       5,
+       6,
+       8,
+       9,
+       10,
+       12
+      ]
+     },
+     "x": [
+      "kąt",
+      0,
+      180,
+      5,
+      "°"
+     ],
+     "f": "360/n",
+     "k2": [
+      "boków: {n}",
+      "cały obrót: 360°"
+     ],
+     "e": "360 : {n} = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "Ile razy?",
+     "l": [
+      "powtórz 10 razy",
+      [
+       "dziesięć pompek",
+       "rząd dziesięciu gwiazdek"
+      ]
+     ],
+     "r": [
+      "zawsze",
+      [
+       "płynące tło w grze",
+       "duszek wciąż podąża za myszką"
+      ]
+     ]
+    }
+   ]
+  },
+  "warunki-i-zdarzenia": {
+   "q": [
+    "s:0",
+    "cd:blk:bif",
+    "cd:blk:bif:repi",
+    "fl",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "pick",
+     "q": "Które pytanie {g}?",
+     "g": {
+      "sprawdza dotykanie": [
+       "dotyka krawędzi?",
+       "dotyka koloru zielonego?",
+       "dotyka Jeża?"
+      ],
+      "pyta o coś innego": [
+       "klawisz spacja naciśnięty?",
+       "punkty > 10",
+       "czas > 30"
+      ]
+     },
+     "ask": [
+      "sprawdza dotykanie"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "„i” czy „lub”?",
+     "l": [
+      "i",
+      [
+       "masz klucz i stoisz przy drzwiach",
+       "trzeba spełnić oba warunki"
+      ]
+     ],
+     "r": [
+      "lub",
+      [
+       "strzałka albo klawisz D",
+       "wystarczy jeden warunek"
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Duch ma zniknąć, gdy złapie go gracz.",
+     "i": [
+      "czekaj, aż duch dotknie gracza",
+      "odtwórz dźwięk",
+      "dodaj punkt",
+      "ukryj ducha"
+     ]
+    }
+   ]
+  },
+  "zmienne-w-scratchu": {
+   "q": [
+    "s:0",
+    "cd:blk:set",
+    "cd:blk:repi",
+    "cd:blk:rep",
+    "s:1",
+    "s:2"
+   ],
+   "lab": "trace",
+   "d": [
+    {
+     "k": "fm",
+     "q": "Zmienna punkty ma wartość {a}. Pętla {n} razy wykonuje „zmień punkty o {b}”. Ile punktów jest na końcu?",
+     "v": {
+      "a": [
+       0,
+       10,
+       1
+      ],
+      "n": [
+       2,
+       6,
+       1
+      ],
+      "b": [
+       2,
+       3,
+       5,
+       10
+      ]
+     },
+     "x": [
+      "punkty",
+      0,
+      80,
+      1,
+      ""
+     ],
+     "f": "a+n*b",
+     "k2": [
+      "start {a}",
+      "{n} razy po {b}"
+     ],
+     "e": "{a} + {n} · {b} = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "„ustaw” czy „zmień”?",
+     "l": [
+      "ustaw",
+      [
+       "na początku gry punkty mają być 0",
+       "nowe życie: czas znowu 60"
+      ]
+     ],
+     "r": [
+      "zmień",
+      [
+       "za złapany żołądź dolicz 5",
+       "co sekundę odejmij 1 od czasu"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Co {g}?",
+     "g": {
+      "przyda się jako zmienna": [
+       "liczba żyć",
+       "imię gracza",
+       "najlepszy wynik"
+      ],
+      "nie musi być zmienną": [
+       "kolor tła, który się nie zmienia",
+       "tytuł gry na planszy startowej"
+      ]
+     },
+     "ask": [
+      "przyda się jako zmienna"
+     ]
+    }
+   ]
+  },
+  "prezentacje-multimedialne": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "pld-slajd"
+    },
+    {
+     "k": "fm",
+     "q": "Mówisz przez {m} min i na każdy slajd przeznaczasz {s} s. Ile slajdów wystarczy?",
+     "v": {
+      "m": [
+       3,
+       4,
+       5,
+       6
+      ],
+      "s": [
+       30,
+       45,
+       60,
+       60
+      ]
+     },
+     "x": [
+      "slajdy",
+      0,
+      13,
+      1,
+      ""
+     ],
+     "f": "m*60/s",
+     "k2": [
+      "{m} min = {m*60} s",
+      "{s} s na slajd"
+     ],
+     "e": "{m*60} : {s} = {x}.",
+     "no": "m*60%s!=0"
+    },
+    {
+     "k": "sort",
+     "q": "Slajd czy opowieść?",
+     "l": [
+      "na slajd",
+      [
+       "zdjęcie bobra",
+       "dwa słowa: „żeremia, tamy”",
+       "wykres"
+      ]
+     ],
+     "r": [
+      "powiem to",
+      [
+       "jak bóbr ścina drzewo krok po kroku",
+       "anegdota z wycieczki",
+       "długie wyjaśnienie"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Które połączenie {g}?",
+     "g": {
+      "widać z ostatniej ławki": [
+       "granatowe litery na kremowym tle",
+       "białe na ciemnozielonym",
+       "czarne na żółtym"
+      ],
+      "ginie w oczach": [
+       "żółte na białym",
+       "szare na niebieskim",
+       "czerwone na zielonym"
+      ]
+     },
+     "ask": [
+      "widać z ostatniej ławki"
+     ]
+    }
+   ]
+  },
+  "tekst-z-tabelami-i-obrazami": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "pld-dokument"
+    },
+    {
+     "k": "fm",
+     "q": "Zdjęcie ma szerokość {w} i wysokość {h} cm. Zmniejszasz szerokość do połowy i zachowujesz proporcje. Jaka będzie wysokość?",
+     "v": {
+      "w": [
+       8,
+       12,
+       16,
+       20
+      ]
+     },
+     "h": "6,10,12,14",
+     "x": [
+      "wysokość (cm)",
+      0,
+      14,
+      1,
+      "cm"
+     ],
+     "f": "h/2",
+     "k2": [
+      "szerokość {w} cm, potem {w/2} cm",
+      "wysokość {h} cm"
+     ],
+     "e": "Wysokość też maleje do połowy: {h} : 2 = {x}."
+    },
+    {
+     "k": "sort",
+     "q": "Lista czy tabela?",
+     "l": [
+      "lista punktowana",
+      [
+       "co zabrać na biwak",
+       "składniki na placki"
+      ]
+     ],
+     "r": [
+      "tabela",
+      [
+       "plan lekcji",
+       "wyniki trzech biegów czterech osób"
+      ]
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Wstawiasz obraz do gazetki.",
+     "i": [
+      "wybierz zdjęcie z licencją",
+      "wstaw je",
+      "chwyć za narożnik i zmień rozmiar",
+      "ustaw opływanie tekstem",
+      "dopisz źródło"
+     ]
+    }
+   ]
+  },
+  "prawo-autorskie-i-netykieta": {
+   "q": [
+    "s:0",
+    "s:1",
+    "s:2",
+    "s:3"
+   ],
+   "lab": "parts",
+   "d": [
+    {
+     "k": "spot",
+     "p_": "pld-licencje"
+    },
+    {
+     "k": "sort",
+     "q": "Wolno od ręki czy trzeba zgody?",
+     "l": [
+      "od ręki",
+      [
+       "własny rysunek",
+       "zdjęcie z CC0",
+       "cytat z autorem w wypracowaniu"
+      ]
+     ],
+     "r": [
+      "najpierw zgoda",
+      [
+       "cudza fotografia z bloga",
+       "film nagrany podczas urodzin kolegi",
+       "całe opowiadanie z czyjejś książki"
+      ]
+     ]
+    },
+    {
+     "k": "pick",
+     "q": "Na czacie klasowym {g} …",
+     "g": {
+      "pomaga": [
+       "krótki temat wiadomości",
+       "„dzięki, już wiem”",
+       "pytanie zadane jeden raz"
+      ],
+      "przeszkadza": [
+       "PISANIE WIELKIMI LITERAMI",
+       "dwadzieścia naklejek pod rząd",
+       "żart z czyjegoś wyglądu"
+      ]
+     },
+     "ask": [
+      "pomaga"
+     ]
+    },
+    {
+     "k": "tree",
+     "t": [
+      "Czy na zdjęciu jest ktoś poza tobą?",
+      "Czy ta osoba się zgodziła?",
+      "Czy to twoje zdjęcie?"
+     ],
+     "i": [
+      "możesz wstawić",
+      "najpierw zapytaj",
+      "wstawiaj śmiało",
+      "sprawdź licencję i podpisz autora"
+     ]
+    }
+   ]
+  }
+ },
+ "p": {
+  "pld-skrypt": {
+   "t": "Skrypt z bloków",
+   "b": "",
+   "p": [
+    [
+     "ev",
+     "zdarzenie",
+     "od niego skrypt rusza",
+     "<path d='M60,30q30,-20 60,0h170v30H60Z' fill='#ffd34d' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><text x='175' y='46' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>kiedy kliknięto zieloną flagę</text>",
+     318,
+     42
+    ],
+    [
+     "va",
+     "zerowanie",
+     "ustawia licznik na 0 przed grą",
+     "<rect x='60' y='60' width='230' height='30' rx='3' fill='#ff9a3d' stroke='#2b3a33' stroke-width='2.2'/><text x='175.0' y='76.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>ustaw punkty na 0</text>",
+     318,
+     75
+    ],
+    [
+     "bo",
+     "pętla",
+     "obejmuje bloki, które się powtarzają",
+     "<path d='M60,90H290V120H78V188H290V206H60Z' fill='#ffb84d' stroke='#2b3a33' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' /><text x='150' y='106' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>powtórz 5 razy</text>",
+     34,
+     150
+    ],
+    [
+     "co",
+     "wnętrze pętli",
+     "wykonuje się pięć razy",
+     "<rect x='78' y='120' width='212' height='34' rx='3' fill='#6aa9ee' stroke='#2b3a33' stroke-width='2.2'/><text x='184.0' y='138.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>przesuń o 40 kroków</text><rect x='78' y='154' width='212' height='34' rx='3' fill='#ff9a3d' stroke='#2b3a33' stroke-width='2.2'/><text x='184.0' y='172.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>zmień punkty o 2</text>",
+     320,
+     154
+    ],
+    [
+     "fi",
+     "po pętli",
+     "wykonuje się raz, na końcu",
+     "<rect x='60' y='206' width='230' height='28' rx='3' fill='#b58ae6' stroke='#2b3a33' stroke-width='2.2'/><text x='175.0' y='221.0' font-size='14' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>powiedz punkty</text>",
+     318,
+     220
+    ]
+   ]
+  },
+  "pld-slajd": {
+   "t": "Czytelny slajd",
+   "b": "<rect x='20' y='14' width='320' height='196' rx='4' fill='#fdfcf7' stroke='#2b3a33' stroke-width='2.6'/>",
+   "p": [
+    [
+     "ba",
+     "tytuł",
+     "jedna myśl na slajd",
+     "<text x='134' y='40' font-size='19' font-weight='700' fill='#1f4e79' text-anchor='middle' dominant-baseline='central'>Ibis wraca do domu</text>",
+     280,
+     40
+    ],
+    [
+     "ma",
+     "krótkie hasła",
+     "resztę mówisz sam",
+     "<ellipse cx='42' cy='82' rx='3.6' ry='3.6' fill='#c0392b' stroke='#2b3a33' stroke-width='0'/><text x='112' y='82' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>ciepłe skały</text><ellipse cx='42' cy='112' rx='3.6' ry='3.6' fill='#c0392b' stroke='#2b3a33' stroke-width='0'/><text x='110' y='112' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>zagięty dziób</text><ellipse cx='42' cy='142' rx='3.6' ry='3.6' fill='#c0392b' stroke='#2b3a33' stroke-width='0'/><text x='122' y='142' font-size='15' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>żyje w koloniach</text>",
+     118,
+     60
+    ],
+    [
+     "go",
+     "obraz",
+     "pokazuje to, o czym mowa",
+     "<rect x='218' y='66' width='104' height='84' rx='4' fill='#dfeef5' stroke='#2b3a33' stroke-width='2'/><path d='M240,132q10,-34 36,-32q22,2 18,20q-4,16 -30,14Z' fill='#2b3a33' stroke='#2b3a33' stroke-width='1' stroke-linejoin='round' stroke-linecap='round' /><path d='M246,108q-6,-18 6,-22q8,-2 10,4' fill='none' stroke='#8c3b2e' stroke-width='6' stroke-linejoin='round' stroke-linecap='round' /><path d='M262,90q14,2 18,14' fill='none' stroke='#c0392b' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><path d='M262,134v12M272,134v12' fill='none' stroke='#c0392b' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' />",
+     270,
+     160
+    ],
+    [
+     "ka",
+     "źródło",
+     "autor i licencja zdjęcia",
+     "<text x='272' y='178' font-size='11' font-weight='700' fill='#6b7a84' text-anchor='middle' dominant-baseline='central'>fot. E. Lis, CC BY</text>",
+     290,
+     194
+    ],
+    [
+     "bo",
+     "puste miejsce",
+     "oko odpoczywa",
+     "<rect x='34' y='164' width='150' height='34' rx='0' fill='#fdfcf7' stroke='#2b3a33' stroke-width='0'/><ellipse cx='110' cy='180' rx='74' ry='17' fill='transparent'/>",
+     110,
+     182
+    ],
+    [
+     "nu",
+     "numer slajdu",
+     "ułatwia zadawanie pytań",
+     "<text x='326' y='222' font-size='14' font-weight='700' fill='#6b7a84' text-anchor='middle' dominant-baseline='central'>3</text><ellipse cx='326' cy='222' rx='12' ry='10' fill='transparent'/>",
+     262,
+     226
+    ]
+   ]
+  },
+  "pld-dokument": {
+   "t": "Dobrze ułożony dokument",
+   "b": "<rect x='64' y='6' width='232' height='230' rx='3' fill='#fff' stroke='#2b3a33' stroke-width='2.6'/>",
+   "p": [
+    [
+     "na",
+     "nagłówek",
+     "większy i wyróżniony stylem",
+     "<text x='156' y='26' font-size='18' font-weight='700' fill='#1d4e89' text-anchor='middle' dominant-baseline='central'>Zielona szkoła</text><ellipse cx='150' cy='26' rx='70' ry='11' fill='transparent'/>",
+     36,
+     26
+    ],
+    [
+     "ak",
+     "akapit",
+     "kończy się klawiszem Enter",
+     "<path d='M78,46h202M78,56h202M78,66h120' fill='none' stroke='#9aa7af' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />",
+     32,
+     58
+    ],
+    [
+     "li",
+     "lista",
+     "punkty zamiast długiego zdania",
+     "<ellipse cx='86' cy='86' rx='2.6' ry='2.6' fill='#2b3a33' stroke='#2b3a33' stroke-width='0'/><path d='M96,86h70' fill='none' stroke='#9aa7af' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='86' cy='100' rx='2.6' ry='2.6' fill='#2b3a33' stroke='#2b3a33' stroke-width='0'/><path d='M96,100h52' fill='none' stroke='#9aa7af' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='86' cy='114' rx='2.6' ry='2.6' fill='#2b3a33' stroke='#2b3a33' stroke-width='0'/><path d='M96,114h62' fill='none' stroke='#9aa7af' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />",
+     34,
+     100
+    ],
+    [
+     "ob",
+     "obraz",
+     "wstawiony z opisem i źródłem",
+     "<rect x='200' y='78' width='80' height='48' rx='0' fill='#dbe9f3' stroke='#2b3a33' stroke-width='1.8'/><path d='M204,122l22,-28l16,18l12,-12l22,22Z' fill='#6aa873' stroke='#2b3a33' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round' /><ellipse cx='264' cy='90' rx='6' ry='6' fill='#f4c95a' stroke='#2b3a33' stroke-width='1.4'/>",
+     326,
+     102
+    ],
+    [
+     "wi",
+     "wiersz tabeli",
+     "biegnie w poziomie",
+     "<rect x='78' y='176' width='202' height='18' rx='0' fill='#ffe9a8' stroke='#2b3a33' stroke-width='1.6'/><text x='110' y='186' font-size='11' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>wtorek</text><text x='178' y='186' font-size='11' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>jaskinia</text><text x='246' y='186' font-size='11' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>9:30</text>",
+     305,
+     186
+    ],
+    [
+     "ko",
+     "wiersz nagłówkowy",
+     "mówi, co jest w kolumnach",
+     "<rect x='78' y='156' width='202' height='18' rx='0' fill='#cfe3f7' stroke='#2b3a33' stroke-width='1.6'/><text x='110' y='166' font-size='11' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>dzień</text><text x='178' y='166' font-size='11' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>dokąd</text><text x='246' y='166' font-size='11' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>godzina</text>",
+     130,
+     144
+    ],
+    [
+     "ks",
+     "komórka",
+     "przecięcie wiersza i kolumny",
+     "<rect x='78' y='196' width='202' height='18' rx='0' fill='#fff' stroke='#2b3a33' stroke-width='1.6'/><path d='M144,156v58M212,156v58' fill='none' stroke='#2b3a33' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round' /><rect x='145' y='197' width='66' height='16' rx='0' fill='#bfe6cb' stroke='#2b3a33' stroke-width='1'/><text x='110' y='206' font-size='11' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>środa</text><text x='178' y='206' font-size='11' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>zamek</text><text x='246' y='206' font-size='11' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>10:00</text>",
+     178,
+     226
+    ]
+   ]
+  },
+  "pld-licencje": {
+   "t": "Znaki Creative Commons",
+   "b": "",
+   "p": [
+    [
+     "by",
+     "uznanie autorstwa (BY)",
+     "zawsze podaj autora",
+     "<ellipse cx='60' cy='66' rx='24' ry='24' fill='#fff' stroke='#2b3a33' stroke-width='3.4'/><text x='60' y='67' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>BY</text>",
+     60,
+     108
+    ],
+    [
+     "nc",
+     "użycie niekomercyjne (NC)",
+     "nie wolno na tym zarabiać",
+     "<ellipse cx='180' cy='66' rx='24' ry='24' fill='#fff' stroke='#2b3a33' stroke-width='3.4'/><text x='180' y='67' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>NC</text>",
+     180,
+     108
+    ],
+    [
+     "nd",
+     "bez utworów zależnych (ND)",
+     "nie wolno przerabiać",
+     "<ellipse cx='300' cy='66' rx='24' ry='24' fill='#fff' stroke='#2b3a33' stroke-width='3.4'/><text x='300' y='67' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>ND</text>",
+     300,
+     108
+    ],
+    [
+     "sa",
+     "na tych samych warunkach (SA)",
+     "twoja wersja dostaje tę samą licencję",
+     "<ellipse cx='110' cy='172' rx='24' ry='24' fill='#fff' stroke='#2b3a33' stroke-width='3.4'/><text x='110' y='173' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>SA</text>",
+     110,
+     214
+    ],
+    [
+     "pd",
+     "CC0",
+     "wolno używać bez żadnych warunków",
+     "<ellipse cx='250' cy='172' rx='24' ry='24' fill='#fff' stroke='#2b3a33' stroke-width='3.4'/><text x='250' y='173' font-size='17' font-weight='700' fill='#2b3a33' text-anchor='middle' dominant-baseline='central'>0</text>",
+     250,
+     214
+    ]
+   ]
+  }
+ }
+}
