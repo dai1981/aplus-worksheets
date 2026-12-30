@@ -139,7 +139,7 @@ def pic(a, cap, fig):
     A, B = _sets(); t, base, parts = (B.PIC.get(a[0]) or A.PIC[a[0]]); only = a[1].split(",") if len(a) > 1 else None; s = base + "".join(p[3] for p in parts)
     if a[0][:3] in ("fr_", "es_", "br_", "it_", "mx_", "ar_"):
         import pics_mth_fr, pics_mth_es, pics_mth_br, pics_mth_it, pics_mth_mx, pics_mth_ar; sh = {**pics_mth_ar.SHORT, **pics_mth_mx.SHORT, **pics_mth_it.SHORT, **pics_mth_fr.SHORT, **pics_mth_es.SHORT, **pics_mth_br.SHORT}.get(a[0], {}); parts = [(p[0], sh.get(p[0], p[1])) + tuple(p[2:]) for p in parts]
-    if a[0][:3] in ("fr-", "es-", "br-", "it-", "mx-", "ar-", "id-", "id_", "vn_", "vn-", "tr_", "tr-", "trd", "nl_", "nl-", "nld", "pl-", "pld", "se-", "se_") or a[0][-3:] in ("_br", "_it"): parts = [tuple(p[:4]) + (min(max(p[4], len(p[1]) * 3.7 + 4), 356 - len(p[1]) * 3.7), p[5]) for p in parts]   # keep long French names inside
+    if a[0][:3] in ("fr-", "es-", "br-", "it-", "mx-", "ar-", "id-", "id_", "vn_", "vn-", "tr_", "tr-", "trd", "nl_", "nl-", "nld", "pl-", "pld", "se-", "se_", "sed") or a[0][-3:] in ("_br", "_it"): parts = [tuple(p[:4]) + (min(max(p[4], len(p[1]) * 3.7 + 4), 356 - len(p[1]) * 3.7), p[5]) for p in parts]   # keep long French names inside
     for p in parts:
         if p[1] and (only is None or p[0] in only):
             s += "<text x='%s' y='%s' text-anchor='middle' font-size='13' font-weight='700' fill='#1d2b25' stroke='#fff' stroke-width='3.4' stroke-linejoin='round' style='paint-order:stroke' dominant-baseline='middle'>%s</text>" % (p[4], p[5], p[1].replace("'", "’").replace("esophagus", "oesophagus"))
