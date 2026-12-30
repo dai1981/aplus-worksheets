@@ -135,6 +135,7 @@ import pics_sci_no; pics_sci.PIC.update(pics_sci_no.PIC); pics_sci.WEB.update(pi
 import pics_mth_no; pics_sci.PIC.update(pics_mth_no.PIC)
 import pics_sci_dk; pics_sci.PIC.update(pics_sci_dk.PIC); pics_sci.WEB.update(pics_sci_dk.WEB); pics_sci.CV.update(pics_sci_dk.CV)
 import pics_mth_dk; pics_sci.PIC.update(pics_mth_dk.PIC)
+import pics_mth_ch; pics_sci.PIC.update(pics_mth_ch.PIC)
 pics_sci.PIC.update(pics_sci_ph.PIC); pics_sci.WEB.update(pics_sci_ph.WEB); pics_sci.CV.update(pics_sci_ph.CV); pics_sci.PIC.update(pics_mth_ph.PIC); pics_sci.CV.update(pics_mth_ph.CV)
 pics_sci.PIC.update(pics_sci_za.PIC); pics_sci.WEB.update(pics_sci_za.WEB); pics_sci.CV.update(pics_sci_za.CV); pics_sci.IC.update(pics_sci_za.IC)
 pics_sci.PIC.update(pics_mth_in.PIC)
@@ -317,6 +318,12 @@ def words_of(js):
             K[("s:" if t == "B" else "") + n] = (c, pre | set(re.findall(r'"(\w+_)"\+', seg)) | {"hi_" + n})
         common |= keys(s[:P[0][0]])[0]
     return common, K
+_CH = {"sep": 1000, "th": "’"}
+PACK[("ch", "mathematik")] = ("de-ch-mth", ["fig-set", "fig-cs"], dict(_CH, grp="uk", num="de-ch", cur="chf", csuf="Rp.", x10=1))
+PACK[("ch", "science")] = ("de-ch-sci", ["fig-set", "fig-sci"], dict(_CH, grp="de", cur="Fr."))
+PACK[("ch", "informatik")] = ("de-ch-cs", ["fig-set", "fig-cs"], dict(_CH, grp="de", cur="Fr.", fn=PACK[("de", "informatik")][2]["fn"], gw=PACK[("de", "informatik")][2]["gw"], vn=PACK[("de", "informatik")][2]["vn"]))
+
+
 def build(dump, parse_words):
     done = set(json.load(open(os.path.join(ROOT, "site/worksheets/inc/solved-trial.json")))["on"]) | set(json.load(open(os.path.join(ROOT, "site/worksheets/inc/solved-trial.json")))["off"])
     os.makedirs(OUT + "/p", exist_ok=True); langs = {}
@@ -354,6 +361,7 @@ def build(dump, parse_words):
                 if y["lab"].split(":")[0] == "tree" and not any(d["k"] == "tree" for d in y["d"]): BAD.append("%s/%s/%s: no tree for the lab" % (cc, g, k))
                 if y["lab"].split(":")[0] == "trace" and not any(q[:3] == "cd:" for q in y["q"]): BAD.append("%s/%s/%s: no code for the lab" % (cc, g, k))
                 if not y["q"]: BAD.append("%s/%s/%s: no question" % (cc, g, k))
+            if cc == "ch": import swiss; x["p"] = {k: y if k[0] == "#" else swiss.deep(y, ("d",)) for k, y in x["p"].items()}
             dump("%s/p/%s-%s-%s.json" % (OUT, cc, subj, g), {"w": lang, "js": js, "o": o, "u": x["u"], "p": x["p"]})
         allu = {os.path.relpath(p, os.path.join(ROOT, "content", cc, subj))[:-5] for p in glob.glob(os.path.join(ROOT, "content", cc, subj, "*/*.json"))}
         rest = sorted(a for a in allu if a.split("/")[1] not in G.get(a.split("/")[0], {"u": {}})["u"] and "%s/%s/%s" % (cc, subj, a) not in done)

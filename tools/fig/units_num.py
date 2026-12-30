@@ -26,6 +26,7 @@ CC = {"us": {"lang": "en", "subject": "math", "o": {}}, "uk": {"lang": "en-gb", 
       "nl": {"lang": "nl", "subject": "rekenen", "o": {"cur": "eur", "csuf": "c", "epre": 1, "x10": 1, "sep": 10000, "th": ".\u2060", "dec": ",", "tsep": ".\u2060", "h24": 1}},
       "pl": {"lang": "pl", "subject": "matematyka", "o": {"cur": "pln", "csuf": "gr", "x10": 1, "sep": 10000, "th": "\u00a0", "dec": ",", "h24": 1}},
       "se": {"lang": "sv", "subject": "matematik", "o": {"cur": "sek", "csuf": "öre", "x10": 1, "mil": 1, "sep": 1000, "th": "\u00a0", "dec": ",", "tsep": ".\u2060", "h24": 1}},
+      "ch": {"lang": "de-ch", "subject": "mathematik", "o": {"cur": "chf", "csuf": "Rp.", "x10": 1, "sep": 1000, "th": "’"}},
       "dk": {"lang": "da", "subject": "matematik", "o": {"cur": "dkk", "csuf": "øre", "x10": 1, "sep": 1000, "th": ".\u2060", "dec": ",", "tsep": ".\u2060", "h24": 1}},
       "no": {"lang": "nb", "subject": "matematikk", "o": {"cur": "nok", "csuf": "øre", "x10": 1, "mil": 1, "sep": 1000, "th": "\u00a0", "dec": ",", "tsep": ".\u2060", "h24": 1}},
       "br": {"lang": "pt", "subject": "matematica", "o": {"cur": "brl", "sep": 1000, "th": ".\u2060", "dec": ","}}}      # 1.000: the word joiner keeps loc() from reading the dot as a decimal point
@@ -4234,3 +4235,163 @@ maengdelaere|venn|
 kombinatorik|arr:mul|array=mul
 talfolger|nl:seq nl:seq:geo expo|graph=exp
 """
+UNITS["ch"] = """
+[kindergarten]
+zahlen-bis-10|frame:show:10 nl:int:10|ten=fr10
+zaehlen-bis-20|frame:show:20 nl:int:20|ten=fr10
+mengen-vergleichen|nl:cmp:10 bar:more:20|line=add20
+zahlen-zerlegen|bond frame:make10|bond
+dazuzaehlen-bis-10|frame:add:10 nl:add:20|ten=fr10
+wegnehmen-bis-10|frame:sub:10 nl:cmp:10|ten=fr10
+muster|pat:2 pat:3|
+tagesablauf-und-uhr|clock:h|clock=read
+sortieren-und-zaehlen|data:tally|
+[klasse-1]
+zahlen-bis-10|frame:show:10 nl:int:10 nl:cmp:10|ten=fr10
+zahlen-bis-20|frame:show:20 ten:teen nl:int:20|ten=fr10
+zahlen-vergleichen|nl:cmp:20 nl:near:20|line=add20
+zerlegen-und-ergaenzen|bond frame:make10|bond
+plus-bis-10|frame:add:10 bond|ten=fr10
+minus-bis-10|frame:sub:10 bond|ten=fr10
+plus-und-minus-bis-20|nl:add:20 frame:show:20|line=add20
+plus-und-minus-ueber-die-10|frame:over:20 frame:back:20 nl:add:20|ten=fr10
+verdoppeln-und-halbieren|frame:dbl:20 frame:half:20|ten=fr10
+rechengeschichten-und-sachaufgaben|bar:more:20 bar:fewer:20 nl:add:20|bar=cmp
+geld|money:k1 money:e|
+laengen-vergleichen-und-messen|conv:mm:w|
+uhrzeit-und-tagesablauf|clock:h clock:half|clock=read
+muster-und-zahlenfolgen|pat:2 pat:3 nl:hop:lo|line=hop
+strichlisten-und-tabellen|data:tally data:bar:1|
+[klasse-2]
+zahlen-bis-100|ten:2 ten:ex nl:int:100|ten=b10
+zahlen-vergleichen-und-ordnen|nl:cmp:100 nl:near:100 nl:int:100|line=add100
+plus-und-minus-bis-20|frame:over:20 frame:back:20 frame:dbl:20 frame:half:20|ten=fr10
+plus-bis-100|nl:add:100:p ten:2 nl:more:10|line=add100
+minus-bis-100|nl:add:100:m nl:more:10|line=add100
+ergaenzen-bis-100|bar:rest bal:eq|bar=cmp
+multiplizieren-verstehen|arr:add arr:mul:lo|array=mul
+einmaleins-mit-2-5-und-10|nl:hop:lo arr:add|line=hop
+kleines-einmaleins|arr:mul nl:hop|array=mul
+geteilt-aufteilen-und-verteilen|arr:div:lo arr:div|array=mul
+sachaufgaben|bar:more bar:fewer bar:rest|bar=cmp
+geld|money:mid money:big money:change|
+laengen|conv:mm:r conv:cm:w|units=cm
+uhrzeit|clock:half clock:q clock:five|clock=read
+zahlenmauern-und-muster|bond nl:seq|bond
+strichlisten-und-diagramme|data:tally data:bar:1 data:pic|
+[klasse-3]
+zahlen-bis-1000|ten:3 nl:int:1000 disc:3|ten=b10
+zahlen-vergleichen-und-ordnen|nl:cmp:1000 nl:near:1000|line=round
+runden-und-ueberschlagen|nl:round:10s nl:round:100s|line=round
+plus-und-minus-bis-1000|nl:add:1000 nl:more:100|disc=three
+schriftliche-addition|disc:3:ren disc:3|disc=three
+schriftliche-subtraktion|bar:fewer:1000 disc:3:ren|disc=three
+einmaleins|arr:mul arr:div nl:hop|array=mul
+multiplizieren-und-dividieren|arr:mul arr:div|array=big
+dividieren-mit-rest|nl:hop arr:fac|array=mul
+sachaufgaben|bar:times bar:rest:1000 bar:more:1000|bar
+geld|money:big money:change|
+laengen|conv:km+cm+mm:e conv:cm+mm:r|units=km,cm,mm
+gewichte|conv:kg conv:kg:r|units=kg
+uhrzeit-und-zeitspannen|clock:five clock:24 clock:el|clock
+zahlenfolgen-und-muster|nl:seq nl:hop:any bond|line=hop
+diagramme-und-tabellen|data:tally data:bar:1 data:bar:2|
+wahrscheinlichkeit|nl:likely:3 nl:likely:w|chance
+[klasse-4]
+zahlen-bis-1-million|disc:4 nl:int:1000 shift:mul:w|disc=four
+runden-und-ueberschlagen|nl:round:1000 nl:round:10000 nl:round:100|line=round
+schriftlich-addieren-und-subtrahieren|disc:4:ren bar:fewer:1000|disc=four
+schriftliche-multiplikation|shift:mul:w arr:mul|array=big
+schriftliche-division|arr:div nl:hop|array=mul
+brueche-im-alltag|shade:part:mid shade:part nl:ofn|frac=one
+sachaufgaben|bar:times bar:rest:1000 clock:el|bar
+laengen-in-dezimalschreibweise|conv:km+cm+mm shift:convS+convB:len|units=km,cm,mm
+gewichte-und-tonnen|conv:kg shift:convS+convB:kg|units=kg
+rauminhalte|conv:L shift:convS+convB:L|units=L
+rechnen-mit-geld|money:change money:big|
+zeit-und-kalender|clock:el clock:24 conv:h|clock=dur
+massstab|ratio:scale conv:map|ratio=line
+daten-und-diagramme|data:bar:2 data:bar|
+kombinatorik-und-wahrscheinlichkeit|nl:likely:w shade:prob|chance
+[klasse-5]
+natuerliche-zahlen-und-stellenwerte|disc:5 shift:mul:w nl:cmp:1000|disc=four
+runden-und-schaetzen|nl:round:1000 nl:round:100 nl:round:10000|line=round
+addieren-und-subtrahieren|nl:add:1000 bar:rest:1000 bar:fewer:1000|bar=cmp
+multiplizieren-und-dividieren|arr:mul arr:div shift:mul+div:w|array=big
+teiler-vielfache-und-primzahlen|arr:fac nl:lcm nl:hop|array=mul
+brueche-und-anteile|shade:part shade:eq nl:ofn|frac=one,cmp
+muster-terme-und-variablen|nl:nth nl:seq|line=hop
+laengen-massen-und-zeit|conv:km+cm+mm+kg shift:convS+convB conv:h|units=km,cm,mm,kg,h
+koordinatensystem|q1:pt q1:slide|q1
+haeufigkeiten-und-diagramme|data:mean data:median data:bar|data=mean
+[klasse-6]
+brueche-erweitern-und-kuerzen|shade:eq shade:part|frac=cmp
+brueche-vergleichen-und-ordnen|nl:frac shade:eq|frac=cmp
+gemischte-zahlen|nl:mixed shade:mulw|frac=one
+brueche-addieren-und-subtrahieren|shade:add shade:sub shade:addu shade:subu|frac=add
+dezimalzahlen-und-stellenwerte|nl:dec nl:dec:2 nl:roundd:1 nl:roundd:01|disc=dec
+brueche-und-dezimalzahlen|nl:fdp pct:f+d|pct=grid
+dezimalzahlen-addieren-und-subtrahieren|disc:dec nl:dec:2|disc=dec
+dezimalzahlen-multiplizieren-und-dividieren|shift:mul+div|slide
+prozente|pct:p+d+f ratio:pct|pct=grid,of
+zuordnungen-und-dreisatz|ratio:rec ratio:rate|ratio
+sachaufgaben-mit-bruechen-und-dezimalzahlen|bar:frac shade:share|bar=frac
+daten-und-wahrscheinlichkeit|data:mean data:median shade:prob|chance
+[klasse-7]
+negative-zahlen|nl:neg nl:temp nl:opp|line=neg
+rechnen-mit-negativen-zahlen|nl:add:neg nl:subn nl:mulneg nl:opp|line=neg
+potenzen-und-quadratzahlen|arr:sq nl:seq:geo|array=mul
+brueche-multiplizieren|fxf shade:mulw nl:ofn|frac=mul
+brueche-dividieren|shade:divu shade:share|frac=one
+terme-und-gleichungen|bal:one bal:two|bal
+terme-umformen|tiles:exp tiles:fac|tiles=exp
+lineare-gleichungen|bal:both bal:two|bal
+gleichungen-in-sachaufgaben|bal:two bar:times bar:ratio|bar=unit
+prozentrechnung|ratio:pct ratio:whole|pct=of
+proportionale-und-antiproportionale-zuordnungen|rate:prop+dt ratio:rate|ratio=line
+wahrscheinlichkeit|shade:prob shade:prob:pct|chance
+[klasse-8]
+rationale-zahlen|nl:nfrac nl:abs nl:opp|line=neg
+rechnen-mit-rationalen-zahlen|nl:add:neg nl:subn nl:mulneg|line=neg
+potenzen-und-zehnerpotenzen|shift:sci|slide
+quadratwurzeln-und-reelle-zahlen|nl:root nl:irr|
+ausmultiplizieren-und-ausklammern|tiles:exp tiles:fac|tiles=exp
+binomische-formeln|tiles:sq tiles:exp|tiles=sq,exp
+prozentuale-veraenderung|ratio:pct ratio:whole|pct=chg
+zinsrechnung|ratio:pct expo|pct=of,chg
+geradengleichungen-aufstellen|line:si line:par|graph=line
+boxplots-und-kennwerte|data:median data:q1 data:q3|data=dots
+mehrstufige-zufallsexperimente|shade:prob venn:lo|chance
+[klasse-9]
+lineare-gleichungssysteme-grafisch-loesen|sys:show sys|graph=sys
+lineare-gleichungssysteme-rechnerisch-loesen|sys|graph=sys
+gleichungssysteme-in-sachaufgaben|bar:ratio bar:times|graph=sys
+potenzgesetze|shift:sci nl:log|slide
+rechnen-mit-wurzeln|nl:root nl:irr|
+quadratische-funktionen|shiftg:sq|graph=par
+quadratische-gleichungen|tiles:fac tiles:sq|tiles
+vierfeldertafeln|venn|
+[gymnasium-1]
+potenzfunktionen|shiftg:sq+cub+rec|graph=shift
+polynomfunktionen|shiftg:cub+sq|graph=shift
+exponentialfunktionen|expo shiftg:exp|graph=exp
+exponentielles-wachstum-und-zerfall|expo|graph=exp
+logarithmus|nl:log|
+[gymnasium-2]
+bogenmass-und-kreisausschnitt|uc:rad uc:deg|uc
+trigonometrie-am-einheitskreis|uc:val uc:deg|uc
+sinus-und-kosinusfunktion|sine uc:val|graph=sine
+arithmetische-und-geometrische-folgen|nl:seq nl:seq:geo nl:nth|line=hop
+gebrochenrationale-funktionen-und-asymptoten|shiftg:rec|graph=shift
+[gymnasium-3]
+vektoren|vec:tip vec:add+sub|vec
+skalarprodukt-und-winkel|vec:add+sub+scal+neg|vec
+bedingte-wahrscheinlichkeit|venn|
+erwartungswert|shade:prob|chance
+[gymnasium-4]
+ableitung-und-tangente|tan|calc=tan
+kurvendiskussion|shiftg:cub tan|calc=tan
+bestimmtes-integral-und-flaechen|integ|calc=area
+statistische-kennzahlen|data:median data:q1 data:q3|data=dots,norm
+"""
+

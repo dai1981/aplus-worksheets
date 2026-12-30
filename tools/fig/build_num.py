@@ -24,6 +24,7 @@ def parse(lang):
         for c in d: d[c] = {k: [z(x) for x in v] if isinstance(v, list) else z(v) for k, v in d[c].items()}
     if not base: return d
     b = parse(base)
+    if lang[:5] == "de-ch": import swiss; b = swiss.deep(b)
     for s in d:
         for k in d[s]:
             if k not in b.get(s, {}) and not (s == "t" and k[:2] == "u_"): sys.exit("%s [%s] %s: not in %s" % (lang, s, k, base))

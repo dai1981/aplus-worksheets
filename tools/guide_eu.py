@@ -67,7 +67,7 @@ def haus(a, cap, fig):
 
 
 def zerlege(a, cap, fig):
-    L, P = " ".join(a).split(" > "); L = L.replace("-", "−").split(); P = P.split(); s, x = "", 14
+    L, P = " ".join(a).split(" > "); L = L.replace("-", "−").split(); P = P.split(); s, x = "", 14 if len(L) > 1 else 40
     for t in L: w = 14 * len(t) + 8; X = x + w / 2; s += T(X, 34, t, 26, INK); x += w + 8
     xs = [X + (i - (len(P) - 1) / 2) * 50 for i in range(len(P))]
     for i, (p, t) in enumerate(zip(xs, P)): s += ln(X, 44, p, 70, G) + "<circle cx='%g' cy='88' r='18' fill='%s' stroke='%s' stroke-width='2'/>" % (p, "#dceee3" if i else "#fdeccb", INK) + T(p, 95, t, 19, INK)
@@ -210,7 +210,7 @@ WORD = {"de": {"Yes": "Ja", "No": "Nein", "AND": "UND", "OR": "ODER", "NOT": "NI
 
 
 import guide_fr, guide_es, guide_br, guide_it
-WORD["fr"] = guide_fr.WORD; WORD["es"] = guide_es.WORD; WORD["br"] = guide_br.WORD; WORD["it"] = guide_it.WORD; import guide_ar; WORD["ar"] = guide_ar.WORD; import guide_id; WORD["id"] = guide_id.WORD; import guide_vn; WORD["vn"] = guide_vn.WORD; import guide_tr; WORD["tr"] = guide_tr.WORD; import guide_nl; WORD["nl"] = guide_nl.WORD; import guide_pl; WORD["pl"] = guide_pl.WORD; import guide_se; WORD["se"] = guide_se.WORD; import guide_no; WORD["no"] = guide_no.WORD; import guide_dk; WORD["dk"] = guide_dk.WORD
+WORD["fr"] = guide_fr.WORD; WORD["es"] = guide_es.WORD; WORD["br"] = guide_br.WORD; WORD["it"] = guide_it.WORD; import guide_ar; WORD["ar"] = guide_ar.WORD; import guide_id; WORD["id"] = guide_id.WORD; import guide_vn; WORD["vn"] = guide_vn.WORD; import guide_tr; WORD["tr"] = guide_tr.WORD; import guide_nl; WORD["nl"] = guide_nl.WORD; import guide_pl; WORD["pl"] = guide_pl.WORD; import guide_se; WORD["se"] = guide_se.WORD; import guide_no; WORD["no"] = guide_no.WORD; import guide_dk; WORD["dk"] = guide_dk.WORD; import guide_ch; WORD["ch"] = guide_ch.WORD
 _FAM = [{"gr": 1, "zł": 100}, {"mm": 1, "cm": 10, "dm": 100, "m": 1000, "km": 10**6}, {"ct": 1, "€": 100}, {"mg": 1, "g": 1000, "kg": 10**6, "t": 10**9}, {"ml": 1, "cl": 10, "l": 1000, "hl": 10**5}, {"s": 1, "min": 60, "h": 3600}]
 
 
@@ -231,6 +231,7 @@ def _units(x):
 def join(src):
     """12 345 -> 12345, 2,5 -> 2.5, 3 · 4 -> 3 × 4, 12 : 3 -> 12 ÷ 3, so that the sums can be checked (points are (3|4))"""
     def j(x):
+        if "’" in x or "Fr." in x or "Rp." in x: x = re.sub(r"(?<=\d) (Fr|Rp)\.(?= [A-ZÄÖÜ]|$)", lambda m: (" €." if m[1] == "Fr" else " ct."), re.sub(r"(?<=\d)’(?=\d{3})", "", x)); x = re.sub(r"(?<=\d) Fr\.", " €", x); x = re.sub(r"(?<=\d) Rp\.", " ct", x)      # Switzerland
         if " godz." in src: x = re.sub(r"\b\d{1,2}:\d\d\b|\d+ godz\.", "x", x)      # 17:30, 3 godz. (Polish)
         x = re.sub(r"(?<=\d),(?=\d)", ".", _G.sub(lambda m: m.group(0).replace(" ", ""), x)).replace(" · ", " × ")
         x = re.sub(r"(?<=[\d)}]) : (?=[\d({])", " ÷ ", x); x = re.sub(r"(?<=\d) \(dư (\d+)\)", r" R \1", x); x = _units(re.sub(r"(?<=\d) (?:r\.|Rest|rest|y resto|con resto|e resto|sisa) (?=\d)", " R ", x))
@@ -243,11 +244,17 @@ def tidy(h, cc, grade=""):
     if cc == "fr": h = guide_fr.space(h)
     h = h.replace("<span class='ct'>Output</span>", "<span class='ct'>%s</span>" % OUT[cc])
     h = re.sub(r"(?<=>)[^<]+", lambda m: _G.sub(lambda k: k.group(0).replace(" ", "\u00a0"), m.group(0)), h)
-    h = re.sub(r"(?<=>)[^<]+", lambda m: re.sub(r"(?<=\d) (?=(?:°C|%|€|k?m/h|m/s|[ckmdnµ]?m[²³]?|[kmµ]?g|[mc]?l|m?s|min|h|[kM]?[JWNV]|Hz|m?A|Pa|bar|dB|Ω)(?![\w/]))", "\u00a0", m.group(0)), h)   # a number stays with its unit
+    h = re.sub(r"(?<=>)[^<]+", lambda m: re.sub(r"(?<=\d) (?=(?:°C|%|€|Fr\.|Rp\.|k?m/h|m/s|[ckmdnµ]?m[²³]?|[kmµ]?g|[mc]?l|m?s|min|h|[kM]?[JWNV]|Hz|m?A|Pa|bar|dB|Ω)(?![\w/]))", "\u00a0", m.group(0)), h)   # a number stays with its unit
     h = re.sub(r"(<p class='sn-ex-a'>)(?!%s)" % ANS[cc], lambda m: m.group(1) + ANS[cc] + " ", h)
     h = re.sub(r"(?<=>)[^<]+", lambda m: re.sub(r"(?<![\d,.] )(?<![\d,.])(\d{1,4}|\?)[ \u00a0]([+−·:×÷])[ \u00a0](\d{1,4}|\?)[ \u00a0]=[ \u00a0](\d{1,4}|\?)(?!\d)", "\\1\u00a0\\2\u00a0\\3\u00a0=\u00a0\\4", m.group(0)), h)
     w = WORD.get(cc, {}); px = [False]; clk = [False]      # px: a bit pattern (10001) is not the number 10 001
     def f(t):
+        if cc == "ch":      # 4’500, 2.5, 3 × 4 (Gymnasium 3 · 4), 5 Fr., 50 Rp.
+            t = re.sub(r"(?<![\d,.])[1-9]\d{0,2}(?:,\d{3})+(?![\d,])", lambda m: m.group(0).replace(",", "’"), t); t = t.replace(" ÷ ", " : ")
+            if grade[:3] == "gym": t = t.replace("×", "·")
+            if re.fullmatch(r"[+−]?\d{4,}", t) and not re.fullmatch(r"[01]+|0\d+", re.sub(r"^[+−]", "", t).replace("1000", "2")) and (not 1400 < int(t.strip("+−")) < 2100 or px[0] is None and int(t.strip("+−")) % 50 == 0): t = (t[0] if t[0] in "+−" else "") + "{:,}".format(int(t.strip("+−"))).replace(",", "’")
+            t = re.sub(r"^€(\d[\d.]*)$", "\\1\u00a0Fr.", t); t = re.sub(r"^(\d+)c$", "\\1\u00a0Rp.", t)
+            return w.get(t.strip(), t)
         t = re.sub(r"(?<![\d,.])[1-9]\d{0,2}(?:,\d{3})+(?![\d,])", lambda m: m.group(0).replace(",", "") if len(m.group(0)) < 6 and cc not in ("br", "fr", "id", "tr", "dk") else m.group(0).replace(",", "\x01" if cc in ("br", "ar", "id", "tr", "nl", "dk") else "\u00a0"), t)
         if cc in ("ar", "id", "tr", "nl", "dk"): t = re.sub(r"(?<![\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?![\d.])", lambda m: m.group(0).replace(".", "\x03"), t)      # 12.500 is a number with thousands
         if cc in ("id", "tr", "dk"): t = re.sub(r"(?<![\d.,])([012]\d)\.([0-5]\d)(?![\d.])", "\\1\x03\\2", t)      # pukul 08.45
@@ -273,7 +280,7 @@ def tidy(h, cc, grade=""):
         return w.get(t.strip(), t)
     def svg(v):
         clk[0] = "<circle" in v.group(1)      # a clock face
-        px[0] = "picture made of pixels" in v.group(1) or (None if cc in ("br", "id", "tr", "se", "no", "dk") and re.search(r">[1-9]?0?00<|>0</text>", v.group(1)) else False)      # br, None: an axis with 0, so 1500 is a number and not a year
+        px[0] = "picture made of pixels" in v.group(1) or (None if cc in ("br", "id", "tr", "se", "no", "dk", "ch") and re.search(r">[1-9]?0?00<|>0</text>", v.group(1)) else False)      # br, None: an axis with 0, so 1500 is a number and not a year
         x = re.sub(r"(<text[^>]*>)([^<]*)", lambda m: m.group(1) + f(m.group(2)), v.group(1))
         c = re.sub(r"<[^>]+>", "", v.group(2)).replace("'", "’").strip()      # the picture is read out with its caption, in the language of the page
         return re.sub(r"aria-label='[^']*'", lambda m: "aria-label='%s'" % c if c else m.group(0), x, count=1) + "<figcaption>" + v.group(2)
