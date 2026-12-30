@@ -14,6 +14,9 @@ TXT = [(r"\bNIX\b", "DIX"), (r"\ben dansk organisation som driver\b", "et dansk 
        (r"\bMo i Røverierne\b", "Odense, Viborg og Fredericia"), (r"\bfra København til Skagen\b", "fra København til Rom"),
        (r"\bhører (ikke )?(?:for|til) eksempel på\b", r"er \1et eksempel på"), (r"\bhører (ikke )?(?:for|til) eksempler på\b", r"er \1et eksempel på"),
        (r"sedlerne 1–10[. ](\d+) gange", r"sedlerne 1–10 i alt \1 gange"), (r"\bKattegatt\b", "Kattegat")]
+TXT += [(r"mapper og program\b(?!mer)", "mapper og programmer"), (r"\bbrugergrænseflade\b(?! |, der|\.|\?)", "brugergrænseflader"), (r"\bGrafiske brugergrænseflade\b", "Grafiske brugergrænseflader"),
+        (r"kildekode til kan køres program", "kildekode til kørende program"), (r"\bKlasser og objekt\b", "Klasser og objekter"), (r"\bHvilken trofisk niveau", "Hvilket trofisk niveau"),
+        (r"\b(træerne|løvtræerne|træer|[Gg]rantræet) feller\b", r"\1 taber"), (r"\bfeller (træerne|løvtræerne|løvtræer|de)\b", r"taber \1"), (r"\bfeller (blade)", r"taber \1"), (r"er det lyst længe", "er det længe lyst"), (r"\b([Mm])ikrokontroller", r"\1ikrocontroller")]
 TXT = [(re.compile(a), b) for a, b in TXT]
 KEEP = re.compile(r"(<span class='code'>.*?</span>(?!</span>)|<[^>]*>)", re.S)
 
