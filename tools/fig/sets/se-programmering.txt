@@ -1,0 +1,207 @@
+# Programmering (Sverige): åk 7-9 efter Lgr22 (algoritmer och programmering i matematik, digitala system i teknik), gymnasiet efter Gy25 Programmering nivå 1 och 2. Uppgifterna är skrivna för svenska elever.
+[arskurs-7]
+datalogiskt-tankande | rob:turn:3 rob:bug:4 | robot:turns
+ sort Klassen ordnar skolbio. Är det att <b>dela upp problemet</b>? | uppdelning = en grupp tar affischen, en popcornen, en filmen; först salen, sedan tiden, sist biljetterna; Tyra: ljud, Hugo: stolar | inte uppdelning = alla gör allt samtidigt; vi löser det när kvällen kommer; hoppas på det bästa
+ pick Du ritar en karta över pendeltågen. Vad {g}? | måste vara med = stationernas namn; ordningen på stationerna; var man kan byta | -kan du hoppa över = tågens färg; träden längs spåret; exakta kurvor | !måste vara med = Abstraktion: behåll det som resenären behöver
+ fm Ett pärlband följer mönstret blå, vit, röd, vit, grön. Vilken rest får pärla nummer {n} när du delar med 5? | n = 11..58/1 | x = rest; 0; 4; 1; | f = n%5 | k = pärla {n}; mönstret har 5 pärlor | e = {n} delat med 5 ger resten {x}. Rest 1 är blå och rest 0 är grön.
+filer-mappar-och-program | | parts
+ spot sed-mappar
+ sort Vilket program passar? | ordbehandlare = brev till kommunen; labbrapport; manus till klassens film | kalkylblad = insamlade pengar till klassresan; tider på 60 meter; medeltemperatur per månad
+ fm En klass filmar korta klipp på {m} MB styck. Hur många får plats på {g} GB? (1 GB = 1 000 MB) | g = 2,4,8,16 | m = 100,200,250,500 | x = klipp; 0; 160; 1; | f = g*1000/m | k = {g} GB = {g*1000} MB; ett klipp: {m} MB | e = {g*1000} : {m} = {x}.
+ order Från minst till störst. | 1 byte > 1 kB > 1 MB > 1 GB > 1 TB
+hardvara-och-mjukvara | | parts
+ spot sed-pant
+ spot sed-inuti
+ spot sed-dator
+ sort Strömmen går. Vad finns kvar när datorn startar igen? | finns kvar = bilderna på SSD:n; operativsystemet; filen på usb-minnet | är borta = texten du inte hann spara; allt i arbetsminnet; talet processorn höll på med
+natverk-och-internet | pk nw:reach nw:cut | network:send
+ spot sed-hemnat
+ fm Du laddar ner {m} MB med hastigheten {d} Mbit/s. Hur många sekunder tar det? | m = 5,10,25,50,100 | d = 10,20,40,50 | x = sekunder; 0; 80; 1; | f = m*8/d | k = {m} MB = {m*8} Mbit; {d} Mbit/s | e = {m*8} : {d} = {x}. En byte är 8 bitar. | no = m*8%d!=0
+ sort Hur reser datan? | i fiber eller kabel = sjökabeln till Finland; uttaget i datasalen; stadsnätet in i huset | genom luften = wifi på biblioteket; mobilen på skidturen; hörlurar med Bluetooth
+data-i-kalkylblad | sh:cell sh:range sh:max sh:rel | cells
+ spot sed-kalkylblad
+ pick Vilken formel {g}? | fungerar = =SUMMA(B2:B6); =B2*C2; =MEDEL(D2:D9) | -fungerar inte = SUMMA(B2:B6); =B2 gånger C2; =SUMMA B2 till B6
+ fm I B2 står {a} och i C2 står {b}. Vad visar =B2*C2-4? | a = 3..12/1 | b = 3..9/1 | x = resultat; 0; 110; 1; | f = a*b-4 | k = B2 = {a}; C2 = {b} | e = {a} · {b} − 4 = {x}.
+algoritmer-och-programmering | fl cd:py:if cd:py:for vl:rng:py | trace
+ spot sed-flode
+ line Man måste vara minst 120 cm för att åka båten. Vilken rad är <b>fel</b>? => langd = 120 ¶ *if langd > 120: ¶     print("Hoppa i!") ¶ else: ¶     print("Vänta ett år") ! Den som är precis 120 cm får inte åka. Det ska vara >=.
+ sort for eller while? | for: vi vet antalet varv = hälsa på 26 elever; addera regnet för 7 dagar; skriv ut sjuans tabell | while: tills något händer = fråga tills koden är rätt; kasta tills det blir en sexa; spela tills liven är slut
+datatyper-och-variabler | cd:py:seq cd:py:div | trace
+ spot sed-editor
+ pick Vilket värde är av typen {g}? | str = "981 07"; input(); "3" + "4" | int = 17 // 4; len("lussekatt"); int("9") | -float = 9 / 2; 6.0; 0.25
+ line Användaren skriver 6 men skärmen visar 66. Vilken rad ska ändras? => *n = input() ¶ dubbelt = n + n ¶ print(dubbelt) ! input() ger alltid text. Skriv int(input()).
+ fm {p} pepparkakor delas lika mellan {o} personer. Vad är {p} % {o}? | p = 13..48/1 | o = 4..9/1 | x = rest; 0; 8; 1; | f = p%o | k = {p} pepparkakor; {o} personer | e = Var och en får {(p-p%o)/o} och {x} blir över.
+digital-representation | bin:5 bin:8 px:5 px:6:rle | bits
+ spot sed-runor
+ spot sed-pixel
+ order Skriv 13 binärt. | 13 : 2 = 6 rest 1 > 6 : 2 = 3 rest 0 > 3 : 2 = 1 rest 1 > 1 : 2 = 0 rest 1 | !Läs resterna nerifrån: 1101.
+ fm Hur många olika koder kan man göra med {n} bitar? | n = 1..8/1 | x = koder; 0; 260; 1; | f = Math.pow(2,n) | k = {n} bitar; varje bit har 2 lägen | e = 2 upphöjt till {n} är {x}.
+du-och-den-digitala-varlden | | parts
+ spot sed-licenser
+ sort Lägga upp direkt eller fråga först? | fråga först = bild från omklädningsrummet; tränarens telefonnummer; film när någon ramlar | lägg upp = din egen serieteckning; bild på en tom sjö; ditt recept på chokladbollar
+ tree En okänd skriver till dig i ett spel. Vill den ha adress eller bild? | Ska du hålla det hemligt? | Är den otrevlig? | spara skärmbild, blockera, berätta för en vuxen; svara inte och blockera; tysta och anmäl; spela vidare utan att berätta om dig själv
+ pick Den gamla mobilen ska bort. Vad {g}? | är bra för miljön = byta batteriet; lämna den på återvinningscentralen; ge den till någon som behöver | -är dåligt = slänga den i hushållssoporna; gräva ner den; ta isär batteriet själv
+[arskurs-8]
+grafer | nw:route gr:bfs | graph:bfs
+ spot sed-farjor
+ fm {n} lag möter varandra en gång var i en innebandyturnering. Hur många matcher blir det? | n = 3..10/1 | x = matcher; 0; 46; 1; | f = n*(n-1)/2 | k = noder: {n}; varje match är en kant | e = {n} · {n-1} : 2 = {x}.
+ sort Riktade eller oriktade kanter? | riktade = enkelriktade gator; vem som följer vem; vilken sida som länkar till vilken | oriktade = syskon; stigar i skogen; kommuner som gränsar till varandra
+komprimering-och-digitala-medier | px:6:rle px:7:rle | pixels:depth
+ spot sed-vektor
+ fm En bild är {w} gånger {h} pixlar och varje pixel tar {b} byte. Hur stor är filen utan komprimering? (1 kB = 1 000 byte) | w = 100,200,400 | h = 100,200,300 | b = 1,3 | x = storlek (kB); 0; 400; 10; kB | f = w*h*b/1000 | k = {w} gånger {h} pixlar; {b} byte per pixel | e = {w*h} pixlar gånger {b} byte är {w*h*b} byte, alltså {x} kB.
+ sort Får något försvinna? | nej: förlustfri = programmet i en ZIP-fil; skolans logga i PNG; ett avtal | ja: förstörande går bra = semesterbild i JPEG; låt i MP3; film från avslutningen
+logik-och-logiska-grindar | gt:1 gt:2 gt:x tt:g:2 | logic
+ spot sed-halvadderare
+ pick Vilket uttryck är {g} när a = 6? | sant = a > 3 and a < 9; a == 6 or a > 100; not (a == 5) | -falskt = a > 6; a < 9 and a > 6; not (a == 6)
+ sort Vilken grind? | AND = tvättmaskinen: luckan stängd och vatten på; två nycklar till kassaskåpet; hissen: dörr stängd och knapp tryckt | OR = lampan med rörelsevakt eller knapp; larm om fönstret eller dörren öppnas; stoppknapp fram eller bak i bussen
+protokoll-och-ip-adresser | pk nw:route | network:send
+ spot sed-paket
+ spot sed-lager
+ sort Kan det vara en IPv4-adress? | ja = 192.168.0.24; 10.0.0.1; 83.12.7.254 | nej = 192.168.0.300; 10.0.7; 83.12.7.4.9
+ order Du skriver en webbadress. | fråga DNS efter IP-adressen > öppna en TCP-anslutning > skicka GET > ta emot sidan > rita upp den
+data-och-statistik | sh:range sh:max sh:abs | cells
+ fm Tre termometrar visar {a}, {b} och {c} °C. Vad är medelvärdet? | a = 2,5,8,11 | b = 3,6,9 | c = 1,4,7,10 | x = medelvärde; 0; 11; 1; °C | f = (a+b+c)/3 | k = {a}, {b}, {c}; tillsammans {a+b+c} | e = {a+b+c} : 3 = {x}. | no = (a+b+c)%3!=0
+ sort Vilket diagram? | linjediagram = snödjupet i Åre vecka för vecka; en bönas längd dag för dag; pulsen under ett lopp | stapeldiagram = böcker lästa i fyra klasser; höjden på fem fjäll; favoritsporten i åk 8
+ pick Vad {g}? | förstör medelvärdet = åldern 141 i stället för 14; ett mått i fot bland meter; tom ruta räknad som 0 | -spelar ingen roll = byta färg på kolumnen; sortera raderna; skriva enheten i rubriken
+listor-och-ordbocker | ix:py ix:py:neg cd:py:list | list:zero
+ pick Vilken rad {g}? | ändrar listan = fika.append("te"); fika[0] = "bulle"; fika.sort() | -läser bara = len(fika); fika[1]; "te" in fika
+ line Programmet ska skriva ut det sista elementet. Vilken rad kraschar? => sjoar = ["Vänern", "Vättern", "Siljan"] ¶ n = len(sjoar) ¶ *print(sjoar[n]) ! Tre element har index 0, 1 och 2. Det sista är n - 1.
+ sort Lista eller ordbok? | lista = startordningen i loppet; temperaturen dag för dag; låtarna i spellistan | ordbok = telefonnummer till varje namn; pris för varje glassort; svenska ord med engelsk översättning
+funktioner | cd:py:fn cd:py:fn:fl | trace
+ spot sed-funktion
+ line Funktionen ska ge priset efter rabatt, men programmet skriver None. Vilken rad ska ändras? => def rea(pris): ¶ *    print(pris * 0.8) ¶ svar = rea(50) ¶ print(svar) ! Det behövs return. print visar bara talet, det skickas inte tillbaka.
+ sort Parameter eller argument? | parameter = namnet på def-raden; en plats som väntar på ett värde; r i def yta(r): | argument = talet 7 i area(7, 3); det riktiga värdet; skickas med vid anropet
+felsokning | rob:bug:4 cd:py:if cd:py:for | trace
+ pick Vilken kod har ett {g}? | syntaxfel = if x > 3 print(x); print("hej"; for i in range(5) | -annat fel = 10 / 0; medel av 3 tal delat med 2; int("abc")
+ line Programmet ska addera 1 till 5 men svarar 10. Var är felet? => summa = 0 ¶ *for i in range(1, 5): ¶     summa = summa + i ¶ print(summa) ! range stannar före 5. Det ska vara range(1, 6).
+ order Du jagar ett fel. | få felet att hända igen > läs felmeddelandet > skriv ut variablerna > ändra en enda sak > kör igen
+integritet-och-sakra-konton | | parts
+ spot sed-mejl
+ cv sed-losen
+ fm En kod har {n} siffror. Hur många koder är möjliga? | n = 2,3,4 | x = koder; 0; 10000; 10; | f = Math.pow(10,n) | k = {n} siffror; 10 val på varje plats | e = 10 upphöjt till {n} är {x}.
+ sort Personuppgift? | personuppgift = personnummer; hemadress; bild på ett ansikte | inte i sig själv = antal elever i skolan; vädret i Kiruna; formeln för cirkelns area
+[arskurs-9]
+sokning-och-sortering | bs:15 srt:bub:5 srt:sel:5 srt:ins:5 | sorting:bub
+ cv sed-sokkurva
+ order Du letar efter ”älv” i en tjock ordbok. | slå upp mitten > avgör om ordet står före eller efter > glöm den andra halvan > upprepa tills du hittar det
+ sort Går det att använda binärsökning? | ja = SAOL i bokstavsordning; en lista sorterad efter pris; klasslistan efter efternamn | nej = en blandad kortlek; grejerna i ryggsäcken; en lista i den ordning folk kom
+stackar-och-koer | stk:st stk:q | stack
+ spot sed-kolapp
+ sort Stack eller kö? | stack = webbläsarens bakåtknapp; ångra i ritprogrammet; travade stolar | kö = nummerlappar på apoteket; utskrifter på väg till skrivaren; paket i en router
+ fm På en tom stack görs push {a} gånger och sedan pop {b} gånger. Hur många element ligger kvar? | a = 4..12/1 | b = 1..4/1 | x = element; 0; 12; 1; | f = a-b | k = push: {a}; pop: {b} | e = {a} − {b} = {x}.
+trad-och-grafer | bt:in bt:pre gr:bfs | bst:in
+ spot sed-trad
+ order Sätt in 7 i trädet med 8, 3, 10, 1 och 6. | 7 är mindre än 8: åt vänster > 7 är större än 3: åt höger > 7 är större än 6: åt höger > ledig plats, lägg 7 här
+ sort Vad passar bäst? | träd = mapparna i datorn; släktträd; turneringens slutspel | graf med rundvägar = vägnätet i Skåne; vänner i en klass; tunnelbanan
+rekursion | cd:py:rec | trace
+ spot sed-anropsstack
+ line Funktionen slutar aldrig. Vilken rad är fel? => def raketen(n): ¶     if n == 0: ¶         return ¶     print(n) ¶ *    raketen(n) ! Argumentet måste minska: raketen(n - 1). Annars nås aldrig 0.
+ fm Vad är {n}! (n-fakultet)? | n = 1..5/1 | x = värde; 0; 122; 1; | f = [1,1,2,6,24,120][n] | k = n! = n · (n − 1)!; 1! = 1 | e = Multiplicera talen från 1 till {n}: det blir {x}.
+modellering-och-simulering | vl:rnd:py | random
+ spot sed-simulering
+ cv sed-population
+ sort Du simulerar kön till bamba. Vad ska in i modellen? | viktigt = elever per minut; tid per portion; antal köer | kan hoppas över = färgen på brickorna; vad eleverna heter; musiken i högtalaren
+styrning-och-sensorer | fsm:3 cd:py:wh | machine
+ spot sed-robot
+ spot sed-microbit
+ sort Sensor eller ställdon? | sensor = termometern i växthuset; avståndsmätaren; ljuscellen vid dörren | ställdon = vattenpumpen; motorn till persiennen; summern
+ order Lampan vid cykelstället, ett varv i loopen. | mät ljuset > jämför med tröskelvärdet > tänd eller släck > vänta en stund
+parallella-och-distribuerade-berakningar | pa | parallel
+ cv sed-karnor
+ fm En person viker {n} kuvert på {t} min. Nu hjälps {o} personer åt och är lika snabba. Efter hur många minuter är de klara? | n = 60,120 | t = 12,24,36 | o = 2,3,4 | x = minuter; 0; 18; 1; min | f = t/o | k = ensam: {t} min; {o} personer | e = {t} : {o} = {x}.
+ sort Går det att göra samtidigt? | ja = tre personer skalar potatis; lägga filter på hundra bilder; rätta var sitt prov | nej = grädda kakan och sedan glasera den; gjuta grunden och sedan bygga väggen; låsa upp och sedan gå in
+hur-fungerar-internet | nw:route nw:reach pk | network:cut
+ spot sed-resan
+ spot sed-webbadress
+ sort Internet eller en tjänst på internet? | själva nätet = fiberkablar; routrar; IP-adresser | tjänst = webben; e-post; videosamtal
+kallkritik-och-falska-nyheter | | parts
+ spot sed-inlagg
+ cv sed-rykte
+ order Du ser en rubrik som gör dig arg. | stanna upp > kolla vem som skrivit och när > sök efter andra källor > sök på bilden baklänges > bestäm om du ska dela
+ pick Vad {g}? | väcker misstankar = ”medierna tiger om det här”; datum och avsändare saknas; en bokstav fel i webbadressen | -ökar förtroendet = länk till undersökningen; journalistens namn; en rättelse av ett tidigare fel
+[programmering-1]
+datatyper-och-operatorer | cd:py:seq cd:py:div tt:g:2 | trace
+ order Räkna ut 20 - 2 * 3 ** 2 i rätt ordning. | 3 ** 2 = 9 > 2 * 9 = 18 > 20 - 18 = 2
+ pick Vilket uttryck ger {g}? | en float = 8 / 2; 3 * 1.0; float("7") | ett heltal = 9 // 2; 9 % 2; len("Umeå") | -en bool = 3 < 5; not True; "a" in "ask"
+ fm {s} sekunder ska skrivas som minuter och sekunder. Vad är {s} // 60? | s = 75,130,200,245,310,425,500 | x = minuter; 0; 9; 1; | f = Math.floor(s/60) | k = {s} sekunder; 60 på en minut | e = 60 går {x} hela gånger i {s}. Resten är {s-60*Math.floor(s/60)} sekunder.
+kontrollstrukturer | fl cd:py:if cd:py:wh cd:py:nest | trace
+ spot sed-flode
+ line Elpriset ska ge tre nivåer, men ”dyrt” visas aldrig. Vilken rad står på fel plats? => if pris > 50: ¶     print("normalt") ¶ *elif pris > 200: ¶     print("dyrt") ¶ else: ¶     print("billigt") ! 250 är redan större än 50. Testa det största först.
+ fm Yttre loopen går {a} varv, den inre {b} varv varje gång. Hur många gånger körs det inre blocket? | a = 2..9/1 | b = 2..9/1 | x = gånger; 0; 82; 1; | f = a*b | k = yttre: {a}; inre: {b} | e = {a} · {b} = {x}.
+funktioner-och-rackvidd | cd:py:fn cd:py:fn:fl | trace
+ spot sed-rackvidd
+ line Programmet ska skriva 1 men skriver 0. Vilken rad saknar något? => antal = 0 ¶ def klick(): ¶ *    antal = 1 ¶ klick() ¶ print(antal) ! Raden skapar en ny lokal variabel. Skriv global antal före, eller hellre: returnera värdet.
+ sort Vad är bäst för den som ska läsa koden om ett år? | tydligt = def moms(pris):; ett uppdrag per funktion; return i stället för global | rörigt = def x2(a, b, c, d, e):; en funktion på 200 rader; variabler som ändras överallt
+klasser-och-objekt | | parts
+ spot sed-klasser - pi,sb,ov
+ sort Attribut eller metod i klassen Buss? | attribut = linjenummer; antal_platser; avgangstid | metod = stig_pa(); oppna_dorrar(); kor()
+ line print(k.saldo) ger AttributeError. Vilken rad är fel? => class Konto: ¶     def __init__(self, saldo): ¶ *        saldo = saldo ¶ k = Konto(100) ! Värdet måste sparas i objektet: self.saldo = saldo.
+ order Vad händer på raden k = Kajak("Ebba", 2)? | ett nytt objekt skapas > __init__ körs > attributen får sina värden > k pekar på objektet
+listor-strangar-och-ordbocker | ix:py:neg ix:py:sl ix:2d cd:py:list | list:slice
+ pick Vad {g}? | går att ändra på plats = en lista; en ordbok; en tvådimensionell lista | -går inte att ändra på plats = en sträng; en tupel; ett heltal
+ fm Ett ord har {n} bokstäver. Hur många bokstäver har s[{a}:{b}]? | n = 10,12,15 | a = 1..4/1 | b = 6..9/1 | x = bokstäver; 0; 9; 1; | f = b-a | k = från index {a}; till precis före {b} | e = {b} − {a} = {x}.
+ line Ordet ska börja med stor bokstav, men programmet kraschar. Var? => ort = "malmö" ¶ *ort[0] = "M" ¶ print(ort) ! En sträng går inte att ändra på plats. Skriv ort = "M" + ort[1:].
+sok-och-sorteringsalgoritmer | bs:15 srt:bub:5 srt:ins:5 srt:sel:5 | search:grow
+ cv sed-sortkurva
+ fm En sortering är O(n²) och tar {t} s. Ungefär hur lång tid tar den med {g} gånger så många element? | t = 1..4/1 | g = 2..5/1 | x = sekunder; 0; 102; 1; s | f = t*g*g | k = {t} s; {g} gånger fler element ger {g*g} gånger mer arbete | e = {t} · {g*g} = {x}.
+ order Från långsammast växande till snabbast. | O(1) > O(log n) > O(n) > O(n log n) > O(n²)
+rekursion | cd:py:rec | trace
+ spot sed-anropsstack
+ order Räkna ut s(472), siffersumman. | s(472) = 2 + s(47) > s(47) = 7 + s(4) > s(4) = 4 (basfall) > 7 + 4 = 11 > 2 + 11 = 13
+ sort Når funktionen sitt basfall? | ja = f(n - 1) med stopp vid n == 0; f(n // 2) med stopp vid n <= 1; f(t[1:]) med stopp vid tom lista | nej = f(n + 1) med stopp vid n == 0; f(n) med stopp vid n == 0; f(n - 2) från 5 med stopp vid n == 0
+datastrukturer | stk:st stk:q bt:in bt:add | bst:in
+ spot sed-lankad
+ spot sed-kolapp
+ pick Vilken uppgift {g}? | löser en stack bäst = ångra senaste ändringen; kontrollera att parenteser stämmer; vända på ett ord | -löser en kö bäst = turordning i en telefonkö; skicka mejl i tur och ordning; bredden-först-sökning
+undantagshantering-och-felsokning | cd:py:seq cd:py:list | trace
+ spot sed-tryexcept
+ sort Vilket undantag? | ValueError = int("tolv"); float("3,5"); int("") | IndexError = t[9] i en lista med 4 element; t[0] i en tom lista; ordet[5] när ordet är "hej"
+ order Felsök med en brytpunkt. | sätt en brytpunkt före felet > kör till brytpunkten > läs av variablerna > gå en rad framåt > jämför med det du väntade dig
+fran-kallkod-till-program | lmc:in | lmc
+ spot sed-kedja
+ sort Upptäcks felet före eller under körningen? | före = ett kolon saknas efter if; en parentes stängs inte; ett citattecken fattas | under = division med noll; filen som ska läsas finns inte; index utanför listan
+ pick Vad {g}? | hör till körtidsmiljön = Pythontolken; biblioteken programmet använder; den virtuella maskinen | -hör inte dit = källkodens kommentarer; färgerna i editorn; programmerarens anteckningar
+grafiska-anvandargranssnitt | | parts
+ spot sed-fonster
+ order Användaren klickar på knappen. | händelsen uppstår > händelseloopen tar emot den > rätt händelsehanterare körs > etiketten uppdateras > loopen väntar igen
+ sort Lätt eller svårt att använda? | hjälper = ”Skriv datum som 2027-03-14”; knappen heter Spara; ångra finns | stjälper = ”Fel 0x43”; knappen heter OK2; grå text på vit botten
+ tree Är knappen tillräckligt stor för ett finger? | Går det att förstå utan färg? | Kan den flyttas ner mot tummen? | testa med användare; lägg till text eller symbol; gör den större och flytta den; gör den större
+[programmering-2]
+arv-och-polymorfism | | parts
+ spot sed-klasser
+ sort Är det arv eller komposition? | arv: är en = Elcykel – Fordon; Sparkonto – Konto; Triangel – Figur | komposition: har en = Bil – Motor; Skola – Klassrum; Beställning – Adress
+ line Elbilen får inget regnummer. Vilken rad saknas eller är fel? => class Elbil(Bil): ¶     def __init__(self, reg, kwh): ¶ *        self.kwh = kwh ¶ e = Elbil("ABC123", 60) ! Superklassens konstruktor körs inte av sig själv. Lägg till super().__init__(reg).
+ order Python letar efter metoden ljud() för ett objekt av klassen Tax(Hund(Djur)). | Tax > Hund > Djur > object > AttributeError
+rekursion | cd:py:rec | trace
+ fm Tornen i Hanoi med {n} skivor. Hur många flyttningar behövs? | n = 1..7/1 | x = flyttningar; 0; 130; 1; | f = Math.pow(2,n)-1 | k = skivor: {n}; T(n) = 2 · T(n − 1) + 1 | e = 2 upphöjt till {n} minus 1 är {x}.
+ order Euklides algoritm rekursivt: sgd(84, 30). | sgd(84, 30) > sgd(30, 24) > sgd(24, 6) > sgd(6, 0) = 6
+ sort Rekursion eller loop? | rekursion passar = gå igenom mappar i mappar; samsortera; rita ett fraktalträd | en loop räcker = addera talen i en lista; räkna ner från 10; fråga tre gånger
+effektiva-sorteringsalgoritmer | srt:ins:5 | sorting:sel
+ spot sed-samsort
+ cv sed-sortkurva
+ order Slå ihop [2, 7] och [3, 5]. | ta 2 > ta 3 > ta 5 > lägg till 7
+ sort Merge sort eller quicksort? | merge sort = delar alltid på mitten; behöver en extra lista; alltid O(n log n) | quicksort = väljer en pivot; mindre tal till vänster; kan i värsta fall bli O(n²)
+lankade-listor-och-hashtabeller | hash:5 hash:7 | parts
+ spot sed-lankad
+ spot sed-hash
+ sort Vilken struktur är snabbast på det här? | hashtabell = finns medlemsnumret?; slå upp priset på en vara; räkna hur ofta varje ord förekommer | länkad lista = lägga till först hela tiden; ta bort noden du står på; skjuta in mellan två noder
+ fm h(x) = x mod {m}. Var hamnar nyckeln {a}? | m = 7,11,13 | a = 24,38,45,59,72,86,97 | x = index; 0; 12; 1; | f = a%m | k = nyckel {a}; {m} platser | e = {a} delat med {m} ger resten {x}.
+trad-och-grafer | nw:route gr:bfs gr:dfs bt:pre bt:post | graph:dfs
+ spot sed-farjor
+ order Dijkstra från A med kanterna A–B 4, A–C 1, C–B 2, B–D 5. | A: 0 klar > C: 1 klar > B: 3 klar > D: 8 klar
+ sort Bredden först eller djupet först? | bredden först = minsta antal byten på resan; vänner på två stegs avstånd; färst drag i ett spel | djupet först = ta sig ur en labyrint; gå igenom alla undermappar; prova en väg till slutet
+filer-och-databaser | db:sql:1 db:sql:and db:sql:or | parts
+ spot sed-tabeller
+ line Loggen ska växa rad för rad, men innehåller bara den senaste. Vilken rad är fel? => rad = "14:02;21,5" ¶ *with open("logg.csv", "w") as f: ¶     f.write(rad) ! Läget w skriver över allt. Använd a för att lägga till.
+ sort Bra primärnyckel? | ja = ordernummer; ISBN; ett eget löpnummer | nej = förnamn; postort; födelseår
+ order Delarna i en SQL-fråga. | SELECT > FROM > JOIN … ON > WHERE > ORDER BY
+testning-och-versionshantering | | parts
+ spot sed-git
+ pick Betyget är giltigt för 1–10 poäng. Vilka testvärden {g}? | ligger på gränsen = 0; 1; 10; 11 | -ligger mitt i = 4; 5; 7 | !ligger på gränsen = Fel gömmer sig oftast precis vid och strax utanför gränserna
+ order En ändring i Git. | skapa en gren > ändra koden > kör testerna > gör en commit > slå ihop med huvudgrenen
+ line Testet ska godkänna hel procent från 0 till 100. Vilken rad är fel? => def giltig(p): ¶     if p < 0: ¶         return False ¶ *    return p < 100 ! 100 är också giltigt: return p <= 100.
+handelsestyrda-program-och-granssnitt | fsm:3 | machine
+ spot sed-fonster
+ line Funktionen körs direkt när fönstret öppnas, inte vid klick. Vilken rad är fel? => def spara(): ¶     print("Sparat") ¶ *knapp = Button(text="Spara", command=spara()) ! Parentesen anropar funktionen. Skriv command=spara.
+ pick Vad {g}? | gör programmet tillgängligt = stark kontrast; fungerar med bara tangentbordet; text till varje ikon | -stänger ute = bara röd eller grön färg som svar; mycket liten text; tidsgräns utan förvarning
+ sort Vanligt eller händelsestyrt program? | händelsestyrt = ritprogram; spel som väntar på piltangenter; bankapp | kör rakt igenom = räkna ut löner en gång i månaden; byta namn på tusen filer; skriva ut en rapport

@@ -128,7 +128,7 @@ def _sets():
     import pics_sci_id, pics_mth_vn, pics_sci_vn; pics_sci.PIC.update(pics_sci_vn.PIC); pics_sci.PIC.update(pics_mth_vn.PIC); pics_sci.PIC.update(pics_sci_id.PIC)
     import pics_mth_nl; pics_sci.PIC.update(pics_mth_nl.PIC); import pics_sci_nl; pics_sci.PIC.update(pics_sci_nl.PIC); import pics_cs_nl; pics_sci.PIC.update(pics_cs_nl.PIC)
     import pics_sci_pl; pics_sci.PIC.update(pics_sci_pl.PIC); import pics_cs_pl; pics_sci.PIC.update(pics_cs_pl.PIC)
-    import pics_sci_se; pics_sci.PIC.update(pics_sci_se.PIC)
+    import pics_sci_se; pics_sci.PIC.update(pics_sci_se.PIC); import pics_cs_se; pics_sci.PIC.update(pics_cs_se.PIC)
     import pics_mth_tr, pics_sci_tr; pics_sci.PIC.update(pics_mth_tr.PIC); pics_sci.PIC.update(pics_sci_tr.PIC)
     for k in guide_za.PIC: pics_sci.IC.setdefault("za-" + k, guide_za.pic(k, 0, 0, 1.4))
     return pics_sci, pics_sci_ie
