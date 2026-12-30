@@ -232,6 +232,8 @@ def parse(ln, cc, w):
             elif ".." in b: m = re.match(r"(-?[\d.]+)\.\.(-?[\d.]+)/([\d.]+)$", b); d["v"][a] = [num(m[1]), num(m[2]), num(m[3])]
             else: d["v"][a] = [num(z) for z in b.split(",")]; d["v"][a] += [d["v"][a][-1]] if len(d["v"][a]) == 3 else []
         if not {"x", "f", "e"} <= set(d): bad("fm")
+        for z in re.findall(r"\{([a-z])\}", " ".join([d["q"], d["e"]] + d.get("k2", []))):      # f e h k are keys of the line: not usable as variables
+            if z != "x" and z not in d["v"]: bad("fm: {%s} has no values (f, e, h, k, x cannot be variables)" % z)
         return d
     if k in ("map", "mapg"):
         if k == "map": q = re.match(r"(\w+)(?: - ([\w,]+))?(?: \+ ([\w,]+))?$", r); d = {"k": k, "p_": q[1]}; d.update({a: b.split(",") for a, b in (("no", q[2]), ("only", q[3])) if b})
