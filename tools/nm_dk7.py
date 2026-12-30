@@ -311,7 +311,7 @@ def _k8():
           ["Låneord er ord, vi har lånt fra andre sprog. Arveord har været i dansk siden urnordisk tid.",
            "I Hansetiden (1200–1500) kom mange ord fra nedertysk: arbejde, borger, køkken. I 1700-tallet kom fransk: restaurant, chauffør.",
            "I dag låner vi mest fra engelsk: weekend, computer, cool. Nogle ord kommer fra fjerne sprog: kajak fra grønlandsk, tomat fra aztekisk."],
-          [("Hvor kommer kajak fra?", ["Det er et fangerbåd fra Grønland."], "grønlandsk"), ("Hvad er en anglicisme?", ["Anglo betyder engelsk."], "et ord lånt fra engelsk")],
+          [("Hvor kommer kajak fra?", ["Det er en fangerbåd fra Grønland."], "grønlandsk"), ("Hvad er en anglicisme?", ["Anglo betyder engelsk."], "et ord lånt fra engelsk")],
           [("alle låneord kommer fra engelsk", "de kommer fra mange sprog"), ("arbejde er et engelsk ord", "arbejde kommer fra nedertysk"), ("låneord er forkert dansk", "låneord er en naturlig del af sproget")],
           [("Hvorfor låner vi ord?", "Når vi møder nye ting, idéer og kulturer, får vi også nye ord."), ("Hvad er et oversættelseslån?", "Når hver del oversættes: skyskraber fra skyscraper.")],
           lambda K: S5(K, [("Hvor kommer ordet fra?", LAAN, "Hvilket sprog har vi lånt ordet {k} fra?", None, dict(match=False)),
