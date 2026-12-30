@@ -204,13 +204,13 @@ def rects(a, cap, fig):
 
 
 FIG = {"rects": rects, "feld": feld, "reihe": reihe, "strich": strich, "zwanzig": zwanzig, "tafel": tafel, "mauer": mauer, "haus": haus, "zerlege": zerlege, "stellen": stellen, "karo": karo}
-ANS = {"de": "Lösung:", "at": "Lösung:", "ch": "Lösung:", "fr": "Réponse\u00a0:", "es": "Respuesta:", "br": "Resposta:", "it": "Risposta:", "ar": "Respuesta:", "id": "Jawaban:", "vn": "Đáp án:", "tr": "Cevap:", "nl": "Antwoord:", "pl": "Odpowiedź:", "se": "Svar:"}
-OUT = {"de": "Ausgabe", "at": "Ausgabe", "ch": "Ausgabe", "fr": "Affichage", "es": "Salida", "br": "Saída", "it": "Risultato", "ar": "Salida", "id": "Keluaran", "vn": "Kết quả", "tr": "Çıktı", "nl": "Uitvoer", "pl": "Wynik", "se": "Utskrift"}      # what a program shows (guide_cs.py)
+ANS = {"de": "Lösung:", "at": "Lösung:", "ch": "Lösung:", "fr": "Réponse\u00a0:", "es": "Respuesta:", "br": "Resposta:", "it": "Risposta:", "ar": "Respuesta:", "id": "Jawaban:", "vn": "Đáp án:", "tr": "Cevap:", "nl": "Antwoord:", "pl": "Odpowiedź:", "se": "Svar:", "no": "Svar:"}
+OUT = {"de": "Ausgabe", "at": "Ausgabe", "ch": "Ausgabe", "fr": "Affichage", "es": "Salida", "br": "Saída", "it": "Risultato", "ar": "Salida", "id": "Keluaran", "vn": "Kết quả", "tr": "Çıktı", "nl": "Uitvoer", "pl": "Wynik", "se": "Utskrift", "no": "Utskrift"}      # what a program shows (guide_cs.py)
 WORD = {"de": {"Yes": "Ja", "No": "Nein", "AND": "UND", "OR": "ODER", "NOT": "NICHT", "hundreds": "H", "tens": "Z", "ones": "E", "thousands": "T", "triangular prism": "Dreiecksprisma", "half of the circumference": "halber Umfang", "impossible": "unmöglich", "unlikely": "selten", "equal": "halb/halb", "likely": "oft", "certain": "sicher", "cube": "Würfel", "cuboid": "Quader", "sphere": "Kugel", "cylinder": "Zylinder", "cone": "Kegel", "pyramid": "Pyramide", "prism": "Prisma"}}
 
 
 import guide_fr, guide_es, guide_br, guide_it
-WORD["fr"] = guide_fr.WORD; WORD["es"] = guide_es.WORD; WORD["br"] = guide_br.WORD; WORD["it"] = guide_it.WORD; import guide_ar; WORD["ar"] = guide_ar.WORD; import guide_id; WORD["id"] = guide_id.WORD; import guide_vn; WORD["vn"] = guide_vn.WORD; import guide_tr; WORD["tr"] = guide_tr.WORD; import guide_nl; WORD["nl"] = guide_nl.WORD; import guide_pl; WORD["pl"] = guide_pl.WORD; import guide_se; WORD["se"] = guide_se.WORD
+WORD["fr"] = guide_fr.WORD; WORD["es"] = guide_es.WORD; WORD["br"] = guide_br.WORD; WORD["it"] = guide_it.WORD; import guide_ar; WORD["ar"] = guide_ar.WORD; import guide_id; WORD["id"] = guide_id.WORD; import guide_vn; WORD["vn"] = guide_vn.WORD; import guide_tr; WORD["tr"] = guide_tr.WORD; import guide_nl; WORD["nl"] = guide_nl.WORD; import guide_pl; WORD["pl"] = guide_pl.WORD; import guide_se; WORD["se"] = guide_se.WORD; import guide_no; WORD["no"] = guide_no.WORD
 _FAM = [{"gr": 1, "zł": 100}, {"mm": 1, "cm": 10, "dm": 100, "m": 1000, "km": 10**6}, {"ct": 1, "€": 100}, {"mg": 1, "g": 1000, "kg": 10**6, "t": 10**9}, {"ml": 1, "cl": 10, "l": 1000, "hl": 10**5}, {"s": 1, "min": 60, "h": 3600}]
 
 
@@ -252,15 +252,15 @@ def tidy(h, cc, grade=""):
         if cc in ("ar", "id", "tr", "nl"): t = re.sub(r"(?<![\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?![\d.])", lambda m: m.group(0).replace(".", "\x03"), t)      # 12.500 is a number with thousands
         if cc in ("id", "tr"): t = re.sub(r"(?<![\d.,])([012]\d)\.([0-5]\d)(?![\d.])", "\\1\x03\\2", t)      # pukul 08.45
         t = re.sub(r"(?<![\d.])(\d+)\.(\d+)(?![\d.]*\.?\d)", r"\1,\2", t)
-        if cc in ("de", "at", "ch", "pl") or cc == "se" and not re.match("forsk|arskurs-[1-6]", grade): t = t.replace("×", "·").replace(" ÷ ", " : ")
+        if cc in ("de", "at", "ch", "pl", "no") or cc == "se" and not re.match("forsk|arskurs-[1-6]", grade): t = t.replace("×", "·").replace(" ÷ ", " : ")
         if cc in ("it", "ar", "id", "vn", "nl", "se"): t = t.replace(" ÷ ", " : ")
         if cc in ("ar", "id", "tr", "nl"): t = t.replace("\x01", ".").replace("\x03", ".")
         if cc == "fr" and re.fullmatch(r"\d{4,}", t) and not (re.fullmatch(r"[01]+", t) and (px[0] or not re.fullmatch(r"10+", t))) and not 1400 < int(t) < 2100: t = "{:,}".format(int(t)).replace(",", "\u00a0")
-        if cc == "se" and re.fullmatch(r"[+−]?\d{4,}", t) and not re.fullmatch(r"[01]+|0\d+", re.sub(r"^[+−]", "", t).replace("1000", "2")) and (not 1400 < int(t.strip("+−")) < 2100 or px[0] is None and int(t) % 50 == 0): t = (t[0] if t[0] in "+−" else "") + "{:,}".format(int(t.strip("+−"))).replace(",", "\u00a0")
+        if cc in ("se", "no") and re.fullmatch(r"[+−]?\d{4,}", t) and not re.fullmatch(r"[01]+|0\d+", re.sub(r"^[+−]", "", t).replace("1000", "2")) and (not 1400 < int(t.strip("+−")) < 2100 or px[0] is None and int(t) % 50 == 0): t = (t[0] if t[0] in "+−" else "") + "{:,}".format(int(t.strip("+−"))).replace(",", "\u00a0")
         if cc in ("br", "id", "tr") and re.fullmatch(r"\d{4,}", t) and not (re.fullmatch(r"[01]+", t) and (px[0] or not re.fullmatch(r"10+", t))) and (not 1400 < int(t) < 2100 or px[0] is None and int(t) % 50 == 0): t = "{:,}".format(int(t)).replace(",", ".")
         if cc == "nl" and re.fullmatch(r"\d{5,}", t) and not (re.fullmatch(r"[01]+", t.replace("10000", "2")) or t[0] == "0"): t = "{:,}".format(int(t)).replace(",", ".")
         if cc in ("id", "tr", "nl"): t = re.sub(r"^(\d{1,2}):(\d\d)$", r"\1.\2", t.replace("\x01", "."))
-        if cc == "se": t = re.sub(r"^(\d{1,2}):(\d\d)$", r"\1.\2", t)
+        if cc in ("se", "no"): t = re.sub(r"^(\d{1,2}):(\d\d)$", r"\1.\2", t)
         if cc == "br": t = t.replace("\x01", "."); t = re.sub(r"^(\d{1,2}):(\d\d)$", lambda m: m[1] + "h" + ("" if m[2] == "00" else m[2]), t)
         if cc == "vn": t = re.sub(r"^(\d{1,2}):(\d\d)$", lambda m: m[1] + " giờ" + ("" if m[2] == "00" else " " + m[2] + (" phút" if clk[0] else "")), t)
         if cc == "vn" and re.fullmatch(r"[+−]?\d{5,}", t) and not re.fullmatch(r"[01]+", t.strip("+−").replace("10000", "2")): t = (t[0] if t[0] in "+−" else "") + "{:,}".format(int(t.strip("+−"))).replace(",", "\u00a0")
@@ -273,7 +273,7 @@ def tidy(h, cc, grade=""):
         return w.get(t.strip(), t)
     def svg(v):
         clk[0] = "<circle" in v.group(1)      # a clock face
-        px[0] = "picture made of pixels" in v.group(1) or (None if cc in ("br", "id", "tr", "se") and re.search(r">[1-9]?0?00<|>0</text>", v.group(1)) else False)      # br, None: an axis with 0, so 1500 is a number and not a year
+        px[0] = "picture made of pixels" in v.group(1) or (None if cc in ("br", "id", "tr", "se", "no") and re.search(r">[1-9]?0?00<|>0</text>", v.group(1)) else False)      # br, None: an axis with 0, so 1500 is a number and not a year
         x = re.sub(r"(<text[^>]*>)([^<]*)", lambda m: m.group(1) + f(m.group(2)), v.group(1))
         c = re.sub(r"<[^>]+>", "", v.group(2)).replace("'", "’").strip()      # the picture is read out with its caption, in the language of the page
         return re.sub(r"aria-label='[^']*'", lambda m: "aria-label='%s'" % c if c else m.group(0), x, count=1) + "<figcaption>" + v.group(2)

@@ -1,0 +1,170 @@
+# Programmering (Norge): 8.–10. trinn etter læreplan i valgfag programmering (PRG01-02), vg2 etter Programmering og modellering X (PRM01-02) og programmeringsmålene i matematikk. Skrevet for norske elever.
+[8-trinn]
+algoritmisk-tenkning | rob:turn:3 rob:bug:4 | robot:turns
+ sort Klassen skal arrangere vaffelsalg. Er det å <b>dele opp problemet</b>? | dele opp = én gruppe rører, én steker, én selger; først innkjøp, så steking, så salg; lage ei liste over deloppgaver | ikke dele opp = alle gjør alt samtidig; vi finner ut av det underveis; vente og håpe
+ pick Du tegner kart over T-banen. Hva {g}? | må være med = navnene på stasjonene; rekkefølgen på stasjonene; hvor du kan bytte linje | -kan du sløyfe = fargen på setene; trærne langs sporet; nøyaktige svinger | !må være med = Abstraksjon: Behold det den reisende trenger
+ fm Et strikkemønster gjentar rød, hvit, hvit, blå. Hvilken rest får maske nummer {n} når du deler på 4? | n = 9..47/1 | x = rest; 0; 3; 1; | f = n%4 | k = maske {n}; mønsteret har 4 masker | e = {n} delt på 4 gir resten {x}. Rest 1 er rød, og rest 0 er blå.
+filer-og-program | | parts
+ spot nod-mapper
+ sort Hvilket program passer? | tekstbehandler = brev til rektor; labrapport; manus til skolerevyen | regneark = penger samlet inn til skoleturen; tider på 60 meter; gjennomsnittstemperatur hver måned
+ fm En klasse filmer klipp på {m} MB hver. Hvor mange får plass på {g} GB? (1 GB = 1000 MB) | g = 2,4,8,16 | m = 100,200,250,500 | x = klipp; 0; 160; 1; | f = g*1000/m | k = {g} GB = {g*1000} MB; ett klipp: {m} MB | e = {g*1000} : {m} = {x}.
+ order Fra minst til størst. | 1 byte > 1 kB > 1 MB > 1 GB > 1 TB
+maskinvare-og-programvare | | parts
+ spot nod-maksjekk
+ spot nod-inni
+ spot nod-pc
+ sort Strømmen går. Hva er der når PC-en starter igjen? | er der = bildene på SSD-en; operativsystemet; fila på minnepinnen | er borte = teksten du ikke rakk å lagre; alt i arbeidsminnet; tallet prosessoren holdt på med
+nettverk-og-internett | pk nw:reach nw:cut | network:send
+ spot nod-hjemmenett
+ fm Du laster ned {m} MB med farten {d} Mbit/s. Hvor mange sekunder tar det? | m = 5,10,25,50,100 | d = 10,20,40,50 | x = sekunder; 0; 80; 1; | f = m*8/d | k = {m} MB = {m*8} Mbit; {d} Mbit/s | e = {m*8} : {d} = {x}. Én byte er 8 biter. | no = m*8%d!=0
+ sort Hvordan reiser dataene? | i fiber eller kabel = sjøkabelen til Svalbard; uttaket i datarommet; fiberen inn i huset | gjennom lufta = wifi på biblioteket; mobilen på skituren; ørepropper med Bluetooth
+data-i-regneark | sh:cell sh:range sh:max sh:rel | cells
+ spot nod-regneark
+ pick Hvilken formel {g}? | virker = =SUMMER(B2:B6); =B2*C2; =GJENNOMSNITT(D2:D9) | -virker ikke = SUMMER(B2:B6); =B2 ganger C2; =SUMMER B2 til B6
+ fm I B2 står {a}, og i C2 står {b}. Hva viser =B2*C2+5? | a = 3..12/1 | b = 3..9/1 | x = resultat; 0; 120; 1; | f = a*b+5 | k = B2 = {a}; C2 = {b} | e = {a} · {b} + 5 = {x}.
+algoritmer-og-programmering | fl cd:py:if cd:py:for vl:rng:py | trace
+ spot nod-flyt
+ line Du må være minst 140 cm for å kjøre berg-og-dal-banen. Hvilken linje er <b>feil</b>? => hoyde = 140 ¶ *if hoyde > 140: ¶     print("Velkommen om bord!") ¶ else: ¶     print("Dessverre, vent litt") ! Den som er nøyaktig 140 cm, slipper ikke inn. Det skal være >=.
+ sort for eller while? | for: vi vet antall runder = hilse på 26 elever; legge sammen nedbøren for 7 dager; skrive ut firegangen | while: til noe skjer = spørre til koden er riktig; kaste til det blir en sekser; spille til livene er brukt opp
+datatyper-og-variabler | cd:py:seq cd:py:div | trace
+ spot nod-editor
+ pick Hvilken verdi er av typen {g}? | str = "0372"; input(); "3" + "4" | int = 17 // 4; len("brunost"); int("9") | -float = 9 / 2; 6.0; 0.25
+ line Brukeren skriver 6, men skjermen viser 66. Hvilken linje må endres? => *n = input() ¶ dobbelt = n + n ¶ print(dobbelt) ! input() gir alltid tekst. Skriv int(input()).
+ fm {p} klementiner deles likt mellom {o} barn. Hva er {p} % {o}? | p = 13..48/1 | o = 4..9/1 | x = rest; 0; 8; 1; | f = p%o | k = {p} klementiner; {o} barn | e = Hvert barn får {(p-p%o)/o}, og {x} blir til overs.
+digital-representasjon | bin:5 bin:8 px:5 px:6:rle | bits
+ spot nod-morse
+ spot nod-piksel
+ order Skriv 11 binært. | 11 : 2 = 5 rest 1 > 5 : 2 = 2 rest 1 > 2 : 2 = 1 rest 0 > 1 : 2 = 0 rest 1 | !Les restene nedenfra: 1011.
+ fm Hvor mange ulike koder kan du lage med {n} biter? | n = 1..8/1 | x = koder; 0; 260; 1; | f = Math.pow(2,n) | k = {n} biter; hver bit har 2 muligheter | e = 2 opphøyd i {n} er {x}.
+du-og-den-digitale-verdenen | | parts
+ spot nod-lisenser
+ sort Legge ut med en gang eller spørre først? | spør først = bilde fra garderoben; telefonnummeret til treneren; film av en som faller | legg ut = din egen tegneserie; bilde av en tom fjelltopp; oppskriften din på boller
+ tree En ukjent skriver til deg i et spill. Vil personen ha adressen din eller et bilde? | Skal du holde det hemmelig? | Er personen ubehagelig? | ta skjermbilde, blokker, si fra til en voksen; ikke svar, og blokker; demp og rapporter; spill videre uten å fortelle om deg selv
+ pick Den gamle mobilen skal bort. Hva er {g}? | bra for miljøet = å bytte batteriet; å levere den i en elektronikkbutikk; å gi den til noen som trenger den | -dårlig = å kaste den i restavfallet; å grave den ned; å ta ut batteriet med en kniv
+[9-trinn]
+grafer | nw:route gr:bfs | graph:bfs
+ spot nod-hytter
+ fm {n} lag møter hverandre én gang hver i en håndballturnering. Hvor mange kamper blir det? | n = 3..10/1 | x = kamper; 0; 46; 1; | f = n*(n-1)/2 | k = noder: {n}; hver kamp er en kant | e = {n} · {n-1} : 2 = {x}.
+ sort Rettede eller urettede kanter? | rettede = enveiskjørte gater; hvem som følger hvem; hvilken side som lenker til hvilken | urettede = søsken; stier i skogen; kommuner som grenser til hverandre
+komprimering-og-medier | px:6:rle px:7:rle | pixels:depth
+ spot nod-vektor
+ fm Et bilde er {w} ganger {h} piksler, og hver piksel tar {b} byte. Hvor stor er fila uten komprimering? (1 kB = 1000 byte) | w = 100,200,400 | h = 100,200,300 | b = 1,3 | x = størrelse (kB); 0; 400; 10; kB | f = w*h*b/1000 | k = {w} ganger {h} piksler; {b} byte per piksel | e = {w*h} piksler ganger {b} byte er {w*h*b} byte, altså {x} kB.
+ sort Kan noe forsvinne? | nei: tapsfri = programmet i ei ZIP-fil; skolelogoen i PNG; en avtale | ja: med tap går bra = feriebilde i JPEG; låt i MP3; film fra 17. mai
+logiske-porter | gt:1 gt:2 gt:x tt:g:2 | logic
+ spot nod-halvadderer
+ pick Hvilket uttrykk er {g} når a = 6? | sant = a > 3 and a < 9; a == 6 or a > 100; not (a == 5) | -usant = a > 6; a < 9 and a > 6; not (a == 6)
+ sort Hvilken port? | AND = vaskemaskinen: luka lukket og vannet på; to nøkler til safen; heisen: døra lukket og knapp trykket | OR = lampe med bevegelsessensor eller knapp; alarm hvis vinduet eller døra åpnes; stoppknapp foran eller bak i bussen
+protokoll-og-ip-adresser | pk nw:route | network:send
+ spot nod-pakke
+ spot nod-lag
+ sort Kan det være en IPv4-adresse? | ja = 192.168.0.24; 10.0.0.1; 83.12.7.254 | nei = 192.168.0.300; 10.0.7; 83.12.7.4.9
+ order Du skriver en nettadresse. | spør DNS om IP-adressen > åpne en TCP-forbindelse > send GET > ta imot siden > tegn den opp
+data-og-statistikk | sh:range sh:max sh:abs | cells
+ fm Tre termometre viser {a}, {b} og {c} °C. Hva er gjennomsnittet? | a = 2,5,8,11 | b = 3,6,9 | c = 1,4,7,10 | x = gjennomsnitt; 0; 11; 1; °C | f = (a+b+c)/3 | k = {a}, {b}, {c}; til sammen {a+b+c} | e = {a+b+c} : 3 = {x}. | no = (a+b+c)%3!=0
+ sort Hvilket diagram? | linjediagram = snødybden på Finse uke for uke; lengden på ei bønne dag for dag; pulsen under et løp | søylediagram = bøker lest i fire klasser; høyden på fem fjell; favorittidretten på 9. trinn
+ pick Hva {g}? | ødelegger gjennomsnittet = alderen 141 i stedet for 14; et mål i fot blant meter; tom rute talt som 0 | -betyr ingenting = å bytte farge på kolonnen; å sortere radene; å skrive enheten i overskriften
+lister-og-ordboker | ix:py ix:py:neg cd:py:list | list:zero
+ pick Hvilken linje {g}? | endrer lista = tur.append("te"); tur[0] = "kart"; tur.sort() | -bare leser = len(tur); tur[1]; "te" in tur
+ line Programmet skal skrive ut det siste elementet. Hvilken linje krasjer? => fjell = ["Galdhøpiggen", "Stetind", "Gausta"] ¶ n = len(fjell) ¶ *print(fjell[n]) ! Tre elementer har indeks 0, 1 og 2. Det siste er n - 1.
+ sort Liste eller ordbok? | liste = startrekkefølgen i løpet; temperaturen dag for dag; låtene i spillelista | ordbok = telefonnummer til hvert navn; pris for hver issort; norske ord med engelsk oversettelse
+funksjoner | cd:py:fn cd:py:fn:fl | trace
+ spot nod-funksjon
+ line Funksjonen skal gi prisen med studentrabatt, men programmet skriver None. Hvilken linje må endres? => def rabatt(pris): ¶ *    print(pris * 0.8) ¶ svar = rabatt(50) ¶ print(svar) ! Det trengs return. print viser bare tallet, det sendes ikke tilbake.
+ sort Parameter eller argument? | parameter = navnet på def-linja; en plass som venter på en verdi; r i def areal(r): | argument = tallet 7 i areal(7, 3); den virkelige verdien; sendes med i kallet
+feilsoking | rob:bug:4 cd:py:if cd:py:for | trace
+ pick Hvilken kode har en {g}? | syntaksfeil = if x > 3 print(x); print("hei"; for i in range(5) | -annen feil = 10 / 0; snittet av 3 tall delt på 2; int("abc")
+ line Programmet skal legge sammen 1 til 5, men svarer 10. Hvor er feilen? => summen = 0 ¶ *for i in range(1, 5): ¶     summen = summen + i ¶ print(summen) ! range stopper før 5. Det skal være range(1, 6).
+ order Du jakter på en feil. | få feilen til å skje igjen > les feilmeldingen > skriv ut variablene > endre én ting > kjør på nytt
+integritet | | parts
+ spot nod-epost
+ cv nod-passord
+ fm En kode har {n} sifre. Hvor mange koder er mulige? | n = 2,3,4 | x = koder; 0; 10000; 10; | f = Math.pow(10,n) | k = {n} sifre; 10 valg på hver plass | e = 10 opphøyd i {n} er {x}.
+ sort Personopplysning? | personopplysning = fødselsnummer; hjemmeadresse; bilde av et ansikt | ikke i seg selv = antall elever på skolen; været i Alta; formelen for arealet av en sirkel
+[10-trinn]
+sok-og-sortering | bs:15 srt:bub:5 srt:sel:5 srt:ins:5 | sorting:bub
+ cv nod-sokekurve
+ order Du leter etter «fjord» i ei tjukk ordbok. | slå opp på midten > avgjør om ordet står før eller etter > glem den andre halvdelen > gjenta til du finner det
+ sort Går det an å bruke binærsøk? | ja = ei ordbok i alfabetisk rekkefølge; ei liste sortert etter pris; klasselista etter etternavn | nei = en stokket kortstokk; tingene i sekken; ei liste i den rekkefølgen folk kom
+stabler-og-koer | stk:st stk:q | stack
+ spot nod-skiheis
+ sort Stabel eller kø? | stabel = tilbakeknappen i nettleseren; angre i tegneprogrammet; stablede stoler | kø = kølapper på apoteket; utskrifter på vei til skriveren; pakker i en ruter
+ fm På en tom stabel gjøres push {a} ganger og så pop {b} ganger. Hvor mange elementer ligger igjen? | a = 4..12/1 | b = 1..4/1 | x = elementer; 0; 12; 1; | f = a-b | k = push: {a}; pop: {b} | e = {a} − {b} = {x}.
+tre-og-grafer | bt:in bt:pre gr:bfs | bst:in
+ spot nod-tre
+ order Sett 7 inn i treet med 8, 3, 10, 1 og 6. | 7 er mindre enn 8: til venstre > 7 er større enn 3: til høyre > 7 er større enn 6: til høyre > ledig plass, legg 7 her
+ sort Hva passer best? | tre = mappene på PC-en; slektstre; sluttspillet i en turnering | graf med rundveier = veinettet på Østlandet; venner i en klasse; T-banen
+rekursjon | cd:py:rec | trace
+ spot nod-kallstabel
+ line Funksjonen slutter aldri. Hvilken linje er feil? => def nedtelling(n): ¶     if n == 0: ¶         return ¶     print(n) ¶ *    nedtelling(n) ! Argumentet må bli mindre: nedtelling(n - 1). Ellers nås aldri 0.
+ fm Hva er {n}! (n fakultet)? | n = 1..5/1 | x = verdi; 0; 122; 1; | f = [1,1,2,6,24,120][n] | k = n! = n · (n − 1)!; 1! = 1 | e = Gang sammen tallene fra 1 til {n}: Det blir {x}.
+modellering-og-simulering | vl:rnd:py | random
+ spot nod-simulering
+ cv nod-lemen
+ sort Du simulerer køen i kantina. Hva må inn i modellen? | viktig = elever per minutt; tid per kunde; antall kasser | kan sløyfes = fargen på brettene; hva elevene heter; musikken i høyttaleren
+styring-og-sensorer | fsm:3 cd:py:wh | machine
+ spot nod-vaerstasjon
+ spot nod-robot
+ spot nod-microbit
+ sort Sensor eller aktuator? | sensor = termometeret i drivhuset; avstandsmåleren; lyscella ved døra | aktuator = vannpumpa; motoren til persiennen; summeren
+ order Varmekabelen i oppkjørselen, én runde i løkka. | mål temperaturen > sammenlikn med grensa > slå på eller av > vent litt
+parallelle-beregninger | pa | parallel
+ cv nod-kjerner
+ fm Én person bretter {n} konvolutter på {t} min. Nå hjelper {o} personer til og er like raske. Etter hvor mange minutter er de ferdige? | n = 60,120 | t = 12,24,36 | o = 2,3,4 | x = minutter; 0; 18; 1; min | f = t/o | k = alene: {t} min; {o} personer | e = {t} : {o} = {x}.
+ sort Kan det gjøres samtidig? | ja = tre personer skreller poteter; legge filter på hundre bilder; rette hver sin prøve | nei = steke kaka og så pynte den; støpe muren og så bygge på den; låse opp og så gå inn
+hvordan-fungerer-internett | nw:route nw:reach pk | network:cut
+ spot nod-reisen
+ spot nod-nettadresse
+ sort Internett eller en tjeneste på internett? | selve nettet = fiberkabler; rutere; IP-adresser | tjeneste = nettsider; e-post; videosamtaler
+kildekritikk | | parts
+ spot nod-innlegg
+ cv nod-rykte
+ order Du ser en overskrift som gjør deg sint. | stopp opp > sjekk hvem som har skrevet det, og når > let etter andre kilder > gjør et omvendt bildesøk > bestem om du skal dele
+ pick Hva {g}? | vekker mistanke = «mediene tier om dette»; dato og avsender mangler; én bokstav feil i nettadressen | -øker tilliten = lenke til undersøkelsen; navnet på journalisten; en rettelse av en tidligere feil
+[vg2]
+datatyper-og-operatorer | cd:py:seq cd:py:div tt:g:2 | trace
+ order Regn ut 20 - 2 * 3 ** 2 i riktig rekkefølge. | 3 ** 2 = 9 > 2 * 9 = 18 > 20 - 18 = 2
+ pick Hvilket uttrykk gir {g}? | en float = 8 / 2; 3 * 1.0; float("7") | et heltall = 9 // 2; 9 % 2; len("Bodø") | -en bool = 3 < 5; not True; "a" in "tall"
+ fm {s} sekunder skal skrives som minutter og sekunder. Hva er {s} // 60? | s = 75,130,200,245,310,425,500 | x = minutter; 0; 9; 1; | f = Math.floor(s/60) | k = {s} sekunder; 60 i et minutt | e = 60 går {x} hele ganger opp i {s}. Resten er {s-60*Math.floor(s/60)} sekunder.
+kontrollstrukturer | fl cd:py:if cd:py:wh cd:py:nest | trace
+ spot nod-flyt
+ line Strømprisen skal gi tre nivåer, men «dyrt» vises aldri. Hvilken linje står på feil plass? => if pris > 50: ¶     print("normalt") ¶ *elif pris > 200: ¶     print("dyrt") ¶ else: ¶     print("billig") ! 250 er allerede større enn 50. Test det største først.
+ fm Den ytre løkka går {a} runder, den indre {b} runder hver gang. Hvor mange ganger kjøres den indre blokka? | a = 2..9/1 | b = 2..9/1 | x = ganger; 0; 82; 1; | f = a*b | k = ytre: {a}; indre: {b} | e = {a} · {b} = {x}.
+funksjoner-og-rekkevidde | cd:py:fn cd:py:fn:fl | trace
+ spot nod-rekkevidde
+ line Programmet skal skrive 1, men skriver 0. Hvilken linje mangler noe? => antall = 0 ¶ def klikk(): ¶ *    antall = 1 ¶ klikk() ¶ print(antall) ! Linja lager en ny lokal variabel. Skriv global antall foran, eller helst: Returner verdien.
+ sort Hva er best for den som skal lese koden om et år? | tydelig = def mva(pris):; én oppgave per funksjon; return i stedet for global | rotete = def x2(a, b, c, d, e):; en funksjon på 200 linjer; variabler som endres overalt
+klasser-og-objekt | | parts
+ spot nod-klasser - pi,sb,ov
+ sort Attributt eller metode i klassen Ferge? | attributt = navn; antall_biler; avgangstid | metode = legg_til(); apne_baugport(); kjor()
+ line print(k.saldo) gir AttributeError. Hvilken linje er feil? => class Konto: ¶     def __init__(self, saldo): ¶ *        saldo = saldo ¶ k = Konto(100) ! Verdien må lagres i objektet: self.saldo = saldo.
+ order Hva skjer på linja b = Ferge("Ampere", 120)? | et nytt objekt lages > __init__ kjøres > attributtene får verdier > b peker på objektet
+lister-og-strenger | ix:py:neg ix:py:sl ix:2d cd:py:list | list:slice
+ pick Hva {g}? | kan endres på plass = en liste; en ordbok; en todimensjonal liste | -kan ikke endres på plass = en streng; en tuppel; et heltall
+ fm Et ord har {n} bokstaver. Hvor mange bokstaver har s[{a}:{b}]? | n = 10,12,15 | a = 1..4/1 | b = 6..9/1 | x = bokstaver; 0; 9; 1; | f = b-a | k = fra indeks {a}; til rett før {b} | e = {b} − {a} = {x}.
+ line Ordet skal ha stor forbokstav, men programmet krasjer. Hvor? => by = "tromsø" ¶ *by[0] = "T" ¶ print(by) ! En streng kan ikke endres på plass. Skriv by = "T" + by[1:].
+sok-og-sortering | bs:15 srt:bub:5 srt:ins:5 srt:sel:5 | search:grow
+ cv nod-sorteringskurve
+ spot nod-flettesortering
+ fm En sortering er O(n²) og tar {t} s. Omtrent hvor lang tid tar den med {g} ganger så mange elementer? | t = 1..4/1 | g = 2..5/1 | x = sekunder; 0; 102; 1; s | f = t*g*g | k = {t} s; {g} ganger så mange elementer gir {g*g} ganger så mye arbeid | e = {t} · {g*g} = {x}.
+ order Fra den som vokser langsomst til den raskeste. | O(1) > O(log n) > O(n) > O(n log n) > O(n²)
+rekursjon | cd:py:rec | trace
+ spot nod-kallstabel
+ order Regn ut s(472), tverrsummen. | s(472) = 2 + s(47) > s(47) = 7 + s(4) > s(4) = 4 (basistilfelle) > 7 + 4 = 11 > 2 + 11 = 13
+ sort Når funksjonen basistilfellet? | ja = f(n - 1) med stopp ved n == 0; f(n // 2) med stopp ved n <= 1; f(t[1:]) med stopp ved tom liste | nei = f(n + 1) med stopp ved n == 0; f(n) med stopp ved n == 0; f(n - 2) fra 5 med stopp ved n == 0
+datastrukturer | stk:st stk:q bt:in bt:add | bst:in
+ spot nod-tog
+ spot nod-postkasser
+ pick Hvilken oppgave {g}? | løser en stabel best = å angre siste endring; å sjekke at parenteser stemmer; å snu et ord | -løser en kø best = rekkefølgen i en telefonkø; å sende e-post etter tur; bredde-først-søk
+unntakhandtering | cd:py:seq cd:py:list | trace
+ spot nod-unntak
+ sort Hvilket unntak? | ValueError = int("tolv"); float("3,5"); int("") | IndexError = t[9] i ei liste med 4 elementer; t[0] i ei tom liste; ordet[5] når ordet er "hei"
+ order Feilsøk med et stoppunkt. | sett et stoppunkt før feilen > kjør til stoppunktet > les av variablene > gå én linje fram > sammenlikn med det du ventet
+fra-kildekode-til-program | lmc:in | lmc
+ spot nod-kjede
+ sort Oppdages feilen før eller under kjøringen? | før = et kolon mangler etter if; en parentes lukkes ikke; et anførselstegn mangler | under = divisjon med null; fila som skal leses, finnes ikke; indeks utenfor lista
+ pick Hva {g}? | hører til kjøremiljøet = Python-tolken; bibliotekene programmet bruker; den virtuelle maskinen | -hører ikke til = kommentarene i kildekoden; fargene i editoren; notatene til programmereren
+grafiske-grensesnitt | | parts
+ spot nod-vindu
+ order Brukeren klikker på knappen. | hendelsen oppstår > hendelsesløkka tar imot den > riktig hendelseshåndterer kjøres > etiketten oppdateres > løkka venter igjen
+ sort Lett eller vanskelig å bruke? | hjelper = «Skriv datoen slik: 14.03.2027»; knappen heter Lagre; angre finnes | hindrer = «Feil 0x43»; knappen heter OK2; grå tekst på hvit bunn
+ tree Er knappen stor nok for en finger? | Kan den forstås uten farge? | Kan den flyttes ned mot tommelen? | test med brukere; legg til tekst eller symbol; gjør den større og flytt den; gjør den større

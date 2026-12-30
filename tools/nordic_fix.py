@@ -117,6 +117,7 @@ def fix_text(s, table, english=False):
 NO_ALL = [      # gjelder alle fag, også engelsk og norsk
     (r"”([^”<>]*(?:<(?!/?(?:p|li|td|tr|div)\b)[^<>]*>[^”<>]*)*)”", r"«\1»"),
     (r"«([^«»]*)«", r"«\1»"),
+    (r"\bANTALL\.OM\b", "ANTALL.HVIS"), (r"=SUM\(", "=SUMMER("), (r"=MAX\(", "=STØRST("), (r"(?<![A-Z.])SUM(?=[, ]+MAX)", "SUMMER"), (r"(?<=SUMMER, )MAX\b", "STØRST"),
 ]
 
 
