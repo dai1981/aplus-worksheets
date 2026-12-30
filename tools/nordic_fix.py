@@ -53,7 +53,9 @@ NO = [
     (r"\b([Tt])eppeyta\b", lambda m: ("M" if m.group(1) == "T" else "m") + "antelflate"), (r"\boksygenbrist\b", "oksygenmangel"), (r"\bvætegass\b", "hydrogengass"),
     (r"\blysens\b", "lysets"), (r"\bregnede biler med strek\b", "talte biler med streker"),
     (r"\b(AND|OR|NOT|XOR|NAND|NOR) - grind\b", r"\1-port"), (r"\b(AND|OR|NOT|XOR|NAND|NOR)-grind\b", r"\1-port"), (r"\bgrinder\b", "porter"), (r"\bgrinden\b", "porten"),
-    (r"\bAntall strikker\b", "Antall fyrstikker"), (r"\b(\d+) strikker\b", r"\1 fyrstikker"), (r"\bstrikker\b", "fyrstikker"),
+    (r"\bEn forbindelse har (?=[\d ]+(?:,\d+)? kr)", "En forening har "), (r"\bviser å (?=\d)", "viser at "), (r"\bom nøyaktig to er\b", "hvis nøyaktig to er"),
+    (r"\b1 tideler\b", "1 tidel"), (r"\bsjanse å\b", "sjanse for å"), (r"\bHvor mange filer får plass (?:på det meste|høyst)", "Hvor mange filer er det høyst plass til"), (r"\bpå det meste\b", "høyst"),
+    (r" ?×(?= )", " ·"), ("×", "·"), (r" ÷ ", " : "), ("÷", ":"),      # norske skolebøker skriver 4 · 6 og 24 : 6
     (r"\bden positive flisen\b", "den positive platen"), (r"\bden negative flisen\b", "den negative platen"),
 ]
 
@@ -112,10 +114,19 @@ def fix_text(s, table, english=False):
     return "".join(parts)
 
 
+NO_ALL = [      # gjelder alle fag, også engelsk og norsk
+    (r"”([^”<>]*(?:<(?!/?(?:p|li|td|tr|div)\b)[^<>]*>[^”<>]*)*)”", r"«\1»"),
+    (r"«([^«»]*)«", r"«\1»"),
+]
+
+
 def fix_unit(d, cc):
     table = NO if cc == "no" else DK
     eng = d.get("subject") in ("english", "norsk", "dansk") or re.search(r"/(english|norsk|dansk)/", d.get("_path", ""))
     f = lambda s: fix_text(s, table, eng)
+    if cc == "no" and d.get("subject") != "norsk":
+        g = f
+        f = lambda s: fix_text(g(s), NO_ALL)
     for k in ("title", "seo_title", "short_title", "meta_desc", "key_big", "key_sub", "body_html", "standard_text", "domain"):
         if k in d:
             d[k] = f(d[k])

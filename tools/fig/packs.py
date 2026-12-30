@@ -64,6 +64,7 @@ PACK[("pl", "science")] = ("pl-sci", ["fig-set", "fig-sci"], {"grp": "au", "cur"
 PACK[("se", "science")] = ("sv-sci", ["fig-set", "fig-sci"], {"grp": "au", "cur": "kr", "sep": 1000, "th": "\u00a0", "dec": ","})
 PACK[("pl", "matematyka")] = ("pl-mth", ["fig-set", "fig-cs"], {"grp": "uk", "num": "pl", "cur": "pln", "csuf": "gr", "x10": 1, "sep": 10000, "th": "\u00a0", "dec": ",", "h24": 1})
 PACK[("se", "matematik")] = ("sv-mth", ["fig-set", "fig-cs"], {"grp": "uk", "num": "sv", "cur": "sek", "csuf": "öre", "x10": 1, "mil": 1, "sep": 1000, "th": "\u00a0", "dec": ",", "tsep": ".\u2060", "h24": 1})
+PACK[("no", "matematikk")] = ("nb-mth", ["fig-set", "fig-cs"], {"grp": "uk", "num": "nb", "cur": "nok", "csuf": "øre", "x10": 1, "mil": 1, "sep": 1000, "th": "\u00a0", "dec": ",", "tsep": ".\u2060", "h24": 1})
 PACK[("nl", "rekenen")] = ("nl-mth", ["fig-set", "fig-cs"], {"grp": "uk", "num": "nl", "cur": "eur", "csuf": "c", "epre": 1, "x10": 1, "sep": 10000, "th": ".\u2060", "dec": ",", "tsep": ".\u2060", "h24": 1})
 PACK[("pl", "informatyka")] = ("pl-cs", ["fig-set", "fig-cs"], {"grp": "uk", "cur": "zł", "sep": 10000, "th": "\u00a0", "dec": ",", "wb": ["B", "C"], "fn": {"SUM": "SUMA", "AVERAGE": "ŚREDNIA"},
     "vb": {"score": "punkty", "lives": "życia", "coins": "monety", "total": "suma", "count": "licznik", "best": "rekord"},
@@ -119,6 +120,7 @@ import pics_sci_pl; pics_sci.PIC.update(pics_sci_pl.PIC); pics_sci.WEB.update(pi
 import pics_sci_se; pics_sci.PIC.update(pics_sci_se.PIC); pics_sci.WEB.update(pics_sci_se.WEB); pics_sci.CV.update(pics_sci_se.CV)
 import pics_mth_nl; pics_sci.PIC.update(pics_mth_nl.PIC)
 import pics_mth_se; pics_sci.PIC.update(pics_mth_se.PIC)
+import pics_mth_no; pics_sci.PIC.update(pics_mth_no.PIC)
 pics_sci.PIC.update(pics_sci_ph.PIC); pics_sci.WEB.update(pics_sci_ph.WEB); pics_sci.CV.update(pics_sci_ph.CV); pics_sci.PIC.update(pics_mth_ph.PIC); pics_sci.CV.update(pics_mth_ph.CV)
 pics_sci.PIC.update(pics_sci_za.PIC); pics_sci.WEB.update(pics_sci_za.WEB); pics_sci.CV.update(pics_sci_za.CV); pics_sci.IC.update(pics_sci_za.IC)
 pics_sci.PIC.update(pics_mth_in.PIC)

@@ -67,9 +67,9 @@ TFIX = [
     ("som man lærer seg som en helhet", "som man lærer som en helhet"), ("I jakende setninger", "I jakende setninger"), ("i hele setninger", "med hele setninger"),
     ("anledning som ikke ble brukt", "mulighet som ikke ble brukt"), ("Høflig krav", "Høflig forespørsel"),
 ]
-TSET = {"v_pic_label": "bilde", "time_qtr": "quarter past = kvart over, quarter to = kvart på.", "time_5": "Fram til halv: … past, etter halv: … to.",
-        "err_hair": "hair er utellbart (håret): {s}", "fl_unc": "”{w}” er ikke tellbart → (a) little. a little = litt, little = lite (nesten ingenting).",
-        "wh_how_many": "How many = hvor mange (tellbart). {s}", "mod_be_able_past": "Erstatningsform for ”kunne, klarte å”: was/were able to. {s}",
+TSET = {"v_pic_label": "bilde", "near": "nær", "singular_w": "entall", "plural_w": "flertall", "rv_prep": "Verb + preposisjon (apologise for, accuse of, congratulate on, insist on, dream of) + -ing-form: {s}", "time_qtr": "quarter past = kvart over, quarter to = kvart på.", "time_5": "Fram til halv: … past, etter halv: … to.",
+        "err_hair": "hair er utellelig (håret): {s}", "fl_unc": "”{w}” er ikke tellelig → (a) little. a little = litt, little = lite (nesten ingenting).",
+        "wh_how_many": "How many = hvor mange (tellelig). {s}", "mod_be_able_past": "Erstatningsform for ”kunne, klarte å”: was/were able to. {s}",
         "err_job": "Før yrker krever engelsk a/an (norsk har ingen artikkel): {s}"}
 
 

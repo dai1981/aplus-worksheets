@@ -13,7 +13,7 @@ import nordic as T
 import nordic_src as S
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CONF = {"no": dict(pair="swe-nob", lang="nordic_nob", pack="en_nb", data="en_nb_data", units="en_no_units", pre="en_no_", swap=(("Swedish crowns", "Norwegian crowns"), ("Swedish", "Norwegian"), ("Sweden", "Norway"), ("Uppsala", "Bergen"), ("Stockholm", "Oslo"), ("Göteborg", "Trondheim"), ("räknebart", "tellbart"), ("förklaringar", "forklaringer"),
+CONF = {"no": dict(engine="nordic_sv_no", pair="swe-nob", lang="nordic_nob", pack="en_nb", data="en_nb_data", units="en_no_units", pre="en_no_", swap=(("Swedish crowns", "Norwegian crowns"), ("Swedish", "Norwegian"), ("Sweden", "Norway"), ("Uppsala", "Bergen"), ("Stockholm", "Oslo"), ("Göteborg", "Trondheim"), ("Gothenburg", "Trondheim"), ("Gotland", "Lofoten"), ("räknebart", "tellelig"), ("förklaringar", "forklaringer"),
                              ("läromedel", "læremidler"), ("skrivhäfte", "skrivebok"), ("Ersättningsformer", "Erstatningsformer")),
                    grade=lambda g: ("%d_trinn" % (int(g[8:]) + 1)) if g.startswith("arskurs") else "vg%s" % g[9:])}
 
@@ -26,7 +26,8 @@ CONF["dk"] = dict(pair="nob-dan", lang="nordic_dan", pack="en_da", data="en_da_d
 # single words are skipped by nordic_src (they look like identifiers); Swedish ones left in the Norwegian files
 SINGLE = {"no": {'"Kollokationer"': '"Kollokasjoner"', '"Participkonstruktioner: the girl sitting …"': '"Partisippkonstruksjoner: the girl sitting …"',
                  '"Participkonstruktioner"': '"Partisippkonstruksjoner"', '"Vardagssamtal"': '"Hverdagssamtaler"', '"tidsperiod"': '"tidsperiode"', '"torka"': '"tørke"',
-                 '"undantag"': '"unntak"', '"vokalljud"': '"vokallyd"', '"vit"': '"hvit"', '("3:e",': '("3.",'},
+                 '"undantag"': '"unntak"', '"vokalljud"': '"vokallyd"', '"vit"': '"hvit"', '"Datum"': '"Dato"', '"Hels"': '"Helse"', '"skolan"': '"skolen"', '"hemmet"': '"hjemmet"', '"hylla"': '"hylle"', '"schema"': '"timeplan"', '"stolt"': '"stolt"', '"plats"': '"sted"', '"particip"': '"partisipp"', '"motsats"': '"motsetning"',
+                 '"Inversion"': '"Inversjon"', '"Sambandsord"': '"Bindeord"', '"I pennfodralet"': '"I pennalet"', '"sovrum"': '"soverom"', '"ordningen"': '"rekkefølgen"', '"frukost"': '"frokost"', '"ben"': '"bein"', '"flykting"': '"flyktning"', '"kollokation"': '"kollokasjon"', '"omskrivning"': '"omskriving"', '"oregelbundet"': '"uregelmessig"', '"räknebart"': '"tellelig"', '"tellbart"': '"tellelig"', '"Plural"': '"Flertall"', '"ordningstal"': '"ordenstall"', '"get out"': '"get out"', '("3:e",': '("3.",'},
           "dk": {'"pågår"': '"foregår"', '"Partisippkonstruksjoner"': '"Participiumskonstruktioner"', '"Hverdagssamtaler"': '"Hverdagssamtaler"', '"Uregelmessig plural"': '"Uregelmæssig flertal"', '"økonomisk tilvekst"': '"økonomisk vækst"', '"finne på"': '"finde på"'}}
 
 
@@ -36,6 +37,18 @@ def main(cc):
     if c.get("src_lang"):
         T.SRC_LANG[0] = c["src_lang"]
     tr = T.Tr(c["pair"], L.PHRASE, L.POST, L.WORDS, protect_en=True)
+    if c.get("engine"):   # eget regelverk (nordic_sv_no) i stedet for Apertium
+        eng = importlib.import_module(c["engine"])
+        eng.subject("english")
+        tr = eng.Tr()
+        tr.cache = {}
+        base = tr.translate
+
+        def translate(strs, base=base):
+            m = {v: T.english_runs(v, lambda x: "⟦" + x + "⟧" if x.strip() else x) for v in strs}
+            r = base(list(m.values()))
+            return {k: r[x].replace("⟦", "").replace("⟧", "") for k, x in m.items()}
+        tr.translate = translate
     sp = c.get("src_pack", "en_sv")
     n = S.translate_source(os.path.join(HERE, sp + ".py"), os.path.join(HERE, c["pack"] + ".py"), tr,
                            rename=(("import %s_data as _D" % sp, "import %s as _D" % c["data"]),))
@@ -56,8 +69,15 @@ def main(cc):
             continue
         dst = os.path.join(HERE, c["pre"] + c["grade"](g) + ".py")
         n = S.translate_source(f, dst, tr, rename=(("from %sunits import" % pre, "from %s import" % c["units"]),) + c.get("swap", ()) + tuple(SINGLE.get(cc, {}).items()))
+        if cc == "no" and g == "arskurs_9":   # 10. trinn har eksamen, ikke nasjonale prøver
+            t = open(dst).read()
+            for a, b in (("før nasjonale prøver", "før eksamen"), ("på nasjonale prøver i 10. trinn", "på eksamen i 10. trinn"), ("på nasjonale prøver", "på eksamen")):
+                t = t.replace(a, b)
+            open(dst, "w").write(t)
         print(os.path.basename(dst), n)
     tr.save()
+    if c.get("engine"):
+        print(len(tr.unknown), " ".join("%s:%d" % x for x in sorted(tr.unknown.items(), key=lambda x: -x[1])))
 
 
 if __name__ == "__main__":

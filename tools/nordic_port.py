@@ -43,10 +43,29 @@ SEEN = {}
 ONLY = set(filter(None, os.environ.get("NORDIC_ONLY", "").split(",")))   # write only these source slugs
 
 
+def axb(u):
+    """y = kx + m (svensk) -> y = ax + b (norsk)"""
+    line = u["slug"] in ("linjara-funktioner", "rata-linjens-ekvation")
+
+    def _ax(k):
+        t = k.group(0)
+        if u["slug"] == "tangenter":
+            return re.sub(r"(?<![\w<&/'])(?<![\d²³][ \u00a0])m(?![\w'>²³=/]|=')", "b", t.replace("kx + m", "kx + b"))
+        if not line and "kx + m" not in t:
+            return t
+        t = t.replace("kx + m", "ax + b")
+        t = re.sub(r"(?<![\w<&/'])k(?![\w'>=]|=')", "a", t)
+        return re.sub(r"(?<![\w<&/'])(?<![\d²³][ \u00a0])m(?![\w'>²³=/]|=')", "b", t)
+    if line or "kx + m" in json.dumps(u, ensure_ascii=False):
+        u = json.loads(re.sub(r'"(?:[^"\\]|\\.)*"', _ax, json.dumps(u, ensure_ascii=False)))
+    return u
+
+
 def main(cc, subjects):
     cfg = importlib.import_module("nordic_cfg_" + cc).CFG
     lang = importlib.import_module(cfg["LANG"])
-    tr = T.Tr(cfg["PAIR"], lang.PHRASE, lang.POST, lang.WORDS, protect_en=cfg.get("PROTECT_EN", False))
+    eng = importlib.import_module(cfg["ENGINE"]) if cfg.get("ENGINE") else None
+    tr = eng.Tr() if eng else T.Tr(cfg["PAIR"], lang.PHRASE, lang.POST, lang.WORDS, protect_en=cfg.get("PROTECT_EN", False))
     if cfg.get("SRC_LANG"):
         T.SRC_LANG[0] = cfg["SRC_LANG"]
     src = cfg.get("FROM", "se")
@@ -55,13 +74,22 @@ def main(cc, subjects):
     issues, left = [], {}
     for se_subj in subjects:
         dups = []
+        if eng and hasattr(eng, 'subject'):
+            eng.subject(se_subj)
+            tr.cache = {}
         subj, _name = cfg["SUBJ"][se_subj]
         files = sorted(glob.glob(os.path.join(ROOT, "content", src, se_subj, "*", "*.json")))
         units = [(f.split("/")[-2], json.load(open(f))) for f in files]
         units = [(g, u) for g, u in units if g in cfg["GRADES"][se_subj] and "%s/%s" % (g, u["slug"]) not in cfg.get("SKIP", ())]
         strings = []
-        for g, u in units:
+        for ui, (g, u) in enumerate(units):
             u["standard_text"] = strip_src(u["standard_text"])
+            if g.startswith("fysik") and cc == "no":   # fysikk: hastighet (vektor) = fart, fart (skalar) = banefart
+                u = json.loads(re.sub(r"\b([Ff])art(en)?\b", lambda k: "⟦%sanefart%s⟧" % ("B" if k.group(1) == "F" else "b", k.group(2) or ""), json.dumps(u, ensure_ascii=False)))
+                units[ui] = (g, u)
+            if eng and se_subj == "matematik":   # norsk skrivemåte: y = ax + b
+                u = axb(u)
+                units[ui] = (g, u)
             strings += T.walk_strings(u)
         m = tr.translate(strings)
         tr.save()
@@ -70,8 +98,10 @@ def main(cc, subjects):
             v = T.apply(u, m)
             ng, gname, _gs = cfg["GRADES"][se_subj][g]
             sets = []
-            for st in v["sets"]:
-                for it in st["items"]:
+            for si, st in enumerate(v["sets"]):
+                for ii, it in enumerate(st["items"]):
+                    if eng and hasattr(eng, "item_fix"):
+                        it = st["items"][ii] = eng.item_fix(u["sets"][si]["items"][ii], it)
                     if len(set(it["c"])) != 4 and (not ONLY or u["slug"] in ONLY):
                         dups.append((u["slug"], it["c"]))
                     for w in leftover(it["q"] + " " + " ".join(it["c"]) + " " + it["e"], cfg):

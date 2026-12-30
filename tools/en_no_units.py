@@ -18,12 +18,12 @@ import en_vocab
 import en_read
 import en_nb as en_sv
 
-UPDATED = "2026-12-09"
+UPDATED = "2026-12-30"
 GRADES = ["%d-trinn" % i for i in range(2, 11)] + ["vg%d" % i for i in range(1, 4)]
 N = {g: (int(g.split("-")[0]) - 1 if g.endswith("trinn") else 9 + int(g[2:])) for g in GRADES}   # same numbers as the Swedish units (seed)
 LAB = {g: ("%s. trinn" % g.split("-")[0] if g.endswith("trinn") else ("Vg1" if g == "vg1" else ("Engelsk 1 (Vg2)" if g == "vg2" else "Engelsk 2 (Vg3)"))) for g in GRADES}
 DOM = {"G": "Grammatikk", "W": "Ordforråd", "L": "Leseforståelse", "K": "Muntlig og skriftlig kommunikasjon"}
-STD_URL = "https://www.udir.no/lk20/eng01-04"
+STD_URL = "https://www.udir.no/lk20/eng01-06"
 STD_URL_GY = "https://www.udir.no/lk20/eng04-02"
 SRC = {"1–4": "(sammendrag; LK20, læreplan i engelsk, kompetansemål etter 4. trinn)",
        "5–7": "(sammendrag; LK20, læreplan i engelsk, kompetansemål etter 7. trinn; nasjonale prøver på 5. og 8. trinn)",
@@ -34,7 +34,7 @@ SRC = {"1–4": "(sammendrag; LK20, læreplan i engelsk, kompetansemål etter 4.
 SWAP = [("lives in ____ Germany", "lives in ____ France"), ("lives in Germany.", "lives in France."),
         ("the German school-leaving exam", "the Norwegian exam"), ("the Swedish national test", "the Norwegian exam"), ("in Germany", "in Norway"), ("from Germany", "from Norway"),
         ("to Germany", "to Norway"), ("in Sweden", "in Norway"), ("from Sweden", "from Norway"), ("to Sweden", "to Norway"), ("Swedish", "Norwegian"), ("Sweden", "Norway"),
-        ("I lived in Bonn", "I lived in Bergen"), ("lived in Bonn", "lived in Bergen"), ("Uppsala", "Bergen"), ("Stockholm", "Oslo")]
+        ("I lived in Bonn", "I lived in Bergen"), ("lived in Bonn", "lived in Bergen"), ("Uppsala", "Bergen"), ("Stockholm", "Oslo"), ("Gothenburg", "Trondheim"), ("Gotland", "Lofoten"), ("Malmö", "Tromsø"), ("Umeå", "Bodø")]
 LEAKS = ["Germany", "Bonn", "Abitur", "German school", "ß", "Klasse", "Englisch", "Polsk", "matura", "Sweden", "Swedish", "Lgr22", "Gy25", "svensk", "Sverige", "ä", "ö", "Ä", "Ö"]
 HEAD = [("<h2>Så tänker du</h2>", "<h2>Slik tenker du</h2>"), ("<h2>Vanliga fel</h2>", "<h2>Vanlige feil</h2>"), ("<th>Fel</th><th>Rätt</th>", "<th>Feil</th><th>Riktig</th>"),
         ("<span class='sn-ex-t'>Exempel</span>", "<span class='sn-ex-t'>Eksempel</span>")]

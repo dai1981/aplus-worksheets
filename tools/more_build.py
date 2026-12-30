@@ -473,7 +473,8 @@ def cmd_nordic(cc, only=None):
     import nordic as T, nordic_fix, nordic_port
     cfg = importlib.import_module("nordic_cfg_" + cc).CFG
     lang = importlib.import_module(cfg["LANG"])
-    tr = T.Tr(cfg["PAIR"], lang.PHRASE, lang.POST, lang.WORDS, protect_en=cfg.get("PROTECT_EN", False))
+    eng = importlib.import_module(cfg["ENGINE"]) if cfg.get("ENGINE") else None
+    tr = eng.Tr() if eng else T.Tr(cfg["PAIR"], lang.PHRASE, lang.POST, lang.WORDS, protect_en=cfg.get("PROTECT_EN", False))
     if cfg.get("SRC_LANG"):
         T.SRC_LANG[0] = cfg["SRC_LANG"]
     src = cfg.get("FROM", "se")
@@ -490,7 +491,11 @@ def cmd_nordic(cc, only=None):
         slug = lock.get("%s/%s/%s/%s" % (subj, ng, g, u["slug"]))
         p = os.path.join(ROOT, "content", cc, subj, ng, "%s.json" % slug)
         if slug and os.path.exists(p) and (not only or re.search(only, os.path.relpath(p, os.path.join(ROOT, "content")))):
-            jobs.append((p, {"sets": [{"title": "", "items": items} for items in unpack(u["more"])]}))
+            pu = {"slug": u["slug"], "sets": [{"title": "", "items": items} for items in unpack(u["more"])]}
+            jobs.append((p, nordic_port.axb(pu) if eng else pu))
+    if eng and hasattr(eng, "subject"):
+        eng.subject(src_subj)
+        tr.cache = {}
     strings = []
     for _p, pu in jobs:
         strings += T.walk_strings(pu)
@@ -500,6 +505,9 @@ def cmd_nordic(cc, only=None):
     stat = {"written": 0, "none": 0}
     for p, pu in jobs:
         v = T.apply(pu, m)
+        if eng and hasattr(eng, "item_fix"):
+            for si, st in enumerate(v["sets"]):
+                st["items"] = [eng.item_fix(x, y) for x, y in zip(pu["sets"][si]["items"], st["items"])]
         v["subject"] = subj
         v = nordic_fix.fix_unit(v, cc)
         base = json.load(open(p, encoding="utf-8"))

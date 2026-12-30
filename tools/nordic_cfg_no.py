@@ -17,7 +17,7 @@ PRG_G = dict([("arskurs-%d" % i, _tr(i + 1)) for i in range(7, 10)] + [("program
 COURSE = {"matematik-1c": "Matematikk 1T", "matematik-2c": "Matematikk R1", "matematik-3c": "Matematikk R1", "matematik-4": "Matematikk R2", "matematik-5": "Matematikk R2",
           "biologi-1": "Biologi 1", "fysik-1b": "Fysikk 1", "kemi-1": "Kjemi 1", "biologi-2": "Biologi 2", "fysik-2": "Fysikk 2", "kemi-2": "Kjemi 2",
           "programmering-1": "Programmering og modellering X"}
-URLS = {"Matematikk 1T": U + "mat01-05", "Matematikk R1": U + "mat03-02", "Matematikk R2": U + "mat03-02", "Biologi 1": U + "bio01-02", "Biologi 2": U + "bio01-02",
+URLS = {"Matematikk 1T": U + "mat09-02", "Matematikk R1": U + "mat03-02", "Matematikk R2": U + "mat03-02", "Biologi 1": U + "bio01-02", "Biologi 2": U + "bio01-02",
         "Fysikk 1": U + "fys01-02", "Fysikk 2": U + "fys01-02", "Kjemi 1": U + "kje01-02", "Kjemi 2": U + "kje01-02", "Programmering og modellering X": U + "prm01-02"}
 FAG = {"matematikk": "Matematikk", "science": "Naturfag", "programmering": "Programmering"}
 FAG_L = {"matematikk": "matematikk", "science": "naturfag", "programmering": "programmering"}
@@ -66,7 +66,7 @@ def URL(subj, g, ng, dom):
     c = course(subj, g, ng)
     if c in URLS:
         return URLS[c]
-    return U + {"matematikk": "mat01-05", "science": "nat01-04", "programmering": "prg01-02"}[subj]
+    return U + {"matematikk": "mat01-06", "science": "nat01-05", "programmering": "prg01-02"}[subj]
 
 
 def SRC(subj, g, ng, gname, dom):
@@ -74,7 +74,7 @@ def SRC(subj, g, ng, gname, dom):
 
 
 CFG = {
-    "PAIR": "swe-nob", "LANG": "nordic_nob", "UPDATED": "2026-12-09",
+    "ENGINE": "nordic_sv_no", "PAIR": "swe-nob", "LANG": "nordic_nob", "UPDATED": "2026-12-30",
     "SUBJ": {"matematik": ("matematikk", "Matematikk"), "science": ("science", "Naturfag"), "programmering": ("programmering", "Programmering")},
     "GRADES": {"matematik": MATH_G, "science": SCI_G, "programmering": PRG_G},
     "DOMAIN": DOMAIN, "SEO": SEO, "CODE": CODE, "URL": URL, "SRC": SRC,
