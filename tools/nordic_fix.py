@@ -119,6 +119,7 @@ NO_ALL = [      # gjelder alle fag, også engelsk og norsk
     (r"«([^«»]*)«", r"«\1»"),
     (r"(\d+) var(?=</)", r"\1 hver"), (r"3 \+ 4 fast tiere", "3 + 4, bare med tiere"), (r"\bpartall tall\b", "partall"), (r"\bflyger\b", "flyr"), (r"om gangen og peke\b", "om gangen og pek"),
     (r"(Begynn [^.<]{3,60}) og telle videre", r"\1 og tell videre"), (r"Tell begge gruppene og sammenligner", "Tell begge gruppene og sammenlign"), (r"fortsett og finne regelen", "fortsett og finn regelen"), (r"sto foran den\.", "sto foran det."),
+    (r"\bkm/h\b", "km/t"), (r"(?<=\d) h\b(?=[ .,;:?)<]|$)(?! ?[·+])", " t"), (r"\bbetales av med\b", "betales ned med"), (r"\bpå en kart\b", "på et kart"), (r"\bTell fra venstre\b", "Regn fra venstre"),
     (r"\bANTALL\.OM\b", "ANTALL.HVIS"), (r"=SUM\(", "=SUMMER("), (r"=MAX\(", "=STØRST("), (r"(?<![A-Z.])SUM(?=[, ]+MAX)", "SUMMER"), (r"(?<=SUMMER, )MAX\b", "STØRST"),
 ]
 
