@@ -4,7 +4,7 @@
 Vier Fragen, zwei Befehle, kein einziges **Fragezeichen**.
 
 ## Der Satz beruhigt sich
-!cells Where does* he live? noidx / … where he lives*. noidx | do/does verschwindet, die Wortstellung wird normal.
+!cells Where does* he live? noidx / … where he lives* noidx | do/does verschwindet, die Wortstellung wird normal.
 Eine indirekte Frage ist keine Frage mehr, sondern ein Teil eines Aussagesatzes. Darum auch nur ein **Punkt**.
 
 ::: Schritt für Schritt
