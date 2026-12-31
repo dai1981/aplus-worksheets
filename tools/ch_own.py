@@ -8,7 +8,7 @@ sys.path.insert(0, HERE)
 from ws_common import write_unit  # noqa: E402
 ROOT = os.path.join(HERE, "..", "content", "ch")
 TXT = [("ß", "ss"), (r"„([^„“”]*)[“”]", r"«\1»"), (r"‚([^‚‘’]*)[‘’]", r"‹\1›")]
-WORD = [(r"Vorfahrt-achten-Schild\b", "Signal «Kein Vortritt»"), (r"(Das )?Schild «?Vorfahrt gewähren»?", lambda m: ("Das " if m.group(1) else "") + "Signal «Kein Vortritt»"), (r"\bein Signal «Kein", "das Signal «Kein"),
+WORD = [(r"\bHähnchenbrust", "Pouletbrust"), (r"((?:entdeckte|im Jahr|sah|Goldfolie|seit|um|bis) \(?)1’([4-9]\d\d)\b(?! ?(?:m|kg|g|W|Fr|J|N|l|s|Pa|V|km|cm|kJ|·|:|\+|%|Personen|Meter|Franken|auf|zu))", r"\g<1>1\2"), (r"Vorfahrt-achten-Schild\b", "Signal «Kein Vortritt»"), (r"(Das )?Schild «?Vorfahrt gewähren»?", lambda m: ("Das " if m.group(1) else "") + "Signal «Kein Vortritt»"), (r"\bein Signal «Kein", "das Signal «Kein"),
         (r"\bVorfahrt\b", "Vortritt"), (r"\bMöhren\b", "Rüebli"), (r"\bMöhre\b", "Rüebli"), (r"\bKarotten?\b", "Rüebli"), (r"\bEisdiele\b", "Gelateria"), (r"\bEisbecher", "Glacebecher"),
         (r"\bEissorten?\b", lambda m: "Glacesorte" + ("n" if m.group().endswith("n") else "")), (r"\bkleine Glacekugeln\b", "kleine Eiskugeln"), (r"(?<!kleine )\bEiskugeln\b", "Glacekugeln"), (r"(Das |das |dem |Dem )?(?:Verkehrs)?[Ss]child «Vortritt gewähren»", lambda m: (m.group(1) or "") + "Signal «Kein Vortritt»"), (r"\bEiskugel\b", "Glacekugel"),
         (r"\bUrlaub\b", "Ferien"), (r"\beine Woche Ferien\b", "eine Woche Ferien"), (r"\bin den Ferien\b(?= *$)", "in die Ferien"), (r"(\bfährt [\d’]+ km) in den Ferien\b", r"\1 in die Ferien"),
