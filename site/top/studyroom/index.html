@@ -536,6 +536,20 @@ body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI","No
 .js-me.solo .js-solo:hover{background:var(--gd);}
 .js-me.solo .js-solo i{display:inline!important;}
 .js-snote[hidden]{display:none;}
+.js-sosub{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 12px;}
+.js-sosub button{border:1.5px solid #d5ddd9;background:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:0.92rem;font-weight:700;color:var(--ink);cursor:pointer;}
+.js-sosub button:hover{background:#eaf7ef;}
+.js-sosub button[aria-checked=true]{background:var(--g);border-color:var(--g);color:#fff;}
+.js-sol{font-size:0.86rem;font-weight:800;color:#3d564a;margin:0 0 6px;}
+.js-stay label.js-soss{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 14px;font-size:0.95rem;font-weight:700;}
+.js-stay .js-soss select{border:1.5px solid #cfe3d8;border-radius:10px;padding:8px 10px;font:inherit;font-weight:800;background:#fff;cursor:pointer;}
+.js-subjs.lock button:not(.on){opacity:.45;}
+.js-soopt{margin:14px 0 0;}
+#js-solop:not(.opt) .js-soopt{display:none;}
+#js-solop .js-sosum{display:block;font-size:1.05rem;font-weight:800;margin:0 0 2px;}
+#js-solop .js-sochg{display:block;margin:10px auto 0;padding:8px 12px;font-size:.92rem;}
+#js-solop .js-sochg:hover{color:#0b5c31;}
+#js-solop.opt .js-sochg{display:none;}
 .js-somins{display:flex;gap:8px;margin:0 0 12px;}
 .js-somins button{flex:1;min-height:50px;border:2px solid #cfe3d8;border-radius:12px;background:#fff;color:#147a43;font:inherit;font-size:1.1rem;font-weight:800;cursor:pointer;}
 .js-somins button:hover{background:#eaf7ef;}
@@ -756,9 +770,15 @@ body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI","No
 <div class="js-wel" id="js-solop" role="dialog" aria-modal="true" aria-labelledby="js-solop-t" hidden>
   <div class="js-wel-box js-bye-box">
     <h2 class="js-wel-t" id="js-solop-t" data-t="so_t"></h2>
-    <div class="js-somins" role="radiogroup" data-ta="so_aria"><button type="button" role="radio" data-m="25"></button><button type="button" role="radio" data-m="50"></button><button type="button" role="radio" data-m="90"></button></div>
-    <div class="js-back"><small data-t="so_back"></small><b id="js-solop-e"></b></div>
-    <p class="js-warn"><b data-t="forget"></b><span data-t="so_n1"></span><br><span id="js-solop-m"></span></p>
+    <div class="js-back"><span class="js-sosum" id="js-sosum"></span><small data-t="so_back"></small><b id="js-solop-e"></b></div>
+    <div class="js-soopt">
+      <p class="js-sol" data-t="so_ws"></p>
+      <div class="js-sosub" id="js-sosub" role="radiogroup" data-ta="subj_aria"></div>
+      <p class="js-sol" data-t="so_wm"></p>
+      <div class="js-somins" role="radiogroup" data-ta="so_aria"><button type="button" role="radio" data-m="25"></button><button type="button" role="radio" data-m="50"></button><button type="button" role="radio" data-m="90"></button></div>
+    </div>
+    <button type="button" class="js-link js-sochg" data-o="1" data-t="so_chg"></button>
+    <p class="js-warn"><span data-t="so_rem"></span><br><span id="js-solop-m"></span></p>
     <button type="button" class="js-btn js-wel-go" id="js-solop-go" data-t="so_go"></button>
     <button type="button" class="js-bye-out" data-x="1" data-t="cancel"></button>
   </div>
@@ -875,7 +895,12 @@ solo_end:['ただいま！戻りました','I\'m back!','我回来了！','我�
 brk_b:['休憩','Break','休息','休息','휴식','Nghỉ','Jeda'],
 brk_re:['勉強を再開する','Resume studying','继续学习','繼續讀書','공부 다시 시작','Học tiếp','Lanjut belajar'],
 brk_note:['休憩中です。時間は止まっています','You\'re on break. The timer is stopped','休息中，计时已暂停','休息中，計時已暫停','휴식 중이에요. 시간이 멈춰 있어요','Đang nghỉ. Đồng hồ đã dừng','Sedang istirahat. Waktu berhenti'],
-so_t:['画面を閉じて勉強する？','Study with the screen off?','关掉屏幕学习？','關掉螢幕讀書？','화면을 끄고 공부할까요?','Tắt màn hình để học?','Belajar dengan layar mati?'],
+so_ws:['何を勉強する？','What will you study?','学什么？','要讀什麼？','무엇을 공부할까요?','Bạn sẽ học môn gì?','Mau belajar apa?'],
+so_wm:['何分勉強する？','For how long?','学多久？','要讀多久？','몇 분 공부할까요?','Trong bao lâu?','Berapa lama?'],
+so_sub:['勉強した科目','Subject you studied','学习的科目','讀的科目','공부한 과목','Môn đã học','Pelajaran tadi'],
+so_lock:['科目を変えるときは、一度「ただいま！」で戻ってね。ここまでの時間は「{s}」に入ります','To change the subject, tap "I\'m back!" first. Your time so far goes to {s}','要换科目，请先点「我回来了！」。到现在为止的时间会计入「{s}」','要換科目，請先點「我回來了！」。到目前為止的時間會計入「{s}」','과목을 바꾸려면 먼저 "다녀왔어요!"를 눌러요. 지금까지의 시간은 {s}에 더해져요','Muốn đổi môn, hãy bấm "Mình đã quay lại!" trước. Thời gian đến lúc này được tính cho {s}','Mau ganti pelajaran? Ketuk "Aku sudah kembali!" dulu. Waktumu sejauh ini masuk ke {s}'],
+so_t:['このまま画面を閉じてOK！','You can close the screen now!','现在就可以关掉屏幕！','現在就可以關掉螢幕！','이대로 화면을 꺼도 돼요!','Bạn có thể tắt màn hình ngay!','Layar boleh langsung dimatikan!'],
+so_chg:['科目・時間を変える','Change subject or time','更改科目或时间','更改科目或時間','과목·시간 바꾸기','Đổi môn hoặc thời gian','Ubah pelajaran atau waktu'],
 min_n:['{n}分','{n} min','{n}分钟','{n}分鐘','{n}분','{n} phút','{n} mnt'],
 so_aria:['勉強する時間','Study time','学习时间','讀書時間','공부 시간','Thời gian học','Waktu belajar'],
 so_back:['戻ってくる時刻','Come back at','回来的时间','回來的時間','돌아올 시각','Giờ quay lại','Waktu kembali'],
@@ -1825,6 +1850,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     var b = e.target.closest ? e.target.closest('button[data-s]') : null; if(!b) return;
     var v = b.getAttribute('data-s');
     if($('js-subj').value === v) return;
+    if(solo){ toast(T('so_lock', {s: SN($('js-subj').value)})); return; }
     $('js-subj').value = v;
     ls('jishu_subj', v); markSubj();
     if(inRoom){ room('enter'); toast(T('subj_set', {s: SN(v)})); }
@@ -1968,7 +1994,9 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   }
   // ---- 画面を閉じて勉強（時間を決めて閉じ、戻ったら「できた」で足す） ----
   var solo = null, sWait = 0, soEl = null;
+  function subjSet(v){ if(!v || !$('js-subjs').querySelector('[data-s="' + v + '"]') || $('js-subj').value === v) return; $('js-subj').value = v; ls('jishu_subj', v); markSubj(); if(!askSubjTouched){ $('js-ask-subj').value = v; noteView(); } }
   function setSolo(s){
+    $('js-subjs').classList.toggle('lock', !!s); if(s && s.s) subjSet(s.s);   // 閉じている間は、始めたときの科目
     $('js-solo').hidden = s === undefined;   // 古い jishu_api.php のときは出さない
     var on = !!s;
     if(on){ var at = Date.now() - s.t * 1000; if(!solo || Math.abs(solo.at - at) > 5000 || solo.m !== s.m) solo = {at: at, m: s.m}; }
@@ -1982,22 +2010,26 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     soloTick();
   }
   function nowSec0(){ return base + (inRoom && !paused ? Math.floor((Date.now() - baseAt) / 1000) : 0); }
-  var soMin = 50;
-  function soloPick(on){ $('js-solop').hidden = !on; if(on){ soloSel(soMin); setTimeout(function(){ $('js-solop-go').focus(); }, 50); } }
+  var soMin = 50, soSub = '';
+  try{ var soM0 = +localStorage.getItem('jishu_so_m'); if([25, 50, 90].indexOf(soM0) >= 0) soMin = soM0; }catch(e){}   // 前に選んだ時間を覚えておく
+  function soSubs(f){ return [].map.call($('js-subjs').querySelectorAll('[data-s]'), function(b){ return f(b.getAttribute('data-s')); }).join(''); }
+  function soSum(){ $('js-sosum').textContent = SN(soSub) + ' · ' + T('min_n', {n: soMin}); }
+  function soSubSel(v){ soSub = v; soSum(); $('js-sosub').innerHTML = soSubs(function(x){ return '<button type="button" role="radio" data-sb="' + x + '" aria-checked="' + (x === v) + '">' + esc(SN(x)) + '</button>'; }); }
+  function soloPick(on){ $('js-solop').hidden = !on; $('js-solop').classList.remove('opt'); if(on){ soloSel(soMin); soSubSel($('js-subj').value); setTimeout(function(){ $('js-solop-go').focus(); }, 50); } }
   // 時間を選ぶ小窓を開いたまま画面を閉じた・タイマーをかけに行った人も、そのまま始めたことにする（戻ったら、できた分を聞く）
   // 開始の合図を送ったら true（退室・離席の合図は送らない。先に届くと始められないため）
   var soSent = false;
   function soloHide(){
     if(soSent) return true;
     if($('js-solop').hidden || !inRoom || solo || sWait || !navigator.sendBeacon) return false;
-    var fd = new FormData(); fd.append('act', 'solo'); fd.append('m', soMin); fd.append('r', ROOM); fd.append('id', myId); fd.append('subj', $('js-subj').value);
+    var fd = new FormData(); fd.append('act', 'solo'); fd.append('m', soMin); fd.append('r', ROOM); fd.append('id', myId); fd.append('subj', soSub);
     soSent = navigator.sendBeacon(API, fd); if(soSent) soloPick(false);
     return soSent;
   }
   function soloSel(m){
     soMin = m;
     $('js-solop').querySelectorAll('[data-m]').forEach(function(b){ b.setAttribute('aria-checked', +b.dataset.m === m ? 'true' : 'false'); b.textContent = T('min_n', {n: b.dataset.m}); });
-    $('js-solop-e').textContent = hm(new Date(Date.now() + m * 60000)); $('js-solop-m').textContent = T('so_n2', {n: m});
+    $('js-solop-e').textContent = hm(new Date(Date.now() + m * 60000)); $('js-solop-m').textContent = T('so_n2', {n: m}); soSum();
   }
   function hm(e){ return e.getHours() + ':' + ('0' + e.getMinutes()).slice(-2); }
   // 開いたまま・別のタブを見ている人には、終わった時刻に音とタブの文字で知らせる
@@ -2036,6 +2068,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     }).join('');
     soEl = document.createElement('div'); soEl.className = 'js-stay'; soEl.setAttribute('role', 'dialog'); soEl.setAttribute('aria-modal', 'true');
     soEl.innerHTML = '<div><b>' + esc(T('wb')) + '<br>' + esc(T('so_q', {n: m})) + '</b><p>' + esc(T('so_qs')) + '</p>'
+      + '<label class="js-soss">' + esc(T('so_sub')) + '<select>' + soSubs(function(x){ return '<option value="' + x + '"' + (x === $('js-subj').value ? ' selected' : '') + '>' + esc(SN(x)) + '</option>'; }) + '</select></label>'
       + '<button type="button" class="js-btn js-so1" data-m="' + m + '">' + esc(T('so_done', {n: m})) + '</button>'
       + '<button type="button" class="js-link js-so1" data-x="1">' + esc(T('so_part')) + '</button><div class="js-somin" hidden>' + c + '</div>'
       + (done ? '' : '<button type="button" class="js-link js-so1" data-x="2">' + esc(T('so_more')) + '</button>') + '</div>';
@@ -2044,15 +2077,17 @@ document.getElementById('ap-lang').addEventListener('change', function(){
       var b = ev.target.closest('button'); if(!b) return;
       if(b.dataset.x === '1'){ soEl.querySelectorAll('.js-so1').forEach(function(x){ x.hidden = true; }); soEl.querySelector('.js-somin').hidden = false; soEl.querySelector('.js-somin button').focus(); return; }
       if(b.dataset.x === '2'){ soEl.remove(); soEl = null; return; }
-      soloEnd(+b.dataset.m);
+      soloEnd(+b.dataset.m, soEl.querySelector('select').value);
     });
     soEl.querySelector('.js-btn').focus();
   }
-  function soloEnd(m){
+  function soloEnd(m, sub){
+    sub = sub || $('js-subj').value;
     if(sWait) return; sWait = 1;
     if(soEl){ soEl.remove(); soEl = null; }   // 押したらすぐ閉じる
-    api('solo_end', {m: m}, function(d){
+    api('solo_end', {m: m, ss: sub}, function(d){
       sWait = 0;
+      if(d.ok) subjSet(sub);
       if(!d.ok){ toast(T('net2')); if(soEl){ soEl.remove(); soEl = null; } return; }
       lastAct = Date.now();
       render(d);
@@ -2068,8 +2103,10 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   $('js-solop').addEventListener('click', function(ev){
     if(ev.target === this || ev.target.closest('[data-x]')){ soloPick(false); return; }
     var b = ev.target.closest('button'); if(!b || sWait) return;
-    if(b.dataset.m){ soloSel(+b.dataset.m); return; }
-    sWait = 1;
+    if(b.dataset.m){ soloSel(+b.dataset.m); try{ localStorage.setItem('jishu_so_m', soMin); }catch(e){} return; }
+    if(b.dataset.sb){ soSubSel(b.dataset.sb); return; }
+    if(b.dataset.o){ this.classList.add('opt'); $('js-sosub').querySelector('[aria-checked=true]').focus(); return; }
+    sWait = 1; subjSet(soSub);
     api('solo', {m: soMin}, function(d){
       sWait = 0;
       if(!d.ok || !d.solo){ toast(T('net2')); return; }
