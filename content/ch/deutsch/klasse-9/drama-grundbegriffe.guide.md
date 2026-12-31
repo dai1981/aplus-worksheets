@@ -1,5 +1,5 @@
 ## Fünf Akte als Berg
-!draw 340 180 ; ~ 20,150 320,150 L 1 ; - 30,150 100,90 170,30 240,90 310,150 G 3 ; o 30 150 4 R ; o 100 90 4 R ; o 170 30 4 R ; o 240 90 4 R ; o 310 150 4 R ; t 40 170 "Exposition" 12 ; t 88 78 "Steigerung" 12 K e ; t 170 18 "Höhepunkt, Wende" 13 ; t 252 78 "Retardierung" 12 K s ; t 296 170 "Katastrophe" 12 | Das Schema stammt von Gustav Freytag (1863).
+!draw 340 180 ; ~ 20,150 320,150 L 1 ; - 30,150 100,90 170,30 240,90 310,150 G 3 ; o 30 150 4 R ; o 100 90 4 R ; o 170 30 4 R ; o 240 90 4 R ; o 310 150 4 R ; t 40 170 "Exposition" 12 ; t 56 76 "Steigerung" 12 ; t 170 18 "Höhepunkt, Wende" 13 ; t 290 76 "Retardierung" 12 ; t 296 170 "Katastrophe" 12 | Das Schema stammt von Gustav Freytag (1863).
 
 | Begriff | bedeutet |
 | Exposition | führt Figuren, Ort, Konflikt ein |
