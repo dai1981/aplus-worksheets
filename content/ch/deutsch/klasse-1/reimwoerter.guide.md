@@ -1,9 +1,9 @@
 ## Hinten gleich, vorne anders
 !mark H=anders aus=gleich M=anders aus=gleich | Haus, Maus: Das Ende klingt gleich.
 
-!pics house=Haus mouse=Maus tree=Baum fish=Fisch | Welche zwei reimen sich?
+!pics bell=Glocke fish=Fisch sock=Socke tree=Baum | Welche zwei reimen sich?
 
-Mach die Augen zu und sprich nur das **Ende**: -aus, -aus, -aum, -isch. So hörst du es am besten.
+Mach die Augen zu und sprich nur das **Ende**: -ocke, -isch, -ocke, -aum. So hörst du es am besten.
 
 ## Das Reim-Rad
 Lass «-ase» stehen und wechsle den Anfang: N-ase, H-ase, V-ase, Bl-ase. Klappt es mit «-anne»? T-anne, K-anne, W-anne, Pf-anne.

@@ -1,7 +1,7 @@
 ## Jedes Nomen hat einen Freund
 !mark der=Begleiter Hund=Nomen die=Begleiter Kuh=Nomen das=Begleiter Haus=Nomen | der, die oder das
 
-!pics dog=der tree=der mouse=die flower=die house=das egg=das | Sag Begleiter und Nomen immer zusammen.
+!pics dog=der tree=der leaf=das flower=die house=das egg=das | Sag Begleiter und Nomen immer zusammen.
 
 Das ist wie bei Velo und Helm: nie ohne. Lernst du ein neues Wort, lern den Begleiter gleich mit.
 

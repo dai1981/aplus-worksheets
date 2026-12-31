@@ -3,7 +3,7 @@
 
 Halte die Hand vor den Mund. Bei **P** spürst du einen Luftstoss, bei **M** nicht. Bei **M** kitzeln die Lippen. So merkst du dir Laute.
 
-!pics apple=A fish=F snail=Schn mouse=M | Welchen Anlaut hörst du?
+!pics apple=A fish=F snail=Schn moon=M | Welchen Anlaut hörst du?
 
 ## Laut oder Buchstabe?
 Der Buchstabe heisst «Em». Der Laut klingt nur «mmm». Beim Lesen brauchst du den **Laut**. Lies also nicht «Em-a-em-a», sondern «Mmmaamma».
