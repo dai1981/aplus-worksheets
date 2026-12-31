@@ -25,7 +25,7 @@ def load():
     return m
 
 
-_SP = [("colour", "color"), ("grey", "gray"), ("metre", "meter"), ("litre", "liter"), ("favourite", "favorite"), ("centre", "center"),
+_SP = [("ß", "ss"), ("colour", "color"), ("grey", "gray"), ("metre", "meter"), ("litre", "liter"), ("favourite", "favorite"), ("centre", "center"),
        ("behaviour", "behavior"), ("neighbour", "neighbor"),
        # New Zealand wording of the same distractor (tools/nz_sci_data.py SIMPLE)
        ("mudskippers", "small fish"), ("creek", "stream"), ("eucalyptus", "lavender"), ("bushfire", "wildfire"),
@@ -85,12 +85,14 @@ def apply_sets(sets):
 def main():
     dry = "--dry" in sys.argv
     m = load()
+    # Switzerland writes ss, never ß
+    sm = {k.replace("ß", "ss"): v.replace("ß", "ss") for k, v in m.items()}
     tot = files = 0
     for f in sorted(glob.glob("content/*/*/*/*.json")):
         if f.startswith("content/jp/"):
             continue
         d = json.load(open(f))
-        n = sum(apply_item(it, m) for s in d["sets"] for it in s["items"])
+        n = sum(apply_item(it, sm if f.startswith("content/ch/") else m) for s in d["sets"] for it in s["items"])
         if n:
             tot += n; files += 1
             if not dry:

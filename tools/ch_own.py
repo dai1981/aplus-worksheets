@@ -18,7 +18,9 @@ WORD = [(r"Vorfahrt-achten-Schild\b", "Signal «Kein Vortritt»"), (r"(Das )?Sch
         (r"\bAufzug\b", "Lift"), (r"\bAufzugs\b", "Lifts"), (r"\bKrankenhaus\b", "Spital"), (r"\bKlassenarbeit", "Prüfung"), (r"\bFührerschein", "Führerausweis"), (r"\bauf dem Jahrmarkt\b", "an der Chilbi"), (r"\bJahrmarkt\b", "Chilbi"),
         (r"\bder Billett\b", "das Billett"), (r"\bDie Billett\b", "Das Billett"), (r"\bdie Billett\b", "das Billett"), (r"\beine Billett\b", "ein Billett"), (r"\bEine Billett\b", "Ein Billett"), (r"\bjede Billett\b", "jedes Billett"),
         (r"\beine Rüebli\b", "ein Rüebli"), (r"\bder Rüebli\b", "des Rüeblis"), (r"\bdie Rüebli ist\b", "das Rüebli ist"), (r"\bParkplätze\b", "Parkplätze"), (r"\bparken\b", "parkieren"), (r"\bparkt\b", "parkiert"),
-        (r"\bPfannkuchen\b", "Omeletten"), (r"\bTüten\b", "Säcke"), (r"\bTüte\b", "Tüte"), (r"\bGrundschul", "Primarschul"), (r"\bOberstufe\b", "Oberstufe")]
+        (r"\bPfannkuchen\b", "Omeletten"), (r"\bTüten\b", "Säcke"), (r"\bTüte\b", "Tüte"), (r"\bGrundschul", "Primarschul"), (r"\bOberstufe\b", "Oberstufe"),
+        (r"\b([Bb]ei beiden Zahlen) der Punkt\b", r"\1 den Punkt"), (r"\bim Ergebnis der Punkt setzen\b", "im Ergebnis den Punkt setzen"), (r"\bsetzt der Punkt im Ergebnis\b", "setzt den Punkt im Ergebnis"),
+        (r"\bwenn man der Punkt überschreitet, setzt man es im\b", "wenn man den Punkt überschreitet, setzt man ihn im")]
 R = [(re.compile(a), b) for a, b in TXT]
 RW = [(re.compile(a), b) for a, b in TXT + WORD]
 KEEP = re.compile(r"(<span class='code'>.*?</span>(?!</span>)|<[^>]*>)", re.S)
