@@ -210,7 +210,7 @@ WORD = {"de": {"Yes": "Ja", "No": "Nein", "AND": "UND", "OR": "ODER", "NOT": "NI
 
 
 import guide_fr, guide_es, guide_br, guide_it
-WORD["fr"] = guide_fr.WORD; WORD["es"] = guide_es.WORD; WORD["br"] = guide_br.WORD; WORD["it"] = guide_it.WORD; import guide_ar; WORD["ar"] = guide_ar.WORD; import guide_id; WORD["id"] = guide_id.WORD; import guide_vn; WORD["vn"] = guide_vn.WORD; import guide_tr; WORD["tr"] = guide_tr.WORD; import guide_nl; WORD["nl"] = guide_nl.WORD; import guide_pl; WORD["pl"] = guide_pl.WORD; import guide_se; WORD["se"] = guide_se.WORD; import guide_no; WORD["no"] = guide_no.WORD; import guide_dk; WORD["dk"] = guide_dk.WORD; import guide_ch; WORD["ch"] = guide_ch.WORD
+WORD["fr"] = guide_fr.WORD; WORD["es"] = guide_es.WORD; WORD["br"] = guide_br.WORD; WORD["it"] = guide_it.WORD; import guide_ar; WORD["ar"] = guide_ar.WORD; import guide_id; WORD["id"] = guide_id.WORD; import guide_vn; WORD["vn"] = guide_vn.WORD; import guide_tr; WORD["tr"] = guide_tr.WORD; import guide_nl; WORD["nl"] = guide_nl.WORD; import guide_pl; WORD["pl"] = guide_pl.WORD; import guide_se; WORD["se"] = guide_se.WORD; import guide_no; WORD["no"] = guide_no.WORD; import guide_dk; WORD["dk"] = guide_dk.WORD; import guide_ch; WORD["ch"] = guide_ch.WORD; import guide_at; WORD["at"] = {**WORD["de"], **guide_at.WORD}
 _FAM = [{"gr": 1, "zł": 100}, {"mm": 1, "cm": 10, "dm": 100, "m": 1000, "km": 10**6}, {"ct": 1, "€": 100}, {"mg": 1, "g": 1000, "kg": 10**6, "t": 10**9}, {"ml": 1, "cl": 10, "l": 1000, "hl": 10**5}, {"s": 1, "min": 60, "h": 3600}]
 
 
@@ -276,7 +276,7 @@ def tidy(h, cc, grade=""):
         if cc == "tr": t = re.sub(r"(?<![\d%])(\d+(?:,\d+)?)[ \u00a0]?%", r"%\1", t)
         if cc == "nl": t = re.sub(r"^€ ?(\d+)$", "€\u00a0\\1", t); t = re.sub(r"(?<![\d,.])(\d{1,3})[\u00a0\u202f](?=\d{3}(?!\d))", r"\1.", t)
         else: t = re.sub(r"^€(\d+)$", "\\1\u00a0€", t)
-        t = re.sub(r"^(\d+)c$", "\\1\u00a0" + ("ct" if cc in ("de", "at") else "c"), t)
+        t = re.sub(r"^(\d+)c$", "\\1\u00a0" + ("ct" if cc == "de" else "c"), t)
         return w.get(t.strip(), t)
     def svg(v):
         clk[0] = "<circle" in v.group(1)      # a clock face

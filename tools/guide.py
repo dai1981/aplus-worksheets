@@ -58,6 +58,7 @@ Format
   !won !yut !sero !nanum !gareu !dal !muk !gonggi = Korean classroom, see guide_kr.py; in kr/ write 4536, 12,345, 2.5, 17 ÷ 5 = 3…2, 3500원, ‘ … ’
   !tien !dattinh !chia !sodo !oanquan !gachbong !lich !quetinh !bi !luoi !tranh !canthang !bando !hang !kiemdem !daso !tachgop !sosanh !dia = Vietnamese classroom, see guide_vn.py
   !rupiah !peta !gambar !timbang !susun !porogapit !congklak !batik !kalender !lidi !kelereng !anyam !nilai !turus !petak !bagian !banding !piring = Indonesian classroom, see guide_id.py; in id/ write 4.536, 2,5, 12 : 3, Rp3.500
+  !riesenrad !ergaenze !hoehen !monatsblatt !fluss = Austrian classroom, see guide_at.py
   !franken !gondeln !wegweiser !profil !fahrplan !kreuz !jass !rechenstrich !schriftlich !dreisatz ... = Swiss classroom, see guide_ch.py; in ch/ write 4500 or 4’500, 2.5, 12 : 3, 3 × 4 (Gymnasium 3 · 4), 3.50 Fr., « … », no ß
   !talhop !tiervenhus !opstil !trappe !kontanter !maaned !klodser !perler ... = Danish classroom, see guide_dk.py; in dk/ write 4.536, 2,5, 12 : 3, 3 · 4
   !tallhopp !tallvenn !oppstill !deling !kroner !kalenderark !gradestokk !strikk ... = Norwegian classroom, see guide_no.py; in no/ write 4 536, 2,5, 12 : 3, 3 · 4
@@ -768,8 +769,8 @@ import guide_in
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_in.FIG.items()})
 import guide_ph
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_ph.FIG.items()})
-import guide_eu, guide_th, guide_tr, guide_nl, guide_pl, guide_se, guide_no, guide_dk, guide_ch
-FIG_CH = guide_ch.FIG; FIG_TR = guide_tr.FIG; FIG_NL = guide_nl.FIG; FIG_PL = guide_pl.FIG; FIG_SE = guide_se.FIG; FIG_NO = guide_no.FIG; FIG_DK = guide_dk.FIG
+import guide_eu, guide_th, guide_tr, guide_nl, guide_pl, guide_se, guide_no, guide_dk, guide_ch, guide_at
+FIG_CH = {**guide_ch.FIG, **guide_at.FIG}; FIG_TR = guide_tr.FIG; FIG_NL = guide_nl.FIG; FIG_PL = guide_pl.FIG; FIG_SE = guide_se.FIG; FIG_NO = guide_no.FIG; FIG_DK = guide_dk.FIG
 import guide_fr, guide_es, guide_br, guide_it
 FIG.update({k: (lambda a, cap, f=f: f(a, cap, fig)) for k, f in guide_it.FIG.items()})
 import guide_ar
@@ -999,7 +1000,7 @@ def check():
             if len("".join(w)) < (560 if re.search("/(?:kindergarten|grade-[12])/", rel) else 740 if re.search("/grade-[3-6]/", rel) else 900): errs.append("%s: only %d letters" % (rel, len("".join(w))))
         elif rel[:3] == "th/":
             if len(w) < (900 if re.search("/prathom-", rel) else 930): errs.append("%s: only %d letters" % (rel, len(w)))
-        elif len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < (1000 if re.match("ch/[^/]+/(?:kindergarten|klasse-[12])/|dk/[^/]+/[0-3]-klasse/|no/[^/]+/[1-3]-trinn/|id/[^/]+/(?:tk|kelas-[12])/|tr/[^/]+/(?:okul-oncesi|[12]-sinif)/|vn/[^/]+/lop-[1-3]/|nl/[^/]+/groep-(?:1-2|3)/|pl/[^/]+/klasa-[12]/|se/[^/]+/(?:forskoleklass|arskurs-[123])/", rel) else 1200):
+        elif len(w) < MIN_WORDS and len(re.sub(r"\s", "", " ".join(w))) < (1000 if re.match("at/[^/]+/schulstufe-[12]/|ch/[^/]+/(?:kindergarten|klasse-[12])/|dk/[^/]+/[0-3]-klasse/|no/[^/]+/[1-3]-trinn/|id/[^/]+/(?:tk|kelas-[12])/|tr/[^/]+/(?:okul-oncesi|[12]-sinif)/|vn/[^/]+/lop-[1-3]/|nl/[^/]+/groep-(?:1-2|3)/|pl/[^/]+/klasa-[12]/|se/[^/]+/(?:forskoleklass|arskurs-[123])/", rel) else 1200):
             errs.append("%s: only %d words" % (rel, len(w)))
         # "(wrong)" on the line, or <!--wrong--> (not shown), marks a mistake that is shown on purpose
         # inline code, remainders (17 MOD 5 = 2) and binary numbers are not checked as sums
