@@ -32,7 +32,7 @@ CITIES = {"Berlin": "Wien", "Hamburg": "Graz", "München": "Linz", "Köln": "Sal
           "Dresden": "Villach", "Leipzig": "Wels", "Bremen": "St. Pölten", "Hannover": "Dornbirn", "Kassel": "Steyr", "Fulda": "Feldkirch",
           "Augsburg": "Bregenz", "Ulm": "Leoben", "Mannheim": "Krems", "Nürnberg": "Wiener Neustadt", "Düsseldorf": "Baden",
           "Dortmund": "Wolfsberg", "Bonn": "Eisenstadt", "Mainz": "Amstetten", "Kiel": "Lustenau", "Potsdam": "Mödling",
-          "Rostock": "Hallein", "Erfurt": "Kufstein", "Magdeburg": "Traun", "Duisburg": "Schwechat", "Essen": "Spittal",
+          "Rostock": "Hallein", "Erfurt": "Kufstein", "Magdeburg": "Traun", "Duisburg": "Schwechat",
           "Bayern": "Tirol", "Sachsen": "Steiermark", "Hessen": "Kärnten", "Thüringen": "Vorarlberg", "Freiburg": "Bludenz",
           "Heidelberg": "Hallstatt", "Regensburg": "Gmunden", "Würzburg": "Zwettl", "Lübeck": "Bad Ischl", "Münster": "Melk"}
 _CITY_RE = re.compile(r"\b(%s)\b" % "|".join(sorted(CITIES, key=len, reverse=True)))

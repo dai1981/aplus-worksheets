@@ -15,6 +15,8 @@ W = [(r"\beine Tüte\b", "ein Sackerl"), (r"\bEine Tüte\b", "Ein Sackerl"), (r"
      (r"\bvier Stühlen\b", "vier Sesseln"), (r"\bStühlen\b", "Sesseln"), (r"\bStühle\b", "Sessel"), (r"\bStuhl\b", "Sessel"), (r"(\d(?: |\u00a0|&nbsp;)?)ct\b", r"\1c"), (r"\bCt\b", "c"), (r"\bct\b", "c")]
 MAT = [(r"\bJungen\b", "Buben"), (r"\bJunge\b", "Bub"), (r"\bKartoffeln\b", "Erdäpfel"), (r"\bfür Erdäpfel\b", "für Erdäpfel"), (r"\bTomaten\b", "Paradeiser"), (r"\b[Ee]in Drachen \(Drachenviereck\)", lambda m: m.group()[0] + "in Deltoid"), (r"\bDrachenvierecken\b", "Deltoiden"), (r"\bDrachenvierecke\b", "Deltoide"), (r"\bDrachenvierecks\b", "Deltoids"), (r"\bDrachenviereck\b", "Deltoid"), (r"\bMittelsenkrechte", "Streckensymmetrale"), (r"\bWinkelhalbierende", "Winkelsymmetrale"), (r"\bSeitenhalbierende", "Schwerlinie"), (r"\bSchwerliniers?\b", "Schwerlinie"),
        (r"(gleich)schenklig", r"\1schenkelig"), (r"([a-z])winklig", r"\1winkelig"), (r"\bmit dem Dreisatz\b", "mit der Schlussrechnung"), (r"\bmit Formel und Dreisatz\b", "mit Formel und Schlussrechnung"), (r"\bim Dreisatz\b", "mit der Schlussrechnung"), (r"\bder Dreisatz\b", "die Schlussrechnung"), (r"\bMit dem Dreisatz\b", "Mit der Schlussrechnung"), (r"\bDreisatz\b", "Schlussrechnung")]
+ESSEN = (r"\bSpittal\b(?! an der Drau)", "Essen")
+W.append(ESSEN)
 W, MAT = ([(re.compile(a), b) for a, b in x] for x in (W, W + MAT))
 KEEP = re.compile(r"(<span class='code'>.*?</span>(?!</span>)|<[^>]*>)", re.S)
 
@@ -41,8 +43,8 @@ def walk(o, rules, key=""):
 
 def main():
     n = 0
-    for sub in sys.argv[1:] or ["mathematik", "science", "informatik"]:
-        rules = MAT if sub == "mathematik" else W
+    for sub in sys.argv[1:] or ["mathematik", "science", "informatik", "english", "deutsch"]:
+        rules = MAT if sub == "mathematik" else [(re.compile(ESSEN[0]), ESSEN[1])] if sub in ("english", "deutsch") else W
         for f in sorted(glob.glob("%s/%s/*/*.json" % (ROOT, sub))):
             u = json.load(open(f, encoding="utf-8"))
             v = walk(u, rules)
