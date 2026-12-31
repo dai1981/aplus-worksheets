@@ -137,7 +137,10 @@ def _sets():
 
 def pic(a, cap, fig):
     """!pic ie-cow [only,these,ids] | caption : a labelled picture of the figure packs (tools/fig/sets/pics_sci*.py)"""
-    A, B = _sets(); t, base, parts = (B.PIC.get(a[0]) or A.PIC[a[0]]); only = a[1].split(",") if len(a) > 1 else None; s = base + "".join(p[3] for p in parts)
+    A, B = _sets(); sw = a[0].startswith("chs-"); a = ["de-" + a[0][4:]] + list(a[1:]) if sw else a   # chs-… = the German picture in Swiss spelling
+    t, base, parts = (B.PIC.get(a[0]) or A.PIC[a[0]])
+    if sw: t = t.replace("ß", "ss"); parts = [(p[0], p[1].replace("ß", "ss"), p[2], p[3], min(max(p[4], len(p[1]) * 3.7 + 4), 356 - len(p[1]) * 3.7), p[5]) for p in parts]
+    only = a[1].split(",") if len(a) > 1 else None; s = base + "".join(p[3] for p in parts)
     if a[0][:3] in ("fr_", "es_", "br_", "it_", "mx_", "ar_"):
         import pics_mth_fr, pics_mth_es, pics_mth_br, pics_mth_it, pics_mth_mx, pics_mth_ar; sh = {**pics_mth_ar.SHORT, **pics_mth_mx.SHORT, **pics_mth_it.SHORT, **pics_mth_fr.SHORT, **pics_mth_es.SHORT, **pics_mth_br.SHORT}.get(a[0], {}); parts = [(p[0], sh.get(p[0], p[1])) + tuple(p[2:]) for p in parts]
     if a[0][:3] == "ch_":
