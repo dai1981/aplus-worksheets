@@ -2580,6 +2580,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   function zLoad(){
     var from = zLast, gen = ++zGen;
     api('chat', {since: from, z: 1}, function(d){
+      if(d.err === 'ban' && zOn){ zClose(); toast(ERR.ban, true); return; }   // 先生に退場させられたとき
       if(!d.ok || !zOn || gen !== zGen) return;
       var e = $('js-zs'), end = !from || e.scrollHeight - e.scrollTop - e.clientHeight < 60, c = $('js-zc');
       (d.hid || []).forEach(zDrop);
