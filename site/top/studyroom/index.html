@@ -106,6 +106,62 @@ body{color:var(--ink);}
 .js-m.tome div{border-color:#f0a24b;box-shadow:0 0 0 2px #ffe3bf;}
 .js-m.flash div{animation:js-flash 1.2s;}
 @keyframes js-flash{0%,60%{background:#fff3b0;}}
+/* 雑談の部屋：自習室の上に全画面で開く（色を変えて、別の部屋とすぐわかるように） */
+.js-zgo{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 8px;border:1.5px solid #f3c48b;background:#fff7ec;color:#9a4b00;border-radius:12px;padding:9px 12px;font:inherit;font-size:.92rem;font-weight:800;text-align:left;cursor:pointer;}
+.js-zgo:hover{background:#ffeed8;border-color:#f08c00;}
+.js-zgo svg{width:20px;height:20px;flex:0 0 auto;}
+.js-zgo em{margin-left:auto;font-style:normal;font-size:.74rem;font-weight:700;display:inline-flex;align-items:center;gap:5px;color:#157a40;}
+.js-zgo em i{width:8px;height:8px;border-radius:50%;background:#1f9d55;animation:js-zlive 1.6s infinite;}
+@keyframes js-zlive{50%{opacity:.25;}}
+.js-gd{position:relative;margin:8px 0 0;padding:12px 40px 12px 14px;border:2px solid #f08c00;border-radius:14px;background:#fff7ec;color:#5b3200;animation:js-gdin .35s ease-out;}
+@keyframes js-gdin{from{opacity:0;transform:translateY(8px);}}
+.js-gd b{display:block;font-size:1.05rem;color:#9a4b00;}
+.js-gd p{margin:2px 0 10px;font-size:.92rem;line-height:1.5;}
+.js-gd .go{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% + 26px);border:0;border-radius:12px;background:#c75f00;color:#fff;padding:11px;font:inherit;font-size:1rem;font-weight:800;cursor:pointer;}
+.js-gd .go:hover{background:#a84f00;}
+.js-gd .go svg{width:20px;height:20px;}
+.js-gd .x{position:absolute;right:4px;top:4px;width:36px;height:36px;border:0;background:none;color:#9a4b00;font-size:1.2rem;line-height:1;cursor:pointer;}
+.js-gd[hidden],.js-zgo[hidden],.js-z[hidden]{display:none;}
+.js-z{position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;z-index:15000;background:#fff7ec;display:flex;flex-direction:column;color:var(--ink);}
+.js-z.in{animation:js-zin .28s ease-out;}
+@keyframes js-zin{from{opacity:0;transform:translateY(24px);}}
+.js-z-h{flex:0 0 auto;background:#fff;border-bottom:2px solid #f3c48b;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;}
+.js-z-w{width:100%;max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px;}
+.js-z-h h2{display:flex;align-items:center;gap:7px;margin:0;padding:0;border:0;background:none;font-size:1.12rem;font-weight:800;color:#9a4b00;line-height:1.3;}
+.js-z-h h2 svg{width:22px;height:22px;flex:0 0 auto;}
+.js-z-h small{display:block;font-size:.76rem;color:var(--mu);line-height:1.4;}
+.js-z-h small.long{color:#c0392b;font-weight:800;}
+.js-z-h .t{flex:1;min-width:0;}
+.js-z-b{flex:0 0 auto;max-width:46%;border:0;border-radius:999px;background:var(--g);color:#fff;padding:10px 16px;font:inherit;font-size:.92rem;font-weight:800;line-height:1.25;cursor:pointer;}
+.js-z-b:hover{background:var(--gd);}
+.js-zc{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 12px 16px;}
+.js-zl{max-width:720px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:flex-end;}
+.js-zl .js-empty{margin:auto;text-align:center;font-size:.95rem;}
+.js-zl .js-m{position:relative;max-width:86%;margin-top:14px;padding-left:44px;}
+.js-zl .js-m.same{margin-top:5px;}
+.js-zl .js-m.me{padding-left:0;}
+.js-zl .js-m i.av{position:absolute;left:0;top:2px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:1rem;color:#fff;}
+.js-zl .js-m.same i.av,.js-zl .js-m.same span.nm,.js-zl .js-m.me span.nm{display:none;}
+.js-zl .js-m span.nm{font-size:.8rem;font-weight:700;color:#5b4a36;margin:0 4px 3px;}
+.js-zl .js-m>div{font-size:1.05rem;line-height:1.55;padding:9px 14px;border-radius:4px 18px 18px 18px;border:0;box-shadow:0 1px 2px rgba(120,70,0,.14);}
+.js-zl .js-m.same>div{border-radius:18px;}
+.js-zl .js-m.me>div{background:#ffd9a3;border-radius:18px 4px 18px 18px;}
+.js-zl .js-m .js-rq{display:block;width:fit-content;max-width:100%;margin:0 0 4px;text-align:left;}
+.js-zl .js-m.me .js-rq{margin-left:auto;}
+.js-zl .js-m.tc>div{background:#dcf3e5;}
+.js-zl .js-m.tome>div{box-shadow:0 0 0 2px #f08c00;}
+.js-zl .js-m span.ac{font-size:.74rem;margin:2px 6px 0;color:#7a6a58;}
+.js-zl .js-m span.ac button{font-size:.76rem;padding:4px 6px;}
+.js-z-f{flex:0 0 auto;background:#fff;border-top:1px solid #f0dcc0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));}
+.js-z-f>div{max-width:720px;margin-left:auto;margin-right:auto;}
+.js-z-f .js-cform{margin-top:0;}
+.js-z-f .js-cform input{border-color:#f3c48b;border-radius:999px;padding:11px 16px;font-size:1rem;}
+.js-z-f .js-cform .js-btn{background:#c75f00;border-radius:999px;}
+.js-z-f .js-cform .js-btn:hover{background:#a84f00;}
+.js-z-f .js-rbar{margin:0 auto 8px;}
+.js-z-f .js-msg{margin-top:4px;min-height:0;}
+@media (max-width:400px){.js-z-b{padding:9px 12px;font-size:.84rem;}.js-z-h{padding-left:10px;padding-right:10px;}}
+@media (prefers-reduced-motion:reduce){.js-z.in,.js-gd,.js-zgo em i{animation:none;}}
 .js-rbar{display:flex;align-items:center;gap:6px;margin-top:8px;background:#eef7f1;border-radius:8px;padding:5px 8px;font-size:0.8rem;color:var(--gd);font-weight:700;}
 .js-rbar[hidden]{display:none;}
 .js-rbar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -653,8 +709,10 @@ body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI","No
       <button type="button" role="tab" id="js-tab-ask" aria-selected="false" hidden><span class="js-badge" id="js-ask-badge" hidden>0</span></button>
     </div>
     <div id="js-pane-chat">
+    <button type="button" class="js-zgo" id="js-zgo" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.500 15.500H8l-4 3v-3.500a3 3 0 0 1-1.500-2.600V7A3 3 0 0 1 5.500 4h8a3 3 0 0 1 3 3v5.500a3 3 0 0 1-3 3z"/><path d="M19.500 9a3 3 0 0 1 2 2.800V15a3 3 0 0 1-1.500 2.600V20.500l-3-2.500h-3.500"/></svg><span id="js-zgo-t"></span><em id="js-zgo-l" hidden><i></i><span></span></em></button>
     <div class="js-trq" id="js-trq" hidden><span id="js-trq-t"></span><button type="button" id="js-trq-b"></button></div>
     <div class="js-chat" id="js-chat"><p class="js-empty" data-t="chat_empty"></p></div>
+    <div class="js-gd" id="js-gd" role="status" hidden><b id="js-gd-t"></b><p id="js-gd-b"></p><button type="button" class="go" id="js-gd-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.500 15.500H8l-4 3v-3.500a3 3 0 0 1-1.500-2.600V7A3 3 0 0 1 5.500 4h8a3 3 0 0 1 3 3v5.500a3 3 0 0 1-3 3z"/><path d="M19.500 9a3 3 0 0 1 2 2.800V15a3 3 0 0 1-1.500 2.600V20.500l-3-2.500h-3.500"/></svg><span></span></button><button type="button" class="x" id="js-gd-x">×</button></div>
     <div class="js-rbar" id="js-rbar" hidden><span id="js-rbar-t"></span><button type="button" id="js-rbar-x">×</button></div>
     <div class="js-cform">
       <input id="js-body" maxlength="100" autocomplete="off" disabled>
@@ -783,6 +841,16 @@ body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI","No
     <button type="button" class="js-bye-out" data-x="1" data-t="cancel"></button>
   </div>
 </div>
+<div class="js-z" id="js-z" role="dialog" aria-modal="true" aria-labelledby="js-z-t" hidden>
+  <div class="js-z-h"><div class="js-z-w"><div class="t"><h2 id="js-z-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.500 15.500H8l-4 3v-3.500a3 3 0 0 1-1.500-2.600V7A3 3 0 0 1 5.500 4h8a3 3 0 0 1 3 3v5.500a3 3 0 0 1-3 3z"/><path d="M19.500 9a3 3 0 0 1 2 2.800V15a3 3 0 0 1-1.500 2.600V20.500l-3-2.500h-3.500"/></svg><span></span></h2><small id="js-z-s"></small></div><button type="button" class="js-z-b" id="js-z-b"></button></div></div>
+  <div class="js-zc" id="js-zs"><div class="js-zl" id="js-zc"></div></div>
+  <div class="js-z-f">
+    <div class="js-trq" id="js-ztrq" hidden><span id="js-ztrq-t"></span><button type="button" id="js-ztrq-b"></button></div>
+    <div class="js-rbar" id="js-zrb" hidden><span id="js-zrb-t"></span><button type="button" id="js-zrb-x">×</button></div>
+    <div class="js-cform"><input id="js-zi" maxlength="100" autocomplete="off"><button class="js-btn" id="js-zsend" type="button"></button></div>
+    <div class="js-msg" id="js-zm"></div>
+  </div>
+</div>
 <div class="js-wel" id="js-rest" role="dialog" aria-modal="true" aria-labelledby="js-rest-t" hidden>
   <div class="js-wel-box js-bye-box">
     <h2 class="js-wel-t" id="js-rest-t" data-t="rs_t"></h2>
@@ -898,6 +966,19 @@ w_run:['あと{t}で送れます。だれかが書いたら、すぐ送れます
 w_dup:['同じ文は、あと{t}で送れます。少し変えれば、すぐ送れます','Same message again in {t}. Change it a little to send now','相同内容{t}后可以再发。稍微改一下马上就能发','相同內容{t}後可以再送。稍微改一下馬上就能送','같은 글은 {t} 뒤에 보낼 수 있어요. 조금 바꾸면 바로 보낼 수 있어요','Tin giống nhau gửi được sau {t}. Đổi một chút là gửi được ngay','Pesan yang sama bisa dikirim dalam {t}. Ubah sedikit agar bisa dikirim sekarang'],
 w_mute:['あと{t}で書き込めます','You can post again in {t}','{t}后可以留言','{t}後可以留言','{t} 뒤에 쓸 수 있어요','Viết được sau {t}','Bisa menulis lagi dalam {t}'],
 w_wait_in:['あと{t}で書き込めます','You can write in {t}','{t}后可以留言','{t}後可以留言','{t} 뒤에 쓸 수 있어요','Viết được sau {t}','Bisa menulis dalam {t}'],
+zz_name:["雑談の部屋", "Chat lounge", "闲聊室", "閒聊室", "수다방", "Phòng trò chuyện", "Ruang ngobrol"],
+zz_live:["いま話しています", "People are talking now", "大家正在聊", "大家正在聊", "지금 이야기 중", "Mọi người đang trò chuyện", "Sedang ramai"],
+zz_go:["雑談の部屋へ", "Go to the chat lounge", "去闲聊室", "去閒聊室", "수다방으로 가기", "Vào phòng trò chuyện", "Ke ruang ngobrol"],
+zz_gt:["ここは勉強の部屋です", "This room is for studying", "这里是学习的房间", "這裡是讀書的房間", "여기는 공부하는 방이에요", "Đây là phòng học", "Ruang ini untuk belajar"],
+zz_gb:["雑談の続きは「雑談の部屋」でお願いします。", "Please continue your chat in the chat lounge.", "想继续闲聊，请到“闲聊室”。", "想繼續閒聊，請到「閒聊室」。", "잡담은 ‘수다방’에서 이어서 해 주세요.", "Hãy tiếp tục trò chuyện ở “Phòng trò chuyện”.", "Silakan lanjutkan obrolan di “Ruang ngobrol”."],
+zz_back:["勉強にもどる", "Back to study", "回去学习", "回去讀書", "공부하러 돌아가기", "Quay lại học", "Kembali belajar"],
+zz_stop:["勉強時間は止まっています（{t}）", "Your study time is paused ({t})", "学习时间已暂停（{t}）", "讀書時間已暫停（{t}）", "공부 시간이 멈춰 있어요 ({t})", "Thời gian học đang tạm dừng ({t})", "Waktu belajar dijeda ({t})"],
+zz_long:["{t}たちました。そろそろ勉強にもどろう", "{t} have passed. Time to get back to study", "已经过了{t}，该回去学习了", "已經過了{t}，該回去讀書了", "{t} 지났어요. 이제 공부하러 가요", "Đã {t} rồi. Quay lại học thôi", "Sudah {t}. Yuk, kembali belajar"],
+zz_free:["勉強の合間に、気軽に話そう", "A place to chat between study sessions", "学习间隙，轻松聊聊", "讀書空檔，輕鬆聊聊", "공부 사이에 편하게 이야기해요", "Trò chuyện thoải mái giữa giờ học", "Ngobrol santai di sela belajar"],
+zz_ph:["好きなことを話そう", "Talk about anything you like", "聊聊喜欢的事吧", "聊聊喜歡的事吧", "좋아하는 걸 이야기해요", "Nói về điều bạn thích", "Ceritakan hal yang kamu suka"],
+zz_none:["まだ書き込みはありません。最初のひとことをどうぞ", "No messages yet. Say something first", "还没有留言，来说第一句吧", "還沒有留言，來說第一句吧", "아직 글이 없어요. 첫 마디를 남겨 보세요", "Chưa có tin nhắn nào. Hãy mở lời trước nhé", "Belum ada pesan. Yuk, mulai duluan"],
+zz_solo:["先に「ただいま！」を押してから入ってね", "Press “I’m back” first", "请先按“我回来了”", "請先按「我回來了」", "먼저 ‘다녀왔어요’를 눌러 주세요", "Hãy bấm “Mình đã quay lại” trước", "Tekan “Aku kembali” dulu"],
+zz_x:["案内を閉じる", "Close this notice", "关闭提示", "關閉提示", "안내 닫기", "Đóng thông báo", "Tutup pesan"],
 w_line:['いまは、同じ回線（家や学校のWi-Fiなど）から書けるのは1人だけです。','Right now only one person per connection (home or school Wi-Fi) can write.','现在同一网络（家里或学校的Wi-Fi等）只能一个人留言。','現在同一網路（家裡或學校的Wi-Fi等）只能一個人留言。','지금은 같은 인터넷(집이나 학교 와이파이 등)에서 한 사람만 쓸 수 있어요.','Hiện mỗi mạng (Wi-Fi ở nhà hay trường) chỉ một người viết được.','Saat ini hanya satu orang per jaringan (Wi-Fi rumah atau sekolah) yang bisa menulis.'],
 solo_b:['閉じて勉強','Screen off','关屏学习','關螢幕讀書','화면 끄고 공부','Tắt màn hình','Layar mati'],
 solo_end:['ただいま！戻りました','I\'m back!','我回来了！','我回來了！','다녀왔어요!','Mình đã quay lại!','Aku sudah kembali!'],
@@ -2367,9 +2448,11 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   // 読み込みが重なっても（8秒ごと・送った直後・画面に戻ったとき）同じ書き込みを2回足さない
   var chatGen = 0, posting = false;
   function loadChat(){
+    if(zOn) return zLoad();
     var from = lastChat, gen = chatGen;
     api('chat', {since: from}, function(d){
       if(!d.ok || gen !== chatGen) return;
+      zInfo(d);
       // 先生が消した書き込みは、開いている画面からも消す
 (d.hid || []).forEach(dropMsg); chatMine = true;
       if(from) d.msgs = d.msgs.filter(function(m){ return !document.querySelector('.js-m[data-id="' + m.id + '"]'); });
@@ -2399,8 +2482,8 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   // 書けなかったとき：理由と、あと何秒で送れるかを出す（1秒ごとに減る。書いた文は消えない）
   var cmT = 0;
   function wTxt(s){ var m = Math.floor(s / 60), r = s % 60, g = LANG === 'ja' || LANG === 'zh' || LANG === 'tw' ? '' : ' '; return (m ? T('w_m', {m: m}) : '') + (m && r ? g : '') + (r || !m ? T('w_s', {s: r}) : ''); }
-  function postErr(d){
-    clearInterval(cmT); var el = $('js-cmsg');
+  function postErr(d, to){
+    clearInterval(cmT); var el = to || $('js-cmsg');
     if(!d || d.ok){ el.textContent = ''; return; }
     if(d.why === 'line'){ el.textContent = T('w_line'); return; }
     var end = Date.now() + d.w * 1000, k = d.why === 'run' ? 'run' : d.err;
@@ -2424,6 +2507,113 @@ document.getElementById('ap-lang').addEventListener('change', function(){
   }
   $('js-send').addEventListener('click', send);
   $('js-body').addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); send(); } });
+
+  var ZT = T, UN = [T('un'), T('un2'), T('un_q'), T('un_ng')];
+  // ---- 雑談の部屋（自習室のボタンからだけ入る。入っている間は休憩あつかいで時間が止まり、もどると再開） ----
+  // 読みこみは自習室のチャットと入れかえ（8秒に1回のまま）なので、サーバーへの回数は増えない
+  var zOn = false, zLast = 0, zRe = null, zMsgs = {}, zAt = 0, zT = 0, zPosting = false, zGd = 0, zGen = 0;
+  $('js-zgo-t').textContent = $('js-z-t').querySelector('span').textContent = ZT('zz_name'); $('js-z-b').textContent = ZT('zz_back');
+  $('js-gd-t').textContent = ZT('zz_gt'); $('js-gd-b').textContent = ZT('zz_gb'); $('js-gd-go').querySelector('span').textContent = ZT('zz_go');
+  $('js-gd-x').setAttribute('aria-label', ZT('zz_x')); $('js-zgo-l').querySelector('span').textContent = ZT('zz_live');
+  $('js-zrb-x').setAttribute('aria-label', RP.cancel);
+  function zInfo(d){   // 自習室のチャットを読んだとき：入口のボタンと案内
+    if(d.zt === undefined) return;   // 古い jishu_api.php のときは出さない
+    $('js-zgo').hidden = false; $('js-zgo-l').hidden = !(d.zt >= 0 && d.zt < 300);
+    zGd = d.gd ? d.gd[0] : 0;
+    var on = !!zGd && ls('jishu_gd') !== String(zGd), g = $('js-gd');
+    if(g.hidden === !on) return;
+    g.hidden = !on;
+    var c = $('js-chat'); if(on) c.scrollTop = c.scrollHeight;
+  }
+  function zGdOff(){ if(zGd) ls('jishu_gd', String(zGd)); $('js-gd').hidden = true; }
+  function zForm(){   // 書けるかどうかは自習室の入力欄と同じ
+    var off = $('js-body').disabled;
+    $('js-zi').disabled = off; $('js-zi').placeholder = off ? $('js-body').placeholder : ZT('zz_ph');
+    $('js-zsend').textContent = $('js-send').textContent; $('js-zsend').disabled = zPosting || off;
+  }
+  function zTick(){
+    var m = Math.floor((Date.now() - zAt) / 60000), s = $('js-z-s'), lg = inRoom && m >= 15;
+    s.className = lg ? 'long' : ''; s.textContent = !inRoom ? ZT('zz_free') : ZT(lg ? 'zz_long' : 'zz_stop', {t: fmt(m * 60)});
+    zForm();
+  }
+  function zFit(){ var v = window.visualViewport, z = $('js-z'), e = $('js-zs'), end = e.scrollHeight - e.scrollTop - e.clientHeight < 60; if(v){ z.style.height = v.height + 'px'; z.style.top = v.offsetTop + 'px'; } if(end) e.scrollTop = e.scrollHeight; }
+  function zOpen(){
+    if(zOn) return;
+    if(solo){ toast(ZT('zz_solo'), true); return; }
+    zGdOff(); zOn = true; zAt = Date.now();
+    if(inRoom && !paused) doPause();   // 勉強時間を止める
+    var z = $('js-z'); z.hidden = false; z.classList.add('in'); document.documentElement.style.overflow = 'hidden';
+    if(!Object.keys(zMsgs).length) $('js-zc').innerHTML = '';
+    zFit(); zTick(); zT = setInterval(zTick, 1000); zLoad();
+    if(window.visualViewport){ visualViewport.addEventListener('resize', zFit); visualViewport.addEventListener('scroll', zFit); }
+    try{ history.pushState({z: 1}, ''); }catch(e){}   // スマホの「戻る」でも自習室にもどれる
+    $('js-z-b').focus({preventScroll: true});
+  }
+  function zClose(pop){
+    if(!zOn) return;
+    zOn = false; clearInterval(zT); clearInterval(cmT); $('js-zm').textContent = '';
+    $('js-z').hidden = true; $('js-z').classList.remove('in'); document.documentElement.style.overflow = '';
+    if(window.visualViewport){ visualViewport.removeEventListener('resize', zFit); visualViewport.removeEventListener('scroll', zFit); }
+    if(!pop){ try{ if(history.state && history.state.z) history.back(); }catch(e){} }
+    if(inRoom && paused) doPause();   // 続きから数える
+    loadChat(); $('js-zgo').focus({preventScroll: true});
+  }
+  window.addEventListener('popstate', function(){ zClose(true); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && zOn && !e.isComposing) zClose(); });
+  $('js-zgo').addEventListener('click', zOpen); $('js-gd-go').addEventListener('click', zOpen);
+  $('js-gd-x').addEventListener('click', zGdOff); $('js-z-b').addEventListener('click', function(){ zClose(); });
+  function zRep(m){ zRe = m; $('js-zrb').hidden = !m; if(m){ $('js-zrb-t').textContent = RP.to.replace('{n}', m.n) + '：' + m.b; if(!$('js-zi').disabled) $('js-zi').focus(); } }
+  $('js-zrb-x').addEventListener('click', function(){ zRep(null); });
+  function zCol(n){ var h = 0; for(var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) % 997; return ['#c2571a', '#2b7a78', '#7a4fa3', '#b03a5b', '#3b68b5', '#5d7a1f', '#9a6a00', '#456070'][h % 8]; }
+  function zEdge(){   // 同じ人が続けて書いたら、名前は最初だけ出す
+    var p = null; [].forEach.call($('js-zc').querySelectorAll('.js-m'), function(el){ var m = zMsgs[el.getAttribute('data-id')]; el.classList.toggle('same', !!(p && m && p.n === m.n && !p.me === !m.me && !p.tc === !m.tc)); p = m; });
+    if(!p) $('js-zc').innerHTML = '<p class="js-empty">' + esc(ZT('zz_none')) + '</p>';
+  }
+  function zHtml(m){
+    var n = m.tc ? TCN : m.n;
+    return '<div class="js-m' + (m.me ? ' me' : '') + (m.tc ? ' tc' : '') + (m.rme ? ' tome' : '') + '" data-id="' + m.id + '">' + (m.me ? '' : '<i class="av" aria-hidden="true" style="background:' + (m.tc ? '#1f9d55' : zCol(n)) + '">' + esc(Array.from(n)[0] || '') + '</i>')
+      + '<span class="nm">' + (m.tc ? '<b>' + esc(n) + '</b>' : esc(n)) + '</span>' + (m.ri ? '<a class="js-rq" data-ri="' + m.ri + '">' + RE_IC + ' ' + esc(m.rn) + '：' + esc(m.rb) + '</a>' : '')
+      + '<div>' + (m.tc ? escUrl(m.b) : esc(m.b)) + (m.mi ? '<a href="' + cmUrl(m.mi) + '" target="_blank" rel="noopener"><img class="js-mi" src="' + cmUrl(m.mi) + '" alt="" loading="lazy"></a>' : '') + (m.mv ? '<video class="js-mv" src="' + cmUrl(m.mv) + '#t=0.1" controls playsinline preload="none"></video>' : '') + '</div>'
+      + '<span class="ac">' + m.t + (m.me ? '<button type="button" class="js-un" data-un="' + m.id + '">' + esc(UN[0]) + '</button>' : '<button type="button" class="js-re" data-re="' + m.id + '">' + RE_IC + esc(RP.re) + '</button>') + '</span></div>';
+  }
+  function zDrop(i){
+    var el = $('js-zc').querySelector('.js-m[data-id="' + i + '"]'); if(!el) return;
+    el.remove(); delete zMsgs[i]; if(zRe && zRe.id == i) zRep(null);
+    $('js-zc').querySelectorAll('.js-rq[data-ri="' + i + '"]').forEach(function(q){ q.textContent = UN[2]; });
+  }
+  function zLoad(){
+    var from = zLast, gen = ++zGen;
+    api('chat', {since: from, z: 1}, function(d){
+      if(!d.ok || !zOn || gen !== zGen) return;
+      var e = $('js-zs'), end = !from || e.scrollHeight - e.scrollTop - e.clientHeight < 60, c = $('js-zc');
+      (d.hid || []).forEach(zDrop);
+      if(!from){ c.innerHTML = ''; zMsgs = {}; } else if(d.msgs.length && !Object.keys(zMsgs).length) c.innerHTML = '';
+      c.insertAdjacentHTML('beforeend', d.msgs.map(function(m){ zMsgs[m.id] = m; return zHtml(m); }).join(''));
+      if(d.msgs.length) zLast = d.msgs[d.msgs.length - 1].id;
+      zEdge(); 
+      if(end) e.scrollTop = e.scrollHeight;
+    });
+  }
+  $('js-zc').addEventListener('load', function(ev){ var e = $('js-zs'); if(ev.target.className === 'js-mi' && e.scrollHeight - e.scrollTop - e.clientHeight < ev.target.clientHeight + 80) e.scrollTop = e.scrollHeight; }, true);
+  $('js-zc').addEventListener('click', function(ev){
+    var u = ev.target.closest('.js-un'), b = ev.target.closest('.js-re'), q = ev.target.closest('.js-rq');
+    if(u){
+      if(!u.classList.contains('sure')){ u.classList.add('sure'); u.textContent = UN[1]; setTimeout(function(){ u.classList.remove('sure'); u.textContent = UN[0]; }, 4000); return; }
+      if(u.disabled) return; u.disabled = true;
+      api('unsend', {mid: +u.getAttribute('data-un'), z: 1}, function(d){ if(d.ok){ zDrop(d.mid); zEdge(); } else { u.disabled = false; $('js-zm').textContent = UN[3]; } });
+    } else if(b) zRep(zMsgs[b.getAttribute('data-re')] || null);
+    else if(q){ var t = $('js-zc').querySelector('.js-m[data-id="' + q.getAttribute('data-ri') + '"]'); if(t){ t.scrollIntoView({block:'center', behavior:'smooth'}); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); } }
+  });
+  function zSend(){
+    var b = $('js-zi').value.trim(); if(!b || zPosting || $('js-zi').disabled) return;
+    zPosting = true; zForm();
+    api('post', zRe ? {body: b, re: zRe.id, z: 1} : {body: b, z: 1}, function(d){
+      zPosting = false; zForm(); if(zOn) postErr(d, $('js-zm'));
+      if(d.ok){ $('js-zi').value = ''; zRep(null); $('js-zs').scrollTop = $('js-zs').scrollHeight; if(zOn) zLoad(); }
+    });
+  }
+  $('js-zsend').addEventListener('click', zSend);
+  $('js-zi').addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); zSend(); } });
 
   // 画面を閉じたら退室（同じ日に戻れば自動で入り直し、時間は続きから）
   window.addEventListener('pagehide', function(){
@@ -2773,9 +2963,9 @@ document.getElementById('ap-lang').addEventListener('change', function(){
 <script>
 // チャットの翻訳：「訳す」を押すと、ほかの言語の書き込みをまとめて訳す（元の文の下に出す）。押すまで何もしない
 // ブラウザに入っている無料の翻訳（パソコンの Chrome・Edge など）を使い、文章は外に送らない。使えないブラウザでは出さない
-(function(){
+[['js-chat', 'js-trq'], ['js-zc', 'js-ztrq']].forEach(function(ids){
   if(!('Translator' in self)) return;
-  var box = document.getElementById('js-chat'), bar = document.getElementById('js-trq'), btn = document.getElementById('js-trq-b'), txt = document.getElementById('js-trq-t');
+  var box = document.getElementById(ids[0]), bar = document.getElementById(ids[1]), btn = document.getElementById(ids[1] + '-b'), txt = document.getElementById(ids[1] + '-t');
   // [聞く文, ボタン, 訳している間, 使えないとき]
   var W = {
     ja:['チャットを{l}に訳しますか？','訳す','訳しています…（初めての言語は少し時間がかかります）','このパソコンでは翻訳を使えませんでした'],
@@ -2888,7 +3078,7 @@ document.getElementById('ap-lang').addEventListener('change', function(){
     look();
   });
   look();
-})();
+});
 </script>
 </body>
 </html>
